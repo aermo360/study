@@ -136,3 +136,9 @@ const plnFmt = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PL
 export function formatPln(grosze: number): string {
   return plnFmt.format(grosze / 100);
 }
+
+/** „sala S47 210” albo „online” dla zajęć zdalnych (import planu zapisuje room = "online"). */
+export function roomLabel(room: string | null | undefined): string | null {
+  if (!room) return null;
+  return room.toLowerCase() === "online" ? "online" : `sala ${room}`;
+}

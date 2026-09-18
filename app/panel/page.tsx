@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Card, Empty, PageTitle, Stat, UniBadge, UniStripe, formatPln } from "@/components/panel/ui";
+import { Card, Empty, PageTitle, Stat, UniBadge, UniStripe, formatPln, roomLabel } from "@/components/panel/ui";
 import { earningsInputs, overdueSessions, sessionsBetween } from "@/lib/data";
 import { computeEarnings } from "@/lib/teaching";
 import {
@@ -50,7 +50,7 @@ function NextUp({ row, now }: { row: Row; now: Date }) {
           </div>
           <div className="mt-1 text-sm text-muted">
             {formatWarsawDay(session.startsAt)} · {session.hours} × 45 min
-            {session.room && ` · sala ${session.room}`}
+            {roomLabel(session.room) && ` · ${roomLabel(session.room)}`}
           </div>
         </div>
       </div>
@@ -94,7 +94,7 @@ function AgendaRow({ row, actions }: { row: Row; actions?: boolean }) {
         </div>
       </div>
       <span className="text-xs text-muted">
-        {session.hours} h{session.room && ` · ${session.room}`}
+        {session.hours} h{roomLabel(session.room) && ` · ${roomLabel(session.room)}`}
       </span>
       {deck && !actions && (
         <Link href={deck} target="_blank" className="btn btn-ghost btn-sm">

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { CopyLink } from "@/components/panel/CopyLink";
 import { Progress } from "@/components/panel/Progress";
-import { Card, Empty, Field, PageTitle, StatusBadge, UniBadge, btnCls } from "@/components/panel/ui";
+import { Card, Empty, Field, PageTitle, StatusBadge, UniBadge, btnCls, roomLabel } from "@/components/panel/ui";
 import { getGroup, toGroup, toSession, toTopic, type SessionRow, type TopicRow } from "@/lib/data";
 import { nextTopic } from "@/lib/teaching";
 import { formatWarsawTime, formatWarsawWeekday, utcToWarsawLocal, warsawDayKey } from "@/lib/time";
@@ -31,7 +31,7 @@ function SessionItem({ s, topics, topicById }: { s: SessionRow; topics: TopicRow
             </div>
             <div className="text-xs text-muted">
               {formatWarsawWeekday(s.startsAt)} {formatWarsawTime(s.startsAt)} · {s.hours} h
-              {s.room && ` · sala ${s.room}`}
+              {roomLabel(s.room) && ` · ${roomLabel(s.room)}`}
               {s.notes && " · 📝"}
             </div>
           </div>
