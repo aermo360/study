@@ -2,6 +2,21 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.2.1] - 2026-09-18
+
+### Added
+- Tryb czytania na telefonie (pion, ≤700 px): slajdy jeden pod drugim, czytelna typografia, kolumny w jednej, kotwice `#numer`.
+
+### Fixed
+- Eksport PDF drukował tylko 1 slajd (preflight Tailwind ukrywa `[hidden]` z `!important`); teraz wszystkie, 1920×1080.
+- `---` wewnątrz bloku kodu nie dzieli już slajdu.
+- Notatki prelegenta przed layoutem nie psują rozpoznania slajdu tytułowego/sekcji.
+- Kolorowanie składni z zestawem słów kluczowych per język (JS/Python/SQL).
+- Importer: obrazy stron i zrzuty jako `FullImage fit` (bez przycinania).
+
+### Performance
+- Kroje slajdów ładowane tylko na trasie `/s/`; panel i logowanie nie pobierają ich (było 32 preloady fontów na każdej stronie).
+
 ## [0.2.0] - 2026-09-18
 
 ### Added

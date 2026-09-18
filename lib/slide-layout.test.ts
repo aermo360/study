@@ -8,6 +8,7 @@ describe("slideFrame", () => {
     expect(slideFrame("<Quote author='A'>B</Quote>").layout).toBe("quote");
     expect(slideFrame('<Ask title="?" />').layout).toBe("ask");
     expect(slideFrame('<FullImage alt="x" />').className).toContain("uni-slide--plain");
+    expect(slideFrame('<Notes>najpierw notatka</Notes>\n\n<TitleSlide title="A" />').layout).toBe("title");
   });
   it("treats everything else as a content slide with body and footer", () => {
     const f = slideFrame('<Head kicker="K">Tytuł</Head>\n\n- punkt');

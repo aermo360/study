@@ -57,25 +57,35 @@ function decorateTable(table: HastElement) {
   }
 }
 
-const KEYWORDS = new Set(
-  (
-    "const let var function return if else for while import from export class new await async def lambda in is not and or " +
-    "select from where group by order having join left right inner outer on as insert into values update set delete create table " +
-    "with limit distinct count sum avg min max case when then end SELECT FROM WHERE GROUP BY ORDER HAVING JOIN LEFT RIGHT INNER ON AS " +
-    "INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE WITH LIMIT DISTINCT COUNT SUM AVG MIN MAX CASE WHEN THEN END AND OR NOT"
-  ).split(" "),
+const words = (list: string) => new Set(list.split(" "));
+const JS_KEYWORDS = words(
+  "const let var function return if else for while do switch case break continue import from export default class extends new await async try catch finally throw typeof instanceof of in this",
 );
+const PY_KEYWORDS = words(
+  "def return if elif else for while import from as class lambda in is not and or with try except finally raise pass break continue yield async await global",
+);
+const SQL_KEYWORDS = words(
+  "select from where group by order having join left right inner outer full on as insert into values update set delete create table with limit offset distinct count sum avg min max case when then else end and or not in is null like between union all",
+);
+
+function keywordsFor(lang: string): { keywords: Set<string>; caseInsensitive: boolean; objectKeys: boolean } {
+  if (lang === "sql") return { keywords: SQL_KEYWORDS, caseInsensitive: true, objectKeys: false };
+  if (lang === "python" || lang === "py") return { keywords: PY_KEYWORDS, caseInsensitive: false, objectKeys: false };
+  return { keywords: JS_KEYWORDS, caseInsensitive: false, objectKeys: true };
+}
 const LITERALS = new Set(["true", "false", "null", "undefined", "None", "True", "False", "NULL"]);
 
 /** Prosty, wspólny dla JS/JSON/Python/SQL tokenizator — wystarczy do czytelnego kolorowania na slajdzie. */
 export function tokenize(code: string, lang = ""): { cls?: string; text: string }[] {
+  const { keywords, caseInsensitive, objectKeys } = keywordsFor(lang);
+  const isKeyword = (w: string) => keywords.has(caseInsensitive ? w.toLowerCase() : w);
   const lineComment = lang === "python" || lang === "py" || lang === "sh" || lang === "bash" ? "#" : lang === "sql" ? "--" : "//";
   const re = new RegExp(
     [
       `(${lineComment.replace(/[/-]/g, "\\$&")}[^\\n]*)`, // 1 komentarz
       `("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`(?:[^\`\\\\]|\\\\.)*\`)`, // 2 łańcuch
       `(\\b\\d+(?:\\.\\d+)?\\b)`, // 3 liczba
-      `([A-Za-z_$][\\w$]*)(?=\\s*:(?!:))`, // 4 klucz
+      objectKeys ? `([A-Za-z_$][\\w$]*)(?=\\s*:(?!:))` : "([^\\s\\S])", // 4 klucz obiektu (JS/JSON); poza nimi grupa, która nigdy nie pasuje
       `([A-Za-z_$][\\w$]*)`, // 5 identyfikator
       `([{}()\\[\\].,;:=])`, // 6 interpunkcja
     ].join("|"),
@@ -89,7 +99,7 @@ export function tokenize(code: string, lang = ""): { cls?: string; text: string 
     const cls = comment
       ? "c"
       : str
-        ? /^\s*:/.test(code.slice(m.index! + text.length))
+        ? objectKeys && /^\s*:/.test(code.slice(m.index! + text.length))
           ? "k" // klucz JSON w cudzysłowie
           : "s"
         : num
@@ -99,7 +109,7 @@ export function tokenize(code: string, lang = ""): { cls?: string; text: string 
             : ident
               ? LITERALS.has(ident)
                 ? "n"
-                : KEYWORDS.has(ident)
+                : isKeyword(ident)
                   ? "k"
                   : undefined
               : punct

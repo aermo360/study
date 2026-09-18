@@ -49,7 +49,8 @@ class Slide:
         elif self.layout == "image" and self.image:
             if self.title:
                 parts.append(f"## {escape_mdx(self.title)}")
-            parts.append(f'<FullImage src="{self.image}" alt="{escape_attr(self.title or "")}" />')
+            # fit: zrzuty i strony PDF bez przycinania (w projekcie domyślnie jest kadrowanie „cover”)
+            parts.append(f'<FullImage src="{self.image}" alt="{escape_attr(self.title or "")}" fit />')
         else:
             if self.title:
                 parts.append(f"## {escape_mdx(self.title)}")

@@ -26,8 +26,12 @@
   position: absolute;
   inset: 0;
 }
-.deck-stage > .uni-slide[hidden] {
-  display: none;
+/* Na ekranie widać tylko bieżący slajd. Bez atrybutu hidden, bo preflight Tailwind ukrywa [hidden]
+   z !important w warstwie base, czego nie da się nadpisać przy druku. */
+@media screen {
+  .deck-stage > .uni-slide:not([data-active]) {
+    display: none;
+  }
 }
 
 /* ---- Mostek Markdown → klasy projektu (listy/tabele/kod dostają klasy w lib/rehype-uni.ts) ---- */
@@ -110,6 +114,86 @@
   background: #16181c;
 }
 
+/* ---- Tryb czytania: telefon w pionie (Deck.tsx, READING_QUERY) ----
+   Slajdy jeden pod drugim w szerokości ekranu. Skala typografii projektu przeliczona na ~375 px;
+   siatki składają się do jednej kolumny (jak w media query z projektu Claude Design). */
+.deck.deck-reading {
+  position: static;
+  min-height: 100dvh;
+  padding: 12px 0 24px;
+}
+.deck-reading .deck-viewport {
+  position: static;
+  overflow: visible;
+}
+.deck-reading .deck-stage {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: auto;
+}
+.deck-reading .deck-stage > .uni-slide {
+  position: relative;
+  inset: auto;
+  min-height: 56vw;
+  scroll-margin-top: 12px;
+  --type-hero: 32px;
+  --type-title: 25px;
+  --type-subtitle: 19px;
+  --type-body: 17px;
+  --type-small: 15px;
+  --type-micro: 12px;
+  --type-code: 13px;
+  --type-stat: 88px;
+  --type-sectionnum: 64px;
+  --type-quote: 23px;
+  --pad-x: 20px;
+  --pad-top: 30px;
+  --pad-bottom: 20px;
+  --gap-title: 20px;
+  --gap-item: 10px;
+  --gap-col: 24px;
+  --bar: 5px;
+}
+.deck-reading .uni-slide--image { padding: 0; }
+.deck-reading .uni-title { min-height: 70vw; }
+.deck-reading .uni-title__rule { width: 120px; margin-bottom: 20px; }
+.deck-reading .uni-title__meta { margin-top: 16px; }
+.deck-reading .uni-logo { height: 30px; padding: 0 10px; }
+.deck-reading .uni-logo--lg { height: 40px; }
+.deck-reading .uni-title__top { flex-wrap: wrap; gap: 10px; }
+.deck-reading .uni-badge { padding: 4px 10px; white-space: nowrap; }
+.deck-reading .uni-footer { gap: 12px; padding-top: 10px; }
+.deck-reading .uni-progress { width: 60px; gap: 3px; }
+.deck-reading .uni-progress span { height: 4px; }
+.deck-reading .uni-slide__kicker { margin-bottom: 8px; }
+.deck-reading .uni-list > li { padding-left: 22px; }
+.deck-reading .uni-list > li::before { width: 9px; height: 9px; }
+.deck-reading .uni-list ul > li { padding-left: 18px; margin-bottom: 6px; }
+.deck-reading .uni-list ul > li::before { width: 9px; }
+.deck-reading .uni-list--num > li { padding-left: 34px; }
+.deck-reading .uni-cols,
+.deck-reading .uni-agenda,
+.deck-reading .uni-stat,
+.deck-reading .uni-contact {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-col);
+}
+.deck-reading .uni-agenda__item { gap: 12px; padding-bottom: 12px; }
+.deck-reading .uni-col__label { margin-bottom: 12px; padding-bottom: 8px; border-bottom-width: 4px; }
+.deck-reading .uni-panel { padding: 16px; }
+.deck-reading .uni-code { padding: 14px 16px; overflow-x: auto; }
+.deck-reading .uni-table { display: block; overflow-x: auto; }
+.deck-reading .uni-table th,
+.deck-reading .uni-table td { padding: 8px 10px; }
+.deck-reading .uni-quote__mark { margin-bottom: 8px; }
+.deck-reading .uni-quote figcaption { margin-top: 14px; }
+.deck-reading .uni-contact__value { margin: 4px 0 14px; }
+.deck-reading .uni-image { min-height: 56vw; }
+.deck-reading .uni-image__caption { position: static; max-width: none; margin: 0; border-left-width: 4px; padding: 10px var(--pad-x); }
+.deck-reading .uni-image__slot { min-height: 56vw; padding: 20px; text-align: center; }
+
 /* ---- Druk / eksport PDF: 1 slajd = 1 strona 1920×1080 ---- */
 @media print {
   @page {
@@ -130,8 +214,7 @@
     width: auto !important;
     height: auto !important;
   }
-  .deck-stage > .uni-slide,
-  .deck-stage > .uni-slide[hidden] {
+  .deck-stage > .uni-slide {
     display: flex;
     position: relative;
     width: 1920px;

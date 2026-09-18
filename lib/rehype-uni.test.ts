@@ -25,6 +25,11 @@ describe("tokenize", () => {
     expect(joined("SELECT * FROM t -- uwaga", "sql")).toEqual(expect.arrayContaining(["k:SELECT", "k:FROM", "c:-- uwaga"]));
     expect(joined("def f(x):  # komentarz\n  return x", "python")).toEqual(expect.arrayContaining(["k:def", "k:return", "c:# komentarz"]));
   });
+  it("keeps keyword sets per language", () => {
+    expect(joined("const count = max(a, b);", "js")).toEqual(["k:const", "p:=", "p:(", "p:,", "p:)", "p:;"]);
+    expect(joined("if x is None:", "python")).toEqual(["k:if", "k:is", "n:None", "p::"]);
+    expect(joined("select count(*) from t", "sql")).toEqual(expect.arrayContaining(["k:select", "k:count", "k:from"]));
+  });
   it("round-trips the source text exactly", () => {
     const code = 'const a = { b: "c" }; // x\nlet n = 1.5;';
     expect(tokenize(code).map((t) => t.text).join("")).toBe(code);

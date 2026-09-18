@@ -18,12 +18,26 @@ export type DeckMeta = {
 
 export type Deck = DeckMeta & { slides: string[] };
 
-/** Slides are separated by a line containing only `---`. */
+/** Slides are separated by a line containing only `---` (ignored inside ``` / ~~~ code fences). */
 export function splitSlides(body: string): string[] {
-  return body
-    .split(/^\s*---\s*$/m)
-    .map((s) => s.trim())
-    .filter(Boolean);
+  const slides: string[] = [];
+  let current: string[] = [];
+  let fence: string | null = null;
+  for (const line of body.split("\n")) {
+    const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (marker) {
+      if (fence === null) fence = marker[0];
+      else if (marker[0] === fence) fence = null;
+    }
+    if (fence === null && /^\s*---\s*$/.test(line)) {
+      slides.push(current.join("\n"));
+      current = [];
+    } else {
+      current.push(line);
+    }
+  }
+  slides.push(current.join("\n"));
+  return slides.map((s) => s.trim()).filter(Boolean);
 }
 
 export async function listDecks(): Promise<DeckMeta[]> {

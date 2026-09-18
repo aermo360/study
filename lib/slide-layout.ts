@@ -15,7 +15,8 @@ export type SlideFrame = {
   progress: boolean;
 };
 
-const LEADING = /^(?:\s|\{\/\*[\s\S]*?\*\/\})*<(TitleSlide|Section|Quote|Ask|FullImage)\b/;
+// Przed layoutem mogą stać białe znaki, komentarze MDX i notatki prelegenta.
+const LEADING = /^(?:\s|\{\/\*[\s\S]*?\*\/\}|<Notes>[\s\S]*?<\/Notes>)*<(TitleSlide|Section|Quote|Ask|FullImage)\b/;
 
 const FRAMES: Record<SlideLayout, Omit<SlideFrame, "layout">> = {
   title: { className: "uni-title", wrapBody: false, footer: false, progress: false },

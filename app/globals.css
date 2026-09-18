@@ -74,7 +74,6 @@
   --color-sky-soft: var(--sky-soft);
   --color-amber-soft: var(--amber-soft);
   --font-sans: var(--font-body);
-  --font-mono: var(--font-geist-mono);
 }
 
 body {

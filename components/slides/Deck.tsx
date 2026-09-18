@@ -8,6 +8,22 @@ const STAGE_W = 1920;
 const STAGE_H = 1080;
 
 export type DeckSlide = { className: string; content: ReactNode };
+
+// Telefon w pionie: zamiast pomniejszonej sceny 1920×1080 (tekst ~6 px) slajdy układają się
+// jeden pod drugim w naturalnej szerokości, z typografią dla małego ekranu (app/slides.css).
+const READING_QUERY = "(max-width: 700px) and (orientation: portrait)";
+
+function useReadingMode(): boolean {
+  const [reading, setReading] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia(READING_QUERY);
+    const sync = () => setReading(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  return reading;
+}
 type Theme = "light" | "dark";
 
 const MIN_FIT = 0.7;
@@ -16,12 +32,17 @@ const MIN_FIT = 0.7;
  * Za wysoka treść slajdu (np. długi listing) jest proporcjonalnie pomniejszana (CSS zoom na
  * dzieciach .uni-slide__body), zamiast nachodzić na stopkę. Minimum 70%, potem zostaje przycięta.
  */
-function fitSlides(stage: HTMLElement) {
+function fitSlides(stage: HTMLElement, reading: boolean) {
   for (const section of stage.querySelectorAll<HTMLElement>(":scope > section")) {
     const body = section.querySelector<HTMLElement>(".uni-slide__body");
     if (!body) continue;
-    const wasHidden = section.hidden;
-    section.hidden = false;
+    if (reading) {
+      // W trybie czytania slajd rośnie z treścią — bez pomniejszania.
+      for (const c of body.children) (c as HTMLElement).style.zoom = "";
+      continue;
+    }
+    const wasActive = section.hasAttribute("data-active");
+    section.setAttribute("data-active", "");
     // Nagłówek slajdu zostaje w pełnym rozmiarze; pomniejszamy tylko treść pod nim.
     const children = ([...body.children] as HTMLElement[]).filter(
       (c, i) => !c.classList.contains("uni-slide__head") && !(i === 0 && c.tagName === "H2"),
@@ -33,7 +54,7 @@ function fitSlides(stage: HTMLElement) {
       children.forEach((c) => (c.style.zoom = String(zoom)));
       if (zoom === MIN_FIT) break;
     }
-    section.hidden = wasHidden;
+    if (!wasActive) section.removeAttribute("data-active");
   }
 }
 
@@ -59,6 +80,7 @@ export function Deck({
   const [scale, setScale] = useState(1);
   const viewportRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const reading = useReadingMode();
 
   const go = useCallback(
     (i: number) => {
@@ -83,12 +105,27 @@ export function Deck({
   useEffect(() => {
     let cancelled = false;
     void document.fonts.ready.then(() => {
-      if (!cancelled && stageRef.current) fitSlides(stageRef.current);
+      if (!cancelled && stageRef.current) fitSlides(stageRef.current, reading);
     });
     return () => {
       cancelled = true;
     };
-  }, [uni, theme]);
+  }, [uni, theme, reading]);
+
+  // W trybie czytania link z #numerem przewija do slajdu.
+  useEffect(() => {
+    if (!reading) return;
+    let cancelled = false;
+    void document.fonts.ready.then(() =>
+      requestAnimationFrame(() => {
+        if (cancelled || !location.hash) return;
+        stageRef.current?.children[slideFromHash(count)]?.scrollIntoView({ block: "start" });
+      }),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [reading, count]);
 
   useEffect(() => {
     const sync = () => setIndex(slideFromHash(count));
@@ -109,6 +146,7 @@ export function Deck({
   }, [presenter]);
 
   useEffect(() => {
+    if (reading) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       switch (e.key) {
@@ -152,25 +190,34 @@ export function Deck({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, index, count]);
+  }, [go, index, count, reading]);
 
   return (
-    <div className={`deck ${presenter ? "deck-presenter" : ""}`} data-uni={uni} data-theme={theme}>
+    <div
+      className={`deck ${presenter && !reading ? "deck-presenter" : ""} ${reading ? "deck-reading" : ""}`}
+      data-uni={uni}
+      data-theme={theme}
+    >
       <div className="deck-viewport" ref={viewportRef}>
         <div
           ref={stageRef}
           className="deck-stage"
-          style={{ width: STAGE_W, height: STAGE_H, transform: `translate(-50%, -50%) scale(${scale})` }}
+          style={
+            reading
+              ? undefined
+              : { width: STAGE_W, height: STAGE_H, transform: `translate(-50%, -50%) scale(${scale})` }
+          }
           onClick={(e) => {
-            if ((e.target as HTMLElement).closest("a, button")) return;
+            if (reading || (e.target as HTMLElement).closest("a, button")) return;
             go(e.clientX > window.innerWidth / 2 ? index + 1 : index - 1);
           }}
         >
           {slides.map((slide, i) => (
             <section
               key={i}
+              id={String(i + 1)}
               className={`uni-slide ${slide.className}`}
-              hidden={i !== index}
+              data-active={reading || i === index ? "" : undefined}
               aria-label={`Slajd ${i + 1} z ${count}`}
             >
               {slide.content}
@@ -178,7 +225,7 @@ export function Deck({
           ))}
         </div>
       </div>
-      {presenter && (
+      {presenter && !reading && (
         <div className="deck-presenter-panel">
           Slajd {index + 1} / {count} · {UNIVERSITIES[uni].short} · {theme === "dark" ? "ciemny" : "jasny"} · ←/→
           slajdy, T uczelnia, D tryb ciemny, P prelegent, F pełny ekran
