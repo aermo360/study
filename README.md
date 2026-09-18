@@ -27,7 +27,14 @@ npm run import:pdf -- ~/Downloads/wyklad.pdf --slug analityka-3
 Powstaje szkic `content/decks/<slug>.mdx` (status: draft) i obrazy w `public/decks/<slug>/`. Szkic trzeba
 zredagować: dobrać layouty, poprawić podział na slajdy, usunąć `status: draft`.
 
-Prezentacja: `/s/<slug>?uni=wsb|dsw|pwr`. Klawisze: ←/→ nawigacja, T skórka, P notatki prelegenta, F pełny ekran. Ctrl/Cmd+P eksportuje PDF (1 slajd = 1 strona).
+Prezentacja: `/s/<slug>?uni=wsb|dsw|pwr` (opcjonalnie `&theme=dark`). Klawisze: ←/→ nawigacja, T uczelnia, D tryb ciemny,
+P notatki prelegenta, F pełny ekran. Ctrl/Cmd+P eksportuje PDF (1 slajd = 1 strona 1920×1080).
+
+Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 1920×1080). Layouty MDX
+(`components/slides/layouts.tsx`): `TitleSlide`, `Section`, `Head`, `TwoCol`/`Col`, `Agenda`/`AgendaItem`, `Stat`,
+`Quote`, `Ask`, `FullImage`, `Contact`/`ContactColumn`/`ContactItem`, `Panel`, `Caption`, `Mark`, `Badge`, `Notes`.
+Zwykłe listy, tabele i bloki kodu z Markdownu dostają style projektu automatycznie (`lib/rehype-uni.ts`).
+Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Wzorcowy wykład: `content/decks/analityka-internetowa.mdx`.
 
 Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (patrz `demo.mdx`).
 

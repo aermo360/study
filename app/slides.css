@@ -1,9 +1,11 @@
+/* Oprawa silnika slajdów (components/slides/Deck.tsx). Wygląd slajdów: app/uni-slides.css. */
+
 .deck {
   position: fixed;
   inset: 0;
   display: flex;
   flex-direction: column;
-  background: #111;
+  background: #0b0d10;
 }
 
 .deck-viewport {
@@ -20,112 +22,124 @@
   cursor: pointer;
 }
 
-.slide {
+.deck-stage > .uni-slide {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  background: var(--uni-bg);
-  color: var(--uni-fg);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-  border-top: 12px solid var(--uni-brand);
 }
-
-.slide[hidden] {
+.deck-stage > .uni-slide[hidden] {
   display: none;
 }
 
-.slide-body {
-  flex: 1;
-  padding: 64px 88px 24px;
-  font-size: 30px;
-  line-height: 1.45;
-  overflow: hidden;
+/* ---- Mostek Markdown → klasy projektu (listy/tabele/kod dostają klasy w lib/rehype-uni.ts) ---- */
+.uni-slide__body > h2:first-child,
+.uni-slide__body > .uni-slide__head:first-child {
+  margin-bottom: var(--gap-title);
+}
+.uni-slide__body > .uni-slide__head:first-child h2 {
+  margin-bottom: 0;
+}
+.uni-slide__body h3 {
+  margin: 0 0 18px;
+  font-family: var(--slide-font-display);
+  font-size: var(--type-subtitle);
+  font-weight: 700;
+}
+.uni-slide__body img {
+  display: block;
+  max-width: 100%;
+  max-height: 640px;
+  object-fit: contain;
+}
+.uni-slide :not(pre) > code {
+  padding: 0.08em 0.3em;
+  border-radius: var(--radius);
+  background: var(--uni-surface);
+  font-family: var(--slide-font-mono);
+  font-size: 0.85em;
+}
+.uni-slide__body > .uni-table,
+.uni-slide__body > .uni-code {
+  flex-shrink: 0;
 }
 
-.slide-body h1 { font-size: 64px; line-height: 1.1; font-weight: 700; color: var(--uni-brand); margin-bottom: 24px; }
-.slide-body h2 { font-size: 48px; line-height: 1.15; font-weight: 700; color: var(--uni-brand); margin-bottom: 28px; }
-.slide-body h3 { font-size: 34px; font-weight: 600; margin: 16px 0 8px; }
-.slide-body p { margin-bottom: 16px; }
-.slide-body ul, .slide-body ol { padding-left: 1.2em; }
-.slide-body ul { list-style: none; }
-.slide-body ul > li { position: relative; margin-bottom: 12px; }
-.slide-body ul > li::before {
-  content: "";
-  position: absolute;
-  left: -1em;
-  top: 0.6em;
-  width: 0.4em;
-  height: 0.4em;
-  background: var(--uni-accent);
+/* Opisy w div zamiast p (MDX owija tekst w <p>), więc marginesy akapitów wewnątrz zerujemy. */
+.uni-stat__desc > p,
+.uni-code__caption > p {
+  margin: 0;
+  max-width: none;
 }
-.slide-body ol { list-style: decimal; }
-.slide-body ol > li::marker { color: var(--uni-brand); font-weight: 700; }
-.slide-body strong { color: var(--uni-brand); }
-.slide-body code { font-family: var(--font-geist-mono), monospace; font-size: 0.85em; background: color-mix(in srgb, var(--uni-brand) 8%, transparent); padding: 0.1em 0.3em; border-radius: 4px; }
-.slide-body pre { background: #1e1e24; color: #f2f2f2; padding: 24px; border-radius: 8px; font-size: 22px; line-height: 1.5; overflow: hidden; }
-.slide-body pre code { background: none; padding: 0; }
-.slide-body table { border-collapse: collapse; width: 100%; font-size: 24px; }
-.slide-body th { text-align: left; background: var(--uni-brand); color: var(--uni-bg); padding: 10px 16px; }
-.slide-body td { padding: 10px 16px; border-bottom: 1px solid color-mix(in srgb, var(--uni-fg) 15%, transparent); }
 
-.slide-layout { height: 100%; display: flex; flex-direction: column; justify-content: center; }
-.slide-title h1 { font-size: 80px; }
-.slide-subtitle { font-size: 36px; color: var(--uni-muted); }
-.slide-section { border-left: 16px solid var(--uni-accent); padding-left: 48px; }
-.slide-section h2 { font-size: 72px; margin: 0; }
-.slide-section-number { font-size: 120px; font-weight: 800; color: color-mix(in srgb, var(--uni-brand) 25%, transparent); line-height: 1; }
+/* Kontakt: te same style co dt/dd w projekcie, na elementach div (poprawny HTML w MDX). */
+.uni-contact__label { font-size: var(--type-small); letter-spacing: 0.1em; text-transform: uppercase; color: var(--uni-muted); }
+.uni-contact__value { margin: 10px 0 34px; font-size: var(--type-subtitle); overflow-wrap: anywhere; }
+.uni-contact__value > p { margin: 0; }
 
-.slide-twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+/* Znak „ (dolny cudzysłów) rysuje się przy linii bazowej — odsuwamy go od pierwszej linii cytatu. */
+.uni-quote__mark {
+  margin-bottom: 28px;
+}
 
-.slide-quote { height: 100%; display: flex; flex-direction: column; justify-content: center; }
-.slide-quote blockquote { font-size: 44px; line-height: 1.3; font-style: italic; border-left: 8px solid var(--uni-accent); padding-left: 40px; }
-.slide-quote figcaption { margin-top: 24px; padding-left: 48px; color: var(--uni-muted); }
-
-.slide-fullimage { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-.slide-fullimage img { max-width: 100%; max-height: 540px; object-fit: contain; }
-.slide-fullimage figcaption { font-size: 22px; color: var(--uni-muted); }
-
-.slide-notes { display: none; }
+/* ---- Notatki prelegenta: ukryte, widoczne w trybie prelegenta (P) ---- */
+.slide-notes {
+  display: none;
+}
 .deck-presenter .slide-notes {
   display: block;
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 56px;
+  bottom: 0;
+  z-index: 2;
   max-height: 40%;
   overflow: auto;
-  padding: 16px 88px;
-  font-size: 22px;
+  padding: 24px var(--pad-x);
+  font-size: var(--type-small);
+  line-height: 1.4;
   background: #fff8c4;
   color: #222;
-  border-top: 2px dashed #c9b200;
+  border-top: 3px dashed #c9b200;
+}
+.deck-presenter .slide-notes p {
+  max-width: none;
 }
 
-.slide-footer {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  height: 56px;
-  padding: 0 88px;
-  font-size: 18px;
-  color: var(--uni-muted);
+.deck-presenter-panel {
+  padding: 10px 16px;
+  color: #ddd;
+  font: 14px/1.4 system-ui, sans-serif;
+  background: #16181c;
 }
-.slide-footer > span:nth-child(2) { flex: 1; }
 
-.uni-logo > span { display: none; font-weight: 800; letter-spacing: 0.04em; color: var(--uni-brand); }
-[data-uni="wsb"] .uni-logo > [data-for="wsb"],
-[data-uni="dsw"] .uni-logo > [data-for="dsw"],
-[data-uni="pwr"] .uni-logo > [data-for="pwr"] { display: inline; }
-
-.deck-presenter-panel { padding: 10px 16px; color: #ddd; font-size: 14px; background: #1b1b1b; }
-
+/* ---- Druk / eksport PDF: 1 slajd = 1 strona 1920×1080 ---- */
 @media print {
-  @page { size: 1280px 720px; margin: 0; }
-  .deck { position: static; background: none; }
-  .deck-viewport { position: static; overflow: visible; }
-  .deck-stage { position: static; }
-  .deck-stage { transform: none !important; }
-  .slide, .slide[hidden] { display: flex; position: relative; width: 1280px; height: 720px; break-after: page; }
-  .slide-notes, .deck-presenter-panel { display: none !important; }
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+  .deck {
+    position: static;
+    background: none;
+  }
+  .deck-viewport {
+    position: static;
+    overflow: visible;
+  }
+  .deck-stage {
+    position: static;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  .deck-stage > .uni-slide,
+  .deck-stage > .uni-slide[hidden] {
+    display: flex;
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    break-after: page;
+  }
+  .slide-notes,
+  .deck-presenter-panel {
+    display: none !important;
+  }
 }

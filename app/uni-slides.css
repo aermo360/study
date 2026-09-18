@@ -1,0 +1,436 @@
+/* ============================================================
+   uni-slides.css — wzór prezentacji dla trzech uczelni
+   Źródło: Claude Design, projekt „Analityka internetowa” (SPEC.md).
+   Adaptacja do aplikacji:
+   - skala sceny w .deck zamiast :root (panel ma własne tokeny),
+   - kroje z next/font (--ff-*), zmienne krojów z prefiksem --slide-,
+   - bez media query dla małych ekranów (scena jest skalowana transform: scale).
+   Skórka: data-uni="wsb" | "dsw" | "pwr"; tryb ciemny: data-theme="dark".
+   Wszystkie kolory wyłącznie przez tokeny --uni-*.
+   ============================================================ */
+
+/* ---------- 1. SKALA: typografia, odstępy, scena ---------- */
+.deck {
+  --stage-w: 1920;
+  --stage-h: 1080;
+
+  /* typografia (px @1920) */
+  --type-hero: 104px;
+  --type-title: 68px;
+  --type-subtitle: 42px;
+  --type-body: 34px;
+  --type-small: 28px;
+  --type-micro: 24px;
+  --type-code: 30px;
+  --type-stat: 300px;
+  --type-sectionnum: 190px;
+  --type-quote: 60px;
+
+  /* odstępy / marginesy sceny */
+  --pad-x: 120px;
+  --pad-top: 96px;
+  --pad-bottom: 76px;
+  --gap-title: 56px;
+  --gap-item: 24px;
+  --gap-col: 88px;
+
+  /* linie i promienie */
+  --rule: 2px;
+  --bar: 10px;
+  --radius: 4px;
+
+  /* kroje pisma */
+  --slide-font-body: var(--ff-source), "Segoe UI", system-ui, sans-serif;
+  --slide-font-display: var(--slide-font-body);
+  --slide-font-mono: var(--ff-jbmono), ui-monospace, monospace;
+}
+
+/* ---------- 2. TOKENY UCZELNI ---------- */
+
+/* Uniwersytet WSB Merito — niebieski brandowy + łososiowy akcent */
+[data-uni="wsb"] {
+  --uni-brand: #006efa;
+  --uni-accent: #f1a899;
+  --uni-accent-ink: #b4543f;
+  --uni-bg: #ffffff;
+  --uni-fg: #10151c;
+  --uni-muted: #58616f;
+  --uni-surface: #f3f6fb;
+  --uni-rule: #dde3ec;
+  --uni-code-bg: #0c1622;
+  --uni-code-fg: #e8eef7;
+  --uni-name: "Uniwersytet WSB Merito";
+  --slide-font-display: var(--ff-figtree), var(--slide-font-body);
+}
+
+/* Uniwersytet DSW Ideis — amarant + piaskowy akcent */
+[data-uni="dsw"] {
+  --uni-brand: #e83962;
+  --uni-accent: #f2c589;
+  --uni-accent-ink: #9a6a1f;
+  --uni-bg: #ffffff;
+  --uni-fg: #181315;
+  --uni-muted: #635a60;
+  --uni-surface: #fbf4f6;
+  --uni-rule: #eadfe3;
+  --uni-code-bg: #181117;
+  --uni-code-fg: #f4eaee;
+  --uni-name: "Uniwersytet DSW Ideis";
+  --slide-font-display: var(--ff-figtree), var(--slide-font-body);
+}
+
+/* Politechnika Wrocławska — Pantone 484 + Pantone 156 (piaskowy) */
+[data-uni="pwr"] {
+  --uni-brand: #9a342d;
+  --uni-accent: #f1d1a2;
+  --uni-accent-ink: #8a6521;
+  --uni-bg: #ffffff;
+  --uni-fg: #15100f;
+  --uni-muted: #5f5450;
+  --uni-surface: #faf5ef;
+  --uni-rule: #e8ded2;
+  --uni-code-bg: #16100f;
+  --uni-code-fg: #f3ece5;
+  --uni-name: "Politechnika Wrocławska";
+  --slide-font-display: var(--ff-lato), var(--slide-font-body);
+}
+
+/* Tryb ciemny — nadpisuje tylko tło i warstwy tekstu */
+[data-theme="dark"] {
+  --uni-bg: #0f1215;
+  --uni-fg: #f4f6f8;
+  --uni-muted: #a3adb8;
+  --uni-surface: #191d22;
+  --uni-rule: #2b323a;
+}
+[data-uni="wsb"][data-theme="dark"] { --uni-brand: #5aa4ff; --uni-accent-ink: #f1a899; }
+[data-uni="dsw"][data-theme="dark"] { --uni-brand: #ff6d90; --uni-accent-ink: #f2c589; }
+[data-uni="pwr"][data-theme="dark"] { --uni-brand: #e0705f; --uni-accent-ink: #f1d1a2; }
+
+/* ---------- 3. SLAJD: rama wspólna dla wszystkich layoutów ---------- */
+.uni-slide {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  background: var(--uni-bg);
+  color: var(--uni-fg);
+  font-family: var(--slide-font-body);
+  font-size: var(--type-body);
+  line-height: 1.34;
+  text-wrap: pretty;
+  overflow: hidden;
+}
+.uni-slide * { box-sizing: border-box; }
+
+/* pasek akcentu przy górnej krawędzi — stały element tożsamości */
+.uni-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: var(--bar);
+  background: var(--uni-brand);
+}
+.uni-slide--plain::before { display: none; }
+
+.uni-slide__head { margin-bottom: var(--gap-title); }
+.uni-slide h2 {
+  margin: 0;
+  font-family: var(--slide-font-display);
+  font-size: var(--type-title);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+.uni-slide__kicker {
+  display: block;
+  margin-bottom: 18px;
+  font-size: var(--type-small);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--uni-brand);
+}
+.uni-slide__lead {
+  margin: 28px 0 0;
+  max-width: 24ch;
+  font-size: var(--type-subtitle);
+  line-height: 1.24;
+  color: var(--uni-muted);
+}
+.uni-slide__body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.uni-slide p { margin: 0 0 var(--gap-item); max-width: 44ch; }
+.uni-slide p:last-child { margin-bottom: 0; }
+
+/* ---------- 4. STOPKA + PASEK POSTĘPU ---------- */
+.uni-footer {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: var(--gap-title);
+  padding-top: 22px;
+  border-top: var(--rule) solid var(--uni-rule);
+  font-size: var(--type-micro);
+  color: var(--uni-muted);
+}
+.uni-footer__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uni-footer__page { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--uni-fg); }
+.uni-footer__page b { color: var(--uni-brand); }
+
+/* miejsce na logo w wersji na jasne tło */
+.uni-logo {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 18px;
+  border: 1px dashed var(--uni-rule);
+  border-radius: var(--radius);
+  font-family: var(--slide-font-display);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--uni-brand);
+  white-space: nowrap;
+}
+/* placeholder znika sam, gdy wstawisz <img> */
+.uni-logo:empty::before { content: var(--uni-name); }
+.uni-logo:not(:empty) { border: 0; padding: 0; }
+.uni-logo img { display: block; height: 100%; width: auto; }
+.uni-logo--lg { height: 92px; font-size: var(--type-small); }
+
+/* pasek postępu sekcji */
+.uni-progress { display: flex; gap: 6px; width: 260px; }
+.uni-progress span { flex: 1; height: 8px; border-radius: 99px; background: var(--uni-rule); }
+.uni-progress span[data-done] { background: var(--uni-accent); }
+.uni-progress span[data-current] { background: var(--uni-brand); }
+
+/* ---------- 5. LAYOUT 1 — TitleSlide ---------- */
+.uni-title { justify-content: flex-end; }
+.uni-title h1 {
+  margin: 0;
+  max-width: 30ch;
+  font-family: var(--slide-font-display);
+  font-size: var(--type-hero);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+.uni-title__rule { width: 300px; height: var(--bar); margin: 0 0 48px; background: var(--uni-brand); }
+.uni-title__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin-top: 44px;
+  font-size: var(--type-subtitle);
+  color: var(--uni-muted);
+}
+.uni-title__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; flex: 1; }
+
+/* ---------- 6. LAYOUT 2 — Section ---------- */
+.uni-section { justify-content: center; }
+.uni-section__num {
+  font-family: var(--slide-font-display);
+  font-size: var(--type-sectionnum);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: var(--uni-brand);
+}
+.uni-section h2 { margin-top: 28px; max-width: 26ch; font-size: var(--type-hero); }
+.uni-section__note { margin-top: 32px; font-size: var(--type-subtitle); color: var(--uni-muted); }
+.uni-section .uni-footer { margin-top: auto; }
+
+/* ---------- 7. LAYOUT 3 — treść: listy i akapity ---------- */
+.uni-list { margin: 0; padding: 0; list-style: none; }
+.uni-list > li {
+  position: relative;
+  margin-bottom: var(--gap-item);
+  padding-left: 46px;
+  max-width: 46ch;
+}
+.uni-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.44em;
+  width: 18px;
+  height: 18px;
+  border-radius: 99px;
+  background: var(--uni-brand);
+}
+.uni-list ul { margin: var(--gap-item) 0 0; padding: 0; list-style: none; }
+.uni-list ul > li {
+  position: relative;
+  margin-bottom: 14px;
+  padding-left: 34px;
+  font-size: var(--type-small);
+  color: var(--uni-muted);
+}
+.uni-list ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.58em;
+  width: 16px;
+  height: var(--rule);
+  background: var(--uni-accent-ink);
+}
+.uni-list--num { counter-reset: uni 0; }
+.uni-list--num > li { counter-increment: uni; padding-left: 78px; }
+.uni-list--num > li::before {
+  content: counter(uni, decimal-leading-zero);
+  top: -0.06em;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  font-family: var(--slide-font-display);
+  font-size: var(--type-body);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--uni-brand);
+}
+
+/* ---------- 8. LAYOUT 4 — TwoCol ---------- */
+.uni-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-col); align-items: start; }
+.uni-cols--wide { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.uni-col__label {
+  display: block;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: var(--bar) solid var(--uni-brand);
+  font-family: var(--slide-font-display);
+  font-size: var(--type-subtitle);
+  font-weight: 700;
+}
+.uni-col--alt .uni-col__label { border-bottom-color: var(--uni-accent); }
+.uni-panel { padding: 40px; border-radius: var(--radius); background: var(--uni-surface); }
+
+/* ---------- 9. LAYOUT 5 — kod ---------- */
+.uni-code {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 44px 48px;
+  border-radius: var(--radius);
+  background: var(--uni-code-bg);
+  color: var(--uni-code-fg);
+  font-family: var(--slide-font-mono);
+  font-size: var(--type-code);
+  line-height: 1.46;
+  overflow: hidden;
+  tab-size: 2;
+}
+.uni-code .k { color: var(--uni-accent); }
+.uni-code .s { color: #8fd3a8; }
+.uni-code .n { color: #9dc7ff; }
+.uni-code .c { color: #8d949e; font-style: italic; }
+.uni-code .p { color: #c8ced6; }
+.uni-code--dense { padding: 32px 40px; font-size: var(--type-small); line-height: 1.4; }
+.uni-slide .uni-code__caption { flex: 0 0 auto; max-width: 68ch; margin: 28px 0 0; font-size: var(--type-small); color: var(--uni-muted); }
+
+/* ---------- 10. LAYOUT 6 — tabela ---------- */
+.uni-table { width: 100%; border-collapse: collapse; font-size: var(--type-small); }
+.uni-table th,
+.uni-table td { padding: 22px 24px; text-align: left; vertical-align: top; }
+.uni-table thead th {
+  font-family: var(--slide-font-display);
+  font-weight: 700;
+  color: var(--uni-bg);
+  background: var(--uni-brand);
+}
+.uni-table tbody tr { border-bottom: var(--rule) solid var(--uni-rule); }
+.uni-table tbody tr:nth-child(even) { background: var(--uni-surface); }
+.uni-table td:first-child { font-weight: 600; color: var(--uni-fg); }
+.uni-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- 11. LAYOUT 7 — cytat ---------- */
+.uni-quote { justify-content: center; }
+.uni-quote blockquote {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--slide-font-display);
+  font-size: var(--type-quote);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+}
+.uni-quote__mark { font-size: var(--type-sectionnum); line-height: 0.6; color: var(--uni-accent); }
+.uni-quote figcaption { margin-top: 40px; font-size: var(--type-small); color: var(--uni-muted); }
+.uni-quote figcaption b { display: block; font-size: var(--type-body); color: var(--uni-fg); }
+
+/* ---------- 12. LAYOUT 8 — FullImage ---------- */
+.uni-slide--image { padding: 0; }
+.uni-slide--image .uni-footer {
+  margin: 0;
+  padding: 22px var(--pad-x) 28px;
+  border-top: 0;
+  background: var(--uni-bg);
+}
+.uni-image { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--uni-surface); }
+.uni-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.uni-image--fit { background: var(--uni-surface); }
+.uni-image--fit img { object-fit: contain; }
+.uni-image__caption {
+  position: absolute;
+  left: var(--pad-x);
+  bottom: 44px;
+  max-width: 40ch;
+  padding: 20px 28px;
+  background: var(--uni-bg);
+  color: var(--uni-fg);
+  font-size: var(--type-small);
+  border-left: var(--bar) solid var(--uni-brand);
+}
+.uni-image__slot {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background-image: repeating-linear-gradient(135deg, var(--uni-rule) 0 2px, transparent 2px 14px);
+  font-family: var(--slide-font-mono);
+  font-size: var(--type-small);
+  color: var(--uni-muted);
+}
+
+/* ---------- 13. LAYOUT 9 — Agenda / podsumowanie ---------- */
+.uni-agenda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap-col); align-content: start; }
+.uni-agenda__item { display: flex; gap: 28px; align-items: baseline; padding-bottom: 26px; border-bottom: var(--rule) solid var(--uni-rule); }
+.uni-agenda__num { font-family: var(--slide-font-display); font-size: var(--type-subtitle); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--uni-brand); }
+.uni-agenda__text { flex: 1; }
+.uni-agenda__note { display: block; margin-top: 8px; font-size: var(--type-small); color: var(--uni-muted); }
+
+/* ---------- 14. LAYOUT 10 — duża liczba ---------- */
+.uni-stat { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--gap-col); align-items: center; }
+.uni-stat__value {
+  font-family: var(--slide-font-display);
+  font-size: var(--type-stat);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  color: var(--uni-brand);
+}
+.uni-stat__unit { font-size: 0.34em; letter-spacing: -0.01em; }
+.uni-stat__desc { font-size: var(--type-subtitle); line-height: 1.24; }
+.uni-stat__source { margin-top: 28px; font-size: var(--type-small); color: var(--uni-muted); }
+
+/* ---------- 15. WARIANTY POMOCNICZE ---------- */
+.uni-mark { background: var(--uni-accent); padding: 0 0.12em; }
+[data-theme="dark"] .uni-mark { color: #10151c; }
+.uni-badge {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: var(--uni-surface);
+  border: var(--rule) solid var(--uni-rule);
+  font-size: var(--type-small);
+  font-weight: 600;
+  color: var(--uni-brand);
+}
+.uni-ask h2 { max-width: 30ch; font-size: var(--type-hero); }
+.uni-ask { justify-content: center; }
+.uni-task__steps { margin-top: 12px; }
+.uni-contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-col); align-items: start; }
+.uni-contact dt { font-size: var(--type-small); letter-spacing: 0.1em; text-transform: uppercase; color: var(--uni-muted); }
+.uni-contact dd { margin: 10px 0 34px; font-size: var(--type-subtitle); }

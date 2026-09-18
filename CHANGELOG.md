@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.2.0] - 2026-09-18
+
+### Added
+- Wygląd slajdów z projektu Claude Design: tokeny i kroje per uczelnia (WSB niebieski/Figtree, DSW amarant/Figtree, PWr ceglany/Lato), scena 1920×1080, tryb ciemny (klawisz D, `?theme=dark`).
+- Nowe layouty: Head z kickerem, Agenda, Stat (duża liczba), Ask (pytanie do sali), Contact, Panel, Caption, Mark, Badge; stopka z paskiem postępu sekcji.
+- Automatyczne klasy projektu dla list, tabel (kolumny liczbowe) i kodu z kolorowaniem składni.
+- Automatyczne dopasowanie za wysokiej treści slajdu (min. 70%).
+- Wzorcowy wykład „Analityka internetowa” (14 slajdów).
+
+### Changed
+- Kolory znaczków uczelni w panelu zgodne z nowymi tokenami.
+
 ## [0.1.1] - 2026-09-18
 
 ### Fixed

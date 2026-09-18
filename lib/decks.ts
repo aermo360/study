@@ -10,6 +10,8 @@ export type DeckMeta = {
   title: string;
   course?: string;
   description?: string;
+  /** Tekst w stopce slajdów (domyślnie tytuł). */
+  footer?: string;
   /** "draft" dla szkiców z importu, które nie przeszły jeszcze redakcji. */
   status?: string;
 };
@@ -50,6 +52,7 @@ export async function getDeck(slug: string): Promise<Deck | null> {
     course: typeof data.course === "string" ? data.course : undefined,
     description: typeof data.description === "string" ? data.description : undefined,
     status: typeof data.status === "string" ? data.status : undefined,
+    footer: typeof data.footer === "string" ? data.footer : undefined,
     slides: splitSlides(content),
   };
 }

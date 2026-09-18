@@ -24,7 +24,7 @@ export function niceMax(value: number): number {
 
 /**
  * Słupki miesięczne: zarobione (pełne) + w planie (kreskowane), jedna oś.
- * Kolory uczelni celowo pominięte (WSB i PWr to zbliżone czerwienie) — podział w tabeli.
+ * Jedna seria w kolorze akcentu panelu; podział na uczelnie jest w tabeli pod wykresem.
  */
 export function EarningsChart({ points }: { points: MonthPoint[] }) {
   const max = niceMax(Math.max(...points.map((p) => p.done + p.planned)));
