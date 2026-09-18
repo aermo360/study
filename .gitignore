@@ -44,3 +44,7 @@ next-env.d.ts
 .pgdata
 scripts/.venv
 __pycache__/
+
+# Dane prywatne (plany zajęć itp.) — nie commitować
+*.csv
+!**/fixtures/*.csv
