@@ -1,0 +1,48 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { hashPassword, verifyPassword } from "./password";
+import { takeAttempt } from "./rate-limit";
+import { SESSION_TTL_MS, createSessionToken, verifySessionToken } from "./session";
+
+beforeAll(() => {
+  process.env.SESSION_SECRET = "x".repeat(32);
+});
+
+describe("password", () => {
+  it("verifies the right password and rejects others", async () => {
+    const stored = await hashPassword("poprawne-haslo-123");
+    expect(stored).not.toContain("$");
+    expect(await verifyPassword("poprawne-haslo-123", stored)).toBe(true);
+    expect(await verifyPassword("zle-haslo", stored)).toBe(false);
+  });
+  it("rejects when no hash is configured", async () => {
+    expect(await verifyPassword("cokolwiek", undefined)).toBe(false);
+    expect(await verifyPassword("cokolwiek", "garbage")).toBe(false);
+  });
+});
+
+describe("session token", () => {
+  it("accepts a fresh token and rejects expired or tampered ones", async () => {
+    const now = Date.now();
+    const token = await createSessionToken(now);
+    expect(await verifySessionToken(token, now)).toBe(true);
+    expect(await verifySessionToken(token, now + SESSION_TTL_MS + 1)).toBe(false);
+    const [exp, sig] = token.split(".");
+    expect(await verifySessionToken(`${Number(exp) + 1000}.${sig}`, now)).toBe(false);
+    expect(await verifySessionToken(undefined, now)).toBe(false);
+  });
+  it("rejects tokens signed with another secret", async () => {
+    const token = await createSessionToken();
+    process.env.SESSION_SECRET = "y".repeat(32);
+    expect(await verifySessionToken(token)).toBe(false);
+    process.env.SESSION_SECRET = "x".repeat(32);
+  });
+});
+
+describe("rate limit", () => {
+  it("blocks after the limit within the window and resets after it", () => {
+    const t = 1_000_000;
+    for (let i = 0; i < 5; i++) expect(takeAttempt("k", 5, 1000, t)).toBe(true);
+    expect(takeAttempt("k", 5, 1000, t + 10)).toBe(false);
+    expect(takeAttempt("k", 5, 1000, t + 1000)).toBe(true);
+  });
+});

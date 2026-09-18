@@ -1,0 +1,111 @@
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Progress } from "@/components/panel/Progress";
+import { Empty, Field, PageTitle, UniBadge, btnCls } from "@/components/panel/ui";
+import { listCourses, listGroupsOverview, listUniversities } from "@/lib/data";
+import { formatWarsawTime, relativeDayLabel } from "@/lib/time";
+import { createGroup } from "../actions";
+
+export const metadata = { title: "Grupy · Study" };
+
+export default async function GroupsPage() {
+  const now = new Date();
+  const [rows, allCourses, unis] = await Promise.all([listGroupsOverview(now), listCourses(), listUniversities()]);
+
+  return (
+    <>
+      <PageTitle eyebrow="Semestr" sub={`${rows.length} aktywnych grup`}>
+        Grupy
+      </PageTitle>
+
+      {rows.length === 0 ? (
+        <Empty>Nie masz jeszcze grup. Dodaj pierwszą poniżej.</Empty>
+      ) : (
+        <div className="mb-8 grid gap-4 sm:grid-cols-2">
+          {rows.map(({ group, courseName, topicsDone, topicsTotal, doneHours, nextSession }, i) => (
+            <Link
+              key={group.id}
+              href={`/panel/groups/${group.id}`}
+              data-uni={group.universityCode}
+              className="card rise group relative block overflow-hidden p-5 transition-transform hover:-translate-y-0.5"
+              style={{ "--i": i + 1 } as CSSProperties}
+            >
+              <div aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: "var(--uni-brand)" }} />
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <UniBadge code={group.universityCode} size="md" />
+                <span className="text-xs text-muted">
+                  {group.semester} · {group.mode}
+                </span>
+              </div>
+              <div className="font-display text-2xl group-hover:text-accent">{group.name}</div>
+              <div className="mb-4 text-sm text-ink-2">{courseName}</div>
+              <Progress done={topicsDone} total={topicsTotal} uni={group.universityCode} />
+              <div className="mt-3 flex justify-between text-xs text-muted">
+                <span>
+                  {nextSession
+                    ? `Następne: ${relativeDayLabel(nextSession.startsAt, now)}, ${formatWarsawTime(nextSession.startsAt)}`
+                    : "Brak zaplanowanych zajęć"}
+                </span>
+                <span className="num">{doneHours} h</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+
+      <details className="card rise p-5 sm:p-6" style={{ "--i": rows.length + 1 } as CSSProperties}>
+        <summary className="cursor-pointer font-display text-xl marker:text-muted">Nowa grupa</summary>
+        {allCourses.length === 0 ? (
+          <p className="mt-4 text-sm text-muted">
+            Najpierw dodaj przedmiot w zakładce{" "}
+            <Link href="/panel/courses" className="link">
+              Przedmioty
+            </Link>
+            .
+          </p>
+        ) : (
+          <form action={createGroup} className="mt-5 grid gap-4 sm:grid-cols-2">
+            <Field label="Nazwa grupy">
+              <input name="name" placeholder="np. NZ-MRK-2" className="input" required />
+            </Field>
+            <Field label="Uczelnia">
+              <select name="universityCode" className="input">
+                {unis.map((u) => (
+                  <option key={u.code} value={u.code}>
+                    {u.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Przedmiot">
+              <select name="courseId" className="input">
+                {allCourses.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <div className="grid grid-cols-2 gap-4">
+              <Field label="Semestr">
+                <input name="semester" placeholder="2026/27 Z" className="input" required />
+              </Field>
+              <Field label="Tryb">
+                <select name="mode" className="input">
+                  <option value="stacjonarne">stacjonarne</option>
+                  <option value="niestacjonarne">niestacjonarne</option>
+                  <option value="online">online</option>
+                </select>
+              </Field>
+            </div>
+            <div className="sm:col-span-2">
+              <button type="submit" className={btnCls}>
+                Utwórz grupę
+              </button>
+            </div>
+          </form>
+        )}
+      </details>
+    </>
+  );
+}

@@ -1,0 +1,24 @@
+# Wieloetapowy build Study (Next.js standalone).
+FROM node:24-bookworm-slim AS base
+WORKDIR /app
+
+FROM base AS build
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM base AS runtime
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
+# Prezentacje czytane z dysku w runtime (lib/decks.ts).
+COPY --from=build /app/content ./content
+# Migracje uruchamiane przy starcie (instrumentation.ts, RUN_MIGRATIONS=true).
+COPY --from=build /app/migrations ./migrations
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]

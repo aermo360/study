@@ -1,0 +1,51 @@
+# Study
+
+Prezentacje w trzech skórkach uczelni (WSB / DSW / PWr) + panel grup i zarobków.
+
+```bash
+npm install
+npm run db:start     # lokalny Postgres 16 (Homebrew) w .pgdata, port 54329
+npm run db:migrate   # migracje (migrations/)
+npm run db:seed      # dane demo (tylko lokalna baza)
+npm run dev          # http://localhost:3000
+npm run check        # lint + typecheck + testy
+```
+
+Pierwsze uruchomienie lokalnej bazy: `LC_ALL=C initdb -D .pgdata -U study --auth=trust -E UTF8 --locale=C`, potem
+`npm run db:start` i `createdb -h 127.0.0.1 -p 54329 -U study study`. `.env.local` wg `.env.example`.
+
+Nowa migracja: zmień `db/schema.ts`, potem `npm run db:generate`. Nie edytuj migracji już zastosowanych.
+
+## Import starych prezentacji
+
+```bash
+npm run import:setup                          # raz: venv z python-pptx i PyMuPDF
+npm run import:pptx -- ~/Downloads/wyklad.pptx
+npm run import:pdf -- ~/Downloads/wyklad.pdf --slug analityka-3
+```
+
+Powstaje szkic `content/decks/<slug>.mdx` (status: draft) i obrazy w `public/decks/<slug>/`. Szkic trzeba
+zredagować: dobrać layouty, poprawić podział na slajdy, usunąć `status: draft`.
+
+Prezentacja: `/s/<slug>?uni=wsb|dsw|pwr`. Klawisze: ←/→ nawigacja, T skórka, P notatki prelegenta, F pełny ekran. Ctrl/Cmd+P eksportuje PDF (1 slajd = 1 strona).
+
+Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (patrz `demo.mdx`).
+
+## Wdrożenie (Hetzner 157.180.18.130)
+
+Aplikacja: `/opt/study` (docker compose), kontener `study-app` na `127.0.0.1:4370`, przed nim nginx
+(`/etc/nginx/sites-available/study.growthhacking.pl`) + certbot. `.env` istnieje tylko na serwerze.
+
+```bash
+rsync -az --exclude='.git' --exclude='node_modules' --exclude='.next' --exclude='.env*' --exclude='.claude' ./ root@157.180.18.130:/opt/study/
+```
+
+```bash
+ssh root@157.180.18.130 'cd /opt/study && docker compose up -d --build'
+```
+
+Backup: codziennie 03:17 (`/etc/cron.d/study-backup` → `deploy/backup.sh`), pliki w `/root/backups/study/`, rotacja 14 dni.
+Migracje uruchamiają się same przy starcie kontenera (`RUN_MIGRATIONS=true`).
+
+Zmiana hasła: `npm run hash-password`, podmień `ADMIN_PASSWORD_HASH` w `/opt/study/.env`, potem `docker compose up -d`.
+Sieć compose ma jawną podsieć `172.31.250.0/24`, bo domyślne pule Dockera na serwerze są wyczerpane.

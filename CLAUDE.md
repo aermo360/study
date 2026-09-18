@@ -1,0 +1,12 @@
+@AGENTS.md
+
+# Study: slajdy + panel wykładowcy
+
+Plan: `/Users/arek/.claude/plans/jestem-wyk-adowc-chcia-bym-zbudowa-kind-milner.md`.
+Reguły z `../CLAUDE.md` (projekt agro/WF-MAG) tu NIE obowiązują.
+
+- Prezentacje: `content/decks/<slug>.mdx`, slajdy oddzielone linią `---`. Layouty w `components/slides/layouts.tsx`.
+- Kolory tylko przez tokeny `--uni-*` z `app/themes.css`. Nigdy nie wpisuj kolorów na sztywno w slajdach.
+- Logika domenowa (zarobki, następny temat) w `lib/teaching.ts`: czyste funkcje z testami. Czas w UTC.
+- Przed zakończeniem zadania: `npm run check`.
+- Hosting: własny Hetzner 157.180.18.130, `/opt/study` (docker compose: app + postgres), nginx + certbot. Żadnych Vercel/Supabase. Na serwerze nie ruszamy innych aplikacji i niczego nie usuwamy.

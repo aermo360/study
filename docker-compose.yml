@@ -1,0 +1,46 @@
+# Produkcja: /opt/study na Hetznerze. nginx (host) → 127.0.0.1:4370.
+services:
+  db:
+    image: postgres:16
+    container_name: study-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: study
+      POSTGRES_USER: study
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD missing in .env}
+    volumes:
+      - study_pgdata:/var/lib/postgresql/data
+    networks:
+      - study
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U study -d study"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    image: study-app
+    container_name: study-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://study:${POSTGRES_PASSWORD}@db:5432/study
+      RUN_MIGRATIONS: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4370:3000"
+    networks:
+      - study
+
+volumes:
+  study_pgdata:
+
+networks:
+  study:
+    # Jawna podsieć: domyślne pule Dockera na serwerze są wyczerpane.
+    ipam:
+      config:
+        - subnet: 172.31.250.0/24

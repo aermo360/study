@@ -1,0 +1,55 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import matter from "gray-matter";
+
+const DECKS_DIR = path.join(process.cwd(), "content", "decks");
+const SLUG_RE = /^[a-z0-9-]+$/;
+
+export type DeckMeta = {
+  slug: string;
+  title: string;
+  course?: string;
+  description?: string;
+  /** "draft" dla szkiców z importu, które nie przeszły jeszcze redakcji. */
+  status?: string;
+};
+
+export type Deck = DeckMeta & { slides: string[] };
+
+/** Slides are separated by a line containing only `---`. */
+export function splitSlides(body: string): string[] {
+  return body
+    .split(/^\s*---\s*$/m)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+export async function listDecks(): Promise<DeckMeta[]> {
+  const files = await fs.readdir(DECKS_DIR).catch(() => []);
+  const decks = await Promise.all(
+    files.filter((f) => f.endsWith(".mdx")).map((f) => getDeck(f.replace(/\.mdx$/, ""))),
+  );
+  return decks
+    .filter((d): d is Deck => d !== null)
+    .map(({ slug, title, course, description, status }) => ({ slug, title, course, description, status }))
+    .sort((a, b) => a.title.localeCompare(b.title, "pl"));
+}
+
+export async function getDeck(slug: string): Promise<Deck | null> {
+  if (!SLUG_RE.test(slug)) return null;
+  let raw: string;
+  try {
+    raw = await fs.readFile(path.join(DECKS_DIR, `${slug}.mdx`), "utf8");
+  } catch {
+    return null;
+  }
+  const { data, content } = matter(raw);
+  return {
+    slug,
+    title: typeof data.title === "string" ? data.title : slug,
+    course: typeof data.course === "string" ? data.course : undefined,
+    description: typeof data.description === "string" ? data.description : undefined,
+    status: typeof data.status === "string" ? data.status : undefined,
+    slides: splitSlides(content),
+  };
+}

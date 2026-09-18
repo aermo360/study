@@ -1,0 +1,2 @@
+# Backup bazy Study, codziennie 03:17 czasu serwera.
+17 3 * * * root /opt/study/deploy/backup.sh >> /var/log/study-backup.log 2>&1
