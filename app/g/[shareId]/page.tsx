@@ -35,7 +35,7 @@ export default async function GroupPublicPage({ params }: { params: Promise<{ sh
       </header>
       <main className="mx-auto max-w-3xl px-4 py-10">
         <h2 className="eyebrow mb-4">Program zajęć</h2>
-        <ol className="space-y-2">
+        <ol className="space-y-3">
           {topics.map((t, i) => {
             const isNext = next?.id === String(t.id);
             return (

@@ -41,7 +41,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
               </button>
             </form>
           </div>
-          <nav className="flex gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none]">
+          <nav className="flex gap-1 overflow-x-auto py-2 pr-10 pl-3 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none]">
             <NavLinks variant="top" />
           </nav>
         </header>

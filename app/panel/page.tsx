@@ -54,7 +54,7 @@ function NextUp({ row, now }: { row: Row; now: Date }) {
           </div>
         </div>
       </div>
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
         {deck ? (
           <Link href={deck} target="_blank" className="btn btn-accent">
             Otwórz prezentację
@@ -104,7 +104,7 @@ function AgendaRow({ row, actions }: { row: Row; actions?: boolean }) {
       {actions && (
         <span className="flex gap-1.5">
           <form action={setSessionStatus.bind(null, session.id, "done")}>
-            <button type="submit" className="btn btn-dark btn-sm">
+            <button type="submit" className="btn btn-secondary btn-sm">
               Odbyły się
             </button>
           </form>

@@ -185,11 +185,11 @@ body {
   .btn-accent:hover {
     background: color-mix(in srgb, var(--accent) 88%, black);
   }
-  .btn-dark {
+  .btn-secondary {
     background: var(--paper-3);
     color: var(--ink);
   }
-  .btn-dark:hover {
+  .btn-secondary:hover {
     background: var(--line-strong);
   }
   .btn-ghost {
@@ -202,9 +202,51 @@ body {
     color: var(--ink);
   }
   .btn-sm {
-    padding: 0.3rem 0.6rem;
+    padding: 0.35rem 0.7rem;
     font-size: 0.78rem;
-    border-radius: 7px;
+    border-radius: 8px;
+  }
+  .btn-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    color: var(--muted);
+    transition: background 0.15s, color 0.15s;
+  }
+  .btn-icon:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Rozwijana sekcja z własnym znacznikiem zamiast natywnego trójkąta. */
+  .disclosure > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+  }
+  .disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+  .disclosure > summary::after {
+    content: "+";
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: var(--paper-3);
+    color: var(--ink-2);
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: transform 0.2s;
+  }
+  .disclosure[open] > summary::after {
+    transform: rotate(45deg);
   }
 
   .link {

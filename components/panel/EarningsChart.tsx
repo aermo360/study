@@ -13,11 +13,13 @@ export function axisLabel(grosze: number): string {
   return zl >= 1000 ? `${tysFmt.format(zl / 1000)} tys.` : tysFmt.format(zl);
 }
 
-function niceMax(value: number): number {
+/** Maksimum osi = 4 × „okrągły” krok, żeby wszystkie linie siatki były okrągłymi kwotami. */
+export function niceMax(value: number): number {
   if (value <= 0) return 100_000; // 1000 zł w groszach
-  const pow = 10 ** Math.floor(Math.log10(value));
-  const step = [1, 2, 2.5, 5, 10].find((s) => s * pow >= value / 4)! * pow;
-  return Math.ceil(value / step) * step;
+  const raw = value / 4;
+  const pow = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].find((s) => s * pow >= raw)! * pow;
+  return step * 4;
 }
 
 /**
@@ -38,16 +40,16 @@ export function EarningsChart({ points }: { points: MonthPoint[] }) {
           <span className="inline-block size-3 rounded-sm" style={{ background: HATCH }} /> w planie
         </span>
       </figcaption>
-      <div className="relative pl-14">
+      <div className="relative pl-12 sm:pl-14">
         {/* siatka i oś Y */}
-        <div aria-hidden className="absolute inset-y-0 right-0 left-14 h-48">
+        <div aria-hidden className="absolute inset-y-0 right-0 left-12 h-48 sm:left-14">
           {ticks.map((t) => (
             <div
               key={t}
               className="absolute inset-x-0 border-t border-line"
               style={{ bottom: `${(t / max) * 100}%` }}
             >
-              <span className="num absolute -top-2 -left-14 w-12 text-right text-[0.65rem] text-muted">
+              <span className="num absolute -top-2 -left-12 w-10 text-right text-[0.65rem] text-muted sm:-left-14 sm:w-12">
                 {axisLabel(t)}
               </span>
             </div>
@@ -95,7 +97,8 @@ export function EarningsChart({ points }: { points: MonthPoint[] }) {
         <div className="mt-2 flex gap-1 sm:gap-2">
           {points.map((p) => (
             <div key={p.month} className="flex-1 text-center text-[0.65rem] text-muted uppercase">
-              {p.label.slice(0, 3)}
+              <span className="sm:hidden">{p.label[0]}</span>
+              <span className="hidden sm:inline">{p.label.slice(0, 3)}</span>
             </div>
           ))}
         </div>

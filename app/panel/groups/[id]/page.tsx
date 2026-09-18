@@ -57,7 +57,7 @@ function SessionItem({ s, topics, topicById }: { s: SessionRow; topics: TopicRow
               <option value="cancelled">odwołane</option>
             </select>
           </Field>
-          <Field label="Temat" className="sm:col-span-3">
+          <Field label="Temat" className="sm:col-span-6">
             <select name="topicId" defaultValue={s.topicId ?? ""} className="input">
               <option value="">— temat nieprzypisany —</option>
               {topics.map((t) => (
@@ -67,11 +67,11 @@ function SessionItem({ s, topics, topicById }: { s: SessionRow; topics: TopicRow
               ))}
             </select>
           </Field>
-          <Field label="Notatki" className="sm:col-span-3">
-            <input name="notes" defaultValue={s.notes ?? ""} placeholder="np. dokończyć ćwiczenie 3" className="input" />
+          <Field label="Notatki" className="sm:col-span-6">
+            <textarea name="notes" rows={2} defaultValue={s.notes ?? ""} placeholder="np. dokończyć ćwiczenie 3" className="input" />
           </Field>
           <div className="sm:col-span-6">
-            <button type="submit" className="btn btn-dark btn-sm">
+            <button type="submit" className="btn btn-secondary btn-sm">
               Zapisz zmiany
             </button>
           </div>
@@ -186,65 +186,67 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
         </div>
 
         <aside className="order-1 grid items-start gap-x-6 md:grid-cols-2 xl:order-2 xl:block">
-          <section className="card rise relative mb-6 overflow-hidden p-5" style={{ "--i": 1 } as CSSProperties}>
-            <div aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: "var(--uni-brand)" }} />
-            <div className="eyebrow mb-2">Następny temat</div>
-            {next ? (
-              <>
-                <div className="font-display text-xl leading-snug">{next.title}</div>
-                {deckHref(nextRow?.deckSlug ?? null) ? (
-                  <Link href={deckHref(nextRow?.deckSlug ?? null)!} target="_blank" className="btn btn-accent mt-4 w-full">
-                    Otwórz prezentację ↗
-                  </Link>
-                ) : (
-                  <p className="mt-2 text-xs text-muted">
-                    Bez prezentacji.{" "}
-                    <Link href={`/panel/courses/${course.id}`} className="link">
-                      Przypnij w programie
+          <div>
+            <section className="card rise relative mb-6 overflow-hidden p-5" style={{ "--i": 1 } as CSSProperties}>
+              <div aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: "var(--uni-brand)" }} />
+              <div className="eyebrow mb-2">Następny temat</div>
+              {next ? (
+                <>
+                  <div className="font-display text-xl leading-snug">{next.title}</div>
+                  {deckHref(nextRow?.deckSlug ?? null) ? (
+                    <Link href={deckHref(nextRow?.deckSlug ?? null)!} target="_blank" className="btn btn-accent mt-4 w-full">
+                      Otwórz prezentację ↗
                     </Link>
-                  </p>
-                )}
-              </>
-            ) : (
-              <p className="text-sm text-muted">{topics.length ? "Program zrealizowany 🎉" : "Przedmiot nie ma programu."}</p>
-            )}
-          </section>
-
-          <Card i={2} title="Program">
-            <Progress done={topics.filter((t) => doneTopicIds.has(t.id)).length} total={topics.length} uni={group.universityCode} />
-            <ol className="mt-4 space-y-2 text-sm">
-              {topics.map((t) => {
-                const done = doneTopicIds.has(t.id);
-                const planned = !done && plannedTopicIds.has(t.id);
-                const href = deckHref(t.deckSlug);
-                return (
-                  <li key={t.id} className="flex items-start gap-2">
-                    <span
-                      aria-hidden
-                      className={`mt-1.5 size-2 shrink-0 rounded-full ${done ? "" : planned ? "border border-line-strong" : "bg-paper-3"}`}
-                      style={done ? { background: "var(--uni-brand)" } : undefined}
-                    />
-                    <span className={`flex-1 ${done ? "text-muted line-through decoration-line-strong" : ""}`}>{t.title}</span>
-                    {href && (
-                      <Link href={href} target="_blank" className="link text-xs" title="Prezentacja">
-                        slajdy
+                  ) : (
+                    <p className="mt-2 text-xs text-muted">
+                      Bez prezentacji.{" "}
+                      <Link href={`/panel/courses/${course.id}`} className="link">
+                        Przypnij w programie
                       </Link>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </Card>
-
-          <Card i={3} title="Dla studentów">
-            <p className="mb-3 text-sm text-muted">Program i slajdy w barwach uczelni, bez logowania.</p>
-            <div className="flex flex-wrap gap-2">
-              <CopyLink path={`/g/${group.shareId}`} />
-              <Link href={`/g/${group.shareId}`} target="_blank" className="btn btn-ghost btn-sm">
-                Podgląd ↗
-              </Link>
-            </div>
-          </Card>
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p className="text-sm text-muted">{topics.length ? "Program zrealizowany 🎉" : "Przedmiot nie ma programu."}</p>
+              )}
+            </section>
+            <Card i={3} title="Dla studentów">
+              <p className="mb-3 text-sm text-muted">Program i slajdy w barwach uczelni, bez logowania.</p>
+              <div className="flex flex-wrap gap-2">
+                <CopyLink path={`/g/${group.shareId}`} />
+                <Link href={`/g/${group.shareId}`} target="_blank" className="btn btn-ghost btn-sm">
+                  Podgląd ↗
+                </Link>
+              </div>
+            </Card>
+          </div>
+          <div>
+            <Card i={2} title="Program">
+              <Progress done={topics.filter((t) => doneTopicIds.has(t.id)).length} total={topics.length} uni={group.universityCode} />
+              <ol className="mt-4 space-y-2 text-sm">
+                {topics.map((t) => {
+                  const done = doneTopicIds.has(t.id);
+                  const planned = !done && plannedTopicIds.has(t.id);
+                  const href = deckHref(t.deckSlug);
+                  return (
+                    <li key={t.id} className="flex items-start gap-2">
+                      <span
+                        aria-hidden
+                        className={`mt-1.5 size-2 shrink-0 rounded-full ${done ? "" : planned ? "border border-line-strong" : "bg-paper-3"}`}
+                        style={done ? { background: "var(--uni-brand)" } : undefined}
+                      />
+                      <span className={`flex-1 ${done ? "text-muted line-through decoration-line-strong" : ""}`}>{t.title}</span>
+                      {href && (
+                        <Link href={href} target="_blank" className="link text-xs" title="Prezentacja">
+                          slajdy
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </Card>
+          </div>
         </aside>
       </div>
     </div>

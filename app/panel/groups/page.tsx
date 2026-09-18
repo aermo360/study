@@ -53,8 +53,8 @@ export default async function GroupsPage() {
         </div>
       )}
 
-      <details className="card rise p-5 sm:p-6" style={{ "--i": rows.length + 1 } as CSSProperties}>
-        <summary className="cursor-pointer font-display text-xl marker:text-muted">Nowa grupa</summary>
+      <details className="card rise disclosure p-5 sm:p-6" style={{ "--i": rows.length + 1 } as CSSProperties} open={rows.length === 0}>
+        <summary className="font-display text-xl">Nowa grupa</summary>
         {allCourses.length === 0 ? (
           <p className="mt-4 text-sm text-muted">
             Najpierw dodaj przedmiot w zakładce{" "}

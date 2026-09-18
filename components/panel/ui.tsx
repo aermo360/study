@@ -4,7 +4,7 @@ import { UNIVERSITIES, isUniversityCode } from "@/lib/universities";
 // Klasy bazowe z app/globals.css (@layer components); tu tylko skróty.
 export const inputCls = "input";
 export const btnCls = "btn btn-primary";
-export const btnDarkCls = "btn btn-dark";
+export const btnSecondaryCls = "btn btn-secondary";
 export const btnGhostCls = "btn btn-ghost btn-sm";
 export const linkCls = "link";
 
@@ -118,9 +118,9 @@ export function StatusBadge({ status }: { status: keyof typeof STATUS }) {
 
 export function Stat({ label, value, hint, i = 0 }: { label: string; value: ReactNode; hint?: ReactNode; i?: number }) {
   return (
-    <div className="card rise p-5" style={{ "--i": i } as CSSProperties}>
+    <div className="card rise px-5 py-4 sm:p-5" style={{ "--i": i } as CSSProperties}>
       <div className="eyebrow">{label}</div>
-      <div className="font-display num mt-2 text-3xl">{value}</div>
+      <div className="font-display num mt-1.5 text-2xl sm:mt-2 sm:text-3xl">{value}</div>
       {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}
     </div>
   );

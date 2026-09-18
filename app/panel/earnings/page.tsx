@@ -113,14 +113,14 @@ export default async function EarningsPage({ searchParams }: { searchParams: Pro
           <ul className="divide-y divide-line">
             {activeMonths.map((p) => (
               <li key={p.month} className="py-3">
-                <div className="flex items-baseline justify-between gap-3">
+                <div className="flex items-start justify-between gap-3">
                   <span className="font-display text-lg first-letter:uppercase">{p.label}</span>
-                  <span className="num font-semibold">
-                    {formatPln(p.done)}
-                    {p.planned > 0 && <span className="font-normal text-muted"> + {formatPln(p.planned)} w planie</span>}
+                  <span className="num text-right">
+                    <span className="block font-semibold">{formatPln(p.done)}</span>
+                    {p.planned > 0 && <span className="block text-xs text-muted">+ {formatPln(p.planned)} w planie</span>}
                   </span>
                 </div>
-                <ul className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-2">
+                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-ink-2">
                   {rows
                     .filter((r) => r.month === p.month)
                     .map((r) => (
