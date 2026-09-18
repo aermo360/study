@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, gte, lt, ne } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, lt, ne } from "drizzle-orm";
 import { courses, groups, rates, sessions, topics, universities } from "@/db/schema";
 import { db } from "./db";
 import type { Group, Rate, Session, Topic } from "./teaching";
@@ -153,4 +153,31 @@ export async function listGroupsOverview(now: Date) {
       nextSession: nextSession ?? null,
     };
   });
+}
+
+/** Dane do porównania importowanego planu z bazą (lib/plan-import.ts). */
+export async function planImportContext(universityCode: string, semester: string) {
+  const [allCourses, groupRows] = await Promise.all([
+    db.select({ id: courses.id, name: courses.name }).from(courses).where(eq(courses.isActive, true)),
+    db
+      .select({ group: groups, courseName: courses.name })
+      .from(groups)
+      .innerJoin(courses, eq(courses.id, groups.courseId))
+      .where(and(eq(groups.universityCode, universityCode), eq(groups.semester, semester), eq(groups.isActive, true))),
+  ]);
+  const groupIds = groupRows.map((g) => g.group.id);
+  const groupSessions = groupIds.length
+    ? await db.select().from(sessions).where(inArray(sessions.groupId, groupIds))
+    : [];
+  return {
+    courses: allCourses,
+    groups: groupRows.map(({ group, courseName }) => ({
+      id: group.id,
+      name: group.name,
+      courseName,
+      universityCode: group.universityCode,
+      semester: group.semester,
+    })),
+    sessions: groupSessions,
+  };
 }

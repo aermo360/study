@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.3.0] - 2026-09-18
+
+### Added
+- Import planu zajęć z eksportu „Plan dla prowadzącego” (CSV, format DSW): podgląd zmian, tworzenie przedmiotów, grup (tryb z CwS/CwN) i zajęć, aktualizacja sal i godzin przy ponownym imporcie, lista zajęć usuniętych z planu (bez kasowania). Panel → Grupy → „Importuj plan z uczelni”.
+
 ## [0.2.1] - 2026-09-18
 
 ### Added

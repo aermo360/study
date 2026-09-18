@@ -14,12 +14,26 @@ export default async function GroupsPage() {
 
   return (
     <>
-      <PageTitle eyebrow="Semestr" sub={`${rows.length} aktywnych grup`}>
+      <PageTitle
+        eyebrow="Semestr"
+        sub={`${rows.length} aktywnych grup`}
+        actions={
+          <Link href="/panel/import" className="btn btn-ghost">
+            Importuj plan z uczelni
+          </Link>
+        }
+      >
         Grupy
       </PageTitle>
 
       {rows.length === 0 ? (
-        <Empty>Nie masz jeszcze grup. Dodaj pierwszą poniżej.</Empty>
+        <Empty>
+          Nie masz jeszcze grup.{" "}
+          <Link href="/panel/import" className="link">
+            Zaimportuj plan z uczelni
+          </Link>{" "}
+          albo dodaj grupę poniżej.
+        </Empty>
       ) : (
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
           {rows.map(({ group, courseName, topicsDone, topicsTotal, doneHours, nextSession }, i) => (
