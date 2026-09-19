@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Card, Empty, PageTitle, Stat, UniBadge, UniStripe, formatPln, roomLabel } from "@/components/panel/ui";
@@ -120,6 +121,7 @@ function AgendaRow({ row, actions }: { row: Row; actions?: boolean }) {
 }
 
 export default async function Dashboard() {
+  await connection(); // dane z bazy tylko w czasie żądania, bez prerenderu przy buildzie
   const now = new Date();
   const in14 = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
   const [upcoming, overdue, inputs] = await Promise.all([

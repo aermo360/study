@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import type { CSSProperties } from "react";
 import { Card, Empty, Field, PageTitle, UniBadge, btnCls, formatPln } from "@/components/panel/ui";
 import { listRates, listUniversities } from "@/lib/data";
@@ -6,6 +7,7 @@ import { createRate } from "../actions";
 export const metadata = { title: "Stawki · Study" };
 
 export default async function RatesPage() {
+  await connection(); // dane z bazy tylko w czasie żądania, bez prerenderu przy buildzie
   const [unis, allRates] = await Promise.all([listUniversities(), listRates()]);
   const today = new Date().toISOString().slice(0, 10);
 

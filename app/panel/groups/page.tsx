@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Progress } from "@/components/panel/Progress";
@@ -9,6 +10,7 @@ import { createGroup, restoreGroup } from "../actions";
 export const metadata = { title: "Grupy · Study" };
 
 export default async function GroupsPage() {
+  await connection(); // dane z bazy tylko w czasie żądania, bez prerenderu przy buildzie
   const now = new Date();
   const [rows, allCourses, unis, archived] = await Promise.all([
     listGroupsOverview(now),

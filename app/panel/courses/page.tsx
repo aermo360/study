@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Card, Empty, PageTitle, btnCls } from "@/components/panel/ui";
@@ -7,6 +8,7 @@ import { createCourse, restoreCourse } from "../actions";
 export const metadata = { title: "Przedmioty · Study" };
 
 export default async function CoursesPage() {
+  await connection(); // dane z bazy tylko w czasie żądania, bez prerenderu przy buildzie
   const [allCourses, archived] = await Promise.all([listCourses(), listArchived()]);
   return (
     <>
