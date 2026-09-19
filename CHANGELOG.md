@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.5.0] - 2026-09-19
+
+### Added
+- Prezentacja „E-marketing & automation marketing — ćwiczenia 1” (WSB) przeniesiona z .pptx do nowego formatu: 48 slajdów, 4 sekcje, notatki prelegenta, zoptymalizowane obrazy (3,7 → 2,1 MB). Dane logowania do stron testowych celowo pominięte (prezentacje są publiczne).
+- Logo uczelni (WSB Merito, DSW Ideis, PWr) w stopce i na slajdzie tytułowym, przełączane razem ze skórką; w trybie ciemnym na jasnej podkładce.
+
 ## [0.4.0] - 2026-09-19
 
 Audyt całej aplikacji — szczegóły w `AUDIT.md`.

@@ -1,4 +1,5 @@
 import { Children, isValidElement, cloneElement, type ReactElement, type ReactNode } from "react";
+import { UniLogos } from "./UniLogos";
 
 /**
  * Layouty slajdów używane w MDX. Markup i klasy 1:1 z projektu Claude Design (app/uni-slides.css).
@@ -26,7 +27,7 @@ export function TitleSlide({
   return (
     <>
       <div className="uni-title__top">
-        <span className="uni-logo uni-logo--lg" />
+        <UniLogos large />
         {badge && <span className="uni-badge">{badge}</span>}
       </div>
       <div className="uni-title__rule" />

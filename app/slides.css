@@ -83,6 +83,19 @@
   margin-bottom: 28px;
 }
 
+/* Logo uczelni: widoczne tylko to pasujące do skórki; w trybie ciemnym na jasnej podkładce. */
+.uni-logo img { display: none; }
+[data-uni="wsb"] .uni-logo img[data-for="wsb"],
+[data-uni="dsw"] .uni-logo img[data-for="dsw"],
+[data-uni="pwr"] .uni-logo img[data-for="pwr"] { display: block; }
+[data-theme="dark"] .uni-logo img {
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  background: #fff;
+}
+.deck-reading .uni-logo { padding: 0; }
+
 /* ---- Notatki prelegenta: ukryte, widoczne w trybie prelegenta (P) ---- */
 .slide-notes {
   display: none;

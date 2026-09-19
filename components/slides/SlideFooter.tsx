@@ -1,6 +1,7 @@
 import type { ProgressState } from "@/lib/slide-layout";
+import { UniLogos } from "./UniLogos";
 
-/** Stopka slajdu 1:1 z projektu: logo (placeholder z --uni-name), tytuł, postęp sekcji, numer strony. */
+/** Stopka slajdu 1:1 z projektu: logo uczelni, tytuł, postęp sekcji, numer strony. */
 export function SlideFooter({
   title,
   page,
@@ -12,7 +13,7 @@ export function SlideFooter({
 }) {
   return (
     <div className="uni-footer">
-      <span className="uni-logo" />
+      <UniLogos />
       <span className="uni-footer__title">{title}</span>
       {progress && (
         <span className="uni-progress">

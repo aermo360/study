@@ -48,3 +48,7 @@ __pycache__/
 # Dane prywatne (plany zajęć itp.) — nie commitować
 *.csv
 !**/fixtures/*.csv
+
+# Oryginalne prezentacje (źródła do importu, mogą zawierać dane prywatne)
+Prezki/
+logosy/
