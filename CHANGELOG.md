@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.8.0] - 2026-09-19
+
+### Added
+- „Prezentacja 2” (`/s/prezentacja-2`): narzędzia AI w praktyce — Suno, Nano Banana 2/Pro, Midjourney, Veo 3.1, Gemini Omni, Seedance 2.5 (i koniec Sory), Google Labs (Flow, Pomelli, Stitch, Opal, Mixboard, Gemini Notebook), Project Genie, LM Studio, ComfyUI. Stan narzędzi: wrzesień 2026. Wątek przewodni: kampania jednej marki budowana w parach.
+- Komponenty warsztatowe: `Tools`/`Tool`, `PromptParts`, `Exercise`, `NodeFlow` (z wersją na telefon).
+- Test: każda prezentacja ma tytuł z frontmattera (błąd YAML nie przejdzie po cichu).
+
 ## [0.7.0] - 2026-09-19
 
 ### Added

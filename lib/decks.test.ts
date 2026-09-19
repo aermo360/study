@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { splitSlides } from "./decks";
+import fs from "node:fs";
+import path from "node:path";
+import { getDeck, splitSlides } from "./decks";
 
 describe("splitSlides", () => {
   it("splits on standalone --- lines and drops empty slides", () => {
@@ -13,5 +15,15 @@ describe("splitSlides", () => {
     const slides = splitSlides(src);
     expect(slides).toHaveLength(2);
     expect(slides[0]).toContain("title: x");
+  });
+});
+
+describe("content/decks", () => {
+  // Błąd w frontmatterze (np. niecytowany dwukropek w opisie) po cichu gubi tytuł — wtedy tytułem zostaje slug.
+  const slugs = fs.readdirSync(path.join(process.cwd(), "content/decks")).filter((f) => f.endsWith(".mdx")).map((f) => f.slice(0, -4));
+  it.each(slugs)("%s has a title from frontmatter", async (slug) => {
+    const deck = await getDeck(slug);
+    expect(deck?.title).toBeTruthy();
+    expect(deck?.title).not.toBe(slug);
   });
 });

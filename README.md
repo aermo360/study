@@ -36,10 +36,14 @@ P okno prelegenta (bieżący i następny slajd, notatki, zegar; synchronizuje si
 Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 1920×1080). Layouty MDX
 (`components/slides/layouts.tsx`): `TitleSlide`, `Section`, `Head`, `TwoCol`/`Col`, `Agenda`/`AgendaItem`, `Stat`,
 `Quote`, `Ask`, `FullImage`, `Contact`/`ContactColumn`/`ContactItem`, `Panel`, `Caption`, `Mark`, `Badge`, `Notes`.
+Opowieść i animacje (`story.tsx`): `Timeline`, `Explain`/`Term` (słowniczek), `Tokens`, `Attention`, `NextToken`,
+`EmbeddingBars`, `SentenceTree`, `BiasGrid`/`BiasBars`, `Hallucination` i inne. Warsztaty (`practice.tsx`):
+`Tools`/`Tool` (karty narzędzi), `PromptParts` (anatomia promptu), `Exercise` (ćwiczenie z czasem), `NodeFlow`.
 Zwykłe listy, tabele i bloki kodu z Markdownu dostają style projektu automatycznie (`lib/rehype-uni.ts`).
 Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Przykład: `content/decks/prezentacja-1.mdx`.
 
-Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (wzór: `prezentacja-1.mdx`).
+Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (wzór: `prezentacja-1.mdx`, warsztat: `prezentacja-2.mdx`).
+Wartości z dwukropkiem we frontmatterze (np. `description`) bierz w cudzysłów — test `lib/decks.test.ts` to sprawdza.
 
 ## Wdrożenie (Hetzner 157.180.18.130)
 

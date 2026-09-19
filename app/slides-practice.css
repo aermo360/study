@@ -1,0 +1,138 @@
+/* Komponenty warsztatowe (components/slides/practice.tsx). Scena 1920×1080, tylko tokeny --uni-*.
+   Animacje startują przy pokazaniu slajdu (na telefonie: przy przewinięciu, zob. slides-story.css). */
+
+/* ---- Karty narzędzi ---- */
+.tc-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 24px; margin-top: 8px; }
+.tc-cell { display: flex; animation: st-rise 0.5s ease-out both; animation-delay: calc(0.15s + var(--k) * 0.2s); }
+.tc {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 30px;
+  border-top: 6px solid var(--uni-brand);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--uni-surface);
+}
+.tc__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+.tc__name { font-family: var(--slide-font-display); font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+.tc__tag {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--uni-accent) 45%, var(--uni-bg));
+  color: var(--uni-fg);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tc__by { font-size: var(--type-micro); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--uni-muted); }
+.tc__body { font-size: var(--type-small); line-height: 1.35; }
+.tc__body p { margin: 0; max-width: none; }
+.tc__body p + p { margin-top: 8px; }
+.tc__url { margin-top: auto; padding-top: 6px; font-family: var(--slide-font-mono); font-size: var(--type-micro); color: var(--uni-brand); text-decoration: none; }
+
+/* ---- Anatomia promptu ---- */
+.pp { display: flex; flex-direction: column; gap: 18px; }
+.pp__lang { align-self: flex-start; font-size: var(--type-micro); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--uni-muted); }
+.uni-slide .pp__prompt { display: flex; flex-wrap: wrap; gap: 26px 18px; margin: 0; max-width: none; }
+.pp__part {
+  --pc: var(--uni-brand);
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: st-rise 0.45s ease-out both;
+  animation-delay: calc(0.3s + var(--i) * 0.55s);
+}
+.pp--c1 { --pc: var(--uni-accent-ink); }
+.pp--c2 { --pc: var(--uni-fg); }
+.pp--c3 { --pc: var(--uni-muted); }
+.pp__text {
+  padding-bottom: 8px;
+  border-bottom: 6px solid var(--pc);
+  font-family: var(--slide-font-mono);
+  font-size: 40px;
+  line-height: 1.2;
+}
+.pp__label { font-size: var(--type-micro); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); }
+
+/* ---- Ćwiczenie ---- */
+.ex {
+  display: grid;
+  grid-template-columns: 460px minmax(0, 1fr);
+  gap: 56px;
+  margin-block: auto;
+  padding: 44px 52px;
+  border: var(--rule) solid var(--uni-rule);
+  border-left: 12px solid var(--uni-brand);
+  border-radius: var(--radius);
+}
+.ex__side { display: flex; flex-direction: column; gap: 16px; }
+.ex__kicker { font-size: var(--type-small); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--uni-brand); }
+.ex__title { font-family: var(--slide-font-display); font-size: 60px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.ex__time {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 8px 20px;
+  border-radius: 99px;
+  background: var(--uni-brand);
+  color: var(--uni-bg);
+  font-size: var(--type-small);
+  font-weight: 700;
+}
+.ex__time::before { content: "⏱ "; }
+.ex__steps { display: flex; flex-direction: column; gap: 20px; }
+.ex__steps .uni-list { margin: 0; }
+.ex__steps .uni-list > li { max-width: none; }
+.uni-slide .ex__result { margin: 0; max-width: none; padding-top: 18px; border-top: var(--rule) solid var(--uni-rule); font-size: var(--type-small); }
+.ex__result b { color: var(--uni-brand); }
+
+/* ---- Schemat węzłów ---- */
+@keyframes nf-lit { to { border-color: var(--uni-brand); background: color-mix(in srgb, var(--uni-brand) 10%, var(--uni-bg)); } }
+.nf { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 44px; margin: 8px 0 0; padding: 0; list-style: none; }
+.nf__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border: 4px solid var(--uni-rule);
+  border-radius: 14px;
+  background: var(--uni-bg);
+  animation: st-rise 0.4s ease-out both, nf-lit 0.4s ease-out forwards;
+  animation-delay: calc(0.2s + var(--i) * 0.5s), calc(0.5s + var(--i) * 0.5s);
+}
+.nf__node + .nf__node::before {
+  content: "→";
+  position: absolute;
+  left: -40px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 34px;
+  color: var(--uni-muted);
+}
+.nf__name { font-family: var(--slide-font-mono); font-size: 28px; font-weight: 700; }
+.nf__note { font-size: var(--type-micro); line-height: 1.3; color: var(--uni-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-cell, .pp__part, .nf__node { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+
+/* ---- Telefon (tryb czytania) ---- */
+.deck-reading .tc-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.deck-reading .tc { gap: 4px; padding: 12px 14px; border-top-width: 4px; }
+.deck-reading .tc__name { font-size: 20px; }
+.deck-reading .tc__tag { padding: 2px 8px; }
+.deck-reading .pp { gap: 10px; }
+.deck-reading .pp__prompt { gap: 12px 8px; }
+.deck-reading .pp__part { gap: 4px; }
+.deck-reading .pp__text { padding-bottom: 4px; border-bottom-width: 3px; font-size: 15px; }
+.deck-reading .pp__label { font-size: 10px; }
+.deck-reading .ex { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; border-left-width: 6px; }
+.deck-reading .ex__side { gap: 6px; }
+.deck-reading .ex__title { font-size: 24px; }
+.deck-reading .ex__time { margin-top: 2px; padding: 3px 10px; }
+.deck-reading .ex__steps { gap: 10px; }
+.deck-reading .nf { grid-auto-flow: row; gap: 22px; }
+.deck-reading .nf__node { padding: 10px 12px; border-width: 3px; }
+.deck-reading .nf__node + .nf__node::before { content: "↓"; left: 50%; top: -20px; translate: -50% 0; font-size: 16px; }
+.deck-reading .nf__name { font-size: 15px; }

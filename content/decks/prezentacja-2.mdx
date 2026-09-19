@@ -1,0 +1,436 @@
+---
+title: Prezentacja 2
+footer: Prezentacja 2
+description: "Ćwiczenia 2 — narzędzia AI w praktyce: muzyka, grafika, wideo, Google Labs, światy AI i modele lokalne."
+---
+
+<TitleSlide
+  title="Prezentacja 2"
+  badge="Ćwiczenia 2"
+  subtitle="Narzędzia AI w praktyce"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>Stan narzędzi: wrzesień 2026. Ten rynek zmienia się co kilka tygodni — przed zajęciami sprawdź wersje, ceny i dostępność w Polsce.</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Muzyka" note="Suno" />
+  <AgendaItem title="Grafika" note="Nano Banana, Midjourney" />
+  <AgendaItem title="Wideo" note="Veo, Seedance — i co się stało z Sorą" />
+  <AgendaItem title="Google Labs" note="Flow, Pomelli, Stitch i inne eksperymenty" />
+  <AgendaItem title="Światy AI" note="Project Genie (Genie 3)" />
+  <AgendaItem title="AI na własnym komputerze" note="LM Studio, ComfyUI" />
+</Agenda>
+
+---
+
+<Head kicker="Jak dziś pracujemy">Jedna marka, cała kampania</Head>
+
+W parach wybierzcie markę — prawdziwą albo wymyśloną. Przy każdym narzędziu dokładacie do jej kampanii jeden element:
+
+<Agenda>
+  <AgendaItem title="Jingle" note="Suno" />
+  <AgendaItem title="Key visual" note="Nano Banana / Midjourney" />
+  <AgendaItem title="Spot 8 sekund" note="Veo / Seedance" />
+  <AgendaItem title="Posty do social mediów" note="Pomelli" />
+  <AgendaItem title="Tekst bez chmury" note="LM Studio" />
+  <AgendaItem title="Prezentacja na koniec" note="2 minuty na parę" />
+</Agenda>
+
+<Notes>Mniej slajdów, więcej klikania: przy każdym narzędziu krótkie demo na żywo, potem ćwiczenie. Pary zapisują prompty — na koniec porównujemy, co działało. Konta: większość narzędzi ma darmowy plan z limitem; Genie i Midjourney pokazuję ze swojego konta.</Notes>
+
+---
+
+<Section number="01" title="Muzyka" note="Suno — piosenka z jednego opisu" />
+
+---
+
+<Head kicker="Muzyka">Suno: od opisu do gotowej piosenki</Head>
+
+<TwoCol>
+<Col label="Co potrafi">
+
+- Tekst, wokal i aranżacja z jednego opisu
+- Poprawia wybrany fragment, a resztę zostawia
+- Covery, mashupy i sample z własnych nagrań
+- Suno Studio: edytor wielościeżkowy i eksport MIDI
+
+</Col>
+<Col label="Modele (wrzesień 2026)" panel>
+
+- **v6** — flagowy, najrówniejsza jakość (płatny)
+- **v6-wild** — mniej przewidywalny, do eksperymentów (płatny)
+- **v6-mini** — szybszy, dostępny za darmo
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Metatagi">Znaczniki w tekście piosenki, np. [Verse], [Chorus], [Bridge] — mówią modelowi, gdzie zwrotka, a gdzie refren.</Term>
+</Explain>
+
+<Notes>Suno v6 wyszło 9 września 2026. Od v6 można też zacząć od próbki dźwięku, obrazu albo wideo zamiast samego tekstu. Demo na żywo: jingle dla marki z pierwszego ćwiczenia.</Notes>
+
+---
+
+<Head kicker="Muzyka">Anatomia promptu muzycznego</Head>
+
+<PromptParts
+  lang="Prompt (po angielsku działa najpewniej)"
+  parts="energetic indie pop jingle:gatunek i nastrój;for a Wrocław coffee brand:temat;female vocals:wokal;120 bpm:tempo;short catchy chorus with the brand name:struktura;warm, analog sound:brzmienie"
+/>
+
+<Explain>
+  <Term word="Styl zamiast artysty">Suno nie przyjmuje nazwisk artystów. Opisz brzmienie: gatunek, instrumenty, tempo, epokę.</Term>
+  <Term word="Tekst piszesz sam">Własny tekst z metatagami daje dużo lepszy refren niż tekst wymyślony przez model.</Term>
+</Explain>
+
+---
+
+<Exercise title="Jingle marki" time="10 min" result="15–30 sekund z nazwą marki w refrenie.">
+
+1. Napiszcie 4 wersy tekstu z nazwą marki w refrenie (metatagi [Verse] i [Chorus]).
+2. Opiszcie styl: gatunek, nastrój, wokal, tempo.
+3. Wygenerujcie 2 wersje, wybierzcie lepszą.
+4. Poprawcie jeden fragment zamiast generować całość od nowa.
+
+</Exercise>
+
+---
+
+<Head kicker="Muzyka">Czy mogę tego użyć w reklamie?</Head>
+
+<Agenda>
+  <AgendaItem title="Plan darmowy" note="Do nauki i użytku prywatnego, bez użytku komercyjnego" />
+  <AgendaItem title="Plan płatny" note="Prawa komercyjne do utworów stworzonych w czasie subskrypcji" />
+  <AgendaItem title="Głos i styl" note="Nie podszywamy się pod artystów ani ich głosy" />
+  <AgendaItem title="Platformy" note="YouTube wymaga oznaczania realistycznych treści AI" />
+</Agenda>
+
+<Notes>Zasady licencji zmieniają się razem z modelami — przed użyciem w kampanii klienta zawsze sprawdź aktualny regulamin na suno.com. Pod koniec 2025 r. Suno zawarło ugodę i umowę licencyjną z Warner Music Group — stąd zmiany w zasadach pobierania i licencjach.</Notes>
+
+---
+
+<Section number="02" title="Grafika" note="Nano Banana, Midjourney" />
+
+---
+
+<Head kicker="Grafika">Trzy modele, trzy charaktery</Head>
+
+<Tools>
+  <Tool name="Nano Banana 2" by="Google · luty 2026" tag="w Gemini za darmo" url="gemini.google.com">
+    Szybki i tani. Do 14 obrazów referencyjnych, rozdzielczość do 4K, korzysta z wyszukiwarki.
+  </Tool>
+  <Tool name="Nano Banana Pro" by="Google · Gemini 3 Pro Image" tag="najlepszy tekst" url="gemini.google.com">
+    Czytelne napisy na grafice, infografiki, łączenie wielu zdjęć w jedną reklamę.
+  </Tool>
+  <Tool name="Midjourney V8.1" by="Midjourney" tag="płatny" url="midjourney.com">
+    Najmocniejsza estetyka. Moodboardy, style reference i personalizacja stylu.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="Obraz referencyjny">Zdjęcie, które dajesz modelowi jako wzór: produkt, twarz, styl albo kompozycję.</Term>
+</Explain>
+
+<Notes>Nano Banana to potoczna nazwa modeli obrazów Google w Gemini: Pro (listopad 2025, Gemini 3 Pro Image) i 2 (luty 2026, Gemini 3.1 Flash Image). Midjourney V8 wyszło w marcu 2026, V8.1 jest domyślne od czerwca.</Notes>
+
+---
+
+<Head kicker="Grafika">Anatomia promptu graficznego</Head>
+
+<PromptParts
+  lang="Prompt (Gemini rozumie polski)"
+  parts="Zdjęcie produktowe:typ ujęcia;puszka napoju cold brew:obiekt;na betonowym blacie w kawiarni:scena;miękkie poranne światło z okna:światło;obiektyw 85 mm, płytka głębia ostrości:aparat;napis „BREW” czytelny na puszce:tekst na grafice;format 4:5:format"
+/>
+
+<Notes>Kolejność ma mniejsze znaczenie niż kompletność. Najczęstszy błąd: sam obiekt bez sceny i światła — wtedy model zgaduje resztę i wychodzi „stockowo”.</Notes>
+
+---
+
+<Head kicker="Grafika">Edycja zamiast generowania od zera</Head>
+
+<Agenda>
+  <AgendaItem title="Zmień tło" note="Ten sam produkt, nowa scena: plaża, biuro, święta" />
+  <AgendaItem title="Wstaw produkt" note="Twoje zdjęcie produktu w wygenerowanej scenie" />
+  <AgendaItem title="Seria z tą samą postacią" note="Jedna twarz w całej kampanii" />
+  <AgendaItem title="Wersje językowe" note="Ten sam baner z napisem po polsku i angielsku" />
+</Agenda>
+
+<Notes>Największa zmiana ostatnich lat: modele obrazów edytują istniejące zdjęcia poleceniem („zmień tło na…”, „dodaj logo w rogu”), zamiast za każdym razem losować nowy obraz. Demo: zdjęcie telefonem dowolnego przedmiotu z sali → trzy sceny reklamowe.</Notes>
+
+---
+
+<Exercise title="Key visual" time="15 min" result="Jedna grafika główna i dwie wersje: post 1:1 i story 9:16.">
+
+1. Zróbcie zdjęcie przedmiotu, który „zagra” produkt marki.
+2. Nano Banana: wstawcie go w scenę kampanii (prompt z poprzedniego slajdu).
+3. Dodajcie hasło kampanii jako napis na grafice.
+4. Poproście o wersje w innych formatach.
+
+</Exercise>
+
+---
+
+<Section number="03" title="Wideo" note="Veo, Seedance — i co się stało z Sorą" />
+
+---
+
+<Head kicker="Wideo">Wyścig modeli wideo</Head>
+
+<Timeline>
+  <TimelineItem year="2024" title="Sora" note="OpenAI pokazuje pierwsze realistyczne wideo z tekstu" />
+  <TimelineItem year="2025" title="Veo 3" note="Google: wideo od razu z dźwiękiem i dialogami" />
+  <TimelineItem year="02.2026" title="Seedance 2.0" note="ByteDance: tekst, obraz, wideo i dźwięk naraz" />
+  <TimelineItem year="04.2026" title="Koniec Sory" note="OpenAI zamyka aplikację Sora" />
+  <TimelineItem year="05.2026" title="Gemini Omni" note="Google: edycja wideo rozmową" />
+  <TimelineItem year="07.2026" title="Seedance 2.5" note="30 sekund w jednym ujęciu, 4K" />
+</Timeline>
+
+<Notes>Sora: pokaz w lutym 2024, Sora 2 i aplikacja we wrześniu 2025. OpenAI ogłosiło zamknięcie 24 marca 2026: aplikacja działała do 26 kwietnia, API do 24 września 2026.</Notes>
+
+---
+
+<Head kicker="Wideo">Dlaczego Sora zniknęła?</Head>
+
+<TwoCol>
+<Col label="Powody">
+
+- Ogromny koszt mocy obliczeniowej na każdy film
+- Liczba użytkowników spadała po pierwszym szale
+- Spory o prawa autorskie i wizerunek
+- OpenAI postawiło na kod i klientów firmowych
+
+</Col>
+<Col label="Wniosek dla marketingu" panel>
+
+Nie budujcie procesu na jednym narzędziu. Trzymajcie prompty, scenariusze i materiały u siebie — model da się podmienić, dobry brief zostaje.
+
+</Col>
+</TwoCol>
+
+---
+
+<Head kicker="Wideo">Czym robić wideo dziś</Head>
+
+<Tools>
+  <Tool name="Veo 3.1" by="Google" tag="dźwięk + dialogi" url="flow.google.com">
+    Ujęcia do 8 s z dźwiękiem, 1080p i 4K. W aplikacji Gemini i w Google Flow.
+  </Tool>
+  <Tool name="Gemini Omni Flash" by="Google · maj 2026" tag="edycja rozmową" url="gemini.google.com">
+    Piszesz „cieplejsze światło” albo „usuń osobę z tła” — model przerabia klip. Do 10 s.
+  </Tool>
+  <Tool name="Seedance 2.5" by="ByteDance · lipiec 2026" tag="do 30 s" url="dreamina.capcut.com">
+    Długie ujęcie w jednym przebiegu, do 50 materiałów referencyjnych, poprawki fragmentu kadru.
+  </Tool>
+</Tools>
+
+<Notes>Seedance to model ByteDance (właściciel TikToka), dostępny m.in. w Dreamina / CapCut. Veo 3.1 jest aktualnym modelem z linii Veo; Veo 4 nie zostało ogłoszone (stan: wrzesień 2026).</Notes>
+
+---
+
+<Head kicker="Wideo">Anatomia promptu wideo</Head>
+
+<PromptParts
+  lang="Prompt wideo = scenariusz jednego ujęcia"
+  parts="Powolny najazd kamery:ruch kamery;na ladę małej kawiarni o świcie:scena;barista stawia puszkę BREW i uśmiecha się:akcja;ciepłe światło, wygląd taśmy 35 mm:styl;dźwięk: szum ekspresu i cicha gitara:dźwięk;8 sekund, format 9:16:długość i format"
+/>
+
+<Explain>
+  <Term word="Jedno ujęcie = jeden prompt">Dłuższy spot składasz z kilku ujęć. Ten sam opis postaci i obraz referencyjny w każdym trzymają spójność.</Term>
+</Explain>
+
+---
+
+<Exercise title="Spot 8 sekund" time="15 min" result="Pionowy klip 8 s z produktem i dźwiękiem, gotowy na Reels / TikTok.">
+
+1. Rozpiszcie ujęcie: kamera, scena, akcja, styl, dźwięk.
+2. Użyjcie key visualu z ćwiczenia 2 jako obrazu startowego.
+3. Wygenerujcie klip w Veo (Gemini / Flow) albo Seedance (Dreamina).
+4. Jedna poprawka rozmową zamiast nowego losowania.
+
+</Exercise>
+
+---
+
+<Section number="04" title="Google Labs" note="labs.google — poligon eksperymentów Google" />
+
+---
+
+<Head kicker="Google Labs">Eksperymenty, które warto znać</Head>
+
+<Tools>
+  <Tool name="Flow" tag="wideo i obraz" url="flow.google.com">
+    Studio filmowe z Veo, Nano Banana i Omni. W kwietniu 2026 wchłonęło Whisk.
+  </Tool>
+  <Tool name="Pomelli" tag="marketing" url="labs.google/pomelli">
+    Skanuje stronę firmy, tworzy „Business DNA” marki i gotowe kampanie social.
+  </Tool>
+  <Tool name="Stitch" tag="projekt UI" url="stitch.withgoogle.com">
+    Projekt ekranu aplikacji lub strony z opisu — razem z kodem HTML/CSS.
+  </Tool>
+  <Tool name="Opal" tag="bez kodu" url="opal.google">
+    Mini-aplikacje AI składane z opisu, np. generator postów z Twoim tonem.
+  </Tool>
+  <Tool name="Mixboard" tag="moodboard" url="labs.google/mixboard">
+    Tablica inspiracji: wrzucasz obrazy i pomysły, AI rozwija koncept.
+  </Tool>
+  <Tool name="Gemini Notebook" tag="dawniej NotebookLM" url="notebook.google">
+    Streszczenia, mapy myśli i podcast z Twoich własnych źródeł.
+  </Tool>
+</Tools>
+
+<Notes>Labs to eksperymenty — część trafia do produktów (NotebookLM wyszedł z Labs i w lipcu 2026 zmienił nazwę na Gemini Notebook), część jest zamykana albo łączona (Whisk → Flow, kwiecień 2026). Pomelli jest w becie i działa po angielsku, także w Europie. Mixboard bywa niedostępny w niektórych krajach — sprawdź przed zajęciami. Adresy mogą się zmieniać — najpewniej wejść przez labs.google.</Notes>
+
+---
+
+<Exercise title="Posty w Pomelli" time="10 min" result="3 posty do social mediów w stylu marki i ocena: co byś poprawił?">
+
+1. Wklejcie adres strony marki (albo podobnej firmy).
+2. Sprawdźcie „Business DNA”: kolory, fonty, ton — czy się zgadza?
+3. Wygenerujcie kampanię i wybierzcie 3 posty.
+4. Oceńcie: co jest „na marce”, a co generyczne?
+
+</Exercise>
+
+---
+
+<Section number="05" title="Światy AI" note="Project Genie (Genie 3) od Google DeepMind" />
+
+---
+
+<Head kicker="Światy AI">Od obrazu do świata, po którym chodzisz</Head>
+
+<TwoCol>
+<Col label="Co to jest">
+
+- Opisujesz świat i postać — model tworzy otoczenie, po którym chodzisz klawiaturą
+- Świat powstaje klatka po klatce, na żywo: 720p, 24 klatki na sekundę
+- Street View: świat oparty na prawdziwym miejscu
+
+</Col>
+<Col label="Dostęp" panel>
+
+- Google AI Ultra (ok. 200 USD / mies.), 18+
+- Globalnie od maja 2026, w Google Labs
+- Prototyp badawczy — krótkie sesje, niedoskonałe detale
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Model świata (world model)">AI, która nie tworzy gotowego filmu, tylko przewiduje, jak świat zmieni się po Twoim ruchu — jak silnik gry bez gry.</Term>
+</Explain>
+
+<Notes>Genie 3 zaprezentowano w sierpniu 2025, Project Genie (interfejs dla użytkowników) wystartował 29 stycznia 2026 w USA, a 19 maja 2026 trafił globalnie do subskrybentów AI Ultra razem z Street View. Na zajęciach pokaz z mojego konta albo nagranie.</Notes>
+
+---
+
+<Ask
+  kicker="Pytanie do sali"
+  title="Po co to marketingowi?"
+  lead="Wirtualny spacer po produkcie, prototyp eventu albo gry reklamowej, test przestrzeni sklepu — zanim cokolwiek zbudujesz."
+/>
+
+---
+
+<Section number="06" title="AI na własnym komputerze" note="LM Studio, ComfyUI" />
+
+---
+
+<Head kicker="Lokalnie">Chmura czy własny komputer?</Head>
+
+| | Chmura (ChatGPT, Gemini) | Lokalnie (LM Studio, ComfyUI) |
+|---|---|---|
+| Dane | Trafiają do dostawcy | Nie opuszczają komputera |
+| Koszt | Subskrypcja lub opłata za użycie | Za darmo, płacisz sprzętem i prądem |
+| Internet | Wymagany | Działa offline |
+| Jakość | Najmocniejsze modele | Trochę słabsze, ale szybko doganiają |
+| Sprzęt | Dowolny | 16 GB pamięci i więcej, najlepiej dobra karta graficzna |
+
+<Notes>Kiedy lokalnie: dane klientów, umowy, dane medyczne, praca bez internetu, dużo powtarzalnych zadań. Kiedy chmura: najwyższa jakość, najnowsze funkcje, słaby komputer.</Notes>
+
+---
+
+<Head kicker="Lokalnie">LM Studio: własny ChatGPT offline</Head>
+
+<TwoCol>
+<Col label="Jak zacząć">
+
+1. Pobierz za darmo z lmstudio.ai
+2. Wyszukaj model w wbudowanym katalogu
+3. Pobierz jednym kliknięciem
+4. Rozmawiaj — bez internetu i bez konta
+
+</Col>
+<Col label="Modele na start" panel>
+
+- **gpt-oss-20b** — otwarty model OpenAI
+- **Gemma 4** — Google
+- **Qwen 3** — Alibaba
+- Na laptopie z 16 GB pamięci: wersje ok. 8–20 B
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Parametry (B)">Liczba „pokręteł” w modelu, w miliardach. Więcej = zwykle mądrzej, ale potrzeba więcej pamięci.</Term>
+  <Term word="Kwantyzacja">„Kompresja” modelu: mniej dokładne liczby, dużo mniejszy plik, niewielka strata jakości.</Term>
+</Explain>
+
+<Notes>LM Studio umie też udawać serwer API w stylu OpenAI — inne programy mogą korzystać z lokalnego modelu. Reguła kciuka: model w kwantyzacji 4-bitowej zajmuje ok. 0,6 GB pamięci na każdy miliard parametrów.</Notes>
+
+---
+
+<Head kicker="Lokalnie">ComfyUI: grafika z klocków</Head>
+
+<NodeFlow nodes="Model:np. Flux.2, Qwen-Image, Z-Image|Prompt:opis obrazu i czego unikać|Sampler:odszumianie krok po kroku|Dekoder:z liczb na piksele|Zapis:gotowy plik PNG" />
+
+<Explain>
+  <Term word="Węzły (nodes)">Każdy krok generowania to klocek. Łącząc klocki, budujesz własny przepis (workflow) — i możesz go zapisać i powtarzać.</Term>
+  <Term word="Sprzęt">Karta graficzna z 12–16 GB pamięci albo Mac z procesorem Apple. Bez tego lepiej chmura.</Term>
+</Explain>
+
+<Notes>ComfyUI (comfy.org) to standard lokalnej generacji obrazów i wideo. Popularne otwarte modele w 2026: Flux.2 (Black Forest Labs), Qwen-Image 2.0 (Alibaba, dobry tekst na grafice), Z-Image Turbo (szybki). Plus: pełna kontrola, powtarzalność i brak limitów; minus: próg wejścia. Demo: gotowy workflow z szablonów ComfyUI.</Notes>
+
+---
+
+<Exercise title="Chmura kontra lokalnie" time="10 min" result="Tabelka: gdzie lokalny model wystarczy, a gdzie nie.">
+
+1. Uruchomcie LM Studio i pobierzcie mały model (do 8 B, jeśli laptop jest słabszy).
+2. Zadajcie to samo polecenie jemu i ChatGPT / Gemini: 3 hasła reklamowe dla Waszej marki.
+3. Porównajcie jakość, szybkość i polszczyznę.
+
+</Exercise>
+
+---
+
+<Head kicker="Zasady gry">Zanim wrzucisz to do kampanii</Head>
+
+<Agenda>
+  <AgendaItem title="Oznaczaj treści AI" note="Platformy i przepisy (AI Act) wymagają oznaczania realistycznych treści AI" />
+  <AgendaItem title="Sprawdź licencję" note="Użycie komercyjne zwykle tylko w planach płatnych" />
+  <AgendaItem title="Wizerunek i głos" note="Bez zgody nie generujemy prawdziwych osób" />
+  <AgendaItem title="Dane klientów" note="Tylko lokalnie albo w narzędziach firmowych" />
+</Agenda>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Suno" note="Jingle z jednego opisu i własnego tekstu" />
+  <AgendaItem title="Nano Banana, Midjourney" note="Key visual i edycja zdjęć poleceniem" />
+  <AgendaItem title="Veo, Omni, Seedance" note="Spot z dźwiękiem; Sora już nie istnieje" />
+  <AgendaItem title="Google Labs i Genie" note="Pomelli, Flow, Stitch — i światy, po których się chodzi" />
+  <AgendaItem title="Lokalnie" note="LM Studio i ComfyUI: prywatnie i bez limitów" />
+  <AgendaItem title="Brief jest najważniejszy" note="Narzędzia się zmieniają, dobry opis zostaje" />
+</Agenda>
+
+---
+
+<Ask kicker="Na koniec" title="Pokażcie kampanie" lead="2 minuty na parę: jingle, key visual, spot i posty. Który prompt zadziałał najlepiej?" />
