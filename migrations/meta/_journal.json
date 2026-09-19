@@ -15,6 +15,13 @@
       "when": 1789732655381,
       "tag": "0001_seed_universities",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1789797988622,
+      "tag": "0002_sessions_unique_group_start",
+      "breakpoints": true
     }
   ]
 }

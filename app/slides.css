@@ -114,6 +114,60 @@
   background: #16181c;
 }
 
+/* ---- Okno prelegenta (?view=presenter, klawisz P): bieżący slajd, następny, notatki, zegar ---- */
+.deck.deck-presenter-view {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+  color: #e8eaee;
+  font: 16px/1.45 system-ui, sans-serif;
+}
+.presenter-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 18px;
+}
+.presenter-bar b { font-size: 24px; }
+.presenter-timer {
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: #1f232a;
+  color: #fff;
+  font: 600 28px/1.2 ui-monospace, monospace;
+  cursor: pointer;
+}
+.presenter-hint { margin-left: auto; color: #8b919c; font-size: 14px; }
+.presenter-current,
+.presenter-next {
+  position: relative;
+  min-height: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+.presenter-current .deck-viewport,
+.presenter-next .deck-viewport { position: absolute; inset: 0; }
+.presenter-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.presenter-label { color: #8b919c; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.presenter-next { aspect-ratio: 16 / 9; flex: none; }
+.presenter-end { display: grid; place-items: center; height: 100%; color: #8b919c; }
+.presenter-notes {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  border-radius: 8px;
+  background: #1a1d23;
+  font-size: 22px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+.presenter-empty { color: #8b919c; font-size: 16px; }
+
 /* ---- Tryb czytania: telefon w pionie (Deck.tsx, READING_QUERY) ----
    Slajdy jeden pod drugim w szerokości ekranu. Skala typografii projektu przeliczona na ~375 px;
    siatki składają się do jednej kolumny (jak w media query z projektu Claude Design). */

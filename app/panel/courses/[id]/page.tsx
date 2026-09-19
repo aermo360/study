@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
+import { ConfirmButton } from "@/components/panel/ConfirmButton";
 import { Card, Empty, Field, PageTitle, btnCls } from "@/components/panel/ui";
 import { getCourse } from "@/lib/data";
 import { listDecks } from "@/lib/decks";
-import { addTopics, archiveCourse, archiveTopic, renameCourse, updateTopic } from "../../actions";
+import { addTopics, archiveCourse, archiveTopic, renameCourse, restoreCourse, updateTopic } from "../../actions";
 
 export const metadata = { title: "Przedmiot · Study" };
 
@@ -20,11 +21,19 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
         eyebrow="Przedmiot"
         sub={`${topics.length} tematów · ${withDeck} z prezentacją`}
         actions={
-          <form action={archiveCourse.bind(null, course.id)}>
-            <button type="submit" className="btn btn-ghost btn-sm">
-              Archiwizuj
-            </button>
-          </form>
+          course.isActive ? (
+            <form action={archiveCourse.bind(null, course.id)}>
+              <ConfirmButton message={`Zarchiwizować przedmiot ${course.name}? Grupy tego przedmiotu zostają; przywrócisz go z archiwum na stronie Przedmioty.`}>
+                Archiwizuj
+              </ConfirmButton>
+            </form>
+          ) : (
+            <form action={restoreCourse.bind(null, course.id)}>
+              <button type="submit" className="btn btn-primary btn-sm">
+                Przywróć z archiwum
+              </button>
+            </form>
+          )
         }
       >
         {course.name}
@@ -66,18 +75,17 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
                     <button type="submit" className="btn btn-secondary btn-sm">
                       Zapisz
                     </button>
-                    <button
-                      type="submit"
+                    <ConfirmButton
+                      message={`Usunąć temat „${t.title}” z programu?`}
                       formAction={archiveTopic.bind(null, t.id)}
-                      formNoValidate
                       title="Usuń temat z programu"
-                      aria-label={`Usuń temat ${t.title}`}
+                      ariaLabel={`Usuń temat ${t.title}`}
                       className="btn-icon"
                     >
                       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
                         <path d="M6 6l12 12M18 6 6 18" />
                       </svg>
-                    </button>
+                    </ConfirmButton>
                   </div>
                 </form>
               </li>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
+import { ConfirmButton } from "@/components/panel/ConfirmButton";
 import { CopyLink } from "@/components/panel/CopyLink";
 import { Progress } from "@/components/panel/Progress";
 import { Card, Empty, Field, PageTitle, StatusBadge, UniBadge, btnCls, roomLabel } from "@/components/panel/ui";
@@ -8,7 +9,7 @@ import { getGroup, toGroup, toSession, toTopic, type SessionRow, type TopicRow }
 import { nextTopic } from "@/lib/teaching";
 import { formatWarsawTime, formatWarsawWeekday, utcToWarsawLocal, warsawDayKey } from "@/lib/time";
 import { UNIVERSITIES, isUniversityCode } from "@/lib/universities";
-import { addSessionSeries, archiveGroup, updateSession } from "../../actions";
+import { addSessionSeries, archiveGroup, restoreGroup, updateSession } from "../../actions";
 
 export const metadata = { title: "Grupa · Study" };
 
@@ -118,11 +119,19 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
           </>
         }
         actions={
-          <form action={archiveGroup.bind(null, group.id)}>
-            <button type="submit" className="btn btn-ghost btn-sm">
-              Archiwizuj
-            </button>
-          </form>
+          group.isActive ? (
+            <form action={archiveGroup.bind(null, group.id)}>
+              <ConfirmButton message={`Zarchiwizować grupę ${group.name}? Zniknie z list i pulpitu; przywrócisz ją z archiwum na stronie Grupy.`}>
+                Archiwizuj
+              </ConfirmButton>
+            </form>
+          ) : (
+            <form action={restoreGroup.bind(null, group.id)}>
+              <button type="submit" className="btn btn-primary btn-sm">
+                Przywróć z archiwum
+              </button>
+            </form>
+          )
         }
       >
         {group.name}

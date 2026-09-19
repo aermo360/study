@@ -100,5 +100,9 @@ export const sessions = pgTable(
     notes: text("notes"),
     createdAt: createdAt(),
   },
-  (t) => [index("sessions_group_starts_idx").on(t.groupId, t.startsAt), check("sessions_hours_positive", sql`${t.hours} > 0`)],
+  (t) => [
+    // Jedne zajęcia grupy o danej godzinie — chroni import planu przed duplikatami.
+    uniqueIndex("sessions_group_starts_uq").on(t.groupId, t.startsAt),
+    check("sessions_hours_positive", sql`${t.hours} > 0`),
+  ],
 );

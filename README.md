@@ -8,8 +8,11 @@ npm run db:start     # lokalny Postgres 16 (Homebrew) w .pgdata, port 54329
 npm run db:migrate   # migracje (migrations/)
 npm run db:seed      # dane demo (tylko lokalna baza)
 npm run dev          # http://localhost:3000
-npm run check        # lint + typecheck + testy
+npm run check        # lint + typecheck + testy jednostkowe
+npm run test:db      # testy integracyjne na bazie study_test (createdb -h 127.0.0.1 -p 54329 -U study study_test)
 ```
+
+CI (GitHub Actions, `.github/workflows/ci.yml`): lint, typy, testy z Postgres, build — na każdy push do `master`.
 
 Pierwsze uruchomienie lokalnej bazy: `LC_ALL=C initdb -D .pgdata -U study --auth=trust -E UTF8 --locale=C`, potem
 `npm run db:start` i `createdb -h 127.0.0.1 -p 54329 -U study study`. `.env.local` wg `.env.example`.
@@ -28,7 +31,7 @@ Powstaje szkic `content/decks/<slug>.mdx` (status: draft) i obrazy w `public/dec
 zredagować: dobrać layouty, poprawić podział na slajdy, usunąć `status: draft`.
 
 Prezentacja: `/s/<slug>?uni=wsb|dsw|pwr` (opcjonalnie `&theme=dark`). Klawisze: ←/→ nawigacja, T uczelnia, D tryb ciemny,
-P notatki prelegenta, F pełny ekran. Ctrl/Cmd+P eksportuje PDF (1 slajd = 1 strona 1920×1080).
+P okno prelegenta (bieżący i następny slajd, notatki, zegar; synchronizuje się z prezentacją), N notatki na slajdzie, F pełny ekran. Ctrl/Cmd+P eksportuje PDF (1 slajd = 1 strona 1920×1080).
 
 Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 1920×1080). Layouty MDX
 (`components/slides/layouts.tsx`): `TitleSlide`, `Section`, `Head`, `TwoCol`/`Col`, `Agenda`/`AgendaItem`, `Stat`,
@@ -36,7 +39,7 @@ Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 
 Zwykłe listy, tabele i bloki kodu z Markdownu dostają style projektu automatycznie (`lib/rehype-uni.ts`).
 Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Wzorcowy wykład: `content/decks/analityka-internetowa.mdx`.
 
-Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (patrz `demo.mdx`).
+Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (wzór: `analityka-internetowa.mdx`).
 
 ## Wdrożenie (Hetzner 157.180.18.130)
 
@@ -44,14 +47,12 @@ Aplikacja: `/opt/study` (docker compose), kontener `study-app` na `127.0.0.1:437
 (`/etc/nginx/sites-available/study.growthhacking.pl`) + certbot. `.env` istnieje tylko na serwerze.
 
 ```bash
-rsync -az --exclude='.git' --exclude='node_modules' --exclude='.next' --exclude='.env*' --exclude='.claude' ./ root@157.180.18.130:/opt/study/
+sh deploy/deploy.sh
 ```
 
-```bash
-ssh root@157.180.18.130 'cd /opt/study && docker compose up -d --build'
-```
-
-Backup: codziennie 03:17 (`/etc/cron.d/study-backup` → `deploy/backup.sh`), pliki w `/root/backups/study/`, rotacja 14 dni.
+Skrypt: `npm run check` → rsync (bez `.env`, `*.csv`) → backup bazy → build obrazu `study-app:<commit>` → start →
+healthcheck → przy błędzie powrót do poprzedniego obrazu. Zostają dwa ostatnie obrazy Study.
+Backup: codziennie 03:17 (`/etc/cron.d/study-backup` → `deploy/backup.sh`), `/root/backups/study/` (700), rotacja 14 dni.
 Migracje uruchamiają się same przy starcie kontenera (`RUN_MIGRATIONS=true`).
 
 Zmiana hasła: `npm run hash-password`, podmień `ADMIN_PASSWORD_HASH` w `/opt/study/.env`, potem `docker compose up -d`.

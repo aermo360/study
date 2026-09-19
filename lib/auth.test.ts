@@ -46,3 +46,12 @@ describe("rate limit", () => {
     expect(takeAttempt("k", 5, 1000, t + 1000)).toBe(true);
   });
 });
+
+describe("clientKey", () => {
+  it("prefers the real client IP from Cloudflare", async () => {
+    const { clientKey } = await import("./rate-limit");
+    expect(clientKey(new Headers({ "cf-connecting-ip": "1.2.3.4", "x-real-ip": "172.68.0.1" }))).toBe("1.2.3.4");
+    expect(clientKey(new Headers({ "x-real-ip": "10.0.0.1" }))).toBe("10.0.0.1");
+    expect(clientKey(new Headers())).toBe("unknown");
+  });
+});

@@ -21,7 +21,7 @@ export type PlanRow = {
 
 export type ParsedPlan = { lecturer: string | null; rows: PlanRow[]; errors: string[] };
 
-const DATE_LINE = /^Data Zaj(?:e|ę)c:\s*(\d{4})\.(\d{2})\.(\d{2})/i;
+const DATE_LINE = /^Data Zaj(?:e|ę)(?:c|ć):\s*(\d{4})\.(\d{2})\.(\d{2})/i;
 const TIME = /^(\d{1,2}):(\d{2})$/;
 const HOURS = /^(\d+)h(\d{2})m$/;
 
@@ -33,6 +33,18 @@ export function splitGroup(raw: string): { name: string; mode: "stacjonarne" | "
   const m = /^(.*?)\s+Cw([SN])$/.exec(raw.trim());
   if (!m) return { name: raw.trim(), mode: null };
   return { name: raw.trim(), mode: m[2] === "S" ? "stacjonarne" : "niestacjonarne" };
+}
+
+/**
+ * Eksporty z systemów uczelni bywają w Windows-1250. Gdy bajty nie są poprawnym UTF-8,
+ * dekodujemy jako Windows-1250 (polskie znaki).
+ */
+export function decodePlanFile(bytes: Uint8Array): string {
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder("windows-1250").decode(bytes);
+  }
 }
 
 export function parseDswPlan(text: string): ParsedPlan {
@@ -81,10 +93,16 @@ export function parseDswPlan(text: string): ParsedPlan {
     const room = clean(cols[6]) || null;
     const notes = clean(cols[8]) || null;
     const remote = !room && /distance|zdaln|online/i.test(notes ?? "");
+    const startsAt = warsawLocalToUtc(`${date}T${hhmm(from)}`);
     const { name, mode } = splitGroup(group);
+    const duplicate = rows.find((r) => r.groupName === name && r.courseName === course && r.startsAt.getTime() === startsAt.getTime());
+    if (duplicate) {
+      errors.push(`Linia ${line}: powtórzenie zajęć z linii ${duplicate.line} (pominięte).`);
+      return;
+    }
     rows.push({
       line,
-      startsAt: warsawLocalToUtc(`${date}T${hhmm(from)}`),
+      startsAt,
       endsAt: warsawLocalToUtc(`${date}T${hhmm(to)}`),
       hours,
       groupName: name,

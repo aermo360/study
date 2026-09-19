@@ -1,6 +1,6 @@
 {
   "name": "study",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -18,7 +18,8 @@
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
     "import:setup": "python3 -m venv scripts/.venv && scripts/.venv/bin/pip install -q python-pptx pymupdf",
     "import:pptx": "scripts/.venv/bin/python scripts/importers/import_pptx.py",
-    "import:pdf": "scripts/.venv/bin/python scripts/importers/import_pdf.py"
+    "import:pdf": "scripts/.venv/bin/python scripts/importers/import_pdf.py",
+    "test:db": "TEST_DATABASE_URL=postgres://study@127.0.0.1:54329/study_test vitest run tests/integration"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.2",

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Card, Empty, PageTitle, btnCls } from "@/components/panel/ui";
-import { listCourses } from "@/lib/data";
-import { createCourse } from "../actions";
+import { listArchived, listCourses } from "@/lib/data";
+import { createCourse, restoreCourse } from "../actions";
 
 export const metadata = { title: "Przedmioty · Study" };
 
 export default async function CoursesPage() {
-  const allCourses = await listCourses();
+  const [allCourses, archived] = await Promise.all([listCourses(), listArchived()]);
   return (
     <>
       <PageTitle eyebrow="Programy zajęć" sub="Jeden przedmiot może być prowadzony w wielu grupach i na różnych uczelniach.">
@@ -42,6 +42,26 @@ export default async function CoursesPage() {
           </button>
         </form>
       </Card>
+
+      {archived.courses.length > 0 && (
+        <details className="disclosure rounded-xl border border-line px-5 py-4">
+          <summary className="text-sm font-semibold text-ink-2">Archiwum ({archived.courses.length})</summary>
+          <ul className="mt-3 divide-y divide-line text-sm">
+            {archived.courses.map((c) => (
+              <li key={c.id} className="flex items-center justify-between gap-3 py-2">
+                <Link href={`/panel/courses/${c.id}`} className="link">
+                  {c.name}
+                </Link>
+                <form action={restoreCourse.bind(null, c.id)}>
+                  <button type="submit" className="btn btn-ghost btn-sm">
+                    Przywróć
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </>
   );
 }

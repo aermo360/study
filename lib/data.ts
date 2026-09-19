@@ -101,7 +101,14 @@ export async function sessionsBetween(from: Date, to: Date) {
     .innerJoin(groups, eq(groups.id, sessions.groupId))
     .innerJoin(courses, eq(courses.id, groups.courseId))
     .leftJoin(topics, eq(topics.id, sessions.topicId))
-    .where(and(gte(sessions.startsAt, from), lt(sessions.startsAt, to), ne(sessions.status, "cancelled")))
+    .where(
+      and(
+        gte(sessions.startsAt, from),
+        lt(sessions.startsAt, to),
+        ne(sessions.status, "cancelled"),
+        eq(groups.isActive, true),
+      ),
+    )
     .orderBy(asc(sessions.startsAt));
 }
 
@@ -113,7 +120,7 @@ export async function overdueSessions(now: Date) {
     .innerJoin(groups, eq(groups.id, sessions.groupId))
     .innerJoin(courses, eq(courses.id, groups.courseId))
     .leftJoin(topics, eq(topics.id, sessions.topicId))
-    .where(and(lt(sessions.startsAt, now), eq(sessions.status, "planned")))
+    .where(and(lt(sessions.startsAt, now), eq(sessions.status, "planned"), eq(groups.isActive, true)))
     .orderBy(asc(sessions.startsAt));
 }
 
@@ -180,4 +187,18 @@ export async function planImportContext(universityCode: string, semester: string
     })),
     sessions: groupSessions,
   };
+}
+
+/** Zarchiwizowane grupy i przedmioty (do przywracania w panelu). */
+export async function listArchived() {
+  const [archivedGroups, archivedCourses] = await Promise.all([
+    db
+      .select({ id: groups.id, name: groups.name, universityCode: groups.universityCode, courseName: courses.name })
+      .from(groups)
+      .innerJoin(courses, eq(courses.id, groups.courseId))
+      .where(eq(groups.isActive, false))
+      .orderBy(asc(groups.name)),
+    db.select({ id: courses.id, name: courses.name }).from(courses).where(eq(courses.isActive, false)).orderBy(asc(courses.name)),
+  ]);
+  return { groups: archivedGroups, courses: archivedCourses };
 }

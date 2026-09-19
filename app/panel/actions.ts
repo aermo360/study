@@ -3,7 +3,7 @@
 import { randomBytes } from "node:crypto";
 import { and, eq, max } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { courses, groups, rates, sessions, topics } from "@/db/schema";
 import { requireAuth } from "@/lib/auth-guard";
@@ -103,6 +103,7 @@ export async function updateTopic(topicId: number, form: FormData) {
   await requireAuth();
   const input = parse(z.object({ title: text(), position: z.coerce.number().int().min(0), deckSlug }), form);
   const [topic] = await db.update(topics).set(input).where(eq(topics.id, id.parse(topicId))).returning();
+  if (!topic) notFound();
   done(`/panel/courses/${topic.courseId}`);
 }
 
@@ -113,6 +114,7 @@ export async function archiveTopic(topicId: number) {
     .set({ isActive: false })
     .where(eq(topics.id, id.parse(topicId)))
     .returning();
+  if (!topic) notFound();
   done(`/panel/courses/${topic.courseId}`);
 }
 
@@ -142,6 +144,18 @@ export async function archiveGroup(groupId: number) {
   await requireAuth();
   await db.update(groups).set({ isActive: false }).where(eq(groups.id, id.parse(groupId)));
   done("/panel/groups");
+}
+
+export async function restoreGroup(groupId: number) {
+  await requireAuth();
+  await db.update(groups).set({ isActive: true }).where(eq(groups.id, id.parse(groupId)));
+  done(`/panel/groups/${groupId}`);
+}
+
+export async function restoreCourse(courseId: number) {
+  await requireAuth();
+  await db.update(courses).set({ isActive: true }).where(eq(courses.id, id.parse(courseId)));
+  done(`/panel/courses/${courseId}`);
 }
 
 // ---- Zajęcia ---------------------------------------------------------------
@@ -222,6 +236,7 @@ export async function updateSession(sessionId: number, form: FormData) {
     .set({ ...input, startsAt: warsawLocalToUtc(input.startsAt) })
     .where(eq(sessions.id, id.parse(sessionId)))
     .returning({ groupId: sessions.groupId });
+  if (!row) notFound();
   done(`/panel/groups/${row.groupId}`);
 }
 

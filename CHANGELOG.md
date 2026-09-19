@@ -2,6 +2,30 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.4.0] - 2026-09-19
+
+Audyt całej aplikacji — szczegóły w `AUDIT.md`.
+
+### Added
+- Osobne okno prelegenta (P): bieżący i następny slajd, notatki, zegar; synchronizacja z oknem prezentacji. N — notatki na slajdzie.
+- Archiwum grup i przedmiotów z przywracaniem; potwierdzenie przed archiwizacją i usunięciem tematu.
+- Skrypt wdrożenia `deploy/deploy.sh` (backup, obraz z tagiem commita, healthcheck, automatyczny powrót), healthcheck aplikacji w compose.
+- CI (GitHub Actions) i testy integracyjne na Postgresie (`npm run test:db`).
+- Migracja `0002`: unikalność zajęć (grupa, termin).
+
+### Fixed
+- Zajęcia zarchiwizowanych grup nie pojawiają się już na pulpicie ani w „Czy te zajęcia się odbyły?”.
+- Import planu: pliki w Windows-1250, nagłówek „Data Zajęć”, powtórzone wiersze pomijane.
+- Edycja nieistniejącego tematu/zajęć zwraca 404 zamiast błędu serwera; walidacja stawki w polu formularza.
+
+### Security
+- Limit prób logowania liczony po prawdziwym IP klienta za Cloudflare (`CF-Connecting-IP`) + globalny limit.
+- Nagłówki: HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, CSP frame-ancestors; bez `X-Powered-By`.
+- Kopie bazy dostępne tylko dla roota (700/600).
+
+### Removed
+- Prezentacja demo (wzorcem jest „Analityka internetowa”), nieużywane stałe i helpery.
+
 ## [0.3.0] - 2026-09-18
 
 ### Added

@@ -1,15 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { UNIVERSITIES, isUniversityCode } from "@/lib/universities";
 
-// Klasy bazowe z app/globals.css (@layer components); tu tylko skróty.
-export const inputCls = "input";
+// Klasy bazowe (btn, input, link, card) są w app/globals.css (@layer components).
 export const btnCls = "btn btn-primary";
-export const btnSecondaryCls = "btn btn-secondary";
-export const btnGhostCls = "btn btn-ghost btn-sm";
-export const linkCls = "link";
 
-/** Opóźnienie animacji wejścia dla n-tego elementu. */
-export const rise = (i: number) => ({ className: "rise", style: { "--i": i } as CSSProperties });
 
 export function PageTitle({
   eyebrow,

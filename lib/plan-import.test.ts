@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diffPlan, parseDswPlan, splitGroup } from "./plan-import";
+import { decodePlanFile, diffPlan, parseDswPlan, splitGroup } from "./plan-import";
 
 const SAMPLE = [
   ";;;;;;;;;piatek, 18 wrzesnia 2026",
@@ -78,5 +78,30 @@ describe("diffPlan", () => {
     expect(d.updatedSessions).toEqual([expect.objectContaining({ id: 11, changes: ["sala S47 100 → S47 313"] })]);
     expect(d.missingFromPlan.map((s) => s.id)).toEqual([12]);
     expect(d.newGroups.map((g) => g.name)).not.toContain("CMzEAI 1st 5sem CwS");
+  });
+});
+
+describe("decodePlanFile", () => {
+  const CP1250: Record<string, number> = { "ę": 0xea, "Ł": 0xa3, "ł": 0xb3, "ó": 0xf3, "ź": 0x9f, "ś": 0x9c, "ć": 0xe6 };
+  const csv = "Data Zajęć: 2026.10.01 czwartek;;;\n;10:00;11:30;2h00m;Grupa Łódź CwS;Analityka społeczności;S1;;;\n";
+
+  it("reads Windows-1250 exports with Polish characters", () => {
+    const bytes = new Uint8Array([...csv].map((ch) => CP1250[ch] ?? ch.charCodeAt(0)));
+    const plan = parseDswPlan(decodePlanFile(bytes));
+    expect(plan.rows).toHaveLength(1);
+    expect(plan.rows[0]).toMatchObject({ groupName: "Grupa Łódź CwS", courseName: "Analityka społeczności" });
+  });
+
+  it("keeps UTF-8 files as they are", () => {
+    expect(decodePlanFile(new TextEncoder().encode(csv))).toBe(csv);
+  });
+});
+
+describe("duplicates in the file", () => {
+  it("skips repeated rows and reports them", () => {
+    const dup = "Data Zajec: 2026.10.01 sroda;;;\n;10:00;11:30;2h00m;G CwS;P;S1;;;\n;10:00;11:30;2h00m;G CwS;P;S1;;;\n";
+    const plan = parseDswPlan(dup);
+    expect(plan.rows).toHaveLength(1);
+    expect(plan.errors[0]).toContain("powtórzenie");
   });
 });

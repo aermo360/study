@@ -56,7 +56,15 @@ export default async function RatesPage() {
             </select>
           </Field>
           <Field label="Stawka (zł / h)">
-            <input name="rate" inputMode="decimal" placeholder="150,00" className="input" required />
+            <input
+              name="rate"
+              inputMode="decimal"
+              placeholder="150,00"
+              pattern="\d+([.,]\d{1,2})?"
+              title="Kwota w złotych, np. 150 lub 150,50"
+              className="input"
+              required
+            />
           </Field>
           <Field label="Obowiązuje od">
             <input name="validFrom" type="date" defaultValue={today} className="input" required />
