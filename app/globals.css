@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./uni-slides.css";
 @import "./slides.css";
+@import "./slides-story.css";
 
 /*
  * Panel: jasny, nowoczesny. Biel, bardzo jasne szarości, czerń jako kolor akcji,

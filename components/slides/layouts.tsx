@@ -1,4 +1,5 @@
 import { Children, isValidElement, cloneElement, type ReactElement, type ReactNode } from "react";
+import { storyComponents } from "./story";
 import { UniLogos } from "./UniLogos";
 
 /**
@@ -64,9 +65,9 @@ export function Head({ kicker, children }: { kicker?: string; children: ReactNod
   );
 }
 
-/** 4 · Dwie kolumny (`wide` = proporcje 1,25 : 1). */
-export function TwoCol({ wide, children }: { wide?: boolean; children: ReactNode }) {
-  return <div className={`uni-cols${wide ? " uni-cols--wide" : ""}`}>{children}</div>;
+/** 4 · Dwie kolumny (`wide` = proporcje 1,25 : 1, `media` = wąski tekst + duży obraz po prawej). */
+export function TwoCol({ wide, media, children }: { wide?: boolean; media?: boolean; children: ReactNode }) {
+  return <div className={`uni-cols${wide ? " uni-cols--wide" : ""}${media ? " uni-cols--media" : ""}`}>{children}</div>;
 }
 
 /** Kolumna z opcjonalną etykietą; `alt` = etykieta w kolorze akcentu, `panel` = karta na tle. */
@@ -210,6 +211,7 @@ export function Notes({ children }: { children: ReactNode }) {
 }
 
 export const slideComponents = {
+  ...storyComponents,
   TitleSlide,
   Section,
   Head,
