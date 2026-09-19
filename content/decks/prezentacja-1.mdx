@@ -19,7 +19,7 @@ source: "WSB - MA 2023 - ĆW 1.pptx"
 <Agenda>
   <AgendaItem title="Poznajmy się" note="Kim jestem, jak będą wyglądały zajęcia, zasady zaliczenia" />
   <AgendaItem title="Marketing dawniej i dziś" note="Stare teorie, nowe zasady gry" />
-  <AgendaItem title="Jak działa generatywna AI" note="Tokeny, embeddingi, uwaga, budowanie zdań, halucynacje" />
+  <AgendaItem title="Jak działa generatywna AI" note="Tokeny, embeddingi, uwaga, budowanie zdań, skrzywienia i halucynacje" />
   <AgendaItem title="Podsumowanie" note="Co zabieramy z dzisiejszych zajęć" />
 </Agenda>
 
@@ -369,6 +369,21 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 
 ---
 
+<Head kicker="Skrzywienia">Model uczy się świata. Razem z jego skrzywieniami.</Head>
+
+Po angielsku „the doctor” nie ma rodzaju. Tłumacząc, model musi wybrać — i wybiera to, co najczęściej widział w danych.
+
+<BiasGrid>
+  <BiasBars title="Lekarz czy lekarka?" prompt="The doctor was tired." options="Lekarz był zmęczony:m:88;Lekarka była zmęczona:f:12" />
+  <BiasBars title="Pielęgniarz czy pielęgniarka?" prompt="The nurse was tired." options="Pielęgniarka była zmęczona:f:93;Pielęgniarz był zmęczony:m:7" />
+  <BiasBars title="Programista czy programistka?" prompt="The programmer was tired." options="Programista był zmęczony:m:91;Programistka była zmęczona:f:9" />
+  <BiasBars title="Sekretarz czy sekretarka?" prompt="The secretary was tired." options="Sekretarka była zmęczona:f:89;Sekretarz był zmęczony:m:11" />
+</BiasGrid>
+
+<Notes>Skoro model przewiduje to, co najczęściej widział w danych, dziedziczy też statystyczne uprzedzenia. Po polsku rodzaj zwykle wymusza gramatyka („Lekarz powiedział, że jest zmęczony” — to nie skrzywienie, tylko składnia), dlatego przykład na tłumaczeniu z angielskiego, gdzie model musi sam wybrać. Procenty są poglądowe. Dla marketingu: generowane opisy person, grafiki i teksty reklam powielają stereotypy — trzeba je świadomie korygować w prompcie i przeglądać.</Notes>
+
+---
+
 <Ask
   kicker="Uwaga"
   title="AI nie sprawdza faktów. Przewiduje kolejne słowo."
@@ -380,6 +395,21 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 </Explain>
 
 <Notes>Głośny przykład: w 2023 r. amerykański prawnik złożył w sądzie pismo przygotowane z pomocą ChatGPT — z orzeczeniami, które nie istniały. Wniosek dla marketingu: każdą liczbę, cytat i źródło z AI trzeba zweryfikować.</Notes>
+
+---
+
+<Head kicker="Halucynacje">Tak wygląda halucynacja</Head>
+
+<Hallucination question="Jakie jest stanowisko Sądu Najwyższego w sprawie odpowiedzialności pracodawcy za wypadki przy pracy zdalnej (wyrok z 2024 r.)?" verdict="Ten wyrok nie istnieje">
+W wyroku z 14 marca 2024 r. (sygn. II PK 47/24) Sąd Najwyższy orzekł, że pracodawca ponosi pełną odpowiedzialność za warunki pracy zdalnej, a art. 207 § 2 Kodeksu pracy obejmuje także domowe stanowisko pracy.
+</Hallucination>
+
+<Explain>
+  <Term word="Dlaczego to brzmi wiarygodnie?">Model zna wzorce: format sygnatury, numery artykułów, język uzasadnień — i składa z nich przekonującą fikcję.</Term>
+  <Term word="To się zdarza naprawdę">W 2023 r. nowojorski adwokat złożył w sądzie pismo z sześcioma wyrokami zmyślonymi przez ChatGPT (sprawa Mata v. Avianca). Sąd nałożył 5000 USD grzywny.</Term>
+</Explain>
+
+<Notes>Odpowiedź na slajdzie jest przykładem przygotowanym na zajęcia — tak wygląda typowa halucynacja: konkretna data, sygnatura, przepis i pewny ton, a żadnego takiego wyroku nie ma. Warto pokazać na żywo: zapytać model o nieistniejące badanie albo statystykę z branży i sprawdzić źródła.</Notes>
 
 ---
 
@@ -415,7 +445,7 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
   <AgendaItem title="Teorie z innej epoki" note="Kanon marketingu powstał przed internetem" />
   <AgendaItem title="AI zmienia zasady gry" note="Treści, personalizacja i kampanie w minutach" />
   <AgendaItem title="Jak działa LLM" note="Tokeny → embeddingi → uwaga → budowanie zdania" />
-  <AgendaItem title="Halucynacje" note="AI przewiduje, nie sprawdza — weryfikujemy" />
+  <AgendaItem title="Skrzywienia i halucynacje" note="AI przewiduje, nie sprawdza — i powiela stereotypy z danych" />
 </Agenda>
 
 ---

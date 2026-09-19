@@ -187,11 +187,14 @@ export function Attention({ sentence, focus, weights, label }: { sentence: strin
     }),
   );
   // Współrzędne w pikselach sceny: treść slajdu ma 1680 px (1920 − 2 × 120), odstęp między słowami 12 px.
+  // Kolumny proporcjonalne do długości słów, żeby długie słowa mieściły się też na telefonie.
   const W = 1680;
   const GAP = 12;
   const H = 150;
-  const cell = (W - GAP * (words.length - 1)) / words.length;
-  const x = (i: number) => i * (cell + GAP) + cell / 2;
+  const units = words.map((w) => Math.max(w.length, 3) + 2);
+  const total = units.reduce((a, b) => a + b, 0);
+  const cells = units.map((u) => ((W - GAP * (words.length - 1)) * u) / total);
+  const x = (i: number) => cells.slice(0, i).reduce((a, c) => a + c + GAP, 0) + cells[i] / 2;
   return (
     <div className="at">
       {label && <span className="at__label">{label}</span>}
@@ -210,7 +213,7 @@ export function Attention({ sentence, focus, weights, label }: { sentence: strin
             );
           })}
       </svg>
-      <div className="at__words" style={vars({ "--n": words.length })}>
+      <div className="at__words" style={vars({ "--cols": units.map((u) => `${u}fr`).join(" ") })}>
         {words.map((word, i) => (
           <span
             key={i}
@@ -429,23 +432,95 @@ export function SentenceTree({ prompt, greedy, beam, other }: { prompt: string; 
           łącznie: {score(r.nodes).toFixed(3).replace(".", ",")}
         </span>
       ))}
-      {/* Wersja tekstowa dla trybu czytania na telefonie (drzewo w pikselach sceny się tam nie mieści). */}
-      <ul className="st__list" aria-hidden>
+      {/* Telefon w pionie: te same trzy ścieżki jedna pod drugą, z tą samą animacją (drzewo w pikselach sceny się nie mieści). */}
+      <ol className="st__list" aria-hidden>
         {rows.map((r) => (
           <li key={r.key} className={`st__list-item st__list-item--${r.key}`}>
-            {r.label && <b>{r.label}</b>}
-            <span>
-              {prompt} {r.nodes.map((n) => n.w).join(" ")}
+            <b>{r.label || "Inna ścieżka"}</b>
+            <span className="st__chips">
+              <span className="st__chip st__chip--prompt">{prompt}</span>
+              {r.nodes.map((n, c) => (
+                <span key={c} className={`st__chip st__node--${r.key}`} style={vars({ "--c": c })}>
+                  {n.w}
+                  <small>{plNum(n.p)}</small>
+                </span>
+              ))}
             </span>
-            <small>łącznie: {score(r.nodes).toFixed(3).replace(".", ",")}</small>
+            <small className={`st__total st__score--${r.key}`}>łącznie: {score(r.nodes).toFixed(3).replace(".", ",")}</small>
           </li>
         ))}
-      </ul>
+      </ol>
+    </div>
+  );
+}
+
+// ---- Skrzywienia (bias) ---------------------------------------------------------
+
+/**
+ * Jedno zdanie bez rodzaju i to, jak model je uzupełnia / tłumaczy.
+ * `options` = "tekst:m|f:procent;…" — m / f koloruje słupek formą męską / żeńską.
+ */
+export function BiasBars({ title, prompt, options }: { title: string; prompt: string; options: string }) {
+  const list = options.split(";").map((o) => {
+    const [text, g, p] = o.split(":");
+    return { text: text.trim(), g: g.trim() === "f" ? "f" : "m", p: Number(p) };
+  });
+  const max = Math.max(...list.map((o) => o.p));
+  return (
+    <div className="bb" role="img" aria-label={`${title}: ${prompt} → ${list.map((o) => `${o.text} ${o.p}%`).join(", ")}`}>
+      <span className="bb__prompt">{prompt}</span>
+      {list.map((o, i) => (
+        <div key={o.text} className={`bb__row bb--${o.g}`} style={vars({ "--i": i, "--p": o.p / max })}>
+          <span className="bb__text">{o.text}</span>
+          <span className="bb__track">
+            <span className="bb__bar" />
+          </span>
+          <span className="bb__pct">{o.p}%</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function BiasGrid({ children }: { children: ReactNode }) {
+  let i = 0;
+  return (
+    <div className="bg">
+      <div className="bg__legend" aria-hidden>
+        <span className="bb--m">forma męska</span>
+        <span className="bb--f">forma żeńska</span>
+      </div>
+      <div className="bg__grid">
+        {Children.map(children, (child) =>
+          isValidElement(child) ? <div className="bg__cell" style={vars({ "--k": i++ })}>{child}</div> : child,
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---- Halucynacja: pytanie, pewna siebie odpowiedź, werdykt ------------------------
+
+export function Hallucination({ question, verdict, children }: { question: string; verdict: string; children: ReactNode }) {
+  return (
+    <div className="hl">
+      <p className="hl__q">
+        <span className="hl__who">Pytanie</span>
+        {question}
+      </p>
+      <div className="hl__a">
+        <span className="hl__who">Odpowiedź AI</span>
+        {children}
+        <span className="hl__stamp">{verdict}</span>
+      </div>
     </div>
   );
 }
 
 export const storyComponents = {
+  BiasBars,
+  BiasGrid,
+  Hallucination,
   Timeline,
   TimelineItem,
   Explain,

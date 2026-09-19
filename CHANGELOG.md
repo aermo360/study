@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.7.0] - 2026-09-19
+
+### Added
+- Prezentacja 1: slajd o skrzywieniach modelu (tłumaczenie „the doctor / the nurse…” — kogo model wybiera) i slajd „Tak wygląda halucynacja” (zmyślony wyrok z pieczątką, sprawa Mata v. Avianca). Komponenty `BiasGrid`/`BiasBars` i `Hallucination`.
+
+### Changed
+- Telefon: animacje startują dopiero, gdy slajd wjedzie na ekran (wcześniej wszystkie kończyły się zaraz po wczytaniu strony).
+- Telefon: drzewo budowania zdania jako trzy animowane ścieżki jedna pod drugą (zamiast statycznej listy).
+- Uwaga (self-attention): kolumny proporcjonalne do długości słów — na telefonie słowa nie są ucinane.
+
 ## [0.6.1] - 2026-09-19
 
 ### Changed

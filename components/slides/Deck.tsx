@@ -109,6 +109,25 @@ function Stage({
     };
   }, [fitKey, reading, ref]);
 
+  // Tryb czytania: wszystkie slajdy są naraz na stronie, więc animacje stoją (CSS), dopóki slajd
+  // nie wjedzie na ekran — dopiero wtedy dostaje data-inview i animacja rusza jak na rzutniku.
+  useEffect(() => {
+    const stage = ref.current;
+    if (!reading || !stage) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.setAttribute("data-inview", "");
+          io.unobserve(e.target);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    for (const s of stage.children) io.observe(s);
+    return () => io.disconnect();
+  }, [reading, ref]);
+
   return (
     <div className="deck-viewport" ref={viewportRef}>
       <div
