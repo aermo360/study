@@ -118,4 +118,62 @@ export function NodeFlow({ nodes }: { nodes: string }) {
   );
 }
 
-export const practiceComponents = { Tools, Tool, PromptParts, Exercise, NodeFlow };
+// ---- Schemat okna IDE --------------------------------------------------------------
+
+const CODE_LINES = [
+  [18, 30, 22],
+  [8, 40],
+  [8, 16, 34],
+  [16, 28],
+  [16, 20, 18],
+  [8, 12],
+  [0, 10],
+  [18, 26, 20],
+];
+
+/** Schematyczne okno IDE: pliki, edytor, terminal i panel agenta AI — części zapalają się po kolei z podpisami. */
+export function IdeMock({ file = "page.tsx", task, reply }: { file?: string; task?: string; reply?: string }) {
+  return (
+    <div className="ide" role="img" aria-label="Okno IDE: 1 pliki projektu, 2 edytor kodu, 3 terminal, 4 agent AI">
+      <div className="ide__bar" aria-hidden>
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="ide__files ide__zone" style={vars({ "--z": 0 })}>
+        <span className="ide__label">1 · Pliki projektu</span>
+        <ul>
+          <li>app/</li>
+          <li className="ide__file--on">{file}</li>
+          <li>layout.tsx</li>
+          <li>package.json</li>
+        </ul>
+      </div>
+      <div className="ide__editor ide__zone" style={vars({ "--z": 1 })}>
+        <span className="ide__label">2 · Edytor kodu</span>
+        <div className="ide__code" aria-hidden>
+          {CODE_LINES.map((line, i) => (
+            <div key={i} className="ide__line">
+              <span className="ide__ln">{i + 1}</span>
+              {line.map((w, j) => (
+                <span key={j} className={`ide__tok ide__tok--${j % 3}`} style={vars({ width: `${w}%`, opacity: w ? 1 : 0 })} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="ide__terminal ide__zone" style={vars({ "--z": 2 })}>
+        <span className="ide__label">3 · Terminal</span>
+        <code>$ npm run dev</code>
+        <code className="ide__ok">✓ Gotowe na http://localhost:3000</code>
+      </div>
+      <div className="ide__agent ide__zone" style={vars({ "--z": 3 })}>
+        <span className="ide__label">4 · Agent AI</span>
+        {task && <p className="ide__msg ide__msg--me">{task}</p>}
+        {reply && <p className="ide__msg">{reply}</p>}
+      </div>
+    </div>
+  );
+}
+
+export const practiceComponents = { Tools, Tool, PromptParts, Exercise, NodeFlow, IdeMock };

@@ -1,0 +1,344 @@
+---
+title: Prezentacja 3
+footer: Prezentacja 3
+description: "Ćwiczenia 3 — od projektu do działającej aplikacji: Stitch, Claude Design, IDE, iPaaS (n8n, Make), Antigravity, Claude Code, Codex."
+---
+
+<TitleSlide
+  title="Prezentacja 3"
+  badge="Ćwiczenia 3"
+  subtitle="Od pomysłu do działającej aplikacji — z AI"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>Stan narzędzi: wrzesień 2026. Wersje, ceny i limity zmieniają się co kilka tygodni — sprawdź przed zajęciami.</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Projektowanie z AI" note="Google Stitch, Claude Design" />
+  <AgendaItem title="Co to jest IDE" note="Warsztat, w którym powstaje kod" />
+  <AgendaItem title="Co to jest iPaaS" note="n8n i Make: aplikacje, które rozmawiają ze sobą" />
+  <AgendaItem title="Agenci, którzy piszą kod" note="Antigravity, Claude Code, Codex" />
+  <AgendaItem title="Prezent dla studentów" note="Rok Google AI za darmo" />
+</Agenda>
+
+---
+
+<Ask
+  kicker="Na rozgrzewkę"
+  title="Te slajdy zbudowałem w rozmowie z AI."
+  lead="Wygląd zaprojektował Claude Design, a stronę, na której je oglądacie, razem z panelem do zajęć, napisał Claude Code. Dziś pokażę, jak to działa."
+/>
+
+<Notes>Przykład z życia: study.growthhacking.pl — prezentacje, trzy skórki uczelni, panel grup i zarobków. Projekt w Claude Design, kod w Claude Code, serwer własny. Warto pokazać na żywo repozytorium albo historię zmian.</Notes>
+
+---
+
+<Head kicker="Mapa">Od czatu do agenta</Head>
+
+<Agenda>
+  <AgendaItem title="Czat" note="Odpowiada na pytania — Ty przepisujesz wynik" />
+  <AgendaItem title="Projektowanie" note="Rysuje ekrany i slajdy z opisu" />
+  <AgendaItem title="Automatyzacja" note="Łączy aplikacje i sama przekazuje dane" />
+  <AgendaItem title="Agent w IDE" note="Pisze kod, uruchamia go i poprawia" />
+  <AgendaItem title="Agent w tle" note="Pracuje sam nad zadaniem, Ty oceniasz wynik" />
+  <AgendaItem title="Wy" note="Opisujecie cel i sprawdzacie efekt" />
+</Agenda>
+
+<Notes>Z każdym poziomem AI robi więcej samodzielnie, a naszą rolą staje się dobre opisanie celu i sprawdzenie wyniku — jak u kierownika projektu.</Notes>
+
+---
+
+<Section number="01" title="Projektowanie z AI" note="Google Stitch, Claude Design" />
+
+---
+
+<Head kicker="Projektowanie">Z opisu do gotowego projektu</Head>
+
+<Tools>
+  <Tool name="Google Stitch" by="Google Labs" tag="darmowy" url="stitch.withgoogle.com">
+    Ekrany aplikacji i stron z opisu, szkicu albo zrzutu ekranu. Agent projektowy na nieskończonym płótnie, eksport do HTML/CSS, Tailwind i Figmy.
+  </Tool>
+  <Tool name="Claude Design" by="Anthropic · od kwietnia 2026" tag="plan Pro i wyżej" url="claude.ai/design">
+    Prototypy, slajdy, one-pagery i materiały marketingowe. Stosuje design system firmy, eksport do PDF, PPTX, Canvy i HTML, przekazanie do Claude Code.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="Prototyp">Klikalny model aplikacji lub strony — wygląda jak prawdziwy, ale jeszcze nie działa „na serio”.</Term>
+  <Term word="Design system">Zestaw zasad marki: kolory, fonty, przyciski, odstępy. Dzięki niemu każdy ekran wygląda spójnie.</Term>
+</Explain>
+
+<Notes>Stitch: duża aktualizacja w marcu 2026 (płótno, głos, agent projektowy, połączenie z narzędziami do kodu przez MCP), wtyczka do Figmy. Claude Design: premiera 17 kwietnia 2026 jako research preview dla planów Pro, Max, Team i Enterprise. Na zajęciach Stitch — jest darmowy; Claude Design pokazuję ze swojego konta.</Notes>
+
+---
+
+<Head kicker="Projektowanie">Anatomia promptu projektowego</Head>
+
+<PromptParts
+  lang="Prompt do Stitch / Claude Design"
+  parts="Landing page:typ;dla kawiarni BREW we Wrocławiu:marka;sekcje – hero, menu, opinie, mapa, zapis do newslettera:struktura;jasny, dużo bieli, bezszeryfowy:styl;kolor główny – głęboka zieleń:kolor;wersja na telefon i komputer:urządzenia"
+/>
+
+<Explain>
+  <Term word="Hero">Pierwszy, duży ekran strony: hasło, zdjęcie i główny przycisk. To on decyduje, czy ktoś zostanie.</Term>
+</Explain>
+
+---
+
+<Head kicker="Projektowanie">Od projektu do kodu</Head>
+
+<NodeFlow nodes="Opis:czego potrzebujesz i dla kogo|Projekt:Stitch albo Claude Design|Poprawki:komentarze i rozmowa|Eksport:HTML, Figma, PDF, PPTX|Kod:agent w IDE buduje resztę" />
+
+<Notes>Kluczowa zmiana: projekt nie kończy się obrazkiem dla programisty. Eksport w HTML albo paczka dla agenta (Claude Code, Antigravity) jest punktem startu działającej strony — wrócimy do tego w części 4.</Notes>
+
+---
+
+<Exercise title="Landing page marki" time="15 min" result="Dwa ekrany (komputer i telefon) strony głównej Waszej marki z zajęć 2.">
+
+1. Otwórzcie Stitch i wklejcie prompt według anatomii z poprzedniego slajdu.
+2. Dodajcie zrzut strony, która Wam się podoba, jako wzór stylu.
+3. Poprawcie dwie rzeczy rozmową, jedną — ręcznie.
+4. Wyeksportujcie kod HTML — przyda się w części 4.
+
+</Exercise>
+
+---
+
+<Section number="02" title="Co to jest IDE" note="Warsztat, w którym powstaje kod" />
+
+---
+
+<Head kicker="IDE">IDE, czyli warsztat programisty</Head>
+
+<IdeMock file="page.tsx" task="Dodaj formularz zapisu do newslettera" reply="Dodałem formularz i test. Uruchomiłem stronę — działa." />
+
+<Explain>
+  <Term word="IDE (Integrated Development Environment)">Zintegrowane środowisko programistyczne: pliki, edytor, terminal i podgląd w jednym oknie. Dziś także agent AI.</Term>
+</Explain>
+
+<Notes>Najpopularniejsze IDE: VS Code (darmowy, Microsoft), JetBrains (IntelliJ, PyCharm), a z AI w środku: Cursor, Google Antigravity. Wiele z nich to „VS Code z dodatkami”.</Notes>
+
+---
+
+<Head kicker="IDE">Notatnik a IDE</Head>
+
+<TwoCol>
+<Col label="Notatnik">
+
+- Piszesz tekst, nic więcej
+- Błąd widzisz dopiero po uruchomieniu
+- Każdy plik osobno
+
+</Col>
+<Col label="IDE" panel>
+
+- Podpowiada kod i wykrywa błędy od razu
+- Uruchamia program i pokazuje podgląd
+- Zna cały projekt, historię zmian (Git) i rozszerzenia
+- **Agent AI**: pisze, uruchamia i poprawia kod
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Terminal">Okno, w którym wydaje się komputerowi polecenia tekstem, np. „uruchom stronę”. Agenci AI świetnie go używają.</Term>
+  <Term word="Git">System zapisywania historii zmian w kodzie. Można wrócić do każdej wcześniejszej wersji.</Term>
+</Explain>
+
+---
+
+<Section number="03" title="Co to jest iPaaS" note="n8n i Make — aplikacje, które rozmawiają ze sobą" />
+
+---
+
+<Head kicker="iPaaS">Klej między aplikacjami</Head>
+
+Firma ma formularz, CRM, pocztę, arkusz i Slacka — każde osobno. iPaaS przekazuje dane między nimi sam, według Twojego scenariusza:
+
+<NodeFlow nodes="Formularz:ktoś zapisuje się na stronie|CRM:nowy kontakt w bazie|AI:ocenia i streszcza zgłoszenie|E-mail:spersonalizowana odpowiedź|Slack:powiadomienie dla handlowca" />
+
+<Explain>
+  <Term word="iPaaS (Integration Platform as a Service)">Usługa w chmurze do łączenia aplikacji bez pisania kodu: „kiedy stanie się X, zrób Y i Z”.</Term>
+</Explain>
+
+---
+
+<Head kicker="iPaaS">Słownik automatyzacji</Head>
+
+<Agenda>
+  <AgendaItem title="Trigger (wyzwalacz)" note="Zdarzenie, które startuje scenariusz: nowy e-mail, formularz, godzina" />
+  <AgendaItem title="Akcja" note="Krok, który wykonuje automat: zapisz, wyślij, przetłumacz" />
+  <AgendaItem title="Scenariusz (workflow)" note="Cały łańcuch: trigger i kolejne akcje" />
+  <AgendaItem title="API" note="„Wtyczka”, przez którą aplikacje wymieniają dane" />
+  <AgendaItem title="Webhook" note="Aplikacja sama daje znać, że coś się stało" />
+  <AgendaItem title="Agent AI" note="Krok, w którym model sam decyduje, co zrobić dalej" />
+</Agenda>
+
+---
+
+<Head kicker="iPaaS">n8n czy Make?</Head>
+
+<Tools>
+  <Tool name="n8n" by="Berlin · otwarty kod" tag="własny serwer za darmo" url="n8n.io">
+    Mocny w agentach AI i niestandardowej logice. Można postawić u siebie bez limitu uruchomień, w chmurze od 24 € miesięcznie.
+  </Tool>
+  <Tool name="Make" by="Praga · dawniej Integromat" tag="łatwy start" url="make.com">
+    Najbardziej wizualny: scenariusz jak mapa myśli. Darmowy plan 1000 kredytów miesięcznie, płatne od ok. 9 USD, agenci AI od 2026.
+  </Tool>
+</Tools>
+
+| | n8n | Make |
+|---|---|---|
+| Dla kogo | Bardziej techniczni, firmy z danymi u siebie | Marketing, małe firmy, szybki start |
+| Hosting | Chmura albo własny serwer | Tylko chmura |
+| Rozliczenie | Za uruchomienie scenariusza | Za kredyty (każdy krok) |
+
+<Notes>Ceny orientacyjne, wrzesień 2026. n8n działa na licencji „fair-code” (Sustainable Use License): za darmo do własnych potrzeb, z ograniczeniami przy odsprzedaży jako usługi. Make przeszło w 2025 r. z „operacji” na „kredyty”. Alternatywa: Zapier — najwięcej integracji, zwykle najdroższy.</Notes>
+
+---
+
+<Exercise title="Automat na leady" time="20 min" result="Zapis w formularzu → wiersz w arkuszu → mail z odpowiedzią napisaną przez AI.">
+
+1. Załóżcie darmowe konto w Make.
+2. Trigger: nowa odpowiedź w Formularzu Google.
+3. Akcje: dopisz wiersz w Arkuszu Google, niech AI napisze krótką odpowiedź, wyślij ją mailem.
+4. Przetestujcie, zapisując się sami.
+
+</Exercise>
+
+---
+
+<Section number="04" title="Agenci, którzy piszą kod" note="Antigravity, Claude Code, Codex" />
+
+---
+
+<Head kicker="Agenci">Vibe coding</Head>
+
+<Stat value="0" unit=" linijek" source="Termin „vibe coding” spopularyzował Andrej Karpathy w lutym 2025.">
+  kodu napisanych ręcznie. Opisujesz, co chcesz, AI programuje, Ty oceniasz efekt.
+</Stat>
+
+<Explain>
+  <Term word="Vibe coding">Programowanie przez rozmowę: zamiast pisać kod, opisujesz cel i akceptujesz to, co zbuduje AI.</Term>
+  <Term word="Haczyk">Świetne do prototypów i narzędzi dla siebie. Przy danych klientów i płatnościach ktoś musi rozumieć, co powstało.</Term>
+</Explain>
+
+---
+
+<Head kicker="Agenci">Trzej agenci do kodu</Head>
+
+<Tools>
+  <Tool name="Antigravity" by="Google · od listopada 2025" tag="darmowy plan" url="antigravity.google">
+    IDE, aplikacja desktopowa i CLI. Zespoły agentów pracujące równolegle, domyślnie Gemini 3.5 Flash.
+  </Tool>
+  <Tool name="Claude Code" by="Anthropic" tag="od planu Pro" url="claude.com/product/claude-code">
+    W terminalu, w IDE, w aplikacji desktopowej i w przeglądarce. Planuje, pisze, uruchamia i testuje.
+  </Tool>
+  <Tool name="Codex" by="OpenAI" tag="w planach ChatGPT" url="openai.com/codex">
+    Aplikacja na Maca i Windows, CLI, IDE i chmura: kilka zadań naraz, każde w osobnej piaskownicy.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="CLI">Program obsługiwany w terminalu, poleceniami tekstowymi — bez okienek i przycisków.</Term>
+  <Term word="Piaskownica (sandbox)">Odizolowane środowisko, w którym agent może bezpiecznie próbować, nie psując reszty komputera.</Term>
+</Explain>
+
+<Notes>Antigravity: premiera w listopadzie 2025; na Google I/O 2026 doszła osobna aplikacja desktopowa, CLI i SDK; darmowy plan dla osób prywatnych z limitami, wyższe limity w planach Google AI. Claude Code: w planach Pro (ok. 20 USD), Max, Team i Enterprise — nie ma go w planie darmowym. Codex: w planach ChatGPT, zadania w chmurze od planu Plus.</Notes>
+
+---
+
+<Head kicker="Agenci">Jak pracuje agent</Head>
+
+<NodeFlow nodes="Zadanie:opisujesz cel|Plan:agent rozpisuje kroki|Kod:tworzy i zmienia pliki|Test:uruchamia i sprawdza|Ty:przeglądasz i akceptujesz" />
+
+<Explain>
+  <Term word="Różnica względem czatu">Czat daje Ci kod do skopiowania. Agent sam go zapisuje, uruchamia, widzi błąd i poprawia — w pętli, aż zadziała.</Term>
+</Explain>
+
+---
+
+<Head kicker="Agenci">Anatomia zadania dla agenta</Head>
+
+<PromptParts
+  lang="Polecenie w Claude Code / Antigravity / Codex"
+  parts="Zbuduj stronę zapisów na warsztaty kawowe:cel;użyj projektu z Stitch z folderu design:materiały;zapisy trafiają do Arkusza Google:dane;limit 20 miejsc, bez logowania:ograniczenia;dodaj test formularza:weryfikacja;najpierw pokaż plan, potem koduj:sposób pracy"
+/>
+
+<Notes>Najważniejsza część to ostatnia: „najpierw plan”. Agent, który od razu koduje, często rozwiązuje nie ten problem. Plan czyta się w minutę, a oszczędza godzinę.</Notes>
+
+---
+
+<Head kicker="Agenci">Na co uważać</Head>
+
+<Agenda>
+  <AgendaItem title="Sekrety" note="Hasła i klucze API nigdy w kodzie ani w czacie" />
+  <AgendaItem title="Uprawnienia" note="Agent pyta przed usunięciem plików — nie wyłączajcie tego" />
+  <AgendaItem title="Historia zmian" note="Git przed każdą większą zmianą — da się cofnąć" />
+  <AgendaItem title="Przegląd" note="Czytajcie, co agent zmienił, zanim to opublikujecie" />
+  <AgendaItem title="Koszty" note="Limity planu kończą się szybciej, niż się wydaje" />
+  <AgendaItem title="Dane klientów" note="Nie wklejamy ich do narzędzi bez umowy firmy" />
+</Agenda>
+
+---
+
+<Exercise title="Strona, która działa" time="25 min" result="Strona marki uruchomiona na Waszym komputerze, z działającym formularzem.">
+
+1. Zainstalujcie Antigravity (darmowy plan).
+2. Wrzućcie do folderu kod z Stitch z części 1.
+3. Dajcie agentowi zadanie według anatomii — najpierw plan.
+4. Poproście o jedną zmianę i sprawdźcie ją w podglądzie.
+
+</Exercise>
+
+---
+
+<Section number="05" title="Prezent dla studentów" note="Google AI Plus na rok za darmo" />
+
+---
+
+<Head kicker="Dla studentów">Znowu jest promocja</Head>
+
+<Stat value="12" unit=" mies." source="Google, oferta dla studentów w Polsce. Odbiór do 31 grudnia 2026.">
+  Google AI Plus za darmo: Gemini z 2× wyższymi limitami, wideo w Gemini Omni, tryb Live i 400 GB na Dysku.
+</Stat>
+
+<Explain>
+  <Term word="Plus, nie Pro">W Polsce studenci dostają Google AI Plus. Darmowy rok AI Pro jest w tym roku tylko dla studentów w USA.</Term>
+</Explain>
+
+<Notes>Źródło: gemini.google/pl/students oraz blog Google z 19 sierpnia 2026. Z oferty mogą skorzystać także ci, którzy w 2025 r. mieli darmowe AI Pro.</Notes>
+
+---
+
+<Head kicker="Dla studentów">Jak odebrać</Head>
+
+<Agenda>
+  <AgendaItem title="Wejdź na stronę" note="gemini.google/pl/students" />
+  <AgendaItem title="Potwierdź status studenta" note="Weryfikacja przez SheerID, trzeba mieć 18 lat" />
+  <AgendaItem title="Podaj kartę" note="Wymagana przy rejestracji, przez rok nic nie płacisz" />
+  <AgendaItem title="Ustaw przypomnienie" note="Po roku 23,99 zł miesięcznie, jeśli nie anulujesz" />
+</Agenda>
+
+<Notes>Status studenta trzeba potwierdzać co roku. Najlepiej od razu ustawić w kalendarzu przypomnienie na 11. miesiąc.</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Stitch, Claude Design" note="Projekt strony i slajdów z opisu" />
+  <AgendaItem title="IDE" note="Warsztat kodu: pliki, edytor, terminal, agent" />
+  <AgendaItem title="iPaaS: n8n, Make" note="Automaty łączące aplikacje bez kodu" />
+  <AgendaItem title="Antigravity, Claude Code, Codex" note="Agenci, którzy piszą i uruchamiają kod" />
+  <AgendaItem title="Google AI Plus" note="Rok za darmo dla studentów — do końca 2026" />
+  <AgendaItem title="Wasza rola" note="Dobry opis celu i sprawdzenie efektu" />
+</Agenda>
+
+---
+
+<Ask kicker="Na koniec" title="Pokażcie, co zbudowaliście" lead="Landing, automat na leady albo działająca strona: 2 minuty na parę. Co agent zrobił dobrze, a co musieliście poprawić?" />

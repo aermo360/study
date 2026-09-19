@@ -38,7 +38,7 @@ Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 
 `Quote`, `Ask`, `FullImage`, `Contact`/`ContactColumn`/`ContactItem`, `Panel`, `Caption`, `Mark`, `Badge`, `Notes`.
 Opowieść i animacje (`story.tsx`): `Timeline`, `Explain`/`Term` (słowniczek), `Tokens`, `Attention`, `NextToken`,
 `EmbeddingBars`, `SentenceTree`, `BiasGrid`/`BiasBars`, `Hallucination` i inne. Warsztaty (`practice.tsx`):
-`Tools`/`Tool` (karty narzędzi), `PromptParts` (anatomia promptu), `Exercise` (ćwiczenie z czasem), `NodeFlow`.
+`Tools`/`Tool` (karty narzędzi), `PromptParts` (anatomia promptu), `Exercise` (ćwiczenie z czasem), `NodeFlow`, `IdeMock` (schemat okna IDE).
 Zwykłe listy, tabele i bloki kodu z Markdownu dostają style projektu automatycznie (`lib/rehype-uni.ts`).
 Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Przykład: `content/decks/prezentacja-1.mdx`.
 

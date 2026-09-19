@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.9.0] - 2026-09-19
+
+### Added
+- „Prezentacja 3” (`/s/prezentacja-3`): od pomysłu do aplikacji z AI — Google Stitch i Claude Design, czym jest IDE, iPaaS (n8n, Make), vibe coding, agenci do kodu (Antigravity, Claude Code, Codex), darmowy rok Google AI Plus dla studentów w Polsce (do 31.12.2026). Stan: wrzesień 2026.
+- Komponent `IdeMock`: schematyczne okno IDE (pliki, edytor, terminal, agent AI) z wersją na telefon.
+
 ## [0.8.0] - 2026-09-19
 
 ### Added
