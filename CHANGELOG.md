@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.6.1] - 2026-09-19
+
+### Changed
+- Prezentacja ćw. 1 nazywa się „Prezentacja 1” (`/s/prezentacja-1`), bez nazwy przedmiotu e-marketing; stary adres przekierowuje na nowy.
+
+### Removed
+- Prezentacja demonstracyjna „Analityka internetowa”.
+
 ## [0.6.0] - 2026-09-19
 
 ### Added

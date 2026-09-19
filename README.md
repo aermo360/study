@@ -37,9 +37,9 @@ Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 
 (`components/slides/layouts.tsx`): `TitleSlide`, `Section`, `Head`, `TwoCol`/`Col`, `Agenda`/`AgendaItem`, `Stat`,
 `Quote`, `Ask`, `FullImage`, `Contact`/`ContactColumn`/`ContactItem`, `Panel`, `Caption`, `Mark`, `Badge`, `Notes`.
 Zwykłe listy, tabele i bloki kodu z Markdownu dostają style projektu automatycznie (`lib/rehype-uni.ts`).
-Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Wzorcowy wykład: `content/decks/analityka-internetowa.mdx`.
+Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Przykład: `content/decks/prezentacja-1.mdx`.
 
-Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (wzór: `analityka-internetowa.mdx`).
+Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (wzór: `prezentacja-1.mdx`).
 
 ## Wdrożenie (Hetzner 157.180.18.130)
 

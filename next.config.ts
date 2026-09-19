@@ -13,6 +13,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // Stary adres prezentacji (link mógł trafić do studentów); query (?uni, ?course) przechodzi dalej.
+  async redirects() {
+    return [{ source: "/s/e-marketing-automation-cw1", destination: "/s/prezentacja-1", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

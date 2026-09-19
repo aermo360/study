@@ -29,7 +29,7 @@ async function main() {
     .insert(topics)
     .values(
       ["Wprowadzenie", "Persony i segmentacja", "SEO", "Kampanie płatne", "Analityka", "Projekt końcowy"].map(
-        (title, i) => ({ courseId: mkt.id, title, position: i + 1, deckSlug: i === 0 ? "analityka-internetowa" : null }),
+        (title, i) => ({ courseId: mkt.id, title, position: i + 1, deckSlug: i === 0 ? "prezentacja-1" : null }),
       ),
     )
     .returning();
