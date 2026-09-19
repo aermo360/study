@@ -43,7 +43,12 @@ Wagi: **K** krytyczne · **W** ważne · **D** drobne. Status: ✅ naprawione ·
 
 | # | Waga | Znalezisko | Status |
 |---|---|---|---|
-| O1 | K | Dysk serwera 97% (5,8 GB wolne). Cache budowania Dockera na serwerze: 53,7 GB (wspólny dla wszystkich projektów), każdy build Study dokłada ~1 GB. Zapełnienie dysku zatrzyma wszystkie aplikacje. | ⏳ decyzja użytkownika (sprzątanie cache / build poza serwerem) |
+| O1 | K | Dysk serwera 97% (po wdrożeniu audytu 4,7 GB wolne). Cache budowania Dockera na serwerze: 53,7 GB (wspólny dla wszystkich projektów), każdy build Study dokłada ~1 GB. Zapełnienie dysku zatrzyma wszystkie aplikacje. | ⏳ decyzja użytkownika (sprzątanie cache / build poza serwerem) |
 | O2 | W | Brak kopii zapasowej poza serwerem. Kopie lokalne działają (cron 03:17, odtworzenie przetestowane). | ⏳ potrzebny cel (np. Hetzner Storage Box) |
 | O3 | W | Wdrożenie ręczne (rsync + build), brak healthchecku aplikacji. | ✅ `deploy/deploy.sh` + healthcheck w compose |
-| O4 | W | Brak CI i testów integracyjnych warstwy danych/akcji. | ✅ GitHub Actions (lint, typy, testy z Postgres), testy integracyjne |
+| O4 | W | Brak CI i testów integracyjnych warstwy danych/akcji. | ✅ testy integracyjne (`npm run test:db`); ⏳ workflow CI gotowy, ale GitHub nie uruchamia zadań: nieudana płatność / limit wydatków na koncie |
+
+## Wdrożenie audytu (2026-09-19)
+- Commit `4379d1a` wdrożony skryptem `deploy/deploy.sh`: backup przed wdrożeniem, healthcheck `healthy`, migracja `0002` (indeks `sessions_group_starts_uq`) zastosowana, 55 zajęć bez zmian.
+- Nagłówki bezpieczeństwa potwierdzone przez Cloudflare; kopie bazy 700/600.
+- Pomiar odstępów (11 ekranów × 375/768/1440 px): 0 zgłoszeń. Testy: 47 jednostkowych + 4 integracyjne.
