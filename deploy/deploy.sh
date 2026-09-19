@@ -13,7 +13,8 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 npm run check
 
-rsync -az --delete-after \
+# --chmod: pliki czytelne dla użytkownika kontenera (node), niezależnie od uprawnień lokalnych.
+rsync -az --delete-after --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
   --exclude='.git' --exclude='node_modules' --exclude='.next' --exclude='.env*' --exclude='.claude' \
   --exclude='.pgdata' --exclude='scripts/.venv' --exclude='__pycache__' --exclude='.DS_Store' \
   --exclude='tsconfig.tsbuildinfo' --exclude='*.csv' \
