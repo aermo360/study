@@ -20,7 +20,7 @@ source: "WSB - MA 2023 - ĆW 1.pptx"
 <Agenda>
   <AgendaItem title="Poznajmy się" note="Kim jestem, jak będą wyglądały zajęcia, zasady zaliczenia" />
   <AgendaItem title="Marketing dawniej i dziś" note="Stare teorie, nowe zasady gry" />
-  <AgendaItem title="Jak działa generatywna AI" note="Tokeny, znaczenie słów, uwaga, kolejne słowo" />
+  <AgendaItem title="Jak działa generatywna AI" note="Tokeny, embeddingi, uwaga, budowanie zdań, halucynacje" />
   <AgendaItem title="Podsumowanie" note="Co zabieramy z dzisiejszych zajęć" />
 </Agenda>
 
@@ -182,6 +182,16 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 
 ---
 
+<Head kicker="Tempo zmian">Co to znaczy dla pracy?</Head>
+
+<Stat value="300" unit=" mln" source="Goldman Sachs, marzec 2023">
+  etatów w największych gospodarkach może zostać narażonych na automatyzację przez generatywną AI.
+</Stat>
+
+<Notes>To ekwiwalent pełnych etatów, a nie liczba zwolnień — raport mówi o ekspozycji na automatyzację. Dobry moment na pytanie: które zadania marketera AI przejmie najpierw?</Notes>
+
+---
+
 <Ask
   kicker="Wniosek"
   title="AI nie jest kolejnym narzędziem w skrzynce. Zmienia zasady gry."
@@ -214,14 +224,60 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 
 ---
 
-<Head kicker="Krok 2">Znaczenie zapisane w liczbach</Head>
+<Head kicker="Krok 2">Słowo poznajemy po towarzystwie</Head>
+
+<ContextCloud
+  word="kawa"
+  near="pić|poranna|filiżanka|czarna|mleko|ekspres|kubek|kofeina"
+  far="zebra|kwantowy|polka|śruba|wulkan|podatek"
+/>
+
+<Notes>Model czyta miliardy zdań i zapamiętuje, jakie słowa pojawiają się obok danego słowa, a jakie prawie nigdy. „Kawa” często stoi obok „pić”, „filiżanka”, „mleko” — prawie nigdy obok „zebra” czy „kwantowy”.</Notes>
+
+---
+
+<Head kicker="Krok 2">Z towarzystwa powstaje lista liczb</Head>
+
+<EmbeddingBars
+  word="kawa"
+  values="0.21,-0.54,0.83,0.37,-0.18,0.66,-0.72,0.45,0.12,-0.31,0.91,-0.47,0.28,0.59,-0.64,0.08,0.74,-0.26,0.52,-0.85,0.33,0.17,-0.41,0.69"
+  more="…i jeszcze kilkaset kolejnych liczb. Taką listę nazywamy embeddingiem (wektorem słowa)."
+/>
+
+<Notes>Model dostraja te liczby tak długo, aż dobrze oddają, w jakim towarzystwie słowo występuje. Wartości na slajdzie są poglądowe; prawdziwe embeddingi mają setki lub tysiące wymiarów.</Notes>
+
+---
+
+<Head kicker="Krok 2">Jak opis mieszkania w ogłoszeniu</Head>
+
+| Mieszkanie | Wartość | Słowo „kawa” | Wartość |
+| --- | --- | --- | --- |
+| Liczba pokoi | 3 | cecha nr 1 | 0,21 |
+| Piętro | 4 | cecha nr 2 | −0,54 |
+| Metraż | 62 m² | cecha nr 3 | 0,83 |
+| Odległość od centrum | 2,5 km | cecha nr 4 | 0,37 |
+| Balkon | tak | … | … |
+
+<Caption>Mieszkanie opisujemy kilkoma cechami, słowo — setkami. Nie wiemy dokładnie, co znaczy każda z tych liczb, ale słowa używane podobnie mają podobne wartości.</Caption>
+
+---
+
+<Head kicker="Krok 2">Podobne słowa — podobne liczby</Head>
+
+<EmbeddingCompare rows="morze:0.62,-0.41,0.85,0.12,-0.73,0.34,0.58,-0.22,0.91,-0.15,0.44,-0.66,0.27,0.71,-0.38,0.19;ocean:0.58,-0.47,0.79,0.2,-0.69,0.28,0.63,-0.3,0.88,-0.08,0.37,-0.61,0.35,0.66,-0.45,0.12;rower:0.04,0.32,0.37,0.74,-0.06,-0.32,0.15,0.48,0.12,0.36,-0.39,-0.14,0.85,0.12,0.27,-0.46" />
+
+<Notes>„Morze” i „ocean” nie są w pełni wymienne („jestem na morzu” ≠ „jestem na oceanie” w każdym kontekście), ale ich znaczenia są bliskie — i embeddingi pozwalają tę bliskość zmierzyć liczbą. Podobieństwo na slajdzie jest policzone naprawdę (cosinus), choć same wektory są poglądowe.</Notes>
+
+---
+
+<Head kicker="Krok 2">Mapa znaczeń</Head>
 
 <WordMap
   groups="a:Zwierzęta;b:Transport;c:Marketing;d:Woda"
   points="pies:10,22:a;kot:17,34:a;chomik:8,46:a;samochód:60,14:b;autobus:72,26:b;pociąg:62,38:b;rower:82,12:b;reklama:30,66:c;kampania:40,80:c;promocja:20,86:c;baner:44,58:c;morze:74,66:d;ocean:84,80:d;jezioro:66,86:d"
 />
 
-<Notes>Każde słowo to lista setek liczb (embedding), wyliczona z tego, w jakich kontekstach słowo występuje w tekstach treningowych. Po zredukowaniu do dwóch wymiarów widać grupy: słowa używane podobnie leżą blisko siebie — jak „morze” i „ocean”.</Notes>
+<Notes>Gdy setki liczb zredukujemy do dwóch, każde słowo staje się punktem na mapie. Widać grupy: zwierzęta, transport, woda — słowa używane podobnie leżą blisko siebie. To pierwszy krok, by model mógł generować tekst.</Notes>
 
 ---
 
@@ -243,6 +299,16 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 
 ---
 
+<Head kicker="Krok 3">Do kogo odnosi się „był”?</Head>
+
+<Attention label="…bo był najedzony → pies" sentence="Pies|nie|zjadł|kości,|bo|był|najedzony" focus="5" weights="0:1,3:0.2,6:0.55" />
+
+<Attention label="…bo była twarda → kość" sentence="Pies|nie|zjadł|kości,|bo|była|twarda" focus="5" weights="0:0.2,3:1,6:0.55" />
+
+<Notes>Wystarczy zmienić jedno słowo na końcu zdania, a model przelicza uwagę: raz „był” wskazuje na psa, raz „była” na kość. Po polsku pomaga też rodzaj gramatyczny, ale mechanizm jest ten sam — uwaga sięga do całego zdania, a nawet poza nie.</Notes>
+
+---
+
 <Head kicker="Krok 4">Model zgaduje kolejne słowo</Head>
 
 <NextToken
@@ -251,6 +317,19 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 />
 
 <Notes>Model przypisuje każdemu tokenowi prawdopodobieństwo, wybiera kolejne słowo i powtarza to aż do końca odpowiedzi. Wybieranie zawsze najbardziej prawdopodobnego słowa („greedy search”) daje czasem dziwne zdania — dlatego stosuje się m.in. beam search, który ocenia całe ciągi słów. Liczby są poglądowe.</Notes>
+
+---
+
+<Head kicker="Krok 4">Jak powstaje całe zdanie</Head>
+
+<SentenceTree
+  prompt="Marketing to"
+  greedy="sztuka:0.40|sprzedawania:0.30|wszystkiego:0.15|wszystkim:0.20"
+  other="narzędzie:0.25|do:0.55|zwiększania:0.35|sprzedaży:0.70"
+  beam="proces:0.35|tworzenia:0.60|wartości:0.70|dla klienta:0.80"
+/>
+
+<Notes>Greedy search bierze zawsze najbardziej prawdopodobne kolejne słowo („sztuka” ma 0,40) — ale całe zdanie wychodzi słabe („sztuka sprzedawania wszystkiego wszystkim”, łącznie 0,004). Beam search śledzi kilka ścieżek naraz i wybiera najlepsze całe zdanie: „proces tworzenia wartości dla klienta” (0,118), choć zaczynało się od mniej prawdopodobnego słowa. Prawdopodobieństwa są poglądowe.</Notes>
 
 ---
 
@@ -293,7 +372,7 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 <Agenda>
   <AgendaItem title="Teorie z innej epoki" note="Kanon marketingu powstał przed internetem" />
   <AgendaItem title="AI zmienia zasady gry" note="Treści, personalizacja i kampanie w minutach" />
-  <AgendaItem title="Jak działa LLM" note="Tokeny → znaczenie → uwaga → kolejne słowo" />
+  <AgendaItem title="Jak działa LLM" note="Tokeny → embeddingi → uwaga → budowanie zdania" />
   <AgendaItem title="Halucynacje" note="AI przewiduje, nie sprawdza — weryfikujemy" />
 </Agenda>
 

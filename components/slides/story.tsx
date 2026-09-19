@@ -234,4 +234,187 @@ export function NextToken({ prompt, options }: { prompt: string; options: string
   );
 }
 
-export const storyComponents = { Timeline, TimelineItem, QrRow, Qr, Tokens, WordMap, ReadingModes, Attention, NextToken };
+// ---- Kontekst słowa („poznasz słowo po towarzystwie”) -------------------------
+
+/**
+ * `near` / `far` = słowa rozdzielone „|”. Bliskie pojawiają się wokół słowa, dalekie — przygaszone na obrzeżach.
+ */
+export function ContextCloud({ word, near, far }: { word: string; near: string; far: string }) {
+  const place = (list: string[], rx: number, ry: number, offset: number) =>
+    list.map((w, i) => {
+      const a = offset + (i / list.length) * Math.PI * 2;
+      return { w, x: 50 + rx * Math.cos(a), y: 50 + ry * Math.sin(a), i };
+    });
+  const nearList = place(near.split("|"), 21, 30, -Math.PI / 2);
+  const farList = place(far.split("|"), 43, 42, -Math.PI / 2 + 0.35);
+  return (
+    <div className="cc">
+      <div className="cc__area">
+        <span className="cc__word">{word}</span>
+        {nearList.map((p) => (
+          <span key={`n-${p.w}`} className="cc__near" style={vars({ left: `${p.x}%`, top: `${p.y}%`, "--i": p.i })}>
+            {p.w}
+          </span>
+        ))}
+        {farList.map((p) => (
+          <span key={`f-${p.w}`} className="cc__far" style={vars({ left: `${p.x}%`, top: `${p.y}%`, "--i": p.i })}>
+            {p.w}
+          </span>
+        ))}
+      </div>
+      <div className="cc__legend">
+        <span className="cc__key cc__key--near">często obok „{word}”</span>
+        <span className="cc__key cc__key--far">prawie nigdy obok</span>
+      </div>
+    </div>
+  );
+}
+
+// ---- Embedding: słowo jako lista liczb ----------------------------------------
+
+const parseNums = (v: string) => v.split(",").map((n) => Number(n.trim()));
+const plNum = (n: number) => n.toFixed(2).replace(".", ",").replace("-", "−");
+
+/** Słupki wartości wektora (dodatnie w górę, ujemne w dół) + początek listy liczb. */
+export function EmbeddingBars({ word, values, more }: { word: string; values: string; more?: string }) {
+  const nums = parseNums(values);
+  return (
+    <div className="eb">
+      <div className="eb__head">
+        <span className="eb__word">{word}</span>
+        <span className="eb__eq">=</span>
+        <span className="eb__list">
+          [{nums.slice(0, 6).map(plNum).join("; ")}; …]
+        </span>
+      </div>
+      <div className="eb__bars" role="img" aria-label={`Wektor słowa ${word}`}>
+        {nums.map((n, i) => (
+          <span key={i} className="eb__cell">
+            <span className={`eb__bar ${n < 0 ? "eb__bar--neg" : ""}`} style={vars({ "--v": Math.abs(n), "--i": i })} />
+          </span>
+        ))}
+      </div>
+      {more && <span className="eb__more">{more}</span>}
+    </div>
+  );
+}
+
+function cosine(a: number[], b: number[]) {
+  let dot = 0;
+  let na = 0;
+  let nb = 0;
+  a.forEach((x, i) => {
+    dot += x * b[i];
+    na += x * x;
+    nb += b[i] * b[i];
+  });
+  return dot / Math.sqrt(na * nb);
+}
+
+/** `rows` = "słowo:1,2,3;słowo2:…" — porównanie wektorów; podobieństwo (cosinus) do pierwszego słowa. */
+export function EmbeddingCompare({ rows }: { rows: string }) {
+  const list = rows.split(";").map((r) => {
+    const [word, values] = r.split(":");
+    return { word: word.trim(), nums: parseNums(values) };
+  });
+  const base = list[0];
+  return (
+    <div className="ec">
+      {list.map((r, k) => (
+        <div key={r.word} className="ec__row" style={vars({ "--k": k })}>
+          <span className="ec__word">{r.word}</span>
+          <span className="eb__bars eb__bars--small">
+            {r.nums.map((n, i) => (
+              <span key={i} className="eb__cell">
+                <span className={`eb__bar ${n < 0 ? "eb__bar--neg" : ""}`} style={vars({ "--v": Math.abs(n), "--i": i + k * 4 })} />
+              </span>
+            ))}
+          </span>
+          <span className="ec__sim">
+            {k === 0 ? "wzorzec" : `podobieństwo: ${plNum(cosine(base.nums, r.nums))}`}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ---- Budowanie zdania: greedy vs beam search -----------------------------------
+
+/**
+ * Trzy ścieżki od `prompt`: `greedy` (zawsze najbardziej prawdopodobne kolejne słowo),
+ * `beam` (najlepsze całe zdanie) i `other`. Format ścieżki: "słowo:prawdopodobieństwo|…".
+ * Łączna ocena ścieżki = iloczyn prawdopodobieństw (wyliczany).
+ */
+export function SentenceTree({ prompt, greedy, beam, other }: { prompt: string; greedy: string; beam: string; other: string }) {
+  const parse = (p: string) =>
+    p.split("|").map((n) => {
+      const [w, pr] = n.split(":");
+      return { w: w.trim(), p: Number(pr) };
+    });
+  const rows = [
+    { key: "greedy", nodes: parse(greedy), label: "Greedy: zawsze najlepsze kolejne słowo" },
+    { key: "other", nodes: parse(other), label: "" },
+    { key: "beam", nodes: parse(beam), label: "Beam search: najlepsze całe zdanie" },
+  ];
+  // Układ w pikselach sceny (treść slajdu: 1680 px).
+  const W = 1680;
+  const H = 400;
+  const PROMPT_W = 250;
+  const cols = Math.max(...rows.map((r) => r.nodes.length));
+  const colW = (W - PROMPT_W - 60 - 300) / cols;
+  const colX = (c: number) => PROMPT_W + 60 + c * colW;
+  const rowY = (r: number) => 60 + r * 140;
+  const score = (nodes: { p: number }[]) => nodes.reduce((a, n) => a * n.p, 1);
+  return (
+    <div className="st" style={vars({ height: `${H}px` })}>
+      <svg className="st__edges" viewBox={`0 0 ${W} ${H}`} aria-hidden>
+        {rows.map((r, ri) => (
+          <g key={r.key} className={`st__path st__path--${r.key}`}>
+            <path d={`M ${PROMPT_W} ${rowY(1)} C ${PROMPT_W + 40} ${rowY(1)}, ${colX(0) - 40} ${rowY(ri)}, ${colX(0)} ${rowY(ri)}`} />
+            {r.nodes.slice(1).map((_, c) => (
+              <path key={c} d={`M ${colX(c)} ${rowY(ri)} L ${colX(c + 1)} ${rowY(ri)}`} />
+            ))}
+          </g>
+        ))}
+      </svg>
+      <span className="st__prompt" style={vars({ top: `${rowY(1)}px` })}>
+        {prompt}
+      </span>
+      {rows.map((r, ri) =>
+        r.nodes.map((n, c) => (
+          <span
+            key={`${r.key}-${c}`}
+            className={`st__node st__node--${r.key}`}
+            style={vars({ left: `${colX(c)}px`, top: `${rowY(ri)}px`, "--c": c })}
+          >
+            {n.w}
+            <small>{plNum(n.p)}</small>
+          </span>
+        )),
+      )}
+      {rows.map((r, ri) => (
+        <span key={`s-${r.key}`} className={`st__score st__score--${r.key}`} style={vars({ top: `${rowY(ri)}px` })}>
+          {r.label && <b>{r.label}</b>}
+          łącznie: {score(r.nodes).toFixed(3).replace(".", ",")}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export const storyComponents = {
+  Timeline,
+  TimelineItem,
+  QrRow,
+  Qr,
+  Tokens,
+  WordMap,
+  ReadingModes,
+  Attention,
+  NextToken,
+  ContextCloud,
+  EmbeddingBars,
+  EmbeddingCompare,
+  SentenceTree,
+};
