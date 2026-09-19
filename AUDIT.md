@@ -52,3 +52,17 @@ Wagi: **K** krytyczne · **W** ważne · **D** drobne. Status: ✅ naprawione ·
 - Commit `4379d1a` wdrożony skryptem `deploy/deploy.sh`: backup przed wdrożeniem, healthcheck `healthy`, migracja `0002` (indeks `sessions_group_starts_uq`) zastosowana, 55 zajęć bez zmian.
 - Nagłówki bezpieczeństwa potwierdzone przez Cloudflare; kopie bazy 700/600.
 - Pomiar odstępów (11 ekranów × 375/768/1440 px): 0 zgłoszeń. Testy: 47 jednostkowych + 4 integracyjne.
+
+## Audyt prezentacji i silnika slajdów (2026-09-19, po przeróbce ćw. 1)
+
+| # | Waga | Znalezisko | Status |
+|---|---|---|---|
+| P1 | W | Eksport PDF: animowane elementy (chmura słów, drzewo zdania, tokeny…) drukowały się puste — druk łapał stan sprzed animacji. | ✅ w druku animacje od razu w stanie końcowym (sprawdzone: 34 strony PDF) |
+| P2 | W | Tryb czytania na telefonie: drzewo zdania (pozycje w pikselach sceny) nachodziło na siebie. | ✅ na telefonie lista trzech zdań z wynikami |
+| P3 | W | Po animacji wejścia elementy mapy słów, chmury i drzewa przesuwały się (animacja nadpisywała `transform`). | ✅ wyśrodkowanie przez osobną właściwość `translate` |
+| P4 | D | Slajd tytułowy ćw. 1: nieaktualny podtytuł („…narzędzia no code”) i e-mail WSB — mylący przy użyciu w DSW/PWr. | ✅ podtytuł z nowej treści, sam podpis |
+| P5 | D | „Analityka internetowa”, slajd z kodem: pomniejszenie 82% (kod ~23 px, poniżej 24 px). | ✅ podpis do notatek → 96% |
+| P6 | D | Porównanie wektorów: „rower” miał podobieństwo −0,55 (mylące). | ✅ wektor poglądowy dobrany do ≈0,1 |
+| P7 | D | Drzewo zdania bez opisu dla czytników ekranu. | ✅ `aria-label` z oboma zdaniami i wynikami |
+| P8 | — | OK: wszystkie 34 slajdy mieszczą się ≥ 86% (min. 24 px tekstu), tryb ciemny, 3 skórki, logo, reduced-motion, brak błędów w konsoli, parametr `course` walidowany (nieprawidłowy → zwykły tytuł). | — |
+| P9 | — | Treści: przykłady i animacje własne; FT podane jako źródło. Liczby poglądowe (wagi uwagi, prawdopodobieństwa, wektory) oznaczone w notatkach. Narzędzia AI zmieniają się szybko — lista do przejrzenia przed każdym semestrem. | — |

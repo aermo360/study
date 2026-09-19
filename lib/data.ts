@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, gte, inArray, lt, ne } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNull, lt, ne, or } from "drizzle-orm";
 import { courses, groups, rates, sessions, topics, universities } from "@/db/schema";
 import { db } from "./db";
 import type { Group, Rate, Session, Topic } from "./teaching";
@@ -165,7 +165,10 @@ export async function listGroupsOverview(now: Date) {
 /** Dane do porównania importowanego planu z bazą (lib/plan-import.ts). */
 export async function planImportContext(universityCode: string, semester: string) {
   const [allCourses, groupRows] = await Promise.all([
-    db.select({ id: courses.id, name: courses.name }).from(courses).where(eq(courses.isActive, true)),
+    db
+      .select({ id: courses.id, name: courses.name })
+      .from(courses)
+      .where(and(eq(courses.isActive, true), or(eq(courses.universityCode, universityCode), isNull(courses.universityCode)))),
     db
       .select({ group: groups, courseName: courses.name })
       .from(groups)
@@ -201,4 +204,27 @@ export async function listArchived() {
     db.select({ id: courses.id, name: courses.name }).from(courses).where(eq(courses.isActive, false)).orderBy(asc(courses.name)),
   ]);
   return { groups: archivedGroups, courses: archivedCourses };
+}
+
+/** Przedmioty do wyboru przy otwieraniu prezentacji: dla każdej uczelni jej przedmioty + wspólne (bez uczelni). */
+export async function coursesByUniversity() {
+  const rows = await db
+    .select({ id: courses.id, name: courses.name, universityCode: courses.universityCode })
+    .from(courses)
+    .where(eq(courses.isActive, true))
+    .orderBy(asc(courses.name));
+  const result: Record<string, { id: number; name: string }[]> = {};
+  for (const code of ["wsb", "dsw", "pwr"]) {
+    result[code] = rows.filter((c) => c.universityCode === code || c.universityCode === null).map(({ id, name }) => ({ id, name }));
+  }
+  return result;
+}
+
+/** Nazwa przedmiotu do publicznej prezentacji (tylko aktywne przedmioty). */
+export async function courseName(id: number): Promise<string | null> {
+  const [row] = await db
+    .select({ name: courses.name })
+    .from(courses)
+    .where(and(eq(courses.id, id), eq(courses.isActive, true)));
+  return row?.name ?? null;
 }

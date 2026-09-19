@@ -63,6 +63,11 @@ describe.skipIf(!url)("data layer (Postgres)", () => {
     const all = await dbMod.db.select().from(schema.sessions);
     expect(all).toHaveLength(3);
     expect(all.find((s) => s.room === "online")).toBeTruthy();
+    const cs = await dbMod.db.select().from(schema.courses);
+    expect(cs.every((c) => c.universityCode === "dsw")).toBe(true);
+    const byUni = await data.coursesByUniversity();
+    expect(byUni.dsw.map((c) => c.name).sort()).toEqual(["AI w marketingu", "Analityka"]);
+    expect(byUni.wsb).toEqual([]);
   });
 
   it("updates room changes on re-import", async () => {

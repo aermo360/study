@@ -4,7 +4,8 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { Deck, type DeckSlide } from "@/components/slides/Deck";
 import { SlideFooter } from "@/components/slides/SlideFooter";
-import { slideComponents } from "@/components/slides/layouts";
+import { TitleSlide, slideComponents } from "@/components/slides/layouts";
+import { courseName } from "@/lib/data";
 import { getDeck } from "@/lib/decks";
 import rehypeUni from "@/lib/rehype-uni";
 import { pageLabel, progressFor, slideFrame } from "@/lib/slide-layout";
@@ -21,9 +22,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function DeckPage({ params, searchParams }: Props) {
-  const [{ slug }, { uni, theme, view }] = await Promise.all([params, searchParams]);
+  const [{ slug }, { uni, theme, view, course }] = await Promise.all([params, searchParams]);
   const deck = await getDeck(slug);
   if (!deck) notFound();
+
+  // Ta sama prezentacja na różnych przedmiotach: ?course=<id> podmienia tytuł na slajdzie tytułowym i w stopce.
+  const courseId = typeof course === "string" && /^\d+$/.test(course) ? Number(course) : null;
+  const courseTitle = courseId ? await courseName(courseId) : null;
+  const components = courseTitle
+    ? { ...slideComponents, TitleSlide: (p: Parameters<typeof TitleSlide>[0]) => <TitleSlide {...p} title={courseTitle} /> }
+    : slideComponents;
 
   const frames = deck.slides.map(slideFrame);
   const layouts = frames.map((f) => f.layout);
@@ -34,7 +42,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
       const frame = frames[i];
       const { content } = await compileMDX({
         source,
-        components: slideComponents,
+        components,
         options: { mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeUni] } },
       });
       return {
@@ -44,7 +52,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
             {frame.wrapBody ? <div className="uni-slide__body">{content}</div> : content}
             {frame.footer && (
               <SlideFooter
-                title={deck.footer ?? deck.title}
+                title={courseTitle ?? deck.footer ?? deck.title}
                 page={pageLabel(i, count)}
                 progress={frame.progress ? progressFor(layouts, i) : undefined}
               />

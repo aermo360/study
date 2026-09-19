@@ -21,13 +21,35 @@ export function Timeline({ children }: { children: ReactNode }) {
   );
 }
 
-export function TimelineItem({ year, title, note, i = 0 }: { year: string; title: string; note?: string; i?: number }) {
+/** `note` = krótkie wyjaśnienie pojęcia, `who` = autor. */
+export function TimelineItem({ year, title, note, who, i = 0 }: { year: string; title: string; note?: string; who?: string; i?: number }) {
   return (
     <div className="tl__item" style={vars({ "--i": i })}>
       <span className="tl__year">{year}</span>
       <span className="tl__dot" aria-hidden />
       <span className="tl__title">{title}</span>
       {note && <span className="tl__note">{note}</span>}
+      {who && <span className="tl__who">{who}</span>}
+    </div>
+  );
+}
+
+// ---- Słowniczek na slajdzie ------------------------------------------------------
+
+/** Wyjaśnienia trudnych pojęć w kontekście slajdu — ramka na dole treści. */
+export function Explain({ children }: { children: ReactNode }) {
+  return (
+    <div className="xp" role="note" aria-label="Słowniczek">
+      {children}
+    </div>
+  );
+}
+
+export function Term({ word, children }: { word: string; children: ReactNode }) {
+  return (
+    <div className="xp__item">
+      <span className="xp__word">{word}</span>
+      <span className="xp__text">{children}</span>
     </div>
   );
 }
@@ -367,7 +389,15 @@ export function SentenceTree({ prompt, greedy, beam, other }: { prompt: string; 
   const rowY = (r: number) => 60 + r * 140;
   const score = (nodes: { p: number }[]) => nodes.reduce((a, n) => a * n.p, 1);
   return (
-    <div className="st" style={vars({ height: `${H}px` })}>
+    <div
+      className="st"
+      style={vars({ height: `${H}px` })}
+      role="img"
+      aria-label={`Budowanie zdania od „${prompt}”. ${rows
+        .filter((r) => r.label)
+        .map((r) => `${r.label}: ${prompt} ${r.nodes.map((n) => n.w).join(" ")} (łącznie ${score(r.nodes).toFixed(3)})`)
+        .join(". ")}`}
+    >
       <svg className="st__edges" viewBox={`0 0 ${W} ${H}`} aria-hidden>
         {rows.map((r, ri) => (
           <g key={r.key} className={`st__path st__path--${r.key}`}>
@@ -399,6 +429,18 @@ export function SentenceTree({ prompt, greedy, beam, other }: { prompt: string; 
           łącznie: {score(r.nodes).toFixed(3).replace(".", ",")}
         </span>
       ))}
+      {/* Wersja tekstowa dla trybu czytania na telefonie (drzewo w pikselach sceny się tam nie mieści). */}
+      <ul className="st__list" aria-hidden>
+        {rows.map((r) => (
+          <li key={r.key} className={`st__list-item st__list-item--${r.key}`}>
+            {r.label && <b>{r.label}</b>}
+            <span>
+              {prompt} {r.nodes.map((n) => n.w).join(" ")}
+            </span>
+            <small>łącznie: {score(r.nodes).toFixed(3).replace(".", ",")}</small>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -406,6 +448,8 @@ export function SentenceTree({ prompt, greedy, beam, other }: { prompt: string; 
 export const storyComponents = {
   Timeline,
   TimelineItem,
+  Explain,
+  Term,
   QrRow,
   Qr,
   Tokens,

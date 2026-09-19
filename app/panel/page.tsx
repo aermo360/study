@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { deckUrl } from "@/lib/deck-url";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Card, Empty, PageTitle, Stat, UniBadge, UniStripe, formatPln, roomLabel } from "@/components/panel/ui";
@@ -21,7 +22,7 @@ export const metadata = { title: "Pulpit · Study" };
 
 type Row = Awaited<ReturnType<typeof sessionsBetween>>[number];
 
-const deckHref = ({ topic, group }: Row) => (topic?.deckSlug ? `/s/${topic.deckSlug}?uni=${group.universityCode}` : null);
+const deckHref = ({ topic, group }: Row) => (topic?.deckSlug ? deckUrl(topic.deckSlug, group.universityCode, group.courseId) : null);
 
 function NextUp({ row, now }: { row: Row; now: Date }) {
   const { session, group, courseName, topic } = row;

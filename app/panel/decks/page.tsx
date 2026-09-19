@@ -1,16 +1,18 @@
-import Link from "next/link";
+import { connection } from "next/server";
 import type { CSSProperties } from "react";
-import { Empty, PageTitle, UniBadge } from "@/components/panel/ui";
+import { DeckOpener } from "@/components/panel/DeckOpener";
+import { Empty, PageTitle } from "@/components/panel/ui";
+import { coursesByUniversity } from "@/lib/data";
 import { listDecks } from "@/lib/decks";
-import { UNIVERSITY_CODES } from "@/lib/universities";
 
 export const metadata = { title: "Prezentacje · Study" };
 
 export default async function DecksPage() {
-  const decks = await listDecks();
+  await connection();
+  const [decks, courses] = await Promise.all([listDecks(), coursesByUniversity()]);
   return (
     <>
-      <PageTitle eyebrow="Biblioteka" sub="Jedna treść, trzy skórki. W prezentacji: ←/→ slajdy, T skórka, P notatki, F pełny ekran.">
+      <PageTitle eyebrow="Biblioteka" sub="Jedna treść, trzy skórki. Kliknij uczelnię i wybierz przedmiot — jego nazwa pojawi się na slajdzie tytułowym i w stopce.">
         Prezentacje
       </PageTitle>
       {decks.length === 0 && <Empty>Brak prezentacji w content/decks.</Empty>}
@@ -27,20 +29,7 @@ export default async function DecksPage() {
               {deck.course ?? deck.slug}
               {deck.description && ` · ${deck.description}`}
             </div>
-            <div className="mt-auto flex flex-wrap items-center gap-2">
-              <span className="text-xs text-muted">Otwórz:</span>
-              {UNIVERSITY_CODES.map((code) => (
-                <Link
-                  key={code}
-                  href={`/s/${deck.slug}?uni=${code}`}
-                  target="_blank"
-                  className="transition-transform hover:-translate-y-0.5"
-                  title={`Otwórz w skórce ${code.toUpperCase()}`}
-                >
-                  <UniBadge code={code} size="md" />
-                </Link>
-              ))}
-            </div>
+            <DeckOpener slug={deck.slug} courses={courses} />
           </li>
         ))}
       </ul>

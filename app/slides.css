@@ -263,6 +263,14 @@
 
 /* ---- Druk / eksport PDF: 1 slajd = 1 strona 1920×1080 ---- */
 @media print {
+  /* Animacje od razu w stanie końcowym — inaczej animowane elementy drukują się puste. */
+  .deck *,
+  .deck *::before,
+  .deck *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
   @page {
     size: 1920px 1080px;
     margin: 0;

@@ -9,8 +9,8 @@ source: "WSB - MA 2023 - ĆW 1.pptx"
 <TitleSlide
   title="E-marketing & automation marketing"
   badge="Ćwiczenia 1"
-  subtitle="Marketing, e-marketing, automatyzacja i narzędzia no code"
-  meta="Arkadiusz Morawski | arkadiusz.morawski@wroclaw.merito.pl"
+  subtitle="Marketing dawniej i dziś · Jak działa generatywna AI"
+  meta="Arkadiusz Morawski"
 />
 
 ---
@@ -123,12 +123,12 @@ source: "WSB - MA 2023 - ĆW 1.pptx"
 <Head kicker="Marketing dawniej">Na tych teoriach wciąż uczymy marketingu</Head>
 
 <Timeline>
-  <TimelineItem year="1898" title="AIDA" note="E. St. Elmo Lewis" />
-  <TimelineItem year="1943" title="Piramida potrzeb" note="Abraham Maslow" />
-  <TimelineItem year="1956" title="Segmentacja rynku" note="Wendell Smith" />
-  <TimelineItem year="1960" title="Marketing mix 4P" note="E. Jerome McCarthy" />
-  <TimelineItem year="1967" title="Marketing Management" note="Philip Kotler" />
-  <TimelineItem year="1972" title="Pozycjonowanie" note="Al Ries, Jack Trout" />
+  <TimelineItem year="1898" title="AIDA" note="Uwaga → zainteresowanie → pożądanie → działanie" who="E. St. Elmo Lewis" />
+  <TimelineItem year="1943" title="Piramida potrzeb" note="Od potrzeb podstawowych do samorealizacji" who="Abraham Maslow" />
+  <TimelineItem year="1956" title="Segmentacja rynku" note="Klienci podzieleni na grupy o podobnych potrzebach" who="Wendell Smith" />
+  <TimelineItem year="1960" title="Marketing mix 4P" note="Produkt, cena, dystrybucja, promocja" who="E. Jerome McCarthy" />
+  <TimelineItem year="1967" title="Marketing Management" note="Podręcznik, który zrobił z marketingu dyscyplinę" who="Philip Kotler" />
+  <TimelineItem year="1972" title="Pozycjonowanie" note="Jakie miejsce marka zajmuje w głowie klienta" who="Al Ries, Jack Trout" />
 </Timeline>
 
 <Notes>
@@ -154,8 +154,8 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 
 - Kampania przygotowywana miesiącami
 - Ta sama reklama dla milionów ludzi
-- Badania fokusowe i ankiety
-- Agencja: copywriter, grafik, media planner
+- Badania fokusowe (rozmowy z małą grupą klientów) i ankiety
+- Agencja: copywriter, grafik, media planner (kupuje miejsce na reklamy)
 - Wyniki znane dopiero po fakcie
 
 </Col>
@@ -210,6 +210,12 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
   lead="Google, 2017: ośmioro badaczy i 11-stronicowy artykuł „Attention Is All You Need”."
 />
 
+<Explain>
+  <Term word="Generatywna AI">AI, która tworzy nowe treści: tekst, obrazy, muzykę, wideo, kod.</Term>
+  <Term word="LLM">Duży model językowy — np. ChatGPT, Gemini, Claude. Wytrenowany na ogromnej ilości tekstu.</Term>
+  <Term word="Transformer">Budowa (architektura) modelu, która czyta cały tekst naraz. To „T” w nazwie ChatGPT.</Term>
+</Explain>
+
 <Notes>Wątek prowadzimy za wizualną opowieścią Financial Times „Generative AI exists because of the transformer” (M. Murgia i zespół Visual Storytelling, 2023). Przykłady i animacje na slajdach są nasze — oryginał polecam studentom (link na ostatnim slajdzie).</Notes>
 
 ---
@@ -219,6 +225,10 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 <Tokens text="Kup|uję| nowe| buty| do| biegania| w| sklepie| online" />
 
 <Caption>Model nie widzi słów — widzi kawałki tekstu (tokeny) zamienione na liczby. Długie i rzadkie słowa są dzielone na części.</Caption>
+
+<Explain>
+  <Term word="Token">Kawałek tekstu: całe słowo, jego część albo znak. AI liczy tekst (i koszty) w tokenach, nie w słowach.</Term>
+</Explain>
 
 <Notes>Numery pod tokenami są poglądowe. Prawdziwe tokenizery mają słowniki rzędu 100–200 tys. tokenów; polskie słowa często dzielą się na więcej części niż angielskie.</Notes>
 
@@ -241,8 +251,13 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 <EmbeddingBars
   word="kawa"
   values="0.21,-0.54,0.83,0.37,-0.18,0.66,-0.72,0.45,0.12,-0.31,0.91,-0.47,0.28,0.59,-0.64,0.08,0.74,-0.26,0.52,-0.85,0.33,0.17,-0.41,0.69"
-  more="…i jeszcze kilkaset kolejnych liczb. Taką listę nazywamy embeddingiem (wektorem słowa)."
+  more="…i jeszcze kilkaset kolejnych liczb."
 />
+
+<Explain>
+  <Term word="Embedding">Lista liczb opisująca znaczenie słowa — wyliczona z tego, w jakim towarzystwie słowo występuje.</Term>
+  <Term word="Wektor">Po prostu uporządkowana lista liczb. Embedding to wektor słowa.</Term>
+</Explain>
 
 <Notes>Model dostraja te liczby tak długo, aż dobrze oddają, w jakim towarzystwie słowo występuje. Wartości na slajdzie są poglądowe; prawdziwe embeddingi mają setki lub tysiące wymiarów.</Notes>
 
@@ -266,6 +281,10 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 
 <EmbeddingCompare rows="morze:0.62,-0.41,0.85,0.12,-0.73,0.34,0.58,-0.22,0.91,-0.15,0.44,-0.66,0.27,0.71,-0.38,0.19;ocean:0.58,-0.47,0.79,0.2,-0.69,0.28,0.63,-0.3,0.88,-0.08,0.37,-0.61,0.35,0.66,-0.45,0.12;rower:0.04,0.32,0.37,0.74,-0.06,-0.32,0.15,0.48,0.12,0.36,-0.39,-0.14,0.85,0.12,0.27,-0.46" />
 
+<Explain>
+  <Term word="Podobieństwo">Liczba od −1 do 1: im bliżej 1, tym bardziej podobne są dwie listy liczb — a więc znaczenia słów. Około 0 oznacza „niezwiązane”.</Term>
+</Explain>
+
 <Notes>„Morze” i „ocean” nie są w pełni wymienne („jestem na morzu” ≠ „jestem na oceanie” w każdym kontekście), ale ich znaczenia są bliskie — i embeddingi pozwalają tę bliskość zmierzyć liczbą. Podobieństwo na slajdzie jest policzone naprawdę (cosinus), choć same wektory są poglądowe.</Notes>
 
 ---
@@ -285,6 +304,10 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 
 <ReadingModes sentence="Klient porzucił koszyk, bo dostawa była za droga" />
 
+<Explain>
+  <Term word="RNN">Starszy typ sieci neuronowej: czytał tekst po jednym słowie i łatwo „zapominał” początek długiego zdania.</Term>
+</Explain>
+
 <Notes>Wcześniejsze sieci (RNN) czytały tekst słowo po słowie. Transformer analizuje wszystkie słowa jednocześnie — lepiej łapie kontekst i dużo szybciej się uczy, bo obliczenia można prowadzić równolegle.</Notes>
 
 ---
@@ -294,6 +317,10 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 <Attention label="Zamek jako budowla" sentence="Zwiedziliśmy|zamek|w|Malborku" focus="1" weights="0:0.85,2:0.15,3:1" />
 
 <Attention label="Zamek jako suwak" sentence="Zepsuł|mi|się|zamek|w|kurtce" focus="3" weights="0:0.7,1:0.1,2:0.2,4:0.15,5:1" />
+
+<Explain>
+  <Term word="Self-attention (uwaga)">Dla każdego słowa model sprawdza, które inne słowa w tekście najbardziej wpływają na jego znaczenie. Grubszy łuk = większa uwaga.</Term>
+</Explain>
 
 <Notes>Self-attention: dla każdego słowa model liczy, które inne słowa w tekście są najważniejsze dla jego znaczenia. „Zamek” to budowla, gdy obok są „zwiedziliśmy” i „Malbork”, a suwak, gdy obok jest „kurtka”. Wagi na slajdzie są poglądowe.</Notes>
 
@@ -316,6 +343,11 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
   options="praktyka:38;czytanie:21;kursy:15;staż:11;ChatGPT:7"
 />
 
+<Explain>
+  <Term word="Prawdopodobieństwo">Jak bardzo model jest „przekonany”, że dane słowo pasuje jako następne.</Term>
+  <Term word="Prompt">Polecenie lub pytanie, które wpisujemy do AI — od niego zaczyna się przewidywanie.</Term>
+</Explain>
+
 <Notes>Model przypisuje każdemu tokenowi prawdopodobieństwo, wybiera kolejne słowo i powtarza to aż do końca odpowiedzi. Wybieranie zawsze najbardziej prawdopodobnego słowa („greedy search”) daje czasem dziwne zdania — dlatego stosuje się m.in. beam search, który ocenia całe ciągi słów. Liczby są poglądowe.</Notes>
 
 ---
@@ -329,6 +361,11 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
   beam="proces:0.35|tworzenia:0.60|wartości:0.70|dla klienta:0.80"
 />
 
+<Explain>
+  <Term word="Greedy search (zachłanne)">Za każdym razem bierze najbardziej prawdopodobne kolejne słowo, nie patrząc dalej.</Term>
+  <Term word="Beam search (wiązka)">Śledzi kilka najlepszych początków zdania naraz i wybiera najlepsze całe zdanie.</Term>
+</Explain>
+
 <Notes>Greedy search bierze zawsze najbardziej prawdopodobne kolejne słowo („sztuka” ma 0,40) — ale całe zdanie wychodzi słabe („sztuka sprzedawania wszystkiego wszystkim”, łącznie 0,004). Beam search śledzi kilka ścieżek naraz i wybiera najlepsze całe zdanie: „proces tworzenia wartości dla klienta” (0,118), choć zaczynało się od mniej prawdopodobnego słowa. Prawdopodobieństwa są poglądowe.</Notes>
 
 ---
@@ -339,6 +376,10 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
   lead="Stąd halucynacje: wymyślone liczby, cytaty, linki, a nawet wyroki sądowe."
 />
 
+<Explain>
+  <Term word="Halucynacja">Pewnie brzmiąca odpowiedź AI, która jest nieprawdziwa albo zmyślona.</Term>
+</Explain>
+
 <Notes>Głośny przykład: w 2023 r. amerykański prawnik złożył w sądzie pismo przygotowane z pomocą ChatGPT — z orzeczeniami, które nie istniały. Wniosek dla marketingu: każdą liczbę, cytat i źródło z AI trzeba zweryfikować.</Notes>
 
 ---
@@ -346,8 +387,8 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 <Head kicker="Halucynacje">Jak się przed nimi bronić?</Head>
 
 <Agenda>
-  <AgendaItem title="Źródła (grounding)" note="Odpowiedź sprawdzana z wynikami wyszukiwania, z cytowaniem" />
-  <AgendaItem title="Ludzie w pętli (RLHF)" note="Ludzie oceniają odpowiedzi i uczą model lepszych" />
+  <AgendaItem title="Źródła (grounding)" note="„Uziemienie” odpowiedzi: AI sprawdza fakty w wyszukiwarce i podaje, skąd je wzięło" />
+  <AgendaItem title="Ludzie w pętli (RLHF)" note="Uczenie na ocenach ludzi: ludzie oceniają odpowiedzi, model uczy się dawać lepsze" />
   <AgendaItem title="Weryfikacja" note="Liczby, cytaty i linki zawsze sprawdzamy sami" />
   <AgendaItem title="Dobre polecenia" note="Kontekst, źródła i format odpowiedzi w prompcie" />
 </Agenda>
@@ -357,13 +398,15 @@ AIDA (uwaga, zainteresowanie, pożądanie, działanie) opisał pod koniec XIX wi
 <Head kicker="Nie tylko tekst">Ten sam mechanizm, wiele zastosowań</Head>
 
 <Agenda>
-  <AgendaItem title="Obrazy" note="Midjourney, DALL·E, Stable Diffusion" />
-  <AgendaItem title="Kod" note="GitHub Copilot i asystenci programisty" />
-  <AgendaItem title="Muzyka i głos" note="Kolejne nuty i dźwięki zamiast słów" />
-  <AgendaItem title="Nauka" note="Białka i DNA — projektowanie leków" />
+  <AgendaItem title="Obrazy" note="Nano Banana Pro (Google), Midjourney" />
+  <AgendaItem title="Wideo" note="Veo 3 (Google), Sora 2 (OpenAI)" />
+  <AgendaItem title="Muzyka" note="Suno — cała piosenka z jednego opisu" />
+  <AgendaItem title="Głos" note="ElevenLabs — lektor i klonowanie głosu" />
+  <AgendaItem title="Kod" note="Claude Code, Cursor, GitHub Copilot" />
+  <AgendaItem title="Nauka" note="AlphaFold — struktury białek, projektowanie leków" />
 </Agenda>
 
-<Notes>Transformer rozpoznaje i przewiduje dowolne powtarzalne wzorce: piksele, kod, nuty, sekwencje białek. Dawniej do każdego zadania budowano osobny model — teraz jeden typ modelu robi to wszystko.</Notes>
+<Notes>Transformer rozpoznaje i przewiduje dowolne powtarzalne wzorce: piksele, kod, nuty, sekwencje białek. Dawniej do każdego zadania budowano osobny model — teraz jeden typ modelu robi to wszystko. Narzędzia zmieniają się co kilka miesięcy — przed zajęciami warto sprawdzić, co jest teraz najgłośniejsze. Dobre ćwiczenie na żywo: piosenka o marce w Suno albo grafika produktowa w Nano Banana Pro.</Notes>
 
 ---
 

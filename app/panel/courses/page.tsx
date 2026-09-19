@@ -1,15 +1,15 @@
 import { connection } from "next/server";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Card, Empty, PageTitle, btnCls } from "@/components/panel/ui";
-import { listArchived, listCourses } from "@/lib/data";
+import { Card, Empty, PageTitle, UniBadge, btnCls } from "@/components/panel/ui";
+import { listArchived, listCourses, listUniversities } from "@/lib/data";
 import { createCourse, restoreCourse } from "../actions";
 
 export const metadata = { title: "Przedmioty · Study" };
 
 export default async function CoursesPage() {
   await connection(); // dane z bazy tylko w czasie żądania, bez prerenderu przy buildzie
-  const [allCourses, archived] = await Promise.all([listCourses(), listArchived()]);
+  const [allCourses, archived, unis] = await Promise.all([listCourses(), listArchived(), listUniversities()]);
   return (
     <>
       <PageTitle eyebrow="Programy zajęć" sub="Jeden przedmiot może być prowadzony w wielu grupach i na różnych uczelniach.">
@@ -26,7 +26,10 @@ export default async function CoursesPage() {
                 href={`/panel/courses/${c.id}`}
                 className="card group flex items-center justify-between p-5 transition-transform hover:-translate-y-0.5"
               >
-                <span className="font-display text-xl group-hover:text-accent">{c.name}</span>
+                <span className="flex items-center gap-3">
+                  {c.universityCode ? <UniBadge code={c.universityCode} /> : <span className="text-xs text-muted">wszystkie</span>}
+                  <span className="font-display text-xl group-hover:text-accent">{c.name}</span>
+                </span>
                 <span aria-hidden className="text-muted">
                   →
                 </span>
@@ -39,6 +42,14 @@ export default async function CoursesPage() {
       <Card i={allCourses.length + 1} title="Nowy przedmiot">
         <form action={createCourse} className="flex flex-col gap-3 sm:flex-row">
           <input name="name" placeholder="np. Marketing internetowy" className="input flex-1" required />
+          <select name="universityCode" defaultValue="" className="input sm:w-64" aria-label="Uczelnia">
+            <option value="">Wszystkie uczelnie</option>
+            {unis.map((u) => (
+              <option key={u.code} value={u.code}>
+                {u.name}
+              </option>
+            ))}
+          </select>
           <button type="submit" className={btnCls}>
             Dodaj przedmiot
           </button>

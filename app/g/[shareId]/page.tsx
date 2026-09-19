@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { deckUrl } from "@/lib/deck-url";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
@@ -54,7 +55,7 @@ export default async function GroupPublicPage({ params }: { params: Promise<{ sh
                   )}
                 </span>
                 {t.deckSlug && (
-                  <Link href={`/s/${t.deckSlug}?uni=${group.universityCode}`} className="btn btn-ghost btn-sm">
+                  <Link href={deckUrl(t.deckSlug, group.universityCode, group.courseId)} className="btn btn-ghost btn-sm">
                     Slajdy →
                   </Link>
                 )}

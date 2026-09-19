@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.6.0] - 2026-09-19
+
+### Added
+- Wybór przedmiotu przy otwieraniu prezentacji (Prezentacje → uczelnia → przedmiot): nazwa przedmiotu na slajdzie tytułowym i w stopce (`?course=`). Linki z grup, pulpitu i stron dla studentów otwierają prezentację z przedmiotem grupy.
+- Przedmioty przypisane do uczelni (migracje `0003`, `0004` z uzupełnieniem na podstawie grup); przedmiot bez uczelni = wspólny.
+- Słowniczek na slajdach (`Explain`/`Term`): trudne pojęcia wyjaśnione w kontekście; oś czasu z objaśnieniami teorii.
+- Ćw. 1: pełniejsza część o AI na podstawie opowieści FT — embeddingi krok po kroku, uwaga z zaimkami, greedy vs beam search; aktualne narzędzia (Nano Banana Pro, Veo 3, Sora 2, Suno, ElevenLabs, Claude Code, AlphaFold).
+
+### Fixed
+- PDF: animowane elementy drukowały się puste. Telefon: drzewo zdania jako lista. Przesunięcia elementów po animacji. Zob. `AUDIT.md` (P1–P7).
+
 ## [0.5.0] - 2026-09-19
 
 ### Added

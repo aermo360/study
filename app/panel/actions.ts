@@ -60,17 +60,22 @@ export async function createRate(form: FormData) {
 
 // ---- Przedmioty i tematy ---------------------------------------------------
 
+// Pusta wartość = przedmiot wspólny dla wszystkich uczelni.
+const optionalUniversity = z
+  .union([z.enum(UNIVERSITY_CODES), z.literal("")])
+  .transform((v) => (v === "" ? null : v));
+
 export async function createCourse(form: FormData) {
   await requireAuth();
-  const { name } = parse(z.object({ name: text() }), form);
-  const [course] = await db.insert(courses).values({ name }).returning({ id: courses.id });
+  const input = parse(z.object({ name: text(), universityCode: optionalUniversity }), form);
+  const [course] = await db.insert(courses).values(input).returning({ id: courses.id });
   done(`/panel/courses/${course.id}`);
 }
 
 export async function renameCourse(courseId: number, form: FormData) {
   await requireAuth();
-  const { name } = parse(z.object({ name: text() }), form);
-  await db.update(courses).set({ name }).where(eq(courses.id, id.parse(courseId)));
+  const input = parse(z.object({ name: text(), universityCode: optionalUniversity }), form);
+  await db.update(courses).set(input).where(eq(courses.id, id.parse(courseId)));
   done(`/panel/courses/${courseId}`);
 }
 

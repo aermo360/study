@@ -22,6 +22,20 @@
       "when": 1789797988622,
       "tag": "0002_sessions_unique_group_start",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1789810621492,
+      "tag": "0003_courses_university",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1789810621997,
+      "tag": "0004_backfill_courses_university",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,2 @@
+ALTER TABLE "courses" ADD COLUMN "university_code" text;--> statement-breakpoint
+ALTER TABLE "courses" ADD CONSTRAINT "courses_university_code_universities_code_fk" FOREIGN KEY ("university_code") REFERENCES "public"."universities"("code") ON DELETE no action ON UPDATE no action;

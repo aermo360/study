@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { ConfirmButton } from "@/components/panel/ConfirmButton";
 import { Card, Empty, Field, PageTitle, btnCls } from "@/components/panel/ui";
-import { getCourse } from "@/lib/data";
+import { getCourse, listUniversities } from "@/lib/data";
 import { listDecks } from "@/lib/decks";
 import { addTopics, archiveCourse, archiveTopic, renameCourse, restoreCourse, updateTopic } from "../../actions";
 
@@ -10,7 +10,7 @@ export const metadata = { title: "Przedmiot · Study" };
 export default async function CoursePage({ params }: { params: Promise<{ id: string }> }) {
   const courseId = Number((await params).id);
   if (!Number.isInteger(courseId)) notFound();
-  const [data, decks] = await Promise.all([getCourse(courseId), listDecks()]);
+  const [data, decks, unis] = await Promise.all([getCourse(courseId), listDecks(), listUniversities()]);
   if (!data) notFound();
   const { course, topics } = data;
   const withDeck = topics.filter((t) => t.deckSlug).length;
@@ -108,12 +108,20 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
             </div>
           </form>
         </Card>
-        <Card i={3} title="Nazwa przedmiotu">
+        <Card i={3} title="Nazwa i uczelnia">
           <form action={renameCourse.bind(null, course.id)} className="flex flex-col gap-3">
-            <input name="name" defaultValue={course.name} className="input" required />
+            <input name="name" defaultValue={course.name} aria-label="Nazwa przedmiotu" className="input" required />
+            <select name="universityCode" defaultValue={course.universityCode ?? ""} aria-label="Uczelnia" className="input">
+              <option value="">Wszystkie uczelnie (przedmiot wspólny)</option>
+              {unis.map((u) => (
+                <option key={u.code} value={u.code}>
+                  {u.name}
+                </option>
+              ))}
+            </select>
             <div>
               <button type="submit" className="btn btn-ghost">
-                Zmień nazwę
+                Zapisz
               </button>
             </div>
           </form>

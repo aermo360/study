@@ -15,7 +15,7 @@ export async function applyPlanDiff(diff: PlanDiff, ctx: Ctx, target: { universi
   return db.transaction(async (tx) => {
     const courseIds = new Map(ctx.courses.map((c) => [c.name.toLowerCase(), c.id]));
     for (const name of diff.newCourses) {
-      const [row] = await tx.insert(courses).values({ name }).returning({ id: courses.id });
+      const [row] = await tx.insert(courses).values({ name, universityCode: target.universityCode }).returning({ id: courses.id });
       courseIds.set(name.toLowerCase(), row.id);
     }
 

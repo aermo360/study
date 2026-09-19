@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { deckUrl } from "@/lib/deck-url";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { ConfirmButton } from "@/components/panel/ConfirmButton";
@@ -99,7 +100,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
   const plannedHours = sessions.filter((s) => s.status === "planned").reduce((sum, s) => sum + s.hours, 0);
   const upcoming = sessions.filter((s) => s.startsAt >= now);
   const past = sessions.filter((s) => s.startsAt < now).reverse();
-  const deckHref = (slug: string | null) => (slug ? `/s/${slug}?uni=${group.universityCode}` : null);
+  const deckHref = (slug: string | null) => (slug ? deckUrl(slug, group.universityCode, group.courseId) : null);
   const uniName = isUniversityCode(group.universityCode) ? UNIVERSITIES[group.universityCode].name : group.universityCode;
 
   return (

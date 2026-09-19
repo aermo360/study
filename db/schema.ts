@@ -42,6 +42,8 @@ export const rates = pgTable(
 export const courses = pgTable("courses", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
+  // Uczelnia, na której prowadzony jest przedmiot (wybór przedmiotu przy otwieraniu prezentacji).
+  universityCode: text("university_code").references(() => universities.code),
   isActive: boolean("is_active").notNull().default(true),
   createdAt: createdAt(),
 });
