@@ -1,6 +1,6 @@
 {
   "name": "study",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -11,6 +11,7 @@
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm test",
     "hash-password": "node scripts/hash-password.mjs",
+    "materials:pack": "node scripts/pack-materials.mjs",
     "db:start": "LC_ALL=C pg_ctl -D .pgdata -o \"-p 54329 -k /tmp\" -l .pgdata/server.log start",
     "db:stop": "pg_ctl -D .pgdata stop",
     "db:generate": "drizzle-kit generate",

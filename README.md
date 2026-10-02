@@ -39,11 +39,39 @@ Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 
 Opowieść i animacje (`story.tsx`): `Timeline`, `Explain`/`Term` (słowniczek), `Tokens`, `Attention`, `NextToken`,
 `EmbeddingBars`, `SentenceTree`, `BiasGrid`/`BiasBars`, `Hallucination` i inne. Warsztaty (`practice.tsx`):
 `Tools`/`Tool` (karty narzędzi), `PromptParts` (anatomia promptu), `Exercise` (ćwiczenie z czasem), `NodeFlow`, `IdeMock` (schemat okna IDE).
-Zwykłe listy, tabele i bloki kodu z Markdownu dostają style projektu automatycznie (`lib/rehype-uni.ts`).
+Strony WWW (`web.tsx`): `CodeDemo` (kod obok wyniku), `Browser` (strona z `public/materialy` w oknie przeglądarki), `Anatomy` (kod rozłożony na podpisane części), `Download` (plik dla studentów).
+Zwykłe listy, tabele i bloki kodu z Markdownu dostają style projektu automatycznie (`lib/rehype-uni.ts`); bloki `html`, `css`, `js`, `python`, `sql` są kolorowane (`lib/highlight.ts`), `text` nie.
 Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Przykład: `content/decks/prezentacja-1.mdx`.
 
 Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (wzór: `prezentacja-1.mdx`, warsztat: `prezentacja-2.mdx`).
 Wartości z dwukropkiem we frontmatterze (np. `description`) bierz w cudzysłów — test `lib/decks.test.ts` to sprawdza.
+
+### Kod na slajdach i piaskownica
+
+```mdx
+<CodeDemo id="naglowki" title="Nagłówki">
+
+```html title="index.html"
+<h1>Cześć</h1>
+```
+
+```css
+h1 { color: tomato; }
+```
+
+</CodeDemo>
+```
+
+- Puste linie wokół bloków kodu są obowiązkowe. Kod HTML i CSS tylko w blokach albo w `odwrotnych apostrofach`: goły `<znacznik>` lub `{` w tekście MDX to błąd składni (wyłapie go `npm test`).
+- `id` (małe litery, cyfry, myślniki; unikalne w prezentacji) dodaje link „Otwórz w piaskownicy” → `/piaskownica/<slug>/<id>`. Zmiana `id` osieroca szkice zapisane u studentów.
+- Obok siebie mieści się około 45 znaków w linii i 15 linii. Dłuższy kod: `stack` (kod nad wynikiem). `zoom="1.2"` zmienia skalę podglądu, `interactive` włącza mysz w podglądzie (`:hover`, formularze), `compact` zostawia sam przycisk do piaskownicy.
+- Podgląd nie dokłada własnych stylów: wygląda jak ten sam kod w przeglądarce. Adresy względne (`img/gory.jpg`, `kontakt.html`) trafiają do `public/materialy/html-css/demo/`.
+- `<Browser src="/materialy/html-css/demo/index.html" url="kawiarnia-brew.pl" zoom="1.3" />` pokazuje gotową stronę; `nocss` usuwa z niej style.
+- `<Anatomy parts='<a:znacznik|href:atrybut|=:|"x.html":wartość' />`: części rozdziela `|`, etykieta stoi po ostatnim dwukropku, pusta etykieta = fragment bez podpisu.
+- Wbudowany podgląd w aplikacji Claude nie wczytuje obrazów i arkuszy w ramkach `sandbox`; w Chrome, Edge i Firefoksie działa.
+
+Materiały dla studentów leżą w `public/materialy/` (serwowane publicznie). Po zmianie plików źródłowych paczek: `npm run materials:pack`.
+Rozwiązania zadań: `rozwiazania/` (poza obrazem Dockera i serwerem). Ilustracje strony przykładowej: `python3 scripts/materials/make-demo-images.py` (macOS).
 
 ## Wdrożenie (Hetzner 157.180.18.130)
 

@@ -2,6 +2,24 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.10.0] - 2026-10-02
+
+### Added
+- Przedmiot „Podstawy HTML i CSS”, etap 1: „Ćw. 1 · Jak działa strona i pierwszy HTML” (`/s/html-cw-1`), „Ćw. 2 · Linki, obrazy, tabele i struktura strony” (`/s/html-cw-2`), „W1 · Jak działa WWW” (`/s/html-w-1`). Każdy slajd ma notatki prelegenta, każda sekcja punkt kontrolny czasu, każdy deck sekcję „Zapas” z dodatkowymi zadaniami.
+- Kolorowanie HTML i CSS w blokach kodu (`lib/highlight.ts`); nazwa pliku nad blokiem z meta ` ```html title="index.html" `; blok ` ```text ` bez kolorowania.
+- Komponenty `CodeDemo` (kod obok wyniku w odizolowanej ramce), `Browser` (strona z `public/materialy` w oknie przeglądarki, także bez CSS), `Anatomy` (kod rozłożony na podpisane części), `Download` (plik dla studentów).
+- Piaskownica: `/piaskownica/<prezentacja>/<demo>` otwiera kod ze slajdu w edytorze z podglądem na żywo, `/piaskownica` to pusta piaskownica. Szkic w `localStorage`, reset, pobranie jako `index.html`. Bez konta, bez zapisu na serwerze.
+- Materiały dla studentów w `public/materialy/html-css/`: strona przykładowa „Kawiarnia BREW” (wzór projektu zaliczeniowego), ściąga HTML, paczka zdjęć (`npm run materials:pack`).
+- Testy: każdy slajd każdej prezentacji się kompiluje, identyfikatory dem są unikalne, linki do materiałów wskazują istniejące pliki, archiwa zip zgadzają się ze źródłami.
+
+### Changed
+- Kolory składni kodu przez tokeny `--uni-code-*` zamiast wartości wpisanych na sztywno.
+- Linki w treści slajdów są widoczne (kolor uczelni, podkreślenie); wcześniej nie różniły się od tekstu.
+
+### Security
+- Podgląd kodu działa w ramce `sandbox` bez skryptów i bez dostępu do aplikacji; kod startowy piaskownicy jest czytany na serwerze z pliku prezentacji, nigdy z adresu.
+- Katalog `rozwiazania/` (klucze do zadań) jest wykluczony z obrazu Dockera i z synchronizacji na serwer.
+
 ## [0.9.0] - 2026-09-19
 
 ### Added
