@@ -1,0 +1,17 @@
+/* Piaskownica (components/playground/Playground.tsx): kolory z tokenów panelu, układ w klasach Tailwind. */
+
+.pg-code {
+  font-family: var(--ff-jbmono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  tab-size: 2;
+}
+
+/* Podgląd strony jest biały także w trybie ciemnym panelu, jak pusta karta przeglądarki. */
+.pg-preview {
+  background: #fff;
+}
+.pg-preview iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
