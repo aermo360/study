@@ -1,0 +1,648 @@
+---
+title: "HTML i CSS · Ćw. 5 · Układ strony na flexboksie"
+footer: "Podstawy HTML i CSS · ćwiczenia 5"
+course: Podstawy HTML i CSS
+description: "Ćwiczenia 5 — flexbox: kontener i elementy, oś główna, justify-content, align-items, gap, nawigacja, rząd kart, sekcja hero, grid w pigułce."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Ćwiczenia 5"
+  subtitle="Układ strony na flexboksie"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+Budżet 90 minut: start 5 · flexbox od zera 30 · trzy wzorce 40 · grid w pigułce 10 · zamknięcie 5. Zadania z zegarem: 50 minut.
+
+To zajęcia, na których strona studentów dostaje układ: menu w jednym rzędzie, karty obok siebie, treść na środku ekranu.
+
+Przed zajęciami sprawdź, czy w pracowni otwiera się flexboxfroggy.com (gra ma polską wersję językową, wybór języka jest na dole strony).
+
+Sekcja „Zapas”: trzy zadania, razem 40 minut. Rozwiązania: rozwiazania/html-css/cw-5.md.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Flexbox od zera" note="Kontener, elementy i dwie osie" />
+  <AgendaItem title="Trzy wzorce" note="Nawigacja, rząd kart, sekcja powitalna" />
+  <AgendaItem title="Grid w pigułce" note="Gdy potrzeba wierszy i kolumn naraz" />
+</Agenda>
+
+<Notes>
+
+Cel na dziś: układ strony głównej projektu. Po tych zajęciach strona wygląda jak strona, a nie jak dokument.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie o pudełkach</Head>
+
+<Quiz
+  question="Która właściwość robi odstęp między treścią a ramką pudełka?"
+  answers="`margin`|`padding`|`border`|`outline`"
+  correct="2"
+  why="`padding` jest w środku pudełka, między treścią a ramką. `margin` jest na zewnątrz i odsuwa pudełko od sąsiadów."
+/>
+
+<Notes>
+
+Jeśli sala się waha: przypomnij obraz w ramie. Padding to passe-partout, margin to odstęp od innych obrazów.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie o pudełkach</Head>
+
+<Quiz
+  question="Pudełko ma `width: 200px`, `padding: 20px` i `box-sizing: border-box`. Jaką ma szerokość?"
+  answers="160px|200px|220px|240px"
+  correct="2"
+  why="Przy `border-box` szerokość oznacza całe pudełko. Padding mieści się w środku, a na treść zostaje 160px."
+/>
+
+<Notes>
+
+Bez border-box odpowiedź brzmiałaby 240px. Dlatego reguła z gwiazdką stoi na górze każdego arkusza.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie o pudełkach</Head>
+
+<Quiz
+  question="Co wyśrodkuje w poziomie pudełko o ustalonej szerokości?"
+  answers="`text-align: middle`|`padding: auto`|`margin: 0 auto`|`align: center`"
+  correct="3"
+  why="`auto` po bokach dzieli wolne miejsce po równo. Tak działa kontener strony. Pozostałe trzy zapisy nie istnieją."
+/>
+
+<Notes>
+
+Dziś poznamy drugi sposób środkowania, który działa także w pionie.
+
+</Notes>
+
+---
+
+<Section number="01" title="Flexbox od zera" note="Jedna linijka zmienia kolumnę w rząd" />
+
+<Notes>
+
+Punkt kontrolny: około 5. minuty. Sekcja ma 30 minut, w tym 15 minut gry.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox od zera">Problem: bloki stoją jeden pod drugim</Head>
+
+<CodeDemo id="bez-flex" title="Zwykły układ">
+
+```html
+<div class="karty">
+  <div>Kawa</div>
+  <div>Sernik</div>
+  <div>Rogalik</div>
+</div>
+```
+
+```css
+.karty div {
+  padding: 16px;
+  border: 2px solid teal;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+Tak przeglądarka układa elementy blokowe: każdy od nowej linii, na całą szerokość. To dobre dla akapitów, złe dla menu, kart i wszystkiego, co ma stać obok siebie.
+
+Przez lata obchodzono to sztuczkami: tabelami, potem właściwością float. Dziś służy do tego flexbox.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox od zera">Rozwiązanie: display: flex na rodzicu</Head>
+
+<CodeDemo id="flex" title="Flexbox">
+
+```html
+<div class="karty">
+  <div>Kawa</div>
+  <div>Sernik</div>
+  <div>Rogalik</div>
+</div>
+```
+
+```css
+.karty { display: flex; }
+.karty div {
+  padding: 16px;
+  border: 2px solid teal;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+Doszła jedna linijka i to nie na kartach, tylko na ich rodzicu. Dzieci same ustawiły się w rzędzie i mają szerokość swojej treści.
+
+To najczęstsza pomyłka początkujących: display: flex wpisane na elemencie, który ma się przesunąć, zamiast na pudełku, które go zawiera.
+
+Pokaz: otwórz piaskownicę i usuń display: flex. Karty wracają pod siebie.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox od zera">Rodzic rządzi, dzieci się ustawiają</Head>
+
+<TwoCol>
+<Col label="Kontener (rodzic)">
+
+- Dostaje `display: flex`
+- Decyduje o kierunku i odstępach
+- Rozmieszcza swoje dzieci
+
+</Col>
+<Col label="Elementy (dzieci)" panel>
+
+- Ustawiają się wzdłuż osi
+- Tylko **bezpośrednie** dzieci, nie wnuki
+- Mogą się rozciągać i kurczyć
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Kontener flex">Element z display: flex. Układa swoje bezpośrednie dzieci w rzędzie albo w kolumnie.</Term>
+  <Term word="Oś główna">Kierunek, w którym ustawiają się elementy: domyślnie poziomo, od lewej do prawej.</Term>
+</Explain>
+
+<Notes>
+
+Słowa „rodzic” i „dziecko” to drzewo dokumentu z wykładu 2. Flexbox działa o jeden poziom w dół: ustawia dzieci, a to, co jest w ich środku, zostaje po staremu.
+
+Dlatego układy buduje się piętrowo: nagłówek jest kontenerem flex dla logo i nawigacji, a nawigacja jest osobnym kontenerem flex dla swoich linków.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox od zera">Oś główna: rząd albo kolumna</Head>
+
+<FlexLab only="direction,gap" />
+
+<Notes>
+
+Kliknij column i z powrotem row. Elementy ustawiają się wzdłuż osi głównej. row to rząd (domyślnie), column to kolumna.
+
+Potem gap: odstęp między elementami. Tylko między nimi, nie na brzegach. To najprostszy sposób na odstępy: nie trzeba dawać marginesów każdemu elementowi i zdejmować ich z ostatniego.
+
+Przełączniki działają też u studentów, którzy mają slajdy otwarte u siebie. Daj im minutę na klikanie.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox od zera">Rozmieszczenie wzdłuż osi i w poprzek</Head>
+
+<FlexLab only="justify,align" />
+
+<Notes>
+
+justify-content rozmieszcza elementy wzdłuż osi głównej: na początku, na środku, na końcu albo z równymi odstępami między nimi (space-between).
+
+align-items ustawia je w poprzek osi: stretch rozciąga na całą wysokość (domyślnie), center wyrównuje do środka.
+
+Zapamiętywanie: justify to oś główna, align to oś poprzeczna. W rzędzie justify działa w poziomie, a align w pionie.
+
+Pytania do sali z klikaniem: jak ustawić elementy na środku w obu kierunkach? (center i center). Jak zrobić pasek z logo po lewej i menu po prawej? (space-between).
+
+Jest więcej wartości (space-around, space-evenly, baseline). Te cztery wystarczą na cały projekt.
+
+</Notes>
+
+---
+
+<Exercise title="Flexbox Froggy" time="15 min" result="Trzynaście poziomów gry: żaby na właściwych liściach.">
+
+1. Otwórzcie [flexboxfroggy.com](https://flexboxfroggy.com). Język zmienia się na dole strony.
+2. Wpisujecie jedną właściwość, która przeniesie żabę na liść w jej kolorze.
+3. Przejdźcie poziomy od 1 do 13.
+4. Poziomy 1–4 to `justify-content`, 5–7 to `align-items`, 8–13 to `flex-direction`.
+5. **Dla szybszych:** poziomy 14–24.
+
+</Exercise>
+
+<Notes>
+
+Pokaż pierwszy poziom na rzutniku: wpisz justify-content: flex-end; i naciśnij Enter.
+
+Trudność rośnie na poziomach 10–13: po zmianie kierunku na column albo row-reverse osie się zamieniają i justify-content zaczyna działać w pionie. To celowe: tak samo jest w prawdziwym CSS.
+
+Dalsze poziomy uczą rzeczy spoza naszego zakresu (order, align-self, flex-wrap). Kto dojdzie do końca, ten umie flexbox lepiej niż większość ludzi, którzy z niego korzystają.
+
+Jeśli gra nie działa w pracowni: zadanie zastępcze to klikanie przełączników na dwóch poprzednich slajdach i odwzorowanie trzech ustawień podanych przez Ciebie z tablicy.
+
+</Notes>
+
+---
+
+<Section number="02" title="Trzy wzorce" note="Z tych trzech klocków składa się większość stron" />
+
+<Notes>
+
+Punkt kontrolny: około 35. minuty. Sekcja ma 40 minut: trzy krótkie pokazy i trzy zadania (10, 15 i 10 minut). Każdy pokaz to dwie minuty: zadania są ważniejsze.
+
+</Notes>
+
+---
+
+<Head kicker="Wzorzec 1">Nawigacja: logo po lewej, menu po prawej</Head>
+
+<CodeDemo id="nawigacja" title="Nagłówek strony" small>
+
+```html
+<header class="naglowek">
+  <a class="logo" href="index.html">BREW</a>
+  <nav>
+    <a href="menu.html">Menu</a>
+    <a href="kontakt.html">Kontakt</a>
+  </nav>
+</header>
+```
+
+```css
+.naglowek {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+nav { display: flex; gap: 24px; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+Dwa kontenery flex, jeden w drugim. Nagłówek rozsuwa swoje dwoje dzieci (logo i nav) na przeciwne krańce: space-between. Nawigacja ustawia linki w rzędzie z odstępem.
+
+align-items: center wyrównuje logo i menu w pionie, co widać, gdy logo jest większe niż linki.
+
+To dokładnie ten nagłówek, który ma strona przykładowa kawiarni.
+
+</Notes>
+
+---
+
+<Exercise title="Nawigacja" time="10 min" result="Nagłówek projektu: nazwa strony po lewej, menu w rzędzie po prawej.">
+
+1. Upewnijcie się, że w `header` są dwa elementy: nazwa strony i `nav`.
+2. Nadajcie `header` klasę i `display: flex`.
+3. Rozsuńcie elementy przez `justify-content: space-between` i wyrównajcie w pionie.
+4. Linki w `nav` ustawcie w rzędzie z odstępem `gap`.
+5. **Dla szybszych:** `padding` i dolna ramka nagłówka, link bieżącej podstrony w kolorze akcentu.
+
+</Exercise>
+
+<Notes>
+
+Najczęstszy problem: w header jest h1 i kilka luźnych linków zamiast nav. Flexbox ustawia bezpośrednie dzieci, więc linki muszą być opakowane w nav.
+
+Drugi problem: nagłówek h1 ma duże marginesy od przeglądarki i pasek wygląda krzywo. Wystarczy margin: 0 na h1 w nagłówku.
+
+Zmianę trzeba zrobić w HTML każdej podstrony (jeśli struktura header się różni), ale CSS jest jeden.
+
+</Notes>
+
+---
+
+<Head kicker="Wzorzec 2">Rząd kart o równej szerokości</Head>
+
+<CodeDemo id="karty" title="Karty w rzędzie" small>
+
+```html
+<div class="karty">
+  <article class="karta">Kawa</article>
+  <article class="karta">Sernik</article>
+  <article class="karta">Rogalik</article>
+</div>
+```
+
+```css
+.karty { display: flex; gap: 16px; }
+.karta {
+  flex: 1;
+  padding: 16px;
+  border: 2px solid teal;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+flex: 1 to właściwość dziecka: „weź równą część wolnego miejsca”. Bez niej karty miałyby szerokość swojej treści i tłoczyły się po lewej. Z flex: 1 dzielą się miejscem po równo, niezależnie od tego, ile ich jest. Czwarta karta dopisana w HTML sama zmieści się w rzędzie.
+
+flex: 1 to jedyna właściwość dziecka, której dziś potrzebujemy. Wszystko inne ustawiamy na rodzicu.
+
+Gdy kart jest za dużo na jeden rząd: flex-wrap: wrap na rodzicu pozwala im przejść do następnej linii. To krok dla szybszych w zadaniu.
+
+</Notes>
+
+---
+
+<Exercise title="Trzy karty" time="15 min" result="Trzy karty z ćwiczeń 4 stoją obok siebie i mają równą szerokość.">
+
+1. Skopiujcie kartę z ćwiczeń 4 tak, żeby były trzy, każda z inną treścią.
+2. Opakujcie je w `div` z klasą `karty`.
+3. Rodzicowi dajcie `display: flex` i `gap`.
+4. Kartom zamieńcie stałą szerokość na `flex: 1`.
+5. **Dla szybszych:** `flex-wrap: wrap` i minimalna szerokość karty, żeby na wąskim oknie przeskakiwały do nowej linii.
+
+</Exercise>
+
+<Notes>
+
+Najczęstszy problem: karta wciąż ma width: 280px z poprzednich zajęć. Stała szerokość i flex: 1 się gryzą: szerokość trzeba usunąć.
+
+Drugi problem: obraz w karcie rozpycha ją ponad swoją część. Pomaga min-width: 0 na karcie albo upewnienie się, że obraz ma width: 100%.
+
+Krok dla szybszych: flex-wrap: wrap na rodzicu i np. flex: 1 1 220px na karcie. Wtedy karta nie zwęzi się poniżej 220 pikseli.
+
+</Notes>
+
+---
+
+<Head kicker="Wzorzec 3">Hero: treść na środku w obu kierunkach</Head>
+
+<CodeDemo id="hero" title="Sekcja powitalna">
+
+```html
+<section class="hero">
+  <h1>Kawa, na którą warto wstać</h1>
+</section>
+```
+
+```css
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  background: #f6f3ee;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+Wyśrodkowanie w pionie przez lata było najsłynniejszym problemem CSS. Z flexboksem to trzy linijki: display: flex, justify-content: center, align-items: center.
+
+Warunek: kontener musi mieć wysokość większą niż treść, inaczej nie ma w czym środkować. Stąd min-height.
+
+Hero to branżowa nazwa dużej sekcji powitalnej na górze strony: hasło, jedno zdanie i przycisk.
+
+Gdy w hero jest kilka elementów (nagłówek, akapit, przycisk) i mają stać pod sobą: dodajemy flex-direction: column. Wtedy osie się zamieniają, tak jak w grze.
+
+</Notes>
+
+---
+
+<Exercise title="Hero" time="10 min" result="Sekcja powitalna na górze strony głównej, z hasłem na środku.">
+
+1. Na górze `main` dodajcie `section` z klasą `hero`: nagłówek, jedno zdanie, przycisk.
+2. Dajcie jej `min-height`, tło i `display: flex`.
+3. Wyśrodkujcie zawartość w obu kierunkach.
+4. Elementy stoją obok siebie? Dodajcie `flex-direction: column`.
+5. **Dla szybszych:** hero z dwiema kolumnami: tekst po lewej, obraz po prawej.
+
+</Exercise>
+
+<Notes>
+
+Po dodaniu flex-direction: column osie się zamieniają: align-items: center środkuje teraz w poziomie, a justify-content: center w pionie. Dodatkowo przyda się text-align: center dla tekstu.
+
+Wersja dla szybszych to układ ze strony przykładowej kawiarni: dwa dzieci z flex: 1, między nimi gap.
+
+</Notes>
+
+---
+
+<Section number="03" title="Grid w pigułce" note="Gdy potrzeba wierszy i kolumn naraz" />
+
+<Notes>
+
+Punkt kontrolny: około 75. minuty. Sekcja ma 10 minut i jest informacyjna: bez zadania w części głównej. Jeśli jesteś po czasie, pokaż tylko slajd z porównaniem.
+
+</Notes>
+
+---
+
+<Head kicker="Grid w pigułce">Trzy kolumny jedną linijką</Head>
+
+<CodeDemo id="grid" title="Grid" small>
+
+```html
+<div class="galeria">
+  <div>1</div><div>2</div><div>3</div>
+  <div>4</div><div>5</div><div>6</div>
+</div>
+```
+
+```css
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.galeria div { padding: 16px; background: gold; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+Grid to drugi system układu. Też ustawia się go na rodzicu, ale zamiast jednej osi ma siatkę: wiersze i kolumny.
+
+repeat(3, 1fr) znaczy: trzy kolumny, każda zajmuje jedną część wolnego miejsca. Jednostka fr to „część” (fraction). Sześć elementów samo ułożyło się w dwa wiersze.
+
+Zmień w piaskownicy 3 na 2 albo na 4: siatka przebudowuje się bez dotykania HTML.
+
+</Notes>
+
+---
+
+<Head kicker="Grid w pigułce">Kiedy flex, kiedy grid</Head>
+
+<TwoCol>
+<Col label="Flexbox">
+
+- Jeden rząd **albo** jedna kolumna
+- Elementy decydują o swojej szerokości
+- Nawigacja, pasek przycisków, hero
+- Wystarczy na cały projekt zaliczeniowy
+
+</Col>
+<Col label="Grid" panel>
+
+- Wiersze **i** kolumny naraz
+- Siatka decyduje o szerokości elementów
+- Galeria zdjęć, układ całej strony
+- Dla chętnych, w zapasie i po zajęciach
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Prosta reguła: układ w jednej linii to flexbox, układ w siatce to grid. W praktyce używa się obu na tej samej stronie.
+
+Na tym przedmiocie wymagany jest flexbox. Grid jest dodatkiem: kto użyje go w projekcie i potrafi wyjaśnić, ma plus.
+
+</Notes>
+
+---
+
+<Head kicker="Projekt">Kamień milowy 4: strona ma układ</Head>
+
+<Agenda>
+  <AgendaItem title="Nagłówek" note="Nazwa strony i menu w jednym rzędzie" />
+  <AgendaItem title="Hero" note="Sekcja powitalna z wyśrodkowaną treścią" />
+  <AgendaItem title="Karty" note="Co najmniej trzy obok siebie, równej szerokości" />
+  <AgendaItem title="Odstępy" note="gap zamiast marginesów na każdym elemencie" />
+  <AgendaItem title="Kontener" note="Wszystko nadal trzyma się środka strony" />
+  <AgendaItem title="Wszystkie podstrony" note="Ten sam nagłówek i ta sama stopka" />
+</Agenda>
+
+<Notes>
+
+Punkt kontrolny: około 85. minuty.
+
+Do zrobienia przed ćwiczeniami 6. Uprzedź: na telefonie ten układ będzie wyglądał źle i tak ma być. Naprawimy to na następnych zajęciach.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="display: flex" note="Na rodzicu. Dzieci ustawiają się w rzędzie" />
+  <AgendaItem title="Dwie osie" note="flex-direction: row albo column" />
+  <AgendaItem title="justify-content" note="Rozmieszczenie wzdłuż osi głównej" />
+  <AgendaItem title="align-items" note="Wyrównanie w poprzek osi" />
+  <AgendaItem title="gap i flex: 1" note="Odstępy między elementami i równy podział miejsca" />
+  <AgendaItem title="Grid" note="Siatka wierszy i kolumn: repeat(3, 1fr)" />
+</Agenda>
+
+<Download href="/materialy/html-css/sciagi/css.html" label="Ściąga CSS" note="flexbox jest w trzecim rzędzie" open />
+
+<Notes>
+
+Pytanie na pożegnanie: na którym elemencie piszemy display: flex? Na rodzicu.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Następne ćwiczenia"
+  title="Otwórzcie swoją stronę na telefonie"
+  lead="Trzy karty obok siebie na ekranie szerokości dłoni. Zobaczymy, co się psuje, i naprawimy to."
+/>
+
+<Notes>
+
+Zadanie na pożegnanie: przed następnymi zajęciami zwęźcie okno przeglądarki ze swoją stroną do szerokości telefonu i zapamiętajcie, co wygląda najgorzej.
+
+Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
+
+<Notes>
+
+Trzy zadania, razem 40 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Grid Garden" time="15 min" result="Dziesięć poziomów gry o gridzie: podlane marchewki.">
+
+1. Otwórzcie [cssgridgarden.com](https://cssgridgarden.com).
+2. Wpisujecie właściwość, która podleje wskazane grządki.
+3. Przejdźcie poziomy od 1 do 10.
+4. Zwróćcie uwagę: kolumny i wiersze liczy się od 1, nie od 0.
+5. **Dla szybszych:** kolejne poziomy do końca gry.
+
+</Exercise>
+
+<Notes>
+
+Gra tych samych autorów co Flexbox Froggy. Pierwsze poziomy uczą umieszczania elementu w wybranych kolumnach i wierszach siatki: grid-column-start, grid-column-end.
+
+To materiał ponad program. Traktuj go jako nagrodę dla grupy, która szybko skończyła wzorce.
+
+</Notes>
+
+---
+
+<Exercise title="Galeria na gridzie" time="15 min" result="Galeria zdjęć w trzech kolumnach na jednej z podstron.">
+
+1. Dodajcie `div` z klasą `galeria` i sześcioma obrazami.
+2. Rodzicowi dajcie `display: grid` i trzy równe kolumny.
+3. Dodajcie `gap` i zaokrąglenie obrazów.
+4. Obrazy mają różne proporcje? Ustawcie im tę samą wysokość i `object-fit: cover`.
+5. **Dla szybszych:** pierwszy obraz na szerokość dwóch kolumn: `grid-column: span 2`.
+
+</Exercise>
+
+<Notes>
+
+Wzór: .galeria z display: grid, grid-template-columns: repeat(3, 1fr), gap: 12px. Obrazy: width: 100%, height: 180px, object-fit: cover.
+
+object-fit: cover przycina obraz do pudełka zamiast go rozciągać. To ta sama właściwość co w karcie profilowej z zapasu ćwiczeń 4.
+
+Kto nie ma sześciu zdjęć, używa trzech z paczki zdjecia.zip po dwa razy.
+
+</Notes>
+
+---
+
+<Exercise title="Stopka w trzech kolumnach" time="10 min" result="Stopka z trzema kolumnami: o stronie, linki, kontakt.">
+
+1. W `footer` zróbcie trzy `div`: krótki opis, lista linków, dane kontaktowe.
+2. Stopce dajcie `display: flex` i `gap`.
+3. Kolumnom dajcie `flex: 1`.
+4. Dodajcie tło, `padding` i mniejszy rozmiar tekstu.
+5. **Dla szybszych:** wiersz z prawami autorskimi pod kolumnami, na całą szerokość.
+
+</Exercise>
+
+<Notes>
+
+To ten sam wzorzec co rząd kart, tylko w stopce. Dobre powtórzenie dla osób, które potrzebują drugiego podejścia.
+
+Krok dla szybszych wymaga dodatkowego pudełka: kolumny w jednym div z flexem, a wiersz z prawami autorskimi pod nim, poza kontenerem flex.
+
+</Notes>

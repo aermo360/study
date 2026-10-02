@@ -1,0 +1,656 @@
+---
+title: "HTML i CSS · Ćw. 6 · Strona na telefonie i formularz"
+footer: "Podstawy HTML i CSS · ćwiczenia 6"
+course: Podstawy HTML i CSS
+description: "Ćwiczenia 6 — meta viewport, elastyczne obrazy, media queries, tryb urządzenia w przeglądarce, formularz kontaktowy: label, input, textarea, button."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Ćwiczenia 6"
+  subtitle="Strona na telefonie i formularz"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+Budżet 90 minut: start 5 · strona na telefonie 40 · formularz 35 · zamknięcie 10. Zadania z zegarem: 50 minut (w tym 5 minut przeglądu w parach).
+
+To ostatnie zajęcia „ręczne”. Po nich projekt ma komplet: treść, wygląd, układ, wersję na telefon i formularz. Na ćwiczeniach 7 wchodzą agenci AI.
+
+Liczba na slajdzie o ruchu z telefonów pochodzi ze StatCounter (lato 2026). Sprawdź aktualną wartość na gs.statcounter.com przed zajęciami.
+
+Sekcja „Zapas”: trzy zadania, razem 35 minut. Rozwiązania: rozwiazania/html-css/cw-6.md.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Strona na telefonie" note="Viewport, elastyczne obrazy, media queries" />
+  <AgendaItem title="Formularz" note="Pola, etykiety, przycisk i ich wygląd" />
+  <AgendaItem title="Przegląd w parach" note="Dwie pochwały i jedna poprawka" />
+</Agenda>
+
+<Notes>
+
+Zapytaj, kto zwęził okno ze swoją stroną po poprzednich zajęciach i co wyglądało najgorzej. Zwykle: karty ściśnięte do wąskich pasków i menu, które się nie mieści.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie o flexboksie</Head>
+
+<Quiz
+  question="Któremu elementowi nadajemy `display: flex`, żeby trzy karty stanęły obok siebie?"
+  answers="Każdej karcie|Rodzicowi kart|Elementowi `body`|Pierwszej karcie"
+  correct="2"
+  why="Flexbox ustawia się na rodzicu. To kontener układa swoje bezpośrednie dzieci."
+/>
+
+<Notes>
+
+To najczęstsza pomyłka z poprzednich zajęć, dlatego wraca jako pierwsze pytanie.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie o flexboksie</Head>
+
+<Quiz
+  question="Elementy stoją w rzędzie. Która właściwość rozsunie je na przeciwne krańce?"
+  answers="`align-items: center`|`gap: 100px`|`justify-content: space-between`|`flex-direction: column`"
+  correct="3"
+  why="`justify-content` rozmieszcza elementy wzdłuż osi głównej, a `space-between` rozdziela wolne miejsce między nimi."
+/>
+
+<Notes>
+
+Tak zbudowany jest nagłówek: logo po lewej, menu po prawej.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie o flexboksie</Head>
+
+<Quiz
+  question="Co się stanie z rzędem kart po dodaniu `flex-direction: column`?"
+  answers="Karty staną jedna pod drugą|Karty odwrócą kolejność|Karty znikną|Nic się nie zmieni"
+  correct="1"
+  why="Oś główna zmienia się z poziomej na pionową. To jedna linijka, która dziś naprawi stronę na telefonie."
+/>
+
+<Notes>
+
+To pytanie jest mostem do dzisiejszego tematu: na wąskim ekranie rząd zamieniamy w kolumnę.
+
+</Notes>
+
+---
+
+<Section number="01" title="Strona na telefonie" note="Jeden plik HTML, każdy rozmiar ekranu" />
+
+<Notes>
+
+Punkt kontrolny: około 5. minuty. Sekcja ma 40 minut, w tym 20 minut zadania i 5 minut sprawdzania w trybie urządzenia.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Co drugi odwiedzający ma telefon</Head>
+
+<Stat value="50" unit="%" source="Źródło: StatCounter, udział telefonów w ruchu w sieci, lato 2026">
+  odsłon stron na świecie pochodzi z telefonów. Strona, która działa tylko na komputerze, traci połowę odbiorców.
+</Stat>
+
+<Explain>
+  <Term word="Responsywność (RWD)">Strona sama dopasowuje układ do szerokości ekranu. Jeden kod HTML i CSS działa na telefonie, tablecie i monitorze.</Term>
+</Explain>
+
+<Notes>
+
+StatCounter podaje dla świata 50–53% ruchu z telefonów (czerwiec–sierpień 2026). W Polsce według tego samego źródła udział telefonów jest niższy, około 38%. Te wartości wahają się z miesiąca na miesiąc: sprawdź aktualne na gs.statcounter.com.
+
+Ważniejsze od średniej są dane własnej strony: w sklepach i mediach społecznościowych telefonów bywa 70–80%, w narzędziach do pracy biurowej odwrotnie. Osoby od marketingu sprawdzają to w analityce swojej strony.
+
+Zapytaj salę: na czym ostatnio kupowaliście coś w internecie?
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Ta sama strona, dwa arkusze</Head>
+
+<Row>
+  <Browser src="/materialy/html-css/demo/index.html" css="/materialy/html-css/demo/style.css" nomedia phone url="bez reguł dla telefonu" />
+  <Browser src="/materialy/html-css/demo/index.html" phone url="z regułami dla telefonu" />
+</Row>
+
+<Notes>
+
+Obie ramki mają szerokość telefonu i pokazują stronę przykładową kawiarni. Po lewej z arkusza usunięto reguły dla wąskich ekranów: tekst i obraz stoją obok siebie, ściśnięte, menu się tłoczy. Po prawej pełny arkusz: wszystko w jednej kolumnie.
+
+Różnica między nimi to kilkanaście linijek CSS na końcu pliku style.css. Dziś napiszecie takie same.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Krok 1: jedna linijka w head</Head>
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+
+<Explain>
+  <Term word="Viewport">Obszar, w którym przeglądarka rysuje stronę. Ta linijka mówi telefonowi: użyj prawdziwej szerokości ekranu, nie udawaj komputera.</Term>
+</Explain>
+
+<Notes>
+
+Bez tej linijki telefon zakłada, że strona jest zrobiona dla komputera: rysuje ją na szerokość około 980 pikseli i pomniejsza, żeby zmieściła się na ekranie. Efekt: mikroskopijny tekst, który trzeba powiększać palcami.
+
+Z tą linijką strona ma szerokość ekranu telefonu, zwykle 360–430 pikseli.
+
+Kto generuje szkielet w VS Code wykrzyknikiem i Tabem, ma ją od początku. Niech każdy sprawdzi teraz head wszystkich swoich podstron.
+
+Bez tej linijki nie działa nic z dalszej części zajęć.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Krok 2: nic nie wystaje poza ekran</Head>
+
+<CodeDemo id="elastyczne" title="Elastyczny obraz">
+
+```html
+<div class="kontener">
+  <img src="img/gory.jpg" alt="Góry">
+  <p>Obraz nie wystaje poza ekran.</p>
+</div>
+```
+
+```css
+img { max-width: 100%; }
+.kontener {
+  max-width: 600px;
+  padding: 16px;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+Zdjęcie ma 1200 pikseli szerokości, a podgląd około 470. Bez max-width: 100% obraz wystawałby poza ekran i pojawiłby się poziomy pasek przewijania: najbardziej typowy objaw strony, która nie działa na telefonie.
+
+Zasada: obraz może być mniejszy niż jego pudełko, ale nigdy większy.
+
+Druga połowa tej samej zasady to max-width zamiast width na kontenerze, znane z ćwiczeń 4: na dużym ekranie 600 pikseli, na małym tyle, ile jest miejsca.
+
+Pokaz: usuń w piaskownicy regułę dla img i pokaż pasek przewijania.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Krok 3: inne reguły dla wąskiego ekranu</Head>
+
+<CodeDemo id="media" title="Podgląd ma szerokość telefonu" small>
+
+```html
+<div class="karty">
+  <div>Kawa</div>
+  <div>Sernik</div>
+  <div>Rogalik</div>
+</div>
+```
+
+```css
+.karty { display: flex; gap: 12px; }
+.karty div { flex: 1; background: gold; }
+
+@media (max-width: 500px) {
+  .karty { flex-direction: column; }
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+Pierwsze dwie reguły działają zawsze: karty w rzędzie. Blok @media działa tylko wtedy, gdy okno ma najwyżej 500 pikseli szerokości: wtedy rząd zamienia się w kolumnę.
+
+Podgląd na slajdzie ma około 470 pikseli, więc widać wersję dla telefonu. Otwórz piaskownicę i rozciągaj okno przeglądarki: w pewnym momencie karty przeskakują do rzędu. To jest cały mechanizm responsywności.
+
+Reguły w @media piszemy na końcu arkusza. Dzięki temu wygrywają z regułami ogólnymi przy tej samej dokładności selektora (kaskada z ćwiczeń 3).
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Jak czytać media query</Head>
+
+<Anatomy
+  lang="Reguła warunkowa"
+  parts="@media:początek warunku|(max-width: 700px):gdy okno ma najwyżej 700 pikseli|{ ... }:reguły tylko dla takiego okna"
+/>
+
+<Explain>
+  <Term word="Media query">Warunek w CSS. Reguły w jego klamrach działają tylko wtedy, gdy ekran spełnia warunek, najczęściej dotyczący szerokości.</Term>
+  <Term word="Punkt przełamania (breakpoint)">Szerokość, przy której układ się zmienia. Dobieramy ją do treści: tam, gdzie strona zaczyna wyglądać źle.</Term>
+</Explain>
+
+<Notes>
+
+max-width: 700px czytamy „do 700 pikseli szerokości”. min-width: 700px to „od 700 pikseli w górę”.
+
+Nie ma jednej magicznej liczby. Często spotykane progi to okolice 600–800 pikseli dla telefonu i około 1000 dla tabletu. Najlepsza metoda: zwężać okno, aż układ zacznie się psuć, i tam postawić próg.
+
+W klamrach media query są zwykłe reguły CSS, ze swoimi klamrami. Stąd dwa nawiasy zamykające na końcu, o które łatwo się pomylić.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Od którego końca zacząć</Head>
+
+<TwoCol>
+<Col label="Od komputera w dół">
+
+- Arkusz opisuje dużą stronę
+- `@media (max-width: …)` poprawia telefon
+- Tak robimy dziś: macie gotową stronę na komputer
+
+</Col>
+<Col label="Od telefonu w górę" panel>
+
+- Arkusz opisuje stronę na telefon
+- `@media (min-width: …)` dodaje kolumny
+- „Mobile first”: standard w branży
+- Mniej kodu, bo wersja na telefon jest prostsza
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Slajd do pominięcia, gdy brakuje czasu.
+
+Oba podejścia dają ten sam efekt. Mobile first jest popularne, bo układ na telefon to zwykle jedna kolumna, czyli domyślne zachowanie przeglądarki: prawie nic nie trzeba pisać. Dopiero dla szerszych ekranów dokłada się kolumny.
+
+W nowym projekcie warto zacząć od telefonu. W istniejącym, takim jak Wasz, szybciej jest dopisać poprawki dla wąskiego ekranu.
+
+</Notes>
+
+---
+
+<Exercise title="Telefon" time="20 min" result="Projekt wygląda dobrze w oknie o szerokości telefonu: jedna kolumna, nic nie wystaje.">
+
+1. Sprawdźcie, czy każda podstrona ma w `head` znacznik `meta viewport`.
+2. Dodajcie na górze arkusza `img` z `max-width: 100%`.
+3. Zwężajcie okno. Przy jakiej szerokości strona zaczyna wyglądać źle?
+4. Na końcu arkusza dodajcie `@media` z tym progiem: karty i hero w kolumnie, nagłówek w kolumnie.
+5. **Dla szybszych:** mniejszy `h1` i mniejsze odstępy sekcji na telefonie.
+
+</Exercise>
+
+<Notes>
+
+Minimalny zestaw reguł w media query: kontener kart z flex-direction: column, hero z flex-direction: column, nagłówek strony z flex-direction: column i mniejszym odstępem.
+
+Najczęstsze problemy: media query wpisane na górze arkusza (przegrywa z regułami poniżej), brak drugiej klamry zamykającej, literówka w max-width, brak meta viewport (wtedy na prawdziwym telefonie nic nie działa, choć w zwężonym oknie komputera wygląda dobrze).
+
+Tabela z planem zajęć albo cennikiem bywa za szeroka na telefon. Najprostsze wyjście: opakować ją w div z overflow-x: auto, wtedy przewija się w poziomie sama tabela, a nie cała strona.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Telefon w przeglądarce</Head>
+
+1. Otwórzcie narzędzia deweloperskie: **F12**.
+2. Kliknijcie ikonę telefonu i tabletu (albo **Ctrl+Shift+M**).
+3. Wybierzcie z listy model telefonu albo przeciągajcie krawędź podglądu.
+4. Przejdźcie wszystkie podstrony. Czy da się kliknąć każdy link kciukiem?
+
+<Notes>
+
+Pięć minut: każdy sprawdza własny projekt w trybie urządzenia.
+
+Tryb urządzenia udaje rozmiar ekranu i dotyk, ale to wciąż przeglądarka z komputera. Ostateczny test to prawdziwy telefon. Zrobimy go na ćwiczeniach 8, gdy strony będą opublikowane.
+
+Rzeczy do sprawdzenia poza układem: linki i przyciski powinny mieć co najmniej około 44 pikseli wysokości, żeby dało się w nie trafić palcem, a tekst co najmniej 16 pikseli.
+
+</Notes>
+
+---
+
+<Section number="02" title="Formularz" note="Jedyny sposób, żeby strona coś od użytkownika dostała" />
+
+<Notes>
+
+Punkt kontrolny: około 45. minuty. Sekcja ma 35 minut, w tym zadania 15 i 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Formularz">Pola, etykiety i przycisk</Head>
+
+<CodeDemo id="formularz" title="Kliknijcie w etykietę" small interactive>
+
+```html
+<form>
+  <label for="imie">Imię</label>
+  <input type="text" id="imie" name="imie">
+
+  <label for="email">E-mail</label>
+  <input type="email" id="email" name="email">
+
+  <label for="tresc">Wiadomość</label>
+  <textarea id="tresc" name="tresc"></textarea>
+
+  <button type="submit">Wyślij</button>
+</form>
+```
+
+</CodeDemo>
+
+<Notes>
+
+Cztery znaczniki. form to pudełko na cały formularz. input to pole jednowierszowe, bez zamknięcia. textarea to pole wielowierszowe, z zamknięciem. button to przycisk.
+
+label to etykieta pola. Łączy ją z polem para atrybutów: for w etykiecie i takie samo id w polu. Pokaż na slajdzie: kliknięcie w słowo „Imię” ustawia kursor w polu. Na telefonie to duża wygoda, a dla czytnika ekranu warunek zrozumienia formularza (wykład 2).
+
+Atrybut name to nazwa, pod którą wartość pola trafi do serwera.
+
+Bez CSS pola stoją w jednej linii obok etykiet. Ustawimy je za chwilę.
+
+</Notes>
+
+---
+
+<Head kicker="Formularz">Typ pola zmienia klawiaturę telefonu</Head>
+
+| Typ | Co daje | Na telefonie |
+| --- | --- | --- |
+| `text` | Zwykły tekst | Zwykła klawiatura |
+| `email` | Sprawdza, czy jest znak @ | Klawiatura z @ |
+| `tel` | Numer telefonu | Klawiatura numeryczna |
+| `number` | Tylko liczby | Cyfry |
+| `date` | Data | Kalendarz do wyboru |
+| `password` | Ukrywa znaki | Zwykła klawiatura |
+
+<Caption>Atrybut `required` w polu nie pozwoli wysłać formularza, dopóki pole jest puste.</Caption>
+
+<Notes>
+
+To najtańsza poprawa wygody na telefonie: jedno słowo w atrybucie type i użytkownik dostaje właściwą klawiaturę.
+
+Sprawdzanie przez przeglądarkę (email, required) to wygoda dla użytkownika, nie zabezpieczenie. Prawdziwe sprawdzenie danych musi zrobić serwer.
+
+Są jeszcze pola wyboru: checkbox, radio i znacznik select. Są w zadaniu z zapasu.
+
+</Notes>
+
+---
+
+<Exercise title="Formularz kontaktowy" time="15 min" result="Na podstronie kontaktowej jest formularz z trzema polami i przyciskiem.">
+
+1. Dodajcie na podstronie kontaktowej `form` z polami: imię, e-mail, wiadomość.
+2. Każde pole ma `label` połączony przez `for` i `id`.
+3. Polu e-mail dajcie `type="email"`, a wymaganym polom `required`.
+4. Dodajcie `button` i spróbujcie wysłać pusty formularz. Co robi przeglądarka?
+5. **Dla szybszych:** pole telefonu z `type="tel"` i podpowiedź w polu przez `placeholder`.
+
+</Exercise>
+
+<Notes>
+
+Kto nie ma podstrony kontaktowej, dodaje formularz na dole strony głównej.
+
+Najczęstsze problemy: for i id różnią się literą (kliknięcie w etykietę nie działa), dwa pola z tym samym id, textarea zamknięte jak input.
+
+placeholder to szary tekst-podpowiedź w pustym polu. Nie zastępuje etykiety: znika po wpisaniu pierwszego znaku.
+
+Po kliknięciu „Wyślij” strona się przeładuje i nic więcej się nie stanie. Dlaczego: slajd za chwilę.
+
+</Notes>
+
+---
+
+<Head kicker="Formularz">Pola też są pudełkami</Head>
+
+<CodeDemo id="pola" title="Kliknijcie w pole" small interactive>
+
+```html
+<label for="email">E-mail</label>
+<input type="email" id="email">
+<button>Wyślij</button>
+```
+
+```css
+label, input { display: block; }
+input {
+  padding: 10px;
+  border: 1px solid gray;
+  border-radius: 8px;
+  font: inherit;
+}
+input:focus { outline: 3px solid gold; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+Wszystko, co znacie z ćwiczeń 4, działa na polach: padding, border, border-radius.
+
+display: block stawia etykietę i pole w osobnych liniach.
+
+font: inherit jest potrzebne, bo pola formularza nie dziedziczą kroju pisma strony. Bez tej linijki mają własny, systemowy.
+
+:focus to pseudoklasa jak :hover: działa, gdy pole jest aktywne. Kliknij w pole na slajdzie: pojawia się złota ramka. Fokusu nie wolno usuwać (wykład 2), ale można go ładnie ostylować.
+
+Po kliknięciu w pole na slajdzie strzałki przestają przełączać slajdy, dopóki mysz nie zjedzie z podglądu.
+
+</Notes>
+
+---
+
+<Head kicker="Formularz">Dlaczego formularz niczego nie wysyła</Head>
+
+<NodeFlow nodes="Formularz:HTML zbiera dane|Wysyłka:przeglądarka wysyła je na serwer|Program:backend odbiera i zapisuje|Odpowiedź:strona z podziękowaniem" />
+
+<Explain>
+  <Term word="Backend">Program na serwerze, który odbiera dane z formularza: zapisuje je, wysyła e-mail, sprawdza poprawność. HTML i CSS go nie zastąpią.</Term>
+</Explain>
+
+<Notes>
+
+HTML robi tylko pierwszy bloczek: zbiera dane i potrafi je wysłać. Odebrać musi je program na serwerze, a nasza strona jest statyczna, czyli żadnego programu nie ma (wykład 1: frontend i backend).
+
+W projekcie zaliczeniowym formularz ma wyglądać i zachowywać się poprawnie w przeglądarce. Nie musi niczego wysyłać.
+
+Dla ciekawych: istnieją usługi, które odbierają dane z formularza za nas, na przykład Formspree albo formularze Netlify. Wystarczy wpisać ich adres w atrybucie action znacznika form. To dobry temat do samodzielnego sprawdzenia po zajęciach.
+
+</Notes>
+
+---
+
+<Exercise title="Formularz w stylu projektu" time="10 min" result="Formularz pasuje wyglądem do reszty strony i działa na telefonie.">
+
+1. Ustawcie etykiety i pola w osobnych liniach.
+2. Polom dajcie `padding`, ramkę, zaokrąglenie i `font: inherit`.
+3. Pola na całą szerokość formularza: `width: 100%`.
+4. Dodajcie widoczny styl `:focus` w kolorze akcentu.
+5. **Dla szybszych:** przyciskowi dajcie klasę `przycisk` z ćwiczeń 4 i sprawdźcie formularz w trybie telefonu.
+
+</Exercise>
+
+<Notes>
+
+Wzorcowy zestaw: label z display: block i marginesem u góry, input i textarea z width: 100%, padding 12px, border 1px solid, border-radius 10px, font: inherit.
+
+Z box-sizing: border-box (reguła z gwiazdką z ćwiczeń 4) pole o szerokości 100% nie wystaje poza formularz. Bez niej wystaje o swój padding.
+
+Przycisk button nie jest linkiem, ale klasa przycisk zadziała na nim tak samo. Trzeba tylko dodać border: 0 i cursor: pointer.
+
+</Notes>
+
+---
+
+<Exercise title="Przegląd w parach" time="5 min" result="Każdy dostaje dwie pochwały i jedną rzecz do poprawy.">
+
+1. Zamieńcie się miejscami z sąsiadem.
+2. Otwórzcie jego stronę w trybie telefonu i przejdźcie wszystkie podstrony.
+3. Powiedzcie dwie rzeczy, które działają dobrze.
+4. Wskażcie jedną rzecz do poprawy.
+
+</Exercise>
+
+<Notes>
+
+Punkt kontrolny: około 80. minuty.
+
+Świeże oczy znajdują problemy w minutę. Poproś, żeby poprawka była konkretna: „menu nie mieści się na telefonie”, a nie „coś jest nie tak z górą strony”.
+
+To próba generalna przed wzajemną recenzją na ćwiczeniach 8.
+
+</Notes>
+
+---
+
+<Head kicker="Projekt">Kamień milowy 5: działa na telefonie</Head>
+
+<Agenda>
+  <AgendaItem title="meta viewport" note="W head każdej podstrony" />
+  <AgendaItem title="Obrazy" note="max-width: 100%, nic nie wystaje poza ekran" />
+  <AgendaItem title="Media query" note="Na wąskim ekranie układ w jednej kolumnie" />
+  <AgendaItem title="Bez paska poziomego" note="Na żadnej podstronie w trybie telefonu" />
+  <AgendaItem title="Formularz" note="Trzy pola z etykietami i przycisk" />
+  <AgendaItem title="Pola" note="Własny wygląd i widoczny fokus" />
+</Agenda>
+
+<Notes>
+
+Do zrobienia przed ćwiczeniami 7. Po tym kamieniu projekt jest technicznie kompletny: kolejne zajęcia dokładają AI i publikację.
+
+Na ćwiczenia 7 każdy potrzebuje konta Google (do Antigravity). Powiedz to teraz, żeby nikt nie zakładał konta w trakcie zajęć.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="meta viewport" note="Telefon używa prawdziwej szerokości ekranu" />
+  <AgendaItem title="Elastyczność" note="max-width zamiast width, obrazy do 100%" />
+  <AgendaItem title="Media query" note="Reguły tylko dla wybranej szerokości ekranu" />
+  <AgendaItem title="Tryb urządzenia" note="Telefon w narzędziach deweloperskich" />
+  <AgendaItem title="Formularz" note="form, label, input, textarea, button" />
+  <AgendaItem title="Pola" note="Typ pola, required, font: inherit, :focus" />
+</Agenda>
+
+<Notes>
+
+Pytanie na pożegnanie: jaka jedna linijka w head jest warunkiem działania strony na telefonie?
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Następne ćwiczenia"
+  title="To, co robiliście sześć tygodni, agent AI zrobi w trzy minuty"
+  lead="Zobaczymy, co z tego wychodzi. I dlaczego właśnie teraz umiecie to ocenić."
+/>
+
+<Notes>
+
+Jeśli zajęcia nie są co tydzień, zmień „sześć tygodni” na „sześć spotkań”.
+
+Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
+
+<Notes>
+
+Trzy zadania, razem 35 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Tryb ciemny" time="15 min" result="Strona sama przechodzi w ciemne kolory, gdy system ma włączony tryb ciemny.">
+
+1. Na końcu arkusza dodajcie `@media (prefers-color-scheme: dark)`.
+2. W środku zmieńcie kolory `body`: ciemne tło, jasny tekst.
+3. Poprawcie kolory kart, linków i pól formularza.
+4. Przełączcie tryb w ustawieniach systemu albo w narzędziach deweloperskich (zakładka Rendering).
+5. **Dla szybszych:** przenieście kolory do zmiennych w `:root` i w media query zmieńcie tylko zmienne.
+
+</Exercise>
+
+<Notes>
+
+Media query potrafi pytać nie tylko o szerokość. prefers-color-scheme: dark jest spełnione, gdy użytkownik ma w systemie włączony ciemny motyw.
+
+W narzędziach deweloperskich Chrome: trzy kropki → More tools → Rendering → Emulate CSS media feature prefers-color-scheme.
+
+Zmienne CSS (krok dla szybszych) będą na wykładzie 3. Tu jest dobry powód, żeby ich użyć: tryb ciemny zmienia wtedy pięć linijek zamiast pięćdziesięciu.
+
+</Notes>
+
+---
+
+<Exercise title="Cennik" time="10 min" result="Tabela, która na telefonie przewija się w poziomie, zamiast rozpychać stronę.">
+
+1. Otwórzcie podstronę z tabelą w trybie telefonu. Czy mieści się na ekranie?
+2. Opakujcie tabelę w `div` z klasą `przewijana`.
+3. Dajcie temu pudełku `overflow-x: auto`.
+4. Dodajcie tabeli linie: `border-collapse: collapse` i dolną ramkę komórek.
+5. **Dla szybszych:** co drugi wiersz z jaśniejszym tłem: selektor `tr:nth-child(even)`.
+
+</Exercise>
+
+<Notes>
+
+overflow-x: auto pokazuje pasek przewijania tylko wtedy, gdy zawartość się nie mieści. Przewija się sama tabela, strona stoi w miejscu.
+
+Wzór na linie: table z border-collapse: collapse i width: 100%, komórki th i td z padding 12px 8px i border-bottom 1px solid.
+
+</Notes>
+
+---
+
+<Exercise title="Pola wyboru" time="10 min" result="Formularz z listą rozwijaną, polami jednokrotnego wyboru i zgodą do zaznaczenia.">
+
+1. Dodajcie listę rozwijaną: `select` z kilkoma `option` (np. temat wiadomości).
+2. Dodajcie dwa pola `type="radio"` z tym samym `name` (np. sposób kontaktu).
+3. Dodajcie `type="checkbox"` ze zgodą i atrybutem `required`.
+4. Każde pole ma swoją etykietę `label`.
+5. **Dla szybszych:** sprawdźcie na MDN, co robi znacznik `fieldset` z `legend`.
+
+</Exercise>
+
+<Notes>
+
+Pola radio działają jako grupa tylko wtedy, gdy mają ten sam name: wtedy da się zaznaczyć jedno z nich.
+
+Przy checkboxie i radio etykietę stawia się po polu, a kliknięcie w tekst etykiety zaznacza pole. Bez label trzeba trafić w mały kwadracik, co na telefonie jest udręką.
+
+</Notes>
