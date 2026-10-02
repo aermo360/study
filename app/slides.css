@@ -118,6 +118,7 @@
 }
 .deck-presenter .slide-notes p {
   max-width: none;
+  margin: 0 0 0.6em;
 }
 
 .deck-presenter-panel {
@@ -130,7 +131,7 @@
 /* ---- Okno prelegenta (?view=presenter, klawisz P): bieżący slajd, następny, notatki, zegar ---- */
 .deck.deck-presenter-view {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(300px, 4fr);
   grid-template-rows: auto minmax(0, 1fr);
   gap: 16px;
   padding: 16px;
@@ -164,9 +165,12 @@
 }
 .presenter-current .deck-viewport,
 .presenter-next .deck-viewport { position: absolute; inset: 0; }
+.presenter-main,
 .presenter-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.presenter-current { flex: 1; }
+.presenter-upnext { display: flex; align-items: flex-start; gap: 12px; flex: none; }
 .presenter-label { color: #8b919c; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-.presenter-next { aspect-ratio: 16 / 9; flex: none; }
+.presenter-next { height: clamp(90px, 22vh, 200px); aspect-ratio: 16 / 9; flex: none; }
 .presenter-end { display: grid; place-items: center; height: 100%; color: #8b919c; }
 .presenter-notes {
   flex: 1;
@@ -175,9 +179,18 @@
   padding: 16px;
   border-radius: 8px;
   background: #1a1d23;
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1.45;
-  white-space: pre-wrap;
+}
+.presenter-notes p { margin: 0 0 14px; }
+.presenter-notes p:last-child { margin-bottom: 0; }
+.presenter-notes strong { color: #ffd66b; font-weight: 600; }
+.presenter-notes code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #2a2f38;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
 }
 .presenter-empty { color: #8b919c; font-size: 16px; }
 

@@ -16,6 +16,21 @@ export type SlideOutline = {
   notes: string[];
 };
 
+/** Fragment akapitu notatek: zwykły tekst, **etykieta** albo `kod`. */
+export type NotePart = { kind: "text" | "strong" | "code"; text: string };
+
+/** Dzieli akapit notatek (Markdown) na fragmenty do wyświetlenia: `kod` w odwrotnych apostrofach i **pogrubienie**. */
+export function noteParts(paragraph: string): NotePart[] {
+  return paragraph
+    .split(/(`[^`]+`|\*\*[^*]+\*\*)/)
+    .filter(Boolean)
+    .map((part): NotePart => {
+      if (part.length > 2 && part.startsWith("`") && part.endsWith("`")) return { kind: "code", text: part.slice(1, -1) };
+      if (part.length > 4 && part.startsWith("**") && part.endsWith("**")) return { kind: "strong", text: part.slice(2, -2) };
+      return { kind: "text", text: part };
+    });
+}
+
 const attr = (tag: string, name: string): string | undefined => {
   const m = new RegExp(`\\b${name}=(?:"([^"]*)"|'([^']*)')`).exec(tag);
   return m ? (m[1] ?? m[2]) : undefined;

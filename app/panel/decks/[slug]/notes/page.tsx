@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/panel/ui";
-import { deckOutline, type SlideKind } from "@/lib/deck-notes";
+import { deckOutline, noteParts, type SlideKind } from "@/lib/deck-notes";
 import { slidesLabel } from "@/lib/deck-library";
 import { getDeck } from "@/lib/decks";
-import { splitCode } from "@/lib/quiz";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -80,11 +79,15 @@ export default async function DeckNotesPage({ params }: Props) {
                 ) : (
                   slide.notes.map((paragraph, i) => (
                     <p key={i} className="mt-2 text-sm leading-relaxed text-ink-2">
-                      {splitCode(paragraph).map((part, j) =>
-                        part.code ? (
+                      {noteParts(paragraph).map((part, j) =>
+                        part.kind === "code" ? (
                           <code key={j} className="rounded bg-paper-3 px-1 py-0.5 text-[0.85em]">
                             {part.text}
                           </code>
+                        ) : part.kind === "strong" ? (
+                          <strong key={j} className="font-semibold text-ink">
+                            {part.text}
+                          </strong>
                         ) : (
                           part.text
                         ),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deckOutline, slideOutline } from "./deck-notes";
+import { deckOutline, noteParts, slideOutline } from "./deck-notes";
 
 describe("slideOutline", () => {
   it("reads the title from Head and the notes as paragraphs", () => {
@@ -47,5 +47,25 @@ describe("deckOutline", () => {
       [1, "A"],
       [2, "B"],
     ]);
+  });
+});
+
+describe("noteParts", () => {
+  it("splits a paragraph into labels, code and plain text", () => {
+    expect(noteParts("**Pojęcia:** `<h1>` to nagłówek, a 2 * 2 to cztery.")).toEqual([
+      { kind: "strong", text: "Pojęcia:" },
+      { kind: "text", text: " " },
+      { kind: "code", text: "<h1>" },
+      { kind: "text", text: " to nagłówek, a 2 * 2 to cztery." },
+    ]);
+  });
+
+  it("keeps asterisks inside code and unpaired markers as text", () => {
+    expect(noteParts("Selektor `*` i gwiazdka ** bez pary.")).toEqual([
+      { kind: "text", text: "Selektor " },
+      { kind: "code", text: "*" },
+      { kind: "text", text: " i gwiazdka ** bez pary." },
+    ]);
+    expect(noteParts("")).toEqual([]);
   });
 });

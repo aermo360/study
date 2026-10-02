@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import type { NotePart } from "@/lib/deck-notes";
 import { UNIVERSITIES, nextUniversity, type UniversityCode } from "@/lib/universities";
 
 // Scena projektu Claude Design (uni-slides.css): 1920 × 1080, skalowana do okna.
@@ -15,6 +16,26 @@ const READING_QUERY = "(max-width: 700px) and (orientation: portrait)";
 export type DeckSlide = { className: string; content: ReactNode };
 type Theme = "light" | "dark";
 type SyncMessage = { index?: number; uni?: UniversityCode; theme?: Theme };
+
+/** Notatki ze slajdu (.slide-notes) jako akapity z etykietami i kodem — bez przenoszenia HTML między oknami. */
+function readNotes(el: Element | null | undefined): NotePart[][] {
+  if (!el) return [];
+  const blocks = [...el.children];
+  if (blocks.length === 0) {
+    const text = el.textContent?.trim();
+    return text ? [[{ kind: "text", text }]] : [];
+  }
+  return blocks
+    .map((block): NotePart[] =>
+      block.tagName === "P"
+        ? [...block.childNodes].map((node) => ({
+            kind: node.nodeName === "STRONG" ? "strong" : node.nodeName === "CODE" ? "code" : "text",
+            text: node.textContent ?? "",
+          }))
+        : [{ kind: "text", text: block.textContent?.trim() ?? "" }],
+    )
+    .filter((parts) => parts.some((part) => part.text.trim()));
+}
 
 function useReadingMode(enabled: boolean): boolean {
   const [reading, setReading] = useState(false);
@@ -188,7 +209,7 @@ export function Deck({
   const [uni, setUni] = useState<UniversityCode>(initialUni);
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [notesOverlay, setNotesOverlay] = useState(false);
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState<NotePart[][]>([]);
   const stageRef = useRef<HTMLDivElement>(null);
   const channelRef = useRef<BroadcastChannel | null>(null);
   const reading = useReadingMode(!presenterView);
@@ -256,7 +277,7 @@ export function Deck({
   useEffect(() => {
     if (!presenterView) return;
     const section = stageRef.current?.children[index];
-    setNotes(section?.querySelector(".slide-notes")?.textContent?.trim() ?? "");
+    setNotes(readNotes(section?.querySelector(".slide-notes")));
   }, [index, presenterView]);
 
   const openPresenter = useCallback(() => {
@@ -339,20 +360,36 @@ export function Deck({
           </button>
           <span className="presenter-hint">←/→ slajdy · T uczelnia ({UNIVERSITIES[uni].short}) · D motyw</span>
         </header>
-        <div className="presenter-current">
-          <Stage slides={slides} index={index} fitKey={fitKey} stageRef={stageRef} onNavigate={(d) => go(index + d)} />
+        <div className="presenter-main">
+          <div className="presenter-current">
+            <Stage slides={slides} index={index} fitKey={fitKey} stageRef={stageRef} onNavigate={(d) => go(index + d)} />
+          </div>
+          <div className="presenter-upnext">
+            <div className="presenter-label">Następny</div>
+            <div className="presenter-next">
+              {index + 1 < count ? (
+                <Stage slides={slides} index={index + 1} fitKey={fitKey} />
+              ) : (
+                <div className="presenter-end">Koniec prezentacji</div>
+              )}
+            </div>
+          </div>
         </div>
         <aside className="presenter-side">
-          <div className="presenter-label">Następny</div>
-          <div className="presenter-next">
-            {index + 1 < count ? (
-              <Stage slides={slides} index={index + 1} fitKey={fitKey} />
+          <div className="presenter-label">Notatki</div>
+          <div className="presenter-notes" key={index}>
+            {notes.length === 0 ? (
+              <span className="presenter-empty">Brak notatek do tego slajdu.</span>
             ) : (
-              <div className="presenter-end">Koniec prezentacji</div>
+              notes.map((parts, i) => (
+                <p key={i}>
+                  {parts.map((part, j) =>
+                    part.kind === "strong" ? <strong key={j}>{part.text}</strong> : part.kind === "code" ? <code key={j}>{part.text}</code> : part.text,
+                  )}
+                </p>
+              ))
             )}
           </div>
-          <div className="presenter-label">Notatki</div>
-          <div className="presenter-notes">{notes || <span className="presenter-empty">Brak notatek do tego slajdu.</span>}</div>
         </aside>
       </div>
     );
