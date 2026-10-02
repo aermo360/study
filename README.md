@@ -45,6 +45,8 @@ Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Przykład
 
 Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (wzór: `prezentacja-1.mdx`, warsztat: `prezentacja-2.mdx`).
 Wartości z dwukropkiem we frontmatterze (np. `description`) bierz w cudzysłów — test `lib/decks.test.ts` to sprawdza.
+Frontmatter `folder: Nazwa` grupuje prezentacje w folder w panelu (Prezentacje); bez niego prezentacja trafia do „Bez folderu”.
+Notatki prelegenta (`<Notes>`) widać w oknie prelegenta (P), na slajdzie (N) oraz jako scenariusz w panelu: Prezentacje → „Notatki” (`/panel/decks/<slug>/notes`, do druku przez Ctrl/Cmd+P).
 
 ### Kod na slajdach i piaskownica
 

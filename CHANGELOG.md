@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.14.0] - 2026-10-03
+
+### Added
+- Biblioteka prezentacji w panelu: wyszukiwarka nad listą (tytuł, opis, folder; bez rozróżniania polskich znaków) i foldery zwijane jednym kliknięciem. Folder ustawia się we frontmatterze prezentacji: `folder: Nazwa`.
+- Folder „Podstawy HTML i CSS” z 12 prezentacjami przedmiotu.
+- Przycisk „Notatki” przy każdej prezentacji i strona `/panel/decks/<slug>/notes`: notatki prelegenta slajd po slajdzie jako scenariusz zajęć, z linkami do slajdów i układem do druku. Strona jest za logowaniem, bo notatki zawierają klucze do zadań.
+- Na karcie prezentacji liczba slajdów i informacja, ile z nich ma notatki.
+
+### Changed
+- „Ćw. 1” z Podstaw HTML i CSS zaczyna się slajdami powitalnymi z „Prezentacji 1” (kim jestem, czym się zajmuję, pomysł na zajęcia, obecność, co czytać, zasady zaliczenia). Slajd o pomyśle na zajęcia dopasowany do przedmiotu. Start zajęć ma teraz 20 minut, zadanie „O mnie” 10 minut.
+- Lista prezentacji sortuje liczby w tytułach numerycznie („Prezentacja 10” po „Prezentacja 9”).
+
 ## [0.13.0] - 2026-10-02
 
 ### Added
