@@ -2,7 +2,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { CSSProperties, ReactNode } from "react";
 import { DEMO_ID_RE, buildSrcDoc, stripStyles } from "@/lib/srcdoc";
+import { BoxModel } from "./BoxModel";
 import { DemoFrame } from "./DemoFrame";
+import { Quiz } from "./Quiz";
 
 /**
  * Komponenty do zajęć o stronach WWW (app/slides-web.css): kod obok wyniku, okno przeglądarki,
@@ -90,16 +92,18 @@ export function CodeDemo({
 // ---- Okno przeglądarki z prawdziwą stroną -----------------------------------------
 
 const MATERIAL_PAGE = /^\/materialy\/[\w/-]+\.html$/;
+const MATERIAL_SHEET = /^\/materialy\/[\w/-]+\.css$/;
 
 /**
  * Strona z `public/materialy/…` w ramce z paskiem adresu. `url` = adres pokazany w pasku,
- * `nocss` = ta sama strona bez arkuszy stylów, `zoom` = skala (np. 0.7 mieści szeroką stronę),
- * `height` = wysokość w px, gdy okno stoi w kolumnie.
+ * `nocss` = ta sama strona bez arkuszy stylów, `css` = ta sama strona z innym arkuszem (ścieżka do pliku .css),
+ * `zoom` = skala (np. 0.7 mieści szeroką stronę), `height` = wysokość w px, gdy okno stoi w kolumnie.
  */
 export async function Browser({
   src,
   url,
   nocss,
+  css,
   zoom,
   height,
   interactive,
@@ -107,6 +111,7 @@ export async function Browser({
   src: string;
   url?: string;
   nocss?: boolean;
+  css?: string;
   zoom?: string;
   height?: string;
   interactive?: boolean;
@@ -115,7 +120,8 @@ export async function Browser({
     ? await fs.readFile(path.join(process.cwd(), "public", src), "utf8").catch(() => null)
     : null;
   if (page === null) return <div className="uni-image__slot bw__missing">Brak strony: {src}</div>;
-  const srcDoc = buildSrcDoc({ html: nocss ? stripStyles(page) : page, base: src.slice(0, src.lastIndexOf("/") + 1) });
+  const sheet = css && MATERIAL_SHEET.test(css) ? await fs.readFile(path.join(process.cwd(), "public", css), "utf8").catch(() => "") : "";
+  const srcDoc = buildSrcDoc({ html: nocss || css ? stripStyles(page) : page, css: sheet, base: src.slice(0, src.lastIndexOf("/") + 1) });
   const label = url ?? src;
   return (
     <div className={`bw${interactive ? " bw--interactive" : ""}`} style={vars({ "--cd-zoom-stage": zoomOf(zoom, 1), ...(Number(height) ? { height: `${Number(height)}px` } : {}) })}>
@@ -127,6 +133,11 @@ export async function Browser({
       </div>
     </div>
   );
+}
+
+/** Kilka elementów obok siebie w równych kolumnach (np. trzy okna przeglądarki). */
+export function Row({ children }: { children: ReactNode }) {
+  return <div className="web-row">{children}</div>;
 }
 
 // ---- Anatomia kodu ----------------------------------------------------------------
@@ -176,4 +187,4 @@ export function Download({ href, label, note, open }: { href: string; label: str
   );
 }
 
-export const webComponents = { CodeDemo, Browser, Anatomy, Download };
+export const webComponents = { CodeDemo, Browser, Row, Anatomy, Download, Quiz, BoxModel };

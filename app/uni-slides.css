@@ -53,6 +53,9 @@
   /* „kartka” podglądu strony (CodeDemo, Browser): biała także w trybie ciemnym, jak w przeglądarce */
   --uni-paper: #ffffff;
   --uni-paper-ink: #10151c;
+  /* dobrze / źle (quiz): wspólne dla skórek, w trybie ciemnym jaśniejsze */
+  --uni-ok: #15803d;
+  --uni-bad: #b42318;
 }
 
 /* ---------- 2. TOKENY UCZELNI ---------- */
@@ -113,6 +116,7 @@
   --uni-surface: #191d22;
   --uni-rule: #2b323a;
 }
+.deck[data-theme="dark"] { --uni-ok: #4ade80; --uni-bad: #ff8a7a; }
 [data-uni="wsb"][data-theme="dark"] { --uni-brand: #5aa4ff; --uni-accent-ink: #f1a899; }
 [data-uni="dsw"][data-theme="dark"] { --uni-brand: #ff6d90; --uni-accent-ink: #f2c589; }
 [data-uni="pwr"][data-theme="dark"] { --uni-brand: #e0705f; --uni-accent-ink: #f1d1a2; }

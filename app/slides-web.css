@@ -96,6 +96,68 @@
 }
 .bw__missing { min-height: 420px; }
 
+.web-row { flex: 1 1 0; min-height: 420px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; }
+.web-row > .bw { min-height: 0; }
+
+/* ---- Quiz ---- */
+.qz { display: flex; flex-direction: column; gap: 32px; margin-block: auto; }
+.uni-slide .qz__q { margin: 0; max-width: 34ch; font-family: var(--slide-font-display); font-size: 52px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.qz__answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.qz__a {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 30px;
+  border: 4px solid var(--uni-rule);
+  border-radius: 14px;
+  background: var(--uni-surface);
+  color: var(--uni-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+}
+.qz__a:hover { border-color: var(--uni-brand); }
+.qz__letter { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 99px; background: var(--uni-bg); font-family: var(--slide-font-display); font-weight: 800; color: var(--uni-brand); }
+.qz__a[data-state="ok"] { border-color: var(--uni-ok); background: color-mix(in srgb, var(--uni-ok) 12%, var(--uni-bg)); }
+.qz__a[data-state="ok"] .qz__letter { background: var(--uni-ok); color: var(--uni-bg); font-size: 0; }
+.qz__a[data-state="ok"] .qz__letter::after { content: "✓"; font-size: var(--type-body); }
+.qz__a[data-state="bad"] { border-color: var(--uni-bad); background: color-mix(in srgb, var(--uni-bad) 10%, var(--uni-bg)); }
+.qz__a[data-state="bad"] .qz__letter { background: var(--uni-bad); color: var(--uni-bg); font-size: 0; }
+.qz__a[data-state="bad"] .qz__letter::after { content: "✕"; font-size: var(--type-body); }
+.qz__a[data-state="dim"] { opacity: 0.5; }
+/* Ukrywanie przez CSS, nie atrybut hidden (preflight Tailwind wymusza go z !important, zob. slides.css). */
+.uni-slide .qz__why { display: none; margin: 0; max-width: none; padding: 20px 26px; border-left: 6px solid var(--uni-ok); border-radius: 0 var(--radius) var(--radius) 0; background: var(--uni-surface); font-size: var(--type-small); }
+.qz[data-done] .qz__why:not(:empty) { display: block; }
+.qz__reset { display: none; align-self: flex-start; padding: 0; border: 0; background: none; color: var(--uni-muted); font: inherit; font-size: var(--type-micro); text-decoration: underline; cursor: pointer; }
+.qz[data-done] .qz__reset { display: block; }
+
+/* ---- Box model na suwakach ---- */
+.bm { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.bm__figure { display: grid; place-items: center; min-width: 0; }
+.bm__margin { border: 3px dashed var(--uni-accent-ink); background: color-mix(in srgb, var(--uni-accent) 40%, var(--uni-bg)); transition: padding 0.12s; }
+.bm__border { border: 0 solid var(--uni-brand); background: color-mix(in srgb, var(--uni-brand) 16%, var(--uni-bg)); transition: padding 0.12s, border-width 0.12s; }
+.bm__content { display: grid; place-items: center; overflow: hidden; background: var(--uni-bg); border: 2px dotted var(--uni-muted); font-size: var(--type-small); font-weight: 600; color: var(--uni-muted); transition: width 0.12s; }
+.bm__side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.bm__ctl { display: grid; grid-template-columns: 34px 230px minmax(0, 1fr) 96px; align-items: center; gap: 18px; font-size: var(--type-small); }
+.bm__swatch { width: 34px; height: 34px; border-radius: 6px; }
+.bm__swatch--margin { border: 3px dashed var(--uni-accent-ink); background: color-mix(in srgb, var(--uni-accent) 40%, var(--uni-bg)); }
+.bm__swatch--border { background: var(--uni-brand); }
+.bm__swatch--padding { background: color-mix(in srgb, var(--uni-brand) 16%, var(--uni-bg)); border: 2px solid var(--uni-rule); }
+.bm__name { font-family: var(--slide-font-mono); font-weight: 700; line-height: 1.1; }
+.bm__name small { display: block; font-family: var(--slide-font-body); font-size: 20px; font-weight: 400; color: var(--uni-muted); }
+/* Suwak systemowy jest za mały na scenie 1920 px — powiększamy go w całości. */
+.bm__ctl input { width: 100%; zoom: 2.2; accent-color: var(--uni-brand); cursor: pointer; }
+.bm__ctl output { font-family: var(--slide-font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.bm__sizing { display: flex; gap: 0; margin-top: 6px; }
+.bm__sizing button { padding: 10px 24px; border: 3px solid var(--uni-rule); background: var(--uni-bg); color: var(--uni-muted); font-family: var(--slide-font-mono); font-size: var(--type-micro); font-weight: 700; cursor: pointer; }
+.bm__sizing button:first-child { border-radius: 10px 0 0 10px; border-right: 0; }
+.bm__sizing button:last-child { border-radius: 0 10px 10px 0; }
+.bm__sizing button[aria-pressed="true"] { border-color: var(--uni-brand); background: var(--uni-brand); color: var(--uni-bg); }
+.bm__code.uni-code { padding: 22px 28px; font-size: var(--type-micro); line-height: 1.4; }
+.uni-slide .bm__sum { margin: 0; max-width: none; font-size: var(--type-small); }
+.bm__sum b { color: var(--uni-brand); }
+
 /* ---- Anatomia kodu (style bazowe: .pp w slides-practice.css) ---- */
 .uni-slide .pp--code .pp__prompt { gap: 36px 32px; align-items: flex-start; }
 .pp--code .pp__text { font-size: 56px; white-space: pre; }
@@ -143,6 +205,26 @@
 .deck-reading .pp--code .pp__text { font-size: 18px; }
 .deck-reading .dl { gap: 8px; margin-top: 12px; padding: 8px 16px; }
 
+.deck-reading .web-row { grid-auto-flow: row; min-height: 0; gap: 12px; }
+.deck-reading .qz { gap: 14px; }
+.deck-reading .qz__q { font-size: 22px; }
+.deck-reading .qz__answers { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.deck-reading .qz__a { gap: 12px; padding: 10px 12px; border-width: 2px; }
+.deck-reading .qz__letter { width: 30px; height: 30px; }
+.deck-reading .qz__why { padding: 8px 12px; }
+.deck-reading .bm { display: flex; flex: none; flex-direction: column; gap: 16px; align-items: stretch; }
+.deck-reading .bm__figure { zoom: 0.42; }
+.deck-reading .bm__ctl { grid-template-columns: 18px 96px minmax(0, 1fr) 48px; gap: 8px; }
+.deck-reading .bm__swatch { width: 18px; height: 18px; }
+.deck-reading .bm__name small { font-size: 11px; }
+.deck-reading .bm__ctl input { zoom: 1; }
+.deck-reading .bm__sizing button { padding: 4px 10px; border-width: 2px; }
+.deck-reading .bm__code.uni-code { padding: 10px 12px; }
+
 @media print {
   .cd__open { display: none; }
+  /* Wydruk jest materiałem do powtórki: quiz pokazuje od razu poprawną odpowiedź. */
+  .uni-slide .qz__why:not(:empty) { display: block; }
+  .qz__a[data-correct] { border-color: var(--uni-ok); }
+  .qz__reset { display: none !important; }
 }

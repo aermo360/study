@@ -135,7 +135,8 @@ function Stage({
         className="deck-stage"
         style={reading ? undefined : { width: STAGE_W, height: STAGE_H, transform: `translate(-50%, -50%) scale(${scale})` }}
         onClick={(e) => {
-          if (!onNavigate || reading || (e.target as HTMLElement).closest("a, button")) return;
+          // Linki, przyciski i pola (quiz, suwaki) obsługują klik same — nie przełączamy wtedy slajdu.
+          if (!onNavigate || reading || (e.target as HTMLElement).closest("a, button, input, textarea, select, label, summary")) return;
           const rect = e.currentTarget.getBoundingClientRect();
           onNavigate(e.clientX > rect.left + rect.width / 2 ? 1 : -1);
         }}
@@ -269,6 +270,8 @@ export function Deck({
     if (reading) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      // Strzałki i litery w polu (suwak, pole tekstowe) należą do pola, nie do nawigacji po slajdach.
+      if ((e.target as HTMLElement | null)?.closest?.("input, textarea, select, [contenteditable]")) return;
       switch (e.key) {
         case "ArrowRight":
         case "ArrowDown":
