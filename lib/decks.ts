@@ -14,7 +14,12 @@ export type DeckMeta = {
   footer?: string;
   /** "draft" dla szkiców z importu, które nie przeszły jeszcze redakcji. */
   status?: string;
+  /** Folder w bibliotece prezentacji (panel grupuje prezentacje o tym samym folderze). */
+  folder?: string;
 };
+
+/** Pozycja na liście prezentacji: metadane plus liczba slajdów i slajdów z notatkami prelegenta. */
+export type DeckListItem = DeckMeta & { slideCount: number; notesCount: number };
 
 export type Deck = DeckMeta & { slides: string[] };
 
@@ -40,15 +45,25 @@ export function splitSlides(body: string): string[] {
   return slides.map((s) => s.trim()).filter(Boolean);
 }
 
-export async function listDecks(): Promise<DeckMeta[]> {
+export async function listDecks(): Promise<DeckListItem[]> {
   const files = await fs.readdir(DECKS_DIR).catch(() => []);
   const decks = await Promise.all(
     files.filter((f) => f.endsWith(".mdx")).map((f) => getDeck(f.replace(/\.mdx$/, ""))),
   );
   return decks
     .filter((d): d is Deck => d !== null)
-    .map(({ slug, title, course, description, status }) => ({ slug, title, course, description, status }))
-    .sort((a, b) => a.title.localeCompare(b.title, "pl"));
+    .map(({ slug, title, course, description, status, folder, slides }) => ({
+      slug,
+      title,
+      course,
+      description,
+      status,
+      folder,
+      slideCount: slides.length,
+      notesCount: slides.filter((slide) => slide.includes("<Notes>")).length,
+    }))
+    // numeric: „Prezentacja 10” po „Prezentacja 2”, „Ćw. 10” po „Ćw. 9”.
+    .sort((a, b) => a.title.localeCompare(b.title, "pl", { numeric: true }));
 }
 
 export async function getDeck(slug: string): Promise<Deck | null> {
@@ -67,6 +82,7 @@ export async function getDeck(slug: string): Promise<Deck | null> {
     description: typeof data.description === "string" ? data.description : undefined,
     status: typeof data.status === "string" ? data.status : undefined,
     footer: typeof data.footer === "string" ? data.footer : undefined,
+    folder: typeof data.folder === "string" && data.folder.trim() ? data.folder.trim() : undefined,
     slides: splitSlides(content),
   };
 }

@@ -1,13 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { deckUrl } from "@/lib/deck-url";
 import { UNIVERSITY_CODES, type UniversityCode } from "@/lib/universities";
 import { UniBadge } from "./ui";
 
-/** Otwieranie prezentacji: uczelnia → przedmiot (ta sama prezentacja na różnych zajęciach). */
-export function DeckOpener({ slug, courses }: { slug: string; courses: Record<string, { id: number; name: string }[]> }) {
+/** Otwieranie prezentacji: uczelnia → przedmiot (ta sama prezentacja na różnych zajęciach). `children` = dodatkowe przyciski w tym samym rzędzie. */
+export function DeckOpener({
+  slug,
+  courses,
+  children,
+}: {
+  slug: string;
+  courses: Record<string, { id: number; name: string }[]>;
+  children?: ReactNode;
+}) {
   const [open, setOpen] = useState<UniversityCode | null>(null);
   return (
     <div className="mt-auto">
@@ -25,6 +33,7 @@ export function DeckOpener({ slug, courses }: { slug: string; courses: Record<st
             <UniBadge code={code} size="md" />
           </button>
         ))}
+        {children}
       </div>
       {open && (
         <ul className="mt-3 divide-y divide-line rounded-xl border border-line text-sm">
