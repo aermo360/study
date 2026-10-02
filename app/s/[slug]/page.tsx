@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { Deck, type DeckSlide } from "@/components/slides/Deck";
 import { SlideFooter } from "@/components/slides/SlideFooter";
 import { TitleSlide, slideComponents } from "@/components/slides/layouts";
+import { CodeDemo } from "@/components/slides/web";
 import { courseName } from "@/lib/data";
 import { getDeck } from "@/lib/decks";
 import rehypeUni from "@/lib/rehype-uni";
@@ -29,9 +30,12 @@ export default async function DeckPage({ params, searchParams }: Props) {
   // Ta sama prezentacja na różnych przedmiotach: ?course=<id> podmienia tytuł na slajdzie tytułowym i w stopce.
   const courseId = typeof course === "string" && /^\d+$/.test(course) ? Number(course) : null;
   const courseTitle = courseId ? await courseName(courseId) : null;
-  const components = courseTitle
-    ? { ...slideComponents, TitleSlide: (p: Parameters<typeof TitleSlide>[0]) => <TitleSlide {...p} title={courseTitle} /> }
-    : slideComponents;
+  const components = {
+    ...slideComponents,
+    // Demo zna swoją prezentację, żeby link „Otwórz w piaskownicy” trafił do właściwego kodu.
+    CodeDemo: (p: Parameters<typeof CodeDemo>[0]) => <CodeDemo {...p} deck={slug} />,
+    ...(courseTitle ? { TitleSlide: (p: Parameters<typeof TitleSlide>[0]) => <TitleSlide {...p} title={courseTitle} /> } : {}),
+  };
 
   const frames = deck.slides.map(slideFrame);
   const layouts = frames.map((f) => f.layout);

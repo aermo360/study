@@ -1,6 +1,7 @@
 import { Children, isValidElement, cloneElement, type ReactElement, type ReactNode } from "react";
 import { storyComponents } from "./story";
 import { practiceComponents } from "./practice";
+import { webComponents } from "./web";
 import { UniLogos } from "./UniLogos";
 
 /**
@@ -214,6 +215,7 @@ export function Notes({ children }: { children: ReactNode }) {
 export const slideComponents = {
   ...storyComponents,
   ...practiceComponents,
+  ...webComponents,
   TitleSlide,
   Section,
   Head,

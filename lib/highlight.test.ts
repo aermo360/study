@@ -60,6 +60,12 @@ describe("tokenizeHtml", () => {
   });
 });
 
+describe("plain text", () => {
+  it("leaves text blocks uncoloured", () => {
+    expect(tokenize("moja-strona/\n  index.html", "text")).toEqual([{ text: "moja-strona/\n  index.html" }]);
+  });
+});
+
 describe("tokenizeCss", () => {
   it("colors selectors, properties and values", () => {
     expect(joined(".karta > h2:hover { color: #1a2b3c; margin: 0 auto; }", "css")).toEqual([

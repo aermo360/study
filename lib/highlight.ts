@@ -26,6 +26,8 @@ function keywordsFor(lang: string): { keywords: Set<string>; caseInsensitive: bo
 const LITERALS = new Set(["true", "false", "null", "undefined", "None", "True", "False", "NULL"]);
 
 const HTML_LANGS = new Set(["html", "xhtml", "xml", "svg"]);
+/** Bloki bez kolorowania: drzewo folderów, wynik polecenia, zwykły tekst. */
+const PLAIN_LANGS = new Set(["text", "txt", "plain"]);
 
 /** Zbiera tokeny i skleja sąsiednie fragmenty bez klasy. */
 function collector() {
@@ -43,6 +45,7 @@ function collector() {
 export function tokenize(code: string, lang = ""): Token[] {
   if (HTML_LANGS.has(lang)) return tokenizeHtml(code);
   if (lang === "css") return tokenizeCss(code);
+  if (PLAIN_LANGS.has(lang)) return code ? [{ text: code }] : [];
   const { keywords, caseInsensitive, objectKeys } = keywordsFor(lang);
   const isKeyword = (w: string) => keywords.has(caseInsensitive ? w.toLowerCase() : w);
   const lineComment = lang === "python" || lang === "py" || lang === "sh" || lang === "bash" ? "#" : lang === "sql" ? "--" : "//";

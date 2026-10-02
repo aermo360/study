@@ -1,0 +1,144 @@
+/* Komponenty do zajęć o stronach WWW (components/slides/web.tsx). Scena 1920×1080, tylko tokeny --uni-*. */
+
+/* ---- Linki w treści slajdu (bez własnej klasy) ---- */
+.uni-slide__body a:not([class]) {
+  color: var(--uni-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.16em;
+}
+
+/* ---- Kod obok wyniku ---- */
+.cd {
+  /* Podgląd ma własną skalę: strona w ramce liczy się w prawdziwych pikselach, a na scenie jest powiększona. */
+  --cd-zoom: var(--cd-zoom-stage, 1.75);
+  flex: 1 1 0;
+  min-height: 420px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+.cd--stack {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 28px;
+}
+.cd__code { display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0; }
+.cd__code .uni-code {
+  padding: 28px 32px;
+  font-size: var(--type-small);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cd--stack .cd__code .uni-code { font-size: var(--type-code); }
+
+.cd__result,
+.bw {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: var(--rule) solid var(--uni-rule);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--uni-paper);
+}
+.cd__bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 22px;
+  border-bottom: var(--rule) solid var(--uni-rule);
+  background: var(--uni-surface);
+  font-size: var(--type-micro);
+  color: var(--uni-muted);
+}
+.cd__dots { display: flex; gap: 8px; }
+.cd__dots i { width: 14px; height: 14px; border-radius: 99px; background: var(--uni-rule); }
+.cd__label { flex: 1; min-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.cd__open { color: var(--uni-brand); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cd__open::after { content: " ↗"; }
+.cd__viewport { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--uni-paper); }
+.cd__viewport iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(100% / var(--cd-zoom));
+  height: calc(100% / var(--cd-zoom));
+  border: 0;
+  transform: scale(var(--cd-zoom));
+  transform-origin: 0 0;
+  /* Klik w podgląd przełącza slajd jak klik w resztę sceny. */
+  pointer-events: none;
+}
+.cd--interactive .cd__viewport iframe,
+.bw--interactive .cd__viewport iframe { pointer-events: auto; }
+
+/* ---- Okno przeglądarki ---- */
+.bw {
+  --cd-zoom: var(--cd-zoom-stage, 1);
+  flex: 1 1 0;
+  min-height: 420px;
+}
+.bw__url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 6px 20px;
+  border: var(--rule) solid var(--uni-rule);
+  border-radius: 99px;
+  background: var(--uni-bg);
+  font-family: var(--slide-font-mono);
+  font-size: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bw__missing { min-height: 420px; }
+
+/* ---- Anatomia kodu (style bazowe: .pp w slides-practice.css) ---- */
+.uni-slide .pp--code .pp__prompt { gap: 36px 32px; align-items: flex-start; }
+.pp--code .pp__text { font-size: 56px; white-space: pre; }
+.pp__part--plain { --pc: transparent; }
+.pp__part--plain .pp__text { color: var(--uni-muted); }
+
+/* ---- Pliki dla studentów ---- */
+.dl {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
+  align-self: flex-start;
+  margin-top: 28px;
+  padding: 16px 30px;
+  border-radius: 99px;
+  background: var(--uni-brand);
+  color: var(--uni-bg);
+  font-size: var(--type-small);
+  font-weight: 700;
+  text-decoration: none;
+}
+.dl::before { content: "↓"; }
+.dl--open::before { content: "↗"; }
+.dl__note { font-weight: 400; opacity: 0.85; }
+.dl + .dl { margin-top: 14px; }
+.ex__steps .dl { margin-top: 0; }
+
+/* ---- Telefon (tryb czytania) ---- */
+.deck-reading .cd { display: flex; flex-direction: column; min-height: 0; gap: 12px; --cd-zoom: 1; }
+.deck-reading .cd__code { gap: 8px; }
+.deck-reading .cd__code .uni-code,
+.deck-reading .cd--stack .cd__code .uni-code { padding: 14px 16px; font-size: var(--type-code); }
+.deck-reading .cd__result,
+.deck-reading .bw { border-radius: 8px; }
+.deck-reading .cd__bar { gap: 8px; padding: 6px 10px; }
+.deck-reading .cd__dots { gap: 4px; }
+.deck-reading .cd__dots i { width: 7px; height: 7px; }
+.deck-reading .cd__viewport { flex: none; height: 240px; }
+.deck-reading .bw { flex: none; min-height: 0; height: auto !important; --cd-zoom: 0.32; }
+.deck-reading .bw__url { padding: 2px 10px; font-size: 11px; }
+.deck-reading .pp--code .pp__prompt { gap: 12px 10px; }
+.deck-reading .pp--code .pp__text { font-size: 18px; }
+.deck-reading .dl { gap: 8px; margin-top: 12px; padding: 8px 16px; }
+
+@media print {
+  .cd__open { display: none; }
+}
