@@ -2,7 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
-## [0.14.0] - 2026-10-03
+## [0.15.0] - 2026-10-02
+
+### Changed
+- Notatki prelegenta we wszystkich 12 prezentacjach „Podstaw HTML i CSS” napisane od nowa (391 slajdów, średnio około 125 słów na slajd). Każda notatka mówi, o czym jest slajd, rozwija skróty i wyjaśnia pojęcia, opisuje kod, tabelę albo schemat element po elemencie, podaje typowe błędy studentów i odpowiedzi do quizów z uzasadnieniem. Wskazówki organizacyjne (czas, co pominąć, plan B) są na końcu notatki.
+- Notatki mają etykiety (`**O czym mówisz:**`, `**Pojęcia:**`, `**Co widać:**`, `**Pułapki:**`, `**Czas:**`), pogrubione na stronie notatek w panelu i w oknie prelegenta. Kod w odwrotnych apostrofach jest wyróżniony w obu miejscach.
+- Okno prelegenta (klawisz P): notatki mają własną kolumnę na całą wysokość okna, z akapitami, zamiast wąskiego pola pod podglądem następnego slajdu. Podgląd następnego slajdu jest mniejszy i stoi pod bieżącym. Po zmianie slajdu notatki zaczynają się od góry.
+
+## [0.14.0] - 2026-10-02
 
 ### Added
 - Biblioteka prezentacji w panelu: wyszukiwarka nad listą (tytuł, opis, folder; bez rozróżniania polskich znaków) i foldery zwijane jednym kliknięciem. Folder ustawia się we frontmatterze prezentacji: `folder: Nazwa`.

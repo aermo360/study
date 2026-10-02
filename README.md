@@ -48,6 +48,8 @@ Wartości z dwukropkiem we frontmatterze (np. `description`) bierz w cudzysłów
 Frontmatter `folder: Nazwa` grupuje prezentacje w folder w panelu (Prezentacje); bez niego prezentacja trafia do „Bez folderu”.
 Notatki prelegenta (`<Notes>`) widać w oknie prelegenta (P), na slajdzie (N) oraz jako scenariusz w panelu: Prezentacje → „Notatki” (`/panel/decks/<slug>/notes`, do druku przez Ctrl/Cmd+P).
 
+Jak pisać notatki: akapity oddzielone pustą linią, każdy zaczyna się pogrubioną etykietą. Kolejność: `**O czym mówisz:**` (treść do powiedzenia), `**Co widać:**` (kod, tabela albo schemat element po elemencie), `**Pojęcia:**` (każdy termin i skrót ze slajdu rozwinięty i wyjaśniony), `**Pułapki:**` (typowe błędy i pytania), na końcu `**Czas:**` i wskazówki organizacyjne. Znaczniki i kod w odwrotnych apostrofach. Notatka ma wystarczyć prowadzącemu, który nie zna tematu.
+
 ### Kod na slajdach i piaskownica
 
 ```mdx
