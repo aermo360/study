@@ -1,0 +1,276 @@
+/* Kawiarnia BREW — arkusz strony przykładowej do zajęć „Podstawy HTML i CSS”.
+   Używa tylko tego, co poznajemy na ćwiczeniach: selektory, box model, flexbox, media queries. */
+
+/* ---- Zmienne: paleta i krój w jednym miejscu ---- */
+:root {
+  --tlo: #ffffff;
+  --tlo-jasne: #f6f3ee;
+  --tekst: #1f1a17;
+  --tekst-jasny: #6b625b;
+  --akcent: #1f6f5c;
+  --linia: #e6dfd6;
+}
+
+/* ---- Podstawy ---- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--tlo);
+  color: var(--tekst);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 48px;
+}
+
+h2 {
+  margin: 0 0 24px;
+  font-size: 30px;
+}
+
+a {
+  color: var(--akcent);
+}
+
+/* ---- Nagłówek i nawigacja (flexbox) ---- */
+.naglowek {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--linia);
+}
+
+.logo {
+  color: var(--tekst);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  color: var(--tekst-jasny);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.aktywny {
+  color: var(--akcent);
+}
+
+/* ---- Kontener treści ---- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+main.waski {
+  max-width: 720px;
+  padding-top: 56px;
+}
+
+section {
+  padding: 56px 0;
+}
+
+/* ---- Hero ---- */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-tekst {
+  flex: 1;
+}
+
+.hero img {
+  flex: 1;
+  min-width: 0;
+  border-radius: 20px;
+}
+
+.hero p {
+  margin: 0 0 28px;
+  color: var(--tekst-jasny);
+  font-size: 20px;
+}
+
+.przycisk {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--akcent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.przycisk:hover {
+  background: #17544a;
+}
+
+/* ---- Karty (flexbox) ---- */
+.karty {
+  display: flex;
+  gap: 24px;
+}
+
+.karta {
+  flex: 1;
+  border: 1px solid var(--linia);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.karta h3 {
+  margin: 20px 20px 4px;
+  font-size: 22px;
+}
+
+.karta p {
+  margin: 0 20px 12px;
+  color: var(--tekst-jasny);
+}
+
+.karta .cena {
+  margin-bottom: 20px;
+  color: var(--akcent);
+  font-weight: 700;
+}
+
+/* ---- O nas ---- */
+.o-nas {
+  margin-bottom: 56px;
+  padding: 40px;
+  border-radius: 20px;
+  background: var(--tlo-jasne);
+}
+
+/* ---- Tabela z menu ---- */
+table {
+  width: 100%;
+  margin: 32px 0;
+  border-collapse: collapse;
+}
+
+caption {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--linia);
+  text-align: left;
+}
+
+th {
+  color: var(--tekst-jasny);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ---- Formularz ---- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--linia);
+  border-radius: 10px;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 3px solid #cfe5df;
+  border-color: var(--akcent);
+}
+
+form .przycisk {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+.drobne {
+  color: var(--tekst-jasny);
+  font-size: 15px;
+}
+
+/* ---- Stopka ---- */
+.stopka {
+  padding: 28px 32px;
+  border-top: 1px solid var(--linia);
+  color: var(--tekst-jasny);
+  font-size: 15px;
+  text-align: center;
+}
+
+.stopka p {
+  margin: 0;
+}
+
+/* ---- Telefon: wszystko w jednej kolumnie ---- */
+@media (max-width: 700px) {
+  h1 {
+    font-size: 34px;
+  }
+
+  .naglowek {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero,
+  .karty {
+    flex-direction: column;
+  }
+
+  section {
+    padding: 36px 0;
+  }
+}

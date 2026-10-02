@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kontakt — BREW</title>
+    <meta name="description" content="Adres, godziny otwarcia i formularz kontaktowy kawiarni BREW we Wrocławiu.">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="naglowek">
+      <a class="logo" href="index.html">BREW</a>
+      <nav>
+        <a href="index.html">Start</a>
+        <a href="menu.html">Menu</a>
+        <a href="kontakt.html" class="aktywny">Kontakt</a>
+      </nav>
+    </header>
+
+    <main class="waski">
+      <h1>Kontakt</h1>
+
+      <section>
+        <h2>Gdzie i kiedy</h2>
+        <p>ul. Przykładowa 1, 50-000 Wrocław</p>
+        <ul>
+          <li>Poniedziałek–piątek: 7:30–19:00</li>
+          <li>Sobota–niedziela: 9:00–20:00</li>
+        </ul>
+        <p>Telefon: <a href="tel:+48000000000">000 000 000</a></p>
+      </section>
+
+      <section>
+        <h2>Napisz do nas</h2>
+        <form>
+          <label for="imie">Imię</label>
+          <input type="text" id="imie" name="imie" required>
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="wiadomosc">Wiadomość</label>
+          <textarea id="wiadomosc" name="wiadomosc" rows="5"></textarea>
+
+          <button type="submit" class="przycisk">Wyślij</button>
+        </form>
+        <p class="drobne">To strona przykładowa: formularz niczego nie wysyła.</p>
+      </section>
+    </main>
+
+    <footer class="stopka">
+      <p>&copy; 2026 Kawiarnia BREW · ul. Przykładowa 1, Wrocław</p>
+      <p>Strona przykładowa do zajęć „Podstawy HTML i CSS”.</p>
+    </footer>
+  </body>
+</html>
