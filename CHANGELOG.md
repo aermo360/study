@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.12.0] - 2026-10-02
+
+### Added
+- „Podstawy HTML i CSS”, etap 3: „Ćw. 5 · Układ strony na flexboksie” (`/s/html-cw-5`), „Ćw. 6 · Strona na telefonie i formularz” (`/s/html-cw-6`), „W3 · CSS: kaskada, pudełka i układ” (`/s/html-w-3`, z quizem „wojna selektorów”).
+- `FlexLab`: przełączniki `flex-direction`, `justify-content`, `align-items` i `gap` z podglądem i kodem CSS; `only="…"` ogranicza zestaw przełączników.
+- `Browser phone` (ramka telefonu, 375 px) i `nomedia` (arkusz bez reguł `@media`): ta sama strona przed i po dopasowaniu do telefonu.
+- `CodeDemo small`: mniejszy kod, gdy przykład ma kilkanaście linii.
+
 ## [0.11.0] - 2026-10-02
 
 ### Added
