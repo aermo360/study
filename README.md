@@ -39,7 +39,7 @@ Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 
 Opowieść i animacje (`story.tsx`): `Timeline`, `Explain`/`Term` (słowniczek), `Tokens`, `Attention`, `NextToken`,
 `EmbeddingBars`, `SentenceTree`, `BiasGrid`/`BiasBars`, `Hallucination` i inne. Warsztaty (`practice.tsx`):
 `Tools`/`Tool` (karty narzędzi), `PromptParts` (anatomia promptu), `Exercise` (ćwiczenie z czasem), `NodeFlow`, `IdeMock` (schemat okna IDE).
-Strony WWW (`web.tsx`): `CodeDemo` (kod obok wyniku), `Browser` (strona z `public/materialy` w oknie przeglądarki), `Anatomy` (kod rozłożony na podpisane części), `Download` (plik dla studentów).
+Strony WWW (`web.tsx`): `CodeDemo` (kod obok wyniku), `Browser` (strona z `public/materialy` w oknie przeglądarki), `Row` (elementy obok siebie), `Anatomy` (kod rozłożony na podpisane części), `Download` (plik dla studentów), `Quiz` (pytanie z odpowiedziami do kliknięcia), `BoxModel` (box model na suwakach).
 Zwykłe listy, tabele i bloki kodu z Markdownu dostają style projektu automatycznie (`lib/rehype-uni.ts`); bloki `html`, `css`, `js`, `python`, `sql` są kolorowane (`lib/highlight.ts`), `text` nie.
 Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Przykład: `content/decks/prezentacja-1.mdx`.
 
@@ -68,6 +68,8 @@ h1 { color: tomato; }
 - Podgląd nie dokłada własnych stylów: wygląda jak ten sam kod w przeglądarce. Adresy względne (`img/gory.jpg`, `kontakt.html`) trafiają do `public/materialy/html-css/demo/`.
 - `<Browser src="/materialy/html-css/demo/index.html" url="kawiarnia-brew.pl" zoom="1.3" />` pokazuje gotową stronę; `nocss` usuwa z niej style.
 - `<Anatomy parts='<a:znacznik|href:atrybut|=:|"x.html":wartość' />`: części rozdziela `|`, etykieta stoi po ostatnim dwukropku, pusta etykieta = fragment bez podpisu.
+- `<Quiz question="…" answers="A|B|C" correct="2" why="…" />`: `correct` liczone od 1, fragmenty w odwrotnych apostrofach stają się kodem; cudzysłów w odpowiedzi wymaga `answers='…'`.
+- Demo z dwoma blokami kodu obok podglądu mieści razem około 10 linii (bez słowniczka pod spodem). Dłuższy kod jest przycinany, nie pomniejszany.
 - Wbudowany podgląd w aplikacji Claude nie wczytuje obrazów i arkuszy w ramkach `sandbox`; w Chrome, Edge i Firefoksie działa.
 
 Materiały dla studentów leżą w `public/materialy/` (serwowane publicznie). Po zmianie plików źródłowych paczek: `npm run materials:pack`.

@@ -2,6 +2,19 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.11.0] - 2026-10-02
+
+### Added
+- „Podstawy HTML i CSS”, etap 2: „Ćw. 3 · Pierwszy CSS” (`/s/html-cw-3`), „Ćw. 4 · Box model” (`/s/html-cw-4`), „W2 · HTML dla ludzi, Google i czytników ekranu” (`/s/html-w-2`).
+- `Quiz`: pytanie z odpowiedziami do kliknięcia, wyjaśnieniem i poprawną odpowiedzią w wydruku.
+- `BoxModel`: suwaki margin, border i padding z przełącznikiem `box-sizing`, rysunkiem pudełka i kodem CSS.
+- `Row` (elementy obok siebie) i `Browser css="…"` (ta sama strona z innym arkuszem): slajd „ten sam HTML, trzy arkusze”.
+- Zabawa „Odwzoruj obrazek” (trzy poziomy), ściąga CSS, strona `wizytowka.html` z trzema arkuszami.
+
+### Changed
+- Kliknięcie w pole, suwak lub etykietę na slajdzie nie przełącza slajdu, a strzałki w polu należą do pola.
+- Stan quizu i suwaków jest wspólny dla okna prezentacji i okna prelegenta (`useSyncedState`).
+
 ## [0.10.0] - 2026-10-02
 
 ### Added
