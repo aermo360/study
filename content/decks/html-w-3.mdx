@@ -15,13 +15,17 @@ description: "Wykład 3 — po co CSS, selektory i specyficzność, kaskada i dz
 
 <Notes>
 
-Budżet 90 minut: start 5 · po co CSS 10 · kaskada 25 · pudełka i miary 15 · układ 20 · CSS w dużych projektach 10 · zamknięcie 5.
+**O czym mówisz:** Trzeci wykład, w całości o CSS. Porządkuje to, co studenci robili na ćwiczeniach 3 do 6. Na ćwiczeniach pisali CSS tak, żeby działał. Dziś dowiadują się, dlaczego działa i dlaczego czasem nie działa.
 
-Wykład porządkuje to, co studenci robili na ćwiczeniach 3–6. Najwięcej czasu ma kaskada, bo to jedyna część CSS, której nie da się zrozumieć metodą prób i błędów.
+**Pojęcia:** CSS to Cascading Style Sheets, kaskadowe arkusze stylów. Kaskada to zasady, według których przeglądarka wybiera zwycięzcę, gdy kilka reguł ustawia to samo. Pudełka to box model, czyli sposób liczenia rozmiarów i odstępów elementów. Układ to rozmieszczenie elementów na stronie.
 
-Trzy slajdy są interaktywne i warto je przeklikać przed wykładem: „wojna selektorów” (cztery rundy quizu), suwaki box modelu i przełączniki flexboksa. W sekcji 5 jest pokaz na samych slajdach: klawisz T zmienia skórkę uczelni, D włącza tryb ciemny.
+**Czas:** 90 minut. Start 5 · po co CSS 10 · kaskada 25 · pudełka i miary 15 · układ 20 · CSS w dużych projektach 10 · zamknięcie 5.
 
-Sekcja „Zapas”: pokaz i quiz na 15 minut.
+**Co jest najważniejsze:** kaskada. Ma najwięcej czasu, bo to jedyna część CSS, której nie da się zrozumieć metodą prób i błędów.
+
+Przed wykładem przeklikaj trzy interaktywne slajdy: „wojna selektorów” (cztery rundy quizu), suwaki box modelu i przełączniki flexboksa. W części piątej jest pokaz na samych slajdach: klawisz T zmienia skórkę uczelni, klawisz D włącza tryb ciemny.
+
+„Zapas”: pokaz i quiz na 15 minut.
 
 </Notes>
 
@@ -39,7 +43,9 @@ Sekcja „Zapas”: pokaz i quiz na 15 minut.
 
 <Notes>
 
-Na ćwiczeniach pisaliście CSS tak, żeby działał. Dziś odpowiedź na pytanie, które pada na każdych zajęciach: „dlaczego mój styl nie działa?”.
+**O czym mówisz:** Pięć części wykładu. Całość odpowiada na pytanie, które pada na każdych ćwiczeniach: „dlaczego mój styl nie działa?”.
+
+**Co znaczą punkty:** Po co CSS: dlaczego wygląd trzyma się osobno od treści. Kaskada: która reguła wygrywa, gdy dwie się kłócą. Pudełka i miary: box model, jednostki takie jak piksele i procenty, sposoby zapisu kolorów. Układ: flexbox i grid, czyli dwa sposoby rozmieszczania elementów, oraz strona na telefonie. CSS w dużych projektach: zmienne (wartości zapisane raz i używane w wielu miejscach), tokeny (nazwane decyzje projektowe) i frameworki (gotowe zestawy stylów).
 
 </Notes>
 
@@ -49,7 +55,11 @@ Na ćwiczeniach pisaliście CSS tak, żeby działał. Dziś odpowiedź na pytani
 
 <Notes>
 
-Punkt kontrolny: około 5. minuty. Sekcja ma 10 minut.
+**O czym mówisz:** Pierwsza część, krótka. Żeby docenić CSS, trzeba zobaczyć, jak wyglądało robienie stron bez niego.
+
+**Co będzie w tej części:** kod strony z lat dziewięćdziesiątych, cztery korzyści z rozdzielenia treści i wyglądu oraz krótka historia CSS.
+
+**Czas:** około 5. minuty. Ta część trwa 10 minut.
 
 </Notes>
 
@@ -73,11 +83,15 @@ Punkt kontrolny: około 5. minuty. Sekcja ma 10 minut.
 
 <Notes>
 
-W latach dziewięćdziesiątych wygląd wpisywano prosto w HTML: kolor tła jako atrybut, krój i kolor tekstu w znaczniku font, wyśrodkowanie w znaczniku center.
+**O czym mówisz:** Tak pisano strony, zanim CSS się upowszechnił. Wygląd wpisywano prosto w HTML.
 
-Przeglądarki do dziś to rozumieją, co widać w podglądzie. Te znaczniki są jednak od dawna wycofane ze standardu.
+**Co widać, linijka po linijce:** `<body bgcolor="#ffffcc">` ustawia kolor tła strony atrybutem bgcolor, od background color. `<center>` wyśrodkowuje zawartość. `<font face="Arial" size="6" color="red">` ustawia krój, rozmiar i kolor tekstu. `<b>` pogrubia. Niżej akapit z drugim znacznikiem font w kolorze granatowym. W wyniku po prawej widać żółtawe tło, czerwony nagłówek na środku i granatowy tekst.
 
-Problem widać od razu: żeby zmienić kolor nagłówków na stu podstronach, trzeba było poprawić sto plików, każdy nagłówek osobno. A układ strony robiono tabelami w tabelach.
+**Co z tego wynika:** przeglądarki do dziś to rozumieją, co widać w podglądzie. Te znaczniki i atrybuty są jednak od dawna wycofane ze standardu.
+
+**Dlaczego to było złe:** żeby zmienić kolor nagłówków na stu podstronach, trzeba było poprawić sto plików, każdy nagłówek osobno. Do tego układ strony robiono tabelami wkładanymi w tabele.
+
+**Po co to pokazujesz:** studenci mogą spotkać taki kod w starych stronach i w starych poradnikach. Teraz rozpoznają, że jest przestarzały.
 
 </Notes>
 
@@ -94,9 +108,13 @@ Problem widać od razu: żeby zmienić kolor nagłówków na stu podstronach, tr
 
 <Notes>
 
-To te same argumenty, które na ćwiczeniach 3 pokazywały trzy arkusze dla jednego pliku HTML.
+**O czym mówisz:** Cztery korzyści z trzymania wyglądu w osobnym pliku.
 
-Dla osób od marketingu: zmiana identyfikacji wizualnej firmy na stronie zbudowanej porządnie to praca na godzinę, a nie na miesiąc.
+**Co widać, punkt po punkcie:** Jedna zmiana, cała strona: kolor marki poprawia się w jednym pliku, a zmienia się na wszystkich podstronach. Spójność: każdy nagłówek wygląda tak samo, bo dotyczy go ta sama reguła. Różne ekrany: ta sama treść dostaje inny układ na telefonie i na monitorze. Dostępność: czytnik ekranu dostaje czystą strukturę, bez znaczników dodanych tylko dla ozdoby.
+
+**Powiąż z ćwiczeniami 3:** to te same argumenty, które tam pokazywały trzy różne arkusze dla jednego pliku HTML.
+
+**Przykład dla marketerów:** zmiana identyfikacji wizualnej firmy, czyli kolorów i krojów pisma, na stronie zbudowanej porządnie to praca na godzinę. Na stronie z wyglądem wpisanym w HTML to praca na miesiąc.
 
 </Notes>
 
@@ -114,13 +132,15 @@ Dla osób od marketingu: zmiana identyfikacji wizualnej firmy na stronie zbudowa
 
 <Notes>
 
-Przez pierwsze dwadzieścia lat CSS nie miał dobrego narzędzia do układu strony. Stąd tabele, a potem sztuczki z właściwością float. Flexbox i grid to stosunkowo nowe rzeczy.
+**O czym mówisz:** Historia CSS w pięciu punktach. Najważniejsza myśl: przez dwadzieścia lat CSS nie miał dobrego narzędzia do układania stron.
 
-W 2010 roku projektant Ethan Marcotte opublikował artykuł „Responsive Web Design” i nazwał podejście, którego dziś używa cały internet.
+**Co widać, data po dacie:** 1996: CSS 1, pierwsza wersja. Kolory, kroje pisma, marginesy. 1998: CSS 2. Dochodzi pozycjonowanie elementów, czyli ustawianie ich w wybranym miejscu strony, oraz osobne style do druku. 2010: strony responsywne. Projektant Ethan Marcotte publikuje artykuł „Responsive Web Design” i nazywa podejście, którego dziś używa cały internet: jeden kod na telefon i monitor. 2017: grid, pierwsze prawdziwe narzędzie do układu, trafia do przeglądarek. Dziś: CSS nie ma już numerów wersji.
 
-Jak w HTML: dziś nie ma „CSS 4”. Standard jest podzielony na moduły (kolory, flexbox, grid, selektory), które rozwijają się niezależnie.
+**Pojęcia:** Moduł to osobna część standardu CSS, np. kolory, flexbox, grid, selektory. Każdy moduł rozwija się niezależnie. Dlatego nie ma „CSS 4”, podobnie jak nie ma już numerów wersji HTML.
 
-Źródła: W3C (rekomendacje CSS1 z grudnia 1996 i CSS2 z maja 1998), A List Apart (artykuł z maja 2010).
+**Co warto dopowiedzieć:** brak narzędzia do układu to powód, dla którego strony układano najpierw tabelami, a potem sztuczkami z właściwością float. Flexbox i grid to stosunkowo nowe rzeczy.
+
+**Źródła:** W3C (rekomendacje CSS1 z grudnia 1996 i CSS2 z maja 1998). Serwis A List Apart (artykuł Marcotte'a z maja 2010).
 
 </Notes>
 
@@ -130,7 +150,11 @@ Jak w HTML: dziś nie ma „CSS 4”. Standard jest podzielony na moduły (kolor
 
 <Notes>
 
-Punkt kontrolny: około 15. minuty. Sekcja ma 25 minut, w tym cztery rundy quizu (około 8 minut). To najważniejsza część wykładu.
+**O czym mówisz:** Druga część i najważniejsza. Na jeden element strony działa zwykle wiele reguł naraz. Kaskada to zasady, które rozstrzygają, która wygrywa, gdy dwie reguły ustawiają to samo.
+
+**Co będzie w tej części:** budowa reguły, sześć rodzajów selektorów, trzy pytania kaskady, liczenie „siły” selektora, cztery rundy quizu, dziedziczenie i dopisek !important.
+
+**Czas:** około 15. minuty. Ta część trwa 25 minut, w tym cztery rundy quizu, razem około 8 minut.
 
 </Notes>
 
@@ -150,7 +174,13 @@ Punkt kontrolny: około 15. minuty. Sekcja ma 25 minut, w tym cztery rundy quizu
 
 <Notes>
 
-Szybkie przypomnienie z ćwiczeń 3. Nowa myśl jest w ostatnim zdaniu: na jeden element działa zwykle kilka, a często kilkanaście reguł. Większość się uzupełnia (jedna ustawia kolor, druga rozmiar). Problem zaczyna się, gdy dwie ustawiają to samo.
+**O czym mówisz:** Szybkie przypomnienie budowy reguły z ćwiczeń 3 i jedna nowa myśl.
+
+**Co widać:** Reguła rozłożona na części. `nav a` to selektor: linki, które leżą gdzieś wewnątrz nav. W nawiasach klamrowych jest deklaracja: `color` to właściwość, `teal` to wartość (kolor morski), średnik kończy deklarację.
+
+**Pojęcia:** Selektor wskazuje elementy w drzewie dokumentu. Deklaracja to właściwość, dwukropek, wartość, średnik.
+
+**Nowa myśl:** na jeden element działa zwykle kilka, a często kilkanaście reguł. Większość się uzupełnia: jedna ustawia kolor, druga rozmiar, trzecia odstęp. Problem zaczyna się, gdy dwie reguły ustawiają tę samą właściwość na różne wartości. Wtedy potrzebny jest sędzia.
 
 </Notes>
 
@@ -169,9 +199,13 @@ Szybkie przypomnienie z ćwiczeń 3. Nowa myśl jest w ostatnim zdaniu: na jeden
 
 <Notes>
 
-Pierwsze pięć znacie z ćwiczeń. Szósty to nowość: nawiasy kwadratowe wybierają elementy po atrybucie. Przydaje się w formularzach.
+**O czym mówisz:** Selektorów jest kilkadziesiąt, ale sześć pokrywa niemal wszystko, co spotyka się w prostych projektach.
 
-Jest ich znacznie więcej, ale te sześć pokrywa niemal wszystko, co spotkacie w prostych projektach.
+**Co widać, wiersz po wierszu:** `p` to selektor znacznika: wszystkie akapity. `.cena` to selektor klasy: elementy z klasą cena. `#stopka` to selektor id: jeden element o tym id. `nav a` to selektor potomka: linki wewnątrz nav. `a:hover` to pseudoklasa: link, nad którym jest kursor myszy. `input[type="email"]` to selektor atrybutu: pola input, które mają atrybut type o wartości email.
+
+**Co jest nowe:** pierwsze pięć studenci znają z ćwiczeń. Szósty jest nowy. Nawiasy kwadratowe wybierają elementy po atrybucie. Przydaje się w formularzach, gdy chcemy inaczej ostylować pola różnych typów.
+
+**Pojęcia:** Pseudoklasa to dopisek po dwukropku, który opisuje stan elementu, a nie jego miejsce w kodzie.
 
 </Notes>
 
@@ -188,11 +222,15 @@ Jest ich znacznie więcej, ale te sześć pokrywa niemal wszystko, co spotkacie 
 
 <Notes>
 
-Przeglądarka przechodzi te pytania po kolei i zatrzymuje się na pierwszym, które rozstrzyga.
+**O czym mówisz:** Gdy kilka reguł ustawia to samo, przeglądarka zadaje po kolei trzy pytania i zatrzymuje się na pierwszym, które rozstrzyga.
 
-Pierwsze pytanie tłumaczy, dlaczego strona bez CSS nie jest zupełnie goła: przeglądarka ma własny, wbudowany arkusz (nagłówki są duże, linki niebieskie). Każda Wasza reguła z nim wygrywa.
+**Co widać:** Trzy bloczki. Pierwsze pytanie: skąd pochodzi reguła? Arkusz strony wygrywa z ustawieniami samej przeglądarki. Drugie: który selektor jest dokładniejszy? Wygrywa bardziej szczegółowy. Trzecie: która reguła jest późniejsza? Przy remisie wygrywa ta zapisana niżej.
 
-Kolejność w pliku, którą studenci uważają za najważniejszą, jest dopiero na trzecim miejscu.
+**Pojęcia:** Kaskada to te zasady wyboru zwycięzcy. Od niej pochodzi litera C w nazwie CSS. Specyficzność to miara dokładności selektora: im dokładniej selektor wskazuje element, tym trudniej go nadpisać.
+
+**Wyjaśnienie pierwszego pytania:** strona bez CSS nie jest zupełnie goła. Przeglądarka ma własny, wbudowany arkusz stylów: nagłówki są duże, linki niebieskie i podkreślone. Każda reguła napisana przez autora strony z nim wygrywa.
+
+**Najważniejsza obserwacja:** kolejność w pliku, którą studenci uważają za najważniejszą, jest dopiero na trzecim miejscu.
 
 </Notes>
 
@@ -213,13 +251,17 @@ Kolejność w pliku, którą studenci uważają za najważniejszą, jest dopiero
 
 <Notes>
 
-Liczymy trzy rzeczy: ile jest id, ile klas (do klas liczą się też pseudoklasy takie jak :hover i selektory atrybutu), ile znaczników.
+**O czym mówisz:** Dokładność selektora da się policzyć. Wystarczą trzy liczby.
 
-Porównanie działa jak w numerach wersji albo w medalach olimpijskich: najpierw złote, a srebrne tylko przy remisie w złotych. Dziesięć klas nie pokona jednego id.
+**Co widać:** Tabela z sześcioma selektorami i trzema kolumnami liczb: ile selektor ma id, ile klas, ile znaczników. `p` to 0-0-1. `.cena` to 0-1-0. `p.cena` to 0-1-1, czyli akapit z klasą cena. `nav a:hover` to 0-1-2: dwa znaczniki i pseudoklasa, która liczy się jak klasa. `#stopka` to 1-0-0. `#stopka p.cena` to 1-1-1.
 
-W narzędziach deweloperskich po najechaniu na selektor w zakładce Styles pojawia się jego specyficzność w tej właśnie postaci.
+**Jak liczyć:** liczymy id, potem klasy, potem znaczniki. Do klas wlicza się też pseudoklasy, takie jak :hover, oraz selektory atrybutu w nawiasach kwadratowych.
 
-Za chwilę cztery rundy quizu na te liczby.
+**Jak porównywać:** od lewej, jak numery wersji programu albo medale olimpijskie. Najpierw porównuje się liczbę id. Dopiero przy remisie liczbę klas. Dopiero przy kolejnym remisie liczbę znaczników. Dziesięć klas nie pokona jednego id.
+
+**Przydatne:** w narzędziach deweloperskich po najechaniu myszą na selektor w zakładce Styles pojawia się jego specyficzność w tej właśnie postaci.
+
+**Zapowiedź:** za chwilę cztery rundy quizu na te liczby.
 
 </Notes>
 
@@ -236,7 +278,13 @@ Za chwilę cztery rundy quizu na te liczby.
 
 <Notes>
 
-Głosowanie rękami przed kliknięciem. To samo pytanie było na ćwiczeniach 3: sprawdź, czy sala pamięta.
+**O czym mówisz:** Runda pierwsza. Głosowanie rękami przed kliknięciem. Poprawna odpowiedź to druga: czerwony.
+
+**Rachunek:** `.wazne` ma specyficzność 0-1-0. `p` ma 0-0-1. Klasa wygrywa ze znacznikiem na drugim pytaniu kaskady, więc do trzeciego, o kolejność, w ogóle nie dochodzi. To, że reguła p jest niżej w pliku, nie ma znaczenia.
+
+**Dlaczego pozostałe są złe:** kolory się nie mieszają, zawsze wygrywa jedna deklaracja. Odpowiedź „żaden” też odpada, bo przeglądarka zawsze wybierze zwycięzcę.
+
+**Sprawdź pamięć sali:** to samo pytanie było na ćwiczeniach 3.
 
 </Notes>
 
@@ -253,9 +301,13 @@ Głosowanie rękami przed kliknięciem. To samo pytanie było na ćwiczeniach 3:
 
 <Notes>
 
-Podchwytliwe: większość sali uzna, że „.menu a” jest dokładniejsze, bo „dłuższe”. Liczy się liczba klas i znaczników, a nie długość zapisu.
+**O czym mówisz:** Runda druga, podchwytliwa. Poprawna odpowiedź to druga: zielony.
 
-Gdyby reguły zamienić kolejnością, wygrałby granatowy. To częsta przyczyna sytuacji „zmieniłem kolejność w pliku i przestało działać”.
+**Rachunek:** `.menu a` to jedna klasa i jeden znacznik, czyli 0-1-1. `a.aktywny` to też jeden znacznik i jedna klasa, czyli 0-1-1. Remis. Przy remisie rozstrzyga kolejność: wygrywa reguła zapisana niżej, czyli zielony.
+
+**Czego się spodziewać:** większość sali uzna, że `.menu a` jest dokładniejsze, bo wygląda na „dłuższe” albo „bardziej konkretne”. Liczy się liczba klas i znaczników, a nie długość zapisu.
+
+**Wniosek praktyczny:** gdyby reguły zamienić kolejnością, wygrałby granatowy. To częsta przyczyna sytuacji „przeniosłem regułę w inne miejsce pliku i przestało działać”.
 
 </Notes>
 
@@ -272,7 +324,11 @@ Gdyby reguły zamienić kolejnością, wygrałby granatowy. To częsta przyczyna
 
 <Notes>
 
-Wniosek praktyczny: id w selektorach jest jak młotek. Raz użyte, wymusza jeszcze mocniejsze selektory wszędzie dalej. Dlatego w CSS stylujemy klasami, a id zostawiamy do kotwic.
+**O czym mówisz:** Runda trzecia. Poprawna odpowiedź to pierwsza: biały.
+
+**Rachunek:** `#stopka a` to jedno id i jeden znacznik, czyli 1-0-1. Długi selektor `footer nav ul li a.link` to jedna klasa i pięć znaczników, czyli 0-1-5. Porównujemy od lewej: jeden do zera w kolumnie id. Koniec. Jedno id wygrywa z każdą liczbą klas i znaczników, a pozycja w pliku nie ma znaczenia.
+
+**Wniosek praktyczny:** id w selektorach działa jak młotek. Raz użyte, wymusza jeszcze mocniejsze selektory wszędzie dalej, żeby cokolwiek zmienić. Dlatego w CSS styluje się klasami, a id zostawia do kotwic, czyli do linków przewijających stronę.
 
 </Notes>
 
@@ -289,9 +345,15 @@ Wniosek praktyczny: id w selektorach jest jak młotek. Raz użyte, wymusza jeszc
 
 <Notes>
 
-Pełna drabina, od najsłabszego: znacznik, klasa, id, atrybut style. Ponad wszystkim stoi dopisek !important, o którym za dwa slajdy.
+**O czym mówisz:** Runda czwarta. Poprawna odpowiedź to druga: czerwony.
 
-Studenci spotkają atrybut style w kodzie generowanym przez edytory wizualne i przez AI. Teraz wiedzą, dlaczego potem „arkusz nie działa”.
+**Wyjaśnienie:** styl wpisany prosto w znacznik, w atrybucie style, wygrywa z każdym selektorem z arkusza, także z id.
+
+**Pojęcia:** Atrybut style to sposób wpisania deklaracji CSS bezpośrednio w znacznik HTML, np. style="color: red". Nazywa się to stylem wpisanym w linii, po angielsku inline style.
+
+**Pełna drabina, od najsłabszego:** znacznik, klasa, id, atrybut style. Ponad wszystkim stoi dopisek !important, o którym za dwa slajdy.
+
+**Dlaczego to ważne:** studenci spotkają atrybut style w kodzie generowanym przez edytory wizualne i przez AI. Teraz wiedzą, dlaczego potem „arkusz nie działa”: przegrywa ze stylem wpisanym w znacznik.
 
 </Notes>
 
@@ -323,11 +385,19 @@ Studenci spotkają atrybut style w kodzie generowanym przez edytory wizualne i p
 
 <Notes>
 
-Kolor ustawiony na karcie dostał nagłówek i akapit, choć żadna reguła ich nie dotyczy: odziedziczyły go. Ramkę ma tylko karta: gdyby się dziedziczyła, każdy element w środku miałby własną ramkę.
+**O czym mówisz:** Druga zasada obok kaskady. Część właściwości ustawionych dla elementu przechodzi na wszystko, co w nim leży.
 
-Dlatego kolor i krój pisma ustawiamy raz, dla body.
+**Co widać:** W HTML karta z nagłówkiem h3 i akapitem, w którym jest link. W CSS jedna reguła dla karty: `color: teal` i `border: 2px solid`. W wyniku nagłówek i akapit są morskie, choć żadna reguła ich nie dotyczy. Ramkę ma tylko karta. Link jest niebieski.
 
-Link został niebieski. Nie dlatego, że dziedziczenie nie działa, tylko dlatego, że wbudowany arkusz przeglądarki ma osobną regułę dla linków. Każda reguła, nawet najsłabsza, wygrywa z dziedziczeniem.
+**Pojęcia:** Dziedziczenie to przechodzenie wartości z rodzica na potomków. Dziedziczą się właściwości tekstu: kolor, krój, rozmiar, interlinia. Nie dziedziczą się właściwości pudełka: ramka, marginesy, tło.
+
+**Dlaczego tak:** gdyby ramka się dziedziczyła, każdy element w środku karty miałby własną ramkę. Byłoby to bez sensu.
+
+**Skutek praktyczny:** kolor i krój pisma ustawia się raz, dla body.
+
+**Zagadka z linkiem:** link został niebieski nie dlatego, że dziedziczenie nie działa. Wbudowany arkusz przeglądarki ma osobną regułę dla linków. Każda reguła, nawet najsłabsza, wygrywa z wartością odziedziczoną.
+
+**Drobiazg:** ramka nie ma podanego koloru, więc bierze kolor tekstu elementu, czyli morski.
 
 </Notes>
 
@@ -354,11 +424,17 @@ Link został niebieski. Nie dlatego, że dziedziczenie nie działa, tylko dlateg
 
 <Notes>
 
-!important to jak pisanie WIELKIMI LITERAMI w mailach: gdy robi to jedna osoba, działa. Gdy robią wszyscy, przestaje cokolwiek znaczyć.
+**O czym mówisz:** Dopisek, który wygrywa ze wszystkim. Kuszący i niebezpieczny.
 
-Kiedy bywa uzasadniony: gdy trzeba nadpisać cudzy kod, którego nie można zmienić, na przykład style wtyczki w systemie zarządzania treścią.
+**Co widać:** Po lewej, co robi: dopisuje się go do deklaracji, np. `color: red !important;`. Taka deklaracja wygrywa bez względu na selektor. Kusi, bo „od razu działa”. Po prawej, dlaczego go unikamy: następną zmianę też trzeba będzie oznaczyć jako ważną. Po miesiącu nikt nie wie, co z czym wygrywa. Prawie zawsze wystarczy dokładniejszy selektor.
 
-Jeśli AI proponuje !important jako rozwiązanie problemu, to znak, że nie znalazło prawdziwej przyczyny.
+**Pojęcia:** important znaczy „ważne”. Wykrzyknik jest częścią zapisu.
+
+**Porównanie:** to jak pisanie WIELKIMI LITERAMI w mailach. Gdy robi to jedna osoba, działa. Gdy robią wszyscy, przestaje cokolwiek znaczyć.
+
+**Kiedy bywa uzasadniony:** gdy trzeba nadpisać cudzy kod, którego nie można zmienić. Na przykład style wtyczki w systemie zarządzania treścią takim jak WordPress.
+
+**Rada na ćwiczenia 7:** jeśli AI proponuje !important jako rozwiązanie problemu, to znak, że nie znalazło prawdziwej przyczyny.
 
 </Notes>
 
@@ -368,7 +444,11 @@ Jeśli AI proponuje !important jako rozwiązanie problemu, to znak, że nie znal
 
 <Notes>
 
-Punkt kontrolny: około 40. minuty. Sekcja ma 15 minut.
+**O czym mówisz:** Trzecia część. Powtórka i uporządkowanie tego, co było na ćwiczeniach 4: z czego składa się pudełko, w czym mierzy się rozmiary i jak zapisuje się kolory.
+
+**Co będzie w tej części:** box model z liczbami, zapadanie się marginesów, pięć jednostek miary i cztery zapisy koloru.
+
+**Czas:** około 40. minuty. Ta część trwa 15 minut.
 
 </Notes>
 
@@ -380,11 +460,15 @@ Punkt kontrolny: około 40. minuty. Sekcja ma 15 minut.
 
 <Notes>
 
-Powtórka z ćwiczeń 4 w dwie minuty. Zadaj sali trzy pytania i sprawdzaj suwakami.
+**O czym mówisz:** Powtórka z ćwiczeń 4 w dwie minuty, na suwakach. To klasyczne pytanie testowe: z czego składa się box model i co oznacza width.
 
-Ile szerokości zajmuje pudełko przy ustawieniach startowych? (200 + 2 × 24 + 2 × 6 = 260). Co się zmieni po przełączeniu na border-box? (pudełko ma równo 200, treść się kurczy). Czy margin wlicza się do szerokości pudełka? (nie, to odstęp na zewnątrz).
+**Co widać:** Rysunek pudełka z treścią szerokości 200 pikseli i suwakami: margin 20, border 6, padding 24. Jest też przełącznik sposobu liczenia szerokości.
 
-To klasyczne pytanie testowe: z czego składa się box model i co oznacza width.
+**Cztery warstwy, od środka:** treść, padding (odstęp wewnętrzny), border (ramka), margin (odstęp zewnętrzny).
+
+**Trzy pytania do sali, sprawdzane suwakami:** Ile szerokości zajmuje pudełko przy ustawieniach startowych? 200 plus dwa razy 24 plus dwa razy 6, czyli 260 pikseli. Co się zmieni po przełączeniu na border-box? Pudełko ma równo 200, a kurczy się miejsce na treść. Czy margin wlicza się do szerokości pudełka? Nie, to odstęp na zewnątrz.
+
+**Pojęcia:** box-sizing: border-box to ustawienie, przy którym width oznacza całe pudełko razem z paddingiem i ramką.
 
 </Notes>
 
@@ -413,9 +497,15 @@ p { background: gold; }
 
 <Notes>
 
-Odstęp między akapitami to 40 pikseli, nie 80. To celowe: dzięki temu akapity w tekście mają równe odstępy, choć każdy ma margines i u góry, i u dołu.
+**O czym mówisz:** Niespodzianka, która zaskakuje każdego, kto próbuje dokładnie odmierzyć odstęp. Pionowe marginesy sąsiednich elementów się nie sumują.
 
-Zaskakuje to każdego, kto próbuje „dokładnie odmierzyć” odstęp. Dotyczy tylko marginesów w pionie i tylko zwykłych bloków. W kontenerze flex marginesy się nie zapadają, a odstępy i tak wygodniej robić przez gap.
+**Co widać:** Dwa akapity ze złotym tłem. Pierwszy ma margines dolny 40 pikseli. Drugi ma margines górny 40 pikseli. W wyniku odstęp między nimi to 40 pikseli, a nie 80.
+
+**Pojęcia:** Zapadanie marginesów, po angielsku margin collapsing: pionowe marginesy sąsiednich bloków nakładają się na siebie. Odstęp między nimi to większy z dwóch marginesów, a nie ich suma. margin-bottom to margines dolny, margin-top to górny.
+
+**Dlaczego tak to wymyślono:** dzięki temu akapity w tekście mają równe odstępy, choć każdy ma margines i u góry, i u dołu. Bez tej zasady odstęp między akapitami byłby dwa razy większy niż nad pierwszym.
+
+**Kiedy to nie działa:** zasada dotyczy tylko marginesów w pionie i tylko zwykłych bloków. W kontenerze flex marginesy się nie zapadają, a odstępy i tak wygodniej robić przez gap.
 
 </Notes>
 
@@ -435,11 +525,15 @@ Zaskakuje to każdego, kto próbuje „dokładnie odmierzyć” odstęp. Dotyczy
 
 <Notes>
 
-Domyślny rozmiar tekstu w przeglądarce to 16 pikseli, więc 1rem to 16px, a 1.5rem to 24px.
+**O czym mówisz:** Jednostki miary w CSS dzielą się na stałe i względne. Względne same się skalują.
 
-Po co rem, skoro są piksele: część użytkowników powiększa tekst w ustawieniach przeglądarki. Strona zbudowana w rem rośnie cała, proporcjonalnie. To kolejny element dostępności z wykładu 2.
+**Co widać, wiersz po wierszu:** px, czyli piksel: stała wielkość, niezależna od niczego. Do ramek i cieni. Procent: część rozmiaru rodzica. Do szerokości kolumn i obrazów. rem: wielokrotność rozmiaru tekstu całej strony. Do rozmiarów tekstu i odstępów. em: wielokrotność rozmiaru tekstu danego elementu. Do odstępów, które mają rosnąć razem z tekstem tego elementu. vw i vh: jedna setna szerokości i wysokości okna przeglądarki. Do sekcji na cały ekran.
 
-100vh to pełna wysokość okna: sekcja hero „na cały ekran”.
+**Pojęcia:** rem to root em, czyli „em korzenia dokumentu”. vw to viewport width, szerokość okna. vh to viewport height, wysokość okna. Nazwa em pochodzi z drukarstwa, od szerokości litery M.
+
+**Liczby:** domyślny rozmiar tekstu w przeglądarce to 16 pikseli. Zatem 1rem to 16px, a 1.5rem to 24px. 100vh to pełna wysokość okna: tak robi się sekcję powitalną „na cały ekran”.
+
+**Po co rem, skoro są piksele:** część użytkowników powiększa tekst w ustawieniach przeglądarki. Strona zbudowana w rem rośnie wtedy cała, proporcjonalnie. To element dostępności z wykładu 2.
 
 </Notes>
 
@@ -458,11 +552,15 @@ Po co rem, skoro są piksele: część użytkowników powiększa tekst w ustawie
 
 <Notes>
 
-Zapis szesnastkowy jest najczęstszy, bo jest krótki i łatwo go skopiować z programu graficznego.
+**O czym mówisz:** Ten sam kolor można zapisać na kilka sposobów. Wszystkie cztery linijki w tabeli opisują tę samą zieleń ze strony kawiarni.
 
-hsl pozwala budować paletę świadomie: ta sama barwa i nasycenie, różna jasność, i mamy komplet odcieni jednego koloru na tła, ramki i tekst.
+**Co widać, wiersz po wierszu:** Zapis szesnastkowy `#1f6f5c`: po dwa znaki na składową czerwoną, zieloną i niebieską. Zapis rgb `rgb(31 111 92)`: te same trzy składowe jako liczby od 0 do 255. Zapis hsl `hsl(166 56% 28%)`: barwa, nasycenie i jasność. Zapis z przezroczystością `rgb(31 111 92 / 0.5)`: ten sam kolor widoczny w połowie.
 
-Przypomnienie z wykładu 2: kolory dobieramy z myślą o kontraście, minimum 4,5:1 dla tekstu.
+**Pojęcia:** System szesnastkowy, po angielsku hex, to sposób zapisu liczb z cyframi od 0 do 9 i literami od a do f. Para ff to 255, para 00 to zero. RGB to red, green, blue: czerwony, zielony, niebieski. HSL to hue, saturation, lightness: barwa, nasycenie, jasność. Barwa to kąt na kole kolorów od 0 do 360: zero to czerwony, 120 to zielony, 240 to niebieski. Nasycenie mówi, jak żywy jest kolor: 0% to szary. Jasność: 0% to czarny, 100% to biały.
+
+**Który kiedy:** zapis szesnastkowy jest najczęstszy, bo jest krótki i łatwo go skopiować z programu graficznego. hsl jest najwygodniejszy dla człowieka: jaśniejszy odcień to po prostu większa ostatnia liczba. Pozwala zbudować komplet odcieni jednego koloru na tła, ramki i tekst.
+
+**Przypomnij z wykładu 2:** kolory dobiera się z myślą o kontraście, minimum 4,5:1 dla zwykłego tekstu.
 
 </Notes>
 
@@ -472,7 +570,11 @@ Przypomnienie z wykładu 2: kolory dobieramy z myślą o kontraście, minimum 4,
 
 <Notes>
 
-Punkt kontrolny: około 55. minuty. Sekcja ma 20 minut.
+**O czym mówisz:** Czwarta część. Układ, czyli rozmieszczenie elementów na stronie. Powtórka ćwiczeń 5 i 6 z szerszej perspektywy: skąd wzięły się flexbox i grid i jak robi się stronę, która działa na każdym ekranie.
+
+**Co będzie w tej części:** cztery epoki układania stron, flexbox na przełącznikach, porównanie flexboksa z gridem, trzy składniki strony responsywnej i podejście mobile first.
+
+**Czas:** około 55. minuty. Ta część trwa 20 minut.
 
 </Notes>
 
@@ -488,9 +590,15 @@ Punkt kontrolny: około 55. minuty. Sekcja ma 20 minut.
 
 <Notes>
 
-Tabele i float zobaczycie jeszcze w starym kodzie i w starych poradnikach. Float powstał do opływania obrazu tekstem, a przez dziesięć lat robiono nim całe układy stron, bo nie było nic lepszego.
+**O czym mówisz:** Sposób układania stron zmieniał się cztery razy. Dwa pierwsze sposoby to przeżytki, dwa ostatnie to współczesność.
 
-Jeśli poradnik w internecie albo odpowiedź AI proponuje float albo tabelę do zbudowania układu strony, to jest to przestarzała rada.
+**Co widać:** Cztery bloczki. Tabele, lata dziewięćdziesiąte: treść wkładano w komórki tabeli. Float, lata dwutysięczne: sztuczka z właściwością stworzoną do opływania obrazów tekstem. Flexbox: jeden rząd albo jedna kolumna. Grid: wiersze i kolumny naraz.
+
+**Pojęcia:** Zwykły przepływ, po angielsku normal flow, to domyślny układ: bloki jeden pod drugim, elementy liniowe w tekście. Flexbox i grid to świadome wyjście z tego układu. float to właściwość, która „przykleja” element do lewej albo prawej krawędzi i pozwala tekstowi go opływać.
+
+**Co warto dopowiedzieć:** float powstał do opływania obrazu tekstem, jak w gazecie. Przez dziesięć lat robiono nim całe układy stron, bo nie było nic lepszego.
+
+**Rada praktyczna:** tabele i float studenci zobaczą jeszcze w starym kodzie i w starych poradnikach. Jeśli poradnik w internecie albo odpowiedź AI proponuje float albo tabelę do zbudowania układu strony, to jest to przestarzała rada.
 
 </Notes>
 
@@ -502,9 +610,15 @@ Jeśli poradnik w internecie albo odpowiedź AI proponuje float albo tabelę do 
 
 <Notes>
 
-Powtórka z ćwiczeń 5 w trzy minuty. Pokaż trzy ustawienia: space-between (logo i menu na krańcach), center z center (hero na środku), column (wersja na telefon).
+**O czym mówisz:** Powtórka flexboksa z ćwiczeń 5 w trzy minuty, na przełącznikach.
 
-Pytanie do sali: któremu elementowi dajemy display: flex? Rodzicowi.
+**Co widać:** Kilka pudełek w kontenerze i trzy przełączniki: flex-direction (kierunek: rząd albo kolumna), justify-content (rozmieszczenie wzdłuż osi głównej) i align-items (wyrównanie w poprzek osi).
+
+**Pokaż trzy ustawienia:** space-between: pierwszy i ostatni element na krańcach. Tak robi się pasek z logo i menu. center w obu przełącznikach: elementy na środku w obu kierunkach. Tak robi się sekcję powitalną. column: elementy jeden pod drugim. Tak wygląda wersja na telefon.
+
+**Pojęcia:** Oś główna to kierunek, w którym ustawiają się elementy. Oś poprzeczna jest do niej prostopadła.
+
+**Pytanie do sali:** któremu elementowi dajemy display: flex? Rodzicowi, czyli pudełku, w którym leżą ustawiane elementy.
 
 </Notes>
 
@@ -533,9 +647,13 @@ Pytanie do sali: któremu elementowi dajemy display: flex? Rodzicowi.
 
 <Notes>
 
-To nie są konkurenci. Na jednej stronie grid ustawia duże obszary (nagłówek, treść, panel boczny, stopka), a flexbox rozmieszcza elementy w środku każdego z nich.
+**O czym mówisz:** Flexbox i grid to nie konkurenci. Każdy służy do czegoś innego.
 
-Pytanie testowe: wymień różnicę między flexboksem a gridem.
+**Co widać:** Po lewej flexbox: jeden wymiar, czyli rząd albo kolumna. O rozmiarach decyduje treść elementów. Nadaje się do menu, paska przycisków i środkowania. Włącza go display: flex. Po prawej grid: dwa wymiary, czyli wiersze i kolumny jednocześnie. O rozmiarach decyduje siatka. Nadaje się do galerii i układu całej strony. Włącza go display: grid.
+
+**Jak pracują razem:** na jednej stronie grid ustawia duże obszary, czyli nagłówek, treść, panel boczny i stopkę. Flexbox rozmieszcza elementy w środku każdego z nich.
+
+**Pytanie testowe:** wymień różnicę między flexboksem a gridem. Odpowiedź: flexbox układa w jednym wymiarze, grid w dwóch.
 
 </Notes>
 
@@ -555,11 +673,17 @@ Pytanie testowe: wymień różnicę między flexboksem a gridem.
 
 <Notes>
 
-Przed 2010 rokiem firmy robiły dwie strony: zwykłą i „mobilną” pod osobnym adresem. Dwa razy więcej pracy i dwie wersje treści do utrzymania.
+**O czym mówisz:** Strona responsywna, czyli dopasowująca się do ekranu, wymaga trzech składników.
 
-Czwarty składnik, bez którego trzy pierwsze nie działają na prawdziwym telefonie: znacznik meta viewport w head (ćwiczenia 6).
+**Co widać, punkt po punkcie:** Elastyczny układ: szerokości w procentach, flex: 1 i jednostka fr zamiast stałych pikseli. Elastyczne obrazy: max-width: 100%, czyli obraz nigdy nie jest szerszy niż ekran. Media queries: inne reguły dla wąskiego ekranu, inne dla szerokiego.
 
-Mniej więcej połowa ruchu w sieci pochodzi dziś z telefonów (StatCounter, lato 2026), więc responsywność nie jest dodatkiem.
+**Pojęcia:** Responsive Web Design, w skrócie RWD, to podejście opisane w 2010 roku: zamiast osobnej strony „mobilnej” jedna strona, która sama dopasowuje układ do ekranu. Media query to warunek w CSS, najczęściej dotyczący szerokości okna.
+
+**Jak było wcześniej:** przed 2010 rokiem firmy robiły dwie strony, zwykłą i „mobilną” pod osobnym adresem. Dwa razy więcej pracy i dwie wersje treści do utrzymania.
+
+**Czwarty składnik:** bez niego trzy pierwsze nie działają na prawdziwym telefonie. To znacznik meta viewport w head, znany z ćwiczeń 6.
+
+**Liczba:** mniej więcej połowa ruchu w sieci pochodzi dziś z telefonów (StatCounter, lato 2026). Responsywność nie jest dodatkiem.
 
 </Notes>
 
@@ -584,11 +708,19 @@ Mniej więcej połowa ruchu w sieci pochodzi dziś z telefonów (StatCounter, la
 
 <Notes>
 
-Czytamy: karty stoją w kolumnie. Od 700 pikseli szerokości w górę stają w rzędzie.
+**O czym mówisz:** Jak wygląda media query w podejściu „najpierw telefon”.
 
-Na ćwiczeniach 6 robiliście to w drugą stronę (max-width), bo strona na komputer już istniała. Efekt jest ten sam. Mobile first zwykle daje krótszy arkusz, bo układ na telefon to jedna kolumna, czyli prawie nic do napisania.
+**Co widać, linijka po linijce:** Pierwsza reguła działa zawsze: karty są kontenerem flex i stoją w kolumnie. Niżej blok `@media (min-width: 700px)`: jego zawartość działa tylko wtedy, gdy okno ma co najmniej 700 pikseli szerokości. W środku jedna reguła zmienia kierunek na rząd.
 
-Pytanie testowe: do czego służy media query.
+**Jak to przeczytać:** karty stoją jedna pod drugą. Od 700 pikseli szerokości w górę stają obok siebie.
+
+**Pojęcia:** Mobile first, czyli „najpierw telefon”: zaczyna się od układu na telefon, a regułami z min-width dokłada kolumny dla większych ekranów. min-width znaczy „co najmniej taka szerokość”.
+
+**Powiąż z ćwiczeniami 6:** tam studenci robili to w drugą stronę, z max-width, bo strona na komputer już istniała. Efekt jest ten sam.
+
+**Zaleta:** mobile first zwykle daje krótszy arkusz, bo układ na telefon to jedna kolumna, czyli prawie nic do napisania.
+
+**Pytanie testowe:** do czego służy media query.
 
 </Notes>
 
@@ -598,7 +730,11 @@ Pytanie testowe: do czego służy media query.
 
 <Notes>
 
-Punkt kontrolny: około 75. minuty. Sekcja ma 10 minut.
+**O czym mówisz:** Piąta część, krótka. Jak pisze się CSS w dużych serwisach, gdzie arkusze mają tysiące linijek i pracuje nad nimi wiele osób.
+
+**Co będzie w tej części:** zmienne CSS, pokaz na żywo na tych slajdach i frameworki, czyli gotowe zestawy stylów.
+
+**Czas:** około 75. minuty. Ta część trwa 10 minut.
 
 </Notes>
 
@@ -626,11 +762,15 @@ h1 { color: var(--akcent); }
 
 <Notes>
 
-Zmienna to nazwa z dwoma myślnikami na początku. Definiujemy ją raz, zwykle w regule :root (czyli dla całego dokumentu), a używamy przez var.
+**O czym mówisz:** Zmienna to wartość zapisana raz pod własną nazwą i używana w wielu miejscach.
 
-Pokaz: otwórz piaskownicę i zmień teal na crimson. Nagłówek i przycisk zmieniają kolor razem, choć reguły są dwie.
+**Co widać, linijka po linijce:** `:root { --akcent: teal; }` definiuje zmienną o nazwie --akcent i wartości teal, czyli kolor morski. `h1 { color: var(--akcent); }` używa jej jako koloru nagłówka. Reguła .przycisk używa tej samej zmiennej jako tła. W wyniku nagłówek i przycisk mają ten sam kolor.
 
-W prawdziwym projekcie w :root jest cała paleta, rozmiary tekstu i odstępy. Zmiana identyfikacji wizualnej to edycja kilkunastu linijek.
+**Pojęcia:** Zmienna CSS, oficjalnie custom property, to nazwa zaczynająca się od dwóch myślników. `:root` to selektor całego dokumentu: zmienne zapisane tam są dostępne wszędzie. `var(…)` to sposób użycia zmiennej, od angielskiego variable.
+
+**Pokaz:** otwórz przykład w piaskownicy i zmień teal na crimson. Nagłówek i przycisk zmieniają kolor razem, choć reguły są dwie.
+
+**W prawdziwym projekcie:** w :root jest cała paleta, rozmiary tekstu i odstępy. Zmiana identyfikacji wizualnej to edycja kilkunastu linijek.
 
 </Notes>
 
@@ -649,13 +789,17 @@ W prawdziwym projekcie w :root jest cała paleta, rozmiary tekstu i odstępy. Zm
 
 <Notes>
 
-Pokaz, 3 minuty. Naciśnij T dwa razy (trzy uczelnie), potem D. Każdy slajd tej prezentacji, wykresy i tabele zmieniają kolory, bo wszystkie korzystają z tych samych kilkunastu zmiennych.
+**O czym mówisz:** Dowód na żywo, że zmienne działają. Te slajdy to też strona napisana w HTML i CSS, a ich kolory są zapisane w zmiennych.
 
-Potem Zbadaj na nagłówku slajdu: w zakładce Styles widać color: var(--uni-brand), a wyżej definicję zmiennej dla wybranej uczelni.
+**Co widać:** Cztery kroki pokazu. Klawisz T zmienia skórkę uczelni. Klawisz D włącza tryb ciemny. Zmienia się kilkanaście zmiennych, a z nimi każdy slajd. „Zbadaj” na nagłówku pokazuje zmienną --uni-brand.
 
-To jest praktyczna odpowiedź na pytanie „po co zmienne”: jedna prezentacja, trzy identyfikacje wizualne, dwa tryby, zero przepisywania.
+**Pojęcia:** Tokeny projektowe, po angielsku design tokens, to nazwane decyzje projektowe: kolory, rozmiary, odstępy. Zapisuje się je jako zmienne, wspólne dla projektantów i programistów. Skórka to zestaw wartości tych zmiennych dla jednej marki.
 
-Po pokazie wróć do swojej skórki klawiszem T.
+**Pokaz, 3 minuty:** naciśnij T dwa razy, żeby pokazać trzy uczelnie. Potem D. Każdy slajd, wykresy i tabele zmieniają kolory. Potem „Zbadaj” na nagłówku slajdu: w zakładce Styles widać `color: var(--uni-brand)`, a wyżej definicję zmiennej dla wybranej uczelni.
+
+**Wniosek:** to praktyczna odpowiedź na pytanie „po co zmienne”. Jedna prezentacja, trzy identyfikacje wizualne, dwa tryby, zero przepisywania.
+
+**Po pokazie:** wróć do swojej skórki klawiszem T i wyłącz tryb ciemny klawiszem D.
 
 </Notes>
 
@@ -677,11 +821,15 @@ Po pokazie wróć do swojej skórki klawiszem T.
 
 <Notes>
 
-Framework to cudzy, gotowy arkusz stylów z umową, jak go używać.
+**O czym mówisz:** W praktyce CSS rzadko pisze się od zera. Często używa się frameworka.
 
-W ogłoszeniach o pracę i w kodzie generowanym przez AI studenci zobaczą oba. Kod z AI bardzo często używa Tailwinda: stąd długie ciągi klas w znacznikach.
+**Co widać:** Trzy karty. Bootstrap, od 2011 roku: gotowe przyciski, karty, menu i siatka. Szybki start, ale strony są podobne do siebie. Tailwind CSS: setki małych klas, z których każda robi jedną rzecz, np. „odstęp 4” albo „tekst niebieski”. Wygląd składa się z nich w HTML. Czysty CSS: to, czego uczą się studenci, i fundament obu powyższych.
 
-Na tym przedmiocie piszemy czysty CSS. Kto rozumie box model, kaskadę i flexbox, nauczy się dowolnego frameworka w kilka dni. W drugą stronę to nie działa.
+**Pojęcia:** Framework CSS to cudzy, gotowy arkusz stylów razem z umową, jak go używać. Komponent to gotowy element, np. przycisk albo karta. Klasa narzędziowa, po angielsku utility class, to klasa, która ustawia jedną właściwość.
+
+**Gdzie studenci to zobaczą:** w ogłoszeniach o pracę i w kodzie generowanym przez AI. Kod z AI bardzo często używa Tailwinda: stąd długie ciągi klas w znacznikach.
+
+**Dlaczego uczymy się czystego CSS:** kto rozumie box model, kaskadę i flexbox, nauczy się dowolnego frameworka w kilka dni. W drugą stronę to nie działa.
 
 </Notes>
 
@@ -700,9 +848,11 @@ Na tym przedmiocie piszemy czysty CSS. Kto rozumie box model, kaskadę i flexbox
 
 <Notes>
 
-Punkt kontrolny: około 85. minuty.
+**O czym mówisz:** Sześć pytań kontrolnych. Z nich powstanie część testu.
 
-Odpowiedzi: 1. Klasa wygrywa ze znacznikiem, id z klasą. 2. Kolejność: wygrywa reguła zapisana niżej. 3. Treść, padding, border, margin. 4. Padding to odstęp wewnątrz pudełka, między treścią a ramką. Margin to odstęp na zewnątrz, od sąsiadów. 5. Flexbox układa elementy w jednym wymiarze (rząd albo kolumna), grid w dwóch (wiersze i kolumny). 6. Do stosowania reguł tylko przy spełnionym warunku, najczęściej szerokości ekranu: tak robi się strony responsywne.
+**Odpowiedzi:** Pierwsze: klasa wygrywa ze znacznikiem, id wygrywa z klasą. Drugie: kolejność, czyli wygrywa reguła zapisana niżej. Trzecie: treść, padding, border, margin. Czwarte: padding to odstęp wewnątrz pudełka, między treścią a ramką. Margin to odstęp na zewnątrz, od sąsiadów. Piąte: flexbox układa elementy w jednym wymiarze, czyli w rzędzie albo kolumnie. Grid układa w dwóch, czyli w wierszach i kolumnach. Szóste: do stosowania reguł tylko wtedy, gdy spełniony jest warunek, najczęściej dotyczący szerokości ekranu. Tak robi się strony responsywne.
+
+**Czas:** około 85. minuty.
 
 </Notes>
 
@@ -721,7 +871,11 @@ Odpowiedzi: 1. Klasa wygrywa ze znacznikiem, id z klasą. 2. Kolejność: wygryw
 
 <Notes>
 
-Jedno zdanie do zapamiętania: gdy styl nie działa, nie dopisuj kolejnej reguły. Otwórz Zbadaj i sprawdź, która reguła wygrywa i dlaczego.
+**O czym mówisz:** Podsumowanie w sześciu hasłach.
+
+**Co powtarzasz:** Rozdzielenie: HTML to treść, CSS to wygląd. Kaskada: trzy pytania po kolei, czyli pochodzenie reguły, specyficzność selektora, kolejność w pliku. Dziedziczenie: właściwości tekstu przechodzą z rodzica na potomków. Box model i jednostki: cztery warstwy pudełka oraz piksele, procenty i rem. Układ: flexbox, grid i media queries. Zmienne: jedna wartość, wiele miejsc użycia.
+
+**Jedno zdanie do zapamiętania:** gdy styl nie działa, nie dopisuj kolejnej reguły. Otwórz „Zbadaj” i sprawdź, która reguła wygrywa i dlaczego.
 
 </Notes>
 
@@ -735,9 +889,11 @@ Jedno zdanie do zapamiętania: gdy styl nie działa, nie dopisuj kolejnej reguł
 
 <Notes>
 
-Przypomnij termin i formę testu. Pytania kontrolne z trzech wykładów to pula, z której powstanie.
+**O czym mówisz:** Zapowiedź ostatniego wykładu. Kto dziś naprawdę „pisze” strony: systemy zarządzania treścią takie jak WordPress, frameworki i agenci AI. Potem powtórka z trzech wykładów i test.
 
-Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+**Przypomnij:** termin i formę testu. Pytania kontrolne z trzech wykładów to pula, z której test powstanie.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
 
 </Notes>
 
@@ -747,7 +903,7 @@ Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
 
 <Notes>
 
-Razem około 15 minut.
+**O czym mówisz:** Część dodatkowa, razem około 15 minut. Pokaz czytania cudzego CSS na prawdziwej stronie i jedna dodatkowa runda quizu.
 
 </Notes>
 
@@ -763,9 +919,17 @@ Razem około 15 minut.
 
 <Notes>
 
-Pokaz na 10 minut. Na dużej stronie przycisk miewa kilkanaście reguł i połowę deklaracji przekreślonych: kaskada w praktyce.
+**O czym mówisz:** Pokaz: zaglądamy do CSS dużej, prawdziwej strony i oglądamy kaskadę w praktyce.
 
-Zakładka Computed pokazuje wynik: jedną ostateczną wartość każdej właściwości, z możliwością sprawdzenia, która reguła ją ustawiła. To najszybsza droga do odpowiedzi na pytanie „skąd się wziął ten kolor”.
+**Co robisz, krok po kroku:** Otwórz dowolną dużą stronę i kliknij „Zbadaj” na przycisku. W zakładce Styles policz razem z salą, ile reguł dotyczy tego jednego elementu i ile deklaracji jest przekreślonych. Znajdź regułę, która ustawia kolor tła. Wyłącz ją polem wyboru po lewej stronie deklaracji i zobacz, co było „pod spodem”, czyli która reguła z nią przegrywała. Na koniec otwórz zakładkę Computed.
+
+**Pojęcia:** Deklaracja przekreślona to taka, która przegrała w kaskadzie. Computed to zakładka z ostatecznymi wartościami: jedna wartość każdej właściwości po rozstrzygnięciu wszystkich konfliktów. Kliknięcie strzałki przy wartości pokazuje, która reguła ją ustawiła.
+
+**Czego się spodziewać:** na dużej stronie przycisk miewa kilkanaście reguł, a połowa deklaracji jest przekreślona.
+
+**Wniosek:** zakładka Computed to najszybsza droga do odpowiedzi na pytanie „skąd się wziął ten kolor”.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -782,6 +946,14 @@ Zakładka Computed pokazuje wynik: jedną ostateczną wartość każdej właści
 
 <Notes>
 
-Pytanie łączy dwa tematy wykładu: dziedziczenie i kaskadę. Rozwiązanie bez !important: selektor .karta a z własnym kolorem albo color: inherit.
+**O czym mówisz:** Runda dodatkowa quizu. Łączy dwa tematy wykładu: dziedziczenie i kaskadę. Poprawna odpowiedź to druga.
+
+**Wyjaśnienie:** wartość odziedziczona jest słabsza niż jakakolwiek reguła napisana wprost dla elementu, nawet ta z wbudowanego arkusza przeglądarki. Przeglądarka ma własną regułę dla linków, która ustawia im niebieski kolor. Ta reguła wygrywa z kolorem odziedziczonym po karcie.
+
+**Dlaczego pozostałe są złe:** dziedziczenie działa na linki tak samo jak na inne elementy, tylko przegrywa. To nie błąd przeglądarki. !important zadziałałby, ale jest niepotrzebny.
+
+Rozwiązanie bez !important: reguła z selektorem `.karta a` i własnym kolorem. Albo `color: inherit` dla linku, czyli polecenie „weź kolor po rodzicu”.
+
+**Czas:** 3 minuty.
 
 </Notes>

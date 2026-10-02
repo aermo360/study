@@ -15,13 +15,17 @@ description: "Wykład 2 — dokument jako drzewo, sekcja head, tytuł i opis w w
 
 <Notes>
 
-Budżet 90 minut: start 5 · dokument jako drzewo 15 · głowa dokumentu 15 · semantyka 20 · dostępność 20 · porządny kod 10 · zamknięcie 5. Pokazy na żywo: około 15 minut.
+**O czym mówisz:** Drugi wykład. Na ćwiczeniach 1 i 2 studenci pisali HTML tak, żeby działał. Dziś pytanie brzmi: dla kogo działa i jak dobrze. Tę samą stronę „czytają” trzej odbiorcy: człowiek, wyszukiwarka i czytnik ekranu.
 
-Liczby sprawdzone jesienią 2026: WHO (16% ludzi z niepełnosprawnością), WebAIM Million 2026 (95,9% stron głównych z błędami dostępności), Polski Akt o Dostępności (od 28 czerwca 2025). Źródła są w notatkach przy slajdach.
+**Pojęcia:** Czytnik ekranu to program, który czyta zawartość ekranu na głos. Korzystają z niego osoby niewidome i słabowidzące. Semantyka to znaczenie znaczników. Dostępność to budowanie stron tak, żeby mogły z nich korzystać osoby z niepełnosprawnościami.
 
-Przed wykładem przećwicz dwa pokazy: czytnik ekranu (VoiceOver na Macu: Cmd+F5, Narrator w Windows: Win+Ctrl+Enter) i Lighthouse w narzędziach deweloperskich Chrome. Czytnik ekranu za pierwszym razem potrafi zaskoczyć, warto wiedzieć, jak go wyłączyć (ten sam skrót).
+**Czas:** 90 minut. Start 5 · dokument jako drzewo 15 · głowa dokumentu 15 · semantyka 20 · dostępność 20 · porządny kod 10 · zamknięcie 5. Pokazy na żywo zajmują około 15 minut.
 
-Sekcja „Zapas”: pokaz i quiz na 15 minut.
+**Przed wykładem przećwicz dwa pokazy:** Czytnik ekranu: na Macu VoiceOver włącza Cmd+F5, w Windows Narrator włącza Win+Ctrl+Enter. Ten sam skrót go wyłącza. Za pierwszym razem czytnik potrafi zaskoczyć, więc sprawdź wcześniej, jak go uciszyć. Lighthouse: zakładka w narzędziach deweloperskich Chrome (F12).
+
+**Liczby na slajdach, sprawdzone jesienią 2026:** WHO, 16% ludzi żyje z niepełnosprawnością. WebAIM Million 2026, 95,9% stron głównych ma błędy dostępności. Polski Akt o Dostępności obowiązuje od 28 czerwca 2025. Źródła są w notatkach przy slajdach.
+
+„Zapas” po slajdzie końcowym: pokaz i quiz na 15 minut.
 
 </Notes>
 
@@ -39,7 +43,9 @@ Sekcja „Zapas”: pokaz i quiz na 15 minut.
 
 <Notes>
 
-Na ćwiczeniach 1 i 2 pisaliście HTML tak, żeby działał. Dziś pytanie brzmi: dla kogo działa i jak dobrze.
+**O czym mówisz:** Pięć części wykładu.
+
+**Co znaczą punkty:** Dokument jako drzewo: przeglądarka nie widzi kodu jako tekstu, tylko jako strukturę elementów ułożonych jeden w drugim. Głowa dokumentu: część head, czyli informacje o stronie, których nie widać na samej stronie, ale widać w Google i w komunikatorach. Semantyka: dobieranie znaczników według tego, czym treść jest. Dostępność: strona dla każdego, także dla kogoś, kto nie widzi ekranu albo nie używa myszy. Porządny kod: przeglądarka wybacza błędy, ale zgaduje, co autor miał na myśli, i czasem zgaduje źle.
 
 </Notes>
 
@@ -61,11 +67,15 @@ Na ćwiczeniach 1 i 2 pisaliście HTML tak, żeby działał. Dziś pytanie brzmi
 
 <Notes>
 
-Dwóch z trzech odbiorców w ogóle nie widzi wyglądu strony. Dla nich liczy się wyłącznie to, jakich znaczników użyliście.
+**O czym mówisz:** Oś całego wykładu. Tę samą stronę odbierają trzej odbiorcy i każdy robi to inaczej.
 
-Czwarty odbiorca, coraz ważniejszy: modele AI, które czytają strony, żeby odpowiadać na pytania. One też czytają kod, nie wygląd.
+**Co widać:** Trzy karty. Człowiek: patrzy na ekran, ocenia po wyglądzie, do kodu nie zagląda. Wyszukiwarka: to program, który pobiera kod HTML i z niego wnioskuje, o czym jest strona i co jest na niej ważne. Wyglądu nie widzi. Czytnik ekranu: program dla osób niewidomych, który zamienia kod strony na mowę i pozwala przeskakiwać po nagłówkach i linkach.
 
-To jest oś całego wykładu: dobry HTML to taki, który rozumieją wszyscy trzej.
+**Najważniejsze zdanie:** dwóch z trzech odbiorców w ogóle nie widzi wyglądu strony. Dla nich liczy się wyłącznie to, jakich znaczników użyliście.
+
+**Czwarty odbiorca, coraz ważniejszy:** modele AI, które czytają strony, żeby odpowiadać na pytania użytkowników. One też czytają kod, a nie wygląd. Dla marketera to nowy powód, żeby dbać o porządny HTML.
+
+**Wniosek:** dobry HTML to taki, który rozumieją wszyscy trzej.
 
 </Notes>
 
@@ -75,7 +85,11 @@ To jest oś całego wykładu: dobry HTML to taki, który rozumieją wszyscy trze
 
 <Notes>
 
-Punkt kontrolny: około 5. minuty. Sekcja ma 15 minut, w tym 3 minuty pokazu.
+**O czym mówisz:** Pierwsza część. Zanim powiemy, jak pisać dobry HTML, trzeba zobaczyć, co przeglądarka robi z kodem. Zamienia go w strukturę nazywaną drzewem.
+
+**Co będzie w tej części:** kod obok drzewa, nazwy „rodzinne” elementów (rodzic, dziecko, rodzeństwo), pokaz drzewa w narzędziach przeglądarki i jedno pytanie kontrolne.
+
+**Czas:** około 5. minuty. Ta część trwa 15 minut, w tym 3 minuty pokazu.
 
 </Notes>
 
@@ -120,11 +134,17 @@ html
 
 <Notes>
 
-Wcięcia w kodzie i gałęzie drzewa to to samo. Element zagnieżdżony w kodzie jest w drzewie gałęzią swojego rodzica.
+**O czym mówisz:** Przeglądarka czyta kod HTML i buduje z niego drzewo elementów. Wszystko dalej pracuje już na drzewie, a nie na tekście pliku.
 
-To drzewo widać w narzędziach deweloperskich po kliknięciu „Zbadaj”. Zmiany robione tam na ćwiczeniach 1 zmieniały właśnie drzewo w pamięci przeglądarki, a nie plik.
+**Co widać:** Po lewej krótki kod strony. Po prawej to samo narysowane jako drzewo. Na górze html. Od niego odchodzą dwie gałęzie: head i body. W head jest title. W body są h1 i p. W p jest strong.
 
-Dlaczego to ważne: selektory CSS opisują miejsca w drzewie. Zapis nav a z ćwiczeń 3 znaczy „link, który jest gdzieś w gałęzi nav”.
+**Jak to czytać:** wcięcia w kodzie i gałęzie drzewa to to samo. Element wpisany w środek innego elementu jest w drzewie jego gałęzią.
+
+**Pojęcia:** DOM to Document Object Model, czyli obiektowy model dokumentu: drzewo elementów, które przeglądarka buduje z kodu HTML. Nazwa „drzewo” bierze się z rozgałęzień, choć rysuje się je korzeniem do góry, jak drzewo genealogiczne.
+
+**Powiąż z ćwiczeniami:** to drzewo widać po kliknięciu „Zbadaj”. Zmiany robione tam na ćwiczeniach 1 zmieniały drzewo w pamięci przeglądarki, a nie plik. Dlatego znikały po odświeżeniu.
+
+**Dlaczego to ważne:** selektory CSS opisują miejsca w drzewie. Zapis `nav a` z ćwiczeń 3 znaczy „link, który jest gdzieś w gałęzi nav”.
 
 </Notes>
 
@@ -141,9 +161,13 @@ Dlaczego to ważne: selektory CSS opisują miejsca w drzewie. Zapis nav a z ćwi
 
 <Notes>
 
-Te cztery słowa pojawiają się w każdej dokumentacji i w każdej odpowiedzi AI o CSS. Warto je znać po polsku i po angielsku: parent, child, sibling, ancestor, descendant.
+**O czym mówisz:** Elementy w drzewie opisuje się słowami wziętymi z rodziny. Te cztery określenia pojawiają się w każdej dokumentacji i w każdej odpowiedzi AI o CSS.
 
-Dwa praktyczne skutki. Dziedziczenie: kolor i krój pisma ustawione dla body przechodzą na wszystkich potomków. Układ: flexbox z ćwiczeń 5 ustawia dzieci elementu, nie wnuki.
+**Co widać, na przykładzie z poprzedniego slajdu:** Rodzic: element, w którym bezpośrednio leży inny. Akapit p jest rodzicem strong. Dziecko: element leżący bezpośrednio w środku. h1 i p to dzieci body. Rodzeństwo: elementy o wspólnym rodzicu. h1 i p są rodzeństwem. Przodek i potomek: to samo, ale dowolnie daleko w górę albo w dół drzewa. body jest przodkiem strong, choć nie jest jego rodzicem.
+
+**Po angielsku, bo tak piszą dokumentacje:** parent to rodzic, child to dziecko, sibling to rodzeństwo, ancestor to przodek, descendant to potomek.
+
+**Dwa praktyczne skutki:** Dziedziczenie: kolor i krój pisma ustawione dla body przechodzą na wszystkich potomków. Układ: flexbox z ćwiczeń 5 ustawia dzieci elementu, a nie wnuki.
 
 </Notes>
 
@@ -158,9 +182,13 @@ Dwa praktyczne skutki. Dziedziczenie: kolor i krój pisma ustawione dla body prz
 
 <Notes>
 
-Pokaz, 3 minuty. Strona przykładowa: study.growthhacking.pl/materialy/html-css/demo/index.html.
+**O czym mówisz:** Drzewo można obejrzeć w każdej przeglądarce. Pokaz na żywo.
 
-Zwiń body i rozwijaj po kolei header, main, footer. Kliknij w zdjęcie kawy i pokaż ścieżkę na dole: html, body, main, section, img. To jest lista przodków tego elementu.
+**Co widać:** Cztery kroki. „Zbadaj” na stronie przykładowej kawiarni. Strzałki przy elementach zwijają i rozwijają gałęzie. Na dole panelu jest ścieżka od html do zaznaczonego elementu. Najechanie na element w kodzie podświetla go na stronie.
+
+**Pokaz, 3 minuty:** otwórz study.growthhacking.pl/materialy/html-css/demo/index.html. Zwiń body i rozwijaj po kolei header, main, footer. Kliknij w zdjęcie kawy i pokaż ścieżkę na dole panelu: html, body, main, section, img. To jest lista przodków tego elementu, od najdalszego do rodzica.
+
+**Co sala ma zobaczyć:** strona to pudełka w pudełkach, a narzędzie pokazuje dokładnie, co w czym leży.
 
 </Notes>
 
@@ -177,7 +205,13 @@ Zwiń body i rozwijaj po kolei header, main, footer. Kliknij w zdjęcie kawy i p
 
 <Notes>
 
-Głosowanie rękami. Jeśli sala wybiera ul, narysuj drzewo na tablicy: ul, pod nim li, pod nim a.
+**O czym mówisz:** Pytanie kontrolne. Głosowanie rękami. Poprawna odpowiedź to druga: `li`.
+
+**Wyjaśnienie:** rodzic to element, w którym link leży bezpośrednio. Link a jest w środku punktu listy li, więc li jest rodzicem. Lista ul jest o poziom wyżej: to przodek, a dokładniej „dziadek” linku.
+
+**Dlaczego pozostałe są złe:** body jest przodkiem bardzo odległym. Odpowiedź „link nie ma rodzica” jest błędna, bo każdy element poza html ma rodzica.
+
+**Jeśli sala wybiera ul:** narysuj drzewo na tablicy. Na górze ul, pod nim li, pod nim a.
 
 </Notes>
 
@@ -187,7 +221,11 @@ Głosowanie rękami. Jeśli sala wybiera ul, narysuj drzewo na tablicy: ul, pod 
 
 <Notes>
 
-Punkt kontrolny: około 20. minuty. Sekcja ma 15 minut.
+**O czym mówisz:** Druga część. Część head nie wyświetla się na stronie, ale to z niej pochodzi wszystko, co o stronie widać poza nią: tytuł na karcie przeglądarki, wynik w Google, podgląd linku w komunikatorze.
+
+**Co będzie w tej części:** lista sześciu linijek, które warto mieć w head, tytuł i opis w wynikach wyszukiwania, podgląd linku w mediach społecznościowych oraz kodowanie znaków i język strony.
+
+**Czas:** około 20. minuty. Ta część trwa 15 minut.
 
 </Notes>
 
@@ -208,11 +246,15 @@ Punkt kontrolny: około 20. minuty. Sekcja ma 15 minut.
 
 <Notes>
 
-Sześć linijek, każda ma inne zadanie. charset: polskie znaki. viewport: poprawne wyświetlanie na telefonie (wrócimy na ćwiczeniach 6). title: tytuł na karcie i w wynikach wyszukiwania. description: opis w wynikach wyszukiwania. icon: mała ikona na karcie przeglądarki. stylesheet: arkusz stylów.
+**O czym mówisz:** Sześć linijek, które powinna mieć część head każdej podstrony. Każda ma inne zadanie i żadna nie wyświetla niczego na samej stronie.
 
-Żadna z tych linijek nie wyświetla niczego na samej stronie. Wszystkie działają „na zewnątrz”: w karcie przeglądarki, w Google, w komunikatorze, na telefonie.
+**Co widać, linijka po linijce:** `<meta charset="utf-8">` ustawia kodowanie znaków, czyli sposób zapisu liter. Dzięki niej działają polskie znaki. `<meta name="viewport" …>` sprawia, że strona poprawnie wyświetla się na telefonie. Wrócimy do niej na ćwiczeniach 6. `<title>` to tytuł strony: widać go na karcie przeglądarki i w wynikach wyszukiwania. `<meta name="description" …>` to opis strony, który wyszukiwarka może pokazać pod tytułem. `<link rel="icon" …>` wskazuje małą ikonę widoczną na karcie przeglądarki. `<link rel="stylesheet" …>` podpina arkusz stylów CSS.
 
-To dobra lista kontrolna do projektu zaliczeniowego: każda podstrona powinna mieć te sześć linijek z własnym tytułem i opisem.
+**Pojęcia:** meta to znacznik z informacją o stronie, od greckiego „meta”, czyli „o czymś”. Metadane to dane o danych. viewport to obszar okna, w którym wyświetla się strona. Favicon to ikona strony, od „favorite icon”, czyli ikona ulubionych.
+
+**Wniosek:** wszystkie te linijki działają „na zewnątrz”: na karcie przeglądarki, w Google, w komunikatorze, na telefonie.
+
+**Do projektu:** to dobra lista kontrolna. Każda podstrona powinna mieć te sześć linijek, z własnym tytułem i własnym opisem.
 
 </Notes>
 
@@ -249,13 +291,19 @@ Kawa, herbata i ciasta. Aktualne ceny.
 
 <Notes>
 
-Pokaz, 2 minuty: wyszukaj w Google nazwę uczelni i pokaż, że niebieski nagłówek wyniku to treść znacznika title strony głównej.
+**O czym mówisz:** Tytuł i opis to reklama strony w wynikach wyszukiwania. Od nich zależy, czy ktoś kliknie.
 
-Trzy częste błędy: ten sam tytuł na każdej podstronie, tytuł „Strona główna” albo „Home”, brak opisu.
+**Co widać:** Po lewej dwa znaczniki w kodzie: title z tekstem „Menu — Kawiarnia BREW” i meta description z dwoma zdaniami. Po prawej to, co z nich powstaje w wynikach wyszukiwania: adres strony, pod nim niebieski tytuł, a pod tytułem opis.
 
-Uczciwe zastrzeżenie: wyszukiwarka nie musi użyć Waszego tytułu i opisu. Jeśli uzna, że inny fragment strony lepiej pasuje do pytania użytkownika, pokaże go zamiast nich. Dobry tytuł i opis zwiększają szansę, że pokaże to, co chcecie.
+**Pojęcia:** title to tytuł dokumentu. To najważniejszy pojedynczy znacznik dla wyszukiwarki. Meta description to opis strony w jednym, dwóch zdaniach.
 
-Długości są orientacyjne: dłuższy tekst zostanie ucięty wielokropkiem.
+**Zasady:** Każda podstrona ma własny, konkretny tytuł, najlepiej do około 60 znaków. Opis ma do około 150 znaków. Długości są orientacyjne: dłuższy tekst wyszukiwarka utnie wielokropkiem.
+
+**Pokaz, 2 minuty:** wyszukaj w Google nazwę uczelni i pokaż, że niebieski nagłówek wyniku to treść znacznika title strony głównej.
+
+**Trzy częste błędy:** Ten sam tytuł na każdej podstronie. Tytuł „Strona główna” albo „Home”. Brak opisu.
+
+**Uczciwe zastrzeżenie:** wyszukiwarka nie musi użyć Waszego tytułu i opisu. Jeśli uzna, że inny fragment strony lepiej pasuje do pytania użytkownika, pokaże go zamiast nich. Dobry tytuł i opis zwiększają szansę, że pokaże to, co chcecie.
 
 </Notes>
 
@@ -275,11 +323,19 @@ Długości są orientacyjne: dłuższy tekst zostanie ucięty wielokropkiem.
 
 <Notes>
 
-Pokaz, 2 minuty: wklej link do dowolnego portalu w oknie komunikatora albo posta. Pojawia się karta z obrazkiem. Te trzy linijki decydują, co na niej jest.
+**O czym mówisz:** Gdy wklejamy link w komunikatorze albo w poście, pojawia się karta z obrazkiem, tytułem i opisem. O tym, co na niej jest, decydują trzy linijki w head.
 
-Bez nich serwis zgaduje: bierze pierwszy lepszy obraz ze strony albo nie pokazuje żadnego. Dla osób od marketingu to jeden z najbardziej opłacalnych fragmentów HTML: link z dobrym obrazkiem jest klikany wyraźnie częściej.
+**Co widać:** Trzy znaczniki meta. `og:title` to tytuł na karcie. `og:description` to opis na karcie. `og:image` to adres obrazka, który pojawi się na karcie.
 
-Adres obrazu musi być pełny, z https i domeną. Ścieżka względna tu nie zadziała.
+**Pojęcia:** Open Graph to zestaw znaczników wymyślony przez Facebooka, dziś używany przez większość komunikatorów i serwisów społecznościowych. Skrót og w nazwach pochodzi właśnie od Open Graph.
+
+**Pokaz, 2 minuty:** wklej link do dowolnego portalu w oknie komunikatora albo nowego posta. Pojawia się karta z obrazkiem. Te trzy linijki decydują, co na niej jest.
+
+**Co się dzieje bez nich:** serwis zgaduje. Bierze pierwszy lepszy obraz ze strony albo nie pokazuje żadnego.
+
+**Po co to marketerowi:** to jeden z najbardziej opłacalnych fragmentów HTML. Link z dobrym obrazkiem jest klikany wyraźnie częściej niż goły adres.
+
+**Pułapki:** Adres obrazu musi być pełny, z https i domeną. Ścieżka względna, taka jak na ćwiczeniach, tutaj nie zadziała, bo obraz pobiera obcy serwis, a nie przeglądarka otwierająca naszą stronę.
 
 </Notes>
 
@@ -308,9 +364,17 @@ Adres obrazu musi być pełny, z https i domeną. Ścieżka względna tu nie zad
 
 <Notes>
 
-Krzaczki biorą się stąd, że polska litera zajmuje w pliku dwa bajty, a przeglądarka bez wskazówki potrafi odczytać je jako dwa osobne znaki.
+**O czym mówisz:** Dwie drobne informacje w kodzie, których brak psuje stronę dla dużej grupy ludzi: kodowanie znaków i język.
 
-Strona po polsku z lang="en" jest czytana przez czytnik ekranu z angielskim akcentem i jest wtedy praktycznie niezrozumiała. Brak atrybutu lang to jeden z sześciu najczęstszych błędów dostępności w internecie.
+**Co widać:** Po lewej `charset="utf-8"`. Mówi przeglądarce, jak zapisane są litery w pliku. Bez niego polskie znaki zamieniają się w „krzaczki”: zamiast słowa „żółć” pojawia się ciąg dziwnych symboli. Powinna to być pierwsza linijka w head. Po prawej `lang="pl"`. To atrybut znacznika html, który mówi, w jakim języku jest treść. Dzięki niemu czytnik ekranu dobiera polską wymowę, a przeglądarka wie, czy proponować tłumaczenie.
+
+**Pojęcia:** Kodowanie znaków to sposób zamiany liter na liczby zapisywane w pliku. UTF-8 to najpopularniejsze kodowanie na świecie, obejmuje wszystkie alfabety. Bajt to najmniejsza porcja danych w pliku.
+
+**Skąd biorą się krzaczki:** polska litera zajmuje w pliku dwa bajty. Przeglądarka bez wskazówki potrafi odczytać je jako dwa osobne znaki.
+
+**Co się dzieje przy złym lang:** strona po polsku oznaczona jako angielska jest czytana przez czytnik ekranu z angielskim akcentem i staje się praktycznie niezrozumiała.
+
+**Liczba do podania:** brak atrybutu lang to jeden z sześciu najczęstszych błędów dostępności w internecie.
 
 </Notes>
 
@@ -320,7 +384,11 @@ Strona po polsku z lang="en" jest czytana przez czytnik ekranu z angielskim akce
 
 <Notes>
 
-Punkt kontrolny: około 35. minuty. Sekcja ma 20 minut. Slajd o tabelach i formularzach można pominąć, gdy brakuje czasu.
+**O czym mówisz:** Trzecia część. Semantyka, czyli znaczenie. Każdy znacznik HTML coś znaczy: „to jest nagłówek”, „to jest menu”, „to jest tabela z danymi”. Dobry HTML to taki, w którym znacznik pasuje do treści.
+
+**Co będzie w tej części:** pytanie do sali, porównanie strony z samych pudełek div ze stroną ze znaczników z nazwą, tabela znaczników struktury, hierarchia nagłówków, tekst linków, obrazy oraz tabele i formularze.
+
+**Czas:** około 35. minuty. Ta część trwa 20 minut. Slajd o tabelach i formularzach można pominąć, gdy brakuje czasu.
 
 </Notes>
 
@@ -333,7 +401,13 @@ Punkt kontrolny: około 35. minuty. Sekcja ma 20 minut. Slajd o tabelach i formu
 
 <Notes>
 
-Zapytaj salę. Zwykle padają: „dla porządku”, „dla Google”. Obie odpowiedzi są dobre, zabraknie trzeciej: dla ludzi, którzy strony nie widzą.
+**O czym mówisz:** Zadaj pytanie sali. Dwie strony mogą wyglądać identycznie, a być zbudowane z zupełnie innych znaczników. Po co się starać?
+
+**Typowe odpowiedzi:** „dla porządku” i „dla Google”. Obie są dobre.
+
+**Której zwykle brakuje:** dla ludzi, którzy strony nie widzą. Osoba niewidoma słyszy od czytnika ekranu nazwy znaczników: „nawigacja”, „nagłówek poziomu drugiego”, „lista, trzy elementy”. Jeśli wszystko jest zbudowane z anonimowych pudełek, nie słyszy żadnej z tych podpowiedzi.
+
+**Przejście:** następny slajd pokazuje tę różnicę w kodzie.
 
 </Notes>
 
@@ -371,9 +445,15 @@ Zapytaj salę. Zwykle padają: „dla porządku”, „dla Google”. Obie odpow
 
 <Notes>
 
-Nazwa klasy „menu” jest czytelna dla Was. Dla programu to dowolny napis. Znacznik nav jest zrozumiały dla każdego programu na świecie.
+**O czym mówisz:** Ta sama strona zapisana na dwa sposoby. Na ekranie obie wersje mogą wyglądać identycznie.
 
-Osoba widząca omija menu jednym spojrzeniem. Osoba niewidoma na stronie z samych div musi wysłuchać wszystkich dwudziestu linków menu na każdej podstronie, zanim dotrze do treści. Z main ma skrót „przejdź do treści”.
+**Co widać:** Po lewej cztery pudełka div z klasami naglowek, menu, tresc i stopka. Po prawej cztery znaczniki z nazwami: header, nav, main i footer.
+
+**Pojęcia:** Semantyka to znaczenie znacznika. Dobieramy znacznik do tego, czym treść jest, a nie do tego, jak ma wyglądać. Punkty orientacyjne, po angielsku landmarks, to miejsca strony rozpoznawane przez czytnik ekranu: nagłówek, nawigacja, główna treść, stopka. Użytkownik może między nimi przeskakiwać jednym klawiszem.
+
+**Dlaczego lewa wersja jest gorsza:** nazwa klasy „menu” jest czytelna dla człowieka, który pisał kod. Dla programu to dowolny napis, równie dobry jak „xyz”. Znacznik nav jest zrozumiały dla każdego programu na świecie.
+
+**Przykład, który przekonuje salę:** osoba widząca omija menu jednym spojrzeniem. Osoba niewidoma na stronie z samych div musi wysłuchać wszystkich dwudziestu linków menu na każdej podstronie, zanim dotrze do treści. Gdy strona ma main, czytnik oferuje skrót „przejdź do treści”.
 
 </Notes>
 
@@ -393,11 +473,15 @@ Osoba widząca omija menu jednym spojrzeniem. Osoba niewidoma na stronie z samyc
 
 <Notes>
 
-Zasada wyboru: zadajcie pytanie „czym to jest?”. Jeśli odpowiedź to jedno ze słów z tabeli, używacie tego znacznika. Jeśli odpowiedź brzmi „pudełkiem do ustawienia układu”, używacie div.
+**O czym mówisz:** Siedem znaczników, które opisują budowę strony. Część studenci znają z ćwiczeń 2.
 
-section a article: article ma sens wyrwany ze strony (wpis na blogu, opinia, produkt). section to rozdział większej całości.
+**Co widać, wiersz po wierszu:** header to nagłówek strony z logo, tytułem i menu, zwykle jeden. nav to nawigacja, jedna albo dwie, np. menu główne i menu w stopce. main to główna treść, dokładnie jedna na stronie. section to część treści z własnym nagłówkiem, dowolna liczba. article to samodzielna całość, np. wpis albo karta produktu, dowolna liczba. aside to treść poboczna, np. ramka z ciekawostką albo boczna kolumna. footer to stopka, zwykle jedna.
 
-Nie ma obowiązku używania wszystkich. Strona z header, nav, main i footer jest już dobrze opisana.
+**Zasada wyboru:** zadajcie pytanie „czym to jest?”. Jeśli odpowiedź to jedno ze słów z tabeli, używacie tego znacznika. Jeśli odpowiedź brzmi „pudełkiem potrzebnym do ustawienia układu”, używacie div.
+
+**Częste pytanie:** czym różni się section od article? article ma sens wyrwany ze strony: wpis na blogu, opinia klienta, produkt. section to rozdział większej całości.
+
+**Uspokój salę:** nie ma obowiązku używania wszystkich. Strona z header, nav, main i footer jest już dobrze opisana.
 
 </Notes>
 
@@ -436,11 +520,19 @@ h1 Menu
 
 <Notes>
 
-Użytkownicy czytników ekranu najczęściej poruszają się po stronie właśnie po nagłówkach: jeden klawisz przenosi do następnego. Dla nich nagłówki to spis treści. Wyszukiwarka używa ich podobnie.
+**O czym mówisz:** Nagłówki od h1 do h6 tworzą spis treści strony. Wybiera się je według struktury, a nie według wielkości liter.
 
-Błędy po prawej: dwa h1, przeskok z h1 do h4, „Ciasta” i „Kontakt” na złych poziomach. Każdy z nich bierze się z wybierania nagłówka według wielkości liter. Wielkość ustawiamy w CSS, poziom wybieramy według struktury.
+**Co widać:** Po lewej dobry układ: jeden h1 „Kawiarnia BREW” jako tytuł strony. Pod nim dwa h2: „Menu” i „Kontakt”. Pod „Menu” dwa h3: „Kawa” i „Ciasta”. Po prawej zły układ z tymi samymi tekstami.
 
-Pokaz, jeśli jest czas: rozszerzenie HeadingsMap albo zakładka Accessibility w narzędziach deweloperskich pokazuje konspekt dowolnej strony.
+**Błędy po prawej:** Dwa nagłówki h1. Przeskok z h1 od razu do h4. „Ciasta” jako h2, choć to podrozdział menu. „Kontakt” jako h3, czyli podrozdział ciast.
+
+**Skąd się biorą:** z wybierania nagłówka według wielkości liter. Ktoś chciał mniejszy napis, więc wziął h4. Wielkość ustawia się w CSS, a poziom nagłówka wybiera według struktury.
+
+**Pojęcia:** Hierarchia nagłówków to układ poziomów: jeden h1 jako tytuł strony, pod nim h2 jako rozdziały, pod nimi h3 jako podrozdziały. Bez przeskakiwania poziomów.
+
+**Dlaczego to ważne:** użytkownicy czytników ekranu najczęściej poruszają się po stronie właśnie po nagłówkach. Jeden klawisz przenosi do następnego. Wyszukiwarka używa nagłówków podobnie: jako konspektu strony.
+
+**Pokaz, jeśli jest czas:** rozszerzenie przeglądarki HeadingsMap albo zakładka Accessibility w narzędziach deweloperskich pokazuje konspekt dowolnej strony.
 
 </Notes>
 
@@ -469,11 +561,15 @@ Pokaz, jeśli jest czas: rozszerzenie HeadingsMap albo zakładka Accessibility w
 
 <Notes>
 
-Czytnik ekranu potrafi wyświetlić listę wszystkich linków na stronie. Lista z dziesięcioma pozycjami „kliknij tutaj” jest bezużyteczna.
+**O czym mówisz:** Tekst linku powinien mówić, dokąd link prowadzi. Najlepiej tak, żeby miał sens przeczytany osobno, bez zdania dookoła.
 
-Wyszukiwarka traktuje tekst linku jako opis strony docelowej. „Zobacz menu kawiarni” mówi jej, o czym jest podstrona menu. „Kliknij tutaj” nie mówi nic.
+**Co widać:** Po lewej teksty, które nic nie mówią: „Kliknij tutaj”, „Więcej”, „Link”, sam adres strony. Po prawej teksty, które mówią wszystko: „Zobacz menu kawiarni”, „Czytaj więcej o naszej palarni”, „Pobierz cennik (PDF, 200 kB)”, „Napisz do nas”.
 
-Zasada: tekst linku powinien mieć sens przeczytany osobno, bez zdania dookoła.
+**Dwa powody:** Czytnik ekranu potrafi wyświetlić listę wszystkich linków na stronie. Lista z dziesięcioma pozycjami „kliknij tutaj” jest bezużyteczna. Wyszukiwarka traktuje tekst linku jako opis strony docelowej. „Zobacz menu kawiarni” mówi jej, o czym jest podstrona menu. „Kliknij tutaj” nie mówi nic.
+
+**Pojęcia:** Tekst linku, w SEO nazywany anchor text albo tekstem kotwicy, to klikalny napis między znacznikami a.
+
+**Drobiazg z trzeciego przykładu:** przy linku do pliku warto podać format i wielkość. Użytkownik wie wtedy, że nie otworzy się strona, tylko pobierze plik.
 
 </Notes>
 
@@ -490,11 +586,15 @@ Zasada: tekst linku powinien mieć sens przeczytany osobno, bez zdania dookoła.
 
 <Notes>
 
-Skaczącą stronę zna każdy: chcemy kliknąć link, w tym momencie nad nim wczytuje się obraz i klikamy w reklamę. Podanie width i height temu zapobiega.
+**O czym mówisz:** Przy obrazie liczy się nie tylko opis alt. Są jeszcze trzy rzeczy, które wpływają na wygodę i szybkość strony.
 
-Leniwe wczytywanie to jeden atrybut, który potrafi skrócić ładowanie długiej strony o połowę. Nie dajemy go obrazom widocznym od razu po wejściu na stronę.
+**Co widać, punkt po punkcie:** alt opisuje, co widać na obrazie. Dla ozdobników jest pusty. width i height, czyli szerokość i wysokość podane w kodzie: przeglądarka z góry rezerwuje miejsce na obraz i strona nie „skacze” przy wczytywaniu. `loading="lazy"` to leniwe wczytywanie: obraz pobiera się dopiero wtedy, gdy użytkownik do niego przewinie. Waga pliku: zdjęcie na stronę powinno ważyć 100 do 300 kB, a nie 5 MB.
 
-Szybkość strony wpływa i na użytkowników, i na pozycję w wyszukiwarce. Wrócimy do tego na wykładzie 4.
+**Przykład skaczącej strony, który zna każdy:** chcemy kliknąć link, w tym momencie nad nim wczytuje się obraz, wszystko zjeżdża w dół i klikamy w reklamę.
+
+**O leniwym wczytywaniu:** to jeden atrybut, który potrafi skrócić ładowanie długiej strony o połowę. Nie dajemy go obrazom widocznym od razu po wejściu na stronę, bo te mają się wczytać natychmiast.
+
+**Po co to marketerowi:** szybkość strony wpływa i na zachowanie użytkowników, i na pozycję w wyszukiwarce. Wrócimy do tego na wykładzie 4.
 
 </Notes>
 
@@ -523,9 +623,17 @@ Szybkość strony wpływa i na użytkowników, i na pozycję w wyszukiwarce. Wr�
 
 <Notes>
 
-Slajd do pominięcia, gdy brakuje czasu. Formularze będą na ćwiczeniach 6.
+**O czym mówisz:** Tabele i formularze też mają swoją semantykę. Dobrze opisane są zrozumiałe dla czytnika ekranu, źle opisane są dla niego chaosem.
 
-Brak etykiet pól formularza to trzeci najczęstszy błąd dostępności: dotyczy mniej więcej połowy stron głównych w internecie.
+**Co widać:** Po lewej tabela: służy tylko do danych, nie do układu strony. Nagłówki kolumn i wierszy oznacza się znacznikiem th. Podpis tabeli to znacznik caption. Czytnik ekranu czyta wtedy komórkę razem z nagłówkiem kolumny, np. „Cena, 16 złotych”. Po prawej formularz: każde pole ma etykietę, czyli znacznik label. Etykieta i pole są połączone w kodzie. Kliknięcie w etykietę ustawia kursor w polu. Bez etykiety czytnik mówi tylko „pole tekstowe” i użytkownik nie wie, co wpisać.
+
+**Pojęcia:** label to etykieta, czyli podpis pola formularza. caption to podpis tabeli.
+
+**Liczba do podania:** brak etykiet pól formularza to trzeci najczęstszy błąd dostępności. Dotyczy mniej więcej połowy stron głównych w internecie.
+
+**Zapowiedź:** formularze będą na ćwiczeniach 6.
+
+**Czas:** slajd do pominięcia, gdy brakuje czasu.
 
 </Notes>
 
@@ -535,7 +643,11 @@ Brak etykiet pól formularza to trzeci najczęstszy błąd dostępności: dotycz
 
 <Notes>
 
-Punkt kontrolny: około 55. minuty. Sekcja ma 20 minut, w tym dwa pokazy: czytnik ekranu (5 minut) i Lighthouse (3 minuty).
+**O czym mówisz:** Czwarta część. Dostępność to budowanie stron tak, żeby mógł z nich korzystać każdy, także osoba, która nie widzi, nie słyszy albo nie może używać myszy. To nie jest dodatek dla nielicznych: dotyczy jednej osoby na sześć, a od 2025 roku jest także obowiązkiem prawnym dla wielu firm.
+
+**Co będzie w tej części:** skala zjawiska, kto korzysta z ułatwień, pokaz czytnika ekranu, kontrast, obsługa klawiaturą, stan internetu w liczbach, przepisy i narzędzie do automatycznego sprawdzania.
+
+**Czas:** około 55. minuty. Ta część trwa 20 minut, w tym dwa pokazy: czytnik ekranu (5 minut) i Lighthouse (3 minuty).
 
 </Notes>
 
@@ -553,11 +665,13 @@ Punkt kontrolny: około 55. minuty. Sekcja ma 20 minut, w tym dwa pokazy: czytni
 
 <Notes>
 
-Skrót a11y to pierwsza i ostatnia litera słowa accessibility oraz liczba liter pomiędzy nimi: jedenaście.
+**O czym mówisz:** Jedna liczba, która zmienia sposób myślenia o dostępności. 16% ludzi na świecie żyje ze znaczną niepełnosprawnością. To 1,3 miliarda osób, czyli jedna na sześć.
 
-Dla firmy to proste rachunki: niedostępny sklep internetowy traci część klientów, zanim zobaczą ofertę.
+**Pojęcia:** Dostępność, po angielsku accessibility. Skrót a11y, często spotykany w dokumentacji, to pierwsza i ostatnia litera słowa accessibility oraz liczba liter pomiędzy nimi: jedenaście. WHO to Światowa Organizacja Zdrowia.
 
-Źródło: WHO, „Disability”, fact sheet (1,3 mld osób, 16% populacji).
+**Jak to przełożyć na biznes:** niedostępny sklep internetowy traci część klientów, zanim ci zobaczą ofertę. Jeśli osoba niewidoma nie może przejść przez formularz zamówienia, kupi u konkurencji.
+
+**Źródło:** WHO, „Disability”, fact sheet: 1,3 miliarda osób, 16% populacji.
 
 </Notes>
 
@@ -576,7 +690,11 @@ Dla firmy to proste rachunki: niedostępny sklep internetowy traci część klie
 
 <Notes>
 
-Ostatni punkt jest najważniejszy dla przekonania sali: dostępność pomaga wszystkim. Napisy do filmów oglądają ludzie w komunikacji miejskiej. Dobry kontrast ratuje każdego, kto czyta na telefonie w słońcu. Obsługa klawiaturą przydaje się, gdy rozładuje się mysz.
+**O czym mówisz:** Kto konkretnie korzysta z dostępnych stron. Lista jest dłuższa, niż się wydaje.
+
+**Co widać, punkt po punkcie:** Osoby niewidome: czytnik ekranu zamienia stronę na mowę. Osoby słabowidzące: powiększają stronę, włączają wysoki kontrast albo własne kolory. Osoby niesłyszące: potrzebują napisów i transkrypcji, czyli zapisu tekstowego, do filmów. Osoby z ograniczoną sprawnością rąk: obsługują stronę samą klawiaturą albo głosem. Osoby starsze: potrzebują większego tekstu i wyraźnych przycisków. Każdy z nas czasem: słońce świeci na ekran, ręka jest w gipsie, w tramwaju jest głośno.
+
+**Najważniejszy jest ostatni punkt:** dostępność pomaga wszystkim. Napisy do filmów oglądają ludzie w komunikacji miejskiej. Dobry kontrast ratuje każdego, kto czyta na telefonie w słońcu. Obsługa klawiaturą przydaje się, gdy rozładuje się mysz.
 
 </Notes>
 
@@ -592,13 +710,17 @@ Ostatni punkt jest najważniejszy dla przekonania sali: dostępność pomaga wsz
 
 <Notes>
 
-Pokaz, 5 minut. To moment, który sala zapamięta z całego wykładu. Podkręć głośniki.
+**O czym mówisz:** Pokaz, który sala zapamięta z całego wykładu. Posłuchamy, jak stronę „widzi” osoba niewidoma.
 
-Na stronie kawiarni czytnik mówi na przykład: „nawigacja, link, Start”, „nagłówek poziomu 1, Kawa, na którą warto wstać”, „obraz, filiżanka kawy z sercem z mlecznej pianki”. Słychać, do czego służą nav, h1 i alt.
+**Co widać:** Pięć kroków. Włączenie czytnika: na Macu Cmd+F5, w Windows Win+Ctrl+Enter. Otwarcie strony przykładowej kawiarni i przejście po niej klawiszem Tab. Słuchanie, jak czytane są nagłówki, linki i obrazy. Otwarcie strony z obrazami bez opisów. Wyłączenie czytnika tym samym skrótem.
 
-Dla kontrastu znajdź wcześniej stronę z obrazami bez alt. Czytnik powie „obraz” albo przeczyta nazwę pliku: „IMG 2034 kopia jpg”.
+**Pojęcia:** VoiceOver to czytnik ekranu wbudowany w komputery i telefony Apple. Narrator to czytnik wbudowany w Windows.
 
-Jeśli czytnik nie działa w sali: opowiedz to samo na przykładzie i pokaż zakładkę Accessibility w narzędziach deweloperskich.
+**Pokaz, 5 minut:** podkręć głośniki. Na stronie kawiarni czytnik mówi na przykład: „nawigacja, link, Start”, „nagłówek poziomu 1, Kawa, na którą warto wstać”, „obraz, filiżanka kawy z sercem z mlecznej pianki”. Słychać dokładnie, do czego służą nav, h1 i alt.
+
+**Dla kontrastu:** znajdź wcześniej stronę z obrazami bez alt. Czytnik powie samo „obraz” albo przeczyta nazwę pliku, np. „IMG 2034 kopia jpg”.
+
+**Plan B, gdy czytnik nie działa w sali:** opowiedz to samo na przykładzie i pokaż zakładkę Accessibility w narzędziach deweloperskich.
 
 </Notes>
 
@@ -626,11 +748,19 @@ Jeśli czytnik nie działa w sali: opowiedz to samo na przykładzie i pokaż zak
 
 <Notes>
 
-Jasnoszary tekst na białym tle ma kontrast około 2:1, czyli ponad dwa razy za mało. Ciemnoszary ma ponad 12:1.
+**O czym mówisz:** Najczęstszy błąd dostępności w internecie jest zarazem najprostszy do naprawienia: za słaby kontrast między tekstem a tłem.
 
-Sprawdzenie zajmuje pięć sekund: w narzędziach deweloperskich kliknij kolorowy kwadracik przy właściwości color. Próbnik pokazuje współczynnik kontrastu i znak, czy spełnia wymagania.
+**Co widać:** Dwa akapity na białym tle. Pierwszy ma kolor #b0b0b0, czyli jasnoszary, i ledwo go widać. Drugi ma kolor #333333, czyli ciemnoszary, i czyta się go wygodnie.
 
-Jasnoszary tekst jest modny, bo wygląda „lekko”. Na rzutniku i na telefonie w słońcu po prostu znika. Sprawdź to na sali: zapytaj ostatni rząd, czy widzi górny akapit.
+**Pojęcia:** Współczynnik kontrastu to liczba opisująca różnicę jasności między tekstem a tłem. Zapisuje się ją jako stosunek, od 1:1 (brak różnicy) do 21:1 (czarny na białym). WCAG to międzynarodowe wytyczne dostępności stron. Wymagają co najmniej 4,5:1 dla zwykłego tekstu.
+
+**Liczby:** jasnoszary tekst ze slajdu ma na białym tle kontrast około 2:1, czyli ponad dwa razy za mało. Ciemnoszary ma ponad 12:1.
+
+**Jak sprawdzić w pięć sekund:** w narzędziach deweloperskich kliknij kolorowy kwadracik przy właściwości color. Próbnik pokazuje współczynnik kontrastu i znak, czy spełnia wymagania.
+
+**Skąd ten błąd:** jasnoszary tekst jest modny, bo wygląda „lekko”. Na rzutniku i na telefonie w słońcu po prostu znika.
+
+**Sprawdź na sali:** zapytaj ostatni rząd, czy widzi górny akapit.
 
 </Notes>
 
@@ -649,11 +779,17 @@ Jasnoszary tekst jest modny, bo wygląda „lekko”. Na rzutniku i na telefonie
 
 <Notes>
 
-Pokaz, 2 minuty: odłóż mysz i przejdź stronę uczelni klawiszem Tab. Policz na głos, ile naciśnięć potrzeba, żeby dojść do treści.
+**O czym mówisz:** Wiele osób obsługuje strony bez myszy: samą klawiaturą. Dobrze napisana strona to umożliwia.
 
-Linki i przyciski zrobione właściwymi znacznikami (a, button) działają z klawiatury za darmo. Element div z doczepionym kliknięciem nie działa wcale. To kolejny powód, żeby używać znaczników zgodnie z przeznaczeniem.
+**Co widać:** Cztery fakty. Klawisz Tab przechodzi po kolei po linkach, przyciskach i polach formularza. Zaznaczony element ma widoczną ramkę. Kolejność przechodzenia jest taka jak w kodzie HTML. Enter działa jak kliknięcie.
 
-Najgorszy nawyk: usuwanie ramki fokusu w CSS, bo „brzydko wygląda”. Dla osoby korzystającej z klawiatury to jak zgaszenie kursora myszy.
+**Pojęcia:** Fokus, po angielsku focus, to wskazanie, który element przyjmie teraz naciśnięcia klawiszy. Przeglądarka rysuje wokół niego ramkę.
+
+**Pokaz, 2 minuty:** odłóż mysz i przejdź stronę uczelni klawiszem Tab. Policz na głos, ile naciśnięć potrzeba, żeby dojść do treści.
+
+**Związek z semantyką:** linki i przyciski zrobione właściwymi znacznikami, czyli a i button, działają z klawiatury za darmo. Pudełko div, któremu programista doczepił reakcję na kliknięcie, nie działa z klawiatury wcale. To kolejny powód, żeby używać znaczników zgodnie z przeznaczeniem.
+
+**Najgorszy nawyk:** usuwanie ramki fokusu w CSS, bo „brzydko wygląda”. Dla osoby korzystającej z klawiatury to jak zgaszenie kursora myszy.
 
 </Notes>
 
@@ -667,11 +803,17 @@ Najgorszy nawyk: usuwanie ramki fokusu w CSS, bo „brzydko wygląda”. Dla oso
 
 <Notes>
 
-Dokładne wartości z raportu: 95,9% stron z wykrytymi błędami, niski kontrast na 83,9% stron, brak tekstu alternatywnego na 53,1%. Sześć typów błędów odpowiada za 96% wszystkich wykrytych problemów i są to te same typy od lat.
+**O czym mówisz:** Jak wygląda dostępność w praktyce. Źle: prawie każda strona główna w internecie ma błędy, które wykrywa automat.
 
-Wniosek dla studentów jest optymistyczny: najczęstsze błędy są proste. Kontrast, alt, etykiety pól, tekst linków i atrybut lang, czyli rzeczy z tego wykładu. Kto ich pilnuje, robi stronę lepszą niż większość internetu.
+**Co widać:** Liczba 96%. Tyle stron głównych ma błędy dostępności wykrywalne automatycznie. Najczęstsze: za słaby kontrast na 84% stron i obrazy bez opisu na 53%.
 
-Źródło: WebAIM, The WebAIM Million 2026. Raport wychodzi co roku wiosną. Sprawdź, czy nie ma nowszego.
+**Dokładne wartości z raportu:** 95,9% stron z wykrytymi błędami. Niski kontrast na 83,9% stron. Brak tekstu alternatywnego na 53,1%.
+
+**Pojęcia:** WebAIM to amerykańska organizacja zajmująca się dostępnością stron. Co roku bada automatem milion najpopularniejszych stron głównych i publikuje raport „The WebAIM Million”.
+
+**Wniosek dla studentów jest optymistyczny:** sześć typów błędów odpowiada za 96% wszystkich wykrytych problemów i od lat są to te same typy. Wszystkie są proste: kontrast, alt, etykiety pól formularza, puste linki, puste przyciski i brak atrybutu lang. Kto pilnuje rzeczy z tego wykładu, robi stronę lepszą niż większość internetu.
+
+**Źródło:** WebAIM, The WebAIM Million 2026. Raport wychodzi co roku wiosną. Sprawdź, czy nie ma nowszego.
 
 </Notes>
 
@@ -693,13 +835,19 @@ Wniosek dla studentów jest optymistyczny: najczęstsze błędy są proste. Kont
 
 <Notes>
 
-Dwie ustawy. Pierwsza: ustawa z 4 kwietnia 2019 o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Druga: ustawa z 26 kwietnia 2024, nazywana Polskim Aktem o Dostępności, która wdraża unijny Europejski Akt o Dostępności i obowiązuje od 28 czerwca 2025.
+**O czym mówisz:** Dostępność to także prawo. W Polsce obowiązują dwie ustawy.
 
-Dla studentów marketingu i e-commerce to konkret: sklep internetowy firmy, która nie jest mikroprzedsiębiorstwem (mniej niż 10 osób i obrót do 2 mln euro rocznie), musi być dostępny, a za brak dostępności grożą kary.
+**Co widać, punkt po punkcie:** Sektor publiczny: od 2019 roku dostępne muszą być strony urzędów, szkół i uczelni. Firmy: od 28 czerwca 2025 obowiązuje Polski Akt o Dostępności. Kogo dotyczy: między innymi sklepów internetowych, bankowości i transportu pasażerskiego. Wyjątek: usługi świadczone przez mikroprzedsiębiorców. Standard: wytyczne WCAG na poziomie AA.
 
-Nie jesteś prawnikiem i sala też nie: przy pytaniach szczegółowych odeślij do serwisu gov.pl/web/dostepnosc-cyfrowa.
+**Pojęcia:** WCAG to Web Content Accessibility Guidelines, czyli wytyczne dostępności treści internetowych, publikowane przez organizację W3C. Mają trzy poziomy: A (minimum), AA (wymagany przez przepisy) i AAA (najwyższy). Mikroprzedsiębiorca to firma zatrudniająca mniej niż 10 osób, z obrotem do 2 milionów euro rocznie.
 
-Źródła: gov.pl (Polski Akt o Dostępności), broszura PARP o PAD.
+**Dwie ustawy:** Pierwsza: ustawa z 4 kwietnia 2019 o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Druga: ustawa z 26 kwietnia 2024, nazywana Polskim Aktem o Dostępności. Wdraża unijny Europejski Akt o Dostępności.
+
+**Konkret dla studentów marketingu i e-commerce:** sklep internetowy firmy większej niż mikroprzedsiębiorstwo musi być dostępny, a za brak dostępności grożą kary.
+
+**Przy pytaniach szczegółowych:** nie jesteś prawnikiem i sala też nie. Odeślij do serwisu gov.pl/web/dostepnosc-cyfrowa.
+
+**Źródła:** gov.pl (Polski Akt o Dostępności), broszura PARP o PAD.
 
 </Notes>
 
@@ -714,13 +862,17 @@ Nie jesteś prawnikiem i sala też nie: przy pytaniach szczegółowych odeślij 
 
 <Notes>
 
-Pokaz, 3 minuty. Najpierw strona przykładowa kawiarni (wysoki wynik), potem dowolna duża strona komercyjna.
+**O czym mówisz:** Przeglądarka Chrome ma wbudowane narzędzie, które jednym kliknięciem sprawdza stronę i wypisuje problemy z dostępnością.
 
-Kliknij jeden problem z listy: Lighthouse pokazuje konkretny element i wyjaśnia, co poprawić.
+**Co widać:** Cztery kroki. Otwarcie strony w Chrome i F12. Zakładka Lighthouse. Zaznaczenie kategorii Accessibility, czyli dostępność, i uruchomienie analizy. Wynik: liczba od 0 do 100 oraz lista problemów ze wskazaniem miejsca w kodzie.
 
-Ważne zastrzeżenie: automat wykrywa tylko część problemów. Nie oceni, czy opis obrazu ma sens ani czy kolejność na stronie jest logiczna. Wynik 100 nie oznacza strony dostępnej, a wynik 60 na pewno oznacza stronę z problemami.
+**Pojęcia:** Lighthouse, dosłownie „latarnia morska”, to narzędzie Google do automatycznej oceny stron. Sprawdza też szybkość i podstawy SEO. Audyt to systematyczne sprawdzenie strony według listy kryteriów.
 
-Lighthouse wróci na ćwiczeniach 7 i 8 jako narzędzie do sprawdzania projektów.
+**Pokaz, 3 minuty:** najpierw strona przykładowa kawiarni, która dostanie wysoki wynik. Potem dowolna duża strona komercyjna. Kliknij jeden problem z listy: Lighthouse pokazuje konkretny element i wyjaśnia, co poprawić.
+
+**Ważne zastrzeżenie:** automat wykrywa tylko część problemów. Nie oceni, czy opis obrazu ma sens ani czy kolejność treści jest logiczna. Wynik 100 nie oznacza, że strona jest dostępna. Wynik 60 na pewno oznacza, że ma problemy.
+
+**Zapowiedź:** Lighthouse wróci na ćwiczeniach 7 i 8 jako narzędzie do sprawdzania projektów.
 
 </Notes>
 
@@ -730,7 +882,13 @@ Lighthouse wróci na ćwiczeniach 7 i 8 jako narzędzie do sprawdzania projektó
 
 <Notes>
 
-Punkt kontrolny: około 75. minuty. Sekcja ma 10 minut. Nawiązuje do wykładu 1: HTML a XHTML.
+**O czym mówisz:** Piąta część, krótka. HTML jest językiem, który wybacza błędy. To wygodne, ale ma cenę: przeglądarka zgaduje, co autor miał na myśli, i nie zawsze zgaduje dobrze.
+
+**Co będzie w tej części:** przykład kodu bez zamknięć, który mimo to działa, cztery powody, żeby pisać porządnie, i cztery typowe błędy początkujących.
+
+**Powiązanie:** to praktyczna strona tematu z wykładu 1, czyli różnicy między HTML a XHTML.
+
+**Czas:** około 75. minuty. Ta część trwa 10 minut.
 
 </Notes>
 
@@ -755,11 +913,15 @@ Punkt kontrolny: około 75. minuty. Sekcja ma 10 minut. Nawiązuje do wykładu 1
 
 <Notes>
 
-W tym kodzie nie ma ani jednego zamknięcia akapitu ani punktu listy. Wygląda poprawnie, bo standard HTML mówi przeglądarce, kiedy może domknąć element sama: nowy akapit zamyka poprzedni, nowy punkt listy zamyka poprzedni punkt.
+**O czym mówisz:** Kod, w którym brakuje pięciu znaczników zamykających, a strona wyświetla się poprawnie.
 
-Pokaz, 2 minuty: otwórz piaskownicę i usuń zamknięcie nagłówka h1. Teraz cała reszta strony jest wielka i pogrubiona. Przeglądarka też „zgadła”, tylko inaczej, niż chcieliśmy: nagłówka nie wolno jej domknąć samodzielnie.
+**Co widać:** Po lewej kod: nagłówek, dwa akapity bez zamknięcia i lista z trzema punktami bez zamknięcia. Po prawej wynik: wygląda tak, jakby wszystko było w porządku.
 
-To jest różnica między HTML a XHTML z poprzedniego wykładu w praktyce. XHTML odrzuciłby ten kod w całości.
+**Dlaczego to działa:** standard HTML mówi przeglądarce, kiedy może domknąć element sama. Nowy akapit zamyka poprzedni akapit. Nowy punkt listy zamyka poprzedni punkt. Koniec listy zamyka ostatni punkt.
+
+**Pokaz, 2 minuty:** otwórz przykład w piaskownicy i usuń zamknięcie nagłówka h1. Teraz cała reszta strony jest wielka i pogrubiona. Przeglądarka też „zgadła”, tylko inaczej, niż chcieliśmy: nagłówka nie wolno jej domknąć samodzielnie, więc uznała, że wszystko poniżej do niego należy.
+
+**Powiąż z wykładem 1:** to jest różnica między HTML a XHTML w praktyce. XHTML odrzuciłby ten kod w całości.
 
 </Notes>
 
@@ -776,9 +938,13 @@ To jest różnica między HTML a XHTML z poprzedniego wykładu w praktyce. XHTML
 
 <Notes>
 
-Zasady z XHTML jako dobry nawyk: każdy element zamknięty, nazwy małymi literami, wartości atrybutów w cudzysłowie, poprawne zagnieżdżenie.
+**O czym mówisz:** Skoro przeglądarka i tak domyka znaczniki, po co się męczyć? Cztery powody.
 
-Walidator W3C z ćwiczeń 2 sprawdza dokładnie to. W projekcie zaliczeniowym warunkiem jest zero błędów.
+**Co widać, punkt po punkcie:** Przewidywalność: nie trzeba pamiętać, co przeglądarka domknie sama, a czego nie. Czytelność: kod czyta człowiek, czyli Wy za miesiąc albo ktoś z zespołu. Narzędzia: walidator, edytor i AI lepiej pracują na porządnym kodzie. Diagnoza: błąd w czystym kodzie znajduje się w minutę, w niechlujnym w godzinę.
+
+**Zasady, które zostały po XHTML jako dobry nawyk:** Każdy element zamknięty. Nazwy znaczników małymi literami. Wartości atrybutów w cudzysłowie. Poprawne zagnieżdżenie, czyli zamykanie w odwrotnej kolejności niż otwieranie.
+
+**Powiąż z projektem:** walidator W3C z ćwiczeń 2 sprawdza dokładnie te zasady. W projekcie zaliczeniowym warunkiem jest zero błędów.
 
 </Notes>
 
@@ -795,9 +961,13 @@ Walidator W3C z ćwiczeń 2 sprawdza dokładnie to. W projekcie zaliczeniowym wa
 
 <Notes>
 
-Wspólny mianownik: w każdym z tych przypadków znacznik został wybrany ze względu na wygląd, a nie znaczenie. Strona dla człowieka wygląda dobrze, a dla dwóch pozostałych odbiorców jest pusta albo myląca.
+**O czym mówisz:** Cztery błędy, które popełnia prawie każdy początkujący. Mają wspólną przyczynę.
 
-Czwarty błąd jest częsty w marketingu: baner z promocją, w którym cała treść jest grafiką. Wyszukiwarka i czytnik ekranu nie widzą ani słowa. Minimum to alt z treścią banera.
+**Co widać, punkt po punkcie:** div na wszystko: menu, nagłówek i stopka zrobione jako anonimowe pudełka, bez znaczników z nazwą. br do odstępów: kilka znaczników nowej linii pod rząd zamiast odstępu ustawionego w CSS właściwościami margin i padding. Nagłówek dla wielkości liter: h3 wybrany tylko dlatego, że ma pasujący rozmiar. Tekst w obrazku: hasło wklejone jako grafika, którego nie przeczyta nikt poza widzącym człowiekiem.
+
+**Wspólny mianownik:** w każdym z tych przypadków znacznik został wybrany ze względu na wygląd, a nie znaczenie. Strona dla człowieka wygląda dobrze, a dla dwóch pozostałych odbiorców jest pusta albo myląca.
+
+**Uwaga dla marketerów:** czwarty błąd jest w marketingu bardzo częsty. Baner z promocją, w którym cała treść jest grafiką. Wyszukiwarka i czytnik ekranu nie widzą ani słowa. Minimum to atrybut alt z treścią banera.
 
 </Notes>
 
@@ -816,9 +986,11 @@ Czwarty błąd jest częsty w marketingu: baner z promocją, w którym cała tre
 
 <Notes>
 
-Punkt kontrolny: około 85. minuty.
+**O czym mówisz:** Sześć pytań kontrolnych. Z nich powstanie część testu.
 
-Odpowiedzi: 1. Drzewo elementów zbudowane przez przeglądarkę z kodu HTML. 2. Nadaje tytuł dokumentowi: widać go na karcie przeglądarki, w zakładkach i w wynikach wyszukiwania. 3. head to niewidoczna metryczka dokumentu, header to widoczny nagłówek strony. 4. Bo h1 to tytuł całej strony, a nagłówki tworzą spis treści. 5. Opisuje obraz dla czytnika ekranu, wyszukiwarki i na wypadek, gdy obraz się nie wczyta. 6. Na przykład: opisy obrazów, wystarczający kontrast, poprawna hierarchia nagłówków, etykiety pól, tekst linków, atrybut lang, obsługa klawiaturą.
+**Odpowiedzi:** Pierwsze: DOM to drzewo elementów zbudowane przez przeglądarkę z kodu HTML. Drugie: title nadaje tytuł dokumentowi. Widać go na karcie przeglądarki, w zakładkach i w wynikach wyszukiwania. Trzecie: head to niewidoczna część dokumentu z informacjami o stronie. header to widoczny nagłówek strony, leżący w body. Czwarte: bo h1 to tytuł całej strony, a nagłówki tworzą jej spis treści. Piąte: alt opisuje obraz dla czytnika ekranu, dla wyszukiwarki i na wypadek, gdy obraz się nie wczyta. Szóste, do wyboru: opisy obrazów, wystarczający kontrast, poprawna hierarchia nagłówków, etykiety pól formularza, sensowny tekst linków, atrybut lang, obsługa klawiaturą.
+
+**Czas:** około 85. minuty.
 
 </Notes>
 
@@ -837,7 +1009,11 @@ Odpowiedzi: 1. Drzewo elementów zbudowane przez przeglądarkę z kodu HTML. 2. 
 
 <Notes>
 
-Jedno zdanie do zapamiętania: wybierajcie znacznik, pytając „czym to jest”, a nie „jak ma wyglądać”.
+**O czym mówisz:** Podsumowanie w sześciu hasłach.
+
+**Co powtarzasz:** Drzewo: kod staje się drzewem elementów, w którym są rodzice, dzieci i rodzeństwo. head: tytuł, opis, kodowanie znaków i podgląd linku. Semantyka: znacznik wybieramy według znaczenia, a nie wyglądu. Nagłówki i linki: nagłówki to spis treści strony, a tekst linku mówi, dokąd prowadzi. Dostępność: kontrast, alt, klawiatura, czytnik ekranu i przepisy. Porządek: przeglądarka wybacza, ale lepiej nie dawać jej zgadywać.
+
+**Jedno zdanie do zapamiętania:** wybierajcie znacznik, pytając „czym to jest”, a nie „jak ma wyglądać”.
 
 </Notes>
 
@@ -851,7 +1027,9 @@ Jedno zdanie do zapamiętania: wybierajcie znacznik, pytając „czym to jest”
 
 <Notes>
 
-Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+**O czym mówisz:** Zapowiedź wykładu 3, o CSS. Trzy tematy. Kaskada: zasady, według których przeglądarka wybiera zwycięzcę, gdy dwie reguły ustawiają to samo. Pudełka: model, według którego liczone są rozmiary i odstępy. Układ: jak ustawiać elementy obok siebie i dlaczego ta sama strona wygląda inaczej na telefonie.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
 
 </Notes>
 
@@ -861,7 +1039,7 @@ Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
 
 <Notes>
 
-Razem około 15 minut.
+**O czym mówisz:** Część dodatkowa, razem około 15 minut. Pokaz audytu prawdziwej strony i jedno pytanie quizowe o opisy obrazów.
 
 </Notes>
 
@@ -877,9 +1055,15 @@ Razem około 15 minut.
 
 <Notes>
 
-Pokaz na 10 minut, prowadzony pytaniami. Cel: zobaczyć, że błędy z wykładu występują na dużych, drogich stronach.
+**O czym mówisz:** Pokaz: sprawdzamy dostępność prawdziwej, znanej strony. Prowadź go pytaniami do sali.
 
-Zachowaj ton rzeczowy: nie chodzi o wyśmianie czyjejś strony, tylko o listę rzeczy do poprawienia. Tak wygląda zlecenie „audyt dostępności”, za które firmy płacą.
+**Co robisz, krok po kroku:** Sala wybiera znaną stronę: sklep, portal albo urząd. Uruchamiasz Lighthouse z kategorią Accessibility i odczytujesz wynik. Przechodzisz stronę klawiszem Tab i pytasz, czy widać, gdzie jest fokus. Klikasz „Zbadaj” na trzech obrazach i sprawdzasz, czy mają alt i co w nim jest. Liczysz nagłówki h1: w zakładce Elements naciśnij Ctrl+F i wpisz `<h1`.
+
+**Cel:** zobaczyć, że błędy z wykładu występują na dużych, drogich stronach.
+
+**Ton:** rzeczowy. Nie chodzi o wyśmianie czyjejś strony, tylko o listę rzeczy do poprawienia. Tak wygląda zlecenie „audyt dostępności”, za które firmy płacą.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -896,6 +1080,14 @@ Zachowaj ton rzeczowy: nie chodzi o wyśmianie czyjejś strony, tylko o listę r
 
 <Notes>
 
-Ostatnia odpowiedź to praktyka sprzed lat, nazywana upychaniem słów kluczowych. Wyszukiwarki ją rozpoznają i traktują jako próbę manipulacji.
+**O czym mówisz:** Pytanie quizowe o opis obrazu. Poprawna odpowiedź to trzecia: „Czerwony kubek z białym napisem BREW”.
+
+**Wyjaśnienie:** dobry opis mówi, co widać, jednym zdaniem.
+
+**Dlaczego pozostałe są złe:** „zdjęcie” nic nie mówi, bo czytnik ekranu i tak zapowiada, że to obraz. Nazwa pliku „IMG_2034.jpg” jest bezużyteczna. Lista słów kluczowych to spam.
+
+**Pojęcia:** Upychanie słów kluczowych, po angielsku keyword stuffing, to stara praktyka wpisywania w opis wielu wyszukiwanych słów zamiast normalnego zdania. Wyszukiwarki ją rozpoznają i traktują jako próbę manipulacji. Szkodzi i ludziom, i pozycji strony.
+
+**Czas:** 3 minuty.
 
 </Notes>

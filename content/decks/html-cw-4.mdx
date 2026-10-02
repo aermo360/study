@@ -15,13 +15,15 @@ description: "Ćwiczenia 4 — box model (margin, padding, border), box-sizing, 
 
 <Notes>
 
-Budżet 90 minut: start 5 · pudełka 20 · karta 30 · przycisk i kontener 25 · zamknięcie 10. Zadania z zegarem: 55 minut (w tym 5 minut zabawy na koniec).
+**O czym mówisz:** Czwarte ćwiczenia. Po dzisiejszych zajęciach strony studentów przestają wyglądać jak dokument tekstowy. Nauczymy się ustawiać odstępy, ramki, zaokrąglone rogi i cienie, a z tych elementów zbudujemy kartę produktu i przycisk.
 
-To zajęcia, po których strony studentów przestają wyglądać jak dokument tekstowy. Najważniejszy slajd to suwaki box modelu: poświęć mu pełne pięć minut.
+**Pojęcia:** Box model, po polsku model pudełkowy, to zasada, według której przeglądarka traktuje każdy element strony jak prostokątne pudełko z czterema warstwami: treścią, odstępem wewnętrznym, ramką i odstępem zewnętrznym. Karta to ramka z obrazem, tytułem, opisem i przyciskiem. Jest na prawie każdej stronie: w sklepach, portalach, aplikacjach.
 
-Sekcja „Zapas”: dwa kolejne poziomy zabawy „Odwzoruj obrazek” i jedno zadanie, razem 30 minut.
+**Czas:** 90 minut. Start 5 · pudełka 20 · karta 30 · przycisk i kontener 25 · zamknięcie 10. Zadania z zegarem zajmują 55 minut, w tym 5 minut zabawy na koniec. „Zapas”: dwa kolejne poziomy zabawy „Odwzoruj obrazek” i jedno zadanie, razem 30 minut.
 
-Rozwiązania zabawy są w repozytorium: rozwiazania/html-css/cele/.
+**Najważniejszy slajd:** suwaki box modelu. Poświęć mu pełne pięć minut.
+
+Rozwiązania zabawy „Odwzoruj obrazek” są w repozytorium: rozwiazania/html-css/cele/.
 
 </Notes>
 
@@ -38,7 +40,9 @@ Rozwiązania zabawy są w repozytorium: rozwiazania/html-css/cele/.
 
 <Notes>
 
-Cel na dziś: karta produktu z obrazem, tekstem i przyciskiem. To element, który jest na prawie każdej stronie: w sklepach, portalach, aplikacjach.
+**O czym mówisz:** Cztery części zajęć. Cel: karta produktu z obrazem, tekstem i przyciskiem, wstawiona do własnego projektu.
+
+**Co znaczą punkty:** Pudełka: cztery angielskie słowa, które dziś padną dziesiątki razy. Padding to odstęp w środku pudełka, między treścią a ramką. Border to ramka. Margin to odstęp na zewnątrz, między pudełkiem a sąsiadami. Width to szerokość. Karta: ramka, zaokrąglenie rogów, cień i tło. Przycisk i kontener: przycisk, który zmienia kolor po najechaniu myszą, oraz kontener, czyli pudełko, które trzyma treść na środku strony i nie pozwala jej rozlać się na cały monitor. Zabawa: dostajecie obrazek i macie go odtworzyć samym CSS.
 
 </Notes>
 
@@ -55,7 +59,13 @@ Cel na dziś: karta produktu z obrazem, tekstem i przyciskiem. To element, któr
 
 <Notes>
 
-Jeśli sala się waha między kropką a krzyżykiem: krzyżyk to id, czyli jeden element na stronie. Kropka to klasa, którą może mieć wiele elementów.
+**O czym mówisz:** Pierwsze pytanie rozgrzewki. Poprawna odpowiedź to druga: `.cena`, z kropką.
+
+**Wyjaśnienie:** w arkuszu klasę zapisuje się z kropką na początku. id zapisuje się z krzyżykiem. Sam znacznik nie ma żadnego znaku.
+
+**Dlaczego pozostałe są złe:** `#cena` to id, czyli jeden konkretny element. `cena` bez niczego oznaczałoby znacznik o nazwie cena, którego nie ma. Nawiasy ostre pisze się tylko w HTML, nigdy w CSS.
+
+**Przypomnij:** w HTML piszemy class="cena" bez kropki. Kropka jest tylko w arkuszu.
 
 </Notes>
 
@@ -72,7 +82,11 @@ Jeśli sala się waha między kropką a krzyżykiem: krzyżyk to id, czyli jeden
 
 <Notes>
 
-Dobry moment na przypomnienie: CSS nie zgłasza błędów. Nieznaną właściwość widać dopiero w narzędziach deweloperskich jako przekreśloną z żółtym trójkątem.
+**O czym mówisz:** Drugie pytanie. Poprawna odpowiedź to trzecia: `color`.
+
+**Wyjaśnienie:** kolor tekstu to po prostu color. Właściwości `font-color` i `text-color` nie istnieją, choć brzmią logicznie. `background` to tło, nie tekst.
+
+**Dobry moment na przypomnienie:** CSS nie zgłasza błędów. Nieznaną właściwość przeglądarka po cichu pomija. Widać ją dopiero w narzędziach deweloperskich, w zakładce Styles: jest przekreślona i ma żółty trójkąt ostrzeżenia.
 
 </Notes>
 
@@ -89,7 +103,13 @@ Dobry moment na przypomnienie: CSS nie zgłasza błędów. Nieznaną właściwo�
 
 <Notes>
 
-Ten selektor przyda się dziś przy przycisku i za tydzień przy nawigacji.
+**O czym mówisz:** Trzecie pytanie. Poprawna odpowiedź to druga: linki wewnątrz nav.
+
+**Wyjaśnienie:** spacja w selektorze znaczy „w środku”. `nav a` to każdy link, który leży wewnątrz elementu nav.
+
+**Dlaczego pozostałe są złe:** „Element nav i wszystkie linki” to byłby zapis z przecinkiem, czyli `nav, a`. Znacznik nie może być jednocześnie nav i a. A zapis jest poprawny, więc to nie błąd składni.
+
+**Po co to pytanie:** ten rodzaj selektora przyda się dziś przy przycisku w karcie, a na następnych ćwiczeniach przy menu.
 
 </Notes>
 
@@ -99,7 +119,11 @@ Ten selektor przyda się dziś przy przycisku i za tydzień przy nawigacji.
 
 <Notes>
 
-Punkt kontrolny: około 5. minuty. Sekcja ma 20 minut, w tym 10 minut zadania.
+**O czym mówisz:** Pierwsza część. Żeby ustawiać odstępy i rozmiary, trzeba najpierw zobaczyć stronę tak, jak widzi ją przeglądarka: jako zbiór prostokątów ułożonych jeden na drugim i jeden w drugim.
+
+**Co będzie w tej części:** dowód, że każdy element jest prostokątem, cztery warstwy pudełka na suwakach, pułapka związana z szerokością i zadanie: pudełko o podanych wymiarach.
+
+**Czas:** około 5. minuty. Ta część trwa 20 minut, w tym 10 minut zadania.
 
 </Notes>
 
@@ -127,11 +151,15 @@ Punkt kontrolny: około 5. minuty. Sekcja ma 20 minut, w tym 10 minut zadania.
 
 <Notes>
 
-Gwiazdka to selektor „każdy element”. outline rysuje obrys, który nie zajmuje miejsca. Efekt: widać, że nagłówek, akapit, lista, a nawet pogrubione słowo to prostokąty.
+**O czym mówisz:** Każdy element strony, nawet jedno pogrubione słowo, jest dla przeglądarki prostokątem. Zwykle tych prostokątów nie widać. Jedna reguła CSS je odsłania.
 
-Nagłówek i akapit zajmują całą szerokość strony, choć tekst jest krótki. Słowo w strong zajmuje tylko tyle, ile ma liter. To różnica między elementem blokowym a liniowym, wrócimy do niej za chwilę.
+**Co widać:** W HTML nagłówek, akapit z pogrubionym słowem i lista z jednym punktem. W CSS jedna reguła: gwiazdka jako selektor i `outline: 2px solid tomato`, czyli obrys o grubości 2 pikseli, ciągły, w kolorze pomidorowym. W wyniku po prawej każdy element ma czerwoną obwódkę.
 
-Sztuczka na całe życie: gdy układ strony robi coś dziwnego, dopisz tę regułę na chwilę. Od razu widać, które pudełko jest za duże.
+**Na co zwrócić uwagę w wyniku:** Nagłówek i akapit zajmują całą szerokość strony, choć tekst jest krótki. Słowo „lokalnej” w znaczniku strong zajmuje tylko tyle miejsca, ile mają jego litery. To różnica między elementem blokowym a liniowym, do której wrócimy za chwilę.
+
+**Pojęcia:** Gwiazdka to selektor uniwersalny: znaczy „każdy element”. outline to obrys rysowany dookoła elementu, który nie zajmuje miejsca i niczego nie przesuwa. solid znaczy „linia ciągła”.
+
+**Sztuczka na całe życie:** gdy układ strony robi coś dziwnego, dopisz tę regułę na chwilę. Od razu widać, które pudełko jest za duże albo stoi nie tam, gdzie powinno.
 
 </Notes>
 
@@ -143,15 +171,19 @@ Sztuczka na całe życie: gdy układ strony robi coś dziwnego, dopisz tę regu�
 
 <Notes>
 
-Przesuwaj suwaki na oczach sali, po jednym. Od środka: treść, padding (odstęp między treścią a ramką, ma kolor tła elementu), border (ramka), margin (odstęp od sąsiadów, zawsze przezroczysty).
+**O czym mówisz:** Najważniejszy slajd zajęć. Każde pudełko ma cztery warstwy. Przesuwaj suwaki na oczach sali, po jednym, i nazywaj to, co się zmienia.
 
-Analogia: obraz w ramie. Padding to passe-partout, border to rama, margin to odstęp od innych obrazów na ścianie.
+**Co widać:** Rysunek pudełka z trzema suwakami: margin, border i padding. Obok pojawia się kod CSS z aktualnymi wartościami. Jest też przełącznik sposobu liczenia szerokości.
 
-Pytanie do sali po dwóch minutach: chcę odsunąć tekst od ramki, którego suwaka użyć? (padding). Chcę odsunąć pudełko od nagłówka nad nim? (margin).
+**Cztery warstwy, od środka:** Treść: tekst albo obraz. Padding: odstęp wewnętrzny, między treścią a ramką. Ma kolor tła elementu. Border: ramka. Margin: odstęp zewnętrzny, między pudełkiem a sąsiadami. Jest zawsze przezroczysty.
 
-Potem przełącz na border-box i zapytaj, co się zmieniło: pudełko przestało rosnąć, kurczy się treść. O tym jest następny slajd.
+**Porównanie:** obraz na ścianie. Treść to sam obraz. Padding to passe-partout, czyli kartonowa wkładka między obrazem a ramą. Border to rama. Margin to odstęp od innych obrazów na ścianie.
 
-Suwaki działają też u studentów, którzy mają slajdy otwarte u siebie. Twoje kliknięcia nie zmieniają ich widoku.
+**Pytania do sali po dwóch minutach:** Chcę odsunąć tekst od ramki, którego suwaka użyć? Padding. Chcę odsunąć całe pudełko od nagłówka nad nim? Margin.
+
+**Na koniec:** przełącz na border-box i zapytaj, co się zmieniło. Pudełko przestało rosnąć przy zwiększaniu paddingu, a kurczy się miejsce na treść. O tym jest następny slajd.
+
+**Technicznie:** suwaki działają też u studentów, którzy mają slajdy otwarte u siebie. Twoje kliknięcia nie zmieniają ich widoku, każdy bawi się sam.
 
 </Notes>
 
@@ -183,11 +215,17 @@ div {
 
 <Notes>
 
-Oba pudełka mają width: 200px, a górne jest wyraźnie szersze: 200 plus dwa razy 20 plus dwa razy 4, czyli 248 pikseli. Dolne ma równo 200.
+**O czym mówisz:** Pułapka, w którą wpada każdy początkujący. Ustawiasz szerokość 200 pikseli, a pudełko ma 248. Dlaczego?
 
-To najczęstsze źródło niespodzianek w CSS: „ustawiłem 50%, a elementy nie mieszczą się obok siebie”. Dlatego niemal każdy arkusz zaczyna się od reguły: gwiazdka, a w klamrach box-sizing: border-box. Poleć studentom dopisać ją na górze style.css.
+**Co widać:** Dwa pudełka div z tą samą regułą: szerokość 200 pikseli, padding 20 pikseli, ramka 4 piksele. Dolne ma dodatkowo `box-sizing: border-box`. W wyniku górne pudełko jest wyraźnie szersze od dolnego.
 
-div to pudełko bez znaczenia z ćwiczeń 2. Dziś zaczyna być potrzebne: służy do grupowania i układu.
+**Rachunek:** Górne pudełko: 200 pikseli treści, plus 20 paddingu z lewej i 20 z prawej, plus 4 ramki z lewej i 4 z prawej. Razem 248. Dolne: równo 200, a padding i ramka mieszczą się w środku.
+
+**Pojęcia:** width to szerokość. box-sizing decyduje, co ta szerokość oznacza. Wartość domyślna, content-box, znaczy: szerokość dotyczy samej treści, a padding i ramka są doliczane. Wartość border-box znaczy: szerokość dotyczy całego pudełka razem z ramką. div to pudełko bez znaczenia, znane z ćwiczeń 2. Od dziś zaczyna być potrzebne do grupowania i układu.
+
+**Skutek w praktyce:** bez border-box powstaje typowy problem „ustawiłem dwóm elementom po 50%, a nie mieszczą się obok siebie”.
+
+**Co zrobić:** niemal każdy arkusz na świecie zaczyna się od reguły z gwiazdką, która wszystkim elementom ustawia box-sizing: border-box. Poleć studentom dopisać ją na samej górze style.css. Zrobią to w zadaniu.
 
 </Notes>
 
@@ -205,13 +243,19 @@ div to pudełko bez znaczenia z ćwiczeń 2. Dziś zaczyna być potrzebne: słu�
 
 <Notes>
 
-Zapis ramki to trzy wartości naraz: grubość, styl, kolor. Na przykład border: 4px solid teal. Style: solid (ciągła), dashed (kreski), dotted (kropki).
+**O czym mówisz:** Zadanie: zbudować pudełko o dokładnie podanych wymiarach i sprawdzić je w narzędziach przeglądarki.
 
-Skróty: jedna wartość to wszystkie cztery strony. Dwie wartości to góra z dołem, potem lewa z prawą. Można też osobno: margin-top, padding-left.
+**Co robią studenci:** Dodają na stronie div z klasą pudelko i jednym zdaniem w środku. Na górze arkusza dopisują regułę z gwiazdką i box-sizing: border-box. Pudełku ustawiają szerokość 300 pikseli, padding 24, ramkę o grubości 4 pikseli w kolorze akcentu i margines 40. Potem „Zbadaj” i zakładka Computed: jest tam rysunek pudełka z wszystkimi czterema liczbami.
 
-Rysunek box modelu w narzędziach deweloperskich (Computed albo na dole zakładki Styles) używa tych samych kolorów co większość narzędzi: pomarańczowy margin, zielony padding.
+**Zapis ramki:** trzy wartości naraz, czyli grubość, styl i kolor. Na przykład `border: 4px solid teal`. Style ramki: solid to linia ciągła, dashed to kreski, dotted to kropki.
 
-Najczęstszy błąd: brak jednostki. W CSS piszemy 24px, nie 24. Wyjątkiem jest zero.
+**Skróty zapisu odstępów:** Jedna wartość dotyczy wszystkich czterech stron. Dwie wartości: pierwsza to góra i dół, druga to lewa i prawa strona. Stąd `padding: 12px 24px` w kroku dla szybszych. Można też ustawiać każdą stronę osobno, np. margin-top (margines górny) albo padding-left (odstęp wewnętrzny z lewej).
+
+**Pojęcia:** Computed to zakładka narzędzi deweloperskich z ostatecznymi, wyliczonymi wartościami dla klikniętego elementu. Na rysunku margines jest pomarańczowy, a padding zielony.
+
+**Pułapki:** Brak jednostki. W CSS pisze się 24px, nie 24. Wyjątkiem jest zero.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -221,7 +265,11 @@ Najczęstszy błąd: brak jednostki. W CSS piszemy 24px, nie 24. Wyjątkiem jest
 
 <Notes>
 
-Punkt kontrolny: około 25. minuty. Sekcja ma 30 minut, w tym 20 minut zadania. Slajd o jednostkach można pominąć, gdy brakuje czasu.
+**O czym mówisz:** Druga część. Karta to najczęściej spotykany element w internecie: produkt w sklepie, artykuł na portalu, post w serwisie społecznościowym. Zbudujemy ją z pudełka, ramki, zaokrąglenia i cienia.
+
+**Co będzie w tej części:** dwa rodzaje elementów (blokowe i liniowe), jednostki miary, ramka z zaokrągleniem i cieniem, tła i największe zadanie dnia: karta produktu.
+
+**Czas:** około 25. minuty. Ta część trwa 30 minut, w tym 20 minut zadania. Slajd o jednostkach można pominąć, gdy brakuje czasu.
 
 </Notes>
 
@@ -251,11 +299,15 @@ span { background: gold; }
 
 <Notes>
 
-div i span to dwa pudełka bez znaczenia: div blokowe, span liniowe. span służy do ostylowania kawałka tekstu, na przykład jednego słowa.
+**O czym mówisz:** Elementy strony zachowują się na dwa sposoby. Jedne stają jeden pod drugim. Inne płyną w tekście jak słowa.
 
-Ważna konsekwencja: elementom liniowym nie da się nadać szerokości, wysokości ani pionowych marginesów. Dlatego link, który ma wyglądać jak przycisk, dostaje display: inline-block. Zobaczymy to za kwadrans.
+**Co widać:** W HTML dwa elementy div i akapit ze słowem w znaczniku span. W CSS divy dostają jasnoniebieskie tło, a span złote. W wyniku każdy div zajmuje całą szerokość i staje pod poprzednim. Złote tło ma tylko jedno słowo w środku zdania.
 
-Właściwość display zmienia zachowanie elementu: block, inline, inline-block, a na następnych ćwiczeniach flex.
+**Pojęcia:** Element blokowy zaczyna się od nowej linii i zajmuje całą dostępną szerokość. Blokowe są div, p, h1, ul, header, main. Element liniowy płynie w tekście i zajmuje tyle miejsca, ile ma treści. Liniowe są span, a, strong, em, img. span to pudełko bez znaczenia w wersji liniowej, tak jak div jest pudełkiem bez znaczenia w wersji blokowej. Służy do ostylowania kawałka tekstu, np. jednego słowa.
+
+**Ważna konsekwencja:** elementom liniowym nie da się nadać szerokości, wysokości ani pionowych marginesów. Dlatego link, który ma wyglądać jak przycisk, potrzebuje dodatkowego ustawienia. Zobaczymy je za kwadrans.
+
+**Jeśli zapytają, czy da się to zmienić:** tak, właściwością display. Wartość block robi z elementu blokowy, inline liniowy, inline-block coś pośredniego. Na następnych ćwiczeniach dojdzie wartość flex.
 
 </Notes>
 
@@ -273,11 +325,17 @@ Właściwość display zmienia zachowanie elementu: block, inline, inline-block,
 
 <Notes>
 
-Slajd do pominięcia, gdy brakuje czasu. Pełniejsze omówienie jednostek jest na wykładzie 3.
+**O czym mówisz:** W CSS każdy rozmiar ma jednostkę. Jest ich kilkanaście, na początek wystarczą trzy.
 
-Na ćwiczeniach piksele są w porządku. rem warto pokazać raz: font-size: 1.25rem zamiast 20px.
+**Co widać:** Tabela. px, czyli piksel: stały rozmiar, dobry do ramek, cieni i drobnych odstępów. Procent: część rozmiaru rodzica, dobry do szerokości, np. `width: 50%`. rem: wielokrotność podstawowego rozmiaru tekstu strony, dobra do rozmiarów tekstu i odstępów.
 
-Procenty liczą się od rodzica: karta o szerokości 50% wewnątrz kontenera 600px ma 300px.
+**Pojęcia:** Rodzic to element, w którym leży dany element. Procenty liczą się od niego: karta o szerokości 50% w kontenerze szerokim na 600 pikseli ma 300 pikseli. rem to skrót od root em, czyli „em korzenia”: 1rem to rozmiar tekstu ustawiony dla całej strony, domyślnie 16 pikseli. Zatem 1.25rem to 20 pikseli.
+
+**Po co rem:** gdy użytkownik powiększy tekst w ustawieniach przeglądarki, wszystko podane w rem urośnie razem z nim. Rozmiary w pikselach zostaną sztywne. To ważne dla osób słabowidzących.
+
+**Na ćwiczeniach:** piksele są w porządku. rem wystarczy pokazać raz. Pełniejsze omówienie jednostek jest na wykładzie 3.
+
+**Czas:** slajd do pominięcia, gdy brakuje czasu.
 
 </Notes>
 
@@ -304,11 +362,17 @@ Procenty liczą się od rodzica: karta o szerokości 50% wewnątrz kontenera 600
 
 <Notes>
 
-Trzy właściwości robią z pudełka kartę. border: cienka, jasna ramka. border-radius: zaokrąglenie rogów, im większa wartość, tym okrąglej (50% z kwadratu robi koło). box-shadow: cień.
+**O czym mówisz:** Trzy właściwości, które zamieniają zwykłe pudełko w kartę.
 
-Cień ma cztery części: przesunięcie w poziomie, przesunięcie w pionie, rozmycie, kolor. Kolor z ukośnikiem to przezroczystość: czarny w 15 procentach. Delikatny cień wygląda lepiej niż mocny.
+**Co widać, linijka po linijce:** `padding: 24px` odsuwa treść od krawędzi o 24 piksele. `border: 1px solid #ddd` rysuje cienką, jasnoszarą ramkę. `border-radius: 16px` zaokrągla rogi promieniem 16 pikseli. `box-shadow: 0 4px 12px rgb(0 0 0 / 0.15)` dodaje delikatny cień pod kartą. W wyniku po prawej widać białe pudełko z zaokrąglonymi rogami, które wygląda, jakby lekko unosiło się nad stroną.
 
-Nikt nie pisze cieni z pamięci. W narzędziach deweloperskich obok box-shadow jest ikona edytora cienia, a w sieci są generatory (wyszukaj „box shadow generator”).
+**Pojęcia:** border-radius to promień zaokrąglenia rogów. Im większa wartość, tym okrąglej. Wartość 50% robi z kwadratu koło. box-shadow to cień pudełka.
+
+**Jak czytać cień:** cztery części. Pierwsza liczba to przesunięcie w poziomie, tu zero. Druga to przesunięcie w pionie, tu 4 piksele w dół. Trzecia to rozmycie, tu 12 pikseli. Czwarta to kolor. Zapis rgb z ukośnikiem oznacza kolor z przezroczystością: trzy zera to czarny, a 0.15 po ukośniku znaczy „widoczny w 15 procentach”.
+
+**Rada:** delikatny cień wygląda lepiej niż mocny.
+
+**Uspokój salę:** nikt nie pisze cieni z pamięci. W narzędziach deweloperskich obok box-shadow jest ikona edytora cienia. W sieci są też generatory: wystarczy wyszukać „box shadow generator”.
 
 </Notes>
 
@@ -335,11 +399,17 @@ Nikt nie pisze cieni z pamięci. W narzędziach deweloperskich obok box-shadow j
 
 <Notes>
 
-background przyjmuje kolor, gradient albo obraz. Gradient: linear-gradient i dwa lub więcej kolorów, od góry do dołu. Kierunek można zmienić: to right albo kąt, np. 45deg.
+**O czym mówisz:** Tło pudełka nie musi być jednym kolorem. Może być płynnym przejściem między kolorami albo zdjęciem.
 
-Obraz jako tło: background-image: url(img/kawa.jpg) razem z background-size: cover, żeby wypełnił pudełko. Różnica wobec znacznika img: tło jest ozdobą i nie ma tekstu alternatywnego. Treść (zdjęcie produktu) wstawiamy przez img, dekorację przez tło.
+**Co widać:** Pudełko z napisem „Kawa dnia”. Reguła ustawia padding 40 pikseli, biały tekst, zaokrąglone rogi i tło `linear-gradient(teal, navy)`, czyli przejście od morskiego na górze do granatowego na dole.
 
-Uwaga na kontrast: biały tekst na jasnym zdjęciu jest nieczytelny.
+**Pojęcia:** Gradient to płynne przejście między kolorami. linear-gradient to gradient liniowy: podaje się dwa lub więcej kolorów, domyślnie od góry do dołu. Kierunek można zmienić, dopisując na początku `to right` (w prawo) albo kąt, np. 45deg, czyli 45 stopni.
+
+**Obraz jako tło:** `background-image: url(img/kawa.jpg)` wstawia zdjęcie, a `background-size: cover` skaluje je tak, żeby wypełniło całe pudełko.
+
+**Ważna różnica:** zdjęcie w tle to ozdoba i nie ma tekstu alternatywnego. Zdjęcie, które jest treścią, np. fotografia produktu, wstawiamy znacznikiem img z atrybutem alt. Dekorację wstawiamy jako tło.
+
+**Pułapki:** Kontrast. Biały tekst na jasnym zdjęciu jest nieczytelny.
 
 </Notes>
 
@@ -380,15 +450,21 @@ Uwaga na kontrast: biały tekst na jasnym zdjęciu jest nieczytelny.
 
 <Notes>
 
-Kod startowy: element article z klasą karta, w środku img, h3, p i link z klasą przycisk. W arkuszu jest tylko szerokość karty 280px.
+**O czym mówisz:** Największe zadanie dnia: karta produktu. Kod startowy jest gotowy, studenci dopisują wygląd.
 
-article to znacznik z ćwiczeń 2: samodzielna całość, tutaj karta produktu. Zamiast niego może być div.
+**Co widać w kodzie startowym:** W HTML element `<article>` z klasą karta. W środku obraz, nagłówek h3, akapit z opisem i link z klasą przycisk. W CSS reguła z gwiazdką i box-sizing: border-box oraz szerokość karty 280 pikseli. Przycisk pod kodem otwiera go w piaskownicy.
 
-Wzorcowe wartości, gdy ktoś prosi o podpowiedź: padding 20px, border 1px solid #ddd, border-radius 16px, box-shadow 0 4px 12px rgb(0 0 0 / 0.15), margin nagłówka 16px 0 8px.
+**Pojęcia:** article to znacznik z ćwiczeń 2: samodzielna całość, tutaj karta produktu. Zamiast niego mógłby być div.
 
-Najczęstsze problemy: obraz wystaje poza kartę (brak width: 100%), brak jednostek, cień niewidoczny na ciemnym tle.
+**Co robią studenci:** Karcie dodają padding, cienką ramkę, zaokrąglenie i cień. Obrazowi ustawiają `width: 100%`, żeby zajął całą szerokość karty. Ustawiają odstępy tytułu i opisu przez margin.
 
-Kto pracuje we własnym projekcie, wstawia kartę na stronę główną z własnym zdjęciem i treścią. To część kamienia milowego 3.
+**Wzorcowe wartości, gdy ktoś prosi o podpowiedź:** padding 20px. border 1px solid #ddd. border-radius 16px. box-shadow 0 4px 12px rgb(0 0 0 / 0.15). Margines nagłówka: 16px 0 8px, czyli 16 u góry, zero po bokach, 8 u dołu.
+
+**Pułapki:** Obraz wystaje poza kartę, bo brakuje width: 100%. Brak jednostek. Cień niewidoczny, bo strona ma ciemne tło.
+
+**Kto pracuje we własnym projekcie:** wstawia kartę na stronę główną z własnym zdjęciem i treścią. To część trzeciego etapu projektu.
+
+**Czas:** 20 minut.
 
 </Notes>
 
@@ -398,7 +474,13 @@ Kto pracuje we własnym projekcie, wstawia kartę na stronę główną z własny
 
 <Notes>
 
-Punkt kontrolny: około 55. minuty. Sekcja ma 25 minut, w tym dwa zadania po 10 minut.
+**O czym mówisz:** Trzecia część. Dwa wzorce, które ma każda strona: przycisk reagujący na mysz i kontener trzymający treść na środku.
+
+**Co będzie w tej części:** link przerobiony na przycisk, zadanie z przyciskiem, kontener, zadanie z kontenerem w projekcie.
+
+**Pojęcia:** Wzorzec to sprawdzone, powtarzalne rozwiązanie częstego problemu.
+
+**Czas:** około 55. minuty. Ta część trwa 25 minut, w tym dwa zadania po 10 minut.
 
 </Notes>
 
@@ -428,15 +510,17 @@ Punkt kontrolny: około 55. minuty. Sekcja ma 25 minut, w tym dwa zadania po 10 
 
 <Notes>
 
-Podgląd na tym slajdzie reaguje na mysz: najedź na przycisk i pokaż zmianę koloru. Nie klikaj go, bo podgląd przejdzie na stronę menu.
+**O czym mówisz:** Przyciski na stronach to najczęściej zwykłe linki, którym CSS nadał wygląd przycisku. Ten na slajdzie dodatkowo reaguje na mysz.
 
-display: inline-block sprawia, że link przyjmuje padding jak pudełko, ale dalej stoi w linii tekstu. Bez tego odstępy w pionie nachodziłyby na sąsiednie linie.
+**Co widać, linijka po linijce:** `display: inline-block` sprawia, że link przyjmuje odstępy jak pudełko, ale dalej stoi w linii tekstu. `padding: 12px 24px` daje 12 pikseli odstępu u góry i u dołu oraz 24 po bokach. `background: teal` to morskie tło. `color: white` to biały tekst. `text-decoration: none` usuwa podkreślenie linku. `transition: background 0.2s` wygładza zmianę tła: trwa 0,2 sekundy zamiast nagłego skoku. Druga reguła, `.przycisk:hover`, zmienia tło na granatowe, gdy kursor jest nad przyciskiem.
 
-:hover to pseudoklasa: dopisek do selektora, który działa tylko wtedy, gdy mysz jest nad elementem. transition wygładza zmianę: zamiast skoku jest płynne przejście w 0,2 sekundy.
+**Pojęcia:** inline-block to element pośredni między liniowym a blokowym. Bez niego padding w pionie nachodziłby na sąsiednie linie tekstu. Pseudoklasa to dopisek do selektora po dwukropku, który opisuje stan elementu. `:hover` znaczy „gdy kursor myszy jest nad elementem”. transition to płynne przejście między dwiema wartościami.
 
-Do pełnego przycisku brakuje zaokrąglenia: border-radius: 99px daje kształt pigułki. Studenci dopiszą je w zadaniu.
+**Pokaz:** podgląd na tym slajdzie reaguje na mysz. Najedź na przycisk i pokaż zmianę koloru. Nie klikaj go, bo podgląd przejdzie na stronę menu.
 
-Na telefonie nie ma myszy, więc :hover nie może być jedynym sposobem pokazania ważnej informacji.
+**Czego brakuje:** zaokrąglenia. `border-radius: 99px` daje kształt pigułki. Studenci dopiszą je w zadaniu.
+
+**Pułapki:** Na telefonie nie ma myszy, więc :hover nie może być jedynym sposobem pokazania ważnej informacji.
 
 </Notes>
 
@@ -454,11 +538,17 @@ Na telefonie nie ma myszy, więc :hover nie może być jedynym sposobem pokazani
 
 <Notes>
 
-Kolor przycisku to kolor akcentu z palety ustalonej na ćwiczeniach 3. Kolor po najechaniu: ten sam, tylko ciemniejszy.
+**O czym mówisz:** Zadanie: link w karcie ma wyglądać jak przycisk i zmieniać kolor po najechaniu.
 
-Jeśli :hover nie działa, najczęściej jest spacja przed dwukropkiem. Zapis „.przycisk :hover” znaczy coś innego niż „.przycisk:hover”.
+**Co robią studenci:** Sprawdzają, że link w karcie ma klasę przycisk. Dodają display: inline-block, padding, kolor tła i kolor tekstu. Usuwają podkreślenie przez text-decoration: none i zaokrąglają rogi przez border-radius. Dopisują regułę `.przycisk:hover` z innym kolorem tła oraz transition.
 
-Wariant z obrysem: przezroczyste tło, ramka 2px w kolorze akcentu, tekst w kolorze akcentu.
+**Podpowiedź o kolorach:** kolor przycisku to kolor akcentu z palety z ćwiczeń 3. Kolor po najechaniu to ten sam kolor, tylko ciemniejszy.
+
+**Krok dla szybszych:** przycisk z samą ramką. Przezroczyste tło (background: transparent), ramka 2 piksele w kolorze akcentu, tekst w kolorze akcentu.
+
+**Pułapki:** Gdy :hover nie działa, najczęściej jest spacja przed dwukropkiem. Zapis „.przycisk :hover” ze spacją znaczy „dowolny element wewnątrz przycisku, nad którym jest mysz”, czyli coś innego niż „.przycisk:hover”.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -488,13 +578,15 @@ body { background: lightgray; }
 
 <Notes>
 
-Bez kontenera tekst na dużym monitorze rozlewa się na całą szerokość i jest nieczytelny. Kontener to pudełko z maksymalną szerokością, wyśrodkowane w poziomie.
+**O czym mówisz:** Na dużym monitorze tekst bez ograniczeń rozlewa się na całą szerokość i czyta się go fatalnie. Rozwiązaniem jest kontener: pudełko o ograniczonej szerokości, ustawione na środku.
 
-Dwie linijki robią całą robotę. max-width: pudełko nie będzie szersze, ale na wąskim ekranie się zwęzi (dlatego max-width, a nie width). margin: 0 auto: zero u góry i u dołu, a „auto” po bokach dzieli wolne miejsce po równo, czyli wyśrodkowuje.
+**Co widać:** Element main z klasą kontener i jednym akapitem. Strona ma szare tło, kontener białe. Reguła kontenera ma cztery linijki. `max-width: 320px`: pudełko nie będzie szersze niż 320 pikseli. `margin: 0 auto`: zero marginesu u góry i u dołu, a po bokach „auto”. `padding: 24px`: tekst nie dotyka krawędzi. `background: white`: białe tło. W wyniku biały pas stoi na środku szarej strony.
 
-Na slajdzie kontener ma 320px, żeby zmieścił się w podglądzie. Na prawdziwej stronie to zwykle 900–1100px, a dla samego tekstu około 700px.
+**Pojęcia:** max-width to szerokość maksymalna. Pudełko nie przekroczy tej wartości, ale na wąskim ekranie samo się zwęzi. Dlatego używamy max-width, a nie width. Wartość auto przy marginesach bocznych znaczy: „podziel wolne miejsce po równo na lewo i prawo”, czyli wyśrodkuj.
 
-margin: 0 auto wyśrodkowuje tylko elementy blokowe z ustaloną szerokością. Do środkowania w pionie przyda się flexbox z następnych ćwiczeń.
+**Liczby z praktyki:** na slajdzie kontener ma 320 pikseli, żeby zmieścił się w podglądzie. Na prawdziwej stronie to zwykle 900 do 1100 pikseli, a dla samego tekstu około 700.
+
+**Pułapki:** margin: 0 auto wyśrodkowuje tylko elementy blokowe, które mają ograniczoną szerokość. Nie działa w pionie. Do środkowania w pionie posłuży flexbox z następnych ćwiczeń.
 
 </Notes>
 
@@ -512,9 +604,15 @@ margin: 0 auto wyśrodkowuje tylko elementy blokowe z ustaloną szerokością. D
 
 <Notes>
 
-Przeglądarka sama dodaje body margines 8 pikseli. Stąd biała ramka wokół strony. Reguła body z margin: 0 ją usuwa.
+**O czym mówisz:** Zadanie: treść własnego projektu dostaje maksymalną szerokość i staje na środku strony.
 
-Krok 5 prowadzi do częstego wzorca: tło nagłówka na całą szerokość okna, a jego treść w kontenerze. Wymaga to dodatkowego pudełka w środku header. Wrócimy do tego przy nawigacji na ćwiczeniach 5.
+**Co robią studenci:** Na każdej podstronie nadają elementowi main klasę kontener. W arkuszu piszą regułę z max-width około 900 pikseli i margin: 0 auto. Dodają padding po bokach, żeby tekst nie dotykał krawędzi wąskiego okna. Potem zwężają okno przeglądarki i patrzą, co się dzieje: kontener kurczy się razem z oknem.
+
+**Ciekawostka do kroku dla szybszych:** przeglądarka sama dodaje elementowi body margines 8 pikseli. Stąd wąska biała ramka wokół każdej strony. Usuwa ją reguła dla body z margin: 0.
+
+**Dokąd prowadzi krok piąty:** do częstego wzorca. Tło nagłówka sięga od krawędzi do krawędzi okna, a jego treść trzyma się szerokości kontenera. Wymaga to dodatkowego pudełka w środku header. Wrócimy do tego przy menu na ćwiczeniach 5.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -555,13 +653,19 @@ Krok 5 prowadzi do częstego wzorca: tło nagłówka na całą szerokość okna,
 
 <Notes>
 
-Zabawa w duchu serwisu CSSBattle: jest obrazek, trzeba napisać CSS, który da to samo. Kto pierwszy, podnosi rękę.
+**O czym mówisz:** Zabawa na koniec. Po prawej jest obrazek: żółte koło na granatowym tle. Zadanie: napisać CSS, który da to samo. Kto pierwszy, podnosi rękę.
 
-Podpowiedzi, jeśli sala utknie: pusty div nie ma wysokości, trzeba ją podać. Koło to kwadrat z border-radius: 50%. Wyśrodkowanie to margin z auto po bokach.
+**Co widać:** Po lewej trzy wskazówki i kod startowy. W HTML jeden pusty div z klasą slonce. W CSS komentarz z kolorami (tło strony #1f3a5f, słońce #f4b942) i sama szerokość 200 pikseli. Po prawej obrazek docelowy.
 
-Rozwiązanie: body z background #1f3a5f; .slonce z width 200px, height 200px, margin 80px auto, background #f4b942, border-radius 50%.
+**Pojęcia:** Zapis między `/*` a `*/` to komentarz w CSS: notatka dla ludzi, pomijana przez przeglądarkę.
 
-Poziomy 2 i 3 są w sekcji „Zapas”.
+**Podpowiedzi, gdy sala utknie:** Pusty div nie ma wysokości, trzeba ją podać właściwością height. Koło to kwadrat z border-radius: 50%. Wyśrodkowanie w poziomie to margin z auto po bokach.
+
+**Rozwiązanie:** Reguła body: background #1f3a5f. Reguła .slonce: width 200px, height 200px, margin 80px auto, background #f4b942, border-radius 50%.
+
+**Skąd pomysł:** zabawa jest wzorowana na serwisie CSSBattle, w którym programiści ścigają się w odwzorowywaniu obrazków. Poziomy 2 i 3 są w sekcji „Zapas”.
+
+**Czas:** 5 minut.
 
 </Notes>
 
@@ -580,9 +684,15 @@ Poziomy 2 i 3 są w sekcji „Zapas”.
 
 <Notes>
 
-Punkt kontrolny: około 85. minuty.
+**O czym mówisz:** Trzeci etap projektu zaliczeniowego. Do następnych ćwiczeń strona ma mieć porządne pudełka i odstępy.
 
-Do zrobienia przed ćwiczeniami 5. Karty mogą na razie stać jedna pod drugą: ustawimy je obok siebie flexboksem.
+**Co musi mieć strona po tym etapie:** Regułę z gwiazdką i box-sizing: border-box na górze arkusza. Kontener: treść ma maksymalną szerokość i stoi na środku. Co najmniej jedną kartę z ramką albo cieniem i zaokrągleniem. Przycisk, czyli link z klasą, który reaguje na najechanie myszą. Świadomie ustawione marginesy nagłówków i sekcji. Obrazy, z których żaden nie wystaje poza swoje pudełko.
+
+**Czego jeszcze nie wymagamy:** ustawiania elementów obok siebie. Karty mogą na razie stać jedna pod drugą. Obok siebie ustawimy je na następnych zajęciach.
+
+**Termin:** przed ćwiczeniami 5.
+
+**Czas:** około 85. minuty.
 
 </Notes>
 
@@ -601,7 +711,11 @@ Do zrobienia przed ćwiczeniami 5. Karty mogą na razie stać jedna pod drugą: 
 
 <Notes>
 
-Pytanie na pożegnanie: czym różni się padding od margin? Jeśli pierwsza zapytana osoba odpowie bez wahania, zajęcia się udały.
+**O czym mówisz:** Podsumowanie w sześciu hasłach.
+
+**Co powtarzasz:** Box model: każde pudełko to treść, padding (odstęp w środku), border (ramka) i margin (odstęp na zewnątrz). box-sizing: border-box sprawia, że szerokość oznacza całe pudełko. Elementy są blokowe (div) albo liniowe (span), a display: inline-block daje coś pośredniego. Kartę robią border, border-radius, box-shadow i background. :hover to wygląd po najechaniu myszą, a transition wygładza zmianę. Kontener to max-width i margin: 0 auto.
+
+**Pytanie na pożegnanie:** czym różni się padding od margin? Padding jest w środku pudełka, między treścią a ramką, i ma kolor tła. Margin jest na zewnątrz, między pudełkiem a sąsiadami, i jest przezroczysty. Jeśli pierwsza zapytana osoba odpowie bez wahania, zajęcia się udały.
 
 </Notes>
 
@@ -615,7 +729,11 @@ Pytanie na pożegnanie: czym różni się padding od margin? Jeśli pierwsza zap
 
 <Notes>
 
-Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+**O czym mówisz:** Zapowiedź ćwiczeń 5. Dziś pudełka stały jedno pod drugim. Następnym razem nauczymy się stawiać je obok siebie: menu w jednym rzędzie, trzy karty w kolumnach, treść na środku ekranu.
+
+**Pojęcia:** Flexbox to sposób układania elementów w CSS, włączany jedną linijką. Pełna nazwa to Flexible Box Layout, czyli układ elastycznych pudełek.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
 
 </Notes>
 
@@ -625,7 +743,9 @@ Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
 
 <Notes>
 
-Razem 30 minut. Poziomy zabawy dobrze działają jako wyścig: kto pierwszy pokaże zgodny obrazek.
+**O czym mówisz:** Część dodatkowa, razem 30 minut. Dwa kolejne poziomy zabawy „Odwzoruj obrazek” i jedno zadanie do projektu.
+
+**Jak prowadzić:** poziomy zabawy dobrze działają jako wyścig. Kto pierwszy pokaże zgodny obrazek, wygrywa. Rozwiązania są w notatkach przy każdym poziomie i w repozytorium: rozwiazania/html-css/cele/.
 
 </Notes>
 
@@ -670,11 +790,19 @@ Razem 30 minut. Poziomy zabawy dobrze działają jako wyścig: kto pierwszy poka
 
 <Notes>
 
-Lekcja z tego poziomu: padding rodzica odsuwa dziecko od krawędzi, więc trzy zagnieżdżone pudełka z paddingiem dają pierścienie.
+**O czym mówisz:** Poziom drugi: czerwono-biała tarcza, czyli trzy koła jedno w drugim.
 
-Rozwiązanie: body z background #f6f3ee. Klasa a: width 100px, margin 90px auto, padding 40px, background #c8553d, border-radius 50%. Klasa b: padding 30px, background #ffffff, border-radius 50%. Klasa c: height 40px, background #c8553d, border-radius 50%.
+**Co widać:** Po lewej wskazówki i kod startowy. W HTML trzy elementy div zagnieżdżone jeden w drugim, z klasami a, b i c. W CSS komentarz z kolorami i szerokość zewnętrznego pudełka. Po prawej obrazek docelowy.
 
-Podpowiedź, gdy środek nie jest kołem: najmniejsze pudełko potrzebuje wysokości równej swojej szerokości.
+**Lekcja z tego poziomu:** padding rodzica odsuwa dziecko od krawędzi. Trzy zagnieżdżone pudełka z paddingiem dają więc pierścienie. Rozmiar robi tu padding, a nie width.
+
+**Rozwiązanie:** Reguła body: background #f6f3ee. Klasa a: width 100px, margin 90px auto, padding 40px, background #c8553d, border-radius 50%. Klasa b: padding 30px, background #ffffff, border-radius 50%. Klasa c: height 40px, background #c8553d, border-radius 50%.
+
+**Skąd te liczby:** zewnętrzne pudełko ma 100 pikseli miejsca w środku i 40 pikseli paddingu z każdej strony, czyli koło o średnicy 180. Środkowe pudełko wypełnia te 100 pikseli. Ma padding 30 z każdej strony, więc na najmniejsze zostaje 40 pikseli szerokości. Dlatego najmniejsze dostaje wysokość 40: szerokość i wysokość muszą być równe, żeby wyszło koło.
+
+**Podpowiedź, gdy środek nie jest kołem:** najmniejsze pudełko potrzebuje wysokości równej swojej szerokości.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -719,9 +847,17 @@ body {
 
 <Notes>
 
-Rozwiązanie: body z background #e9eef5. Klasa bilet: width 300px, margin 50px auto, padding 32px, background #ffffff, border-top 16px solid #1f6f5c, border-radius 16px, box-shadow 0 10px 30px rgb(0 0 0 / 0.15), text-align center. Klasa kod: display inline-block, padding 8px 20px, border 2px dashed #1f6f5c, border-radius 99px.
+**O czym mówisz:** Poziom trzeci: bilet z kodem rabatowym. Łączy wszystko, czego uczyliśmy się dziś.
 
-Dwie pułapki: pasek to ramka tylko z jednej strony (border-top), a span jest liniowy, więc bez display: inline-block padding w pionie nachodzi na tekst.
+**Co widać:** Po lewej wskazówki i kod startowy. W HTML div z klasą bilet, a w nim nagłówek „BREW”, akapit „Kawa gratis” i span z klasą kod. W CSS komentarz z kolorami i krój bezszeryfowy. Po prawej cel: biała karta z cieniem, zielonym paskiem u góry i kodem w ramce z kresek.
+
+**Rozwiązanie:** Reguła body: background #e9eef5. Klasa bilet: width 300px, margin 50px auto, padding 32px, background #ffffff, border-top 16px solid #1f6f5c, border-radius 16px, box-shadow 0 10px 30px rgb(0 0 0 / 0.15), text-align center. Klasa kod: display inline-block, padding 8px 20px, border 2px dashed #1f6f5c, border-radius 99px.
+
+**Dwie pułapki:** Zielony pasek to ramka tylko z jednej strony, czyli border-top. span jest elementem liniowym, więc bez display: inline-block jego padding w pionie nachodzi na tekst.
+
+**Pojęcia:** dashed to styl ramki z kresek. border-top to ramka tylko u góry.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -739,8 +875,14 @@ Dwie pułapki: pasek to ramka tylko z jednej strony (border-top), a span jest li
 
 <Notes>
 
-Zdjęcie, które nie jest kwadratem, po nadaniu równej szerokości i wysokości się zniekształci. Rozwiązanie: object-fit: cover. Przycina obraz zamiast go rozciągać.
+**O czym mówisz:** Zadanie dodatkowe do projektu: karta profilowa, czyli wizytówka z okrągłym zdjęciem.
 
-Odstęp między ramką a zdjęciem to padding na elemencie img.
+**Co robią studenci:** Budują kartę z obrazu, nagłówka h3, akapitu i linku z klasą przycisk. Zdjęciu ustawiają szerokość i wysokość po 120 pikseli oraz border-radius: 50%, co daje koło. Zawartość karty środkują przez text-align: center. Kartę wstawiają na podstronę „O mnie” albo „Kontakt”.
+
+**Pułapki:** Zdjęcie, które nie jest kwadratem, po nadaniu równej szerokości i wysokości się zniekształci. Rozwiązanie to `object-fit: cover`: obraz zostaje przycięty do kwadratu zamiast rozciągnięty.
+
+**Krok dla szybszych:** ramka wokół zdjęcia to border na elemencie img. Odstęp między ramką a zdjęciem to padding na tym samym elemencie.
+
+**Czas:** 10 minut.
 
 </Notes>

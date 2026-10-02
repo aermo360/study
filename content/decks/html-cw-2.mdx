@@ -15,13 +15,13 @@ description: "Ćwiczenia 2 — atrybuty, linki i ścieżki, obrazy i tekst alter
 
 <Notes>
 
-Budżet 90 minut: start 5 · linki 20 · obrazy 15 · tabele 15 · struktura strony 25 · zamknięcie 10. Zadania z zegarem: 55 minut.
+**O czym mówisz:** Drugie ćwiczenia. Na pierwszych powstała jedna strona „O mnie”. Dziś robimy z niej mały serwis: trzy podstrony połączone linkami, ze zdjęciami, tabelą i wspólnym menu. Dalej bez CSS, czyli bez wyglądu.
 
-To zajęcia z największą liczbą zadań. Bloki teorii mają po 5 minut: pokaż przykład, powiedz jedno zdanie, puść zadanie.
+**Pojęcia:** Link to klikalne przejście na inną stronę. Obraz to zdjęcie albo grafika wstawiona na stronę. Tabela to dane ułożone w wiersze i kolumny. Struktura strony to podział na nagłówek, menu, główną treść i stopkę.
 
-Po slajdzie końcowym jest sekcja „Zapas” z dwoma zadaniami (25 minut).
+**Czas:** 90 minut. Start 5 · linki 20 · obrazy 15 · tabele 15 · struktura strony 25 · zamknięcie 10. Zadania z zegarem zajmują 55 minut, to zajęcia z największą liczbą zadań. Bloki teorii mają po 5 minut: pokaż przykład, wyjaśnij, puść zadanie. Po slajdzie końcowym jest „Zapas” z dwoma zadaniami na 25 minut.
 
-Jeśli na ćwiczeniach 1 nie skończyliście strony „O mnie”: zacznij od 10 minut na jej dokończenie i pomiń sekcję o tabelach. Tabela wróci jako zadanie domowe.
+Jeśli na ćwiczeniach 1 nie skończyliście strony „O mnie”: zacznij od 10 minut na jej dokończenie i pomiń sekcję o tabelach. Tabelę można zadać do domu.
 
 </Notes>
 
@@ -38,7 +38,9 @@ Jeśli na ćwiczeniach 1 nie skończyliście strony „O mnie”: zacznij od 10 
 
 <Notes>
 
-Cel na dziś: z jednej strony „O mnie” robimy mały serwis z trzech podstron, połączonych wspólnym menu. To pierwszy kamień milowy projektu zaliczeniowego.
+**O czym mówisz:** Cztery tematy na dziś, każdy kończy się zadaniem. Cel: z jednej strony robimy serwis z trzech podstron ze wspólnym menu. To zarazem pierwszy etap projektu zaliczeniowego.
+
+**Co znaczą punkty:** Linki: jak z jednej strony przejść na drugą. Przy okazji poznamy atrybuty, czyli dodatkowe informacje wpisywane w znacznik, oraz ścieżki, czyli sposób wskazania, gdzie leży plik. Obrazy: znacznik `img` i tekst alternatywny, czyli opis obrazu dla tych, którzy go nie widzą. Tabele: dane w wierszach i kolumnach, np. plan zajęć. Struktura strony: znaczniki, które dzielą stronę na nagłówek, menu, treść i stopkę.
 
 </Notes>
 
@@ -56,11 +58,13 @@ Cel na dziś: z jednej strony „O mnie” robimy mały serwis z trzech podstron
 
 <Notes>
 
-Trzy minuty, odpowiedzi z sali, bez ocen.
+**O czym mówisz:** Trzy minuty powtórki. Czytasz pytanie, odpowiada sala, bez ocen.
 
-Odpowiedzi: 1. Serwer wysyła, przeglądarka składa. 2. index.html. 3. Ukośnikiem przed nazwą. 4. head: informacje o stronie (tytuł, kodowanie), body: wszystko, co widać. 5. ol, bo kolejność ma znaczenie.
+**Odpowiedzi:** Pierwsze: serwer wysyła pliki, przeglądarka je składa w stronę. Drugie: index.html. Trzecie: znacznik zamykający ma ukośnik przed nazwą, np. `</p>`. Czwarte: do head trafiają informacje o stronie, których nie widać (tytuł na karcie, kodowanie znaków), do body wszystko, co widać na stronie. Piąte: ol, czyli lista numerowana, bo w przepisie kolejność kroków ma znaczenie.
 
-Jeśli sala milczy przy pytaniu 4, wróć na chwilę do szkieletu dokumentu: to fundament na dziś.
+**Przypomnienie pojęć:** Serwer to komputer w internecie, na którym leżą pliki strony. ul to lista punktowana, ol to lista numerowana.
+
+**Jeśli sala milczy przy pytaniu czwartym:** wróć na chwilę do szkieletu dokumentu z ćwiczeń 1. Bez niego dzisiejsze zadania się nie udadzą.
 
 </Notes>
 
@@ -70,7 +74,11 @@ Jeśli sala milczy przy pytaniu 4, wróć na chwilę do szkieletu dokumentu: to 
 
 <Notes>
 
-Punkt kontrolny: około 5. minuty. Sekcja ma 20 minut, w tym 10 minut zadania.
+**O czym mówisz:** Pierwsza część. Link to najważniejszy wynalazek sieci WWW: dzięki linkom pojedyncze dokumenty tworzą sieć, po której da się chodzić. Żeby napisać link, trzeba poznać dwie nowe rzeczy: atrybut i ścieżkę do pliku.
+
+**Co będzie w tej części:** budowa linku rozłożona na części, dwa rodzaje linków (do własnej podstrony i do cudzej strony), zasady podawania ścieżek, a potem zadanie: druga podstrona.
+
+**Czas:** około 5. minuty. Ta część trwa 20 minut, w tym 10 minut zadania.
 
 </Notes>
 
@@ -90,11 +98,15 @@ Punkt kontrolny: około 5. minuty. Sekcja ma 20 minut, w tym 10 minut zadania.
 
 <Notes>
 
-Atrybuty już widzieliście: lang="pl" w znaczniku html i charset="utf-8" w meta. Zasada jest zawsze ta sama: nazwa, znak równości, wartość w cudzysłowie.
+**O czym mówisz:** Dotąd znaczniki miały tylko nazwę. Link potrzebuje czegoś więcej: musi wiedzieć, dokąd prowadzi. Tę informację zapisuje się w atrybucie.
 
-a to skrót od anchor, czyli kotwica. Sam znacznik a bez href nic nie robi.
+**Co widać:** Jeden link rozłożony na części. `<a` to początek znacznika otwierającego. `href` to nazwa atrybutu. Znak równości łączy nazwę z wartością. `"hobby.html"` to wartość atrybutu, zawsze w cudzysłowie: tu jest nią nazwa pliku, do którego prowadzi link. Znak `>` kończy znacznik otwierający. „Moje hobby” to treść linku, czyli tekst, który widzi i klika użytkownik. `</a>` zamyka element.
 
-Najczęstszy błąd: brak jednego cudzysłowu. Wtedy przeglądarka uznaje za wartość atrybutu wszystko aż do następnego cudzysłowu i znika pół strony. W edytorze widać to po kolorach.
+**Pojęcia:** Atrybut to dodatkowa informacja wpisana w znacznik otwierający, w postaci nazwa="wartość". a to skrót od anchor, czyli kotwica: tak nazywa się znacznik linku. href to skrót od hypertext reference, czyli „odnośnik hipertekstowy”: adres, pod który przeglądarka przejdzie po kliknięciu.
+
+**Powiedz, że atrybuty już były:** lang="pl" w znaczniku html i charset="utf-8" w znaczniku meta ze szkieletu dokumentu. Zasada jest zawsze ta sama: nazwa, znak równości, wartość w cudzysłowie.
+
+**Pułapki:** Brak jednego cudzysłowu. Przeglądarka uznaje wtedy za wartość wszystko aż do następnego cudzysłowu i znika pół strony. W edytorze widać to po kolorach: duży fragment kodu ma kolor napisu. Druga: znacznik a bez href nie jest linkiem, wygląda jak zwykły tekst.
 
 </Notes>
 
@@ -114,13 +126,15 @@ Najczęstszy błąd: brak jednego cudzysłowu. Wtedy przeglądarka uznaje za war
 
 <Notes>
 
-Pierwszy link prowadzi do pliku w tym samym folderze. Drugi do innej strony w internecie, dlatego ma pełny adres z https.
+**O czym mówisz:** Dwa rodzaje linków. Pierwszy prowadzi do innego pliku w tym samym serwisie. Drugi prowadzi do cudzej strony w internecie.
 
-MDN (developer.mozilla.org) to najlepsza darmowa dokumentacja HTML i CSS. Warto ją pokazać: każdy znacznik ma tam opis i przykłady, część po polsku.
+**Co widać:** Kod na górze, wynik pod spodem. W pierwszym akapicie link „moje hobby” ma w href samą nazwę pliku: hobby.html. Przeglądarka szuka tego pliku w tym samym folderze. W drugim akapicie link „MDN” ma w href pełny adres zaczynający się od https, bo prowadzi do innego serwisu. W wyniku linki są niebieskie i podkreślone: tak przeglądarka domyślnie pokazuje każdy link.
 
-Tekst linku ma mówić, dokąd prowadzi. „Moje hobby” jest dobre, „kliknij tutaj” złe: czytnik ekranu czyta listę linków bez otaczającego tekstu, a Google ocenia stronę docelową po tekście linku.
+**Pojęcia:** MDN (Mozilla Developer Network, dziś MDN Web Docs) to darmowa dokumentacja HTML i CSS prowadzona przez fundację Mozilla, pod adresem developer.mozilla.org. Każdy znacznik ma tam opis i przykłady, część po polsku. https to sposób, w jaki przeglądarka łączy się z serwerem. Więcej o nim na wykładzie 1.
 
-W piaskownicy link do własnej podstrony działa. Link do zewnętrznej strony może pokazać pustą ramkę, bo wiele serwisów nie pozwala się osadzać. We własnym pliku w przeglądarce zadziała normalnie.
+**Zasada dobrego linku:** tekst linku mówi, dokąd prowadzi. „Moje hobby” jest dobre, „kliknij tutaj” złe. Powody są dwa. Osoby niewidome często słuchają samej listy linków na stronie, bez tekstu dookoła. Google ocenia stronę docelową między innymi po tekście linków, które do niej prowadzą.
+
+**Pułapki:** W piaskownicy link do zewnętrznej strony może pokazać pustą ramkę, bo wiele serwisów nie pozwala wyświetlać się w cudzym okienku. We własnym pliku otwartym w przeglądarce działa normalnie.
 
 </Notes>
 
@@ -157,11 +171,15 @@ moja-strona/
 
 <Notes>
 
-Analogia: ścieżka względna to „drugie drzwi po lewej”, adres bezwzględny to „ul. Długa 5, Wrocław”. Wewnątrz własnej strony zawsze używamy względnych.
+**O czym mówisz:** Skąd przeglądarka wie, gdzie leży plik, do którego prowadzi link albo który jest obrazkiem. Odpowiedź: ze ścieżki, czyli z opisu drogi do pliku.
 
-Klasyczny błąd z Windows: ścieżka typu C:\Users\Ola\Pulpit\moja-strona\hobby.html skopiowana z Eksploratora. Działa tylko na tym jednym komputerze. Po przeniesieniu strony wszystkie linki przestają działać.
+**Co widać:** Po lewej folder projektu jako drzewko: dwa pliki HTML i folder img ze zdjęciem. Po prawej cztery sposoby zapisu adresu. `hobby.html`: plik leży obok, w tym samym folderze. `img/gory.jpg`: najpierw wejdź do folderu img, tam weź plik gory.jpg. Ukośnik oddziela folder od pliku. `../index.html`: dwie kropki znaczą „wyjdź folder wyżej”. Przydaje się, gdy strona leży w podfolderze. Adres zaczynający się od https to inna strona w internecie.
 
-Drugi błąd: wielkość liter. Plik Hobby.html i link hobby.html zadziałają w Windows, a po publikacji na serwerze już nie. Stąd zasada małych liter.
+**Pojęcia:** Ścieżka względna to droga liczona od pliku, w którym piszemy link. Adres bezwzględny to pełny adres z https i nazwą domeny. Domena to nazwa serwisu, np. uczelnia.pl.
+
+**Porównanie:** ścieżka względna to „drugie drzwi po lewej”: działa, dopóki wiesz, gdzie stoisz. Adres bezwzględny to „ul. Długa 5, Wrocław”: działa z każdego miejsca. Wewnątrz własnej strony zawsze używamy względnych, bo wtedy cały folder można przenieść na inny komputer albo na serwer i wszystko dalej działa.
+
+**Pułapki:** Ścieżka skopiowana z Eksploratora Windows, np. C:\Users\Ola\Pulpit\moja-strona\hobby.html. Działa tylko na tym jednym komputerze. Druga: wielkość liter. Plik Hobby.html i link do hobby.html zadziałają w Windows, a po publikacji na serwerze już nie. Stąd zasada małych liter w nazwach plików.
 
 </Notes>
 
@@ -179,11 +197,17 @@ Drugi błąd: wielkość liter. Plik Hobby.html i link hobby.html zadziałają w
 
 <Notes>
 
-Szkielet w VS Code: wykrzyknik i Tab. Kto miał zadanie „Przepis” z zapasu ćwiczeń 1, może podlinkować też przepis.html.
+**O czym mówisz:** Zadanie: każdy tworzy drugą stronę i łączy ją z pierwszą w obie strony.
 
-Najczęstsze problemy: plik zapisany w innym folderze niż index.html, literówka w nazwie pliku, brak rozszerzenia .html w href.
+**Co robią studenci:** W folderze projektu tworzą plik hobby.html. Wpisują szkielet dokumentu (w VS Code: wykrzyknik i klawisz Tab). Dodają nagłówek h1 i dwa akapity. W index.html dopisują link do hobby.html, a w hobby.html link powrotny do index.html. Sprawdzają, klikając w przeglądarce w obie strony.
 
-Jak sprawdzić: kliknąć link. Jeśli przeglądarka pokazuje błąd „nie znaleziono pliku”, porównaj nazwę w href z nazwą pliku litera po literze.
+**Krok dla szybszych:** `target="_blank"` to atrybut linku, który otwiera stronę w nowej karcie przeglądarki. Używa się go oszczędnie, zwykle przy linkach do cudzych stron.
+
+**Pułapki:** Plik hobby.html zapisany w innym folderze niż index.html. Literówka w nazwie pliku. Brak rozszerzenia .html w href. Jak sprawdzić: kliknąć link. Jeśli przeglądarka pokazuje „nie znaleziono pliku”, trzeba porównać nazwę w href z prawdziwą nazwą pliku litera po literze.
+
+Kto zrobił zadanie „Przepis” z zapasu ćwiczeń 1, może podlinkować także przepis.html.
+
+**Czas:** 10 minut. Wzorcowe rozwiązanie: rozwiazania/html-css/cw-2.md.
 
 </Notes>
 
@@ -193,7 +217,11 @@ Jak sprawdzić: kliknąć link. Jeśli przeglądarka pokazuje błąd „nie znal
 
 <Notes>
 
-Punkt kontrolny: około 25. minuty. Sekcja ma 15 minut, w tym 10 minut zadania. Slajd o formatach można pominąć, gdy brakuje czasu: wróci na wykładzie 2.
+**O czym mówisz:** Druga część. Strona bez zdjęć jest nudna. Obraz wstawia się jednym znacznikiem, ale trzeba pamiętać o dwóch rzeczach: o poprawnej ścieżce do pliku i o opisie obrazu dla tych, którzy go nie zobaczą.
+
+**Co będzie w tej części:** znacznik obrazu, po co jest opis alt, jakie są formaty plików graficznych, skąd legalnie brać zdjęcia, a potem zadanie: galeria.
+
+**Czas:** około 25. minuty. Ta część trwa 15 minut, w tym 10 minut zadania. Slajd o formatach można pominąć, gdy brakuje czasu: temat wróci na wykładzie 2.
 
 </Notes>
 
@@ -217,13 +245,17 @@ Punkt kontrolny: około 25. minuty. Sekcja ma 15 minut, w tym 10 minut zadania. 
 
 <Notes>
 
-img nie ma znacznika zamykającego, bo nie ma treści. Wszystko mówią atrybuty: src (source) to ścieżka do pliku, alt to tekst alternatywny, width to szerokość w pikselach.
+**O czym mówisz:** Obrazu nie wkleja się do strony tak jak do Worda. Plik HTML zawiera tylko adres pliku z obrazem. Przeglądarka pobiera ten plik osobno i wstawia go w miejscu znacznika.
 
-Ważne: obraz nie jest „wklejony” do strony jak w Wordzie. Plik HTML zawiera tylko adres. Jeśli plik obrazu zniknie albo ścieżka jest zła, na stronie zostanie ikona zepsutego obrazka i tekst z alt.
+**Co widać:** Po lewej kod, po prawej wynik: nagłówek, zdjęcie gór i akapit. Znacznik `<img>` ma trzy atrybuty. `src="img/gory.jpg"` to ścieżka do pliku: folder img, plik gory.jpg. `alt="Szczyty gór o wschodzie słońca"` to opis tego, co widać na obrazie. `width="400"` to szerokość w pikselach.
 
-Pokaż to w piaskownicy: zmień gory.jpg na gory2.jpg. Pojawi się tekst alternatywny.
+**Pojęcia:** img to skrót od image, obraz. src to skrót od source, źródło. alt to skrót od alternative, tekst alternatywny, czyli zastępczy. width to szerokość. Piksel to najmniejszy punkt ekranu, podstawowa jednostka miary na stronach.
 
-Podajemy samą szerokość: wysokość przeglądarka dobierze sama z zachowaniem proporcji.
+**Znacznik img nie ma zamknięcia, bo nie ma treści:** wszystko mówią atrybuty. Podajemy samą szerokość, a wysokość przeglądarka dobierze sama z zachowaniem proporcji. Podanie obu łatwo kończy się rozciągniętym zdjęciem.
+
+**Pokaż na żywo:** w piaskownicy zmień gory.jpg na gory2.jpg. Takiego pliku nie ma, więc zamiast zdjęcia pojawi się ikona zepsutego obrazka i tekst z alt. To najlepsze wyjaśnienie, po co jest alt i co się dzieje przy złej ścieżce.
+
+**Pułapki:** Literówka `scr` zamiast `src`. Bardzo częsta i trudna do zauważenia.
 
 </Notes>
 
@@ -255,11 +287,15 @@ Podajemy samą szerokość: wysokość przeglądarka dobierze sama z zachowaniem
 
 <Notes>
 
-Dobry test: przeczytaj alt komuś przez telefon. Jeśli wie, co jest na obrazie, opis jest dobry.
+**O czym mówisz:** Atrybut alt to opis obrazu słowami. Jest obowiązkowy i ma trzech odbiorców.
 
-Brak alt to najczęstszy błąd dostępności w internecie. W projekcie zaliczeniowym każdy obraz musi go mieć, a walidator zgłasza jego brak jako błąd.
+**Co widać:** Po lewej, kto korzysta z alt. Osoby niewidome: używają czytnika ekranu, który czyta im ten opis na głos. Wyszukiwarki: Google nie „ogląda” zdjęć tak jak człowiek, tylko czyta opis. Każdy użytkownik, gdy obraz się nie wczyta, np. przy słabym internecie. Po prawej zasady pisania: opisać, co widać, krótko, w jednym zdaniu, bez wstępów typu „zdjęcie przedstawia”. Obraz, który jest tylko ozdobą i nie niesie treści, dostaje pusty alt, zapisany jako `alt=""`. Czytnik ekranu wtedy go pomija.
 
-Więcej o dostępności będzie na wykładzie 2.
+**Pojęcia:** Czytnik ekranu to program, który czyta na głos to, co jest na ekranie. Korzystają z niego osoby niewidome i słabowidzące. Jest wbudowany w każdy telefon i komputer (VoiceOver u Apple, TalkBack w Androidzie, Narrator w Windows). Dostępność to projektowanie stron tak, żeby mogły z nich korzystać także osoby z niepełnosprawnościami.
+
+**Test dobrego opisu:** przeczytaj alt komuś przez telefon. Jeśli rozmówca wie, co jest na obrazie, opis jest dobry.
+
+**Powiedz o projekcie:** brak alt to najczęstszy błąd dostępności w internecie. W projekcie zaliczeniowym każdy obraz musi mieć alt. Walidator, który poznamy dziś pod koniec, zgłasza brak alt jako błąd.
 
 </Notes>
 
@@ -278,11 +314,17 @@ Więcej o dostępności będzie na wykładzie 2.
 
 <Notes>
 
-Slajd do pominięcia, gdy brakuje czasu.
+**O czym mówisz:** Obrazy zapisuje się w kilku formatach. Format poznasz po rozszerzeniu pliku. Każdy nadaje się do czegoś innego.
 
-Dlaczego waga ma znaczenie: strona z dziesięcioma zdjęciami po 5 MB ładuje się na telefonie kilkanaście sekund i zjada pakiet danych.
+**Co widać:** Tabela z czterema formatami. JPG, czytane „dżejpeg”: do zdjęć. Daje małe pliki kosztem niewielkiej utraty jakości, nie ma przezroczystego tła. PNG: do zrzutów ekranu i grafik z przezroczystym tłem. Zachowuje każdy piksel, więc zdjęcie w PNG waży kilka razy więcej niż w JPG. WebP: nowszy format od Google, lżejszy od obu poprzednich, działa we wszystkich współczesnych przeglądarkach. SVG: do logo, ikon i rysunków. Nie zapisuje punktów, tylko opis kształtów, dlatego jest ostry w każdym powiększeniu.
 
-Jak zmniejszyć bez instalowania czegokolwiek: squoosh.app w przeglądarce albo zmiana rozmiaru w Podglądzie (Mac) lub Paint (Windows). Szerokość 1200–1600 pikseli wystarcza na większość zastosowań.
+**Pojęcia:** JPG to skrót od Joint Photographic Experts Group, nazwy zespołu, który stworzył format. PNG to Portable Network Graphics. SVG to Scalable Vector Graphics, skalowalna grafika wektorowa. Megabajt (MB) i kilobajt (kB) to miary wielkości pliku: 1 MB to 1000 kB.
+
+**Dlaczego waga pliku ma znaczenie:** strona z dziesięcioma zdjęciami po 5 MB ładuje się na telefonie kilkanaście sekund i zużywa pakiet danych odwiedzającego. Na stronę wystarczy zdjęcie o szerokości 1200 do 1600 pikseli i wadze 100 do 300 kB.
+
+Jak zmniejszyć zdjęcie bez instalowania czegokolwiek: strona squoosh.app w przeglądarce, Podgląd na Macu albo Paint w Windows.
+
+**Czas:** slajd do pominięcia, gdy brakuje czasu.
 
 </Notes>
 
@@ -306,11 +348,15 @@ Jak zmniejszyć bez instalowania czegokolwiek: squoosh.app w przeglądarce albo 
 
 <Notes>
 
-Jedno zdanie o prawie: obraz znaleziony w wyszukiwarce nie jest darmowy. Ma autora i licencję. W projekcie zaliczeniowym używamy własnych zdjęć albo banków z jasną licencją.
+**O czym mówisz:** Skąd brać zdjęcia na stronę, żeby nie łamać prawa.
 
-Warunki licencji banków zdjęć warto sprawdzić na ich stronach przed zajęciami: zmieniają się.
+**Co widać:** Trzy źródła. Własne zdjęcia: najlepsze, bo ma się do nich pełne prawa i są niepowtarzalne. Unsplash i Pexels: banki zdjęć, czyli serwisy, w których fotografowie udostępniają zdjęcia do darmowego użytku, także w projektach komercyjnych. Pod spodem przycisk do pobrania paczki zdjecia.zip z trzema gotowymi ilustracjami (góry, morze, kawa).
 
-Paczka zdjecia.zip zawiera trzy rysunki (góry, morze, kawa) dla osób, które nie chcą szukać. Trzeba ją rozpakować do folderu img w projekcie.
+**Pojęcia:** Licencja to zgoda autora na korzystanie z jego dzieła na określonych warunkach. Plik zip to spakowane archiwum: trzeba je rozpakować, zwykle prawym przyciskiem i „Wyodrębnij wszystkie”, a pliki przenieść do folderu img w projekcie.
+
+**Jedno zdanie o prawie:** zdjęcie znalezione w wyszukiwarce nie jest darmowe. Ma autora i licencję. W projekcie zaliczeniowym używamy własnych zdjęć albo banków z jasną licencją.
+
+**Przed zajęciami:** warunki licencji Unsplash i Pexels sprawdź na ich stronach, bo się zmieniają.
 
 </Notes>
 
@@ -328,11 +374,19 @@ Paczka zdjecia.zip zawiera trzy rysunki (góry, morze, kawa) dla osób, które n
 
 <Notes>
 
-Najczęstsze problemy: zdjęcie leży na pulpicie zamiast w folderze img, nazwa ze spacją lub polskimi znakami (IMG 2034 kopia.JPG), rozszerzenie wielkimi literami.
+**O czym mówisz:** Zadanie: dwa zdjęcia na stronie hobby, każde z opisem.
 
-W piaskownicy nie da się dodać własnych plików. Tam działają obrazy przykładowe: img/gory.jpg, img/morze.jpg, img/kawa.jpg.
+**Co robią studenci:** Tworzą w folderze projektu folder img. Wrzucają do niego dwa zdjęcia, własne albo z paczki zdjecia.zip. Na stronie hobby.html wstawiają je znacznikiem img z trzema atrybutami: src, alt i width. Potem celowo psują jedną ścieżkę, patrzą, co pokaże przeglądarka, i naprawiają.
 
-Krok 4 jest ważny: kto raz zobaczył zepsuty obrazek i sam go naprawił, następnym razem rozpozna problem w pięć sekund.
+**Po co krok czwarty:** kto raz zobaczył ikonę zepsutego obrazka i sam ją naprawił, następnym razem rozpozna problem w pięć sekund.
+
+**Krok dla szybszych:** obraz, który jest linkiem. Znacznik img wstawia się w środek znacznika a, w miejsce tekstu linku. Kliknięcie w zdjęcie przenosi wtedy na inną stronę.
+
+**Pułapki:** Zdjęcie leży na pulpicie zamiast w folderze img. Nazwa pliku ze spacją lub polskimi znakami, np. „IMG 2034 kopia.JPG”. Rozszerzenie wielkimi literami: .JPG i .jpg to na serwerze dwie różne nazwy.
+
+W piaskownicy nie da się dodać własnych plików. Działają tam trzy obrazy przykładowe: img/gory.jpg, img/morze.jpg i img/kawa.jpg.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -342,7 +396,11 @@ Krok 4 jest ważny: kto raz zobaczył zepsuty obrazek i sam go naprawił, nastę
 
 <Notes>
 
-Punkt kontrolny: około 40. minuty. Sekcja ma 15 minut, w tym 10 minut zadania. To sekcja do pominięcia w pierwszej kolejności, gdy grupa ma opóźnienie większe niż 10 minut.
+**O czym mówisz:** Trzecia część. Niektóre treści mają z natury wiersze i kolumny: plan zajęć, cennik, wyniki. Do nich służy tabela.
+
+**Co będzie w tej części:** jak zapisać tabelę, do czego tabel używać, a do czego nie, i zadanie: plan zajęć jako trzecia podstrona.
+
+**Czas:** około 40. minuty. Ta część trwa 15 minut, w tym 10 minut zadania. Jeśli grupa ma ponad 10 minut opóźnienia, tę część pomiń jako pierwszą.
 
 </Notes>
 
@@ -373,11 +431,15 @@ Punkt kontrolny: około 40. minuty. Sekcja ma 15 minut, w tym 10 minut zadania. 
 
 <Notes>
 
-Trzy znaczniki: tr (table row) to wiersz, th (table header) to komórka nagłówka, td (table data) to zwykła komórka. Tabelę piszemy wierszami, od góry do dołu. Kolumny powstają same z kolejnych komórek.
+**O czym mówisz:** Tabelę w HTML pisze się wierszami, od góry do dołu. W każdym wierszu wpisuje się kolejne komórki. Kolumny powstają same.
 
-Tabela bez CSS nie ma linii. To normalne: linie, odstępy i kolory dodamy arkuszem stylów. Na razie widać strukturę po pogrubionych nagłówkach.
+**Co widać:** Po lewej kod, po prawej tabela z dwiema kolumnami i trzema wierszami. `<table>` obejmuje całą tabelę. `<tr>` to jeden wiersz. W pierwszym wierszu są dwie komórki `<th>`: „Dzień” i „Zajęcia”. To nagłówki kolumn, przeglądarka pokazuje je pogrubione. W drugim i trzecim wierszu są zwykłe komórki `<td>` z danymi.
 
-Każdy wiersz powinien mieć tyle samo komórek. Jeśli w jednym brakuje, tabela się „rozjeżdża”.
+**Pojęcia:** table to tabela. tr to skrót od table row, wiersz tabeli. th to table header, komórka nagłówkowa. td to table data, komórka z danymi.
+
+**Dlaczego tabela nie ma linii:** bez CSS tabela nie ma kresek ani odstępów. To normalne. Linie i kolory dodamy arkuszem stylów. Na razie strukturę widać po pogrubionych nagłówkach.
+
+**Pułapki:** Każdy wiersz powinien mieć tyle samo komórek. Gdy w jednym brakuje komórki, kolumny się przesuwają. Druga: komórki td wpisane bezpośrednio w table, bez tr.
 
 </Notes>
 
@@ -406,9 +468,13 @@ Każdy wiersz powinien mieć tyle samo komórek. Jeśli w jednym brakuje, tabela
 
 <Notes>
 
-Dwadzieścia lat temu całe strony układano w tabelach, bo CSS tego nie potrafił. Dziś to błąd: taka strona nie działa na telefonie i jest nieczytelna dla czytnika ekranu.
+**O czym mówisz:** Tabela służy do danych. Nie służy do ustawiania elementów strony obok siebie.
 
-Prosty test: czy te dane wpisałbyś do Excela? Jeśli tak, to tabela.
+**Co widać:** Po lewej przykłady, gdzie tabela pasuje: plan zajęć, cennik, wyniki, porównania, rozkład jazdy. Wspólna cecha: dane mają jednocześnie wiersze i kolumny. Po prawej przykłady, gdzie nie pasuje: układ strony w kolumnach, menu, galeria zdjęć. To zadania dla CSS, którymi zajmiemy się na ćwiczeniach 5.
+
+**Skąd ta zasada:** dwadzieścia lat temu całe strony układano w tabelach, bo CSS tego nie potrafił. Dziś to błąd z dwóch powodów. Strona zbudowana na tabeli nie dopasowuje się do wąskiego ekranu telefonu. Czytnik ekranu czyta tabelę komórka po komórce i zapowiada „wiersz pierwszy, kolumna druga”, co przy układzie strony jest bez sensu.
+
+**Prosty test dla studentów:** czy te dane wpisałbyś do Excela? Jeśli tak, to tabela.
 
 </Notes>
 
@@ -426,9 +492,17 @@ Prosty test: czy te dane wpisałbyś do Excela? Jeśli tak, to tabela.
 
 <Notes>
 
+**O czym mówisz:** Zadanie: trzecia podstrona z tabelą.
+
+**Co robią studenci:** Tworzą plik plan.html ze szkieletem dokumentu i nagłówkiem h1. Dodają tabelę z trzema kolumnami: dzień, godzina, zajęcia. Pierwszy wiersz to nagłówki w komórkach th, kolejne co najmniej trzy wiersze to dane w komórkach td. Na stronie głównej dodają link do plan.html.
+
 Zamiast planu zajęć może być cokolwiek tabelarycznego: cennik, ranking filmów, wyniki meczów. Ważne, żeby były wiersze i kolumny.
 
-Typowy błąd: td wpisane bezpośrednio w table, bez tr. Przeglądarka to naprawi po swojemu, walidator zgłosi błąd.
+**Krok dla szybszych:** `caption` to znacznik podpisu tabeli, wpisywany zaraz po `<table>`. `colspan` to atrybut komórki, który rozciąga ją na kilka kolumn, np. colspan="2" łączy dwie kolumny w jedną komórkę. Studenci mają to sami znaleźć na MDN: to ćwiczenie z czytania dokumentacji.
+
+**Pułapki:** td wpisane bezpośrednio w table, bez tr. Przeglądarka naprawi to po swojemu, a walidator zgłosi błąd. Różna liczba komórek w wierszach.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -438,7 +512,11 @@ Typowy błąd: td wpisane bezpośrednio w table, bez tr. Przeglądarka to napraw
 
 <Notes>
 
-Punkt kontrolny: około 55. minuty. Sekcja ma 25 minut, w tym dwa zadania: 15 i 10 minut. Slajd o komentarzach wystarczy pokazać przez 30 sekund.
+**O czym mówisz:** Czwarta część. Każda strona w internecie ma podobne części: na górze nagłówek z nazwą i menu, w środku główną treść, na dole stopkę. HTML ma dla tych części osobne znaczniki.
+
+**Co będzie w tej części:** znaczniki header, nav, main i footer, różnica między nimi a zwykłym pudełkiem div, zadanie: wspólne menu i stopka na wszystkich podstronach, potem komentarze w kodzie, narzędzie do sprawdzania błędów i zadanie: zepsuta strona.
+
+**Czas:** około 55. minuty. Ta część trwa 25 minut, w tym dwa zadania: 15 i 10 minut. Slajd o komentarzach wystarczy pokazać przez pół minuty.
 
 </Notes>
 
@@ -469,13 +547,17 @@ Punkt kontrolny: około 55. minuty. Sekcja ma 25 minut, w tym dwa zadania: 15 i 
 
 <Notes>
 
-Te znaczniki niczego nie zmieniają w wyglądzie. Strona wygląda tak samo jak bez nich. Zmienia się to, co wiedzą o niej programy: przeglądarka, Google, czytnik ekranu.
+**O czym mówisz:** Cztery znaczniki, które dzielą stronę na części i mówią, czym każda część jest. Wyglądu nie zmieniają wcale.
 
-header to nagłówek strony (logo, tytuł, menu). nav to nawigacja. main to główna treść, jedno na stronę. footer to stopka.
+**Co widać:** Po lewej kod, po prawej wynik. `<header>` to nagłówek strony: zawiera tytuł h1 i menu. `<nav>` to nawigacja, czyli menu: dwa linki, Start i Hobby. `<main>` to główna treść strony: nagłówek „O mnie” i akapit. `<footer>` to stopka: podpis z rokiem. W wyniku po prawej nie widać żadnych ramek ani pudełek: strona wygląda tak samo, jakby tych znaczników nie było.
 
-Pokaż pudełka na żywo: otwórz podgląd w piaskownicy, kliknij Zbadaj i najeżdżaj myszą na header, nav, main i footer w kodzie. Przeglądarka podświetla każde pudełko na stronie.
+**Pojęcia:** header to nagłówek strony. nav to skrót od navigation, nawigacja. main to główna treść, może być tylko jedna na stronie. footer to stopka.
 
-Uwaga na nazwy: head to metryczka dokumentu, header to widoczny nagłówek strony. Studenci regularnie je mylą.
+**Po co to, skoro nic nie widać:** zmienia się to, co o stronie wiedzą programy. Czytnik ekranu ma skróty „przejdź do nawigacji” i „przejdź do głównej treści”, które działają tylko wtedy, gdy te znaczniki są. Wyszukiwarka wie, że tekst w main jest ważniejszy niż w stopce. A od ćwiczeń 3 będziemy tym pudełkom nadawać wygląd w CSS.
+
+**Pokaż na żywo:** otwórz przykład w piaskownicy, kliknij prawym przyciskiem w podgląd i wybierz „Zbadaj”. Najeżdżaj myszą na header, nav, main i footer w kodzie. Przeglądarka podświetla każde pudełko na stronie.
+
+**Pułapki:** Mylenie `head` i `header`. head to niewidoczna metryczka dokumentu ze szkieletu. header to widoczny nagłówek strony i leży w body.
 
 </Notes>
 
@@ -513,13 +595,17 @@ Uwaga na nazwy: head to metryczka dokumentu, header to widoczny nagłówek stron
 
 <Notes>
 
-Czytnik ekranu ma skrót „przejdź do nawigacji” i „przejdź do głównej treści”. Działa tylko wtedy, gdy na stronie są nav i main. Dla osoby niewidomej to różnica między stroną wygodną a męczącą.
+**O czym mówisz:** To samo menu zapisane na dwa sposoby. Oba działają i wyglądają identycznie. Różnią się tym, ile mówią o treści.
 
-Wyszukiwarka z kolei wie, że tekst w main jest ważniejszy niż ten w footer.
+**Co widać:** Po lewej dwa linki w znaczniku `<div>`. Po prawej te same linki w znaczniku `<nav>`. Jedyna różnica to nazwa pudełka.
 
-div nie jest zły. Przyda się od ćwiczeń 4. Zasada: najpierw szukamy znacznika z nazwą, div bierzemy, gdy żaden nie pasuje.
+**Pojęcia:** div to skrót od division, czyli podział: pudełko bez żadnego znaczenia. Semantyka to znaczenie. Znacznik semantyczny to taki, którego nazwa mówi, czym jest zawartość: nav mówi „to jest menu”, footer mówi „to jest stopka”, div nie mówi nic.
 
-Inne znaczniki z nazwą, o które mogą zapytać: section (część treści z własnym nagłówkiem), article (samodzielna całość, np. wpis na blogu), aside (treść poboczna).
+**Zasada:** najpierw szukamy znacznika z nazwą, który pasuje do treści. Po div sięgamy, gdy żaden nie pasuje. div nie jest zły: od ćwiczeń 4 będziemy go często używać do budowania układu w CSS.
+
+**Jeśli zapytają o inne znaczniki z nazwą:** `section` to część treści z własnym nagłówkiem. `article` to samodzielna całość, np. wpis na blogu albo karta produktu. `aside` to treść poboczna, np. ramka z ciekawostką.
+
+**Po co to marketerowi:** strony z porządną strukturą są lepiej rozumiane przez Google i przez narzędzia AI, które czytają strony.
 
 </Notes>
 
@@ -537,11 +623,21 @@ Inne znaczniki z nazwą, o które mogą zapytać: section (część treści z w�
 
 <Notes>
 
-Kopiowanie menu do każdego pliku jest w czystym HTML normalne. Jeśli ktoś zapyta, czy da się to zrobić raz: tak, tym zajmują się systemy takie jak WordPress i generatory stron. O nich będzie wykład 4.
+**O czym mówisz:** Największe zadanie dnia. Każda z trzech podstron dostaje tę samą strukturę: nagłówek z menu na górze, treść w środku, stopkę na dole.
 
-Najczęstsze problemy: nav wklejony poza body, niedomknięty header (reszta strony ląduje w środku), stare linki powrotne, które teraz dublują menu. Te ostatnie można usunąć.
+**Co robią studenci:** W index.html obejmują tytuł strony znacznikiem header, a całą treść znacznikiem main. W header dopisują nav z trzema linkami: do index.html, hobby.html i plan.html. Na samym dole, przed zamknięciem body, dodają footer z jednym akapitem. Potem kopiują header i footer do dwóch pozostałych plików. Na koniec sprawdzają, że z każdej strony da się przejść na każdą.
 
-Kto pracuje w piaskownicy, ma jedną stronę: niech zbuduje pełną strukturę w jednym pliku, a linki skieruje na index.html, hobby.html i kontakt.html ze strony przykładowej.
+**Słowo „opakować” znaczy:** dopisać znacznik otwierający przed fragmentem i zamykający po nim.
+
+Jeśli zapytają, czy menu trzeba kopiować do każdego pliku: w czystym HTML tak. W prawdziwych serwisach robią to za człowieka systemy takie jak WordPress. Będzie o nich wykład 4.
+
+**Krok dla szybszych:** `section` dzieli treść main na części, każda z własnym nagłówkiem h2.
+
+**Pułapki:** nav wklejony poza body. Niedomknięty header, przez co cała reszta strony ląduje w środku nagłówka. Stare linki powrotne z poprzedniego zadania, które teraz dublują menu: można je usunąć.
+
+W piaskownicy jest tylko jeden plik. Tam student buduje pełną strukturę w jednym pliku, a linki kieruje na index.html, hobby.html i kontakt.html ze strony przykładowej.
+
+**Czas:** 15 minut.
 
 </Notes>
 
@@ -566,9 +662,15 @@ Kto pracuje w piaskownicy, ma jedną stronę: niech zbuduje pełną strukturę w
 
 <Notes>
 
-Komentarz przeglądarka pomija, ale każdy może go przeczytać w kodzie strony. Nie wpisujemy tam haseł ani niczego prywatnego.
+**O czym mówisz:** W kodzie można zostawiać notatki, których przeglądarka nie wyświetla.
 
-Dwa zastosowania: opis fragmentu kodu i chwilowe wyłączenie fragmentu bez kasowania. W VS Code: zaznacz linie i Ctrl+/ (ukośnik).
+**Co widać:** Po lewej kod, po prawej wynik. Pierwsza linia to komentarz: zaczyna się od `<!--` i kończy na `-->`. W wyniku go nie ma. Niżej menu. Potem drugi komentarz, w którym zamknięto cały akapit: ten akapit też nie pojawia się na stronie. Ostatni akapit jest poza komentarzem i go widać.
+
+**Pojęcia:** Komentarz to fragment kodu pomijany przez przeglądarkę. Ma dwa zastosowania. Pierwsze: opis dla ludzi, co robi dany fragment. Drugie: chwilowe wyłączenie fragmentu bez kasowania, żeby sprawdzić, jak strona wygląda bez niego. Programiści mówią na to „zakomentować”.
+
+**Przydatne:** w VS Code zaznacz linie i naciśnij Ctrl+/ (ukośnik). Edytor sam doda albo zdejmie znaki komentarza.
+
+**Pułapki:** Komentarza nie widać na stronie, ale każdy może go przeczytać w kodzie przez „Zbadaj”. Nie wpisujemy tam haseł ani niczego prywatnego.
 
 </Notes>
 
@@ -591,11 +693,17 @@ Dwa zastosowania: opis fragmentu kodu i chwilowe wyłączenie fragmentu bez kaso
 
 <Notes>
 
-Na stronie walidatora wybierz zakładkę „Validate by Direct Input” i wklej cały kod, albo „Validate by File Upload” i wskaż plik.
+**O czym mówisz:** Przeglądarka wybacza błędy w HTML i nic o nich nie mówi. Jest jednak narzędzie, które je wszystkie wypisze: walidator.
 
-Komunikaty są po angielsku. Najczęstsze: „Unclosed element” (niezamknięty element), „Stray end tag” (zamknięcie bez otwarcia), „An img element must have an alt attribute” (brak alt), „Element X not allowed as child of element Y” (element w złym miejscu).
+**Co widać:** Dwie karty. Pierwsza: walidator W3C pod adresem validator.w3.org. Wkleja się do niego kod albo wgrywa plik i dostaje listę błędów z numerami linii. Druga: jak czytać wynik. Error to błąd, który trzeba poprawić. Warning to ostrzeżenie, które warto przeczytać. Poprawia się od góry, bo jeden błąd często wywołuje kilka następnych.
 
-W projekcie zaliczeniowym warunkiem jest zero błędów w walidatorze.
+**Pojęcia:** Walidacja to automatyczne sprawdzenie, czy kod jest zgodny z regułami języka. W3C to World Wide Web Consortium, międzynarodowa organizacja, która opracowuje standardy sieci WWW. Standard to wspólnie ustalony zbiór reguł, dzięki któremu strona działa tak samo w każdej przeglądarce.
+
+**Pokaż na żywo:** na stronie walidatora wybierz zakładkę „Validate by Direct Input” i wklej cały kod, albo „Validate by File Upload” i wskaż plik.
+
+**Słowniczek komunikatów:** „Unclosed element” to niezamknięty element. „Stray end tag” to znacznik zamykający bez otwierającego. „An img element must have an alt attribute” to obraz bez alt. „Element X not allowed as child of element Y” to element w niedozwolonym miejscu, np. akapit wpisany bezpośrednio w listę.
+
+**Powiedz o projekcie:** warunkiem zaliczenia projektu jest zero błędów w walidatorze na każdej podstronie.
 
 </Notes>
 
@@ -642,13 +750,19 @@ W projekcie zaliczeniowym warunkiem jest zero błędów w walidatorze.
 
 <Notes>
 
-Klucz, od góry: 1. title zamknięty bez ukośnika, przez co cała strona jest „tytułem” i podgląd jest pusty. 2. h1 zamknięty jako h2. 3. strong i p zamknięte w złej kolejności. 4. scr zamiast src, więc obrazu nie ma. 5. p zamiast li wewnątrz listy. 6. Drugi obraz bez alt. 7. Link do kontakt.htm zamiast kontakt.html.
+**O czym mówisz:** Zabawa na koniec: strona kawiarni z siedmioma celowo ukrytymi błędami. Kto pierwszy znajdzie i naprawi wszystkie, podnosi rękę.
 
-Błąd 7 nie wyjdzie w walidatorze: to poprawny HTML, tylko adres jest zły. Trzeba kliknąć link. Dobra okazja, żeby powiedzieć: walidator sprawdza składnię, nie sens.
+**Co widać:** Kod zepsutej strony i przycisk, który otwiera go w piaskownicy. Podgląd jest na początku pusty.
 
-Uwaga: te notatki są w kodzie strony ze slajdami. Student, który znajdzie tu klucz przez „Zbadaj”, właśnie użył umiejętności z ćwiczeń 1.
+**Klucz, od góry:** Pierwszy: `<title>` zamknięty bez ukośnika. Przeglądarka uznaje całą resztę pliku za tytuł strony, dlatego podgląd jest pusty. To błąd najgroźniejszy. Drugi: nagłówek otwarty jako h1, a zamknięty jako h2. Trzeci: strong i p zamknięte w złej kolejności. Poprawnie najpierw zamyka się strong, potem p. Czwarty: `scr` zamiast `src` w pierwszym obrazie, więc obrazu nie ma. Piąty: w liście jest akapit p zamiast punktu li. Szósty: drugi obraz nie ma atrybutu alt. Siódmy: link prowadzi do kontakt.htm zamiast kontakt.html.
+
+**Ważna lekcja z błędu siódmego:** walidator go nie wykryje. To poprawny HTML, tylko adres jest zły. Trzeba kliknąć link. Walidator sprawdza składnię, czyli poprawność zapisu, a nie sens.
+
+**Uwaga:** te notatki są w kodzie strony ze slajdami. Student, który znajdzie tu klucz przez „Zbadaj”, właśnie użył umiejętności z ćwiczeń 1. Możesz to obrócić w żart.
 
 Kto pracuje w VS Code, może w piaskownicy kliknąć „Pobierz index.html” i naprawiać u siebie.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -667,13 +781,17 @@ Kto pracuje w VS Code, może w piaskownicy kliknąć „Pobierz index.html” i 
 
 <Notes>
 
-To pierwsza z siedmiu części projektu zaliczeniowego. Strona nie ma jeszcze wyglądu i tak ma być: wygląd dochodzi od ćwiczeń 3.
+**O czym mówisz:** Projekt zaliczeniowy zaczyna się dziś. Każdy wybiera temat swojej strony i do następnych ćwiczeń przygotowuje jej pierwszą wersję: samą treść i strukturę, bez wyglądu.
 
-Podpowiedz tematy osobom bez pomysłu: strona ulubionej kawiarni, klubu sportowego, zespołu, koła naukowego, własnego psa. Wymyślona firma jest wygodna, bo nie trzeba podawać prawdziwych danych.
+**Pojęcia:** Kamień milowy to etap projektu z jasno określonym wynikiem. Jest ich siedem, po jednym na każde kolejne ćwiczenia.
 
-Strony ćwiczeniowe „O mnie”, hobby i plan można przerobić na projekt albo zacząć od nowa w nowym folderze.
+**Co musi mieć strona po tym etapie:** Temat: wizytówka, wymyślona firma, hobby albo wydarzenie. Trzy podstrony połączone wspólnym menu. Dwa obrazy, każdy z sensownym opisem alt. Jedną listę i jedną tabelę, tam gdzie pasują do treści. Strukturę header, nav, main i footer na każdej podstronie. Zero błędów w walidatorze.
 
-Ustal termin: kamień milowy 1 powinien być gotowy przed ćwiczeniami 3.
+**Podpowiedz tematy osobom bez pomysłu:** strona ulubionej kawiarni, klubu sportowego, zespołu, koła naukowego, własnego psa. Wymyślona firma jest wygodna, bo nie trzeba podawać prawdziwych danych.
+
+Strony ćwiczeniowe z dzisiaj można przerobić na projekt albo zacząć od nowa w nowym folderze. Strona nie ma jeszcze wyglądu i tak ma być: wygląd dochodzi od ćwiczeń 3.
+
+**Ustal termin:** ten etap powinien być gotowy przed ćwiczeniami 3.
 
 </Notes>
 
@@ -694,9 +812,13 @@ Ustal termin: kamień milowy 1 powinien być gotowy przed ćwiczeniami 3.
 
 <Notes>
 
-Punkt kontrolny: około 85. minuty.
+**O czym mówisz:** Podsumowanie w sześciu hasłach. Zapytaj salę o każde, zamiast czytać.
 
-Przypomnij o ściądze HTML (link na stronie grupy i na slajdzie „Wszystko jest w przeglądarce” z ćwiczeń 1): study.growthhacking.pl/materialy/html-css/sciagi/html.html. Mieści wszystko z ćwiczeń 1 i 2 na jednej stronie.
+**Co powtarzasz:** Atrybut to dodatkowa informacja w znaczniku: nazwa, znak równości, wartość w cudzysłowie. Link to znacznik a z atrybutem href, a jego tekst mówi, dokąd prowadzi. Ścieżka względna to adres pliku liczony od pliku, w którym piszemy. Obraz to znacznik img z atrybutem src (adres pliku) i obowiązkowym alt (opis). Tabela to table, tr (wiersz), th (nagłówek) i td (komórka), tylko do danych. Struktura to header, nav, main i footer zamiast samych pudełek div.
+
+**Co widać na dole:** przycisk otwierający ściągę HTML. To jedna strona ze wszystkimi znacznikami z ćwiczeń 1 i 2, do wydrukowania. Adres: study.growthhacking.pl/materialy/html-css/sciagi/html.html.
+
+**Czas:** około 85. minuty.
 
 </Notes>
 
@@ -710,9 +832,11 @@ Przypomnij o ściądze HTML (link na stronie grupy i na slajdzie „Wszystko jes
 
 <Notes>
 
-Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+**O czym mówisz:** Zapowiedź następnych zajęć. Strona działa: ma treść, linki, obrazy i strukturę. Wygląda jednak jak dokument z lat dziewięćdziesiątych. Na ćwiczeniach 3 zaczynamy CSS, czyli język wyglądu: kolory, kroje pisma, odstępy.
 
-Na pożegnanie: przypomnij o zachowaniu plików. Cały folder projektu trzeba mieć na następnych zajęciach.
+**Przypomnij:** cały folder projektu trzeba mieć ze sobą na następnych zajęciach. Kto pracuje na komputerze w pracowni, kopiuje folder na własny nośnik albo wysyła go sobie mailem.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
 
 </Notes>
 
@@ -722,7 +846,9 @@ Na pożegnanie: przypomnij o zachowaniu plików. Cały folder projektu trzeba mi
 
 <Notes>
 
-Dwa zadania, razem 25 minut. Oba pasują też jako praca dla chętnych przed ćwiczeniami 3.
+**O czym mówisz:** Część dodatkowa na wypadek, gdyby grupa skończyła przed czasem. Dwa zadania, razem 25 minut. Oba można też zadać chętnym przed ćwiczeniami 3.
+
+**Co jest w środku:** „Kontakt” pokazuje trzy szczególne rodzaje linków: do poczty, do telefonu i do miejsca na tej samej stronie. „Film i mapa” uczy osadzania na stronie treści z innych serwisów.
 
 </Notes>
 
@@ -740,13 +866,17 @@ Dwa zadania, razem 25 minut. Oba pasują też jako praca dla chętnych przed ćw
 
 <Notes>
 
-mailto: otwiera program pocztowy z wpisanym adresem. tel: na telefonie wybiera numer, na komputerze zwykle nic nie robi albo pyta o aplikację.
+**O czym mówisz:** Zadanie dodatkowe: linki, które nie prowadzą do innej strony, tylko coś robią.
 
-id to atrybut, który nadaje elementowi unikalną nazwę. Link z krzyżykiem i tą nazwą przewija stronę do elementu. Żeby zobaczyć efekt, strona musi być dłuższa niż okno: można chwilowo zmniejszyć okno przeglądarki.
+**Co robią studenci:** Dodają link, którego href zaczyna się od `mailto:`, a po dwukropku jest adres e-mail. Dodają link z `tel:` i numerem telefonu. Nadają stopce atrybut `id="kontakt"`. Dodają w menu link z `href="#kontakt"` i sprawdzają, co robi.
 
-Link „Do góry”: href="#" albo id nadane elementowi header.
+**Pojęcia:** mailto: (z angielskiego „mail to”, czyli „napisz do”) otwiera program pocztowy z wpisanym adresem odbiorcy. tel: na telefonie wybiera numer, na komputerze zwykle nic nie robi albo pyta o aplikację. id to atrybut, który nadaje elementowi unikalną nazwę na stronie. Kotwica to link z krzyżykiem i tą nazwą: po kliknięciu strona przewija się do elementu o takim id.
 
-W piaskownicy linki z krzyżykiem nie przewijają podglądu. To ograniczenie ramki, we własnym pliku działają.
+**Krok dla szybszych:** link „Do góry” ma `href="#"` albo krzyżyk z id nadanym elementowi header.
+
+**Pułapki:** Żeby zobaczyć przewijanie, strona musi być dłuższa niż okno. Można chwilowo zmniejszyć okno przeglądarki. W piaskownicy linki z krzyżykiem nie przewijają podglądu: to ograniczenie ramki, we własnym pliku działają.
+
+**Czas:** 10 minut.
 
 </Notes>
 
@@ -764,10 +894,16 @@ W piaskownicy linki z krzyżykiem nie przewijają podglądu. To ograniczenie ram
 
 <Notes>
 
-Oba serwisy dają znacznik iframe: ramkę, w której wyświetla się inna strona. Tak samo działają podglądy na naszych slajdach.
+**O czym mówisz:** Zadanie dodatkowe: na własnej stronie można wyświetlić film z YouTube albo mapę Google. Serwisy same dają gotowy kod do wklejenia.
 
-Zadanie uczy czytać cudzy kod: znacznik jest nowy, ale zasada ta sama. Nazwa, atrybuty z wartościami, zamknięcie.
+**Co robią studenci:** Na YouTube pod filmem klikają „Udostępnij”, potem „Umieść” i kopiują kod. Wklejają go do jednej z podstron. W Mapach Google wyszukują miejsce, klikają „Udostępnij”, potem „Umieszczanie mapy” i kopiują kod. Wklejają mapę pod filmem i zmieniają wartości atrybutów width i height, czyli szerokość i wysokość.
 
-Nazwy opcji w YouTube i Mapach Google zmieniają się. Sprawdź je przed zajęciami. W piaskownicy osadzone ramki mogą się nie wyświetlić, to zadanie robimy we własnym pliku.
+**Pojęcia:** Osadzanie, po angielsku embed, to wyświetlanie na swojej stronie treści z innego serwisu. iframe to skrót od inline frame, czyli ramka: znacznik, który otwiera w okienku na stronie inną stronę. Oba serwisy dają właśnie ten znacznik. Tak samo działają okienka podglądu na naszych slajdach.
+
+**Po co to zadanie:** uczy czytać cudzy kod. Znacznik jest nowy, ale zasada ta sama: nazwa, atrybuty z wartościami, zamknięcie.
+
+**Pułapki:** W piaskownicy osadzone ramki mogą się nie wyświetlić, dlatego to zadanie robi się we własnym pliku. Nazwy opcji w YouTube i Mapach Google zmieniają się: sprawdź je przed zajęciami.
+
+**Czas:** 15 minut.
 
 </Notes>
