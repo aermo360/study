@@ -1,0 +1,41 @@
+/* Arkusz 2: nowoczesny, dużo bieli */
+body {
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 0 24px;
+  background: #ffffff;
+  color: #14171c;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: 48px;
+  letter-spacing: -1px;
+}
+
+h2 {
+  margin-top: 36px;
+  color: #0b62d6;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+a {
+  margin-right: 18px;
+  color: #0b62d6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+strong {
+  background: #e6f0ff;
+}
+
+footer {
+  margin-top: 48px;
+  color: #6b7480;
+  font-size: 14px;
+}

@@ -9,3 +9,5 @@ Klucze odpowiedzi wpisane w notatkach student może znaleźć przez „Zbadaj”
 
 - [Ćwiczenia 1](cw-1.md)
 - [Ćwiczenia 2](cw-2.md)
+- [Ćwiczenia 3](cw-3.md)
+- [Ćwiczenia 4](cw-4.md) i rozwiązania zabawy „Odwzoruj obrazek” w `cele/`

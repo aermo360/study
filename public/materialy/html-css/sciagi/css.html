@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ściąga CSS — Podstawy HTML i CSS</title>
+    <meta name="robots" content="noindex">
+    <style>
+      :root {
+        --tekst: #14171c;
+        --jasny: #5b6472;
+        --linia: #e3e7ee;
+        --tlo-kodu: #f4f6fa;
+        --akcent: #0b62d6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 24px 48px;
+        color: var(--tekst);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 24px;
+        padding-bottom: 12px;
+        border-bottom: 3px solid var(--akcent);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        letter-spacing: -0.5px;
+      }
+
+      header p {
+        margin: 0;
+        color: var(--jasny);
+      }
+
+      main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 28px;
+        margin-top: 24px;
+      }
+
+      section {
+        flex: 1 1 320px;
+        break-inside: avoid;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        color: var(--akcent);
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      pre {
+        margin: 0 0 10px;
+        padding: 12px 14px;
+        overflow-x: auto;
+        border-radius: 8px;
+        background: var(--tlo-kodu);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      code {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      td {
+        padding: 5px 0;
+        border-bottom: 1px solid var(--linia);
+        vertical-align: top;
+      }
+
+      td:first-child {
+        width: 42%;
+        padding-right: 12px;
+        white-space: nowrap;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      li {
+        margin-bottom: 4px;
+      }
+
+      footer {
+        margin-top: 28px;
+        padding-top: 12px;
+        border-top: 1px solid var(--linia);
+        color: var(--jasny);
+        font-size: 13px;
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          font-size: 12px;
+        }
+
+        pre {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Ściąga CSS</h1>
+      <p>Podstawy HTML i CSS · ćwiczenia 3–6</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Podpięcie i reguła</h2>
+        <pre>&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+        <pre>selektor {
+  właściwość: wartość;
+  właściwość: wartość;
+}</pre>
+        <ul>
+          <li>Znacznik <code>link</code> w <code>head</code> każdej podstrony.</li>
+          <li>Średnik po każdej deklaracji, klamry na początku i końcu.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Selektory</h2>
+        <table>
+          <tr>
+            <td><code>p</code></td>
+            <td>Wszystkie akapity.</td>
+          </tr>
+          <tr>
+            <td><code>.cena</code></td>
+            <td>Elementy z klasą <code>cena</code>.</td>
+          </tr>
+          <tr>
+            <td><code>#stopka</code></td>
+            <td>Jeden element o tym id.</td>
+          </tr>
+          <tr>
+            <td><code>nav a</code></td>
+            <td>Linki w środku <code>nav</code>.</td>
+          </tr>
+          <tr>
+            <td><code>h1, h2</code></td>
+            <td>Jedno i drugie.</td>
+          </tr>
+          <tr>
+            <td><code>a:hover</code></td>
+            <td>Link pod kursorem myszy.</td>
+          </tr>
+          <tr>
+            <td><code>*</code></td>
+            <td>Każdy element.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Kolory i tekst</h2>
+        <pre>body {
+  background: #f6f3ee;
+  color: #1f1a17;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}</pre>
+        <ul>
+          <li>Kolor: nazwa (<code>teal</code>), <code>#1f6f5c</code> albo <code>rgb(31 111 92)</code>.</li>
+          <li><code>text-align</code>, <code>font-weight</code>, <code>text-decoration: none</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Pudełko</h2>
+        <pre>* { box-sizing: border-box; }
+
+.karta {
+  width: 280px;
+  padding: 20px;          /* odstęp w środku */
+  border: 1px solid #ddd; /* ramka */
+  margin: 24px;           /* odstęp na zewnątrz */
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+}</pre>
+        <ul>
+          <li><code>padding: 12px 24px</code>: góra i dół, potem boki.</li>
+          <li>Blokowe: <code>div</code>, <code>p</code>. Liniowe: <code>span</code>, <code>a</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Kontener i przycisk</h2>
+        <pre>.kontener {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.przycisk {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 99px;
+  transition: background 0.2s;
+}</pre>
+      </section>
+
+      <section>
+        <h2>Flexbox</h2>
+        <pre>.rzad {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rzad &gt; * { flex: 1; }</pre>
+        <table>
+          <tr>
+            <td><code>justify-content</code></td>
+            <td>Wzdłuż rzędu.</td>
+          </tr>
+          <tr>
+            <td><code>align-items</code></td>
+            <td>W poprzek rzędu.</td>
+          </tr>
+          <tr>
+            <td><code>flex-direction</code></td>
+            <td><code>row</code> albo <code>column</code>.</td>
+          </tr>
+          <tr>
+            <td><code>flex-wrap: wrap</code></td>
+            <td>Zawijanie do nowej linii.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Telefon</h2>
+        <pre>&lt;meta name="viewport"
+  content="width=device-width, initial-scale=1"&gt;</pre>
+        <pre>img { max-width: 100%; }
+
+@media (max-width: 700px) {
+  .rzad { flex-direction: column; }
+}</pre>
+        <ul>
+          <li>Reguły w <code>@media</code> działają tylko na wąskim ekranie.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Gdy coś nie działa</h2>
+        <ul>
+          <li>Oba pliki zapisane? Nazwa w <code>href</code> zgodna z nazwą pliku?</li>
+          <li>Średnik, dwukropek, klamra zamykająca.</li>
+          <li>Kropka przed klasą w CSS, bez kropki w HTML.</li>
+          <li>Jednostka: <code>24px</code>, nie <code>24</code>.</li>
+          <li><strong>Zbadaj</strong> → Styles: przekreślona deklaracja przegrała, żółty trójkąt to literówka.</li>
+          <li>Wygrywa selektor dokładniejszy, przy remisie późniejszy.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>Ta ściąga to zwykły plik HTML z arkuszem CSS. Kliknij prawym przyciskiem i wybierz „Zbadaj”, żeby zobaczyć, jak jest zbudowana.</footer>
+  </body>
+</html>
