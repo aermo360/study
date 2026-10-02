@@ -31,7 +31,8 @@ function WindowBar({ children }: { children: ReactNode }) {
  * Bloki ```html i ```css w treści: po lewej kolorowany kod, po prawej to, co pokaże przeglądarka.
  * `html` i `css` wstrzykuje lib/rehype-uni.ts, `deck` strona prezentacji. `id` (małe litery, cyfry, myślniki)
  * dodaje link do piaskownicy z tym kodem. `stack` = kod nad wynikiem, `zoom` = powiększenie podglądu,
- * `interactive` = podgląd reaguje na mysz (:hover, formularze).
+ * `interactive` = podgląd reaguje na mysz (:hover, formularze), `compact` = sam przycisk do piaskownicy
+ * (kod za długi na slajd, np. plik do naprawienia).
  */
 export function CodeDemo({
   html = "",
@@ -42,6 +43,7 @@ export function CodeDemo({
   zoom,
   stack,
   interactive,
+  compact,
   children,
 }: {
   html?: string;
@@ -52,9 +54,18 @@ export function CodeDemo({
   zoom?: string;
   stack?: boolean;
   interactive?: boolean;
+  compact?: boolean;
   children?: ReactNode;
 }) {
   const sandbox = deck && id && DEMO_ID_RE.test(id) ? `/piaskownica/${deck}/${id}` : null;
+  if (compact) {
+    return sandbox ? (
+      <a className="dl dl--open" href={sandbox} target="_blank" rel="noopener">
+        <span className="dl__label">{title}</span>
+        <span className="dl__note">otwórz w piaskownicy</span>
+      </a>
+    ) : null;
+  }
   const cls = ["cd", stack && "cd--stack", interactive && "cd--interactive"].filter(Boolean).join(" ");
   return (
     <div className={cls} style={vars({ "--cd-zoom-stage": zoomOf(zoom, 1.75) })}>

@@ -1,0 +1,770 @@
+---
+title: "HTML i CSS · Ćw. 2 · Linki, obrazy, tabele i struktura strony"
+footer: "Podstawy HTML i CSS · ćwiczenia 2"
+course: Podstawy HTML i CSS
+description: "Ćwiczenia 2 — atrybuty, linki i ścieżki, obrazy i tekst alternatywny, tabele, znaczniki struktury strony, walidator."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Ćwiczenia 2"
+  subtitle="Linki, obrazy, tabele i struktura strony"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+Budżet 90 minut: start 5 · linki 20 · obrazy 15 · tabele 15 · struktura strony 25 · zamknięcie 10. Zadania z zegarem: 55 minut.
+
+To zajęcia z największą liczbą zadań. Bloki teorii mają po 5 minut: pokaż przykład, powiedz jedno zdanie, puść zadanie.
+
+Po slajdzie końcowym jest sekcja „Zapas” z dwoma zadaniami (25 minut).
+
+Jeśli na ćwiczeniach 1 nie skończyliście strony „O mnie”: zacznij od 10 minut na jej dokończenie i pomiń sekcję o tabelach. Tabela wróci jako zadanie domowe.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Linki" note="Atrybuty i ścieżki do plików" />
+  <AgendaItem title="Obrazy" note="Znacznik img i tekst alternatywny" />
+  <AgendaItem title="Tabele" note="Dane w wierszach i kolumnach" />
+  <AgendaItem title="Struktura strony" note="Nagłówek, menu, treść, stopka" />
+</Agenda>
+
+<Notes>
+
+Cel na dziś: z jednej strony „O mnie” robimy mały serwis z trzech podstron, połączonych wspólnym menu. To pierwszy kamień milowy projektu zaliczeniowego.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka">Pięć pytań z poprzednich zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Kto wysyła pliki strony, a kto je składa?" />
+  <AgendaItem title="Jak nazywa się plik strony głównej?" />
+  <AgendaItem title="Czym różni się znacznik zamykający od otwierającego?" />
+  <AgendaItem title="Co trafia do head, a co do body?" />
+  <AgendaItem title="Przepis krok po kroku: ul czy ol?" />
+</Agenda>
+
+<Notes>
+
+Trzy minuty, odpowiedzi z sali, bez ocen.
+
+Odpowiedzi: 1. Serwer wysyła, przeglądarka składa. 2. index.html. 3. Ukośnikiem przed nazwą. 4. head: informacje o stronie (tytuł, kodowanie), body: wszystko, co widać. 5. ol, bo kolejność ma znaczenie.
+
+Jeśli sala milczy przy pytaniu 4, wróć na chwilę do szkieletu dokumentu: to fundament na dziś.
+
+</Notes>
+
+---
+
+<Section number="01" title="Linki" note="To one robią z pojedynczych stron sieć" />
+
+<Notes>
+
+Punkt kontrolny: około 5. minuty. Sekcja ma 20 minut, w tym 10 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Linki">Atrybut: dodatkowa informacja w znaczniku</Head>
+
+<Anatomy
+  lang="Link do innej strony"
+  parts='<a:znacznik|href:nazwa atrybutu|=:|"hobby.html":wartość|>:|Moje hobby:treść linku|</a>:zamknięcie'
+/>
+
+<Explain>
+  <Term word="Atrybut">Para nazwa i wartość wpisana w znacznik otwierający. Doprecyzowuje element: dokąd prowadzi link, jaki plik jest obrazem.</Term>
+  <Term word="href (hypertext reference)">Atrybut linku z adresem, pod który przeglądarka ma przejść po kliknięciu.</Term>
+</Explain>
+
+<Notes>
+
+Atrybuty już widzieliście: lang="pl" w znaczniku html i charset="utf-8" w meta. Zasada jest zawsze ta sama: nazwa, znak równości, wartość w cudzysłowie.
+
+a to skrót od anchor, czyli kotwica. Sam znacznik a bez href nic nie robi.
+
+Najczęstszy błąd: brak jednego cudzysłowu. Wtedy przeglądarka uznaje za wartość atrybutu wszystko aż do następnego cudzysłowu i znika pół strony. W edytorze widać to po kolorach.
+
+</Notes>
+
+---
+
+<Head kicker="Linki">Link do własnej podstrony i do innej strony</Head>
+
+<CodeDemo id="link" title="Linki" stack>
+
+```html
+<p>Zobacz <a href="hobby.html">moje hobby</a>.</p>
+
+<p>Uczę się z <a href="https://developer.mozilla.org/pl/">MDN</a>.</p>
+```
+
+</CodeDemo>
+
+<Notes>
+
+Pierwszy link prowadzi do pliku w tym samym folderze. Drugi do innej strony w internecie, dlatego ma pełny adres z https.
+
+MDN (developer.mozilla.org) to najlepsza darmowa dokumentacja HTML i CSS. Warto ją pokazać: każdy znacznik ma tam opis i przykłady, część po polsku.
+
+Tekst linku ma mówić, dokąd prowadzi. „Moje hobby” jest dobre, „kliknij tutaj” złe: czytnik ekranu czyta listę linków bez otaczającego tekstu, a Google ocenia stronę docelową po tekście linku.
+
+W piaskownicy link do własnej podstrony działa. Link do zewnętrznej strony może pokazać pustą ramkę, bo wiele serwisów nie pozwala się osadzać. We własnym pliku w przeglądarce zadziała normalnie.
+
+</Notes>
+
+---
+
+<Head kicker="Linki">Ścieżka: gdzie leży plik</Head>
+
+<TwoCol>
+<Col label="Folder projektu">
+
+```text
+moja-strona/
+├── index.html
+├── hobby.html
+└── img/
+    └── gory.jpg
+```
+
+</Col>
+<Col label="Adres w href lub src" panel>
+
+- `hobby.html`: plik obok
+- `img/gory.jpg`: plik w folderze niżej
+- `../index.html`: plik w folderze wyżej
+- `https://…`: inna strona w internecie
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Ścieżka względna">Adres liczony od miejsca, w którym leży bieżący plik. Działa na każdym komputerze i serwerze.</Term>
+  <Term word="Adres bezwzględny">Pełny adres z https i domeną. Potrzebny tylko do cudzych stron.</Term>
+</Explain>
+
+<Notes>
+
+Analogia: ścieżka względna to „drugie drzwi po lewej”, adres bezwzględny to „ul. Długa 5, Wrocław”. Wewnątrz własnej strony zawsze używamy względnych.
+
+Klasyczny błąd z Windows: ścieżka typu C:\Users\Ola\Pulpit\moja-strona\hobby.html skopiowana z Eksploratora. Działa tylko na tym jednym komputerze. Po przeniesieniu strony wszystkie linki przestają działać.
+
+Drugi błąd: wielkość liter. Plik Hobby.html i link hobby.html zadziałają w Windows, a po publikacji na serwerze już nie. Stąd zasada małych liter.
+
+</Notes>
+
+---
+
+<Exercise title="Druga podstrona" time="10 min" result="Dwie strony, z których można przejść jedną na drugą i z powrotem.">
+
+1. W folderze projektu utwórzcie plik `hobby.html` ze szkieletem dokumentu.
+2. Dodajcie w nim nagłówek `h1` i dwa akapity o swoim hobby.
+3. W `index.html` dodajcie link do `hobby.html`.
+4. W `hobby.html` dodajcie link powrotny do `index.html`.
+5. **Dla szybszych:** link do ulubionej strony w internecie i link otwierany w nowej karcie (`target="_blank"`).
+
+</Exercise>
+
+<Notes>
+
+Szkielet w VS Code: wykrzyknik i Tab. Kto miał zadanie „Przepis” z zapasu ćwiczeń 1, może podlinkować też przepis.html.
+
+Najczęstsze problemy: plik zapisany w innym folderze niż index.html, literówka w nazwie pliku, brak rozszerzenia .html w href.
+
+Jak sprawdzić: kliknąć link. Jeśli przeglądarka pokazuje błąd „nie znaleziono pliku”, porównaj nazwę w href z nazwą pliku litera po literze.
+
+</Notes>
+
+---
+
+<Section number="02" title="Obrazy" note="Znacznik img i tekst, który go zastępuje" />
+
+<Notes>
+
+Punkt kontrolny: około 25. minuty. Sekcja ma 15 minut, w tym 10 minut zadania. Slajd o formatach można pominąć, gdy brakuje czasu: wróci na wykładzie 2.
+
+</Notes>
+
+---
+
+<Head kicker="Obrazy">Obraz to osobny plik</Head>
+
+<CodeDemo id="obraz" title="Obraz">
+
+```html
+<h1>Tatry o świcie</h1>
+
+<img src="img/gory.jpg"
+     alt="Szczyty gór o wschodzie słońca"
+     width="400">
+
+<p>Zdjęcie z ostatniej wyprawy.</p>
+```
+
+</CodeDemo>
+
+<Notes>
+
+img nie ma znacznika zamykającego, bo nie ma treści. Wszystko mówią atrybuty: src (source) to ścieżka do pliku, alt to tekst alternatywny, width to szerokość w pikselach.
+
+Ważne: obraz nie jest „wklejony” do strony jak w Wordzie. Plik HTML zawiera tylko adres. Jeśli plik obrazu zniknie albo ścieżka jest zła, na stronie zostanie ikona zepsutego obrazka i tekst z alt.
+
+Pokaż to w piaskownicy: zmień gory.jpg na gory2.jpg. Pojawi się tekst alternatywny.
+
+Podajemy samą szerokość: wysokość przeglądarka dobierze sama z zachowaniem proporcji.
+
+</Notes>
+
+---
+
+<Head kicker="Obrazy">Po co jest alt</Head>
+
+<TwoCol>
+<Col label="Kto z niego korzysta">
+
+- Osoby niewidome: czytnik ekranu czyta go na głos
+- Wyszukiwarki: tak „widzą” obraz
+- Każdy, gdy obraz się nie wczyta
+
+</Col>
+<Col label="Jak go pisać" panel>
+
+- Opisz, co widać: „Szczyty gór o wschodzie słońca”
+- Krótko, jedno zdanie
+- Bez „zdjęcie przedstawia”
+- Obraz czysto ozdobny: pusty `alt=""`
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Tekst alternatywny">Opis obrazu w atrybucie alt. Zastępuje obraz wszędzie tam, gdzie nie da się go zobaczyć.</Term>
+</Explain>
+
+<Notes>
+
+Dobry test: przeczytaj alt komuś przez telefon. Jeśli wie, co jest na obrazie, opis jest dobry.
+
+Brak alt to najczęstszy błąd dostępności w internecie. W projekcie zaliczeniowym każdy obraz musi go mieć, a walidator zgłasza jego brak jako błąd.
+
+Więcej o dostępności będzie na wykładzie 2.
+
+</Notes>
+
+---
+
+<Head kicker="Obrazy">Który format do czego</Head>
+
+| Format | Do czego | Uwaga |
+| --- | --- | --- |
+| JPG | Zdjęcia | Mały plik, bez przezroczystości |
+| PNG | Zrzuty ekranu, grafiki z przezroczystym tłem | Przy zdjęciach bardzo duży plik |
+| WebP | Zdjęcia i grafiki | Nowszy, lżejszy od JPG i PNG |
+| SVG | Logo, ikony, rysunki | Ostry w każdym rozmiarze |
+
+<Caption>Zdjęcie prosto z telefonu ma kilka megabajtów. Na stronę wystarczy 100–300 kB: zmniejszcie je przed wstawieniem.</Caption>
+
+<Notes>
+
+Slajd do pominięcia, gdy brakuje czasu.
+
+Dlaczego waga ma znaczenie: strona z dziesięcioma zdjęciami po 5 MB ładuje się na telefonie kilkanaście sekund i zjada pakiet danych.
+
+Jak zmniejszyć bez instalowania czegokolwiek: squoosh.app w przeglądarce albo zmiana rozmiaru w Podglądzie (Mac) lub Paint (Windows). Szerokość 1200–1600 pikseli wystarcza na większość zastosowań.
+
+</Notes>
+
+---
+
+<Head kicker="Obrazy">Skąd brać zdjęcia</Head>
+
+<Tools>
+  <Tool name="Własne" by="Telefon, aparat" tag="najlepsze">
+    Macie do nich pełne prawa i nikt inny nie ma takich samych.
+  </Tool>
+  <Tool name="Unsplash" by="Bank zdjęć" tag="darmowy" url="unsplash.com">
+    Zdjęcia do użytku bez opłat, także w projektach komercyjnych.
+  </Tool>
+  <Tool name="Pexels" by="Bank zdjęć i wideo" tag="darmowy" url="pexels.com">
+    Podobna licencja. Przydaje się, gdy na Unsplash czegoś brakuje.
+  </Tool>
+</Tools>
+
+<Download href="/materialy/html-css/zdjecia.zip" label="zdjecia.zip" note="trzy ilustracje do ćwiczeń, gdy nie macie własnych" />
+
+<Notes>
+
+Jedno zdanie o prawie: obraz znaleziony w wyszukiwarce nie jest darmowy. Ma autora i licencję. W projekcie zaliczeniowym używamy własnych zdjęć albo banków z jasną licencją.
+
+Warunki licencji banków zdjęć warto sprawdzić na ich stronach przed zajęciami: zmieniają się.
+
+Paczka zdjecia.zip zawiera trzy rysunki (góry, morze, kawa) dla osób, które nie chcą szukać. Trzeba ją rozpakować do folderu img w projekcie.
+
+</Notes>
+
+---
+
+<Exercise title="Galeria" time="10 min" result="Strona hobby z dwoma obrazami, każdy z opisem w alt.">
+
+1. W folderze projektu utwórzcie folder `img`.
+2. Wrzućcie do niego dwa zdjęcia. Nazwy plików małymi literami, bez spacji.
+3. W `hobby.html` wstawcie oba obrazy z atrybutami `src`, `alt` i `width`.
+4. Zepsujcie celowo jedną ścieżkę i zobaczcie, co pokaże przeglądarka. Naprawcie.
+5. **Dla szybszych:** zróbcie z obrazu link, czyli `img` w środku `a`.
+
+</Exercise>
+
+<Notes>
+
+Najczęstsze problemy: zdjęcie leży na pulpicie zamiast w folderze img, nazwa ze spacją lub polskimi znakami (IMG 2034 kopia.JPG), rozszerzenie wielkimi literami.
+
+W piaskownicy nie da się dodać własnych plików. Tam działają obrazy przykładowe: img/gory.jpg, img/morze.jpg, img/kawa.jpg.
+
+Krok 4 jest ważny: kto raz zobaczył zepsuty obrazek i sam go naprawił, następnym razem rozpozna problem w pięć sekund.
+
+</Notes>
+
+---
+
+<Section number="03" title="Tabele" note="Dane w wierszach i kolumnach" />
+
+<Notes>
+
+Punkt kontrolny: około 40. minuty. Sekcja ma 15 minut, w tym 10 minut zadania. To sekcja do pominięcia w pierwszej kolejności, gdy grupa ma opóźnienie większe niż 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Tabele">Tabela: wiersz po wierszu</Head>
+
+<CodeDemo id="tabela" title="Tabela">
+
+```html
+<table>
+  <tr>
+    <th>Dzień</th>
+    <th>Zajęcia</th>
+  </tr>
+  <tr>
+    <td>Sobota</td>
+    <td>HTML i CSS</td>
+  </tr>
+  <tr>
+    <td>Niedziela</td>
+    <td>Marketing</td>
+  </tr>
+</table>
+```
+
+</CodeDemo>
+
+<Notes>
+
+Trzy znaczniki: tr (table row) to wiersz, th (table header) to komórka nagłówka, td (table data) to zwykła komórka. Tabelę piszemy wierszami, od góry do dołu. Kolumny powstają same z kolejnych komórek.
+
+Tabela bez CSS nie ma linii. To normalne: linie, odstępy i kolory dodamy arkuszem stylów. Na razie widać strukturę po pogrubionych nagłówkach.
+
+Każdy wiersz powinien mieć tyle samo komórek. Jeśli w jednym brakuje, tabela się „rozjeżdża”.
+
+</Notes>
+
+---
+
+<Head kicker="Tabele">Do danych, nie do układu strony</Head>
+
+<TwoCol>
+<Col label="Tabela pasuje">
+
+- Plan zajęć
+- Cennik
+- Wyniki, porównania, rozkład jazdy
+- Wszystko, co ma wiersze **i** kolumny
+
+</Col>
+<Col label="Tabela nie pasuje" alt>
+
+- Układ strony w kolumnach
+- Menu
+- Galeria zdjęć
+- To zadania dla CSS (ćwiczenia 5)
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Dwadzieścia lat temu całe strony układano w tabelach, bo CSS tego nie potrafił. Dziś to błąd: taka strona nie działa na telefonie i jest nieczytelna dla czytnika ekranu.
+
+Prosty test: czy te dane wpisałbyś do Excela? Jeśli tak, to tabela.
+
+</Notes>
+
+---
+
+<Exercise title="Plan zajęć" time="10 min" result="Trzecia podstrona z tabelą: wiersz nagłówków i co najmniej trzy wiersze danych.">
+
+1. Utwórzcie plik `plan.html` ze szkieletem dokumentu i nagłówkiem `h1`.
+2. Dodajcie tabelę z kolumnami: dzień, godzina, zajęcia.
+3. Pierwszy wiersz to nagłówki (`th`), kolejne to dane (`td`).
+4. Podlinkujcie `plan.html` ze strony głównej.
+5. **Dla szybszych:** dodajcie nad tabelą podpis znacznikiem `caption` i sprawdźcie na MDN, co robi `colspan`.
+
+</Exercise>
+
+<Notes>
+
+Zamiast planu zajęć może być cokolwiek tabelarycznego: cennik, ranking filmów, wyniki meczów. Ważne, żeby były wiersze i kolumny.
+
+Typowy błąd: td wpisane bezpośrednio w table, bez tr. Przeglądarka to naprawi po swojemu, walidator zgłosi błąd.
+
+</Notes>
+
+---
+
+<Section number="04" title="Struktura strony" note="Nagłówek, menu, treść i stopka mają własne znaczniki" />
+
+<Notes>
+
+Punkt kontrolny: około 55. minuty. Sekcja ma 25 minut, w tym dwa zadania: 15 i 10 minut. Slajd o komentarzach wystarczy pokazać przez 30 sekund.
+
+</Notes>
+
+---
+
+<Head kicker="Struktura strony">Pudełka z etykietami</Head>
+
+<CodeDemo id="struktura" title="Struktura strony">
+
+```html
+<header>
+  <h1>Ola Nowak</h1>
+  <nav>
+    <a href="index.html">Start</a>
+    <a href="hobby.html">Hobby</a>
+  </nav>
+</header>
+<main>
+  <h2>O mnie</h2>
+  <p>Studiuję we Wrocławiu.</p>
+</main>
+<footer>
+  <p>Ola Nowak, 2026</p>
+</footer>
+```
+
+</CodeDemo>
+
+<Notes>
+
+Te znaczniki niczego nie zmieniają w wyglądzie. Strona wygląda tak samo jak bez nich. Zmienia się to, co wiedzą o niej programy: przeglądarka, Google, czytnik ekranu.
+
+header to nagłówek strony (logo, tytuł, menu). nav to nawigacja. main to główna treść, jedno na stronę. footer to stopka.
+
+Pokaż pudełka na żywo: otwórz podgląd w piaskownicy, kliknij Zbadaj i najeżdżaj myszą na header, nav, main i footer w kodzie. Przeglądarka podświetla każde pudełko na stronie.
+
+Uwaga na nazwy: head to metryczka dokumentu, header to widoczny nagłówek strony. Studenci regularnie je mylą.
+
+</Notes>
+
+---
+
+<Head kicker="Struktura strony">Pudełko bez nazwy i pudełko z nazwą</Head>
+
+<TwoCol>
+<Col label="Tak się da">
+
+```html
+<div>
+  <a href="index.html">Start</a>
+  <a href="hobby.html">Hobby</a>
+</div>
+```
+
+</Col>
+<Col label="Tak jest lepiej" panel>
+
+```html
+<nav>
+  <a href="index.html">Start</a>
+  <a href="hobby.html">Hobby</a>
+</nav>
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Semantyka">Znaczenie znacznika. nav mówi „to jest menu”, div nie mówi nic. Wybieramy znacznik, który najlepiej opisuje, czym jest treść.</Term>
+  <Term word="div">Pudełko ogólnego przeznaczenia. Używamy go, gdy żaden znacznik z nazwą nie pasuje, najczęściej do układu w CSS.</Term>
+</Explain>
+
+<Notes>
+
+Czytnik ekranu ma skrót „przejdź do nawigacji” i „przejdź do głównej treści”. Działa tylko wtedy, gdy na stronie są nav i main. Dla osoby niewidomej to różnica między stroną wygodną a męczącą.
+
+Wyszukiwarka z kolei wie, że tekst w main jest ważniejszy niż ten w footer.
+
+div nie jest zły. Przyda się od ćwiczeń 4. Zasada: najpierw szukamy znacznika z nazwą, div bierzemy, gdy żaden nie pasuje.
+
+Inne znaczniki z nazwą, o które mogą zapytać: section (część treści z własnym nagłówkiem), article (samodzielna całość, np. wpis na blogu), aside (treść poboczna).
+
+</Notes>
+
+---
+
+<Exercise title="Wspólne menu i stopka" time="15 min" result="Trzy podstrony z identycznym menu i stopką. Z każdej da się przejść na każdą.">
+
+1. W `index.html` opakujcie tytuł strony w `header`, a treść w `main`.
+2. W `header` dodajcie `nav` z linkami do wszystkich trzech podstron.
+3. Na dole dodajcie `footer` z jednym akapitem.
+4. Skopiujcie `header` i `footer` do `hobby.html` i `plan.html`.
+5. **Dla szybszych:** podzielcie treść `main` na dwie części znacznikiem `section`, każda z własnym `h2`.
+
+</Exercise>
+
+<Notes>
+
+Kopiowanie menu do każdego pliku jest w czystym HTML normalne. Jeśli ktoś zapyta, czy da się to zrobić raz: tak, tym zajmują się systemy takie jak WordPress i generatory stron. O nich będzie wykład 4.
+
+Najczęstsze problemy: nav wklejony poza body, niedomknięty header (reszta strony ląduje w środku), stare linki powrotne, które teraz dublują menu. Te ostatnie można usunąć.
+
+Kto pracuje w piaskownicy, ma jedną stronę: niech zbuduje pełną strukturę w jednym pliku, a linki skieruje na index.html, hobby.html i kontakt.html ze strony przykładowej.
+
+</Notes>
+
+---
+
+<Head kicker="Struktura strony">Komentarz: notatka dla ludzi</Head>
+
+<CodeDemo id="komentarze" title="Komentarze">
+
+```html
+<!-- Menu: to samo na każdej podstronie -->
+<nav>
+  <a href="index.html">Start</a>
+  <a href="hobby.html">Hobby</a>
+</nav>
+
+<!-- <p>Ten akapit jest wyłączony.</p> -->
+<p>Ten akapit widać.</p>
+```
+
+</CodeDemo>
+
+<Notes>
+
+Komentarz przeglądarka pomija, ale każdy może go przeczytać w kodzie strony. Nie wpisujemy tam haseł ani niczego prywatnego.
+
+Dwa zastosowania: opis fragmentu kodu i chwilowe wyłączenie fragmentu bez kasowania. W VS Code: zaznacz linie i Ctrl+/ (ukośnik).
+
+</Notes>
+
+---
+
+<Head kicker="Struktura strony">Sędzia: walidator W3C</Head>
+
+<Tools>
+  <Tool name="Walidator W3C" by="World Wide Web Consortium" tag="darmowy" url="validator.w3.org">
+    Wklejacie kod albo wgrywacie plik, dostajecie listę błędów z numerami linii.
+  </Tool>
+  <Tool name="Jak czytać wynik" by="Dwa rodzaje uwag">
+    **Error**: błąd, trzeba poprawić. **Warning**: ostrzeżenie, warto przeczytać. Poprawiajcie od góry: jeden błąd często wywołuje kilka następnych.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="Walidacja">Automatyczne sprawdzenie, czy kod jest zgodny z regułami języka. Przeglądarka wybacza błędy, walidator je wypisuje.</Term>
+</Explain>
+
+<Notes>
+
+Na stronie walidatora wybierz zakładkę „Validate by Direct Input” i wklej cały kod, albo „Validate by File Upload” i wskaż plik.
+
+Komunikaty są po angielsku. Najczęstsze: „Unclosed element” (niezamknięty element), „Stray end tag” (zamknięcie bez otwarcia), „An img element must have an alt attribute” (brak alt), „Element X not allowed as child of element Y” (element w złym miejscu).
+
+W projekcie zaliczeniowym warunkiem jest zero błędów w walidatorze.
+
+</Notes>
+
+---
+
+<Exercise title="Zepsuta strona" time="10 min" result="Strona kawiarni, która wyświetla się poprawnie i przechodzi walidator bez błędów.">
+
+1. Otwórzcie zepsutą stronę przyciskiem poniżej. W kodzie jest **siedem błędów**.
+2. Zacznijcie od najgroźniejszego: dlaczego podgląd jest pusty?
+3. Szukajcie oczami, a gdy utkniecie, wklejcie kod do walidatora.
+4. Kto pierwszy naprawi wszystkie, podnosi rękę.
+
+<CodeDemo id="zepsuta" title="Zepsuta strona" compact>
+
+```html
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <title>Kawiarnia BREW<title>
+  </head>
+  <body>
+    <h1>Kawiarnia BREW</h2>
+    <p>Kawa z <strong>lokalnej palarni</p></strong>
+    <img scr="img/kawa.jpg" alt="Filiżanka kawy z góry">
+
+    <h2>Menu</h2>
+    <ul>
+      <li>Espresso</li>
+      <li>Flat white</li>
+      <p>Sernik z wiśniami</p>
+    </ul>
+    <img src="img/sernik.jpg" width="300">
+
+    <h2>Kontakt</h2>
+    <p>Napisz do nas przez <a href="kontakt.htm">formularz</a>.</p>
+  </body>
+</html>
+```
+
+</CodeDemo>
+
+</Exercise>
+
+<Notes>
+
+Klucz, od góry: 1. title zamknięty bez ukośnika, przez co cała strona jest „tytułem” i podgląd jest pusty. 2. h1 zamknięty jako h2. 3. strong i p zamknięte w złej kolejności. 4. scr zamiast src, więc obrazu nie ma. 5. p zamiast li wewnątrz listy. 6. Drugi obraz bez alt. 7. Link do kontakt.htm zamiast kontakt.html.
+
+Błąd 7 nie wyjdzie w walidatorze: to poprawny HTML, tylko adres jest zły. Trzeba kliknąć link. Dobra okazja, żeby powiedzieć: walidator sprawdza składnię, nie sens.
+
+Uwaga: te notatki są w kodzie strony ze slajdami. Student, który znajdzie tu klucz przez „Zbadaj”, właśnie użył umiejętności z ćwiczeń 1.
+
+Kto pracuje w VS Code, może w piaskownicy kliknąć „Pobierz index.html” i naprawiać u siebie.
+
+</Notes>
+
+---
+
+<Head kicker="Projekt">Kamień milowy 1: wybierzcie temat</Head>
+
+<Agenda>
+  <AgendaItem title="Temat" note="Wizytówka, wymyślona firma, hobby, wydarzenie" />
+  <AgendaItem title="Trzy podstrony" note="Połączone wspólnym menu" />
+  <AgendaItem title="Dwa obrazy" note="Każdy z sensownym opisem w alt" />
+  <AgendaItem title="Lista i tabela" note="Po jednej, tam gdzie pasują do treści" />
+  <AgendaItem title="Struktura" note="header, nav, main i footer na każdej podstronie" />
+  <AgendaItem title="Walidator" note="Zero błędów na każdej podstronie" />
+</Agenda>
+
+<Notes>
+
+To pierwsza z siedmiu części projektu zaliczeniowego. Strona nie ma jeszcze wyglądu i tak ma być: wygląd dochodzi od ćwiczeń 3.
+
+Podpowiedz tematy osobom bez pomysłu: strona ulubionej kawiarni, klubu sportowego, zespołu, koła naukowego, własnego psa. Wymyślona firma jest wygodna, bo nie trzeba podawać prawdziwych danych.
+
+Strony ćwiczeniowe „O mnie”, hobby i plan można przerobić na projekt albo zacząć od nowa w nowym folderze.
+
+Ustal termin: kamień milowy 1 powinien być gotowy przed ćwiczeniami 3.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Atrybut" note="Nazwa, znak równości, wartość w cudzysłowie" />
+  <AgendaItem title="Link" note="a z atrybutem href, tekst mówi, dokąd prowadzi" />
+  <AgendaItem title="Ścieżka względna" note="Liczona od bieżącego pliku, małe litery" />
+  <AgendaItem title="Obraz" note="img z src i obowiązkowym alt" />
+  <AgendaItem title="Tabela" note="table, tr, th, td. Tylko do danych" />
+  <AgendaItem title="Struktura" note="header, nav, main, footer zamiast samych div" />
+</Agenda>
+
+<Notes>
+
+Punkt kontrolny: około 85. minuty.
+
+Przypomnij o ściądze HTML (link na stronie grupy i na slajdzie „Wszystko jest w przeglądarce” z ćwiczeń 1): study.growthhacking.pl/materialy/html-css/sciagi/html.html. Mieści wszystko z ćwiczeń 1 i 2 na jednej stronie.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Wasza strona działa. Jeszcze nie wygląda."
+  lead="Na następnych ćwiczeniach dodamy kolory, kroje pisma i odstępy. Zaczynamy CSS."
+/>
+
+<Notes>
+
+Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+
+Na pożegnanie: przypomnij o zachowaniu plików. Cały folder projektu trzeba mieć na następnych zajęciach.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
+
+<Notes>
+
+Dwa zadania, razem 25 minut. Oba pasują też jako praca dla chętnych przed ćwiczeniami 3.
+
+</Notes>
+
+---
+
+<Exercise title="Kontakt" time="10 min" result="Linki, które otwierają program pocztowy, wybierają numer i przewijają stronę.">
+
+1. Dodajcie link z adresem `mailto:` i wymyślonym adresem e-mail.
+2. Dodajcie link z adresem `tel:` i wymyślonym numerem telefonu.
+3. Nadajcie stopce atrybut `id="kontakt"`.
+4. Dodajcie w menu link `href="#kontakt"`. Co robi po kliknięciu?
+5. **Dla szybszych:** link „Do góry” na dole strony.
+
+</Exercise>
+
+<Notes>
+
+mailto: otwiera program pocztowy z wpisanym adresem. tel: na telefonie wybiera numer, na komputerze zwykle nic nie robi albo pyta o aplikację.
+
+id to atrybut, który nadaje elementowi unikalną nazwę. Link z krzyżykiem i tą nazwą przewija stronę do elementu. Żeby zobaczyć efekt, strona musi być dłuższa niż okno: można chwilowo zmniejszyć okno przeglądarki.
+
+Link „Do góry”: href="#" albo id nadane elementowi header.
+
+W piaskownicy linki z krzyżykiem nie przewijają podglądu. To ograniczenie ramki, we własnym pliku działają.
+
+</Notes>
+
+---
+
+<Exercise title="Film i mapa" time="15 min" result="Podstrona z osadzonym filmem z YouTube i mapą z zaznaczonym miejscem.">
+
+1. Otwórzcie dowolny film na YouTube: **Udostępnij → Umieść** i skopiujcie kod.
+2. Wklejcie go do jednej z podstron. Jaki znacznik dostaliście?
+3. W Mapach Google znajdźcie miejsce: **Udostępnij → Umieszczanie mapy** i skopiujcie kod.
+4. Wklejcie mapę pod filmem. Zmieńcie atrybuty `width` i `height`.
+5. **Dla szybszych:** przeczytajcie kod i wypiszcie atrybuty, których jeszcze nie znacie.
+
+</Exercise>
+
+<Notes>
+
+Oba serwisy dają znacznik iframe: ramkę, w której wyświetla się inna strona. Tak samo działają podglądy na naszych slajdach.
+
+Zadanie uczy czytać cudzy kod: znacznik jest nowy, ale zasada ta sama. Nazwa, atrybuty z wartościami, zamknięcie.
+
+Nazwy opcji w YouTube i Mapach Google zmieniają się. Sprawdź je przed zajęciami. W piaskownicy osadzone ramki mogą się nie wyświetlić, to zadanie robimy we własnym pliku.
+
+</Notes>

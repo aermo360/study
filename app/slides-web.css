@@ -31,6 +31,7 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.cd__code .uni-code--dense { font-size: 26px; line-height: 1.4; }
 .cd--stack .cd__code .uni-code { font-size: var(--type-code); }
 
 .cd__result,
@@ -123,7 +124,10 @@
 .ex__steps .dl { margin-top: 0; }
 
 /* ---- Telefon (tryb czytania) ---- */
-.deck-reading .cd { display: flex; flex-direction: column; min-height: 0; gap: 12px; --cd-zoom: 1; }
+/* Slajd rośnie z treścią, więc demo nie może liczyć na „resztę wysokości”: bierze tyle, ile potrzebuje. */
+.deck-reading .cd { display: flex; flex: none; flex-direction: column; min-height: 0; gap: 12px; --cd-zoom: 1; }
+.deck-reading .cd__code,
+.deck-reading .cd__result { flex: none; }
 .deck-reading .cd__code { gap: 8px; }
 .deck-reading .cd__code .uni-code,
 .deck-reading .cd--stack .cd__code .uni-code { padding: 14px 16px; font-size: var(--type-code); }

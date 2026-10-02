@@ -1,0 +1,760 @@
+---
+title: "HTML i CSS · Ćw. 1 · Jak działa strona i pierwszy HTML"
+footer: "Podstawy HTML i CSS · ćwiczenia 1"
+course: Podstawy HTML i CSS
+description: "Ćwiczenia 1 — przeglądarka i serwer, trzy warstwy strony, narzędzia deweloperskie, szkielet dokumentu, nagłówki, akapity, listy."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Ćwiczenia 1"
+  subtitle="Jak działa strona i pierwszy HTML"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+Budżet 90 minut: start 10 · jak działa strona 25 · narzędzia 10 · pierwszy dokument 20 · treść 20 · zamknięcie 5. Zadania z zegarem: 40 minut.
+
+Okno prelegenta (klawisz P) pokazuje te notatki i zegar od startu. Na każdym slajdzie z numerem sekcji jest punkt kontrolny czasu.
+
+Po slajdzie końcowym jest sekcja „Zapas” z dwoma dodatkowymi zadaniami (25 minut). Sięgnij po nią, jeśli grupa skończy wcześniej.
+
+Przed zajęciami sprawdź w pracowni: czy jest VS Code i czy da się doinstalować rozszerzenie Live Server. Jeśli nie, wszyscy pracują w piaskownicy (study.growthhacking.pl/piaskownica) i nic nie tracą.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Jak działa strona" note="Przeglądarka, serwer i trzy rodzaje plików" />
+  <AgendaItem title="Narzędzia" note="Edytor kodu i podgląd na żywo" />
+  <AgendaItem title="Pierwszy dokument" note="Znacznik i szkielet strony" />
+  <AgendaItem title="Treść" note="Nagłówki, akapity, listy" />
+</Agenda>
+
+<Notes>
+
+Powiedz wprost: dziś nikt nie musi nic umieć. Zaczynamy od zera, a na koniec każdy ma własną stronę „O mnie” w przeglądarce.
+
+Zapytaj, kto kiedykolwiek widział kod HTML. Osoby z doświadczeniem poproś, żeby brały kroki „Dla szybszych” w zadaniach i pomagały sąsiadom.
+
+</Notes>
+
+---
+
+<Head kicker="Cel semestru">Taką stronę zbudujecie sami</Head>
+
+<Browser src="/materialy/html-css/demo/index.html" url="kawiarnia-brew.pl" zoom="1.3" />
+
+<Notes>
+
+To prawdziwa strona, nie obrazek: nagłówek z menu, sekcja powitalna, trzy karty, stopka. Zbudowana wyłącznie z tego, czego nauczymy się na tych ćwiczeniach.
+
+Całość to trzy pliki HTML i jeden plik CSS, razem około 400 linijek. Każdy z Was zrobi podobną, na własny temat.
+
+Jeśli ktoś zapyta o podstrony: Menu i Kontakt też istnieją, pokażemy je na kolejnych zajęciach.
+
+</Notes>
+
+---
+
+<Head kicker="Zasady">Jak pracujemy i jak zaliczamy</Head>
+
+<Agenda>
+  <AgendaItem title="8 ćwiczeń" note="Krótka teoria, potem piszecie sami" />
+  <AgendaItem title="Projekt" note="Własna strona, która rośnie z zajęć na zajęcia" />
+  <AgendaItem title="Oddanie" note="Na ostatnich ćwiczeniach: link do strony i dwa pytania o Wasz kod" />
+  <AgendaItem title="Test z pojęć" note="Na ostatnim wykładzie, pytania zamknięte" />
+  <AgendaItem title="AI" note="Najpierw uczymy się ręcznie. Agentów AI używamy od ćwiczeń 7" />
+  <AgendaItem title="Błędy" note="Są częścią pracy. Tu każdy błąd da się cofnąć" />
+</Agenda>
+
+<Notes>
+
+Dopasuj do regulaminu uczelni: obecności, terminy, skala ocen. Tego slajdu nie da się napisać za Ciebie.
+
+Projekt oceniamy według prostej listy: poprawny HTML, sensowna struktura, osobny plik CSS, układ, wersja na telefon, estetyka, umiejętność wyjaśnienia dwóch wskazanych fragmentów kodu.
+
+Dlaczego AI dopiero później: żeby umieć ocenić i poprawić to, co agent napisze. Bez podstaw nie widać, kiedy AI się myli.
+
+</Notes>
+
+---
+
+<Head kicker="Materiały">Wszystko jest w przeglądarce</Head>
+
+<Tools>
+  <Tool name="Slajdy" by="Strona grupy" tag="link od prowadzącego">
+    Te same slajdy otwieracie u siebie. Każdy przykład kodu ma przycisk „Otwórz w piaskownicy”.
+  </Tool>
+  <Tool name="Piaskownica" by="Kod po lewej, strona po prawej" tag="bez instalacji" url="study.growthhacking.pl/piaskownica">
+    Miejsce do prób. Zapisuje Waszą wersję w przeglądarce i pozwala pobrać gotowy plik.
+  </Tool>
+  <Tool name="Ściąga HTML" by="Jedna strona" tag="do druku" url="study.growthhacking.pl/materialy/html-css/sciagi/html.html">
+    Najważniejsze znaczniki z przykładami. Przyda się na każdych ćwiczeniach.
+  </Tool>
+</Tools>
+
+<Notes>
+
+Podaj studentom link do strony grupy (panel → Grupy → adres dla studentów). Poczekaj, aż wszyscy otworzą slajdy na swoich komputerach.
+
+Pokaż na żywo: kliknij „Otwórz w piaskownicy” na dowolnym slajdzie z kodem dalej w prezentacji, zmień jedno słowo, zobacz efekt.
+
+Uwaga na wspólne komputery: piaskownica pamięta kod w przeglądarce. Przed wyjściem „Pobierz index.html” i „Zacznij od nowa”.
+
+</Notes>
+
+---
+
+<Section number="01" title="Jak działa strona" note="Co się dzieje między wpisaniem adresu a zobaczeniem strony" />
+
+<Notes>
+
+Punkt kontrolny: około 10. minuty. Ta sekcja ma 25 minut, w tym 10 minut zadania.
+
+</Notes>
+
+---
+
+<Ask
+  title="Co się dzieje, gdy wpisujecie adres strony?"
+  lead="Wpisujecie adres, naciskacie Enter. Po sekundzie widzicie stronę. Co wydarzyło się w tej sekundzie?"
+/>
+
+<Notes>
+
+Daj minutę na odpowiedzi z sali. Zwykle padają: „łączy się z internetem”, „pobiera stronę”, „Google”. Wszystko zapisuj w głowie, do odpowiedzi wrócisz na następnym slajdzie.
+
+Nie poprawiaj jeszcze. Celem jest, żeby zauważyli, że korzystają z tego codziennie, a nie wiedzą, jak działa.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa strona">Przeglądarka pyta, serwer odpowiada</Head>
+
+<NodeFlow nodes="Ty:wpisujesz adres|Przeglądarka:wysyła prośbę o stronę|Serwer:odsyła pliki|Przeglądarka:składa z plików stronę" />
+
+<Explain>
+  <Term word="Przeglądarka">Program, który pobiera pliki strony i rysuje z nich to, co widzisz: Chrome, Firefox, Safari, Edge.</Term>
+  <Term word="Serwer">Komputer włączony całą dobę, na którym leżą pliki strony. Wysyła je każdemu, kto o nie poprosi.</Term>
+  <Term word="Adres URL">Dokładne wskazanie, o który plik na którym serwerze prosimy, np. uczelnia.pl/plan.html.</Term>
+</Explain>
+
+<Notes>
+
+Najważniejsze zdanie zajęć: strona to pliki, które serwer wysyła, a przeglądarka składa u Ciebie na komputerze.
+
+Analogia: restauracja. Ty zamawiasz (adres), kelner niesie zamówienie do kuchni (przeglądarka wysyła prośbę), kuchnia wydaje danie (serwer odsyła pliki), kelner stawia je na stole (przeglądarka rysuje stronę).
+
+Częste pytanie: „a gdzie tu Google?”. Google to też strona, która pomaga znaleźć adres. Samo wyświetlanie strony odbywa się bez niego.
+
+Szczegóły (DNS, HTTP) są na wykładzie 1. Tutaj wystarczy ten obrazek.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa strona">Strona to trzy rodzaje plików</Head>
+
+<Tools>
+  <Tool name="HTML" by="Treść i struktura" tag="ściany domu">
+    Co jest na stronie: nagłówki, akapity, obrazy, linki. Od tego zaczynamy.
+  </Tool>
+  <Tool name="CSS" by="Wygląd" tag="wykończenie">
+    Jak to wygląda: kolory, kroje pisma, odstępy, układ. Od ćwiczeń 3.
+  </Tool>
+  <Tool name="JavaScript" by="Zachowanie" tag="instalacje">
+    Co się dzieje po kliknięciu: menu, galerie, formularze. Poza zakresem tego przedmiotu.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="HTML (HyperText Markup Language)">Język znaczników: zwykły tekst, w którym specjalnymi znacznikami opisujemy, czym jest każdy fragment.</Term>
+  <Term word="CSS (Cascading Style Sheets)">Arkusze stylów: osobny plik z regułami wyglądu dla elementów HTML.</Term>
+</Explain>
+
+<Notes>
+
+Analogia domu: HTML to ściany i pokoje (bez nich nie ma domu), CSS to farba, podłogi i meble, JavaScript to prąd i automatyczna brama.
+
+Podkreśl: wszystkie trzy to zwykłe pliki tekstowe. Da się je otworzyć w Notatniku. Nie potrzeba żadnego specjalnego programu ani licencji.
+
+HTML nie jest językiem programowania: nie ma w nim warunków ani obliczeń. To język opisu. Dzięki temu jest prosty.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa strona">Ta sama strona bez CSS</Head>
+
+<TwoCol>
+<Col label="HTML i CSS">
+
+<Browser src="/materialy/html-css/demo/index.html" url="kawiarnia-brew.pl" zoom="0.72" height="560" />
+
+</Col>
+<Col label="Sam HTML" alt>
+
+<Browser src="/materialy/html-css/demo/index.html" url="kawiarnia-brew.pl" zoom="0.72" height="560" nocss />
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Po prawej jest dokładnie ten sam plik HTML, tylko bez arkusza stylów. Treść została: nagłówki, tekst, obrazy, linki. Zniknął wygląd.
+
+Wniosek dla studentów: przez pierwsze dwa spotkania nasze strony będą wyglądać jak ta po prawej. To normalne. Wygląd dojdzie na ćwiczeniach 3.
+
+Możesz pokazać to samo na żywo na dowolnej stronie w Firefoksie: Widok → Styl strony → Bez stylu.
+
+</Notes>
+
+---
+
+<Head kicker="Narzędzia w przeglądarce">Zajrzyjcie pod maskę: „Zbadaj”</Head>
+
+1. Otwórzcie dowolną stronę w Chrome, Edge lub Firefoksie.
+2. Kliknijcie **prawym przyciskiem** myszy na nagłówek lub tekst.
+3. Wybierzcie **Zbadaj** (albo naciśnijcie F12).
+4. Po prawej lub na dole otworzy się kod tej strony.
+
+<Explain>
+  <Term word="Narzędzia deweloperskie (DevTools)">Panel wbudowany w każdą przeglądarkę. Pokazuje kod strony, którą oglądasz, i pozwala go chwilowo zmieniać.</Term>
+</Explain>
+
+<Notes>
+
+Pokaż na żywo na stronie uczelni albo portalu informacyjnym. Najedź myszą na linie kodu: przeglądarka podświetla odpowiadający fragment strony. To robi wrażenie i od razu tłumaczy, że kod i strona to to samo.
+
+Na Macu: Cmd+Option+I. W Safari trzeba najpierw włączyć menu Programowanie w ustawieniach, więc w pracowni używamy Chrome lub Edge.
+
+Jeśli panel otworzy się na dole i jest ciasno: trzy kropki w rogu panelu → „Dock side” → po prawej.
+
+</Notes>
+
+---
+
+<Exercise title="Redaktor naczelny" time="10 min" result="Zrzut ekranu portalu z nagłówkiem, który sami napisaliście.">
+
+1. Otwórzcie stronę główną dowolnego portalu informacyjnego.
+2. Prawy przycisk na największym tytule → **Zbadaj**.
+3. W kodzie kliknijcie dwukrotnie tekst tytułu, wpiszcie własny, Enter.
+4. Zróbcie zrzut ekranu. Potem odświeżcie stronę (F5). Co się stało?
+5. **Dla szybszych:** znajdźcie obraz i podmieńcie adres w atrybucie `src` na adres innego zdjęcia.
+
+</Exercise>
+
+<Notes>
+
+Chodź po sali. Najczęstszy kłopot: dwuklik trafia w znacznik zamiast w tekst. Pokaż, że trzeba kliknąć w sam tekst między znacznikami.
+
+Drugi kłopot: tytuł jest linkiem i po zmianie tekstu ktoś klika go na stronie. Wtedy wystarczy „Wstecz” i jeszcze raz.
+
+Po zadaniu zapytaj: „co się stało po odświeżeniu?”. Odpowiedź prowadzi do następnego slajdu.
+
+Warto dodać jedno zdanie o odpowiedzialności: taki zrzut wygląda jak prawdziwy. Dlatego zrzut ekranu nie jest dowodem na nic.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Wniosek"
+  title="Zmieniliście stronę tylko u siebie"
+  lead="Przeglądarka pokazuje kopię plików, którą dostała z serwera. Po odświeżeniu pobiera je od nowa."
+/>
+
+<Notes>
+
+To domyka obrazek z przeglądarką i serwerem: pliki przyjechały do Was, zmieniliście swoją kopię, serwer o niczym nie wie.
+
+Wniosek praktyczny na cały semestr: w narzędziach deweloperskich można eksperymentować bez strachu. Niczego nie da się zepsuć na stałe.
+
+</Notes>
+
+---
+
+<Section number="02" title="Narzędzia" note="Edytor kodu i podgląd na żywo" />
+
+<Notes>
+
+Punkt kontrolny: około 35. minuty. Sekcja ma 10 minut. Jeśli instalacja w pracowni się przeciąga, nie czekaj: kto nie ma VS Code, pracuje dziś w piaskownicy.
+
+</Notes>
+
+---
+
+<Head kicker="Narzędzia">Czym piszemy strony</Head>
+
+<Tools>
+  <Tool name="VS Code" by="Microsoft" tag="darmowy" url="code.visualstudio.com">
+    Edytor kodu: koloruje znaczniki, podpowiada, pilnuje wcięć. Standard w branży.
+  </Tool>
+  <Tool name="Live Server" by="Rozszerzenie VS Code" tag="darmowe">
+    Otwiera stronę w przeglądarce i odświeża ją po każdym zapisie pliku.
+  </Tool>
+  <Tool name="Piaskownica" by="Plan B" tag="bez instalacji" url="study.growthhacking.pl/piaskownica">
+    Gdy na komputerze nie da się nic zainstalować. Kod i podgląd w jednej karcie.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="Edytor kodu">Notatnik dla programistów. Zapisuje zwykły tekst, ale pomaga go pisać: koloruje, podpowiada, domyka znaczniki.</Term>
+</Explain>
+
+<Notes>
+
+Instalacja Live Server: w VS Code ikona klocków po lewej (Extensions), wpisz „Live Server”, autor Ritwick Dey, Install. Potem prawy przycisk na pliku index.html → „Open with Live Server”.
+
+Bez Live Server też się da: dwuklik na pliku index.html otwiera go w przeglądarce, a po każdej zmianie trzeba zapisać plik i nacisnąć F5.
+
+Dlaczego nie Word: Word zapisuje formatowanie, a nie czysty tekst. Kod musi być zwykłym tekstem.
+
+</Notes>
+
+---
+
+<Head kicker="Narzędzia">Folder projektu i plik index.html</Head>
+
+<TwoCol>
+<Col label="Jeden folder na stronę">
+
+```text
+moja-strona/
+├── index.html
+└── img/
+```
+
+</Col>
+<Col label="Zasady nazw" panel>
+
+- Strona główna zawsze nazywa się `index.html`
+- Małe litery, bez spacji i polskich znaków
+- Zamiast spacji myślnik: `o-mnie.html`
+- Rozszerzenie `.html`, nie `.txt`
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Dlaczego index.html: serwer, zapytany o sam adres bez nazwy pliku, szuka pliku o tej nazwie. To umowa obowiązująca wszędzie.
+
+Dlaczego bez spacji i polskich znaków: w adresach internetowych zamieniają się w ciągi typu %20 i %C5%82, a na części serwerów wielkość liter ma znaczenie. Nawyk „małe litery i myślniki” oszczędza godzin szukania błędów.
+
+Typowy błąd w Windows: plik nazywa się index.html.txt, bo system ukrywa rozszerzenia. W VS Code widać prawdziwą nazwę na karcie pliku.
+
+</Notes>
+
+---
+
+<Exercise title="Stanowisko pracy" time="5 min" result="Pusty plik index.html otwarty w edytorze.">
+
+1. Utwórzcie folder `moja-strona`.
+2. W VS Code: **Plik → Otwórz folder** i wskażcie ten folder.
+3. Utwórzcie w nim plik `index.html`.
+4. Zainstalujcie rozszerzenie **Live Server**.
+5. **Bez VS Code:** otwórzcie piaskownicę i pracujcie w niej.
+
+</Exercise>
+
+<Notes>
+
+Powiedz, gdzie utworzyć folder: tam, gdzie pliki przetrwają do końca zajęć (pulpit, dysk sieciowy, pendrive). Na wspólnych komputerach poproś, żeby na koniec skopiowali folder na swój dysk albo wysłali sobie mailem.
+
+Nie czekaj na wszystkich z instalacją Live Server. Kto nie zdąży, otwiera plik dwuklikiem i odświeża ręcznie.
+
+</Notes>
+
+---
+
+<Section number="03" title="Pierwszy dokument" note="Znacznik i szkielet, który ma każda strona" />
+
+<Notes>
+
+Punkt kontrolny: około 45. minuty. Sekcja ma 20 minut, w tym 10 minut zadania. Jeśli jesteś 10 minut po czasie, skróć omawianie head i body do jednego zdania.
+
+</Notes>
+
+---
+
+<Head kicker="Pierwszy dokument">Anatomia elementu</Head>
+
+<Anatomy
+  lang="Jeden element HTML"
+  parts="<h1>:znacznik otwierający|Cześć, świecie!:treść|</h1>:znacznik zamykający"
+/>
+
+<Explain>
+  <Term word="Znacznik (tag)">Nazwa w nawiasach ostrych. Mówi przeglądarce, czym jest tekst: nagłówkiem, akapitem, linkiem.</Term>
+  <Term word="Element">Znacznik otwierający, treść i znacznik zamykający razem. Zamykający różni się tylko ukośnikiem.</Term>
+</Explain>
+
+<Notes>
+
+Napisz to na żywo w piaskownicy: najpierw sam tekst „Cześć, świecie!”, potem dodaj znaczniki h1 i pokaż, jak zmienia się wygląd.
+
+h1 to skrót od heading 1, czyli nagłówek pierwszego stopnia. Nazwy znaczników są angielskimi skrótami: p to paragraph, a to anchor, img to image.
+
+Najczęstszy błąd początkujących: brak ukośnika w znaczniku zamykającym albo brak zamknięcia. Przeglądarka nie zgłosi błędu, tylko narysuje stronę inaczej, niż chcieliśmy.
+
+</Notes>
+
+---
+
+<Head kicker="Pierwszy dokument">Szkielet, który ma każda strona</Head>
+
+<CodeDemo id="szkielet" title="Szkielet dokumentu">
+
+```html title="index.html"
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <title>Moja pierwsza strona</title>
+  </head>
+  <body>
+    <h1>Cześć, świecie!</h1>
+  </body>
+</html>
+```
+
+</CodeDemo>
+
+<Notes>
+
+Przejdź linijka po linijce. DOCTYPE: informacja dla przeglądarki, że to współczesny HTML. html: początek i koniec dokumentu, lang="pl" mówi, że strona jest po polsku. head: informacje o stronie. body: wszystko, co widać.
+
+meta charset="utf-8" odpowiada za polskie znaki. Bez tej linijki zamiast „ś” i „ż” mogą pojawić się krzaczki. Pokaż to: usuń linijkę w piaskownicy tylko wtedy, gdy masz czas, efekt zależy od przeglądarki.
+
+Wcięcia nie mają znaczenia dla przeglądarki, mają znaczenie dla ludzi: pokazują, co jest w środku czego.
+
+Niektóre znaczniki nie mają zamknięcia, bo nie mają treści: meta, a później img i br.
+
+</Notes>
+
+---
+
+<Head kicker="Pierwszy dokument">Głowa i ciało dokumentu</Head>
+
+<TwoCol>
+<Col label="head: informacje o stronie">
+
+- Tytuł widoczny na karcie przeglądarki
+- Kodowanie znaków, czyli polskie litery
+- Później: podpięcie arkusza CSS
+- **Nie wyświetla się na stronie**
+
+</Col>
+<Col label="body: treść strony" panel>
+
+- Nagłówki i akapity
+- Listy, linki, obrazy
+- Wszystko, co widzi odwiedzający
+- **To tutaj dziś piszemy**
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Pokaż kartę przeglądarki: tekst ze znacznika title jest na karcie, w zakładkach i w wynikach Google. Na samej stronie go nie ma.
+
+Częsty błąd: nagłówek h1 wpisany do head albo title wpisany do body. Zasada do zapamiętania: head to metryczka, body to treść.
+
+</Notes>
+
+---
+
+<Exercise title="Cześć, świecie" time="10 min" result="Strona z Waszym nagłówkiem w przeglądarce i własnym tytułem na karcie.">
+
+1. Przepiszcie szkielet z poprzedniego slajdu do `index.html`. Ręcznie, bez kopiowania.
+2. Zapiszcie plik (Ctrl+S) i otwórzcie podgląd: prawy przycisk → **Open with Live Server**.
+3. Zmieńcie tekst nagłówka i tytuł strony na własne.
+4. Zapiszcie i sprawdźcie kartę przeglądarki.
+5. **Dla szybszych:** usuńcie `</h1>` i zobaczcie, co się stanie. Potem naprawcie.
+
+</Exercise>
+
+<Notes>
+
+Dlaczego ręcznie: palce muszą raz przejść przez nawiasy ostre i ukośniki. Kolejne szkielety można już generować: w VS Code wpisz wykrzyknik i naciśnij Tab.
+
+Najczęstsze problemy: plik niezapisany (kropka zamiast krzyżyka na karcie pliku w VS Code), literówka w nazwie znacznika, plik zapisany jako .txt.
+
+Jeśli ktoś nic nie widzi w przeglądarce: sprawdź, czy tekst jest w body, a nie w head.
+
+</Notes>
+
+---
+
+<Section number="04" title="Treść" note="Nagłówki, akapity, wyróżnienia i listy" />
+
+<Notes>
+
+Punkt kontrolny: około 65. minuty. Sekcja ma 20 minut, w tym 15 minut zadania. Slajdy z przykładami omawiaj krótko, po minucie każdy: studenci i tak wrócą do nich w zadaniu.
+
+</Notes>
+
+---
+
+<Head kicker="Treść">Nagłówki i akapity</Head>
+
+<CodeDemo id="naglowki" title="Nagłówki i akapity">
+
+```html
+<h1>Ola Nowak</h1>
+<p>Studiuję we Wrocławiu.</p>
+
+<h2>Co robię</h2>
+<p>Uczę się budować strony.</p>
+
+<h3>Po godzinach</h3>
+<p>Chodzę po górach.</p>
+```
+
+</CodeDemo>
+
+<Notes>
+
+Nagłówków jest sześć stopni, od h1 do h6. W praktyce używa się trzech. Na stronie jest jeden h1: to tytuł całej strony.
+
+Kluczowa myśl: nagłówek wybieramy według ważności, a nie wielkości liter. Wielkość zmienimy potem w CSS. Wyszukiwarki i czytniki ekranu budują z nagłówków spis treści strony.
+
+p to akapit. Przeglądarka sama dodaje odstęp nad i pod nim.
+
+Od tego slajdu każdy przykład to fragment, który wpisujemy wewnątrz body.
+
+</Notes>
+
+---
+
+<Head kicker="Treść">Wyróżnienia i nowa linia</Head>
+
+<CodeDemo id="wyroznienia" title="Wyróżnienia">
+
+```html
+<p>To jest <strong>ważne</strong>,
+a to <em>zaakcentowane</em>.</p>
+
+<p>Pierwsza linia<br>
+druga linia</p>
+
+<hr>
+
+<p>Nowy wątek.</p>
+```
+
+</CodeDemo>
+
+<Notes>
+
+Zwróć uwagę sali na pierwsze dwie linijki: w kodzie jest Enter po przecinku, a na stronie tekst płynie dalej. Przeglądarka ignoruje Entery i wielokrotne spacje w kodzie. Nową linię robi dopiero br, nowy akapit robi p.
+
+strong to mocne wyróżnienie (domyślnie pogrubienie), em to akcent (domyślnie kursywa). hr to pozioma linia oddzielająca wątki.
+
+Typowy błąd: kilka br pod rząd, żeby zrobić odstęp. Odstępy robi się w CSS. Na razie zostawiamy to, co daje przeglądarka.
+
+</Notes>
+
+---
+
+<Head kicker="Treść">Listy</Head>
+
+<CodeDemo id="listy" title="Listy">
+
+```html
+<h2>Lubię</h2>
+<ul>
+  <li>kawę</li>
+  <li>góry</li>
+</ul>
+
+<h2>Plan dnia</h2>
+<ol>
+  <li>Pobudka</li>
+  <li>Zajęcia</li>
+</ol>
+```
+
+</CodeDemo>
+
+<Notes>
+
+ul to unordered list, lista punktowana. ol to ordered list, lista numerowana. li to list item, jeden punkt. Numery nadaje przeglądarka: jeśli dopiszemy punkt w środku, numeracja poprawi się sama.
+
+Lista to dwa poziomy znaczników: zewnętrzny ul lub ol i w środku li. Samo li bez listy to błąd.
+
+Pytanie do sali: kiedy numerowana, a kiedy punktowana? Numerowana, gdy kolejność ma znaczenie: przepis, instrukcja, ranking.
+
+</Notes>
+
+---
+
+<Head kicker="Treść">Zagnieżdżanie: pudełka w pudełkach</Head>
+
+<CodeDemo id="zagniezdzanie" title="Lista w liście">
+
+```html
+<ul>
+  <li>Napoje
+    <ul>
+      <li>kawa</li>
+      <li>herbata</li>
+    </ul>
+  </li>
+  <li>Ciasta</li>
+</ul>
+```
+
+</CodeDemo>
+
+<Explain>
+  <Term word="Zagnieżdżanie">Element w środku innego elementu. Zamykamy w odwrotnej kolejności niż otwieraliśmy: ostatni otwarty, pierwszy zamknięty.</Term>
+</Explain>
+
+<Notes>
+
+Narysuj to na tablicy jako pudełka: duże pudełko ul, w nim pudełko li „Napoje”, a w nim kolejne ul z dwoma li. Każde pudełko trzeba zamknąć, zanim zamkniemy to, w którym leży.
+
+Wcięcia w kodzie odpowiadają pudełkom. W VS Code: zaznacz wszystko i Shift+Alt+F, edytor sam poprawi wcięcia.
+
+Błąd krzyżowania: otwarte strong, potem em, zamknięte strong, potem em. Poprawnie zamykamy najpierw em.
+
+</Notes>
+
+---
+
+<Exercise title="O mnie" time="15 min" result="Strona „O mnie”: tytuł, dwa nagłówki niższego stopnia, dwa akapity i lista.">
+
+1. W `index.html` zmieńcie `h1` na swoje imię lub pseudonim.
+2. Dodajcie nagłówek `h2` „O mnie” i dwa akapity. W jednym użyjcie `strong`.
+3. Dodajcie `h2` „Lubię” i listę punktowaną z trzema pozycjami.
+4. Zapisujcie i sprawdzajcie w przeglądarce po każdym kroku.
+5. **Dla szybszych:** lista numerowana „Mój plan na ten semestr” i lista w liście.
+
+</Exercise>
+
+<Notes>
+
+To pierwsza wersja strony, która będzie rosła przez cały semestr. Powiedz, żeby nie wyrzucali pliku.
+
+Nie muszą podawać prawdziwych danych. Pseudonim albo wymyślona postać są w porządku: strony będziemy potem publikować w internecie.
+
+Chodź po sali i szukaj trzech rzeczy: niezamknięte li, tekst wpisany poza body, brak zapisu pliku. Kto skończy, pomaga sąsiadowi.
+
+Jeśli zostaje mniej niż 15 minut: krok 3 i 5 przenieś na początek ćwiczeń 2.
+
+</Notes>
+
+---
+
+<Head kicker="Treść">Gdy strona nie wygląda tak, jak miała</Head>
+
+<Agenda>
+  <AgendaItem title="Plik niezapisany" note="Kropka przy nazwie pliku w VS Code. Ctrl+S" />
+  <AgendaItem title="Niezamknięty znacznik" note="Wszystko poniżej jest nagłówkiem albo pogrubione" />
+  <AgendaItem title="Literówka w znaczniku" note="Przeglądarka nie zgłasza błędu, tylko ignoruje nieznany znacznik" />
+  <AgendaItem title="Zły plik" note="Przeglądarka pokazuje starą wersję albo plik .txt" />
+</Agenda>
+
+<Notes>
+
+Te cztery przyczyny tłumaczą większość problemów na pierwszych zajęciach. Naucz kolejności sprawdzania: zapis, zamknięcia, literówki, właściwy plik.
+
+Ważna różnica wobec innych języków: HTML wybacza. Nie ma komunikatu o błędzie. Przeglądarka zgaduje, co autor miał na myśli, i czasem zgaduje źle. Dlatego piszemy starannie i patrzymy na kolory w edytorze: znacznik w złym kolorze to zwykle literówka.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Strona to pliki" note="Serwer je wysyła, przeglądarka składa" />
+  <AgendaItem title="Trzy warstwy" note="HTML treść, CSS wygląd, JavaScript zachowanie" />
+  <AgendaItem title="„Zbadaj”" note="Kod każdej strony można podejrzeć i chwilowo zmienić" />
+  <AgendaItem title="Element" note="Znacznik otwierający, treść, znacznik zamykający" />
+  <AgendaItem title="Szkielet" note="DOCTYPE, html, head, body" />
+  <AgendaItem title="Treść" note="h1–h6, p, strong, em, ul, ol, li" />
+</Agenda>
+
+<Notes>
+
+Punkt kontrolny: około 85. minuty. Zapytaj dwie osoby: „co dziś było dla Ciebie nowe?”. To lepsze podsumowanie niż czytanie listy.
+
+Przypomnij o zachowaniu plików: skopiować folder moja-strona albo pobrać plik z piaskownicy.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Po przerwie"
+  title="Linki, obrazy i druga podstrona"
+  lead="Jedna strona to jeszcze nie serwis. Za chwilę połączymy kilka stron linkami i dodamy zdjęcia."
+/>
+
+<Notes>
+
+Jeśli ćwiczenia 2 są innego dnia: zadaj jedno pytanie na pożegnanie. „Sprawdźcie w domu przez Zbadaj, ile nagłówków h1 ma strona główna Waszego ulubionego serwisu”.
+
+Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
+
+<Notes>
+
+Ta sekcja jest tylko wtedy, gdy grupa skończyła przed czasem. Dwa zadania, razem 25 minut. Oba można też zadać chętnym do domu.
+
+</Notes>
+
+---
+
+<Exercise title="Przepis" time="15 min" result="Strona z przepisem: składniki jako lista punktowana, kroki jako lista numerowana.">
+
+1. Utwórzcie w folderze nowy plik `przepis.html` ze szkieletem dokumentu.
+2. Nagłówek `h1` z nazwą potrawy i akapit z jednym zdaniem opisu.
+3. `h2` „Składniki” i lista punktowana.
+4. `h2` „Przygotowanie” i lista numerowana z co najmniej czterema krokami.
+5. **Dla szybszych:** w składnikach lista w liście (np. „Ciasto” i „Krem”).
+
+</Exercise>
+
+<Notes>
+
+Zadanie utrwala szkielet (piszą go drugi raz) i różnicę między ul a ol. Na ćwiczeniach 2 połączymy tę stronę linkiem ze stroną główną.
+
+W VS Code szkielet generuje wykrzyknik i Tab. Kto pisał go już ręcznie, może teraz skorzystać.
+
+</Notes>
+
+---
+
+<Exercise title="Redaktor naczelny 2" time="10 min" result="Zrzut znanej strony przerobionej tak, żeby nikt nie poznał oryginału.">
+
+1. Otwórzcie stronę główną dużego sklepu internetowego.
+2. Przez **Zbadaj** zmieńcie nazwę i cenę jednego produktu.
+3. Zaznaczcie w kodzie baner lub reklamę i naciśnijcie Delete.
+4. Znajdźcie w kodzie trzy znaczniki, które już znacie.
+5. **Dla szybszych:** policzcie, ile nagłówków `h1` i `h2` ma ta strona (Ctrl+F w panelu kodu).
+
+</Exercise>
+
+<Notes>
+
+Cel: oswoić się z czytaniem cudzego kodu. Prawdziwe strony są duże i pełne nieznanych znaczników, ale h1, p, ul i li są w nich wszędzie.
+
+Krok 5 przygotowuje temat z wykładu 2: hierarchia nagłówków. Wiele dużych stron ma z nią bałagan, co jest dobrym punktem do rozmowy.
+
+</Notes>
