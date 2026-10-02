@@ -1,5 +1,8 @@
 # Ćwiczenia 1: rozwiązania i wzorce
 
+Budżet po dodaniu slajdów powitalnych: start 20 min (poznajmy się, obecność, zasady), potem 25 · 10 · 20 · 15.
+Zadanie „O mnie” ma 10 minut i można je dokończyć na początku ćwiczeń 2.
+
 ## „O mnie”: wzorcowy wynik
 
 ```html

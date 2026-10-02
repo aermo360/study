@@ -2,6 +2,7 @@
 title: "HTML i CSS · Ćw. 1 · Jak działa strona i pierwszy HTML"
 footer: "Podstawy HTML i CSS · ćwiczenia 1"
 course: Podstawy HTML i CSS
+folder: Podstawy HTML i CSS
 description: "Ćwiczenia 1 — przeglądarka i serwer, trzy warstwy strony, narzędzia deweloperskie, szkielet dokumentu, nagłówki, akapity, listy."
 ---
 
@@ -14,7 +15,9 @@ description: "Ćwiczenia 1 — przeglądarka i serwer, trzy warstwy strony, narz
 
 <Notes>
 
-Budżet 90 minut: start 10 · jak działa strona 25 · narzędzia 10 · pierwszy dokument 20 · treść 20 · zamknięcie 5. Zadania z zegarem: 40 minut.
+Budżet 90 minut: start 20 · jak działa strona 25 · narzędzia 10 · pierwszy dokument 20 · treść i zamknięcie 15. Zadania z zegarem: 35 minut.
+
+Start jest dłuższy niż na kolejnych zajęciach: poznajemy się, sprawdzamy obecność i omawiamy zasady. Jeśli przedstawianie się potrwa ponad 10 minut, zadanie „O mnie” z końca zajęć dokończcie na początku ćwiczeń 2.
 
 Okno prelegenta (klawisz P) pokazuje te notatki i zegar od startu. Na każdym slajdzie z numerem sekcji jest punkt kontrolny czasu.
 
@@ -29,6 +32,7 @@ Przed zajęciami sprawdź w pracowni: czy jest VS Code i czy da się doinstalowa
 <Head kicker="Agenda">Plan zajęć</Head>
 
 <Agenda>
+  <AgendaItem title="Poznajmy się" note="Kim jestem, jak będą wyglądały zajęcia, zasady zaliczenia" />
   <AgendaItem title="Jak działa strona" note="Przeglądarka, serwer i trzy rodzaje plików" />
   <AgendaItem title="Narzędzia" note="Edytor kodu i podgląd na żywo" />
   <AgendaItem title="Pierwszy dokument" note="Znacznik i szkielet strony" />
@@ -39,7 +43,147 @@ Przed zajęciami sprawdź w pracowni: czy jest VS Code i czy da się doinstalowa
 
 Powiedz wprost: dziś nikt nie musi nic umieć. Zaczynamy od zera, a na koniec każdy ma własną stronę „O mnie” w przeglądarce.
 
-Zapytaj, kto kiedykolwiek widział kod HTML. Osoby z doświadczeniem poproś, żeby brały kroki „Dla szybszych” w zadaniach i pomagały sąsiadom.
+Najpierw kilka minut o tym, kim jestem i jak pracujemy. Potem od razu do klawiatury.
+
+</Notes>
+
+---
+
+<Head kicker="Poznajmy się">Kim jestem?</Head>
+
+<TwoCol>
+<Col>
+
+![Arkadiusz Morawski](/decks/prezentacja-1/img-001.jpg)
+
+</Col>
+<Col label="Znajdź mnie">
+
+<QrRow>
+  <Qr src="/decks/prezentacja-1/img-002.png" label="LinkedIn" caption="linkedin.com/in/arekmorawski" />
+  <Qr src="/decks/prezentacja-1/qr-telegram.png" label="Telegram" caption="Mój kanał" />
+</QrRow>
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Dwie minuty o sobie: czym się zajmujesz zawodowo i skąd znasz strony internetowe od strony praktycznej (SEO, sklepy, własne projekty).
+
+Daj chwilę na zeskanowanie kodów. Powiedz, którym kanałem najszybciej się z Tobą skontaktować w sprawach zajęć.
+
+</Notes>
+
+---
+
+<Head kicker="Poznajmy się">Czym się zajmuję</Head>
+
+<TwoCol media>
+<Col>
+
+- SEO
+- e-commerce
+- afiliacja
+- AI i marketing w AI
+- Fortnite
+
+</Col>
+<Col>
+
+![Fortnite — postaci z gier w jednym uniwersum](/decks/prezentacja-1/fortnite.webp)
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Most do tematu przedmiotu: każda z tych rzeczy opiera się na stronach internetowych. W SEO czyta się kod strony oczami wyszukiwarki, w e-commerce i afiliacji strona jest miejscem sprzedaży, a AI coraz częściej te strony pisze.
+
+To dobry moment, żeby powiedzieć, po co marketerowi HTML i CSS: nie po to, żeby zostać programistą, tylko żeby rozumieć, na czym pracuje.
+
+</Notes>
+
+---
+
+<Head kicker="Poznajmy się">Jaki mam pomysł na te zajęcia?</Head>
+
+- Kodu nie da się nauczyć na pamięć — trzeba go **pisać**
+- Zajęcia mają być praktyczne: dużo ćwiczymy, mało teorii
+- AI napisze stronę w trzy minuty. Ktoś musi umieć ocenić, czy dobrze
+- To ja jestem tu dla Was, nie Wy dla mnie
+- Dobre zajęcia muszą być trochę jak stand-up
+
+<Notes>
+
+Slajd z „Prezentacji 1” dopasowany do tego przedmiotu: pierwszy i trzeci punkt mówiły tam o marketingu.
+
+Punkt o AI zapowiada plan semestru: najpierw uczymy się ręcznie, a od ćwiczeń 7 pracujemy z agentami AI i sprawdzamy ich kod.
+
+Punkt o błędach warto dodać od siebie: tu nic nie da się zepsuć na stałe, każdy błąd widać od razu i da się cofnąć.
+
+</Notes>
+
+---
+
+<Ask kicker="Na start" title="Sprawdzenie obecności" lead="…i powiedzcie coś o sobie." />
+
+<Notes>
+
+Przy każdej osobie zapytaj o jedno: czy kiedykolwiek widziała kod strony. Dzięki temu od razu wiesz, kto jest początkujący, a kto może pomagać sąsiadom i brać kroki „Dla szybszych”.
+
+Pilnuj czasu: przy dwudziestu osobach po pół minuty na osobę to dziesięć minut.
+
+</Notes>
+
+---
+
+<Head kicker="Materiały do nauki">Co czytać i oglądać</Head>
+
+<TwoCol>
+<Col label="Oglądać — YouTube">
+
+- Matt Diggity — SEO
+- Julian Goldie — SEO
+- Noah Kagan
+- Gary Vaynerchuk
+
+</Col>
+<Col label="Czytać" alt>
+
+- **Książki**
+  - Tim Ferriss — Czterogodzinny tydzień pracy
+  - Noah Kagan — Jak straciłem 170 milionów dolarów?
+  - Sean Ellis — Hacking growth
+- **Newslettery**
+  - The Hustle, Explosive Topics
+- **Blogi**
+  - Okdork.com, Ahrefs, Hobo — SEO
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Lista przeniesiona bez zmian z „Prezentacji 1”: to źródła o marketingu i SEO.
+
+Do samego HTML i CSS dopowiedz ustnie dwa adresy: developer.mozilla.org (dokumentacja każdego znacznika, część po polsku) i web.dev/learn (darmowe kursy). Oba wrócą na slajdach w ćwiczeniach 2 i 8.
+
+</Notes>
+
+---
+
+<Head kicker="Zasady">Zasady zaliczenia</Head>
+
+- Obecność na zajęciach — minimum <Mark>51%</Mark>
+- Praca na zajęciach
+- Test na koniec — zawsze, także na ćwiczeniach
+
+<Notes>
+
+„Praca na zajęciach” na tym przedmiocie to projekt: własna strona budowana z ćwiczeń na ćwiczenia. Szczegóły są na slajdzie za chwilę.
+
+Test na koniec ćwiczeń: gotowy quiz powtórkowy jest w sekcji „Zapas” ćwiczeń 8, a pula 30 pytań z kluczem w repozytorium (rozwiazania/html-css/test-pula.md). Zdecyduj, czy test na ćwiczeniach jest osobny, czy wspólny z testem na ostatnim wykładzie, i powiedz to studentom wprost.
 
 </Notes>
 
@@ -61,20 +205,20 @@ Jeśli ktoś zapyta o podstrony: Menu i Kontakt też istnieją, pokażemy je na 
 
 ---
 
-<Head kicker="Zasady">Jak pracujemy i jak zaliczamy</Head>
+<Head kicker="Projekt">Jak pracujemy przez semestr</Head>
 
 <Agenda>
   <AgendaItem title="8 ćwiczeń" note="Krótka teoria, potem piszecie sami" />
-  <AgendaItem title="Projekt" note="Własna strona, która rośnie z zajęć na zajęcia" />
+  <AgendaItem title="Projekt" note="Własna strona na wybrany temat" />
+  <AgendaItem title="Kamienie milowe" note="Po każdych ćwiczeniach strona dostaje kolejny element" />
   <AgendaItem title="Oddanie" note="Na ostatnich ćwiczeniach: link do strony i dwa pytania o Wasz kod" />
-  <AgendaItem title="Test z pojęć" note="Na ostatnim wykładzie, pytania zamknięte" />
   <AgendaItem title="AI" note="Najpierw uczymy się ręcznie. Agentów AI używamy od ćwiczeń 7" />
   <AgendaItem title="Błędy" note="Są częścią pracy. Tu każdy błąd da się cofnąć" />
 </Agenda>
 
 <Notes>
 
-Dopasuj do regulaminu uczelni: obecności, terminy, skala ocen. Tego slajdu nie da się napisać za Ciebie.
+To rozwinięcie punktu „Praca na zajęciach” z poprzedniego slajdu. Dopasuj do regulaminu uczelni: terminy i skala ocen.
 
 Projekt oceniamy według prostej listy: poprawny HTML, sensowna struktura, osobny plik CSS, układ, wersja na telefon, estetyka, umiejętność wyjaśnienia dwóch wskazanych fragmentów kodu.
 
@@ -114,7 +258,7 @@ Uwaga na wspólne komputery: piaskownica pamięta kod w przeglądarce. Przed wyj
 
 <Notes>
 
-Punkt kontrolny: około 10. minuty. Ta sekcja ma 25 minut, w tym 10 minut zadania.
+Punkt kontrolny: około 20. minuty. Ta sekcja ma 25 minut, w tym 10 minut zadania.
 
 </Notes>
 
@@ -284,7 +428,7 @@ Wniosek praktyczny na cały semestr: w narzędziach deweloperskich można eksper
 
 <Notes>
 
-Punkt kontrolny: około 35. minuty. Sekcja ma 10 minut. Jeśli instalacja w pracowni się przeciąga, nie czekaj: kto nie ma VS Code, pracuje dziś w piaskownicy.
+Punkt kontrolny: około 45. minuty. Sekcja ma 10 minut. Jeśli instalacja w pracowni się przeciąga, nie czekaj: kto nie ma VS Code, pracuje dziś w piaskownicy.
 
 </Notes>
 
@@ -378,7 +522,7 @@ Nie czekaj na wszystkich z instalacją Live Server. Kto nie zdąży, otwiera pli
 
 <Notes>
 
-Punkt kontrolny: około 45. minuty. Sekcja ma 20 minut, w tym 10 minut zadania. Jeśli jesteś 10 minut po czasie, skróć omawianie head i body do jednego zdania.
+Punkt kontrolny: około 55. minuty. Sekcja ma 20 minut, w tym 10 minut zadania. Jeśli jesteś 10 minut po czasie, skróć omawianie head i body do jednego zdania.
 
 </Notes>
 
@@ -498,7 +642,7 @@ Jeśli ktoś nic nie widzi w przeglądarce: sprawdź, czy tekst jest w body, a n
 
 <Notes>
 
-Punkt kontrolny: około 65. minuty. Sekcja ma 20 minut, w tym 15 minut zadania. Slajdy z przykładami omawiaj krótko, po minucie każdy: studenci i tak wrócą do nich w zadaniu.
+Punkt kontrolny: około 75. minuty. Do końca zostaje 15 minut: cztery slajdy z przykładami po pół minuty każdy, potem 10 minut zadania. Studenci i tak wrócą do przykładów w zadaniu, a „O mnie” można dokończyć na początku ćwiczeń 2.
 
 </Notes>
 
@@ -631,7 +775,7 @@ Błąd krzyżowania: otwarte strong, potem em, zamknięte strong, potem em. Popr
 
 ---
 
-<Exercise title="O mnie" time="15 min" result="Strona „O mnie”: tytuł, dwa nagłówki niższego stopnia, dwa akapity i lista.">
+<Exercise title="O mnie" time="10 min" result="Strona „O mnie”: tytuł, dwa nagłówki niższego stopnia, dwa akapity i lista.">
 
 1. W `index.html` zmieńcie `h1` na swoje imię lub pseudonim.
 2. Dodajcie nagłówek `h2` „O mnie” i dwa akapity. W jednym użyjcie `strong`.
@@ -649,7 +793,7 @@ Nie muszą podawać prawdziwych danych. Pseudonim albo wymyślona postać są w 
 
 Chodź po sali i szukaj trzech rzeczy: niezamknięte li, tekst wpisany poza body, brak zapisu pliku. Kto skończy, pomaga sąsiadowi.
 
-Jeśli zostaje mniej niż 15 minut: krok 3 i 5 przenieś na początek ćwiczeń 2.
+Jeśli zostaje mniej niż 10 minut: krok 3 i 5 przenieś na początek ćwiczeń 2. Slajd o najczęstszych błędach też może poczekać do kolejnych zajęć.
 
 </Notes>
 
@@ -687,7 +831,7 @@ Ważna różnica wobec innych języków: HTML wybacza. Nie ma komunikatu o błę
 
 <Notes>
 
-Punkt kontrolny: około 85. minuty. Zapytaj dwie osoby: „co dziś było dla Ciebie nowe?”. To lepsze podsumowanie niż czytanie listy.
+Punkt kontrolny: około 88. minuty. Zapytaj dwie osoby: „co dziś było dla Ciebie nowe?”. To lepsze podsumowanie niż czytanie listy.
 
 Przypomnij o zachowaniu plików: skopiować folder moja-strona albo pobrać plik z piaskownicy.
 
