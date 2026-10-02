@@ -13,3 +13,5 @@ Klucze odpowiedzi wpisane w notatkach student może znaleźć przez „Zbadaj”
 - [Ćwiczenia 4](cw-4.md) i rozwiązania zabawy „Odwzoruj obrazek” w `cele/`
 - [Ćwiczenia 5](cw-5.md)
 - [Ćwiczenia 6](cw-6.md)
+- [Ćwiczenia 7 i 8, wykład 4](cw-7-8.md): polecenie do pokazu, publikacja, rubryka oceny projektu
+- [Pula 30 pytań testowych z kluczem](test-pula.md)

@@ -1,0 +1,450 @@
+---
+title: "HTML i CSS · Ćw. 8 · Publikacja i oddanie projektu"
+footer: "Podstawy HTML i CSS · ćwiczenia 8"
+course: Podstawy HTML i CSS
+description: "Ćwiczenia 8 — lista kontrolna projektu, publikacja strony w internecie, ostatnie szlify w head, wzajemna recenzja, pokaz projektów i obrona."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Ćwiczenia 8"
+  subtitle="Publikacja i oddanie projektu"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+Budżet 90 minut: start 5 · publikacja 25 · szlify 20 · pokaz 35 · zamknięcie 5.
+
+Czas pokazu zależy od liczby osób. Przy dwóch minutach na osobę 35 minut wystarcza na około piętnaście projektów. Przy większej grupie: pokaz w czwórkach przy stanowiskach, a Ty chodzisz i zadajesz pytania. Przy mniejszej: sięgnij po quiz z sekcji „Zapas”.
+
+Stan usług: jesień 2026. Netlify Drop publikuje folder przeciągnięty do przeglądarki, a strona bez konta znika po godzinie. Darmowe konto ją zatrzymuje. Sprawdź przed zajęciami, czy to nadal działa tak samo, i przejdź całą ścieżkę raz samodzielnie.
+
+Ustal wcześniej, gdzie studenci wysyłają linki: czat grupy, formularz albo e-mail.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Publikacja" note="Z folderu na komputerze do adresu w internecie" />
+  <AgendaItem title="Szlify" note="Tytuły, opisy i recenzja od sąsiada" />
+  <AgendaItem title="Pokaz" note="Dwie minuty na projekt i dwa pytania o kod" />
+</Agenda>
+
+<Notes>
+
+Powiedz na początku, jak będzie wyglądać ocenianie: kiedy pokaz, kiedy pytania, do kiedy można jeszcze poprawiać.
+
+</Notes>
+
+---
+
+<Head kicker="Zanim opublikujecie">Lista kontrolna projektu</Head>
+
+<Agenda>
+  <AgendaItem title="Poprawny HTML" note="Walidator bez błędów na każdej podstronie" />
+  <AgendaItem title="Struktura" note="header, nav, main, footer, jeden h1, nagłówki po kolei" />
+  <AgendaItem title="Osobny CSS" note="Jeden arkusz podpięty do wszystkich podstron" />
+  <AgendaItem title="Układ" note="Nawigacja i karty na flexboksie, treść w kontenerze" />
+  <AgendaItem title="Telefon" note="Jedna kolumna, nic nie wystaje, formularz działa" />
+  <AgendaItem title="Dostępność" note="Opisy alt, czytelny kontrast, etykiety pól" />
+</Agenda>
+
+<Notes>
+
+To jest rubryka oceny. Siódmy element to rozmowa: umiejętność wyjaśnienia dwóch wskazanych fragmentów kodu.
+
+Daj trzy minuty na samodzielne przejście listy. Kto ma braki, poprawia je w sekcji „Szlify”, po publikacji: opublikowaną stronę można aktualizować.
+
+</Notes>
+
+---
+
+<Section number="01" title="Publikacja" note="Z folderu na komputerze do adresu w internecie" />
+
+<Notes>
+
+Punkt kontrolny: około 5. minuty. Sekcja ma 25 minut, w tym 15 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Publikacja">Od folderu do adresu</Head>
+
+<NodeFlow nodes="Folder:pliki na Waszym komputerze|Wysyłka:przeciągacie folder do usługi|Serwer:pliki leżą na hostingu|Adres:link, który działa u każdego" />
+
+<Explain>
+  <Term word="Hosting statyczny">Usługa, która przechowuje gotowe pliki HTML, CSS i obrazy i wysyła je każdemu, kto wejdzie pod adres. Dla małych stron bywa darmowa.</Term>
+</Explain>
+
+<Notes>
+
+To jest obrazek z pierwszych ćwiczeń, tylko od drugiej strony: wtedy byliście przeglądarką, która prosi o pliki. Dziś umieszczacie pliki na serwerze.
+
+Nasze strony są statyczne (wykład 1): nie potrzebują programu na serwerze ani bazy danych. Dlatego publikacja jest tak prosta.
+
+</Notes>
+
+---
+
+<Head kicker="Publikacja">Gdzie publikujemy</Head>
+
+<Tools>
+  <Tool name="Netlify Drop" by="Przeciągnij folder" tag="używamy dziś" url="app.netlify.com/drop">
+    Folder przeciągnięty do przeglądarki staje się stroną. Darmowe konto sprawia, że strona zostaje.
+  </Tool>
+  <Tool name="GitHub Pages" by="Dla chętnych" tag="darmowe" url="pages.github.com">
+    Publikacja z repozytorium kodu. Więcej kroków, ale tak pracują programiści.
+  </Tool>
+  <Tool name="Własna domena" by="Później" tag="ok. 60–90 zł rocznie">
+    Adres w rodzaju mojafirma.pl zamiast adresu usługi. Podpina się go do tej samej strony.
+  </Tool>
+</Tools>
+
+<Notes>
+
+Netlify Drop bez konta daje adres, który działa godzinę. Po założeniu darmowego konta (adres e-mail) strona zostaje i można ją aktualizować.
+
+Adres będzie miał postać losowa-nazwa.netlify.app. Nazwę można zmienić w ustawieniach strony.
+
+Studenci, którzy mają konto na GitHubie i chcą spróbować: nowe publiczne repozytorium, wgranie plików przez przeglądarkę (Add file → Upload files), potem Settings → Pages → publikacja z gałęzi main. Strona pojawia się pod adresem nazwa-konta.github.io/nazwa-repozytorium po minucie lub dwóch.
+
+Warunki darmowych planów się zmieniają. Sprawdź oba serwisy przed zajęciami.
+
+</Notes>
+
+---
+
+<Head kicker="Publikacja">Krok po kroku</Head>
+
+1. Strona główna nazywa się `index.html` i leży bezpośrednio w folderze projektu.
+2. Otwórzcie [app.netlify.com/drop](https://app.netlify.com/drop).
+3. Przeciągnijcie **cały folder** projektu na stronę.
+4. Załóżcie darmowe konto, żeby strona nie zniknęła po godzinie.
+5. W ustawieniach strony zmieńcie nazwę na czytelną.
+
+<Notes>
+
+Pokaż całą ścieżkę na rzutniku na własnym folderze, zanim sala zacznie.
+
+Najczęstszy błąd: przeciągnięcie samego pliku index.html zamiast folderu. Wtedy strona nie ma arkusza ani obrazów.
+
+Drugi błąd: folder w folderze. Jeśli index.html leży głębiej (projekt/strona/index.html), adres główny pokaże błąd 404.
+
+Założenie konta to decyzja studenta. Kto nie chce zakładać konta, pokazuje projekt w ciągu godziny albo z własnego komputera.
+
+</Notes>
+
+---
+
+<Exercise title="Opublikuj i wyślij link" time="15 min" result="Projekt działa pod publicznym adresem, a link jest u prowadzącego.">
+
+1. Sprawdźcie nazwę i miejsce pliku `index.html`.
+2. Opublikujcie folder projektu.
+3. Otwórzcie adres **na własnym telefonie**. Przejdźcie wszystkie podstrony.
+4. Wyślijcie link w miejsce wskazane przez prowadzącego.
+5. **Dla szybszych:** zmieńcie nazwę strony w adresie na własną.
+
+</Exercise>
+
+<Notes>
+
+Krok 3 to pierwszy prawdziwy test na telefonie w tym semestrze. Do tej pory był tylko tryb urządzenia w przeglądarce.
+
+Chodź po sali z następnym slajdem w głowie: większość problemów po publikacji to cztery te same przyczyny.
+
+</Notes>
+
+---
+
+<Head kicker="Publikacja">Działało u mnie, a w internecie nie</Head>
+
+<Agenda>
+  <AgendaItem title="Wielkość liter" note="Plik Kawa.JPG i adres kawa.jpg to na serwerze dwie różne rzeczy" />
+  <AgendaItem title="Ścieżka z dysku" note="Adres zaczynający się od C: albo file: działa tylko na Waszym komputerze" />
+  <AgendaItem title="Spacje i polskie znaki" note="W nazwach plików i folderów" />
+  <AgendaItem title="Brak index.html" note="Albo index.html schowany w podfolderze" />
+</Agenda>
+
+<Notes>
+
+Wszystkie cztery zasady padły na ćwiczeniach 1 i 2. Teraz widać, po co były: Windows wybacza wielkość liter i spacje, serwer nie.
+
+Diagnoza zepsutego obrazu na opublikowanej stronie: Zbadaj, zakładka Network, odświeżenie. Plik z kodem 404 ma złą ścieżkę albo nazwę. To jest wykład 1 w praktyce.
+
+Po poprawce trzeba opublikować folder jeszcze raz: w panelu usługi, w zakładce z wdrożeniami, przeciągając nową wersję.
+
+</Notes>
+
+---
+
+<Section number="02" title="Szlify" note="Drobiazgi, po których widać staranną stronę" />
+
+<Notes>
+
+Punkt kontrolny: około 30. minuty. Sekcja ma 20 minut: dwa zadania po 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Szlify">Co widać poza stroną</Head>
+
+```html
+<title>Menu — Kawiarnia BREW</title>
+<meta name="description" content="Kawa, herbata i ciasta. Aktualne ceny.">
+<meta property="og:title" content="Kawiarnia BREW">
+<meta property="og:image" content="https://adres-strony/img/kawa.jpg">
+<link rel="icon" href="favicon.png">
+```
+
+<Notes>
+
+Przypomnienie z wykładu 2. title i description: wynik w wyszukiwarce. Znaczniki og: karta z obrazkiem po wklejeniu linku w komunikatorze. icon: mała ikona na karcie przeglądarki.
+
+Każda podstrona ma własny tytuł i opis. Adres obrazu w og:image musi być pełny, z https i domeną: wpisujecie adres swojej opublikowanej strony.
+
+Ikona to mały kwadratowy obraz, na przykład 64 na 64 piksele, w formacie PNG.
+
+Sprawdzenie: wklejcie link do własnej strony w komunikatorze, w rozmowie z samym sobą.
+
+</Notes>
+
+---
+
+<Exercise title="Ostatnie poprawki" time="10 min" result="Każda podstrona ma własny tytuł i opis, a projekt przechodzi listę kontrolną.">
+
+1. Nadajcie każdej podstronie własny `title` i `meta description`.
+2. Uruchomcie walidator i Lighthouse na opublikowanej stronie.
+3. Poprawcie to, co znalazły, i to, co wyszło na telefonie.
+4. Opublikujcie poprawioną wersję.
+5. **Dla szybszych:** znaczniki `og:` i ikona strony.
+
+</Exercise>
+
+<Notes>
+
+Lighthouse na opublikowanej stronie mierzy też szybkość. Jeśli wynik Performance jest niski, przyczyną są prawie zawsze za ciężkie zdjęcia.
+
+Kto ma wszystko gotowe, pomaga sąsiadom albo robi krok dla szybszych.
+
+</Notes>
+
+---
+
+<Exercise title="Recenzja" time="10 min" result="Każdy projekt obejrzany przez drugą osobę na prawdziwym telefonie.">
+
+1. Wymieńcie się linkami z sąsiadem.
+2. Otwórzcie jego stronę na swoim telefonie i przejdźcie wszystkie podstrony.
+3. Powiedzcie dwie rzeczy, które są zrobione dobrze.
+4. Wskażcie jedną, konkretną rzecz do poprawy.
+5. **Dla szybszych:** sprawdźcie stronę sąsiada samą klawiaturą, klawiszem Tab.
+
+</Exercise>
+
+<Notes>
+
+Inny telefon, inna przeglądarka, inne oczy: w dziesięć minut wychodzi więcej problemów niż przez godzinę samodzielnego oglądania.
+
+Poprawki z recenzji można wprowadzić od razu albo po zajęciach, jeśli termin oddania na to pozwala. Powiedz jasno, do kiedy przyjmujesz ostateczną wersję.
+
+</Notes>
+
+---
+
+<Section number="03" title="Pokaz" note="Dwie minuty na projekt i dwa pytania o kod" />
+
+<Notes>
+
+Punkt kontrolny: około 50. minuty. Sekcja ma 35 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz">Jak wygląda prezentacja projektu</Head>
+
+<Agenda>
+  <AgendaItem title="Dwie minuty" note="Na jedną osobę, z zegarem" />
+  <AgendaItem title="Strona na dużym ekranie" note="Otwieram Wasz link na rzutniku" />
+  <AgendaItem title="Jedno zdanie o projekcie" note="Dla kogo jest ta strona i z czego jesteście zadowoleni" />
+  <AgendaItem title="Dwa pytania o kod" note="Pokazujecie fragment i wyjaśniacie, co robi" />
+</Agenda>
+
+<Notes>
+
+Otwieraj linki w kolejności, w jakiej przyszły. Każdą stronę pokaż też w trybie telefonu: to jedno kliknięcie i od razu widać, czy kamień milowy 5 jest zrobiony.
+
+Zegar jest w oknie prelegenta: kliknięcie go zeruje.
+
+Ton: to pokaz, nie egzamin. Większość osób pierwszy raz pokazuje publicznie coś, co sama zbudowała.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz">Przykładowe pytania o kod</Head>
+
+<Agenda>
+  <AgendaItem title="Pokaż regułę, która ustawia ten kolor" />
+  <AgendaItem title="Co się stanie, gdy usunę tę linijkę?" />
+  <AgendaItem title="Dlaczego tu jest nav, a nie div?" />
+  <AgendaItem title="Gdzie jest media query i co zmienia?" />
+  <AgendaItem title="Który element jest kontenerem flex dla tych kart?" />
+  <AgendaItem title="Którą część zrobiło AI i co w niej poprawiliście?" />
+</Agenda>
+
+<Notes>
+
+Pytania są znane z góry, żeby nikogo nie zaskoczyć: sprawdzamy rozumienie własnego kodu, a nie refleks.
+
+Najszybsza metoda zadawania: Zbadaj na opublikowanej stronie, wskazujesz element albo regułę i pytasz. Student odpowiada z miejsca.
+
+Dobra odpowiedź nie musi być podręcznikowa. „To odstęp w środku karty, bez niego tekst dotyka ramki” jest pełną odpowiedzią na pytanie o padding.
+
+Jeśli ktoś nie umie wyjaśnić fragmentu, który napisało AI: to jest właśnie sytuacja, przed którą ostrzegały ćwiczenia 7. Daj drugą szansę na innym fragmencie.
+
+</Notes>
+
+---
+
+<Head kicker="Zamknięcie">Co dalej, jeśli się spodobało</Head>
+
+<Tools>
+  <Tool name="MDN" by="Mozilla" tag="dokumentacja" url="developer.mozilla.org/pl">
+    Opis każdego znacznika i każdej właściwości z przykładami. Pierwsze miejsce, do którego warto zajrzeć.
+  </Tool>
+  <Tool name="web.dev" by="Google" tag="kursy" url="web.dev/learn">
+    Darmowe kursy HTML, CSS, dostępności i szybkości stron.
+  </Tool>
+  <Tool name="JavaScript" by="Trzecia warstwa" tag="następny krok" url="javascript.info">
+    Język, który dodaje stronie zachowanie: menu, galerie, formularze.
+  </Tool>
+</Tools>
+
+<Notes>
+
+Punkt kontrolny: około 85. minuty.
+
+Dla osób z marketingu najbardziej praktyczne następne kroki to nie programowanie, tylko: system zarządzania treścią (WordPress), podstawy SEO technicznego i analityka. Do wszystkich trzech HTML i CSS z tego semestru są fundamentem.
+
+Wykład 4 pokaże, jak te elementy składają się w całość, i zakończy się testem.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie semestru">Co umiecie po ośmiu ćwiczeniach</Head>
+
+<Agenda>
+  <AgendaItem title="Czytać kod strony" note="Każdej, nie tylko własnej" />
+  <AgendaItem title="Pisać HTML" note="Ze strukturą, którą rozumie człowiek, Google i czytnik ekranu" />
+  <AgendaItem title="Stylować w CSS" note="Kolory, typografia, pudełka, układ" />
+  <AgendaItem title="Dopasować stronę do telefonu" note="Viewport, elastyczne obrazy, media queries" />
+  <AgendaItem title="Pracować z agentem AI" note="Opisać zadanie i ocenić wynik" />
+  <AgendaItem title="Opublikować stronę" note="I zdiagnozować, gdy coś nie działa" />
+</Agenda>
+
+<Notes>
+
+Wróć na chwilę do pierwszych ćwiczeń: wtedy pokazałeś gotową stronę kawiarni i powiedziałeś „taką zbudujecie sami”. Każdy na sali ma teraz własną pod publicznym adresem.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Macie własną stronę w internecie"
+  lead="Zbudowaliście ją od pustego pliku. Wyślijcie link komuś, kto nie wierzył, że to potraficie."
+/>
+
+<Notes>
+
+Przypomnij termin testu na wykładzie 4 i to, że pula pytań powstała ze slajdów „Pytania kontrolne”.
+
+Przy małej grupie i zapasie czasu: przejdź do sekcji „Zapas” z quizem powtórkowym.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Quiz powtórkowy przed testem" />
+
+<Notes>
+
+Cztery pytania, około 10 minut. Przekrój przez cały semestr, w stylu pytań testowych.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 1 z 4">Przed testem</Head>
+
+<Quiz
+  question="Strona wyświetla błąd 404. Co to znaczy?"
+  answers="Serwer ma awarię|Pod tym adresem nie ma pliku|Brakuje połączenia z internetem|Strona została przeniesiona na stałe"
+  correct="2"
+  why="Kod 404 oznacza, że serwer działa i zrozumiał pytanie, ale pod tą ścieżką nic nie ma. Awaria serwera to kody z piątką, przeniesienie to 301."
+/>
+
+<Notes>
+
+Wykład 1.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 2 z 4">Przed testem</Head>
+
+<Quiz
+  question="Który znacznik najlepiej opisuje menu strony?"
+  answers="`<div class=&quot;menu&quot;>`|`<nav>`|`<header>`|`<ul>`"
+  correct="2"
+  why="`nav` oznacza nawigację i jest rozumiany przez wyszukiwarki i czytniki ekranu. Nazwa klasy jest zrozumiała tylko dla autora."
+/>
+
+<Notes>
+
+Ćwiczenia 2 i wykład 2.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 3 z 4">Przed testem</Head>
+
+<Quiz
+  question="Reguła `.cena` daje kolor czerwony, a niżej reguła `p` daje czarny. Jaki kolor ma akapit z klasą `cena`?"
+  answers="Czarny, bo reguła jest niżej|Czerwony, bo klasa jest dokładniejsza niż znacznik|Żaden|Zależy od przeglądarki"
+  correct="2"
+  why="Najpierw liczy się dokładność selektora, dopiero przy remisie kolejność w pliku."
+/>
+
+<Notes>
+
+Ćwiczenia 3 i wykład 3.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 4 z 4">Przed testem</Head>
+
+<Quiz
+  question="Co robi reguła w bloku `@media (max-width: 700px)`?"
+  answers="Działa tylko w druku|Działa na ekranach szerszych niż 700 pikseli|Działa na ekranach o szerokości do 700 pikseli|Ustawia szerokość strony na 700 pikseli"
+  correct="3"
+  why="`max-width: 700px` to warunek „najwyżej 700 pikseli”. Tak dopasowuje się układ do telefonu."
+/>
+
+<Notes>
+
+Ćwiczenia 6 i wykład 3.
+
+</Notes>

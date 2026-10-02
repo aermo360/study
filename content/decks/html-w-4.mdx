@@ -1,0 +1,562 @@
+---
+title: "HTML i CSS · W4 · Jak dziś powstają strony"
+footer: "Podstawy HTML i CSS · wykład 4"
+course: Podstawy HTML i CSS
+description: "Wykład 4 — kreatory, CMS-y i frameworki, JavaScript w pięć minut, szybkość strony, SEO techniczne, AI w tworzeniu stron, powtórka i test."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Wykład 4"
+  subtitle="Jak dziś powstają strony. Powtórka i test"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+Budżet 90 minut: start 5 · jak dziś powstają strony 20 · AI w tworzeniu stron 25 · powtórka 15 · test 20 · zamknięcie 5.
+
+Test jest na końcu. Pula 30 pytań z kluczem jest w repozytorium: rozwiazania/html-css/test-pula.md. Wybierz 15–20 pytań i przygotuj je w formie, której wymaga uczelnia (papier, formularz, platforma). Sześć pytań próbnych na slajdach nie powtarza się w puli dosłownie.
+
+Jeśli test ma inny termin albo formę: sekcja 4 skraca się do jednego slajdu z zasadami, a zyskane 15 minut przeznacz na pokaz agenta i dłuższą powtórkę.
+
+Stan narzędzi AI: jesień 2026. Sprawdź nazwy i dostępność przed wykładem. Do pokazu potrzebny jest Claude Code albo inny agent na Twoim komputerze.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan wykładu</Head>
+
+<Agenda>
+  <AgendaItem title="Jak dziś powstają strony" note="Kreatory, CMS-y, frameworki i co jest pod spodem" />
+  <AgendaItem title="AI w tworzeniu stron" note="Co potrafi agent i kto odpowiada za wynik" />
+  <AgendaItem title="Powtórka" note="Mapa pojęć z trzech wykładów i próbny test" />
+  <AgendaItem title="Test" note="Dwadzieścia minut, pytania zamknięte" />
+</Agenda>
+
+<Notes>
+
+Powiedz na początku, o której zaczyna się test, żeby sala nie myślała o nim przez pierwszą godzinę.
+
+</Notes>
+
+---
+
+<Section number="01" title="Jak dziś powstają strony" note="Cztery drogi i jeden wspólny fundament" />
+
+<Notes>
+
+Punkt kontrolny: około 5. minuty. Sekcja ma 20 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Jak dziś powstają strony">Cztery drogi do własnej strony</Head>
+
+<Tools>
+  <Tool name="Kreator" by="Wix, Squarespace i podobne" tag="bez kodu">
+    Układasz stronę myszą z gotowych klocków. Szybko, w abonamencie, w granicach tego, co przewidział kreator.
+  </Tool>
+  <Tool name="CMS" by="WordPress i podobne" tag="najpopularniejsze">
+    Panel do treści i gotowe szablony. Blogi, strony firm, sklepy. Około 43% wszystkich stron.
+  </Tool>
+  <Tool name="Framework" by="React, Next.js i podobne" tag="dla programistów">
+    Narzędzia do budowy aplikacji w przeglądarce: bankowość, poczta, sklepy z tysiącami produktów.
+  </Tool>
+  <Tool name="Ręcznie albo z AI" by="HTML i CSS" tag="pełna kontrola">
+    Tak, jak robiliście na ćwiczeniach. Wizytówka, strona wydarzenia, landing page kampanii.
+  </Tool>
+</Tools>
+
+<Notes>
+
+Wybór zależy od tego, kto będzie stronę utrzymywał i jak często zmienia się treść. Blog z codziennymi wpisami: CMS. Jednorazowa strona kampanii: ręcznie albo z AI. Aplikacja z logowaniem: framework i zespół programistów.
+
+Udział WordPressa: W3Techs, 2026 (wykład 1).
+
+Dla osób z marketingu najczęstsza codzienność to druga droga: panel WordPressa albo sklepu, w którym co jakiś czas trzeba „zajrzeć do kodu”.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo">Pod spodem zawsze jest HTML i CSS</Head>
+
+1. Otwieram stronę zrobioną w WordPressie i klikam **Zbadaj**.
+2. Szukamy znajomych znaczników: `header`, `nav`, `h1`, `img` z `alt`.
+3. Otwieram duży sklep internetowy. To samo.
+4. Otwieram stronę z ćwiczeń. To samo, tylko mniej.
+
+<Notes>
+
+Pokaz, 3 minuty. Dowolna strona firmowa na WordPressie i dowolny duży sklep.
+
+Wniosek: niezależnie od tego, czym strona została zrobiona, do przeglądarki przyjeżdża HTML i CSS. Kreator, CMS i framework to różne sposoby ich wytwarzania. Dlatego umiejętność czytania HTML i CSS przydaje się przy każdej z czterech dróg.
+
+Po czym poznać WordPressa w kodzie: adresy zawierające wp-content.
+
+</Notes>
+
+---
+
+<Head kicker="Jak dziś powstają strony">JavaScript w pięć minut</Head>
+
+```js
+const przycisk = document.querySelector(".przycisk");
+
+przycisk.addEventListener("click", () => {
+  document.body.classList.toggle("ciemny");
+});
+```
+
+<Explain>
+  <Term word="JavaScript">Język programowania działający w przeglądarce. Reaguje na działania użytkownika i zmienia drzewo dokumentu oraz klasy elementów.</Term>
+</Explain>
+
+<Notes>
+
+Czytamy po ludzku: znajdź element z klasą przycisk (selektor jak w CSS). Gdy ktoś go kliknie, dodaj albo zdejmij z body klasę ciemny. Resztę robi CSS: reguła dla tej klasy zmienia kolory.
+
+To jest trzecia warstwa z pierwszego wykładu. JavaScript najczęściej nie rysuje niczego sam, tylko przełącza klasy i zmienia treść, a wygląd dalej opisuje CSS.
+
+Pokaz, 1 minuta: F12, zakładka Console, wpisz document.body.style.background = "gold" i naciśnij Enter. Strona zmienia kolor. To JavaScript wykonany na żywo.
+
+Na tym przedmiocie nie piszemy JavaScriptu. Wystarczy rozpoznać go w kodzie: znacznik script i pliki z rozszerzeniem .js.
+
+</Notes>
+
+---
+
+<Head kicker="Jak dziś powstają strony">Szybkość: trzy pomiary, które liczy Google</Head>
+
+| Wskaźnik | Co mierzy | Dobry wynik |
+| --- | --- | --- |
+| LCP | Kiedy widać główną treść strony | Do 2,5 sekundy |
+| INP | Jak szybko strona reaguje na kliknięcie | Do 200 milisekund |
+| CLS | Czy elementy skaczą podczas wczytywania | Do 0,1 |
+
+<Caption>Te trzy wskaźniki to Core Web Vitals. Zakładka Lighthouse w narzędziach deweloperskich mierzy je jednym kliknięciem.</Caption>
+
+<Notes>
+
+Nazwy są trudne, sens prosty: jak szybko coś widać, jak szybko strona reaguje, czy nic nie ucieka spod palca.
+
+Co psuje każdy z nich. LCP: ciężkie zdjęcia. INP: nadmiar skryptów, zwłaszcza reklamowych i śledzących. CLS: obrazy bez podanych wymiarów (wykład 2: width i height).
+
+Dla marketingu to nie jest ciekawostka techniczna: wolna strona traci klientów, zanim zobaczą ofertę, a szybkość jest jednym z sygnałów branych pod uwagę przez wyszukiwarkę.
+
+Pokaz, 2 minuty: Lighthouse, kategoria Performance, na dużym portalu informacyjnym.
+
+Progi według dokumentacji Google (web.dev), stan na 2026.
+
+</Notes>
+
+---
+
+<Head kicker="Jak dziś powstają strony">SEO techniczne w pigułce</Head>
+
+<Agenda>
+  <AgendaItem title="Tytuł i opis" note="Własny title i meta description na każdej podstronie" />
+  <AgendaItem title="Nagłówki" note="Jeden h1 i poziomy po kolei" />
+  <AgendaItem title="Obrazy" note="Opisy alt i rozsądna waga plików" />
+  <AgendaItem title="Telefon i szybkość" note="Strona responsywna i dobre wyniki pomiarów" />
+  <AgendaItem title="Linki" note="Tekst linku mówi, dokąd prowadzi" />
+  <AgendaItem title="HTTPS" note="Kłódka w pasku adresu" />
+</Agenda>
+
+<Explain>
+  <Term word="SEO (Search Engine Optimization)">Dbanie o to, żeby wyszukiwarka dobrze rozumiała stronę i chętnie ją pokazywała. Część techniczna to po prostu porządny HTML.</Term>
+</Explain>
+
+<Notes>
+
+Każdy punkt tej listy był już na zajęciach: tytuł i opis oraz nagłówki i alt na wykładzie 2, telefon na ćwiczeniach 6, HTTPS na wykładzie 1.
+
+Wniosek: techniczne SEO i dostępność to w dużej mierze ta sama praca. Strona dobrze opisana dla czytnika ekranu jest dobrze opisana dla wyszukiwarki i dla modeli AI, które czytają strony.
+
+To jest lista techniczna. Treść, czyli to, czy strona odpowiada na pytania ludzi, jest osobnym i ważniejszym tematem z innych przedmiotów.
+
+</Notes>
+
+---
+
+<Section number="02" title="AI w tworzeniu stron" note="Co potrafi agent i kto odpowiada za wynik" />
+
+<Notes>
+
+Punkt kontrolny: około 25. minuty. Sekcja ma 25 minut, w tym 8 minut pokazu.
+
+</Notes>
+
+---
+
+<Head kicker="AI w tworzeniu stron">Od podpowiedzi do agenta</Head>
+
+<Agenda>
+  <AgendaItem title="Podpowiedzi w edytorze" note="Dokańcza linijkę, którą zaczęliście pisać" />
+  <AgendaItem title="Czat" note="Tłumaczy i daje kod do skopiowania" />
+  <AgendaItem title="Agent w edytorze" note="Sam tworzy i zmienia pliki w projekcie" />
+  <AgendaItem title="Agent w tle" note="Dostaje zadanie i wraca z gotowym wynikiem" />
+  <AgendaItem title="Wy" note="Opisujecie cel i sprawdzacie efekt" />
+</Agenda>
+
+<Notes>
+
+Z każdym szczeblem AI robi więcej samodzielnie, a rola człowieka przesuwa się od pisania do oceniania.
+
+Na ćwiczeniach 3 byliście na drugim szczeblu (czat jako korepetytor), na ćwiczeniach 7 na trzecim (agent w Antigravity).
+
+</Notes>
+
+---
+
+<Head kicker="AI w tworzeniu stron">Jak pracuje agent</Head>
+
+<NodeFlow nodes="Zadanie:człowiek opisuje cel|Plan:agent rozpisuje kroki|Kod:tworzy i zmienia pliki|Sprawdzenie:uruchamia, szuka błędów, poprawia|Ocena:człowiek przegląda i akceptuje" />
+
+<Explain>
+  <Term word="Agent kodujący">Program z modelem AI, który sam planuje pracę, zapisuje pliki i sprawdza wynik. Przykłady: Claude Code, Antigravity, Codex.</Term>
+</Explain>
+
+<Notes>
+
+Pierwszy i ostatni bloczek należą do człowieka. Środek wykonuje agent, w pętli: pisze, sprawdza, poprawia.
+
+Im lepiej opisany cel i im uważniejsza ocena, tym lepszy wynik. To są dwie umiejętności, które ćwiczyliście na ćwiczeniach 7.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 8 min">Agent buduje podstronę</Head>
+
+1. Otwieram projekt strony kawiarni i uruchamiam agenta.
+2. Proszę o nową podstronę z opiniami klientów, w istniejącym stylu.
+3. Czytamy plan, zanim powstanie kod.
+4. Oglądamy zmiany: które pliki ruszył i co dopisał.
+5. Sprawdzamy wynik w przeglądarce i w walidatorze.
+
+<Notes>
+
+Polecenie: „Dodaj podstronę opinie.html z trzema opiniami klientów. Użyj istniejącego style.css, tych samych klas i kolorów, tego samego nagłówka i stopki. Dodaj link w menu na wszystkich podstronach. Bez JavaScriptu. Najpierw pokaż plan.”
+
+Pliki strony przykładowej są w repozytorium: public/materialy/html-css/demo. Skopiuj je przed pokazem do osobnego folderu.
+
+Zwróć uwagę sali na dwie rzeczy: agent musiał zmienić cztery pliki (nową podstronę i menu w trzech starych), oraz czy trzymał się istniejących klas, czy dopisał własne style.
+
+Nie pomijaj kroku 5. Sala ma zobaczyć, że praca kończy się na sprawdzeniu, a nie na komunikacie „gotowe”.
+
+</Notes>
+
+---
+
+<Head kicker="AI w tworzeniu stron">Co AI robi dobrze, a co źle</Head>
+
+<TwoCol>
+<Col label="Dobrze">
+
+- Szybki pierwszy szkic strony
+- Powtarzalna praca: dziesięć podobnych kart
+- Tłumaczenie cudzego kodu
+- Szukanie przyczyny błędu z komunikatu
+
+</Col>
+<Col label="Źle" alt>
+
+- Zmyśla pliki, adresy i dane
+- Pisze za dużo i powtarza się
+- Nie widzi strony tak jak człowiek
+- Mówi „działa” bez sprawdzenia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Lewa kolumna to praca, w której liczy się szybkość i wzorce. Prawa to miejsca, w których potrzebny jest ktoś, kto wie, jak ma być.
+
+Najważniejszy punkt po prawej: model nie ma pojęcia, czy strona jest ładna, czytelna i czy pasuje do marki. Może to sprawdzić tylko człowiek, patrząc na ekran.
+
+</Notes>
+
+---
+
+<Head kicker="AI w tworzeniu stron">Programowanie przez rozmowę</Head>
+
+<Stat value="0" unit=" linijek" source="Określenie „vibe coding” spopularyzował Andrej Karpathy w lutym 2025.">
+  kodu napisanych ręcznie. Opisujecie, co ma powstać, AI pisze, Wy oceniacie efekt.
+</Stat>
+
+<Explain>
+  <Term word="Vibe coding">Budowanie programu albo strony przez opisywanie celu zamiast pisania kodu.</Term>
+  <Term word="Haczyk">Świetne do prototypów i narzędzi dla siebie. Gdy w grę wchodzą klienci, pieniądze i dane, ktoś musi rozumieć, co powstało.</Term>
+</Explain>
+
+<Notes>
+
+Uczciwie: mała strona firmowa może dziś powstać w całości w ten sposób. Tak powstała też strona z tymi slajdami.
+
+Różnica między zabawą a pracą zawodową jest w drugim terminie. Kto nie rozumie kodu, nie zauważy, że formularz wysyła dane tam, gdzie nie powinien, albo że strona jest nieczytelna dla czytnika ekranu.
+
+Po tym przedmiocie macie przewagę nad osobą, która zaczyna od AI: umiecie przeczytać to, co dostaliście.
+
+</Notes>
+
+---
+
+<Head kicker="AI w tworzeniu stron">Odpowiedzialność zostaje przy człowieku</Head>
+
+<Agenda>
+  <AgendaItem title="Błędy" note="Za stronę odpowiada ten, kto ją publikuje, nie narzędzie" />
+  <AgendaItem title="Dostępność" note="Obowiązek prawny nie znika, bo kod napisało AI" />
+  <AgendaItem title="Dane osobowe" note="Formularze, analityka i ciasteczka podlegają przepisom" />
+  <AgendaItem title="Prawa do treści" note="Teksty i obrazy muszą być Wasze albo na licencji" />
+  <AgendaItem title="Poufność" note="Danych firmy nie wkleja się do narzędzi bez zgody" />
+</Agenda>
+
+<Notes>
+
+To slajd o pracy zawodowej. W firmie pytanie „kto to sprawdził?” zawsze ma odpowiedź z imieniem i nazwiskiem.
+
+Punkty o dostępności i danych osobowych łączą się z wykładem 2 (Polski Akt o Dostępności) i z przedmiotami o prawie w marketingu.
+
+Nie wchodź w szczegóły prawne: wystarczy świadomość, że te tematy istnieją i że narzędzie ich za nas nie załatwi.
+
+</Notes>
+
+---
+
+<Head kicker="AI w tworzeniu stron">Kto pracuje przy stronach</Head>
+
+<Agenda>
+  <AgendaItem title="Frontend developer" note="Buduje to, co widać w przeglądarce" />
+  <AgendaItem title="Projektant UX i UI" note="Projektuje układ, wygląd i wygodę użycia" />
+  <AgendaItem title="Specjalista SEO" note="Dba o widoczność w wyszukiwarce" />
+  <AgendaItem title="Redaktor treści" note="Pisze i publikuje w systemie zarządzania treścią" />
+  <AgendaItem title="Marketer i analityk" note="Kampanie, strony docelowe, pomiar wyników" />
+  <AgendaItem title="Co się zmienia" note="Mniej pisania kodu, więcej opisywania celu i sprawdzania" />
+</Agenda>
+
+<Notes>
+
+Wszystkie te role rozmawiają ze sobą językiem z tego przedmiotu: nagłówek h1, sekcja hero, alt, media query, kontener.
+
+Uczciwie o zmianach: nikt nie wie, jak te zawody będą wyglądać za pięć lat. Dziś widać jedno: rośnie znaczenie ludzi, którzy rozumieją całość i potrafią ocenić wynik, a maleje znaczenie samego wpisywania kodu.
+
+</Notes>
+
+---
+
+<Section number="03" title="Powtórka" note="Mapa pojęć z trzech wykładów i próbny test" />
+
+<Notes>
+
+Punkt kontrolny: około 50. minuty. Sekcja ma 15 minut: trzy mapy pojęć po minucie i sześć pytań próbnych.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · wykład 1">Jak działa WWW</Head>
+
+<Agenda>
+  <AgendaItem title="Internet a WWW" note="Sieć urządzeń i jedna z jej usług" />
+  <AgendaItem title="Adres URL" note="Protokół, domena, ścieżka, parametry" />
+  <AgendaItem title="DNS" note="Zamienia nazwę domeny na adres IP" />
+  <AgendaItem title="HTTP i kody" note="200, 301, 404, 500. HTTPS szyfruje" />
+  <AgendaItem title="Domena i hosting" note="Adres i miejsce na pliki" />
+  <AgendaItem title="HTML a XHTML" note="Język, który wybacza, i ścisłe zasady zapisu" />
+</Agenda>
+
+<Notes>
+
+Minuta. Czytaj hasło, sala dopowiada resztę. Zatrzymaj się tylko tam, gdzie jest cisza.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · wykład 2">HTML dla trzech odbiorców</Head>
+
+<Agenda>
+  <AgendaItem title="DOM" note="Drzewo elementów: rodzic, dziecko, rodzeństwo" />
+  <AgendaItem title="head" note="title, description, charset, viewport" />
+  <AgendaItem title="Semantyka" note="header, nav, main, footer zamiast div" />
+  <AgendaItem title="Nagłówki" note="Jeden h1, poziomy po kolei" />
+  <AgendaItem title="Dostępność" note="alt, kontrast, etykiety, klawiatura" />
+  <AgendaItem title="Walidacja" note="Przeglądarka wybacza, walidator wypisuje błędy" />
+</Agenda>
+
+<Notes>
+
+Minuta. Najczęściej mylone na teście: head a header oraz title a h1.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · wykład 3">CSS</Head>
+
+<Agenda>
+  <AgendaItem title="Reguła" note="Selektor, a w klamrach deklaracje" />
+  <AgendaItem title="Kaskada" note="Dokładniejszy selektor wygrywa, przy remisie późniejszy" />
+  <AgendaItem title="Box model" note="Treść, padding, border, margin" />
+  <AgendaItem title="Jednostki" note="px stałe, % i rem względne" />
+  <AgendaItem title="Układ" note="Flexbox w jednym wymiarze, grid w dwóch" />
+  <AgendaItem title="Responsywność" note="Viewport, elastyczne obrazy, media queries" />
+</Agenda>
+
+<Notes>
+
+Minuta. Najczęściej mylone: padding a margin oraz to, na którym elemencie ustawia się display: flex.
+
+</Notes>
+
+---
+
+<Head kicker="Próbny test · 1 z 6">Tak wyglądają pytania</Head>
+
+<Quiz
+  question="Do czego służy DNS?"
+  answers="Szyfruje połączenie ze stroną|Zamienia nazwę domeny na adres IP serwera|Przechowuje pliki strony|Sprawdza poprawność kodu HTML"
+  correct="2"
+  why="DNS to książka telefoniczna internetu. Szyfrowaniem zajmuje się HTTPS, plikami hosting, a kod sprawdza walidator."
+/>
+
+<Notes>
+
+Sześć pytań, każde około minuty: głosowanie rękami, kliknięcie, jedno zdanie wyjaśnienia. Format jest taki sam jak na teście: cztery odpowiedzi, jedna poprawna.
+
+</Notes>
+
+---
+
+<Head kicker="Próbny test · 2 z 6">Tak wyglądają pytania</Head>
+
+<Quiz
+  question="Która cecha odróżnia XHTML od HTML?"
+  answers="XHTML ma inne znaczniki|W XHTML każdy znacznik musi być zamknięty|XHTML nie obsługuje obrazów|XHTML działa tylko na telefonach"
+  correct="2"
+  why="Znaczniki są te same. XHTML wymaga ścisłego zapisu: zamknięte znaczniki, małe litery, wartości atrybutów w cudzysłowach."
+/>
+
+<Notes>
+
+Temat wprost z karty przedmiotu.
+
+</Notes>
+
+---
+
+<Head kicker="Próbny test · 3 z 6">Tak wyglądają pytania</Head>
+
+<Quiz
+  question="Gdzie widać treść znacznika `title`?"
+  answers="Jako największy nagłówek na stronie|Na karcie przeglądarki i w wynikach wyszukiwania|W stopce strony|Nigdzie, to komentarz"
+  correct="2"
+  why="`title` leży w `head` i nie wyświetla się na stronie. Największy nagłówek na stronie to `h1`."
+/>
+
+<Notes>
+
+Klasyczna pomyłka: title a h1.
+
+</Notes>
+
+---
+
+<Head kicker="Próbny test · 4 z 6">Tak wyglądają pytania</Head>
+
+<Quiz
+  question="Która warstwa box modelu leży między treścią a ramką?"
+  answers="margin|padding|outline|gap"
+  correct="2"
+  why="Od środka: treść, padding, border, margin. Padding jest wewnątrz ramki, margin na zewnątrz."
+/>
+
+<Notes>
+
+Najczęściej mylona para na tym przedmiocie.
+
+</Notes>
+
+---
+
+<Head kicker="Próbny test · 5 z 6">Tak wyglądają pytania</Head>
+
+<Quiz
+  question="Która reguła wygra dla elementu `<p class=&quot;cena&quot; id=&quot;promo&quot;>`?"
+  answers="`p` z kolorem czarnym|`.cena` z kolorem zielonym|`#promo` z kolorem czerwonym|Ta, która jest najniżej w pliku"
+  correct="3"
+  why="Selektor id jest dokładniejszy niż klasa, a klasa dokładniejsza niż znacznik. Kolejność liczy się tylko przy remisie."
+/>
+
+<Notes>
+
+Specyficzność w jednym pytaniu.
+
+</Notes>
+
+---
+
+<Head kicker="Próbny test · 6 z 6">Tak wyglądają pytania</Head>
+
+<Quiz
+  question="Po co na stronie znacznik `meta viewport`?"
+  answers="Ustawia polskie znaki|Podpina arkusz stylów|Każe telefonowi użyć prawdziwej szerokości ekranu|Dodaje opis strony dla wyszukiwarki"
+  correct="3"
+  why="Bez niego telefon udaje szeroki ekran i pomniejsza stronę. Polskie znaki to `charset`, arkusz to `link`, opis to `meta description`."
+/>
+
+<Notes>
+
+Wszystkie cztery odpowiedzi to prawdziwe elementy sekcji head. Dobre pytanie na rozróżnianie ich ról.
+
+</Notes>
+
+---
+
+<Section number="04" title="Test" note="Dwadzieścia minut, pytania zamknięte" />
+
+<Notes>
+
+Punkt kontrolny: około 65. minuty. Rozdaj testy albo podaj adres formularza dopiero po omówieniu zasad.
+
+</Notes>
+
+---
+
+<Head kicker="Test">Zasady</Head>
+
+<Agenda>
+  <AgendaItem title="Czas" note="20 minut" />
+  <AgendaItem title="Forma" note="Pytania zamknięte, cztery odpowiedzi, jedna poprawna" />
+  <AgendaItem title="Zakres" note="Pytania kontrolne z wykładów 1–3 i pojęcia z ćwiczeń" />
+  <AgendaItem title="Samodzielnie" note="Bez telefonów, notatek i narzędzi AI" />
+</Agenda>
+
+<Notes>
+
+Dopasuj do regulaminu uczelni: liczba pytań, próg zaliczenia, zasady poprawy, forma (papier albo formularz).
+
+Zostaw ten slajd na ekranie przez cały test albo przełącz na pusty ekran.
+
+Pula pytań z kluczem: rozwiazania/html-css/test-pula.md. Ten plik nie trafia na serwer.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Każda strona, którą otworzycie, jest już do przeczytania"
+  lead="Prawy przycisk, Zbadaj. Od dziś wiecie, na co patrzycie."
+/>
+
+<Notes>
+
+Podziękuj za semestr. Jeśli wyniki testu będą później, powiedz, gdzie i kiedy.
+
+</Notes>
