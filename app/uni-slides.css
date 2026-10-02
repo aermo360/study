@@ -43,6 +43,16 @@
   --slide-font-body: var(--ff-source), "Segoe UI", system-ui, sans-serif;
   --slide-font-display: var(--slide-font-body);
   --slide-font-mono: var(--ff-jbmono), ui-monospace, monospace;
+
+  /* kolory składni: tło kodu jest ciemne w każdej skórce, więc paleta jest wspólna */
+  --uni-code-str: #8fd3a8;
+  --uni-code-num: #9dc7ff;
+  --uni-code-attr: #c9b3ff;
+  --uni-code-comment: #8d949e;
+  --uni-code-punct: #c8ced6;
+  /* „kartka” podglądu strony (CodeDemo, Browser): biała także w trybie ciemnym, jak w przeglądarce */
+  --uni-paper: #ffffff;
+  --uni-paper-ink: #10151c;
 }
 
 /* ---------- 2. TOKENY UCZELNI ---------- */
@@ -323,10 +333,22 @@
   tab-size: 2;
 }
 .uni-code .k { color: var(--uni-accent); }
-.uni-code .s { color: #8fd3a8; }
-.uni-code .n { color: #9dc7ff; }
-.uni-code .c { color: #8d949e; font-style: italic; }
-.uni-code .p { color: #c8ced6; }
+.uni-code .s { color: var(--uni-code-str); }
+.uni-code .n { color: var(--uni-code-num); }
+.uni-code .a { color: var(--uni-code-attr); }
+.uni-code .c { color: var(--uni-code-comment); font-style: italic; }
+.uni-code .p { color: var(--uni-code-punct); }
+/* nazwa pliku z meta bloku: ```html title="index.html" */
+.uni-code[data-title]::before {
+  content: attr(data-title);
+  display: block;
+  margin-bottom: 0.9em;
+  padding-bottom: 0.6em;
+  border-bottom: var(--rule) solid color-mix(in srgb, var(--uni-code-fg) 18%, transparent);
+  font-size: 0.8em;
+  letter-spacing: 0.02em;
+  color: var(--uni-code-comment);
+}
 .uni-code--dense { padding: 32px 40px; font-size: var(--type-small); line-height: 1.4; }
 .uni-slide .uni-code__caption { flex: 0 0 auto; max-width: 68ch; margin: 28px 0 0; font-size: var(--type-small); color: var(--uni-muted); }
 

@@ -2,17 +2,31 @@
  * Rehype plugin: zwykły Markdown w slajdach dostaje klasy projektu z app/uni-slides.css.
  * - listy najwyższego poziomu → .uni-list (numerowane: .uni-list--num),
  * - tabele → .uni-table, kolumny liczbowe → .num,
- * - bloki kodu → pre.uni-code (+ --dense od 13 linii) z kolorowaniem .k/.s/.n/.c/.p.
+ * - bloki kodu → pre.uni-code (+ --dense od 13 linii) z kolorowaniem z lib/highlight.ts;
+ *   meta bloku `title="index.html"` → podpis z nazwą pliku (data-title),
+ * - <CodeDemo>: surowe źródło bloków html/css trafia do propsów `html` i `css` (MDX blokuje wyrażenia JS,
+ *   więc komponent nie dostałby kodu inaczej niż jako napis).
  */
+
+import { tokenize } from "./highlight";
+
+export { tokenize };
 
 type HastText = { type: "text"; value: string };
 type HastElement = {
   type: "element";
   tagName: string;
   properties?: Record<string, unknown>;
+  data?: { meta?: string | null };
   children: HastNode[];
 };
-type HastNode = HastText | HastElement | { type: string; children?: HastNode[] };
+type MdxAttribute = { type: string; name?: string; value?: unknown };
+type MdxJsxElement = { type: "mdxJsxFlowElement"; name: string | null; attributes: MdxAttribute[]; children: HastNode[] };
+type HastNode = HastText | HastElement | MdxJsxElement | { type: string; children?: HastNode[] };
+
+/** Źródło jednego <CodeDemo>: to samo trafia na slajd i do piaskownicy (lib/demos.ts). */
+export type DemoSource = { id?: string; title?: string; html: string; css: string };
+export type RehypeUniOptions = { onDemo?: (demo: DemoSource) => void };
 
 const isElement = (n: HastNode): n is HastElement => n.type === "element";
 
@@ -57,77 +71,19 @@ function decorateTable(table: HastElement) {
   }
 }
 
-const words = (list: string) => new Set(list.split(" "));
-const JS_KEYWORDS = words(
-  "const let var function return if else for while do switch case break continue import from export default class extends new await async try catch finally throw typeof instanceof of in this",
-);
-const PY_KEYWORDS = words(
-  "def return if elif else for while import from as class lambda in is not and or with try except finally raise pass break continue yield async await global",
-);
-const SQL_KEYWORDS = words(
-  "select from where group by order having join left right inner outer full on as insert into values update set delete create table with limit offset distinct count sum avg min max case when then else end and or not in is null like between union all",
-);
-
-function keywordsFor(lang: string): { keywords: Set<string>; caseInsensitive: boolean; objectKeys: boolean } {
-  if (lang === "sql") return { keywords: SQL_KEYWORDS, caseInsensitive: true, objectKeys: false };
-  if (lang === "python" || lang === "py") return { keywords: PY_KEYWORDS, caseInsensitive: false, objectKeys: false };
-  return { keywords: JS_KEYWORDS, caseInsensitive: false, objectKeys: true };
-}
-const LITERALS = new Set(["true", "false", "null", "undefined", "None", "True", "False", "NULL"]);
-
-/** Prosty, wspólny dla JS/JSON/Python/SQL tokenizator — wystarczy do czytelnego kolorowania na slajdzie. */
-export function tokenize(code: string, lang = ""): { cls?: string; text: string }[] {
-  const { keywords, caseInsensitive, objectKeys } = keywordsFor(lang);
-  const isKeyword = (w: string) => keywords.has(caseInsensitive ? w.toLowerCase() : w);
-  const lineComment = lang === "python" || lang === "py" || lang === "sh" || lang === "bash" ? "#" : lang === "sql" ? "--" : "//";
-  const re = new RegExp(
-    [
-      `(${lineComment.replace(/[/-]/g, "\\$&")}[^\\n]*)`, // 1 komentarz
-      `("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`(?:[^\`\\\\]|\\\\.)*\`)`, // 2 łańcuch
-      `(\\b\\d+(?:\\.\\d+)?\\b)`, // 3 liczba
-      objectKeys ? `([A-Za-z_$][\\w$]*)(?=\\s*:(?!:))` : "([^\\s\\S])", // 4 klucz obiektu (JS/JSON); poza nimi grupa, która nigdy nie pasuje
-      `([A-Za-z_$][\\w$]*)`, // 5 identyfikator
-      `([{}()\\[\\].,;:=])`, // 6 interpunkcja
-    ].join("|"),
-    "g",
-  );
-  const out: { cls?: string; text: string }[] = [];
-  let last = 0;
-  for (const m of code.matchAll(re)) {
-    if (m.index! > last) out.push({ text: code.slice(last, m.index) });
-    const [text, comment, str, num, key, ident, punct] = m;
-    const cls = comment
-      ? "c"
-      : str
-        ? objectKeys && /^\s*:/.test(code.slice(m.index! + text.length))
-          ? "k" // klucz JSON w cudzysłowie
-          : "s"
-        : num
-          ? "n"
-          : key
-            ? "k"
-            : ident
-              ? LITERALS.has(ident)
-                ? "n"
-                : isKeyword(ident)
-                  ? "k"
-                  : undefined
-              : punct
-                ? "p"
-                : undefined;
-    out.push({ cls, text });
-    last = m.index! + text.length;
-  }
-  if (last < code.length) out.push({ text: code.slice(last) });
-  return out;
-}
+const codeOf = (pre: HastElement) => pre.children.find((c): c is HastElement => isElement(c) && c.tagName === "code");
+const langOf = (code: HastElement) => classesOf(code).find((c) => c.startsWith("language-"))?.slice("language-".length) ?? "";
 
 function decorateCode(pre: HastElement) {
-  const code = pre.children.find((c): c is HastElement => isElement(c) && c.tagName === "code");
+  const code = codeOf(pre);
   if (!code) return;
-  const lang = classesOf(code).find((c) => c.startsWith("language-"))?.slice("language-".length) ?? "";
+  const lang = langOf(code);
   const text = textOf(code).replace(/\n$/, "");
   addClass(pre, "uni-code");
+  pre.properties ??= {};
+  if (lang) pre.properties.dataLang = lang;
+  const title = /title="([^"]*)"/.exec(code.data?.meta ?? "")?.[1];
+  if (title) pre.properties.dataTitle = title;
   if (text.split("\n").length > 12) addClass(pre, "uni-code--dense");
   code.children = tokenize(text, lang).map((t) =>
     t.cls
@@ -136,9 +92,32 @@ function decorateCode(pre: HastElement) {
   );
 }
 
-function walk(node: HastNode, insideList: boolean) {
+const isCodeDemo = (n: HastNode): n is MdxJsxElement => n.type === "mdxJsxFlowElement" && (n as MdxJsxElement).name === "CodeDemo";
+
+/** Skleja bloki html i css z wnętrza <CodeDemo> i dopisuje je jako atrybuty-napisy. */
+function injectDemoSource(node: MdxJsxElement, onDemo?: (demo: DemoSource) => void) {
+  const source = { html: [] as string[], css: [] as string[] };
+  for (const child of node.children) {
+    if (!isElement(child) || child.tagName !== "pre") continue;
+    const code = codeOf(child);
+    const lang = code ? langOf(code) : "";
+    if (code && (lang === "html" || lang === "css")) source[lang].push(textOf(code).replace(/\n$/, ""));
+  }
+  const html = source.html.join("\n");
+  const css = source.css.join("\n");
+  const attr = (name: string) => {
+    const value = node.attributes.find((a) => a.name === name)?.value;
+    return typeof value === "string" ? value : undefined;
+  };
+  node.attributes = node.attributes.filter((a) => a.name !== "html" && a.name !== "css");
+  node.attributes.push({ type: "mdxJsxAttribute", name: "html", value: html }, { type: "mdxJsxAttribute", name: "css", value: css });
+  onDemo?.({ id: attr("id"), title: attr("title"), html, css });
+}
+
+function walk(node: HastNode, insideList: boolean, options: RehypeUniOptions) {
   if (!isElement(node)) {
-    (node as { children?: HastNode[] }).children?.forEach((c) => walk(c, insideList));
+    if (isCodeDemo(node)) injectDemoSource(node, options.onDemo);
+    (node as { children?: HastNode[] }).children?.forEach((c) => walk(c, insideList, options));
     return;
   }
   if ((node.tagName === "ul" || node.tagName === "ol") && !insideList && !classesOf(node).length) {
@@ -147,9 +126,9 @@ function walk(node: HastNode, insideList: boolean) {
   if (node.tagName === "table") decorateTable(node);
   if (node.tagName === "pre") decorateCode(node);
   const nextInside = insideList || node.tagName === "li";
-  node.children.forEach((c) => walk(c, nextInside));
+  node.children.forEach((c) => walk(c, nextInside, options));
 }
 
-export default function rehypeUni() {
-  return (tree: HastNode) => walk(tree, false);
+export default function rehypeUni(options: RehypeUniOptions = {}) {
+  return (tree: HastNode) => walk(tree, false, options);
 }
