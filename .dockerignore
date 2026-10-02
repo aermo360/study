@@ -8,3 +8,5 @@ node_modules
 *.test.ts
 .pgdata
 scripts/.venv
+# Rozwiązania zadań: tylko w repo, nigdy w obrazie ani na serwerze
+rozwiazania

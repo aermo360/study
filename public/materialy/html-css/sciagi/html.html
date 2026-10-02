@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ściąga HTML — Podstawy HTML i CSS</title>
+    <meta name="robots" content="noindex">
+    <style>
+      :root {
+        --tekst: #14171c;
+        --jasny: #5b6472;
+        --linia: #e3e7ee;
+        --tlo-kodu: #f4f6fa;
+        --akcent: #0b62d6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 24px 48px;
+        color: var(--tekst);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 24px;
+        padding-bottom: 12px;
+        border-bottom: 3px solid var(--akcent);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        letter-spacing: -0.5px;
+      }
+
+      header p {
+        margin: 0;
+        color: var(--jasny);
+      }
+
+      main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px 28px;
+        margin-top: 24px;
+      }
+
+      section {
+        flex: 1 1 320px;
+        break-inside: avoid;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        color: var(--akcent);
+        font-size: 13px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      pre {
+        margin: 0 0 10px;
+        padding: 12px 14px;
+        overflow-x: auto;
+        border-radius: 8px;
+        background: var(--tlo-kodu);
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      code {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.92em;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      td {
+        padding: 5px 0;
+        border-bottom: 1px solid var(--linia);
+        vertical-align: top;
+      }
+
+      td:first-child {
+        width: 42%;
+        padding-right: 12px;
+        white-space: nowrap;
+      }
+
+      ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      li {
+        margin-bottom: 4px;
+      }
+
+      footer {
+        margin-top: 28px;
+        padding-top: 12px;
+        border-top: 1px solid var(--linia);
+        color: var(--jasny);
+        font-size: 13px;
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          font-size: 12px;
+        }
+
+        pre {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Ściąga HTML</h1>
+      <p>Podstawy HTML i CSS · ćwiczenia 1–2</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Szkielet dokumentu</h2>
+        <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Tytuł na karcie&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    Tu jest treść strony.
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+        <ul>
+          <li><code>head</code>: informacje o stronie, niewidoczne.</li>
+          <li><code>body</code>: wszystko, co widać.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Tekst</h2>
+        <table>
+          <tr>
+            <td><code>&lt;h1&gt;</code> … <code>&lt;h6&gt;</code></td>
+            <td>Nagłówki. Jeden <code>h1</code> na stronę.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;p&gt;</code></td>
+            <td>Akapit.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;strong&gt;</code></td>
+            <td>Ważne (pogrubienie).</td>
+          </tr>
+          <tr>
+            <td><code>&lt;em&gt;</code></td>
+            <td>Akcent (kursywa).</td>
+          </tr>
+          <tr>
+            <td><code>&lt;br&gt;</code></td>
+            <td>Nowa linia. Bez zamknięcia.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;hr&gt;</code></td>
+            <td>Pozioma linia. Bez zamknięcia.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;!-- … --&gt;</code></td>
+            <td>Komentarz, niewidoczny na stronie.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Listy</h2>
+        <pre>&lt;ul&gt;
+  &lt;li&gt;punkt&lt;/li&gt;
+  &lt;li&gt;punkt&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;krok pierwszy&lt;/li&gt;
+  &lt;li&gt;krok drugi&lt;/li&gt;
+&lt;/ol&gt;</pre>
+        <ul>
+          <li><code>ul</code>: punktowana, <code>ol</code>: numerowana.</li>
+          <li>W liście bezpośrednio tylko <code>li</code>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Linki</h2>
+        <pre>&lt;a href="hobby.html"&gt;Moje hobby&lt;/a&gt;
+&lt;a href="https://example.com"&gt;Inna strona&lt;/a&gt;
+&lt;a href="mailto:ola@example.com"&gt;Napisz&lt;/a&gt;
+&lt;a href="#kontakt"&gt;Do sekcji na tej stronie&lt;/a&gt;</pre>
+        <table>
+          <tr>
+            <td><code>hobby.html</code></td>
+            <td>Plik obok.</td>
+          </tr>
+          <tr>
+            <td><code>img/kot.jpg</code></td>
+            <td>Plik w folderze <code>img</code>.</td>
+          </tr>
+          <tr>
+            <td><code>../index.html</code></td>
+            <td>Plik w folderze wyżej.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Obrazy</h2>
+        <pre>&lt;img src="img/gory.jpg"
+     alt="Szczyty o wschodzie słońca"
+     width="400"&gt;</pre>
+        <ul>
+          <li><code>alt</code> jest obowiązkowy: opisz, co widać.</li>
+          <li>Obraz ozdobny: <code>alt=""</code>.</li>
+          <li>Zdjęcia: JPG lub WebP. Logo i ikony: SVG. Zrzuty ekranu: PNG.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Tabela</h2>
+        <pre>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Dzień&lt;/th&gt;
+    &lt;th&gt;Zajęcia&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Sobota&lt;/td&gt;
+    &lt;td&gt;HTML i CSS&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+        <ul>
+          <li><code>tr</code>: wiersz, <code>th</code>: nagłówek, <code>td</code>: komórka.</li>
+          <li>Tabela służy do danych, nie do układu strony.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Struktura strony</h2>
+        <pre>&lt;header&gt; nagłówek strony, logo &lt;/header&gt;
+&lt;nav&gt;    menu                  &lt;/nav&gt;
+&lt;main&gt;   główna treść          &lt;/main&gt;
+&lt;footer&gt; stopka                &lt;/footer&gt;</pre>
+        <table>
+          <tr>
+            <td><code>&lt;section&gt;</code></td>
+            <td>Część treści z własnym nagłówkiem.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;article&gt;</code></td>
+            <td>Samodzielna całość: wpis, karta produktu.</td>
+          </tr>
+          <tr>
+            <td><code>&lt;div&gt;</code></td>
+            <td>Pudełko bez znaczenia, do układu w CSS.</td>
+          </tr>
+        </table>
+      </section>
+
+      <section>
+        <h2>Zasady</h2>
+        <ul>
+          <li>Każdy otwarty znacznik zamknij. Wyjątki: <code>meta</code>, <code>img</code>, <code>br</code>, <code>hr</code>.</li>
+          <li>Zamykaj w odwrotnej kolejności niż otwierasz.</li>
+          <li>Wartości atrybutów w cudzysłowie.</li>
+          <li>Nazwy plików: małe litery, bez spacji i polskich znaków.</li>
+          <li>Strona główna to <code>index.html</code>.</li>
+          <li>Zapisz plik, zanim odświeżysz przeglądarkę.</li>
+          <li>Sprawdź kod: <a href="https://validator.w3.org/">validator.w3.org</a>.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>Ta ściąga to zwykły plik HTML z arkuszem CSS. Kliknij prawym przyciskiem i wybierz „Zbadaj”, żeby zobaczyć, jak jest zbudowana.</footer>
+  </body>
+</html>

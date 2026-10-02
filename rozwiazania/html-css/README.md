@@ -1,0 +1,11 @@
+# Rozwiązania: Podstawy HTML i CSS
+
+Materiały tylko dla prowadzącego. Katalog `rozwiazania/` nie trafia do obrazu Dockera (`.dockerignore`)
+ani na serwer (`deploy/deploy.sh`, wykluczenie rsync). Test `lib/materials.test.ts` pilnuje, żeby nic
+o nazwie „rozwiązania” lub „klucz” nie znalazło się w `public/`.
+
+Uwaga: notatki prelegenta (`<Notes>`) są w kodzie publicznej strony ze slajdami, tylko ukryte.
+Klucze odpowiedzi wpisane w notatkach student może znaleźć przez „Zbadaj”.
+
+- [Ćwiczenia 1](cw-1.md)
+- [Ćwiczenia 2](cw-2.md)
