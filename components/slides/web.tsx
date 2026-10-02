@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DEMO_ID_RE, buildSrcDoc, stripStyles } from "@/lib/srcdoc";
 import { BoxModel } from "./BoxModel";
 import { DemoFrame } from "./DemoFrame";
+import { FlexLab } from "./FlexLab";
 import { Quiz } from "./Quiz";
 
 /**
@@ -33,7 +34,8 @@ function WindowBar({ children }: { children: ReactNode }) {
  * Bloki ```html i ```css w treści: po lewej kolorowany kod, po prawej to, co pokaże przeglądarka.
  * `html` i `css` wstrzykuje lib/rehype-uni.ts, `deck` strona prezentacji. `id` (małe litery, cyfry, myślniki)
  * dodaje link do piaskownicy z tym kodem. `stack` = kod nad wynikiem, `zoom` = powiększenie podglądu,
- * `interactive` = podgląd reaguje na mysz (:hover, formularze), `compact` = sam przycisk do piaskownicy
+ * `small` = mniejszy kod (mieści około 14 linii), `interactive` = podgląd reaguje na mysz (:hover, formularze),
+ * `compact` = sam przycisk do piaskownicy
  * (kod za długi na slajd, np. plik do naprawienia).
  */
 export function CodeDemo({
@@ -44,6 +46,7 @@ export function CodeDemo({
   title = "Wynik w przeglądarce",
   zoom,
   stack,
+  small,
   interactive,
   compact,
   children,
@@ -55,6 +58,7 @@ export function CodeDemo({
   title?: string;
   zoom?: string;
   stack?: boolean;
+  small?: boolean;
   interactive?: boolean;
   compact?: boolean;
   children?: ReactNode;
@@ -68,7 +72,7 @@ export function CodeDemo({
       </a>
     ) : null;
   }
-  const cls = ["cd", stack && "cd--stack", interactive && "cd--interactive"].filter(Boolean).join(" ");
+  const cls = ["cd", stack && "cd--stack", small && "cd--small", interactive && "cd--interactive"].filter(Boolean).join(" ");
   return (
     <div className={cls} style={vars({ "--cd-zoom-stage": zoomOf(zoom, 1.75) })}>
       <div className="cd__code">{children}</div>
@@ -97,13 +101,19 @@ const MATERIAL_SHEET = /^\/materialy\/[\w/-]+\.css$/;
 /**
  * Strona z `public/materialy/…` w ramce z paskiem adresu. `url` = adres pokazany w pasku,
  * `nocss` = ta sama strona bez arkuszy stylów, `css` = ta sama strona z innym arkuszem (ścieżka do pliku .css),
+ * `nomedia` = arkusz z `css` bez reguł @media (strona, która „nie wie” o telefonach),
+ * `phone` = wąska ramka telefonu (375 px szerokości strony),
  * `zoom` = skala (np. 0.7 mieści szeroką stronę), `height` = wysokość w px, gdy okno stoi w kolumnie.
  */
+const MEDIA_BLOCK = /@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g;
+
 export async function Browser({
   src,
   url,
   nocss,
   css,
+  nomedia,
+  phone,
   zoom,
   height,
   interactive,
@@ -112,6 +122,8 @@ export async function Browser({
   url?: string;
   nocss?: boolean;
   css?: string;
+  nomedia?: boolean;
+  phone?: boolean;
   zoom?: string;
   height?: string;
   interactive?: boolean;
@@ -120,11 +132,15 @@ export async function Browser({
     ? await fs.readFile(path.join(process.cwd(), "public", src), "utf8").catch(() => null)
     : null;
   if (page === null) return <div className="uni-image__slot bw__missing">Brak strony: {src}</div>;
-  const sheet = css && MATERIAL_SHEET.test(css) ? await fs.readFile(path.join(process.cwd(), "public", css), "utf8").catch(() => "") : "";
+  const file = css && MATERIAL_SHEET.test(css) ? await fs.readFile(path.join(process.cwd(), "public", css), "utf8").catch(() => "") : "";
+  const sheet = nomedia ? file.replace(MEDIA_BLOCK, "") : file;
   const srcDoc = buildSrcDoc({ html: nocss || css ? stripStyles(page) : page, css: sheet, base: src.slice(0, src.lastIndexOf("/") + 1) });
   const label = url ?? src;
   return (
-    <div className={`bw${interactive ? " bw--interactive" : ""}`} style={vars({ "--cd-zoom-stage": zoomOf(zoom, 1), ...(Number(height) ? { height: `${Number(height)}px` } : {}) })}>
+    <div
+      className={`bw${interactive ? " bw--interactive" : ""}${phone ? " bw--phone" : ""}`}
+      style={vars({ "--cd-zoom-stage": zoomOf(zoom, phone ? 1.2 : 1), ...(Number(height) ? { height: `${Number(height)}px` } : {}) })}
+    >
       <WindowBar>
         <span className="bw__url">{label}</span>
       </WindowBar>
@@ -187,4 +203,4 @@ export function Download({ href, label, note, open }: { href: string; label: str
   );
 }
 
-export const webComponents = { CodeDemo, Browser, Row, Anatomy, Download, Quiz, BoxModel };
+export const webComponents = { CodeDemo, Browser, Row, Anatomy, Download, Quiz, BoxModel, FlexLab };

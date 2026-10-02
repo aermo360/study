@@ -33,6 +33,7 @@
 }
 .cd__code .uni-code--dense { font-size: 26px; line-height: 1.4; }
 .cd--stack .cd__code .uni-code { font-size: var(--type-code); }
+.cd--small .cd__code .uni-code { font-size: var(--type-micro); line-height: 1.4; }
 
 .cd__result,
 .bw {
@@ -95,6 +96,12 @@
   white-space: nowrap;
 }
 .bw__missing { min-height: 420px; }
+/* Telefon: strona ma 375 px szerokości (450 px ramki przy skali 1,2), ramka stoi na środku swojej kolumny. */
+.bw--phone { flex: none; width: 454px; height: 600px; min-height: 0; justify-self: center; align-self: center; border-width: 6px; border-radius: 44px; }
+.bw--phone .cd__bar { justify-content: center; padding: 10px 22px; }
+.bw--phone .cd__dots { display: none; }
+.bw--phone .bw__url { flex: none; max-width: 100%; }
+.web-row > .bw--phone { min-height: 0; }
 
 .web-row { flex: 1 1 0; min-height: 420px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 32px; }
 .web-row > .bw { min-height: 0; }
@@ -158,6 +165,22 @@
 .uni-slide .bm__sum { margin: 0; max-width: none; font-size: var(--type-small); }
 .bm__sum b { color: var(--uni-brand); }
 
+/* ---- Flexbox na przełącznikach ---- */
+.fl { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.fl__figure { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.fl__box { display: flex; height: 460px; padding: 16px; border: 4px dashed var(--uni-rule); border-radius: 14px; background: var(--uni-surface); transition: gap 0.15s; }
+.fl__item { display: grid; place-items: center; min-width: 110px; padding: 18px 28px; border-radius: 10px; background: var(--uni-brand); color: var(--uni-bg); font-family: var(--slide-font-display); font-size: var(--type-subtitle); font-weight: 800; }
+.fl__item--b { min-height: 150px; background: var(--uni-accent-ink); }
+.fl__item--c { min-height: 100px; }
+.uni-slide .fl__axis { margin: 0; font-size: var(--type-micro); font-weight: 600; color: var(--uni-muted); }
+.fl__side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.fl__ctl { display: flex; flex-direction: column; gap: 8px; }
+.fl__name { font-family: var(--slide-font-mono); font-size: var(--type-small); font-weight: 700; color: var(--uni-brand); }
+.fl__values { display: flex; flex-wrap: wrap; gap: 8px; }
+.fl__values button { padding: 8px 18px; border: 3px solid var(--uni-rule); border-radius: 10px; background: var(--uni-bg); color: var(--uni-fg); font-family: var(--slide-font-mono); font-size: 26px; cursor: pointer; }
+.fl__values button[aria-pressed="true"] { border-color: var(--uni-brand); background: var(--uni-brand); color: var(--uni-bg); font-weight: 700; }
+.fl__code.uni-code { margin-top: 6px; padding: 24px 30px; font-size: var(--type-small); line-height: 1.4; }
+
 /* ---- Anatomia kodu (style bazowe: .pp w slides-practice.css) ---- */
 .uni-slide .pp--code .pp__prompt { gap: 36px 32px; align-items: flex-start; }
 .pp--code .pp__text { font-size: 56px; white-space: pre; }
@@ -212,6 +235,11 @@
 .deck-reading .qz__a { gap: 12px; padding: 10px 12px; border-width: 2px; }
 .deck-reading .qz__letter { width: 30px; height: 30px; }
 .deck-reading .qz__why { padding: 8px 12px; }
+.deck-reading .bw--phone { width: 100%; height: 420px !important; border-width: 3px; border-radius: 20px; --cd-zoom: 1; }
+.deck-reading .fl { display: flex; flex: none; flex-direction: column; gap: 14px; align-items: stretch; }
+.deck-reading .fl__box { height: 200px; padding: 8px; border-width: 2px; zoom: 0.55; }
+.deck-reading .fl__values button { padding: 4px 8px; border-width: 2px; font-size: 12px; }
+.deck-reading .fl__code.uni-code { padding: 10px 12px; }
 .deck-reading .bm { display: flex; flex: none; flex-direction: column; gap: 16px; align-items: stretch; }
 .deck-reading .bm__figure { zoom: 0.42; }
 .deck-reading .bm__ctl { grid-template-columns: 18px 96px minmax(0, 1fr) 48px; gap: 8px; }
