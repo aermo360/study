@@ -1,0 +1,737 @@
+---
+title: "HTML i CSS · Ćw. 3 · Pierwszy CSS"
+footer: "Podstawy HTML i CSS · ćwiczenia 3"
+course: Podstawy HTML i CSS
+description: "Ćwiczenia 3 — podpięcie arkusza stylów, reguła CSS, kolory, typografia, selektory znacznika, klasy i id, kaskada, AI jako korepetytor."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Ćwiczenia 3"
+  subtitle="Pierwszy CSS: kolory, tekst, selektory"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+Budżet 90 minut: start 5 · pierwsza reguła 15 · kolory i tekst 25 · selektory 25 · AI jako korepetytor 15 · zamknięcie 5. Zadania z zegarem: 45 minut.
+
+Studenci potrzebują strony z ćwiczeń 2 (trzy podstrony bez stylów). Kto jej nie ma, pracuje w piaskownicy na przykładach ze slajdów.
+
+Przed zajęciami sprawdź: czy w pracowni otwiera się flukeout.github.io (gra CSS Diner) i fonts.google.com oraz do jakiego czatu AI studenci mają dostęp (sekcja 4).
+
+Sekcja „Zapas” po slajdzie końcowym: dwa zadania na 30 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Pierwsza reguła" note="Jak podpiąć arkusz i co to jest selektor" />
+  <AgendaItem title="Kolory i tekst" note="Tło, kolor, krój pisma, rozmiar" />
+  <AgendaItem title="Selektory" note="Znacznik, klasa, id i co wygrywa" />
+  <AgendaItem title="AI jako korepetytor" note="Jak pytać, żeby się nauczyć" />
+</Agenda>
+
+<Notes>
+
+Cel na dziś: strona z ćwiczeń 2 dostaje kolory i kroje pisma. To pierwszy moment, w którym zaczyna wyglądać jak „prawdziwa”.
+
+Rozgrzewka to trzy pytania do kliknięcia. Niech sala głosuje rękami albo chórem, Ty klikasz wybraną odpowiedź.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie z HTML</Head>
+
+<Quiz
+  question="Który atrybut obrazu jest obowiązkowy poza `src`?"
+  answers="`alt`|`title`|`width`|`href`"
+  correct="1"
+  why="`alt` to tekst alternatywny: czyta go czytnik ekranu, widzi wyszukiwarka i każdy, komu obraz się nie wczyta."
+/>
+
+<Notes>
+
+Kliknięcie odpowiedzi pokazuje, czy była dobra, i wyjaśnienie. „Jeszcze raz” czyści wybór. Kliknięcia widać też w oknie prelegenta.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie z HTML</Head>
+
+<Quiz
+  question="Który znacznik oznacza główną treść strony?"
+  answers="`<main>`|`<body>`|`<header>`|`<div>`"
+  correct="1"
+  why="`body` to cała widoczna strona, `header` to jej nagłówek, a `div` nie mówi nic. Główną treść oznacza `main`, jeden na stronę."
+/>
+
+<Notes>
+
+Jeśli większość wybierze body: przypomnij różnicę. body zawiera wszystko, także nagłówek, menu i stopkę. main to tylko to, po co użytkownik przyszedł.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie z HTML</Head>
+
+<Quiz
+  question="Plik `kontakt.html` leży obok `index.html`. Który link jest poprawny?"
+  answers='`href="kontakt.html"`|`href="C:\strona\kontakt.html"`|`src="kontakt.html"`|`link="kontakt.html"`'
+  correct="1"
+  why="Link ma atrybut `href`, a ścieżka względna to sama nazwa pliku. Ścieżka z dysku C: działa tylko na jednym komputerze."
+/>
+
+<Notes>
+
+To pytanie przyda się za pięć minut: arkusz stylów podpina się tak samo, ścieżką względną w atrybucie href.
+
+</Notes>
+
+---
+
+<Section number="01" title="Pierwsza reguła" note="Jeden plik zmienia wygląd całej strony" />
+
+<Notes>
+
+Punkt kontrolny: około 5. minuty. Sekcja ma 15 minut, w tym 5 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Pierwsza reguła">Ten sam HTML, trzy arkusze</Head>
+
+<Row>
+  <Browser src="/materialy/html-css/demo/wizytowka.html" css="/materialy/html-css/demo/arkusze/klasyczny.css" url="klasyczny.css" zoom="1.5" />
+  <Browser src="/materialy/html-css/demo/wizytowka.html" css="/materialy/html-css/demo/arkusze/nowoczesny.css" url="nowoczesny.css" zoom="1.5" />
+  <Browser src="/materialy/html-css/demo/wizytowka.html" css="/materialy/html-css/demo/arkusze/nocny.css" url="nocny.css" zoom="1.5" />
+</Row>
+
+<Notes>
+
+Wszystkie trzy okna pokazują dokładnie ten sam plik HTML: stronę „Ola Nowak”, taką jak z ćwiczeń 2. Różni je tylko podpięty plik CSS, każdy ma około trzydziestu linijek.
+
+To jest sedno CSS: treść zostaje, wygląd się wymienia. Zmiana jednego pliku zmienia wszystkie podstrony naraz.
+
+Pliki są do obejrzenia: study.growthhacking.pl/materialy/html-css/demo/arkusze/klasyczny.css (oraz nowoczesny.css i nocny.css). Kto chce, może po zajęciach podpiąć je do własnej strony.
+
+</Notes>
+
+---
+
+<Head kicker="Pierwsza reguła">Anatomia reguły CSS</Head>
+
+<Anatomy
+  lang="Jedna reguła"
+  parts="h1:selektor|{:|color:właściwość|::|green:wartość|;:|}:"
+/>
+
+<Explain>
+  <Term word="Selektor">Mówi, których elementów dotyczy reguła. Tutaj: wszystkich nagłówków h1.</Term>
+  <Term word="Deklaracja">Para właściwość i wartość, zakończona średnikiem. W jednej regule może być wiele deklaracji.</Term>
+</Explain>
+
+<Notes>
+
+Czytamy to tak: „każdy h1 ma mieć kolor zielony”. Selektor wybiera elementy, nawiasy klamrowe otwierają i zamykają listę deklaracji, każda deklaracja to właściwość, dwukropek, wartość, średnik.
+
+Nawiasy klamrowe na polskiej klawiaturze: prawy Alt nie jest potrzebny, to Shift i klawisze obok litery P.
+
+Dwa najczęstsze błędy składni: brak średnika na końcu deklaracji (wtedy następna nie działa) i brak nawiasu zamykającego (wtedy nie działa reszta pliku). CSS, tak jak HTML, nie zgłasza błędów: po prostu pomija to, czego nie rozumie.
+
+</Notes>
+
+---
+
+<Head kicker="Pierwsza reguła">Arkusz to osobny plik, podpięty w head</Head>
+
+<TwoCol>
+<Col label="index.html">
+
+```html
+<head>
+  <meta charset="utf-8">
+  <title>Ola Nowak</title>
+  <link rel="stylesheet"
+        href="style.css">
+</head>
+```
+
+</Col>
+<Col label="style.css" panel>
+
+```css
+body {
+  background: lightyellow;
+}
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Arkusz stylów">Plik z rozszerzeniem .css, w którym są same reguły wyglądu. Jeden arkusz można podpiąć do wszystkich podstron.</Term>
+</Explain>
+
+<Notes>
+
+Znacznik link w head mówi przeglądarce: pobierz jeszcze ten plik i potraktuj go jako arkusz stylów. href to zwykła ścieżka względna, jak w linkach i obrazach.
+
+Są jeszcze dwa sposoby: atrybut style w znaczniku i znacznik style w head. Działają, ale mieszają wygląd z treścią. Na tym przedmiocie używamy tylko osobnego pliku.
+
+Tę samą linijkę link trzeba wkleić do head każdej podstrony.
+
+Typowe błędy: plik nazwany style.css.txt, plik w innym folderze niż index.html, literówka w nazwie (styles.css a style.css), link wklejony do body.
+
+</Notes>
+
+---
+
+<Exercise title="Działa!" time="5 min" result="Strona główna z innym kolorem tła.">
+
+1. W folderze projektu utwórzcie plik `style.css`.
+2. W `head` pliku `index.html` dodajcie znacznik `link` do arkusza.
+3. W arkuszu napiszcie regułę dla `body` z właściwością `background`.
+4. Zapiszcie oba pliki i sprawdźcie stronę.
+5. **Dla szybszych:** podepnijcie arkusz do pozostałych podstron.
+
+</Exercise>
+
+<Notes>
+
+To zadanie ma jeden cel: żeby u każdego zadziałało połączenie HTML z CSS. Nie idź dalej, dopóki ktoś ma białe tło.
+
+Diagnoza w trzech krokach: czy oba pliki są zapisane, czy nazwa w href zgadza się z nazwą pliku litera po literze, czy reguła ma oba nawiasy klamrowe i średnik.
+
+W piaskownicy arkusz otwiera przycisk „+ style.css” pod kodem HTML. Tam podpinać niczego nie trzeba.
+
+Nazwy kolorów po angielsku: lightyellow, lavender, mistyrose, honeydew, aliceblue.
+
+</Notes>
+
+---
+
+<Section number="02" title="Kolory i tekst" note="Najmniejszym kosztem największa zmiana" />
+
+<Notes>
+
+Punkt kontrolny: około 20. minuty. Sekcja ma 25 minut, w tym 15 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Kolory i tekst">Kolor tekstu i kolor tła</Head>
+
+<CodeDemo id="kolory" title="Kolory">
+
+```html
+<h1>Kawiarnia BREW</h1>
+<p>Kawa, na którą warto wstać.</p>
+```
+
+```css
+body {
+  background: #f6f3ee;
+  color: #1f1a17;
+}
+
+h1 {
+  color: rgb(31, 111, 92);
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+color to kolor tekstu, background to kolor tła. Ustawione dla body obowiązują na całej stronie, bo elementy w środku dziedziczą kolor tekstu po rodzicu.
+
+Trzy zapisy koloru: nazwa po angielsku (jest ich około 140, dobre na start), zapis szesnastkowy z krzyżykiem (sześć znaków: po dwa na czerwony, zielony i niebieski) oraz rgb z trzema liczbami od 0 do 255. Wszystkie znaczą to samo.
+
+Nikt nie liczy tych wartości w głowie. W VS Code kliknij kolorowy kwadracik obok wartości: otwiera się próbnik. To samo w narzędziach deweloperskich.
+
+Zasada kontrastu: ciemny tekst na jasnym tle albo odwrotnie. Jasnoszary tekst na białym tle wygląda elegancko i jest nieczytelny.
+
+</Notes>
+
+---
+
+<Head kicker="Kolory i tekst">Krój, rozmiar, interlinia</Head>
+
+<CodeDemo id="tekst" title="Tekst">
+
+```html
+<h1>Kawiarnia BREW</h1>
+<p>Kawa z lokalnej palarni.</p>
+```
+
+```css
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+h1 {
+  font-size: 40px;
+  text-align: center;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+font-family to krój pisma. Podajemy listę: przeglądarka bierze pierwszy, który jest na komputerze użytkownika. Na końcu zawsze rodzina ogólna: sans-serif (bezszeryfowy), serif (szeryfowy) albo monospace (stała szerokość znaków).
+
+font-size to rozmiar, na razie w pikselach. Typowy tekst na stronie ma 16–18 pikseli.
+
+line-height to interlinia, odstęp między wierszami. Wartość 1.5–1.7 bez jednostki sprawia, że tekst „oddycha”. To jedna linijka, która najbardziej poprawia czytelność.
+
+text-align: left, center, right. Wyśrodkowany tekst sprawdza się w nagłówkach, w długich akapitach męczy.
+
+Inne właściwości, o które zapytają: font-weight: bold, font-style: italic, text-transform: uppercase, text-decoration: none (usuwa podkreślenie linku).
+
+</Notes>
+
+---
+
+<Head kicker="Kolory i tekst">Własny krój z Google Fonts</Head>
+
+1. Wejdźcie na [fonts.google.com](https://fonts.google.com) i wybierzcie krój.
+2. Kliknijcie przycisk pobierania kodu i skopiujcie znaczniki `link`.
+3. Wklejcie je do `head`, **nad** linkiem do `style.css`.
+4. W arkuszu użyjcie nazwy kroju: `font-family: "Inter", sans-serif;`
+
+<Explain>
+  <Term word="Krój internetowy (web font)">Krój pobierany razem ze stroną, więc wygląda tak samo u każdego, niezależnie od tego, co ma zainstalowane.</Term>
+  <Term word="Krój zapasowy">Kolejna pozycja na liście font-family. Zadziała, gdy pierwszy krój się nie wczyta.</Term>
+</Explain>
+
+<Notes>
+
+Pokaz na żywo, 3 minuty: wybierz jeden krój (np. Inter albo Figtree), skopiuj kod, wklej do piaskownicy lub własnego pliku, zmień font-family.
+
+Wygląd strony Google Fonts i nazwy przycisków zmieniają się co jakiś czas. Przejdź ścieżkę przed zajęciami.
+
+Zasada dobierania: jeden krój na całą stronę wystarcza. Najwyżej dwa: jeden na nagłówki, drugi na tekst.
+
+Nazwę kroju ze spacją lub wielką literą piszemy w cudzysłowie.
+
+Dla dociekliwych: w projektach komercyjnych kroje często kopiuje się na własny serwer, między innymi ze względu na ochronę danych osobowych. Na zajęciach link do Google wystarcza.
+
+</Notes>
+
+---
+
+<Exercise title="Paleta i typografia" time="15 min" result="Strona z własnymi kolorami i krojem pisma na wszystkich podstronach.">
+
+1. Wybierzcie trzy kolory: tło, tekst i jeden kolor akcentu.
+2. Dla `body` ustawcie `background`, `color`, `font-family` i `line-height`.
+3. Nagłówkom `h1` i `h2` nadajcie kolor akcentu i rozmiary.
+4. Zmieńcie kolor linków (selektor `a`).
+5. **Dla szybszych:** krój z Google Fonts i inny rozmiar tekstu w stopce.
+
+</Exercise>
+
+<Notes>
+
+Kto nie ma pomysłu na kolory: coolors.co generuje palety (spacja losuje następną). Wystarczą trzy kolory. Więcej zwykle szkodzi.
+
+Chodź po sali i patrz na kontrast. Jeśli tekst słabo widać z dwóch metrów, poproś o ciemniejszy tekst albo jaśniejsze tło.
+
+Najczęstsze problemy: brak średnika, literówka w nazwie właściwości (backgroud, colour), dwukropek zamiast średnika na końcu.
+
+Jeśli zmiana nie działa: Zbadaj → zakładka Styles. Właściwość z żółtym trójkątem ostrzeżenia to literówka.
+
+</Notes>
+
+---
+
+<Section number="03" title="Selektory" note="Jak wskazać dokładnie ten element, o który chodzi" />
+
+<Notes>
+
+Punkt kontrolny: około 45. minuty. Sekcja ma 25 minut, w tym 15 minut gry. Trzy slajdy z przykładami omawiaj szybko: gra utrwali je lepiej niż wykład.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Znacznik, klasa, id</Head>
+
+<CodeDemo id="selektory" title="Trzy selektory">
+
+```html
+<p>Zwykły akapit.</p>
+<p class="wazne">Ważny akapit.</p>
+<p id="stopka">Stopka strony.</p>
+```
+
+```css
+p { color: gray; }
+.wazne { color: crimson; }
+#stopka { font-size: 12px; }
+```
+
+</CodeDemo>
+
+<Explain>
+  <Term word="Klasa">Nazwa nadana elementom atrybutem class. W CSS piszemy ją z kropką. Tę samą klasę może mieć wiele elementów.</Term>
+  <Term word="id">Unikalna nazwa jednego elementu. W CSS piszemy ją z krzyżykiem. Na stronie może wystąpić tylko raz.</Term>
+</Explain>
+
+<Notes>
+
+Trzy sposoby wskazania elementu, od najszerszego do najwęższego. Sam znacznik: wszystkie akapity. Klasa: te, którym ją nadaliśmy. id: jeden konkretny element.
+
+Nazwy klas wymyślamy sami: małe litery, bez spacji i polskich znaków, najlepiej mówiące, czym element jest (cena, wazne, karta), a nie jak wygląda (czerwony).
+
+W praktyce używa się niemal wyłącznie klas. id przydaje się do kotwic w linkach, rzadko do stylów.
+
+Najczęstszy błąd: kropka wpisana w HTML (class=".wazne") albo brak kropki w CSS.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Jedna klasa, wiele elementów</Head>
+
+<CodeDemo id="klasy" title="Klasy">
+
+```html
+<p class="cena">Espresso: 9 zł</p>
+<p class="cena promocja">Latte: 12 zł</p>
+<p class="cena">Sernik: 19 zł</p>
+```
+
+```css
+.cena { font-weight: bold; }
+.promocja { color: crimson; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+Dwie rzeczy do zauważenia. Po pierwsze: klasa cena jest na trzech elementach, a regułę piszemy raz. Po drugie: środkowy akapit ma dwie klasy naraz, rozdzielone spacją, i dostaje style z obu.
+
+Tak buduje się wygląd strony: małe klasy, które można łączyć.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Element w elemencie i kilka naraz</Head>
+
+<CodeDemo id="potomek" title="Potomek i grupowanie">
+
+```html
+<h2>Menu</h2>
+<nav>
+  <a href="menu.html">Kawa</a>
+</nav>
+<p>Albo <a href="menu.html">herbata</a>.</p>
+```
+
+```css
+h1, h2 { color: teal; }
+nav a { font-weight: bold; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+Przecinek znaczy „i”: reguła dotyczy h1 oraz h2. Oszczędza powtarzania.
+
+Spacja znaczy „w środku”: nav a to linki wewnątrz nav. Link w akapicie zostaje zwykły. To sposób na ostylowanie menu bez nadawania klasy każdemu linkowi.
+
+Te dwa zapisy łatwo pomylić. „h1, h2” to dwa elementy. „h1 h2” to h2 leżące wewnątrz h1, czyli coś, co na poprawnej stronie nie istnieje.
+
+</Notes>
+
+---
+
+<Exercise title="CSS Diner" time="15 min" result="Dziesięć poziomów gry o selektorach.">
+
+1. Otwórzcie [flukeout.github.io](https://flukeout.github.io).
+2. Na stole leżą talerze i owoce. Wpisujecie selektor, który wybiera drgające elementy.
+3. Przejdźcie poziomy od 1 do 10.
+4. Gdy utkniecie, przeczytajcie podpowiedź po prawej stronie.
+5. **Dla szybszych:** poziomy 11–20.
+
+</Exercise>
+
+<Notes>
+
+Gra jest po angielsku, ale słów jest mało: plate to talerz, apple to jabłko, orange to pomarańcza, bento to pudełko, pickle to ogórek, small to mały.
+
+Poziomy 1–10 ćwiczą dokładnie to, co było na trzech poprzednich slajdach: znacznik, id, element w elemencie, klasę, przecinek i gwiazdkę (każdy element).
+
+Pokaż pierwszy poziom na rzutniku, potem puść salę. Pary są w porządku: jedna osoba pisze, druga podpowiada.
+
+Jeśli strona gry nie działa w pracowni: zamiast niej zrób z sali quiz „jaki selektor wybierze…” na przykładach z poprzednich slajdów w piaskownicy.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Dwie reguły, jeden element</Head>
+
+<Quiz
+  question="Akapit ma klasę `wazne`. Arkusz mówi kolejno: `p` szary, `.wazne` czerwony, `p` granatowy. Jaki będzie kolor?"
+  answers="Szary|Czerwony|Granatowy|Żaden, to błąd"
+  correct="2"
+  why="Wygrywa reguła dokładniejsza: klasa jest ważniejsza niż sam znacznik. Dopiero przy równej dokładności wygrywa ta, która jest niżej w pliku."
+/>
+
+<Explain>
+  <Term word="Kaskada">Zasady, według których przeglądarka wybiera zwycięzcę, gdy kilka reguł ustawia tę samą właściwość: najpierw dokładność selektora, potem kolejność w pliku.</Term>
+</Explain>
+
+<Notes>
+
+Niech sala zagłosuje przed kliknięciem. Zwykle wygrywa „granatowy”, bo jest ostatni. To dobra pomyłka: pokazuje, że kolejność to dopiero druga zasada.
+
+Kolejność dokładności: id bije klasę, klasa bije znacznik. Przy remisie wygrywa reguła zapisana niżej.
+
+Sprawdź na żywo: otwórz piaskownicę z poprzedniego slajdu z klasami i dopisz reguły z pytania.
+
+Pełna wersja tych zasad (specyficzność liczona w punktach) jest na wykładzie 3.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Podgląd stylów w przeglądarce</Head>
+
+1. Kliknijcie element prawym przyciskiem → **Zbadaj**.
+2. W zakładce **Styles** są wszystkie reguły, które go dotyczą.
+3. **Przekreślona** deklaracja przegrała z inną regułą.
+4. Kliknijcie wartość, żeby ją zmienić. Efekt widać od razu.
+5. Kolorowy kwadracik otwiera próbnik kolorów.
+
+<Notes>
+
+Pokaz na żywo, 3 minuty, najlepiej na stronie przykładowej kawiarni. Zbadaj nagłówek, pokaż przekreśloną regułę, zmień kolor próbnikiem, odznacz pole wyboru przy deklaracji, żeby ją wyłączyć.
+
+To najszybszy sposób pracy z CSS: eksperymentujemy w przeglądarce, a gdy efekt jest dobry, przepisujemy wartości do pliku. Zmiany w narzędziach deweloperskich znikają po odświeżeniu, tak jak przy „Redaktorze naczelnym” z ćwiczeń 1.
+
+Od tej chwili odpowiedź na pytanie „dlaczego mój styl nie działa” brzmi: Zbadaj i zobacz, co jest przekreślone.
+
+</Notes>
+
+---
+
+<Section number="04" title="AI jako korepetytor" note="Pomaga zrozumieć, nie pisze za Was" />
+
+<Notes>
+
+Punkt kontrolny: około 70. minuty. Sekcja ma 15 minut, w tym 10 minut zadania. Jeśli jesteś po czasie, pomiń slajd z anatomią pytania.
+
+To pierwsze z trzech spotkań z AI na tym przedmiocie. Tutaj AI tylko tłumaczy. Na ćwiczeniach 7 będzie budować strony.
+
+</Notes>
+
+---
+
+<Head kicker="AI jako korepetytor">Pytania, które uczą, i takie, które nie</Head>
+
+<TwoCol>
+<Col label="Uczą">
+
+- „Wyjaśnij ten kod linijka po linijce”
+- „Dlaczego mój nagłówek nie zmienia koloru?”
+- „Czym różni się klasa od id? Daj przykład”
+- „Wskaż błędy, ale ich nie poprawiaj”
+
+</Col>
+<Col label="Nie uczą" alt>
+
+- „Zrób mi stronę o kawiarni”
+- „Napisz CSS do tego HTML”
+- „Popraw to”
+- Kopiowanie odpowiedzi bez czytania
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Różnica jest w tym, kto wykonuje pracę myślową. Po pytaniu z lewej kolumny wiecie więcej. Po pytaniu z prawej macie kod, którego nie rozumiecie, a w projekcie zaliczeniowym trzeba będzie wyjaśnić dwa wskazane fragmenty.
+
+AI bywa przekonująco w błędzie. W CSS łatwo to sprawdzić: wklejacie kod do przeglądarki i widzicie, czy działa. To jedna z niewielu dziedzin, w których odpowiedź AI da się zweryfikować w dziesięć sekund.
+
+</Notes>
+
+---
+
+<Head kicker="AI jako korepetytor">Anatomia dobrego pytania</Head>
+
+<PromptParts
+  lang="Pytanie do czatu AI"
+  parts="Uczę się CSS od zera:kim jestem;mój nagłówek nie zmienia koloru:problem;[wklejony HTML i CSS]:kod;wyjaśnij przyczynę zamiast podawać gotową poprawkę:czego chcę;prostym językiem, po polsku:forma"
+/>
+
+<Notes>
+
+Slajd do pominięcia, gdy brakuje czasu.
+
+Najważniejsze są dwa elementy: wklejony kod (bez niego AI zgaduje) i prośba o wyjaśnienie zamiast poprawki.
+
+Dobre pytania uzupełniające: „zadaj mi trzy pytania kontrolne z tego tematu”, „podaj analogię z życia codziennego”, „co się stanie, jeśli usunę tę linijkę”.
+
+</Notes>
+
+---
+
+<Exercise title="Wyjaśnij mi mój kod" time="10 min" result="Jedna rzecz z CSS, którą rozumiecie lepiej niż dziesięć minut temu.">
+
+1. Otwórzcie czat AI, z którego korzystacie.
+2. Wklejcie swój `style.css` i poproście o wyjaśnienie linijka po linijce.
+3. Dopytajcie o jedną rzecz, której nie rozumiecie.
+4. Sprawdźcie odpowiedź: zmieńcie wartość w kodzie i zobaczcie, czy AI miało rację.
+5. **Dla szybszych:** poproście o trzy pytania kontrolne i odpowiedzcie na nie bez podglądania.
+
+</Exercise>
+
+<Notes>
+
+Narzędzie jest dowolne: Gemini, Claude, ChatGPT, Copilot. Darmowe wersje wystarczą. Kto nie ma konta, pracuje w parze z sąsiadem.
+
+Na koniec zapytaj dwie osoby: czego się dowiedziały i czy AI gdzieś się pomyliło.
+
+Krok 4 jest najważniejszy: nawyk sprawdzania odpowiedzi AI w przeglądarce.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Zasada do ćwiczeń 7"
+  title="AI tłumaczy, Wy piszecie"
+  lead="Kod w projekcie piszecie sami. AI pytacie, dlaczego nie działa i co znaczy."
+/>
+
+<Notes>
+
+Jedno zdanie uzasadnienia: na ćwiczeniach 7 agent AI zbuduje stronę w trzy minuty. Żeby ocenić, czy zrobił to dobrze, trzeba najpierw umieć zrobić to wolno.
+
+</Notes>
+
+---
+
+<Head kicker="Projekt">Kamień milowy 2: strona ma wygląd</Head>
+
+<Agenda>
+  <AgendaItem title="Jeden arkusz" note="style.css podpięty do każdej podstrony" />
+  <AgendaItem title="Paleta" note="Trzy kolory: tło, tekst, akcent" />
+  <AgendaItem title="Krój i interlinia" note="font-family i line-height dla body" />
+  <AgendaItem title="Nagłówki" note="Własne rozmiary i kolor" />
+  <AgendaItem title="Linki" note="Kolor pasujący do palety" />
+  <AgendaItem title="Klasa" note="Co najmniej jedna własna klasa użyta w HTML i CSS" />
+</Agenda>
+
+<Notes>
+
+Punkt kontrolny: około 85. minuty.
+
+Do zrobienia przed ćwiczeniami 4. Układ strony (kolumny, odstępy, karty) dojdzie na kolejnych zajęciach: na razie wszystko może stać jedno pod drugim.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Arkusz stylów" note="Osobny plik, podpięty znacznikiem link w head" />
+  <AgendaItem title="Reguła" note="Selektor, a w klamrach deklaracje ze średnikami" />
+  <AgendaItem title="Kolory" note="Nazwa, zapis z krzyżykiem albo rgb" />
+  <AgendaItem title="Tekst" note="font-family, font-size, line-height, text-align" />
+  <AgendaItem title="Selektory" note="Znacznik, .klasa, #id, spacja i przecinek" />
+  <AgendaItem title="Kaskada" note="Wygrywa dokładniejsza reguła, przy remisie późniejsza" />
+</Agenda>
+
+<Download href="/materialy/html-css/sciagi/css.html" label="Ściąga CSS" note="jedna strona, przyda się do końca semestru" open />
+
+<Notes>
+
+Zapytaj jedną osobę: co dziś zmieniło wygląd strony najbardziej? Najczęstsza odpowiedź to krój pisma i interlinia.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Następne ćwiczenia"
+  title="Wszystko na stronie jest pudełkiem"
+  lead="Odstępy, ramki, zaokrąglenia, cienie. Zbudujemy pierwszą kartę i przycisk."
+/>
+
+<Notes>
+
+Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
+
+<Notes>
+
+Dwa zadania, razem 30 minut. Dodatkowo każdy może kontynuować CSS Diner od poziomu 11.
+
+</Notes>
+
+---
+
+<Exercise title="Menu i stopka" time="15 min" result="Menu i stopka wyglądające inaczej niż reszta strony.">
+
+1. Ostylujcie linki w menu selektorem `nav a`: kolor, pogrubienie, bez podkreślenia.
+2. Dodajcie efekt po najechaniu: selektor `nav a:hover` z innym kolorem.
+3. Stopce nadajcie mniejszy rozmiar tekstu i jaśniejszy kolor.
+4. Oznaczcie link do bieżącej podstrony klasą `aktywny` i wyróżnijcie go.
+5. **Dla szybszych:** wielkie litery w menu przez `text-transform` i `letter-spacing`.
+
+</Exercise>
+
+<Notes>
+
+Podkreślenie linku usuwa text-decoration: none.
+
+:hover to nowość: dopisek do selektora, który działa tylko wtedy, gdy mysz jest nad elementem. Wrócimy do niego na ćwiczeniach 4 przy przyciskach.
+
+Klasa aktywny na każdej podstronie stoi przy innym linku. To pierwszy przykład, w którym pliki HTML podstron różnią się w menu.
+
+</Notes>
+
+---
+
+<Exercise title="Tryb nocny" time="15 min" result="Drugi arkusz, który zamienia stronę w wersję ciemną.">
+
+1. Skopiujcie `style.css` jako `nocny.css`.
+2. Zmieńcie w nim tylko kolory: ciemne tło, jasny tekst, jasny akcent.
+3. W `head` jednej podstrony podmieńcie nazwę arkusza na `nocny.css`.
+4. Porównajcie obie wersje. Czy tekst jest czytelny?
+5. **Dla szybszych:** obejrzyjcie arkusz `nocny.css` ze strony przykładowej i podpatrzcie jeden pomysł.
+
+</Exercise>
+
+<Notes>
+
+Zadanie powtarza lekcję z pierwszego slajdu sekcji 1: ten sam HTML, inny arkusz.
+
+W wersji ciemnej unikamy czystej czerni i czystej bieli: ciemnoszare tło i lekko przygaszony tekst mniej męczą wzrok.
+
+Prawdziwe przełączanie trybu przez użytkownika wymaga JavaScriptu albo reguły prefers-color-scheme, o której będzie mowa na ćwiczeniach 6.
+
+</Notes>

@@ -1,0 +1,900 @@
+---
+title: "HTML i CSS · W2 · HTML dla ludzi, Google i czytników ekranu"
+footer: "Podstawy HTML i CSS · wykład 2"
+course: Podstawy HTML i CSS
+description: "Wykład 2 — dokument jako drzewo, sekcja head, tytuł i opis w wyszukiwarce, semantyka, hierarchia nagłówków, dostępność, HTML a XHTML w praktyce."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Wykład 2"
+  subtitle="HTML, który rozumie człowiek, Google i czytnik ekranu"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+Budżet 90 minut: start 5 · dokument jako drzewo 15 · głowa dokumentu 15 · semantyka 20 · dostępność 20 · porządny kod 10 · zamknięcie 5. Pokazy na żywo: około 15 minut.
+
+Liczby sprawdzone jesienią 2026: WHO (16% ludzi z niepełnosprawnością), WebAIM Million 2026 (95,9% stron głównych z błędami dostępności), Polski Akt o Dostępności (od 28 czerwca 2025). Źródła są w notatkach przy slajdach.
+
+Przed wykładem przećwicz dwa pokazy: czytnik ekranu (VoiceOver na Macu: Cmd+F5, Narrator w Windows: Win+Ctrl+Enter) i Lighthouse w narzędziach deweloperskich Chrome. Czytnik ekranu za pierwszym razem potrafi zaskoczyć, warto wiedzieć, jak go wyłączyć (ten sam skrót).
+
+Sekcja „Zapas”: pokaz i quiz na 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan wykładu</Head>
+
+<Agenda>
+  <AgendaItem title="Dokument jako drzewo" note="Jak przeglądarka widzi Wasz kod" />
+  <AgendaItem title="Głowa dokumentu" note="Tytuł, opis, kodowanie, podgląd linku" />
+  <AgendaItem title="Semantyka" note="Znaczniki, które mówią, czym jest treść" />
+  <AgendaItem title="Dostępność" note="Strona dla każdego, także bez myszy i bez wzroku" />
+  <AgendaItem title="Porządny kod" note="Przeglądarka wybacza, ale zgaduje" />
+</Agenda>
+
+<Notes>
+
+Na ćwiczeniach 1 i 2 pisaliście HTML tak, żeby działał. Dziś pytanie brzmi: dla kogo działa i jak dobrze.
+
+</Notes>
+
+---
+
+<Head kicker="Punkt wyjścia">Jedna strona, trzech odbiorców</Head>
+
+<Tools>
+  <Tool name="Człowiek" by="Ogląda" tag="widzi wygląd">
+    Patrzy na ekran. Ocenia po wyglądzie i nie zagląda do kodu.
+  </Tool>
+  <Tool name="Wyszukiwarka" by="Czyta kod" tag="nie widzi wyglądu">
+    Program, który pobiera HTML i z niego wnioskuje, o czym jest strona i co jest w niej ważne.
+  </Tool>
+  <Tool name="Czytnik ekranu" by="Czyta na głos" tag="słyszy strukturę">
+    Program dla osób niewidomych. Zamienia kod strony na mowę i pozwala skakać po nagłówkach i linkach.
+  </Tool>
+</Tools>
+
+<Notes>
+
+Dwóch z trzech odbiorców w ogóle nie widzi wyglądu strony. Dla nich liczy się wyłącznie to, jakich znaczników użyliście.
+
+Czwarty odbiorca, coraz ważniejszy: modele AI, które czytają strony, żeby odpowiadać na pytania. One też czytają kod, nie wygląd.
+
+To jest oś całego wykładu: dobry HTML to taki, który rozumieją wszyscy trzej.
+
+</Notes>
+
+---
+
+<Section number="01" title="Dokument jako drzewo" note="Jak przeglądarka widzi Wasz kod" />
+
+<Notes>
+
+Punkt kontrolny: około 5. minuty. Sekcja ma 15 minut, w tym 3 minuty pokazu.
+
+</Notes>
+
+---
+
+<Head kicker="Dokument jako drzewo">Z kodu powstaje drzewo</Head>
+
+<TwoCol>
+<Col label="Kod">
+
+```html
+<html>
+  <head>
+    <title>BREW</title>
+  </head>
+  <body>
+    <h1>Kawiarnia</h1>
+    <p>Kawa z <strong>palarni</strong>.</p>
+  </body>
+</html>
+```
+
+</Col>
+<Col label="Drzewo" panel>
+
+```text
+html
+├── head
+│   └── title
+└── body
+    ├── h1
+    └── p
+        └── strong
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="DOM (Document Object Model)">Drzewo elementów, które przeglądarka buduje z kodu HTML. Wszystko dalej, czyli CSS, wyszukiwarka i czytnik ekranu, pracuje na tym drzewie.</Term>
+</Explain>
+
+<Notes>
+
+Wcięcia w kodzie i gałęzie drzewa to to samo. Element zagnieżdżony w kodzie jest w drzewie gałęzią swojego rodzica.
+
+To drzewo widać w narzędziach deweloperskich po kliknięciu „Zbadaj”. Zmiany robione tam na ćwiczeniach 1 zmieniały właśnie drzewo w pamięci przeglądarki, a nie plik.
+
+Dlaczego to ważne: selektory CSS opisują miejsca w drzewie. Zapis nav a z ćwiczeń 3 znaczy „link, który jest gdzieś w gałęzi nav”.
+
+</Notes>
+
+---
+
+<Head kicker="Dokument jako drzewo">Rodzina elementów</Head>
+
+<Agenda>
+  <AgendaItem title="Rodzic" note="Element, w którym bezpośrednio leży inny: p jest rodzicem strong" />
+  <AgendaItem title="Dziecko" note="Element bezpośrednio w środku: h1 i p to dzieci body" />
+  <AgendaItem title="Rodzeństwo" note="Elementy o wspólnym rodzicu: h1 i p" />
+  <AgendaItem title="Przodek i potomek" note="Dowolnie daleko w górę lub w dół: body jest przodkiem strong" />
+</Agenda>
+
+<Notes>
+
+Te cztery słowa pojawiają się w każdej dokumentacji i w każdej odpowiedzi AI o CSS. Warto je znać po polsku i po angielsku: parent, child, sibling, ancestor, descendant.
+
+Dwa praktyczne skutki. Dziedziczenie: kolor i krój pisma ustawione dla body przechodzą na wszystkich potomków. Układ: flexbox z ćwiczeń 5 ustawia dzieci elementu, nie wnuki.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo">Drzewo w narzędziach deweloperskich</Head>
+
+1. Otwórzcie stronę przykładową kawiarni i kliknijcie **Zbadaj**.
+2. Strzałki przy elementach zwijają i rozwijają gałęzie.
+3. Na dole panelu jest ścieżka od `html` do zaznaczonego elementu.
+4. Najechanie na element w kodzie podświetla go na stronie.
+
+<Notes>
+
+Pokaz, 3 minuty. Strona przykładowa: study.growthhacking.pl/materialy/html-css/demo/index.html.
+
+Zwiń body i rozwijaj po kolei header, main, footer. Kliknij w zdjęcie kawy i pokaż ścieżkę na dole: html, body, main, section, img. To jest lista przodków tego elementu.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Kto jest rodzicem</Head>
+
+<Quiz
+  question="W kodzie `<ul><li><a>Start</a></li></ul>` rodzicem linku jest:"
+  answers="`ul`|`li`|`body`|Link nie ma rodzica"
+  correct="2"
+  why="Rodzic to element, w którym link leży bezpośrednio, czyli `li`. Lista `ul` jest jego przodkiem, o poziom wyżej."
+/>
+
+<Notes>
+
+Głosowanie rękami. Jeśli sala wybiera ul, narysuj drzewo na tablicy: ul, pod nim li, pod nim a.
+
+</Notes>
+
+---
+
+<Section number="02" title="Głowa dokumentu" note="Niewidoczna na stronie, widoczna wszędzie indziej" />
+
+<Notes>
+
+Punkt kontrolny: około 20. minuty. Sekcja ma 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Głowa dokumentu">Co warto mieć w head</Head>
+
+```html
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — Kawiarnia BREW</title>
+  <meta name="description" content="Kawa, herbata i ciasta. Aktualne ceny.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+```
+
+<Notes>
+
+Sześć linijek, każda ma inne zadanie. charset: polskie znaki. viewport: poprawne wyświetlanie na telefonie (wrócimy na ćwiczeniach 6). title: tytuł na karcie i w wynikach wyszukiwania. description: opis w wynikach wyszukiwania. icon: mała ikona na karcie przeglądarki. stylesheet: arkusz stylów.
+
+Żadna z tych linijek nie wyświetla niczego na samej stronie. Wszystkie działają „na zewnątrz”: w karcie przeglądarki, w Google, w komunikatorze, na telefonie.
+
+To dobra lista kontrolna do projektu zaliczeniowego: każda podstrona powinna mieć te sześć linijek z własnym tytułem i opisem.
+
+</Notes>
+
+---
+
+<Head kicker="Głowa dokumentu">Tytuł i opis: Wasza reklama w wyszukiwarce</Head>
+
+<TwoCol>
+<Col label="W kodzie">
+
+```html
+<title>Menu — Kawiarnia BREW</title>
+<meta name="description"
+  content="Kawa, herbata i ciasta.
+  Aktualne ceny.">
+```
+
+</Col>
+<Col label="W wynikach wyszukiwania" panel>
+
+kawiarnia-brew.pl › menu
+
+**Menu — Kawiarnia BREW**
+
+Kawa, herbata i ciasta. Aktualne ceny.
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="title">Najważniejszy pojedynczy znacznik dla wyszukiwarki. Każda podstrona ma własny, konkretny tytuł, najlepiej do około 60 znaków.</Term>
+  <Term word="Opis (meta description)">Jedno, dwa zdania zachęty, do około 150 znaków. Wyszukiwarka może go pokazać pod tytułem.</Term>
+</Explain>
+
+<Notes>
+
+Pokaz, 2 minuty: wyszukaj w Google nazwę uczelni i pokaż, że niebieski nagłówek wyniku to treść znacznika title strony głównej.
+
+Trzy częste błędy: ten sam tytuł na każdej podstronie, tytuł „Strona główna” albo „Home”, brak opisu.
+
+Uczciwe zastrzeżenie: wyszukiwarka nie musi użyć Waszego tytułu i opisu. Jeśli uzna, że inny fragment strony lepiej pasuje do pytania użytkownika, pokaże go zamiast nich. Dobry tytuł i opis zwiększają szansę, że pokaże to, co chcecie.
+
+Długości są orientacyjne: dłuższy tekst zostanie ucięty wielokropkiem.
+
+</Notes>
+
+---
+
+<Head kicker="Głowa dokumentu">Podgląd linku w komunikatorze</Head>
+
+```html
+<meta property="og:title" content="Kawiarnia BREW">
+<meta property="og:description" content="Kawa, na którą warto wstać.">
+<meta property="og:image" content="https://kawiarnia-brew.pl/img/kawa.jpg">
+```
+
+<Explain>
+  <Term word="Open Graph">Zestaw znaczników meta, z których komunikatory i serwisy społecznościowe budują kartę z obrazkiem, tytułem i opisem po wklejeniu linku.</Term>
+</Explain>
+
+<Notes>
+
+Pokaz, 2 minuty: wklej link do dowolnego portalu w oknie komunikatora albo posta. Pojawia się karta z obrazkiem. Te trzy linijki decydują, co na niej jest.
+
+Bez nich serwis zgaduje: bierze pierwszy lepszy obraz ze strony albo nie pokazuje żadnego. Dla osób od marketingu to jeden z najbardziej opłacalnych fragmentów HTML: link z dobrym obrazkiem jest klikany wyraźnie częściej.
+
+Adres obrazu musi być pełny, z https i domeną. Ścieżka względna tu nie zadziała.
+
+</Notes>
+
+---
+
+<Head kicker="Głowa dokumentu">Kodowanie i język strony</Head>
+
+<TwoCol>
+<Col label='charset="utf-8"'>
+
+- Mówi, jak zapisane są litery w pliku
+- Bez niego polskie znaki zamieniają się w „krzaczki”
+- Zamiast „żółć” pojawia się „Å¼Ã³Å‚Ä‡”
+- Zawsze pierwsza linijka w `head`
+
+</Col>
+<Col label='lang="pl"' panel>
+
+- Mówi, w jakim języku jest treść
+- Czytnik ekranu dobiera polską wymowę
+- Przeglądarka wie, czy proponować tłumaczenie
+- Atrybut znacznika `html`
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Krzaczki biorą się stąd, że polska litera zajmuje w pliku dwa bajty, a przeglądarka bez wskazówki potrafi odczytać je jako dwa osobne znaki.
+
+Strona po polsku z lang="en" jest czytana przez czytnik ekranu z angielskim akcentem i jest wtedy praktycznie niezrozumiała. Brak atrybutu lang to jeden z sześciu najczęstszych błędów dostępności w internecie.
+
+</Notes>
+
+---
+
+<Section number="03" title="Semantyka" note="Znaczniki, które mówią, czym jest treść" />
+
+<Notes>
+
+Punkt kontrolny: około 35. minuty. Sekcja ma 20 minut. Slajd o tabelach i formularzach można pominąć, gdy brakuje czasu.
+
+</Notes>
+
+---
+
+<Ask
+  title="Po co znaczniki z nazwą, skoro strona wygląda tak samo?"
+  lead="Dwie strony mogą być identyczne na ekranie i zupełnie różne dla wyszukiwarki i czytnika ekranu."
+/>
+
+<Notes>
+
+Zapytaj salę. Zwykle padają: „dla porządku”, „dla Google”. Obie odpowiedzi są dobre, zabraknie trzeciej: dla ludzi, którzy strony nie widzą.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Ten sam układ, dwa sposoby zapisu</Head>
+
+<TwoCol>
+<Col label="Same pudełka">
+
+```html
+<div class="naglowek">...</div>
+<div class="menu">...</div>
+<div class="tresc">...</div>
+<div class="stopka">...</div>
+```
+
+</Col>
+<Col label="Pudełka z nazwami" panel>
+
+```html
+<header>...</header>
+<nav>...</nav>
+<main>...</main>
+<footer>...</footer>
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Semantyka">Znaczenie znacznika. Dobieramy znacznik do tego, czym treść jest, a nie do tego, jak ma wyglądać.</Term>
+  <Term word="Punkty orientacyjne">Miejsca strony rozpoznawane przez czytnik ekranu: nagłówek, nawigacja, główna treść, stopka. Pozwalają przeskoczyć od razu do treści.</Term>
+</Explain>
+
+<Notes>
+
+Nazwa klasy „menu” jest czytelna dla Was. Dla programu to dowolny napis. Znacznik nav jest zrozumiały dla każdego programu na świecie.
+
+Osoba widząca omija menu jednym spojrzeniem. Osoba niewidoma na stronie z samych div musi wysłuchać wszystkich dwudziestu linków menu na każdej podstronie, zanim dotrze do treści. Z main ma skrót „przejdź do treści”.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Znaczniki struktury strony</Head>
+
+| Znacznik | Co oznacza | Ile na stronie |
+| --- | --- | --- |
+| `header` | Nagłówek strony: logo, tytuł, menu | Zwykle jeden |
+| `nav` | Nawigacja | Jeden lub dwa |
+| `main` | Główna treść | Dokładnie jeden |
+| `section` | Część treści z własnym nagłówkiem | Dowolnie |
+| `article` | Samodzielna całość: wpis, karta produktu | Dowolnie |
+| `aside` | Treść poboczna | Dowolnie |
+| `footer` | Stopka | Zwykle jedna |
+
+<Notes>
+
+Zasada wyboru: zadajcie pytanie „czym to jest?”. Jeśli odpowiedź to jedno ze słów z tabeli, używacie tego znacznika. Jeśli odpowiedź brzmi „pudełkiem do ustawienia układu”, używacie div.
+
+section a article: article ma sens wyrwany ze strony (wpis na blogu, opinia, produkt). section to rozdział większej całości.
+
+Nie ma obowiązku używania wszystkich. Strona z header, nav, main i footer jest już dobrze opisana.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Nagłówki to spis treści strony</Head>
+
+<TwoCol>
+<Col label="Dobrze">
+
+```text
+h1 Kawiarnia BREW
+  h2 Menu
+    h3 Kawa
+    h3 Ciasta
+  h2 Kontakt
+```
+
+</Col>
+<Col label="Źle" alt>
+
+```text
+h1 Kawiarnia BREW
+h1 Menu
+      h4 Kawa
+  h2 Ciasta
+    h3 Kontakt
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Hierarchia nagłówków">Jeden h1 jako tytuł strony, pod nim h2 jako rozdziały, pod nimi h3. Bez przeskakiwania poziomów.</Term>
+</Explain>
+
+<Notes>
+
+Użytkownicy czytników ekranu najczęściej poruszają się po stronie właśnie po nagłówkach: jeden klawisz przenosi do następnego. Dla nich nagłówki to spis treści. Wyszukiwarka używa ich podobnie.
+
+Błędy po prawej: dwa h1, przeskok z h1 do h4, „Ciasta” i „Kontakt” na złych poziomach. Każdy z nich bierze się z wybierania nagłówka według wielkości liter. Wielkość ustawiamy w CSS, poziom wybieramy według struktury.
+
+Pokaz, jeśli jest czas: rozszerzenie HeadingsMap albo zakładka Accessibility w narzędziach deweloperskich pokazuje konspekt dowolnej strony.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Link mówi, dokąd prowadzi</Head>
+
+<TwoCol>
+<Col label="Nic nie mówi" alt>
+
+- „Kliknij tutaj”
+- „Więcej”
+- „Link”
+- Sam adres: `kawiarnia-brew.pl/menu`
+
+</Col>
+<Col label="Mówi wszystko">
+
+- „Zobacz menu kawiarni”
+- „Czytaj więcej o naszej palarni”
+- „Pobierz cennik (PDF, 200 kB)”
+- „Napisz do nas”
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Czytnik ekranu potrafi wyświetlić listę wszystkich linków na stronie. Lista z dziesięcioma pozycjami „kliknij tutaj” jest bezużyteczna.
+
+Wyszukiwarka traktuje tekst linku jako opis strony docelowej. „Zobacz menu kawiarni” mówi jej, o czym jest podstrona menu. „Kliknij tutaj” nie mówi nic.
+
+Zasada: tekst linku powinien mieć sens przeczytany osobno, bez zdania dookoła.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Obraz: nie tylko alt</Head>
+
+<Agenda>
+  <AgendaItem title="alt" note="Opisuje, co widać. Dla ozdobników pusty" />
+  <AgendaItem title="width i height" note="Przeglądarka rezerwuje miejsce, strona nie skacze przy wczytywaniu" />
+  <AgendaItem title='loading="lazy"' note="Obraz pobiera się dopiero, gdy użytkownik do niego przewinie" />
+  <AgendaItem title="Waga pliku" note="Zdjęcie na stronę to 100–300 kB, nie 5 MB" />
+</Agenda>
+
+<Notes>
+
+Skaczącą stronę zna każdy: chcemy kliknąć link, w tym momencie nad nim wczytuje się obraz i klikamy w reklamę. Podanie width i height temu zapobiega.
+
+Leniwe wczytywanie to jeden atrybut, który potrafi skrócić ładowanie długiej strony o połowę. Nie dajemy go obrazom widocznym od razu po wejściu na stronę.
+
+Szybkość strony wpływa i na użytkowników, i na pozycję w wyszukiwarce. Wrócimy do tego na wykładzie 4.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Tabele i formularze też mają znaczenie</Head>
+
+<TwoCol>
+<Col label="Tabela">
+
+- Tylko do danych, nie do układu strony
+- `th` dla nagłówków kolumn i wierszy
+- `caption` jako podpis tabeli
+- Czytnik ekranu mówi wtedy: „Cena, 16 złotych”
+
+</Col>
+<Col label="Formularz" panel>
+
+- Każde pole ma etykietę `label`
+- Etykieta i pole są połączone w kodzie
+- Kliknięcie w etykietę ustawia kursor w polu
+- Bez etykiety czytnik mówi tylko „pole tekstowe”
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+Slajd do pominięcia, gdy brakuje czasu. Formularze będą na ćwiczeniach 6.
+
+Brak etykiet pól formularza to trzeci najczęstszy błąd dostępności: dotyczy mniej więcej połowy stron głównych w internecie.
+
+</Notes>
+
+---
+
+<Section number="04" title="Dostępność" note="Strona dla każdego, także bez myszy i bez wzroku" />
+
+<Notes>
+
+Punkt kontrolny: około 55. minuty. Sekcja ma 20 minut, w tym dwa pokazy: czytnik ekranu (5 minut) i Lighthouse (3 minuty).
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">To nie jest margines</Head>
+
+<Stat value="16" unit="%" source="Źródło: Światowa Organizacja Zdrowia (WHO), Disability fact sheet">
+  ludzi na świecie żyje ze znaczną niepełnosprawnością. To 1,3 miliarda osób, jedna na sześć.
+</Stat>
+
+<Explain>
+  <Term word="Dostępność (accessibility, a11y)">Budowanie stron tak, żeby mogli z nich korzystać ludzie o różnej sprawności wzroku, słuchu, rąk i koncentracji.</Term>
+</Explain>
+
+<Notes>
+
+Skrót a11y to pierwsza i ostatnia litera słowa accessibility oraz liczba liter pomiędzy nimi: jedenaście.
+
+Dla firmy to proste rachunki: niedostępny sklep internetowy traci część klientów, zanim zobaczą ofertę.
+
+Źródło: WHO, „Disability”, fact sheet (1,3 mld osób, 16% populacji).
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Kto z tego korzysta</Head>
+
+<Agenda>
+  <AgendaItem title="Osoby niewidome" note="Czytnik ekranu zamienia stronę na mowę" />
+  <AgendaItem title="Osoby słabowidzące" note="Powiększenie, wysoki kontrast, własne kolory" />
+  <AgendaItem title="Osoby niesłyszące" note="Napisy i transkrypcje do filmów" />
+  <AgendaItem title="Osoby z ograniczoną sprawnością rąk" note="Sama klawiatura, sterowanie głosem" />
+  <AgendaItem title="Osoby starsze" note="Większy tekst, wyraźne przyciski" />
+  <AgendaItem title="Każdy z nas czasem" note="Słońce na ekranie, ręka w gipsie, głośny tramwaj" />
+</Agenda>
+
+<Notes>
+
+Ostatni punkt jest najważniejszy dla przekonania sali: dostępność pomaga wszystkim. Napisy do filmów oglądają ludzie w komunikacji miejskiej. Dobry kontrast ratuje każdego, kto czyta na telefonie w słońcu. Obsługa klawiaturą przydaje się, gdy rozładuje się mysz.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo">Posłuchajcie strony</Head>
+
+1. Włączcie czytnik ekranu: na Macu **Cmd+F5**, w Windows **Win+Ctrl+Enter**.
+2. Otwórzcie stronę przykładową kawiarni i przejdźcie ją klawiszem **Tab**.
+3. Posłuchajcie, jak czytane są nagłówki, linki i obrazy.
+4. Otwórzcie stronę z obrazami bez opisów. Co słychać?
+5. Ten sam skrót wyłącza czytnik.
+
+<Notes>
+
+Pokaz, 5 minut. To moment, który sala zapamięta z całego wykładu. Podkręć głośniki.
+
+Na stronie kawiarni czytnik mówi na przykład: „nawigacja, link, Start”, „nagłówek poziomu 1, Kawa, na którą warto wstać”, „obraz, filiżanka kawy z sercem z mlecznej pianki”. Słychać, do czego służą nav, h1 i alt.
+
+Dla kontrastu znajdź wcześniej stronę z obrazami bez alt. Czytnik powie „obraz” albo przeczyta nazwę pliku: „IMG 2034 kopia jpg”.
+
+Jeśli czytnik nie działa w sali: opowiedz to samo na przykładzie i pokaż zakładkę Accessibility w narzędziach deweloperskich.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Kontrast: najczęstszy błąd w internecie</Head>
+
+<CodeDemo id="kontrast" title="Kontrast tekstu">
+
+```html
+<p class="slabo">Ten tekst ledwo widać.</p>
+<p class="dobrze">Ten tekst czyta się wygodnie.</p>
+```
+
+```css
+.slabo { color: #b0b0b0; }
+.dobrze { color: #333333; }
+```
+
+</CodeDemo>
+
+<Explain>
+  <Term word="Współczynnik kontrastu">Liczba opisująca różnicę jasności tekstu i tła. Wytyczne WCAG wymagają co najmniej 4,5:1 dla zwykłego tekstu.</Term>
+</Explain>
+
+<Notes>
+
+Jasnoszary tekst na białym tle ma kontrast około 2:1, czyli ponad dwa razy za mało. Ciemnoszary ma ponad 12:1.
+
+Sprawdzenie zajmuje pięć sekund: w narzędziach deweloperskich kliknij kolorowy kwadracik przy właściwości color. Próbnik pokazuje współczynnik kontrastu i znak, czy spełnia wymagania.
+
+Jasnoszary tekst jest modny, bo wygląda „lekko”. Na rzutniku i na telefonie w słońcu po prostu znika. Sprawdź to na sali: zapytaj ostatni rząd, czy widzi górny akapit.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Strona bez myszy</Head>
+
+- Klawisz **Tab** przechodzi po linkach, przyciskach i polach formularza
+- Zaznaczony element ma widoczną ramkę (fokus)
+- Kolejność jest taka jak w kodzie HTML
+- **Enter** działa jak kliknięcie
+
+<Explain>
+  <Term word="Fokus">Wskazanie, który element przyjmie teraz naciśnięcia klawiszy. Przeglądarka rysuje wokół niego ramkę.</Term>
+</Explain>
+
+<Notes>
+
+Pokaz, 2 minuty: odłóż mysz i przejdź stronę uczelni klawiszem Tab. Policz na głos, ile naciśnięć potrzeba, żeby dojść do treści.
+
+Linki i przyciski zrobione właściwymi znacznikami (a, button) działają z klawiatury za darmo. Element div z doczepionym kliknięciem nie działa wcale. To kolejny powód, żeby używać znaczników zgodnie z przeznaczeniem.
+
+Najgorszy nawyk: usuwanie ramki fokusu w CSS, bo „brzydko wygląda”. Dla osoby korzystającej z klawiatury to jak zgaszenie kursora myszy.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Jak jest naprawdę</Head>
+
+<Stat value="96" unit="%" source="Źródło: WebAIM Million 2026, badanie miliona stron głównych">
+  stron głównych ma błędy dostępności wykrywalne automatem. Najczęstsze: za słaby kontrast (84% stron) i obrazy bez opisu (53%).
+</Stat>
+
+<Notes>
+
+Dokładne wartości z raportu: 95,9% stron z wykrytymi błędami, niski kontrast na 83,9% stron, brak tekstu alternatywnego na 53,1%. Sześć typów błędów odpowiada za 96% wszystkich wykrytych problemów i są to te same typy od lat.
+
+Wniosek dla studentów jest optymistyczny: najczęstsze błędy są proste. Kontrast, alt, etykiety pól, tekst linków i atrybut lang, czyli rzeczy z tego wykładu. Kto ich pilnuje, robi stronę lepszą niż większość internetu.
+
+Źródło: WebAIM, The WebAIM Million 2026. Raport wychodzi co roku wiosną. Sprawdź, czy nie ma nowszego.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">To także obowiązek prawny</Head>
+
+<Agenda>
+  <AgendaItem title="Sektor publiczny" note="Od 2019 roku: strony urzędów, szkół i uczelni" />
+  <AgendaItem title="Firmy" note="Polski Akt o Dostępności, od 28 czerwca 2025" />
+  <AgendaItem title="Kogo dotyczy" note="Między innymi sklepy internetowe, bankowość, transport pasażerski" />
+  <AgendaItem title="Wyjątek" note="Usługi świadczone przez mikroprzedsiębiorców" />
+  <AgendaItem title="Standard" note="Wytyczne WCAG, poziom AA" />
+</Agenda>
+
+<Explain>
+  <Term word="WCAG (Web Content Accessibility Guidelines)">Międzynarodowe wytyczne dostępności stron, publikowane przez W3C. Na nich opierają się przepisy.</Term>
+</Explain>
+
+<Notes>
+
+Dwie ustawy. Pierwsza: ustawa z 4 kwietnia 2019 o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Druga: ustawa z 26 kwietnia 2024, nazywana Polskim Aktem o Dostępności, która wdraża unijny Europejski Akt o Dostępności i obowiązuje od 28 czerwca 2025.
+
+Dla studentów marketingu i e-commerce to konkret: sklep internetowy firmy, która nie jest mikroprzedsiębiorstwem (mniej niż 10 osób i obrót do 2 mln euro rocznie), musi być dostępny, a za brak dostępności grożą kary.
+
+Nie jesteś prawnikiem i sala też nie: przy pytaniach szczegółowych odeślij do serwisu gov.pl/web/dostepnosc-cyfrowa.
+
+Źródła: gov.pl (Polski Akt o Dostępności), broszura PARP o PAD.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo">Lighthouse: audyt jednym kliknięciem</Head>
+
+1. Otwórzcie stronę w Chrome i naciśnijcie **F12**.
+2. Wybierzcie zakładkę **Lighthouse**.
+3. Zaznaczcie kategorię **Accessibility** i uruchomcie analizę.
+4. Wynik to liczba od 0 do 100 i lista problemów z miejscem w kodzie.
+
+<Notes>
+
+Pokaz, 3 minuty. Najpierw strona przykładowa kawiarni (wysoki wynik), potem dowolna duża strona komercyjna.
+
+Kliknij jeden problem z listy: Lighthouse pokazuje konkretny element i wyjaśnia, co poprawić.
+
+Ważne zastrzeżenie: automat wykrywa tylko część problemów. Nie oceni, czy opis obrazu ma sens ani czy kolejność na stronie jest logiczna. Wynik 100 nie oznacza strony dostępnej, a wynik 60 na pewno oznacza stronę z problemami.
+
+Lighthouse wróci na ćwiczeniach 7 i 8 jako narzędzie do sprawdzania projektów.
+
+</Notes>
+
+---
+
+<Section number="05" title="Porządny kod" note="Przeglądarka wybacza, ale zgaduje" />
+
+<Notes>
+
+Punkt kontrolny: około 75. minuty. Sekcja ma 10 minut. Nawiązuje do wykładu 1: HTML a XHTML.
+
+</Notes>
+
+---
+
+<Head kicker="Porządny kod">Brakuje pięciu zamknięć, a strona działa</Head>
+
+<CodeDemo id="wybacza" title="Przeglądarka domyka sama">
+
+```html
+<h1>Kawiarnia BREW</h1>
+<p>Pierwszy akapit
+<p>Drugi akapit
+<ul>
+  <li>Espresso
+  <li>Latte
+  <li>Flat white
+</ul>
+```
+
+</CodeDemo>
+
+<Notes>
+
+W tym kodzie nie ma ani jednego zamknięcia akapitu ani punktu listy. Wygląda poprawnie, bo standard HTML mówi przeglądarce, kiedy może domknąć element sama: nowy akapit zamyka poprzedni, nowy punkt listy zamyka poprzedni punkt.
+
+Pokaz, 2 minuty: otwórz piaskownicę i usuń zamknięcie nagłówka h1. Teraz cała reszta strony jest wielka i pogrubiona. Przeglądarka też „zgadła”, tylko inaczej, niż chcieliśmy: nagłówka nie wolno jej domknąć samodzielnie.
+
+To jest różnica między HTML a XHTML z poprzedniego wykładu w praktyce. XHTML odrzuciłby ten kod w całości.
+
+</Notes>
+
+---
+
+<Head kicker="Porządny kod">Dlaczego i tak zamykamy wszystko</Head>
+
+<Agenda>
+  <AgendaItem title="Przewidywalność" note="Nie trzeba pamiętać, co przeglądarka domknie, a czego nie" />
+  <AgendaItem title="Czytelność" note="Kod czyta człowiek: Wy za miesiąc albo ktoś z zespołu" />
+  <AgendaItem title="Narzędzia" note="Walidator, edytor i AI lepiej pracują na porządnym kodzie" />
+  <AgendaItem title="Diagnoza" note="Błąd w czystym kodzie znajduje się w minutę" />
+</Agenda>
+
+<Notes>
+
+Zasady z XHTML jako dobry nawyk: każdy element zamknięty, nazwy małymi literami, wartości atrybutów w cudzysłowie, poprawne zagnieżdżenie.
+
+Walidator W3C z ćwiczeń 2 sprawdza dokładnie to. W projekcie zaliczeniowym warunkiem jest zero błędów.
+
+</Notes>
+
+---
+
+<Head kicker="Porządny kod">Cztery błędy początkujących</Head>
+
+<Agenda>
+  <AgendaItem title="div na wszystko" note="Menu, nagłówek i stopka jako anonimowe pudełka" />
+  <AgendaItem title="br do odstępów" note="Odstępy robi CSS: margin i padding" />
+  <AgendaItem title="Nagłówek dla wielkości liter" note="h3 tylko dlatego, że ma pasujący rozmiar" />
+  <AgendaItem title="Tekst w obrazku" note="Hasło wklejone jako grafika: nie przeczyta go nikt poza widzącym człowiekiem" />
+</Agenda>
+
+<Notes>
+
+Wspólny mianownik: w każdym z tych przypadków znacznik został wybrany ze względu na wygląd, a nie znaczenie. Strona dla człowieka wygląda dobrze, a dla dwóch pozostałych odbiorców jest pusta albo myląca.
+
+Czwarty błąd jest częsty w marketingu: baner z promocją, w którym cała treść jest grafiką. Wyszukiwarka i czytnik ekranu nie widzą ani słowa. Minimum to alt z treścią banera.
+
+</Notes>
+
+---
+
+<Head kicker="Pytania kontrolne">Sprawdźcie się przed testem</Head>
+
+<Agenda>
+  <AgendaItem title="Co to jest DOM?" />
+  <AgendaItem title="Co robi znacznik title i gdzie go widać?" />
+  <AgendaItem title="Czym różni się header od head?" />
+  <AgendaItem title="Dlaczego na stronie jest jeden h1?" />
+  <AgendaItem title="Do czego służy atrybut alt?" />
+  <AgendaItem title="Podaj trzy rzeczy, które poprawiają dostępność strony" />
+</Agenda>
+
+<Notes>
+
+Punkt kontrolny: około 85. minuty.
+
+Odpowiedzi: 1. Drzewo elementów zbudowane przez przeglądarkę z kodu HTML. 2. Nadaje tytuł dokumentowi: widać go na karcie przeglądarki, w zakładkach i w wynikach wyszukiwania. 3. head to niewidoczna metryczka dokumentu, header to widoczny nagłówek strony. 4. Bo h1 to tytuł całej strony, a nagłówki tworzą spis treści. 5. Opisuje obraz dla czytnika ekranu, wyszukiwarki i na wypadek, gdy obraz się nie wczyta. 6. Na przykład: opisy obrazów, wystarczający kontrast, poprawna hierarchia nagłówków, etykiety pól, tekst linków, atrybut lang, obsługa klawiaturą.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Drzewo" note="Kod staje się drzewem elementów: rodzice, dzieci, rodzeństwo" />
+  <AgendaItem title="head" note="Tytuł, opis, kodowanie, podgląd linku" />
+  <AgendaItem title="Semantyka" note="Znacznik według znaczenia, nie wyglądu" />
+  <AgendaItem title="Nagłówki i linki" note="Spis treści strony i tekst, który mówi, dokąd prowadzi" />
+  <AgendaItem title="Dostępność" note="Kontrast, alt, klawiatura, czytnik ekranu, prawo" />
+  <AgendaItem title="Porządek" note="Przeglądarka wybacza, ale lepiej nie dawać jej zgadywać" />
+</Agenda>
+
+<Notes>
+
+Jedno zdanie do zapamiętania: wybierajcie znacznik, pytając „czym to jest”, a nie „jak ma wyglądać”.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Następny wykład"
+  title="CSS: kto wygrywa, gdy dwie reguły się kłócą"
+  lead="Kaskada, pudełka i układ. I dlaczego ta sama strona wygląda inaczej na telefonie."
+/>
+
+<Notes>
+
+Jeśli zostało ponad 10 minut: przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Pokaz i quiz, gdy zostanie czas" />
+
+<Notes>
+
+Razem około 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Zapas · pokaz">Audyt prawdziwej strony</Head>
+
+1. Sala wybiera znaną stronę: sklep, portal, urząd.
+2. Lighthouse, kategoria Accessibility: jaki wynik?
+3. Przejdźcie stronę klawiszem Tab. Widać, gdzie jesteście?
+4. **Zbadaj** na trzech obrazach: mają `alt`? Co w nim jest?
+5. Ile jest nagłówków `h1`?
+
+<Notes>
+
+Pokaz na 10 minut, prowadzony pytaniami. Cel: zobaczyć, że błędy z wykładu występują na dużych, drogich stronach.
+
+Zachowaj ton rzeczowy: nie chodzi o wyśmianie czyjejś strony, tylko o listę rzeczy do poprawienia. Tak wygląda zlecenie „audyt dostępności”, za które firmy płacą.
+
+</Notes>
+
+---
+
+<Head kicker="Zapas · quiz">Który opis obrazu jest najlepszy</Head>
+
+<Quiz
+  question="Zdjęcie w sklepie pokazuje czerwony kubek z białym napisem BREW. Który `alt` wybrać?"
+  answers="`zdjęcie`|`IMG_2034.jpg`|`Czerwony kubek z białym napisem BREW`|`kubek kubki kubek ceramiczny tani kubek sklep`"
+  correct="3"
+  why="Dobry opis mówi, co widać, jednym zdaniem. Lista słów kluczowych to spam: szkodzi i ludziom, i pozycji w wyszukiwarce."
+/>
+
+<Notes>
+
+Ostatnia odpowiedź to praktyka sprzed lat, nazywana upychaniem słów kluczowych. Wyszukiwarki ją rozpoznają i traktują jako próbę manipulacji.
+
+</Notes>
