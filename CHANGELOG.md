@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.13.0] - 2026-10-02
+
+### Added
+- „Podstawy HTML i CSS”, etap 4, komplet 12 prezentacji: „Ćw. 7 · Budujemy z AI” (`/s/html-cw-7`), „Ćw. 8 · Publikacja i oddanie projektu” (`/s/html-cw-8`), „W4 · Jak dziś powstają strony” z powtórką i próbnym testem (`/s/html-w-4`).
+- Materiały prowadzącego w `rozwiazania/html-css/` (poza serwerem): pula 30 pytań testowych z kluczem, rubryka oceny projektu, polecenia do pokazów agenta, rozwiązania wszystkich zadań.
+
 ## [0.12.0] - 2026-10-02
 
 ### Added
