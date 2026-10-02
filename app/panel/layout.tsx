@@ -16,7 +16,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   await requireAuth(); // obrona w głąb: proxy.ts już pilnuje /panel
   return (
     <div className="flex min-h-dvh flex-1">
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-canvas px-4 py-6 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-canvas px-4 py-6 lg:flex print:!hidden">
         <div className="mb-8 px-3">
           <Wordmark />
           <div className="mt-2 text-xs text-muted">WSB · DSW · PWr</div>
@@ -32,7 +32,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur lg:hidden">
+        <header className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur lg:hidden print:hidden">
           <div className="flex items-center justify-between px-4 pt-3">
             <Wordmark />
             <form action={logout}>
