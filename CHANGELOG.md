@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.16.0] - 2026-10-09
+
+### Added
+- Prezentacja „Social media Ads · Ćw. 1” (`/s/sma-cw-1`, folder „Social media Ads”): powitanie przeniesione z pierwszych zajęć i dopasowane do przedmiotu (kim jestem, pomysł na zajęcia, materiały, zasady, projekt semestralny), potem część merytoryczna na ok. 40 minut: post a reklama, aukcja reklamowa, struktura konta, cele, platformy, metryki, targetowanie, kreacja, ćwiczenie w Bibliotece Reklam, quiz o ROAS. Na końcu sekcja „Zapas” (budżet i faza nauki, zmęczenie reklamą, odrzucenia). 28 slajdów, notatki z etykietami na każdym.
+
 ## [0.15.0] - 2026-10-02
 
 ### Changed
