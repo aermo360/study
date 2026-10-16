@@ -45,7 +45,7 @@ Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Przykład
 
 Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (wzór: `prezentacja-1.mdx`, warsztat: `prezentacja-2.mdx`).
 Wartości z dwukropkiem we frontmatterze (np. `description`) bierz w cudzysłów — test `lib/decks.test.ts` to sprawdza.
-Frontmatter `folder: Nazwa` grupuje prezentacje w folder w panelu (Prezentacje); bez niego prezentacja trafia do „Bez folderu”.
+Frontmatter `folder: Nazwa` grupuje prezentacje w folder w panelu (Prezentacje); bez niego prezentacja trafia do „Bez folderu”. `order: N` ustawia miejsce w folderze (np. kolejność zajęć w semestrze); prezentacje bez `order` idą na koniec, alfabetycznie po tytule.
 Notatki prelegenta (`<Notes>`) widać w oknie prelegenta (P), na slajdzie (N) oraz jako scenariusz w panelu: Prezentacje → „Notatki” (`/panel/decks/<slug>/notes`, do druku przez Ctrl/Cmd+P).
 
 Jak pisać notatki: akapity oddzielone pustą linią, każdy zaczyna się pogrubioną etykietą. Kolejność: `**O czym mówisz:**` (treść do powiedzenia), `**Co widać:**` (kod, tabela albo schemat element po elemencie), `**Pojęcia:**` (każdy termin i skrót ze slajdu rozwinięty i wyjaśniony), `**Pułapki:**` (typowe błędy i pytania), na końcu `**Czas:**` i wskazówki organizacyjne. Znaczniki i kod w odwrotnych apostrofach. Notatka ma wystarczyć prowadzącemu, który nie zna tematu.

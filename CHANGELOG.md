@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.17.0] - 2026-10-16
+
+### Added
+- „Podstawy HTML i CSS”, zjazd 2 z AI: „Ćw. 3 · Agent pisze, Wy oceniacie” (IDE, pięć poziomów pomocy AI, Antigravity, Cursor, Copilot, Claude Code i Codex, pokaz jednego polecenia w dwóch agentach, landing z agentem, pięć zmian CSS ręcznie), „Ćw. 4 · API i automatyzacje” (zapytania do API NBP i Open-Meteo w przeglądarce, JSON, widżet z kursem albo pogodą zrobiony z agentem, klucze API, iPaaS: Make, Zapier, n8n, formularz zapisujący zgłoszenia w Arkuszu Google przez webhook w Make) i „W2 · Jak programy rozmawiają ze sobą” (URL, DNS, HTTP i kody odpowiedzi, GET i POST, API i REST, API w marketingu, webhooki i iPaaS, AI przez API, agent z narzędziami, MCP).
+- Paczka `materialy/html-css/api-start.zip`: działające widżety `api/kurs.html` (API NBP) i `api/pogoda.html` (Open-Meteo) oraz formularz do podpięcia pod webhook.
+- Frontmatter `order`: kolejność prezentacji w folderze. Folder „Podstawy HTML i CSS” pokazuje zajęcia w kolejności semestru.
+- Rozwiązania ćw. 3 i 4 oraz osiem pytań o API, automatyzacje i AI w puli testowej (38 pytań).
+
+### Changed
+- Nowa kolejność semestru „Podstaw HTML i CSS” po pierwszym zjeździe: W1 to „Pierwszy CSS” (dotychczasowe ćw. 3, tak jak odbył się wykład), pudełka i karty przechodzą na ćw. 5 (z „wojną selektorów” z dawnego W3), flexbox i strona na telefonie łączą się w ćw. 6, W3 to HTML dla ludzi, Google i czytników ekranu razem z HTML a XHTML, ćw. 7 to szlify, audyt i publikacja, ćw. 8 pokaz projektów i powtórka, W4 ma krótszą część o AI i powtórkę dopasowaną do nowych wykładów. Kamienie milowe projektu przenumerowane.
+- Dawne wykłady „Jak działa WWW” i „CSS: kaskada, pudełka i układ” przeniesione do folderu „Podstawy HTML i CSS · archiwum” (`/s/html-arch-www`, `/s/html-arch-css`); ich slajdy są w nowych prezentacjach.
+
 ## [0.16.0] - 2026-10-09
 
 ### Added
