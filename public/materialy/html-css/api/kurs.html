@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kurs euro — dane z API NBP</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 16px;
+        background: #f6f3ee;
+        color: #1f1a17;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      .karta {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 32px;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+
+      .kurs {
+        margin: 0;
+        color: #1f6f5c;
+        font-size: 32px;
+        font-weight: 700;
+      }
+
+      .zrodlo {
+        color: #6b625b;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="karta">
+      <h1>Kurs euro dziś</h1>
+      <p class="kurs" id="kurs">Pobieram dane z NBP…</p>
+      <p class="zrodlo">Źródło: <a href="https://api.nbp.pl">API Narodowego Banku Polskiego</a>, tabela A, kurs średni.</p>
+    </main>
+
+    <script>
+      // 1. Adres zapytania: tabela A, waluta EUR, odpowiedź w formacie JSON.
+      const adres = "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json";
+
+      // 2. Wysyłamy zapytanie i zamieniamy odpowiedź na dane.
+      fetch(adres)
+        .then((odpowiedz) => odpowiedz.json())
+        // 3. Z odpowiedzi bierzemy pierwszy kurs: pole mid (kurs średni) i datę.
+        .then((dane) => {
+          const kurs = dane.rates[0];
+          document.getElementById("kurs").textContent =
+            "1 € = " + kurs.mid.toFixed(4).replace(".", ",") + " zł (" + kurs.effectiveDate + ")";
+        })
+        // 4. Gdy coś pójdzie źle: literówka w adresie, brak internetu.
+        .catch(() => {
+          document.getElementById("kurs").textContent = "Nie udało się pobrać kursu.";
+        });
+    </script>
+  </body>
+</html>

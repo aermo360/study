@@ -10,6 +10,7 @@ const ROOT = path.join(process.cwd(), "public/materialy/html-css");
 /** Nazwa archiwum → pliki źródłowe (ścieżki względem public/materialy/html-css). */
 export const PACKS = {
   "zdjecia.zip": ["demo/img/gory.jpg", "demo/img/morze.jpg", "demo/img/kawa.jpg"],
+  "api-start.zip": ["api/kurs.html", "api/pogoda.html", "api/formularz.html"],
 };
 
 export function sourceHash(files) {

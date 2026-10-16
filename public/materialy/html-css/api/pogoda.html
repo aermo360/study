@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pogoda — dane z API Open-Meteo</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 16px;
+        background: #e9eef5;
+        color: #14171c;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      .karta {
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 32px;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+
+      .temperatura {
+        margin: 0;
+        color: #0b62d6;
+        font-size: 40px;
+        font-weight: 700;
+      }
+
+      .zrodlo {
+        color: #5b6472;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="karta">
+      <h1>Pogoda we Wrocławiu</h1>
+      <p class="temperatura" id="temperatura">…</p>
+      <p id="wiatr">Pobieram dane z Open-Meteo…</p>
+      <p class="zrodlo">Źródło: <a href="https://open-meteo.com">Open-Meteo</a>, dane bieżące.</p>
+    </main>
+
+    <script>
+      // 1. Współrzędne miasta. Swoje znajdziecie w Mapach Google: prawy przycisk na miejscu.
+      const szerokosc = 51.11;
+      const dlugosc = 17.03;
+
+      // 2. Adres zapytania: współrzędne i lista danych, o które prosimy.
+      const adres =
+        "https://api.open-meteo.com/v1/forecast?latitude=" + szerokosc +
+        "&longitude=" + dlugosc +
+        "&current=temperature_2m,wind_speed_10m&timezone=Europe/Warsaw";
+
+      // 3. Zapytanie, odpowiedź zamieniona na dane, wpisanie liczb na stronę.
+      fetch(adres)
+        .then((odpowiedz) => odpowiedz.json())
+        .then((dane) => {
+          document.getElementById("temperatura").textContent =
+            Math.round(dane.current.temperature_2m) + " °C";
+          document.getElementById("wiatr").textContent =
+            "Wiatr: " + Math.round(dane.current.wind_speed_10m) + " km/h";
+        })
+        .catch(() => {
+          document.getElementById("wiatr").textContent = "Nie udało się pobrać pogody.";
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,750 @@
+---
+title: "HTML i CSS · Ćw. 4 · API i automatyzacje"
+footer: "Podstawy HTML i CSS · ćwiczenia 4"
+course: Podstawy HTML i CSS
+folder: Podstawy HTML i CSS
+order: 5
+description: "Ćwiczenia 4 — API w przeglądarce (NBP, Open-Meteo), JSON, widżet z danymi z API zrobiony z agentem, klucze API, iPaaS (Make, Zapier, n8n), formularz kontaktowy zapisujący zgłoszenia w arkuszu."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Ćwiczenia 4"
+  subtitle="API i automatyzacje: strona, która rozmawia z innymi"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Czwarte ćwiczenia, zaraz po ćwiczeniach z agentem. Dotąd strona była zamkniętą całością: pliki leżały w folderze i nic nie przychodziło z zewnątrz. Dziś strona zacznie pobierać dane z innych serwisów, a formularz kontaktowy będzie naprawdę zapisywał zgłoszenia. To dwie rzeczy, z którymi marketer styka się codziennie: dane z cudzych systemów i automatyczne przekazywanie leadów.
+
+**Pojęcia:** API (Application Programming Interface, interfejs programistyczny aplikacji) to umówiony sposób, w jaki jeden program prosi drugi o dane albo o wykonanie czynności. iPaaS (Integration Platform as a Service, platforma integracyjna jako usługa) to serwis w przeglądarce, w którym łączy się różne aplikacje w automatyczne łańcuchy kroków, bez pisania kodu. Lead to zgłoszenie potencjalnego klienta, np. wiadomość z formularza.
+
+**Czas:** 90 minut. Start 5 · API w przeglądarce 20 · dane z API na stronie 25 · automatyzacja bez kodu 35 · zamknięcie 5. Zadania z zegarem zajmują 50 minut. „Zapas”: trzy zadania na 35 minut.
+
+**Czego potrzebują studenci:** folderu z landingiem z ćwiczeń 3 (albo projektu), Antigravity, konta Google (Arkusze Google) i konta w Make (make.com, zakładane na adres e-mail, darmowy plan). Uprzedź o koncie w Make przed zjazdem, żeby nie zakładać go w trakcie zadania.
+
+**Ważne technicznie:** formularz z zadania studenci otwierają z własnego komputera (dwuklik na pliku albo Live Server). Na stronie ze slajdami i w piaskownicy wysyłka formularza na zewnętrzny adres jest zablokowana zabezpieczeniami. Paczka startowa api-start.zip ma gotowy formularz i dwa widżety.
+
+**Przed zajęciami:** przejdź raz całą ścieżkę w Make (webhook, Arkusz Google), bo nazwy przycisków w Make zmieniają się co jakiś czas. Stan usług: październik 2026.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="API w przeglądarce" note="Pytamy serwer NBP o kurs euro, bez jednej linijki kodu" />
+  <AgendaItem title="Dane z API na stronie" note="Agent dokleja do landingu widżet z kursem albo pogodą" />
+  <AgendaItem title="Automatyzacja bez kodu" note="Formularz, który zapisuje zgłoszenia w arkuszu" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Trzy części, każda kończy się zadaniem. Najpierw studenci zobaczą, że API to po prostu adres w internecie, który zamiast strony zwraca dane. Potem agent wstawi takie dane na ich stronę. Na koniec połączą formularz z arkuszem przez platformę automatyzacji.
+
+**Co znaczą punkty:** API w przeglądarce: zapytanie wpisane w pasek adresu i odpowiedź w formacie JSON. Dane z API na stronie: mały skrypt, który pobiera kurs albo pogodę i wpisuje je w akapit. Automatyzacja bez kodu: platforma Make odbiera dane z formularza i dopisuje wiersz w Arkuszu Google.
+
+**Pojęcia:** JSON (JavaScript Object Notation) to tekstowy format zapisu danych: pary nazwa i wartość w nawiasach klamrowych. Widżet to mały, samodzielny element strony pokazujący jedną informację, np. kurs waluty.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie z ćwiczeń 3</Head>
+
+<Quiz
+  question="Czym agent kodujący różni się od czatu?"
+  answers="Sam tworzy i zmienia pliki w projekcie|Jest zawsze darmowy|Nie popełnia błędów|Działa bez internetu"
+  correct="1"
+  why="Czat odpowiada tekstem, a kod trzeba skopiować samemu. Agent pracuje w folderze projektu: tworzy pliki, zmienia je i sprawdza wynik."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pierwsze pytanie rozgrzewki. Poprawna odpowiedź to pierwsza: agent sam tworzy i zmienia pliki w projekcie.
+
+**Dlaczego pozostałe są złe:** Agenci mają darmowe plany tylko z limitami, a pełne wersje są płatne. Agent popełnia błędy, i to pewnym tonem, co było widać w zadaniu „Pięć zmian ręcznie”. Agent potrzebuje internetu, bo model AI działa na serwerach firmy, która go udostępnia.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie z ćwiczeń 3</Head>
+
+<Quiz
+  question="Agent kończy pracę komunikatem „Gotowe, wszystko działa”. Co robicie?"
+  answers="Publikuję stronę|Proszę agenta, żeby potwierdził|Otwieram stronę i sprawdzam sam|Nic, agent już sprawdził"
+  correct="3"
+  why="Raport agenta nie jest dowodem. Dowodem jest otwarta strona, zakładka Styles, walidator i Lighthouse."
+/>
+
+<Notes>
+
+**O czym mówisz:** Drugie pytanie. Poprawna odpowiedź to trzecia: otwieram stronę i sprawdzam sam.
+
+**Wyjaśnienie:** agent ogłasza sukces tym samym tonem, niezależnie od tego, czy strona działa. Sprawdzenie należy do człowieka.
+
+**Dlaczego druga odpowiedź też jest zła:** agent poproszony o potwierdzenie zwykle po prostu potwierdzi. Pytanie tego samego narzędzia, czy ma rację, nie jest sprawdzeniem.
+
+**Po co to pytanie dziś:** przy automatyzacjach ta zasada jest jeszcze ważniejsza. Automatyzacja, która „chyba działa”, potrafi tygodniami gubić zgłoszenia klientów.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie z ćwiczeń 3</Head>
+
+<Quiz
+  question="Gdzie w przeglądarce widać, która reguła CSS przegrała z inną?"
+  answers="W pasku adresu|„Zbadaj”, zakładka Styles: deklaracja jest przekreślona|„Zbadaj”, zakładka Network|Tego nie da się sprawdzić"
+  correct="2"
+  why="Zakładka Styles pokazuje wszystkie reguły dla klikniętego elementu. Przegrana deklaracja jest przekreślona."
+/>
+
+<Notes>
+
+**O czym mówisz:** Trzecie pytanie. Poprawna odpowiedź to druga: zakładka Styles w narzędziach „Zbadaj”, gdzie przegrana deklaracja jest przekreślona.
+
+**Dlaczego pozostałe są złe:** pasek adresu pokazuje tylko adres strony. Zakładka Network pokazuje pliki pobrane z serwera, a nie reguły CSS.
+
+**Zapowiedź:** zakładkę Network otworzymy dziś. Pokaże zapytanie, które strona wysyła do API.
+
+</Notes>
+
+---
+
+<Section number="01" title="API w przeglądarce" note="Adres, który zamiast strony zwraca dane" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. API brzmi technicznie, a w najprostszej postaci to zwykły adres w internecie. Różnica: pod zwykłym adresem serwer odsyła stronę dla człowieka, a pod adresem API odsyła same dane dla programu.
+
+**Co będzie w tej części:** pytanie do sali, porównanie API z kelnerem, budowa adresu zapytania, czytanie odpowiedzi w formacie JSON i zadanie: własne zapytania do API NBP i Open-Meteo.
+
+**Czas:** około 5. minuty. Ta część trwa 20 minut, w tym 10 minut zadania.
+
+</Notes>
+
+---
+
+<Ask
+  title="Skąd aplikacja pogodowa w Waszym telefonie wie, jaka jest pogoda?"
+  lead="Telefon nie ma termometru na dworze. Ktoś mu tę liczbę podaje."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zadaj pytanie i daj minutę. Chodzi o to, żeby studenci zauważyli, że aplikacje i strony ciągle pobierają dane z cudzych systemów.
+
+**Typowe odpowiedzi:** „z internetu”, „z satelity”, „z Google”. Wszystkie są częściowo trafne.
+
+**Odpowiedź, którą pokażesz na następnym slajdzie:** aplikacja wysyła przez internet zapytanie do serwera firmy, która zbiera dane pogodowe, np. ze stacji meteorologicznych i modeli prognoz. Serwer odsyła liczby: temperaturę, wiatr, opady. Aplikacja rysuje z nich ikonki. To zapytanie i ta odpowiedź to właśnie API.
+
+**Inne przykłady z życia:** kurs waluty w aplikacji banku, mapa na stronie restauracji, przycisk „Zaloguj przez Google”, status przesyłki w sklepie.
+
+</Notes>
+
+---
+
+<Head kicker="API w przeglądarce">API: kelner między programami</Head>
+
+<NodeFlow nodes="Wasza strona:prosi o kurs euro|API:przyjmuje zamówienie w umówionej formie|Serwer NBP:szuka kursu w swojej bazie|Odpowiedź:dane w formacie JSON" />
+
+<Explain>
+  <Term word="API (Application Programming Interface)">Umówiony sposób, w jaki jeden program prosi drugi o dane albo czynność. Dokumentacja API mówi, o co można poprosić i w jakiej formie.</Term>
+  <Term word="Endpoint">Konkretny adres API do jednej rzeczy, np. „kurs jednej waluty”.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** API to kelner. Klient nie wchodzi do kuchni, tylko zamawia z karty. Kelner przyjmuje zamówienie w umówionej formie, zanosi do kuchni i przynosi danie. Program nie zagląda do bazy danych banku, tylko prosi API o konkretną rzecz i dostaje gotową odpowiedź.
+
+**Co widać:** Cztery bloczki. Wasza strona prosi o kurs euro. API przyjmuje zamówienie w umówionej formie, czyli pod określonym adresem i z określonymi parametrami. Serwer NBP szuka kursu w swojej bazie. Odpowiedź wraca w formacie JSON, czyli w tekstowym zapisie danych.
+
+**Pojęcia:** API to Application Programming Interface, interfejs programistyczny aplikacji. „Interfejs” znaczy tu „punkt styku”: miejsce, w którym dwa programy się spotykają. Endpoint, dosłownie „punkt końcowy”, to jeden konkretny adres API, np. adres do kursu jednej waluty. Dokumentacja API to opis, jakie endpointy istnieją i jak z nich korzystać, jak karta dań w restauracji. NBP to Narodowy Bank Polski: udostępnia kursy walut i cenę złota przez darmowe API, bez rejestracji.
+
+**Po co to marketerowi:** prawie każde narzędzie marketingowe ma API. Systemy reklamowe Meta i Google, Google Analytics, sklepy internetowe, systemy CRM do obsługi klientów. Dzięki API dane przepływają między nimi bez ręcznego przepisywania. Na wykładzie będzie o tym więcej.
+
+</Notes>
+
+---
+
+<Head kicker="API w przeglądarce">Zapytanie to zwykły adres</Head>
+
+<Anatomy
+  lang="Zapytanie do API NBP"
+  parts="https://api.nbp.pl:serwer API|/api/exchangerates/rates:o co prosimy, czyli kursy walut|/a/eur/:tabela A, waluta EUR|?format=json:w jakim formacie odpowiedź"
+/>
+
+<Explain>
+  <Term word="Parametr">Dodatkowa informacja w adresie: w ścieżce (eur) albo po znaku zapytania (format=json). Zmiana parametru zmienia odpowiedź.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Zapytanie do API wygląda jak adres strony, bo nim jest. Można je wpisać w pasek przeglądarki i zobaczyć odpowiedź. Rozłóż je na części od lewej.
+
+**Co widać, część po części:** `https://api.nbp.pl` to serwer API Narodowego Banku Polskiego. `/api/exchangerates/rates` to rodzaj danych: kursy walut, po angielsku exchange rates. `/a/eur/` to parametry w ścieżce: tabela A, czyli kursy średnie walut obcych, i kod waluty EUR. `?format=json` to parametr po znaku zapytania: prośba o odpowiedź w formacie JSON.
+
+**Pojęcia:** Parametr to zmienna część zapytania, która mówi, czego dokładnie chcemy. Kod waluty to trzyliterowy skrót według normy międzynarodowej: EUR to euro, USD to dolar amerykański, GBP to funt brytyjski, CHF to frank szwajcarski. Tabela A NBP to kursy średnie, ogłaszane w każdy dzień roboczy.
+
+**Powiąż z ćwiczeniami 1:** na pierwszych zajęciach był schemat „przeglądarka pyta, serwer odpowiada”. Z API jest tak samo, tylko odpowiedź to dane, a nie strona.
+
+**Pokaz:** wpisz ten adres w przeglądarce na rzutniku. Firefox i Chrome pokażą odpowiedź jako tekst albo jako czytelne drzewko.
+
+</Notes>
+
+---
+
+<Head kicker="API w przeglądarce">Odpowiedź: JSON, czyli dane dla programu</Head>
+
+```json title="api.nbp.pl/api/exchangerates/rates/a/eur/?format=json"
+{
+  "table": "A",
+  "currency": "euro",
+  "code": "EUR",
+  "rates": [
+    {
+      "no": "202/A/NBP/2026",
+      "effectiveDate": "2026-10-16",
+      "mid": 4.3661
+    }
+  ]
+}
+```
+
+<Explain>
+  <Term word="JSON (JavaScript Object Notation)">Tekstowy zapis danych: nazwa w cudzysłowie, dwukropek, wartość. Nawiasy klamrowe obejmują jeden obiekt, kwadratowe listę.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Tak wygląda odpowiedź API NBP. Przeczytaj ją na głos razem z salą: to zwykły tekst, który da się zrozumieć bez programowania.
+
+**Co widać, linijka po linijce:** „table” to tabela A. „currency” to nazwa waluty, „euro”. „code” to kod waluty, EUR. „rates” to lista kursów w nawiasach kwadratowych. Tu ma jeden element, bo pytaliśmy o dzisiejszy kurs. W środku: „no” to numer tabeli NBP, „effectiveDate” to data, z której jest kurs, a „mid” to kurs średni: 4,3661 zł za euro.
+
+**Pojęcia:** JSON to skrót od JavaScript Object Notation, czyli zapis obiektów z języka JavaScript. Mimo nazwy używają go wszystkie języki programowania. Obiekt to grupa par nazwa i wartość w nawiasach klamrowych. Lista, inaczej tablica, to kilka wartości w nawiasach kwadratowych. Klucz to nazwa w cudzysłowie przed dwukropkiem. mid to skrót od middle, czyli kurs średni.
+
+**Pułapki:** w JSON-ie liczby dziesiętne mają kropkę (4.3661), a nie przecinek. Program wyświetlający kurs dla Polaków musi ją zamienić. Widać to w kodzie widżetu za chwilę.
+
+**Liczba ze slajdu:** kurs z 16 października 2026, pobrany podczas przygotowania zajęć. Na zajęciach będzie inny.
+
+</Notes>
+
+---
+
+<Exercise title="Zapytaj API" time="10 min" result="Trzy własne zapytania do API i odpowiedzi przeczytane w przeglądarce.">
+
+1. Wpiszcie w przeglądarkę: `api.nbp.pl/api/exchangerates/rates/a/eur/?format=json`
+2. Zamieńcie `eur` na `usd`, `gbp` albo `chf`. Co się zmieniło?
+3. Wstawcie `last/10/` po kodzie waluty: dostaniecie dziesięć ostatnich kursów.
+4. Pogoda dla Waszego miasta: `api.open-meteo.com/v1/forecast?latitude=51.11&longitude=17.03&current=temperature_2m`
+5. **Dla szybszych:** w Mapach Google kliknijcie prawym przyciskiem swoje miasto, skopiujcie współrzędne i podstawcie je do zapytania o pogodę.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie bez kodu. Studenci sami wysyłają zapytania do API, zmieniając tylko adres w pasku przeglądarki.
+
+**Co robią studenci:** Wpisują adres zapytania o kurs euro i czytają odpowiedź. Zmieniają kod waluty i widzą inną walutę. Dopisują `last/10/` za kodem waluty, czyli pełny adres to api.nbp.pl/api/exchangerates/rates/a/eur/last/10/?format=json. Odpowiedź ma wtedy listę dziesięciu kursów. Wpisują zapytanie o pogodę w serwisie Open-Meteo.
+
+**Pojęcia:** Open-Meteo to darmowe API pogodowe, bez rejestracji przy użyciu niekomercyjnym. latitude to szerokość geograficzna, longitude to długość geograficzna. 51.11 i 17.03 to Wrocław. current=temperature_2m to prośba o bieżącą temperaturę na wysokości dwóch metrów nad ziemią.
+
+**Na co patrzeć:** przy zmianie waluty zmienia się „currency” i „code”. Przy last/10 lista „rates” ma dziesięć elementów. Przy pogodzie wynik jest w części „current”.
+
+**Pułapki:** Literówka w kodzie waluty, np. `eru`. Wtedy API odpowiada komunikatem „404 NotFound”. To ten sam kod błędu, co przy złym adresie strony, o którym będzie na wykładzie. W zapytaniu o pogodę liczby dziesiętne piszemy z kropką. Przecinek psuje zapytanie.
+
+**Krok dla szybszych:** w Mapach Google kliknięcie prawym przyciskiem w miejsce pokazuje jego współrzędne. Kliknięcie w nie kopiuje je do schowka.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Section number="02" title="Dane z API na stronie" note="Kilka linijek, które pobierają dane i wpisują je w akapit" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Teraz to samo zapytanie wyśle strona, a nie człowiek. Robi to kilka linijek JavaScriptu. Studenci nie uczą się JavaScriptu, ale muszą umieć przeczytać, co napisał agent: jaki adres, które pole odpowiedzi, w które miejsce strony.
+
+**Co będzie w tej części:** kod gotowego widżetu z kursem euro, kolejność zdarzeń, zadanie z agentem i ważna zasada o kluczach API.
+
+**Czas:** około 25. minuty. Ta część trwa 25 minut, w tym 15 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Dane z API na stronie">Widżet z kursem euro</Head>
+
+```js title="kurs.html, fragment"
+const adres = "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json";
+
+fetch(adres)
+  .then((odpowiedz) => odpowiedz.json())
+  .then((dane) => {
+    const kurs = dane.rates[0];
+    document.getElementById("kurs").textContent =
+      "1 € = " + kurs.mid + " zł";
+  });
+```
+
+<Download href="/materialy/html-css/api/kurs.html" label="Zobacz widżet" note="działa na żywo, „Zbadaj” pokaże zapytanie" open />
+
+<Notes>
+
+**O czym mówisz:** Tak wygląda kod, który pobiera kurs euro i wpisuje go na stronę. Nie trzeba go umieć napisać. Trzeba go umieć przeczytać, bo za chwilę agent napisze podobny.
+
+**Co widać, linijka po linijce:** Pierwsza linijka zapisuje adres zapytania pod nazwą adres. To ten sam adres, który studenci wpisywali w przeglądarkę. `fetch(adres)` wysyła zapytanie pod ten adres. Słowo fetch znaczy po angielsku „przynieś”. `.then(...json())` czeka na odpowiedź i zamienia ją z tekstu na dane. Kolejne `.then` dostaje gotowe dane. `dane.rates[0]` to pierwszy element listy „rates”, czyli dzisiejszy kurs. `document.getElementById("kurs")` znajduje na stronie element o id kurs. `textContent` podmienia jego tekst na „1 € = 4.3661 zł”.
+
+**Pojęcia:** JavaScript to język programowania działający w przeglądarce, trzecia warstwa strony z ćwiczeń 1. Skrypt to kawałek kodu JavaScript, w HTML zapisany w znaczniku script. then znaczy „potem”: kod czeka na odpowiedź, a potem wykonuje kolejny krok. id to unikalna nazwa elementu, znana z wykładu o CSS. [0] znaczy „pierwszy element listy”, bo programiści liczą od zera.
+
+**Pokaz:** kliknij przycisk „Zobacz widżet”. Strona pokazuje aktualny kurs. Potem „Zbadaj”, zakładka Network i odśwież stronę: na liście jest zapytanie do api.nbp.pl z kodem 200, a w zakładce Response ten sam JSON co przed chwilą.
+
+**Pełna wersja pliku:** jest w paczce api-start.zip, razem z widżetem pogody i formularzem.
+
+</Notes>
+
+---
+
+<Head kicker="Dane z API na stronie">Co się dzieje po kolei</Head>
+
+<NodeFlow nodes="Strona:przeglądarka wczytuje HTML i CSS|Skrypt:fetch wysyła zapytanie do NBP|NBP:odsyła JSON z kursem|Skrypt:wpisuje liczbę w akapit" />
+
+<Explain>
+  <Term word="Zapytanie w tle">Strona pobiera dane już po wyświetleniu, bez przeładowania. Przez chwilę widać tekst zastępczy, np. „Pobieram dane”.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Kolejność zdarzeń, kiedy ktoś otwiera stronę z widżetem.
+
+**Co widać, bloczek po bloczku:** Najpierw przeglądarka wczytuje HTML i CSS i pokazuje stronę. W akapicie widać tekst zastępczy „Pobieram dane z NBP…”. Potem skrypt wysyła zapytanie fetch do serwera NBP. Serwer odsyła JSON z kursem. Skrypt wpisuje liczbę w akapit, a tekst zastępczy znika.
+
+**Pojęcia:** Zapytanie w tle, w branży nazywane asynchronicznym, to pobieranie danych bez przeładowania całej strony. Tak działają liczniki polubień, czaty i podpowiedzi w wyszukiwarce.
+
+**Dlaczego tekst zastępczy jest ważny:** zapytanie trwa ułamek sekundy, ale czasem dłużej albo kończy się błędem. Strona musi wtedy coś pokazać. W pełnej wersji kurs.html jest komunikat „Nie udało się pobrać kursu”.
+
+**Ciekawostka dla dociekliwych:** przeglądarka pozwala pobrać dane z cudzego serwera tylko wtedy, gdy ten serwer się na to zgadza. NBP i Open-Meteo się zgadzają. Zasada nazywa się CORS (Cross-Origin Resource Sharing) i bywa przyczyną błędów, gdy agent wybierze API, które na to nie pozwala.
+
+</Notes>
+
+---
+
+<Exercise title="Widżet z agentem" time="15 min" result="Landing z ćwiczeń 3 pokazuje aktualny kurs euro albo pogodę w mieście firmy.">
+
+1. Otwórzcie folder z landingiem z ćwiczeń 3 w Antigravity.
+2. Poproście agenta o widżet: kurs z API NBP albo pogoda z Open-Meteo, bez klucza API, bez bibliotek.
+3. Znajdźcie w kodzie trzy rzeczy: adres zapytania, pole z odpowiedzi i element strony, do którego trafia wynik.
+4. Zepsujcie adres jedną literą. Co pokazuje strona? Co widać w zakładce Network?
+5. **Dla szybszych:** dodajcie do widżetu datę kursu albo prędkość wiatru.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie z agentem. Każdy dokleja do swojego landingu z ćwiczeń 3 widżet z danymi z API, a potem czyta, co agent napisał.
+
+**Co robią studenci:** Otwierają folder z landingiem w Antigravity. Proszą agenta o widżet. Szukają w kodzie trzech rzeczy z poprzedniego slajdu. Psują adres jedną literą i sprawdzają, co się dzieje na stronie i w zakładce Network.
+
+**Przykładowe polecenie:** „Dodaj na stronie głównej, nad stopką, małą kartę z aktualnym kursem euro z API NBP (api.nbp.pl, tabela A, format JSON). Bez klucza API i bez bibliotek, sam fetch. Kurs z przecinkiem i dwoma miejscami po przecinku, data pod spodem. Gdy pobranie się nie uda, pokaż krótki komunikat. Styl zgodny z resztą strony. Najpierw pokaż plan.”
+
+**Pojęcia:** Biblioteka to gotowy kod innej firmy dołączany do strony, np. do wykresów. Zabraniamy jej, bo do jednego zapytania nie jest potrzebna, a utrudnia czytanie.
+
+**Na co patrzeć w kroku czwartym:** przy zepsutym adresie strona pokazuje komunikat o błędzie albo zostaje na tekście zastępczym. W zakładce Network zapytanie jest czerwone, z kodem 404 albo bez odpowiedzi. To dobry moment, żeby powiedzieć: dokładnie tak szuka się przyczyny, gdy „widżet nie działa”.
+
+**Pułapki:** Agent wybiera API, które wymaga klucza, np. OpenWeatherMap. Trzeba go wtedy poprosić o Open-Meteo. Agent wstawia widżet w środek innej sekcji i psuje układ. Kod działa przy otwarciu przez Live Server, ale nie w piaskownicy: piaskownica blokuje skrypty dla bezpieczeństwa.
+
+**Plan B bez agenta:** z paczki api-start.zip skopiować fragment z kurs.html do własnej strony.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Dane z API na stronie">Klucz API to hasło, nie część strony</Head>
+
+<TwoCol>
+<Col label="Bez klucza">
+
+- NBP, Open-Meteo, dane publiczne
+- Każdy może zapytać
+- Wystarczy adres w kodzie strony
+
+</Col>
+<Col label="Z kluczem" alt>
+
+- Mapy, płatne AI, systemy reklamowe, CRM
+- Klucz mówi, kto pyta i kto płaci
+- **Nigdy w kodzie strony:** każdy go zobaczy przez „Zbadaj”
+- Trzyma go serwer albo platforma automatyzacji
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Klucz API">Długi, tajny ciąg znaków, który identyfikuje pytającego. Działa jak hasło do konta: kto go zna, korzysta z API na Wasz rachunek.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Najważniejsza zasada bezpieczeństwa przy API. Większość API, poza danymi publicznymi, wymaga klucza. Klucz to hasło, więc nie wolno go wpisać w kod strony.
+
+**Co widać:** Po lewej API bez klucza: dane publiczne, jak kursy NBP i pogoda z Open-Meteo. Każdy może zapytać i wystarczy sam adres. Po prawej API z kluczem: mapy, płatne modele AI, systemy reklamowe Meta i Google, CRM. Klucz mówi serwerowi, kto pyta, i na czyje konto liczyć opłaty. Dlatego nigdy nie trafia do kodu strony. Każdy odwiedzający może go odczytać przez „Zbadaj” albo zakładkę Network. Klucz przechowuje serwer albo platforma automatyzacji, o której za chwilę.
+
+**Pojęcia:** Klucz API, po angielsku API key, to tajny identyfikator. CRM (Customer Relationship Management) to system do zarządzania relacjami z klientami, np. HubSpot albo Salesforce. Limit zapytań to maksymalna liczba zapytań na minutę albo dzień, przypisana do klucza.
+
+**Przykład z życia:** zdarza się, że ktoś wkleja klucz do płatnego API AI w kod strony albo do publicznego repozytorium. W ciągu godzin automatyczne skanery go znajdują, a rachunek rośnie do tysięcy dolarów.
+
+**Powiąż z ćwiczeniami 3:** na slajdzie „Na co uważać przy pracy z agentem” była zasada „hasła i dane nigdy w poleceniach ani w plikach projektu”. Klucz API to właśnie takie hasło.
+
+**Pułapki:** Agent, poproszony o pogodę z innego serwisu, potrafi sam wstawić do kodu miejsce na klucz z dopiskiem „wklej tu swój klucz”. To znak, żeby wybrać API bez klucza albo przenieść zapytanie na serwer.
+
+</Notes>
+
+---
+
+<Section number="03" title="Automatyzacja bez kodu" note="Formularz, który sam zapisuje zgłoszenia" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część i największe zadanie dnia. Na każdej stronie firmowej jest formularz kontaktowy. Sam HTML zbiera dane, ale nie ma ich gdzie odesłać: potrzebny jest program, który je odbierze. Zamiast pisać taki program, podepniemy formularz do platformy automatyzacji.
+
+**Co będzie w tej części:** czym jest iPaaS, porównanie trzech narzędzi, formularz w pigułce, pokaz „co właściwie wysyła formularz” i zadanie: formularz zapisujący zgłoszenia w Arkuszu Google.
+
+**Czas:** około 50. minuty. Ta część trwa 35 minut, w tym 25 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Automatyzacja bez kodu">Wyzwalacz, potem akcje</Head>
+
+<NodeFlow nodes="Wyzwalacz:ktoś wysyła formularz na stronie|Akcja 1:nowy wiersz w Arkuszu Google|Akcja 2:e-mail do firmy|Akcja 3:wiadomość na Slacku zespołu" />
+
+<Explain>
+  <Term word="iPaaS (Integration Platform as a Service)">Platforma w przeglądarce, w której łączy się aplikacje w automatyczne łańcuchy kroków, bez pisania kodu. Przykłady: Make, Zapier, n8n.</Term>
+  <Term word="Scenariusz">Jeden łańcuch: wyzwalacz i akcje po nim. W Zapierze nazywa się zap, w n8n workflow.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Każda automatyzacja ma tę samą budowę: coś się dzieje, a potem kolejne programy po kolei coś robią. Dla marketera to codzienność: lead z formularza ma trafić do arkusza, do handlowca i do systemu mailingowego, i nikt nie powinien tego przepisywać ręcznie.
+
+**Co widać:** Cztery bloczki. Wyzwalacz: ktoś wysyła formularz na stronie. Akcja 1: platforma dopisuje wiersz w Arkuszu Google. Akcja 2: wysyła e-mail do firmy z treścią zgłoszenia. Akcja 3: wysyła wiadomość na Slacku, czyli komunikatorze zespołu.
+
+**Pojęcia:** Wyzwalacz, po angielsku trigger, to zdarzenie, które uruchamia automatyzację. Akcja to krok wykonywany po wyzwalaczu. iPaaS to Integration Platform as a Service, czyli platforma integracyjna jako usługa: działa w przeglądarce, a pod spodem rozmawia z API każdej podłączonej aplikacji. Scenariusz to jeden taki łańcuch. Slack to komunikator dla firm.
+
+**Inne przykłady z marketingu:** nowe zamówienie w sklepie trafia do CRM i do arkusza z raportem. Nowy subskrybent newslettera dostaje automatycznie e-mail powitalny. Nowa opinia w Google trafia na kanał zespołu.
+
+**Związek z API:** platforma nie robi niczego magicznego. Każdy klocek to zapytanie do API danej aplikacji, a klucze i hasła przechowuje sama platforma, nie Wasza strona.
+
+</Notes>
+
+---
+
+<Head kicker="Automatyzacja bez kodu">Trzy popularne platformy</Head>
+
+<Tools>
+  <Tool name="Make" by="Używamy dziś" tag="darmowy plan" url="make.com">
+    Scenariusze rysowane z kółek. Darmowo 1000 kredytów miesięcznie i 2 aktywne scenariusze, webhooki w cenie.
+  </Tool>
+  <Tool name="Zapier" by="Najbardziej znany" tag="darmowy plan" url="zapier.com">
+    Najwięcej gotowych aplikacji. Darmowo 100 zadań miesięcznie, tylko dwa kroki i bez webhooków.
+  </Tool>
+  <Tool name="n8n" by="Otwarte oprogramowanie" tag="własny serwer" url="n8n.io">
+    Za darmo na własnym serwerze, bez limitu uruchomień. W chmurze n8n od ok. 20 € miesięcznie.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Trzy najpopularniejsze platformy automatyzacji. Robią to samo, różnią się modelem cenowym i tym, gdzie działają.
+
+**Co widać:** Trzy karty. Make: scenariusze rysuje się jako kółka połączone liniami. Darmowy plan daje 1000 kredytów miesięcznie i dwa aktywne scenariusze, a webhooki, których dziś użyjemy, są w nim dostępne. Zapier: najstarszy i najbardziej znany, z największą liczbą gotowych połączeń. Darmowy plan daje 100 zadań miesięcznie, ale tylko dwukrokowe automatyzacje i bez webhooków, dlatego dziś go nie używamy. n8n: otwarte oprogramowanie. Można je zainstalować na własnym serwerze za darmo i bez limitu uruchomień, płacąc tylko za serwer. Wersja w chmurze n8n kosztuje od około 20 euro miesięcznie.
+
+**Pojęcia:** Kredyt w Make to jednostka rozliczenia: zwykle jedno wykonanie jednego kroku scenariusza zużywa jeden kredyt. Zadanie w Zapierze to jedna wykonana akcja. Otwarte oprogramowanie, po angielsku open source, to program, którego kod jest publiczny i który można samemu zainstalować. Webhook to adres, pod który inny program wysyła dane w chwili zdarzenia. Wyjaśnienie za dwa slajdy.
+
+**Rachunek na dziś:** jedno zgłoszenie z formularza w scenariuszu z dwoma krokami to około dwóch kredytów w Make. Darmowy plan wystarczy na kilkaset testowych zgłoszeń.
+
+**Źródła, październik 2026:** strony cenowe Make, Zapier i n8n oraz zestawienia cenowe z serwisów branżowych. Limity darmowych planów zmieniają się: sprawdź je przed zajęciami.
+
+</Notes>
+
+---
+
+<Head kicker="Automatyzacja bez kodu">Formularz: dokąd i jak wysłać</Head>
+
+```html title="formularz.html, fragment"
+<form action="https://webhook.site/twoj-adres" method="post">
+  <label for="email">E-mail</label>
+  <input type="email" id="email" name="email" required>
+
+  <label for="wiadomosc">Wiadomość</label>
+  <textarea id="wiadomosc" name="wiadomosc"></textarea>
+
+  <button type="submit">Wyślij</button>
+</form>
+```
+
+<Explain>
+  <Term word="action">Adres, pod który przeglądarka wyśle dane po kliknięciu „Wyślij”. Bez niego dane nie wychodzą ze strony.</Term>
+  <Term word="name">Nazwa pola, pod którą wartość trafi na drugą stronę. Bez name pole nie zostanie wysłane.</Term>
+</Explain>
+
+<Download href="/materialy/html-css/api-start.zip" label="api-start.zip" note="formularz, widżet kursu i widżet pogody, do otwarcia u siebie" />
+
+<Notes>
+
+**O czym mówisz:** Formularz w pigułce. Studenci nie mieli jeszcze formularzy, więc to pierwszy kontakt. Najważniejsze są dwa atrybuty, o których zwykle się zapomina: action i name.
+
+**Co widać, linijka po linijce:** `<form>` obejmuje cały formularz. Atrybut `action` to adres, pod który pojadą dane. Tu stoi adres z serwisu webhook.site, za chwilę w zadaniu będzie tam adres z Make. `method="post"` mówi, że dane jadą w treści zapytania, a nie w adresie strony. `<label>` to podpis pola, połączony z polem atrybutami for i id. `<input type="email">` to pole jednowierszowe na adres e-mail: przeglądarka sama sprawdzi, czy jest w nim znak @. `name="email"` to nazwa, pod którą wartość dotrze do automatyzacji. `required` znaczy „pole wymagane”. `<textarea>` to pole wielowierszowe na wiadomość. `<button type="submit">` to przycisk wysyłający formularz.
+
+**Pojęcia:** POST i GET to dwie najczęstsze metody wysyłania zapytań HTTP. GET dopisuje dane do adresu po znaku zapytania, jak w zapytaniach do API z pierwszej części. POST wkłada je w treść zapytania, dlatego używa się go przy formularzach. Więcej na wykładzie.
+
+**Pułapki:** Brak atrybutu name: pole widać, ale jego wartość nie zostanie wysłana. To najczęstszy powód „pustych” zgłoszeń w automatyzacji. Etykieta niepołączona z polem, gdy for i id różnią się literą.
+
+**Ważne:** formularz z paczki trzeba otworzyć z własnego komputera. Na stronie ze slajdami i w piaskownicy wysyłka na obcy adres jest zablokowana zabezpieczeniami.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 3 min">Co właściwie wysyła formularz?</Head>
+
+1. Otwieram **webhook.site**: dostaję swój jednorazowy adres.
+2. Wklejam go do `action` w formularzu z paczki i otwieram plik u siebie.
+3. Wypełniam formularz i klikam „Wyślij”.
+4. Na webhook.site widać zapytanie: metodę POST i pola imie, email, wiadomosc.
+
+<Explain>
+  <Term word="Webhook">Adres, pod który jeden program wysyła dane w chwili zdarzenia, np. wysłania formularza. Odbiorca nie musi co chwilę pytać, czy coś nowego się pojawiło.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Zanim podepniemy automatyzację, warto zobaczyć na własne oczy, co przeglądarka wysyła po kliknięciu „Wyślij”. Służy do tego darmowy serwis webhook.site, który pokazuje każde zapytanie, jakie do niego przyjdzie.
+
+**Co robisz, krok po kroku:** Otwórz webhook.site. Na górze strony jest Twój unikalny adres. Skopiuj go. Wklej do atrybutu action w pliku formularz.html z paczki i otwórz plik dwuklikiem albo przez Live Server. Wypełnij formularz wymyślonymi danymi i kliknij „Wyślij”. Wróć do webhook.site: po lewej pojawiło się nowe zapytanie. Po kliknięciu widać metodę POST, godzinę i w części „Form values” trzy pola: imie, email, wiadomosc z wpisanymi wartościami.
+
+**Pojęcia:** Webhook, dosłownie „hak internetowy”, to adres, który czeka na dane. Program wysyła na niego informację w chwili zdarzenia. To przeciwieństwo ciągłego pytania „czy jest coś nowego?” co kilka minut. webhook.site to narzędzie testowe dla programistów. Do prawdziwych danych się nie nadaje, bo zapytania widzi każdy, kto zna adres.
+
+**Wniosek:** przeglądarka wysyła tylko pary „name i wartość”. Nazwy z atrybutów name to dokładnie te nazwy, które za chwilę zobaczymy w Make.
+
+**Pułapki:** Na webhook.site nie wpisujemy prawdziwych danych osobowych. Studenci używają wymyślonych imion i adresów.
+
+</Notes>
+
+---
+
+<Exercise title="Formularz, który działa" time="25 min" result="Formularz w projekcie albo landingu dopisuje każde zgłoszenie jako nowy wiersz w Arkuszu Google.">
+
+1. Utwórzcie Arkusz Google z nagłówkami: Imię, E-mail, Wiadomość.
+2. W Make: nowy scenariusz, moduł **Webhooks → Custom webhook**, skopiujcie adres.
+3. Wklejcie adres do `action` formularza, dodajcie `method="post"` i wyślijcie próbne zgłoszenie.
+4. Dodajcie moduł **Google Sheets → Add a row**, przypiszcie pola do kolumn i włączcie scenariusz.
+5. **Dla szybszych:** drugi krok scenariusza: e-mail z treścią zgłoszenia na Wasz adres.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Największe zadanie dnia. Każdy łączy formularz ze swojej strony z Arkuszem Google przez Make. Po zadaniu każde zgłoszenie z formularza samo ląduje w arkuszu jako nowy wiersz.
+
+**Co robią studenci, krok po kroku:** Tworzą Arkusz Google z trzema nagłówkami w pierwszym wierszu. W Make zakładają nowy scenariusz (Create a new scenario) i jako pierwszy moduł wybierają Webhooks, a w nim Custom webhook. Tworzą nowy webhook przyciskiem Add, nadają mu nazwę i kopiują adres. Make czeka teraz na pierwsze dane i pokazuje komunikat, że nasłuchuje. Wklejają adres do atrybutu action formularza (z paczki api-start.zip albo z landingu) i wysyłają próbne zgłoszenie. Make rozpoznaje pola imie, email i wiadomosc. Dodają drugi moduł: Google Sheets, akcja Add a row. Łączą konto Google, wybierają arkusz i przypisują pola z webhooka do kolumn. Zapisują scenariusz i włączają go przełącznikiem, z ustawieniem „natychmiast po nadejściu danych”. Wysyłają drugie zgłoszenie i sprawdzają arkusz.
+
+**Pojęcia:** Moduł to jeden klocek scenariusza w Make, czyli wyzwalacz albo akcja. Custom webhook to wyzwalacz, który czeka na dane pod własnym adresem. Przypisanie pól, po angielsku mapping, to wskazanie, która wartość z poprzedniego kroku trafia do której kolumny. Połączenie, po angielsku connection, to zgoda konta Google dla Make na zapisywanie w arkuszach.
+
+**Co zobaczą po wysłaniu:** przeglądarka przejdzie na stronę z krótkim słowem „Accepted” od Make. To znak, że dane dotarły. Ładna strona z podziękowaniem to zadanie z „Zapasu”.
+
+**Pułapki:** Scenariusz niewłączony, więc działa tylko w trybie testu („Run once”). Make nie rozpoznał pól, bo próbne zgłoszenie nie zostało wysłane po utworzeniu webhooka: trzeba wysłać je jeszcze raz. W formularzu brakuje name przy polu, więc kolumna jest pusta. Formularz otwarty ze strony ze slajdami zamiast z własnego pliku. Zgoda dla Make na konto Google: to decyzja studenta, kto nie chce, może użyć wbudowanego w Make magazynu danych (Data store) albo zostać przy webhook.site.
+
+**Nazwy w Make:** przyciski i nazwy modułów potrafią się zmieniać. Przejdź tę ścieżkę raz przed zajęciami i popraw nazwy na slajdzie, jeśli trzeba.
+
+**Czas:** 25 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Automatyzacja bez kodu">Na co uważać w automatyzacjach</Head>
+
+<Agenda>
+  <AgendaItem title="Dane osobowe" note="Imię i e-mail z formularza to dane osobowe. Obowiązuje RODO, także w arkuszu" />
+  <AgendaItem title="Cicha awaria" note="Scenariusz przestaje działać i nikt nie zauważa. Sprawdzajcie historię uruchomień" />
+  <AgendaItem title="Limity i koszty" note="Każdy krok zużywa kredyty. Spam z formularza też" />
+  <AgendaItem title="Adres webhooka" note="Kto go zna, może wysyłać dane. Nie publikujcie go poza formularzem" />
+  <AgendaItem title="Splątanie" note="Dziesięć scenariuszy, które wywołują się nawzajem, to dług na przyszłość" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Automatyzacja oszczędza czas, ale ma swoje ryzyka. Pięć najważniejszych.
+
+**Co widać, punkt po punkcie:** Dane osobowe: imię i adres e-mail z formularza to dane osobowe, więc obowiązuje RODO. Dotyczy to także kopii w arkuszu i w platformie automatyzacji. Cicha awaria: scenariusz przestaje działać, bo np. ktoś zmienił nazwę kolumny w arkuszu, a nikt tego nie zauważa przez tygodnie. W Make jest historia uruchomień i powiadomienia o błędach. Limity i koszty: każdy krok zużywa kredyty, a boty wysyłające spam przez formularz też je zużywają. Adres webhooka: kto go zna, może wysyłać na niego dowolne dane, więc nie publikuje się go poza samym formularzem. Splątanie: z czasem w firmie powstaje dziesięć scenariuszy wywołujących się nawzajem, których nikt nie rozumie w całości.
+
+**Pojęcia:** RODO to Rozporządzenie o Ochronie Danych Osobowych, unijne przepisy o przetwarzaniu danych osób, po angielsku GDPR. Wymaga m.in. informacji, kto przetwarza dane i w jakim celu. Spam to niechciane, masowe wiadomości, często wysyłane przez programy. Dług technologiczny to rozwiązania zrobione szybko, które później kosztują dużo pracy przy zmianach.
+
+**Na zajęciach:** wszystkie zgłoszenia testowe z wymyślonymi danymi. Na prawdziwej stronie przy formularzu potrzebna jest klauzula informacyjna RODO. Szczegóły to temat z przedmiotów o prawie w marketingu.
+
+</Notes>
+
+---
+
+<Head kicker="Projekt">Kamień milowy 3: formularz, który działa</Head>
+
+<Agenda>
+  <AgendaItem title="Formularz w projekcie" note="Na podstronie kontaktowej: imię, e-mail, wiadomość" />
+  <AgendaItem title="Etykiety" note="Każde pole ma label połączony przez for i id" />
+  <AgendaItem title="Wysyłka" note="action z adresem webhooka i method=&quot;post&quot;" />
+  <AgendaItem title="Scenariusz" note="Każde zgłoszenie zapisuje się w Arkuszu Google" />
+  <AgendaItem title="Dla chętnych" note="Widżet z danymi z API na stronie projektu" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Trzeci etap projektu zaliczeniowego, do następnego zjazdu. Formularz kontaktowy w projekcie ma naprawdę zapisywać zgłoszenia.
+
+**Co widać, punkt po punkcie:** Formularz w projekcie: na podstronie kontaktowej, z polami imię, e-mail i wiadomość. Etykiety: każde pole ma label połączony z nim przez for i id. Wysyłka: atrybut action z adresem webhooka z Make i method="post". Scenariusz: każde zgłoszenie trafia jako nowy wiersz do Arkusza Google. Dla chętnych: widżet z kursem albo pogodą także na stronie projektu.
+
+**Jak sprawdzisz przy oddaniu:** wysyłasz zgłoszenie z formularza studenta, a student pokazuje nowy wiersz w arkuszu. Do tego jedno pytanie, np. „co robi atrybut name?”.
+
+**Pułapki:** Darmowy plan Make pozwala na dwa aktywne scenariusze. Kto zrobi trzeci, musi wyłączyć któryś z poprzednich.
+
+**Termin:** przed zjazdem 3.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="API" note="Umówiony sposób, w jaki program prosi inny program o dane" />
+  <AgendaItem title="Zapytanie" note="Adres z parametrami. Odpowiedź w formacie JSON" />
+  <AgendaItem title="Widżet" note="fetch pobiera dane, skrypt wpisuje je na stronę" />
+  <AgendaItem title="Klucz API" note="Hasło. Nigdy w kodzie strony" />
+  <AgendaItem title="iPaaS" note="Wyzwalacz i akcje. Make, Zapier, n8n" />
+  <AgendaItem title="Formularz" note="action, method, name. Webhook odbiera dane" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie w sześciu hasłach. Zapytaj salę o każde.
+
+**Co powtarzasz:** API to umówiony sposób, w jaki jeden program prosi drugi o dane. Zapytanie to adres z parametrami, a odpowiedź przychodzi w formacie JSON. Widżet to kilka linijek JavaScriptu: fetch pobiera dane, a skrypt wpisuje je w element strony. Klucz API to hasło i nigdy nie trafia do kodu strony. iPaaS to platforma, w której łączy się wyzwalacz i akcje: Make, Zapier, n8n. Formularz wysyła dane pod adres z action, metodą z method, a każde pole pod nazwą z name. Webhook to adres, który na te dane czeka.
+
+**Pytanie na pożegnanie:** co musi mieć pole formularza, żeby jego wartość dotarła do arkusza? Atrybut name.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na wykładzie"
+  title="Co działo się pod spodem"
+  lead="Adres, DNS, HTTP, kody odpowiedzi, GET i POST. I jak przez API rozmawiają ze sobą systemy reklamowe, sklepy i agenci AI."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zapowiedź wykładu 2, który jest na tym zjeździe. Studenci właśnie użyli API i webhooka. Na wykładzie dowiedzą się, co działo się pod spodem: jak przeglądarka znajduje serwer, jak wygląda rozmowa HTTP, czym różni się GET od POST i co znaczą kody odpowiedzi, takie jak 404 z zadania. Druga połowa wykładu: API w marketingu, platformy integracyjne i agenci AI, którzy przez API korzystają z narzędzi.
+
+**Pojęcia:** DNS to system zamieniający nazwy stron na numery serwerów. HTTP to zasady rozmowy przeglądarki z serwerem.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa. Trzy zadania, razem około 35 minut.
+
+**Co jest w środku:** strona z podziękowaniem po wysłaniu formularza, automatyczna odpowiedź e-mailem do osoby, która napisała, i krótki pokaz tego samego scenariusza w n8n.
+
+</Notes>
+
+---
+
+<Exercise title="Strona z podziękowaniem" time="10 min" result="Po wysłaniu formularza użytkownik widzi Waszą stronę z podziękowaniem zamiast słowa „Accepted”.">
+
+1. Utwórzcie w projekcie plik `dziekujemy.html` w stylu strony.
+2. Opublikujcie go albo zanotujcie jego pełny adres.
+3. W Make dodajcie na końcu moduł **Webhooks → Webhook response**.
+4. Status `302`, a w nagłówkach `Location` z adresem strony z podziękowaniem.
+5. **Dla szybszych:** dodajcie na tej stronie link powrotny na stronę główną.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie dodatkowe. Po wysłaniu formularza przeglądarka pokazuje surowe słowo „Accepted” od Make. Prawdziwa strona przekierowuje na własną stronę z podziękowaniem.
+
+**Co robią studenci:** Tworzą stronę dziekujemy.html. Dodają w scenariuszu moduł Webhook response, który decyduje, co Make odpowie przeglądarce. Ustawiają kod 302 i nagłówek Location z adresem strony z podziękowaniem.
+
+**Pojęcia:** Kod 302 to przekierowanie tymczasowe: przeglądarka dostaje polecenie „idź pod inny adres”. Location to nagłówek odpowiedzi HTTP z tym adresem. Oba pojęcia będą na wykładzie, przy kodach odpowiedzi.
+
+**Pułapki:** Adres w Location musi być pełny, z https, czyli strona musi być opublikowana. Przed publikacją z ćwiczeń 7 można to zadanie tylko przygotować. Przy pliku otwartym z dysku adres file:// nie zadziała.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Automatyczna odpowiedź" time="15 min" result="Osoba, która wysłała formularz, dostaje e-mail z podziękowaniem.">
+
+1. Dodajcie w scenariuszu moduł do wysyłki e-maila (np. **Gmail → Send an email**).
+2. Odbiorca: pole `email` z webhooka.
+3. Temat i treść z imieniem osoby: pole `imie` z webhooka.
+4. Wyślijcie zgłoszenie na własny adres i sprawdźcie skrzynkę.
+5. **Dla szybszych:** dopiszcie do arkusza kolumnę z datą zgłoszenia.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie dodatkowe. Scenariusz dostaje trzeci krok: automatyczny e-mail do osoby, która napisała. Tak działa „dziękujemy, odezwiemy się w ciągu 24 godzin”.
+
+**Co robią studenci:** Dodają moduł wysyłki e-maila. Najprościej Gmail z akcją Send an email, połączony z ich kontem Google. Jako odbiorcę wybierają pole email z webhooka, a w treści wstawiają pole imie. Wysyłają zgłoszenie z własnym adresem i sprawdzają skrzynkę.
+
+**Pojęcia:** Personalizacja to wstawianie danych odbiorcy, np. imienia, do treści wiadomości. Autoresponder to automatyczna odpowiedź na wiadomość.
+
+**Pułapki:** Wiadomości z nowych automatyzacji często trafiają do spamu. Każdy krok zużywa kredyty: przy trzech krokach jedno zgłoszenie to około trzech kredytów. Krok dla szybszych: data zgłoszenia to wbudowana w Make zmienna „now”, przypisana do nowej kolumny.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Zapas · pokaz">Ten sam scenariusz w n8n</Head>
+
+1. Otwieram n8n (wersja próbna w chmurze albo na własnym komputerze).
+2. Wyzwalacz **Webhook**, akcja **Google Sheets**: te same dwa klocki co w Make.
+3. Porównujemy: wygląd, nazwy, gdzie działa, ile kosztuje.
+
+<Notes>
+
+**O czym mówisz:** Krótki pokaz dla grupy, która skończyła wcześniej. Ten sam scenariusz w drugiej platformie, żeby studenci zobaczyli, że zasada jest wspólna.
+
+**Co pokazujesz:** w n8n budujesz workflow z dwóch węzłów: Webhook jako wyzwalacz i Google Sheets z akcją dopisania wiersza. Podmieniasz action w formularzu na adres z n8n i wysyłasz zgłoszenie.
+
+**Pojęcia:** Workflow to w n8n odpowiednik scenariusza z Make. Węzeł, po angielsku node, to odpowiednik modułu. Self-hosting to uruchomienie programu na własnym serwerze zamiast w chmurze dostawcy.
+
+**Na co zwrócić uwagę:** n8n można postawić na własnym serwerze za darmo, więc dane zgłoszeń nie wychodzą poza firmę. To argument przy danych osobowych. Kosztem jest utrzymanie serwera i aktualizacje. Make i Zapier są wygodniejsze na start.
+
+**Przygotowanie:** konto próbne w n8n Cloud (14 dni, bez karty) albo n8n uruchomione lokalnie. Jeśli nie masz żadnego, pokaż zrzut ekranu z dokumentacji n8n.
+
+**Czas:** 10 minut.
+
+</Notes>

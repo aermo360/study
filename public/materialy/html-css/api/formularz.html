@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formularz kontaktowy — wysyłka do automatyzacji</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 48px 16px;
+        background: #f6f3ee;
+        color: #1f1a17;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      form {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 32px;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+      }
+
+      label {
+        display: block;
+        margin-top: 16px;
+        font-weight: 600;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #c9c2ba;
+        border-radius: 10px;
+        font: inherit;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: 3px solid #1f6f5c;
+      }
+
+      button {
+        margin-top: 24px;
+        padding: 12px 24px;
+        border: 0;
+        border-radius: 99px;
+        background: #1f6f5c;
+        color: #ffffff;
+        font: inherit;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Jak to działa:
+      action — adres, pod który przeglądarka wyśle dane po kliknięciu „Wyślij”.
+               Wklejcie tu swój adres z webhook.site albo z Make (moduł Webhooks).
+      method="post" — dane jadą w treści zapytania, a nie w adresie.
+      name — nazwa pola, pod którą wartość trafi do automatyzacji.
+      Otwierajcie ten plik u siebie (dwuklik albo Live Server).
+    -->
+    <form action="https://webhook.site/WKLEJ-TU-SWOJ-ADRES" method="post">
+      <h1>Napisz do nas</h1>
+
+      <label for="imie">Imię</label>
+      <input type="text" id="imie" name="imie" required>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="wiadomosc">Wiadomość</label>
+      <textarea id="wiadomosc" name="wiadomosc" rows="4" required></textarea>
+
+      <button type="submit">Wyślij</button>
+    </form>
+  </body>
+</html>

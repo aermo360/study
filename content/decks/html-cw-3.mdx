@@ -1,0 +1,806 @@
+---
+title: "HTML i CSS · Ćw. 3 · Agent pisze, Wy oceniacie"
+footer: "Podstawy HTML i CSS · ćwiczenia 3"
+course: Podstawy HTML i CSS
+folder: Podstawy HTML i CSS
+order: 4
+description: "Ćwiczenia 3 — IDE, czat i agent AI, przegląd narzędzi (Antigravity, Cursor, Copilot, Claude Code, Codex), zadanie dla agenta, czytanie i ręczne poprawianie kodu od AI, pierwsze własne linijki CSS."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Ćwiczenia 3"
+  subtitle="Agent pisze, Wy oceniacie"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Trzecie ćwiczenia i pierwsze z AI. Na pierwszym zjeździe studenci napisali ręcznie trzy podstrony w HTML, a na wykładzie usłyszeli, jak działa CSS. Dziś stronę napisze agent AI, a studenci wchodzą w rolę recenzentów: opisują, czego chcą, czytają wynik, znajdują błędy i poprawiają je własnoręcznie. Przy okazji piszą pierwsze własne linijki CSS.
+
+**Pojęcia:** Agent AI to program z modelem sztucznej inteligencji, który na polecenie sam pisze kod, tworzy pliki i sprawdza wynik. Różni się od czatu tym, że nie tylko odpowiada tekstem, ale wykonuje pracę na plikach. IDE (Integrated Development Environment, zintegrowane środowisko programistyczne) to program, w którym pisze się kod: edytor plików razem z terminalem, podglądem i dodatkami.
+
+**Czas:** 90 minut. Start 10 · od edytora do agenta 20 · pierwsza strona z agentem 30 · czytamy i poprawiamy 25 · zamknięcie 5. Zadania z zegarem zajmują 45 minut, pokaz na żywo 10 minut. „Zapas”: trzy zadania na 40 minut.
+
+**Przygotowanie sali:** program Antigravity zainstalowany na komputerach w pracowni albo zgoda na instalację. Studenci logują się kontem Google, więc warto ich o tym uprzedzić przed zjazdem. Do pokazu potrzebujesz na swoim komputerze Claude Code i Codex (oba wymagają płatnego planu, patrz slajd z tabelą narzędzi).
+
+**Plan B, gdy instalacja się nie uda:** dowolny czat AI w przeglądarce plus piaskownica. Student prosi czat o kod HTML i CSS, wkleja go do piaskownicy i dalej robi te same zadania. Traci tylko to, że agent sam zapisuje pliki.
+
+**Stan narzędzi:** październik 2026. Ten rynek zmienia się co kilka tygodni. Przed zajęciami sprawdź, czy Antigravity nadal ma darmowy plan i czy limity nie spadły.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Od edytora do agenta" note="IDE, czat, agent i narzędzia, których używa branża" />
+  <AgendaItem title="Pierwsza strona z agentem" note="Dobre zadanie i dwadzieścia minut pracy" />
+  <AgendaItem title="Czytamy i poprawiamy" note="Pierwsze własne linijki CSS na kodzie od AI" />
+  <AgendaItem title="Zasady" note="AI w projekcie zaliczeniowym" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Cztery części zajęć. Najpierw krótko o narzędziach: czym jest IDE, czym czat różni się od agenta i jakie programy z AI są dziś w użyciu. Potem każdy zleca agentowi stronę dla wymyślonej firmy. Następnie czyta to, co dostał, i poprawia ręcznie w pięciu miejscach. Na koniec zasady używania AI w projekcie.
+
+**Co znaczą punkty:** Od edytora do agenta: przegląd narzędzi, od podpowiedzi w edytorze po agenta, który pracuje sam. Pierwsza strona z agentem: jak napisać zadanie, żeby agent nie musiał zgadywać. Czytamy i poprawiamy: tu studenci pierwszy raz sami piszą CSS, wykorzystując to, co słyszeli na wykładzie. Zasady: kiedy wolno używać AI i czego się wymaga.
+
+**Zapowiedz ton:** to nie są zajęcia z zachwytu nad AI ani ze straszenia nią. Sprawdzamy na własnych oczach, co agent robi dobrze, a co źle, i ćwiczymy rolę, która zostaje dla człowieka: opisać cel i ocenić wynik.
+
+</Notes>
+
+---
+
+<Head kicker="Zmiana planu">AI od dziś, nie od ćwiczeń 7</Head>
+
+<Agenda>
+  <AgendaItem title="Wolno używać AI" note="Czat i agent przy zadaniach i w projekcie, od dziś" />
+  <AgendaItem title="Warunek" note="Rozumiecie każdy fragment. Przy oddaniu padną dwa pytania o Wasz kod" />
+  <AgendaItem title="Ręczne poprawki" note="Na każdych zajęciach część zmian wpisujecie sami" />
+  <AgendaItem title="Dalej uczymy się podstaw" note="Pudełka, układ i telefon na następnym zjeździe, już z AI do pomocy" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Na pierwszych ćwiczeniach mówiłeś, że agentów AI używamy od ćwiczeń 7. Zmieniasz to: AI wchodzi od dziś. Powiedz uczciwie dlaczego: tak dziś wygląda praca przy stronach, a studenci po dwóch spotkaniach z HTML i wykładzie z CSS umieją już przeczytać to, co agent wygeneruje.
+
+**Co widać, punkt po punkcie:** Wolno używać AI: czat i agent są dozwolone przy zadaniach i w projekcie zaliczeniowym. Warunek: student rozumie każdy fragment swojego kodu. Przy oddaniu projektu padną dwa pytania o wskazane linijki. Ręczne poprawki: na każdych zajęciach część zmian wpisuje się bez AI. To ćwiczy czytanie kodu. Dalej uczymy się podstaw: pudełka, układ strony i wersja na telefon są na następnym zjeździe. Agent będzie wtedy pomocą przy czytaniu i poprawianiu kodu.
+
+**Zasada łatwa do zapamiętania:** wolno użyć wszystkiego, co potraficie wyjaśnić.
+
+**Pułapki:** Część studentów usłyszy „AI wolno” i uzna, że nie trzeba nic umieć. Powtórz warunek: kod, którego autor nie rozumie, nie jest zaliczony, niezależnie od tego, kto go napisał.
+
+Dopasuj do regulaminu uczelni dotyczącego AI.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie z wykładu</Head>
+
+<Quiz
+  question="Jak w arkuszu zapisujemy regułę dla klasy `cena`?"
+  answers="`#cena`|`.cena`|`cena`|`<cena>`"
+  correct="2"
+  why="Klasa ma kropkę, id ma krzyżyk, sam znacznik nie ma niczego. W HTML piszemy `class=&quot;cena&quot;` bez kropki."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pierwsze pytanie rozgrzewki. Poprawna odpowiedź to druga: `.cena`, z kropką.
+
+**Wyjaśnienie:** w arkuszu klasę zapisuje się z kropką na początku. id zapisuje się z krzyżykiem. Sam znacznik nie ma żadnego znaku.
+
+**Dlaczego pozostałe są złe:** `#cena` to id, czyli jeden konkretny element. `cena` bez niczego oznaczałoby znacznik o nazwie cena, którego nie ma. Nawiasy ostre pisze się tylko w HTML, nigdy w CSS.
+
+**Przypomnij:** w HTML piszemy class="cena" bez kropki. Kropka jest tylko w arkuszu.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie z wykładu</Head>
+
+<Quiz
+  question="Która właściwość zmienia kolor tekstu?"
+  answers="`font-color`|`text-color`|`color`|`background`"
+  correct="3"
+  why="Kolor tekstu to po prostu `color`. Właściwości `font-color` i `text-color` nie istnieją, a przeglądarka po cichu je pominie."
+/>
+
+<Notes>
+
+**O czym mówisz:** Drugie pytanie. Poprawna odpowiedź to trzecia: `color`.
+
+**Wyjaśnienie:** kolor tekstu to po prostu color. Właściwości `font-color` i `text-color` nie istnieją, choć brzmią logicznie. `background` to tło, nie tekst.
+
+**Dobry moment na przypomnienie:** CSS nie zgłasza błędów. Nieznaną właściwość przeglądarka po cichu pomija. Widać ją dopiero w narzędziach deweloperskich, w zakładce Styles: jest przekreślona i ma żółty trójkąt ostrzeżenia.
+
+</Notes>
+
+---
+
+<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie z wykładu</Head>
+
+<Quiz
+  question="Jak podpiąć arkusz `style.css` do strony?"
+  answers='`<link rel="stylesheet" href="style.css">` w `head`|`<style src="style.css">` w `body`|`<css href="style.css">` w `head`|Wystarczy, że plik leży w tym samym folderze'
+  correct="1"
+  why="Znacznik `link` w `head` z `rel=&quot;stylesheet&quot;` mówi przeglądarce: pobierz ten plik i potraktuj go jako arkusz stylów."
+/>
+
+<Notes>
+
+**O czym mówisz:** Trzecie pytanie rozgrzewki. Poprawna odpowiedź to pierwsza: znacznik link w części head.
+
+**Wyjaśnienie:** atrybut rel="stylesheet" mówi, czym jest dołączany plik, czyli arkuszem stylów. Atrybut href to ścieżka do pliku, taka sama jak w linkach.
+
+**Dlaczego pozostałe są złe:** znacznik style istnieje, ale służy do wpisania CSS prosto w HTML i nie ma atrybutu src. Znacznika css nie ma. Sam plik w folderze niczego nie zmienia: przeglądarka musi dostać wskazówkę w kodzie.
+
+**Po co to pytanie:** za chwilę zobaczycie tę linijkę w kodzie od agenta. Jeśli jej zabraknie, strona będzie bez wyglądu.
+
+</Notes>
+
+---
+
+<Section number="01" title="Od edytora do agenta" note="Te same narzędzia, różny poziom samodzielności" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Zanim ktokolwiek uruchomi agenta, trzeba wiedzieć, co jest czym. Kod pisze się w IDE, a AI może w nim pomagać na kilku poziomach: od podpowiadania jednej linijki do samodzielnego zbudowania całej strony.
+
+**Co będzie w tej części:** czym jest IDE, pięć poziomów pomocy AI, tabela narzędzi z cenami, porównanie czatu z agentem, schemat pracy agenta i pokaz na żywo: to samo polecenie w dwóch agentach.
+
+**Czas:** około 10. minuty. Ta część trwa 20 minut, w tym 10 minut pokazu.
+
+</Notes>
+
+---
+
+<Head kicker="Od edytora do agenta">IDE: warsztat, w którym powstaje kod</Head>
+
+<Tools>
+  <Tool name="Edytor" by="Pliki projektu" tag="serce IDE">
+    Drzewko folderów, kolorowanie kodu, podpowiedzi nazw, wiele plików naraz.
+  </Tool>
+  <Tool name="Terminal" by="Polecenia tekstowe" tag="w tym samym oknie">
+    Uruchamianie programów, instalacja dodatków, a dziś także agentów AI.
+  </Tool>
+  <Tool name="Podgląd" by="Live Server, przeglądarka" tag="wynik">
+    Strona odświeżana po każdym zapisie pliku.
+  </Tool>
+  <Tool name="Rozszerzenia" by="Dodatki" tag="i AI">
+    Walidatory, formatowanie, a od kilku lat asystenci i agenci AI.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="IDE (Integrated Development Environment)">Zintegrowane środowisko programistyczne: wszystkie narzędzia do pisania kodu w jednym programie. VS Code, którego używaliście, jest jego najpopularniejszym przykładem.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** IDE to program, w którym pisze się kod. Studenci już go używali: VS Code z ćwiczeń 1 i 2 to IDE. Dziś zobaczą, że w to samo okno da się wpuścić AI.
+
+**Co widać:** Cztery karty, czyli cztery części typowego IDE. Edytor: drzewko folderów po lewej, pliki otwarte w kartach, kolorowanie kodu i podpowiadanie nazw znaczników. Terminal: okienko na dole, w którym wpisuje się polecenia tekstowe. Podgląd: strona otwarta obok kodu i odświeżana po każdym zapisie, jak przy Live Server. Rozszerzenia: dodatki instalowane do edytora, od walidatora po asystenta AI.
+
+**Pojęcia:** IDE to skrót od Integrated Development Environment, czyli zintegrowane środowisko programistyczne. „Zintegrowane” znaczy, że wszystko jest w jednym programie. Terminal to okno do wpisywania poleceń zamiast klikania. Rozszerzenie, po angielsku extension, to dodatek doinstalowany do edytora.
+
+**Ważne dla dalszej części:** Antigravity od Google i Cursor to IDE zbudowane na kodzie VS Code. Wyglądają prawie tak samo, tylko mają wbudowanego agenta AI. Kto zna VS Code, odnajdzie się w nich od razu.
+
+</Notes>
+
+---
+
+<Head kicker="Od edytora do agenta">Pięć poziomów pomocy AI</Head>
+
+<Agenda>
+  <AgendaItem title="Podpowiedzi w edytorze" note="Dokańcza linijkę, którą zaczęliście pisać. Klawisz Tab przyjmuje podpowiedź" />
+  <AgendaItem title="Czat" note="Tłumaczy, odpowiada na pytania, daje kod do skopiowania" />
+  <AgendaItem title="Agent w edytorze" note="Sam tworzy i zmienia pliki w otwartym projekcie: Antigravity, Cursor, Copilot" />
+  <AgendaItem title="Agent w terminalu" note="To samo z linii poleceń, także na serwerze: Claude Code, Codex, Gemini CLI" />
+  <AgendaItem title="Agent w chmurze" note="Dostaje zadanie, pracuje sam na zdalnym komputerze i wraca z gotowym wynikiem" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** AI pomaga przy kodzie na pięciu poziomach. Z każdym kolejnym robi więcej samodzielnie, a rola człowieka przesuwa się od pisania do oceniania.
+
+**Co widać, szczebel po szczeblu:** Podpowiedzi w edytorze: AI zgaduje, co piszesz, i proponuje resztę linijki szarym tekstem. Klawisz Tab ją przyjmuje. Czat: rozmowa w przeglądarce (ChatGPT, Gemini, Claude). AI tłumaczy i daje kod, który trzeba samemu skopiować do pliku. Agent w edytorze: AI w panelu bocznym IDE, które samo tworzy i zmienia pliki w otwartym folderze. Agent w terminalu: ten sam rodzaj pracy, tylko uruchamiany poleceniem w terminalu. Działa także tam, gdzie nie ma okienek, np. na serwerze. Agent w chmurze: zadanie zleca się przez stronę albo aplikację, agent pracuje na zdalnym komputerze, a człowiek dostaje gotowe zmiany do przejrzenia.
+
+**Pojęcia:** Copilot to asystent AI od GitHuba (firma należy do Microsoftu), działający w VS Code. Gemini CLI to agent terminalowy od Google. CLI to Command Line Interface, czyli program obsługiwany poleceniami w terminalu. Chmura to cudze komputery w centrum danych, z których korzysta się przez internet.
+
+**Gdzie jesteśmy dziś:** studenci będą pracować na trzecim poziomie, w Antigravity. Ty pokażesz czwarty.
+
+**Ciekawostka:** ta prezentacja i cała aplikacja ze slajdami powstały z pomocą agenta na czwartym poziomie.
+
+</Notes>
+
+---
+
+<Head kicker="Od edytora do agenta">Narzędzia, które zobaczycie w ogłoszeniach o pracę</Head>
+
+| Narzędzie | Firma | Gdzie działa | Ile kosztuje |
+| --- | --- | --- | --- |
+| Antigravity | Google | Własne IDE z agentem | Darmowy plan z tygodniowym limitem |
+| Cursor | Anysphere | Własne IDE z agentem | Darmowy plan z limitem, pełny od ok. 20 USD/mies. |
+| Copilot | GitHub, Microsoft | Dodatek do VS Code | Darmowy plan z limitem, dla studentów pełny za darmo |
+| Claude Code | Anthropic | Terminal, edytor, aplikacja, przeglądarka | Od planu Pro, ok. 20 USD/mies. |
+| Codex | OpenAI | Terminal, edytor, aplikacja, przeglądarka | Od planu ChatGPT Plus, ok. 20 USD/mies. |
+
+<Caption>Stan na październik 2026. Na zajęciach pracujecie w Antigravity, a prowadzący pokazuje Claude Code i Codex.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Pięć narzędzi, które dominują w październiku 2026. Działają według tej samej zasady, więc to, czego studenci nauczą się dziś w jednym, przeniosą na każde inne.
+
+**Co widać, wiersz po wierszu:** Antigravity od Google: osobne IDE oparte na VS Code, z agentem w panelu. Ma darmowy plan dla osób prywatnych z limitem odnawianym co tydzień. Cursor od firmy Anysphere: również IDE oparte na VS Code, popularne wśród programistów. Copilot od GitHuba: dodatek do zwykłego VS Code. Ma darmowy plan z limitem, a studenci po weryfikacji w programie GitHub Education dostają pełną wersję za darmo. Claude Code od Anthropic: agent działający w terminalu, w edytorze, w aplikacji i w przeglądarce. Wymaga płatnego planu, od Pro za około 20 dolarów miesięcznie. Codex od OpenAI: podobny agent, dostępny w ramach planów ChatGPT, od Plus za około 20 dolarów miesięcznie.
+
+**Pojęcia:** USD to dolar amerykański. Plan to abonament. Limit to liczba zadań albo ilość pracy agenta w danym okresie: po jego wyczerpaniu trzeba poczekać albo dopłacić. Model to „mózg” narzędzia, np. Gemini od Google, Claude od Anthropic, GPT od OpenAI. W wielu narzędziach można wybrać model z listy.
+
+**Uczciwie o darmowym planie Antigravity:** Google nie podaje liczb, mówi tylko o limicie „odnawianym co tydzień”, a od startu narzędzia w listopadzie 2025 limity były kilka razy zmniejszane. Dlatego jedno dobrze opisane zadanie jest lepsze niż dziesięć poprawek w stylu „zrób ładniej”.
+
+**Źródła, październik 2026:** strony z cenami Google Antigravity, Cursor, GitHub Copilot, Anthropic (Claude Code) i OpenAI (Codex) oraz zestawienia cenowe z serwisów branżowych. Przed zajęciami sprawdź aktualne ceny i limity, bo zmieniają się często.
+
+</Notes>
+
+---
+
+<Head kicker="Od edytora do agenta">Czat a agent</Head>
+
+<TwoCol>
+<Col label="Czat">
+
+- Odpowiada tekstem
+- Kod kopiujecie i wklejacie sami
+- Nie widzi Waszych plików
+- Dobry do tłumaczenia i pytań
+
+</Col>
+<Col label="Agent (dziś)" panel>
+
+- Pracuje w Waszym folderze
+- Sam tworzy i zmienia pliki
+- Uruchamia, sprawdza i poprawia
+- Dobry do wykonania zadania od początku do końca
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Agent kodujący">Program z modelem AI, który dostaje cel, sam planuje kroki, zapisuje pliki i sprawdza wynik. Człowiek zatwierdza i ocenia.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Czat i agent korzystają z tego samego rodzaju AI, ale pracują inaczej.
+
+**Co widać:** Po lewej czat, znany z ćwiczeń 3: odpowiada tekstem. Kod trzeba samemu skopiować i wkleić. Nie widzi plików na komputerze. Jest dobry do tłumaczenia i odpowiadania na pytania. Po prawej agent: pracuje w folderze na komputerze użytkownika. Sam tworzy i zmienia pliki. Uruchamia, sprawdza i poprawia. Jest dobry do wykonania zadania od początku do końca.
+
+**Pojęcia:** Agent kodujący to program z modelem AI, który dostaje cel, sam planuje kroki, zapisuje pliki i sprawdza wynik. Człowiek zatwierdza i ocenia.
+
+**Zmiana ról:** z czatem to człowiek pisze, a AI tłumaczy i podpowiada. Agent odwraca role: AI pisze, a studenci są recenzentami.
+
+**Zasada bezpieczeństwa:** agent widzi wszystko, co jest w folderze, w którym go uruchomiono. Dlatego uruchamia się go w osobnym, pustym folderze, a nie na pulpicie ani w folderze z dokumentami.
+
+</Notes>
+
+---
+
+<Head kicker="Od edytora do agenta">Jak pracuje agent</Head>
+
+<NodeFlow nodes="Zadanie:opisujecie cel|Plan:agent rozpisuje kroki|Kod:tworzy i zmienia pliki|Sprawdzenie:otwiera stronę, szuka błędów|Wy:przeglądacie i akceptujecie" />
+
+<Explain>
+  <Term word="Pętla agenta">Agent nie kończy na napisaniu kodu. Sprawdza wynik, widzi błąd, poprawia i sprawdza ponownie, aż uzna zadanie za wykonane.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Agent pracuje w pętli. Nie kończy na napisaniu kodu, tylko sam sprawdza, co mu wyszło.
+
+**Co widać:** Pięć bloczków. Zadanie: człowiek opisuje cel. Plan: agent rozpisuje kroki. Kod: agent tworzy i zmienia pliki. Sprawdzenie: agent otwiera stronę i szuka błędów. Wy: człowiek przegląda wynik i go akceptuje.
+
+**Pojęcia:** Pętla agenta to powtarzany cykl: agent sprawdza wynik, widzi błąd, poprawia i sprawdza ponownie, aż uzna zadanie za wykonane.
+
+**Najważniejszy jest ostatni bloczek:** agent kończy pracę wtedy, gdy sam uzna, że skończył. To, czy wynik jest dobry, ocenia człowiek.
+
+**O zgodach:** agent pyta o zgodę przed działaniami, które zmieniają coś poza folderem albo usuwają pliki. Tych pytań nie wyłączamy i nie klikamy „tak” bez czytania.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 10 min">To samo polecenie, dwa agenty</Head>
+
+1. Dwa puste foldery: w jednym uruchamiam **Claude Code**, w drugim **Codex**.
+2. Wklejam do obu to samo polecenie i proszę najpierw o plan.
+3. Porównujemy plany: co każdy zrozumiał inaczej?
+4. Agenci tworzą pliki. Patrzymy, jakie i w jakiej kolejności.
+5. Otwieramy obie strony obok siebie w przeglądarce.
+
+<Notes>
+
+**O czym mówisz:** Pokaz na żywo. W dwóch pustych folderach dwa różne agenty dostają identyczne polecenie. Komentuj na głos wszystko, co widać na ekranie, i porównuj na bieżąco.
+
+**Polecenie do wpisania w obu:** „Zbuduj w tym folderze stronę główną kawiarni BREW we Wrocławiu. Czysty HTML i jeden plik style.css, bez frameworków i bez JavaScriptu. Sekcje: nagłówek z menu, hero, trzy karty z ofertą, formularz kontaktowy, stopka. Jasna, dużo bieli, jeden kolor akcentu. Semantyczne znaczniki, opisy alt, wersja na telefon. Najpierw pokaż plan.”
+
+**Na co zwrócić uwagę sali:** Obaj agenci tworzą index.html i style.css, czyli dokładnie te pliki, które studenci pisali ręcznie. Otwórz index.html i pokaż znajome znaczniki: header, nav, main, footer, img z alt. Otwórz style.css i pokaż reguły z wykładu: selektory, color, font-family. Porównaj wyniki: ta sama treść polecenia daje dwie różne strony. Różnią się kolorami, układem i ilością kodu.
+
+**Pojęcia:** Framework to gotowy zestaw cudzego kodu (np. Bootstrap, Tailwind). Zabraniamy go w poleceniu, bo kod z frameworkiem trudno przeczytać na tym etapie. Hero to duża sekcja powitalna na górze strony.
+
+**Nie ukrywaj potknięć:** jeśli któryś agent wstawi obraz, którego nie ma, albo zrobi coś inaczej niż w poleceniu, to najlepszy moment pokazu. Powiedz: „właśnie dlatego ktoś musi to sprawdzić”.
+
+**Plan B:** bez dostępu do Codex pokaż drugi wynik w Antigravity, na tym samym programie, którego za chwilę użyją studenci. Gdy pokaz w ogóle się nie uda (sieć, limit), otwórz stronę przykładową kawiarni i powiedz, że powstała tym samym sposobem.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Ask
+  title="Po co uczyliśmy się tego ręcznie?"
+  lead="Żeby wiedzieć, co agent zrobił dobrze, co źle i jak to poprawić. Bez tego jesteście pasażerami."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zadaj pytanie sali, zanim przeczytasz odpowiedź ze slajdu. Skoro agent robi stronę w trzy minuty, po co były ćwiczenia z ręcznym HTML i wykład o CSS?
+
+**Dobre odpowiedzi z sali:** „żeby umieć poprawić”, „żeby wiedzieć, o co prosić”, „żeby zauważyć błąd”.
+
+**Odpowiedź ze slajdu:** żeby wiedzieć, co agent zrobił dobrze, co źle i jak to poprawić. Bez tej wiedzy człowiek jest pasażerem: jedzie tam, dokąd wiezie go AI, i nie wie, czy to dobry kierunek.
+
+**Porównanie:** kalkulator nie zwalnia z rozumienia, czy wynik ma sens. Kto nie umie oszacować wyniku, nie zauważy, że wpisał o jedno zero za dużo.
+
+</Notes>
+
+---
+
+<Section number="02" title="Pierwsza strona z agentem" note="Dobre zadanie to połowa wyniku" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Teraz studenci sami budują stronę z agentem. Jakość wyniku zależy głównie od tego, jak opiszą zadanie.
+
+**Co będzie w tej części:** budowa dobrego polecenia, losowanie „klienta”, zadanie na 20 minut i lista kontrolna do czytania kodu od AI.
+
+**Czas:** około 30. minuty. Ta część trwa 30 minut, w tym 20 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Pierwsza strona z agentem">Anatomia zadania dla agenta</Head>
+
+<PromptParts
+  lang="Polecenie dla agenta"
+  parts="Zbuduj stronę główną dla pracowni ceramiki:cel;czysty HTML i jeden plik CSS, bez frameworków i JavaScriptu:ograniczenia;nagłówek z menu, hero, trzy karty, formularz, stopka:struktura;jasna, dużo bieli, jeden kolor akcentu:styl;semantyczne znaczniki, opisy alt, wersja na telefon:jakość;najpierw pokaż plan:sposób pracy"
+/>
+
+<Notes>
+
+**O czym mówisz:** Dobre polecenie dla agenta ma sześć części. Im mniej agent musi zgadywać, tym mniej trzeba potem poprawiać.
+
+**Co widać:** Jedno polecenie rozłożone na części. Cel: zbuduj stronę główną dla pracowni ceramiki. Ograniczenia: czysty HTML i jeden plik CSS, bez frameworków i JavaScriptu. Struktura: nagłówek z menu, hero, trzy karty, formularz, stopka. Styl: jasna, dużo bieli, jeden kolor akcentu. Jakość: semantyczne znaczniki, opisy alt, wersja na telefon. Sposób pracy: najpierw pokaż plan.
+
+**Pojęcia:** Prompt to polecenie wpisywane do AI. Framework to gotowy zestaw cudzego kodu, np. Bootstrap albo Tailwind. Hero to duża sekcja powitalna na górze strony. Semantyczne znaczniki to znaczniki z nazwą mówiącą, czym jest treść, np. header, nav, main.
+
+**Trzy części najważniejsze dla nas:** Ograniczenia: bez nich agent chętnie sięga po frameworki i JavaScript, a wtedy student dostaje kod, którego nie umie przeczytać. Jakość: to lista wymagań z naszych wykładów, podana wprost. Sposób pracy: „najpierw plan” pozwala złapać nieporozumienie, zanim powstanie pięćset linijek kodu.
+
+</Notes>
+
+---
+
+<Head kicker="Pierwsza strona z agentem">Wasz klient na dziś</Head>
+
+<Agenda>
+  <AgendaItem title="Piekarnia rzemieślnicza" note="Chleb na zakwasie, sprzedaż w sobotę rano" />
+  <AgendaItem title="Fryzjer dla psów" note="Strzyżenie, kąpiele, odbiór z domu" />
+  <AgendaItem title="Szkoła jogi" note="Zajęcia dla początkujących, grafik tygodniowy" />
+  <AgendaItem title="Serwis rowerowy" note="Przeglądy przed sezonem, naprawy od ręki" />
+  <AgendaItem title="Wypożyczalnia kajaków" note="Spływy jednodniowe, transport w cenie" />
+  <AgendaItem title="Food truck z pierogami" note="Menu tygodnia i miejsca postoju" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Każdy dostaje wymyślonego klienta, dla którego zbuduje stronę. Sześć firm do wyboru.
+
+**Co widać:** Sześć firm z krótkim opisem: piekarnia rzemieślnicza, fryzjer dla psów, szkoła jogi, serwis rowerowy, wypożyczalnia kajaków, food truck z pierogami. Opis przy każdej to podpowiedź, co ma być na stronie.
+
+**Jak przydzielić:** bez dyskusji. Numer stanowiska albo miejsce w rzędzie, liczone od jednego do sześciu. Sąsiedzi mają wtedy różne firmy i nie da się skopiować polecenia.
+
+**Wyjątek:** kto ma własny pomysł, może go użyć. Ważne, żeby to nie był temat projektu zaliczeniowego. Dziś ćwiczymy na boku.
+
+</Notes>
+
+---
+
+<Exercise title="Landing z agentem" time="20 min" result="Strona główna wylosowanej firmy: działa w przeglądarce, powstała z jednego polecenia i najwyżej trzech poprawek.">
+
+1. Utwórzcie pusty folder i otwórzcie go w Antigravity.
+2. Napiszcie zadanie według anatomii z poprzedniego slajdu. Poproście najpierw o plan.
+3. Przeczytajcie plan. Jeśli czegoś brakuje, dopiszcie to przed startem.
+4. Otwórzcie gotową stronę w przeglądarce i w trybie telefonu.
+5. **Dla szybszych:** poproście o podstronę z cennikiem w tym samym stylu.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Główne zadanie: strona główna dla przydzielonej firmy, zbudowana jednym poleceniem i najwyżej trzema poprawkami.
+
+**Co robią studenci:** Tworzą pusty folder i otwierają go w Antigravity. Piszą zadanie według sześciu części z poprzedniego slajdu i proszą najpierw o plan. Czytają plan i dopisują to, czego brakuje, zanim agent zacznie. Otwierają gotową stronę w przeglądarce i w trybie telefonu.
+
+**Pojęcia:** Landing, pełna nazwa landing page, to strona, na którą trafia użytkownik po kliknięciu w reklamę albo link. Tu po prostu: jednostronicowa strona firmy.
+
+**Na co patrzeć, chodząc po sali:** czytaj polecenia. Najczęstszy błąd to jedno zdanie w rodzaju „zrób stronę dla piekarni”. Poproś o dopisanie ograniczeń i struktury.
+
+**Po co limit trzech poprawek:** uczy pisać pełne polecenie zamiast poprawiać po kawałku. Przy okazji oszczędza darmowy plan.
+
+**Typowe problemy techniczne:** Logowanie kontem Google. Agent pracujący w złym folderze. Pytania o zgodę zatwierdzane bez czytania.
+
+**Plan B:** czat AI w przeglądarce. Student prosi o plik index.html z CSS w znaczniku style albo o dwa osobne pliki, a kod wkleja do piaskownicy.
+
+**Czas:** 20 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Pierwsza strona z agentem">Czego szukać w kodzie od AI</Head>
+
+<Agenda>
+  <AgendaItem title="Struktura" note="Są header, nav, main i footer czy same div?" />
+  <AgendaItem title="Nagłówki" note="Jeden h1? Poziomy po kolei?" />
+  <AgendaItem title="Obrazy" note="Skąd są? Czy pliki istnieją? Co jest w alt?" />
+  <AgendaItem title="CSS" note="Jeden plik z klasami czy style wpisane w znaczniki?" />
+  <AgendaItem title="Układ" note="Flexbox lub grid? Gdzie jest display: flex?" />
+  <AgendaItem title="Telefon" note="Jest meta viewport? Są media queries?" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Strona jest gotowa. Teraz najważniejsza umiejętność: przeczytać kod, którego się nie pisało. Sześć pytań do każdej strony od AI.
+
+**Co widać, punkt po punkcie:** Struktura: czy są header, nav, main i footer, czy same pudełka div? Nagłówki: czy jest jeden h1 i czy poziomy idą po kolei? Obrazy: skąd są, czy pliki istnieją i co jest w alt? CSS: czy jest jeden plik z klasami, czy style wpisane w znaczniki atrybutem style? Układ: flexbox czy grid, i na którym elemencie jest display: flex? Telefon: czy jest meta viewport i czy są media queries?
+
+**Jak prowadzić:** pięć minut czytania własnego kodu z tą listą. Pierwsze cztery pytania studenci znają z ćwiczeń 1 i 2 oraz z wykładu o CSS. Dwa ostatnie (układ i telefon) będą na następnym zjeździe: dziś wystarczy zauważyć, że w kodzie jest display: flex i blok @media, i zapisać pytanie na później.
+
+**Moment satysfakcji:** po dwóch spotkaniach studenci rozumieją większość tego, co napisał agent. Powiedz to głośno.
+
+**Zapytaj trzy osoby, co znalazły:** zwykle wychodzą obrazy z adresów, które nie istnieją, albo z zewnętrznego serwisu, o który nikt nie prosił.
+
+</Notes>
+
+---
+
+<Section number="03" title="Czytamy i poprawiamy" note="Pierwsze własne linijki CSS, na kodzie od AI" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część. Agent napisał stronę. Teraz praca człowieka: zmienić to, co trzeba, własnymi rękami. To zarazem pierwsze ćwiczenie z CSS po wykładzie: zamiast pisać arkusz od zera, studenci poprawiają cudzy, co jest najczęstszą sytuacją w pracy.
+
+**Co będzie w tej części:** podgląd stylów w przeglądarce, zadanie „Pięć zmian ręcznie”, typowe błędy AI i jak prosić agenta o poprawkę.
+
+**Czas:** około 60. minuty. Ta część trwa 25 minut, w tym 15 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Czytamy i poprawiamy">Podgląd stylów w przeglądarce</Head>
+
+1. Kliknijcie element prawym przyciskiem → **Zbadaj**.
+2. W zakładce **Styles** są wszystkie reguły, które go dotyczą.
+3. **Przekreślona** deklaracja przegrała z inną regułą.
+4. Kliknijcie wartość, żeby ją zmienić. Efekt widać od razu.
+5. Kolorowy kwadracik otwiera próbnik kolorów.
+
+<Notes>
+
+**O czym mówisz:** Przeglądarka potrafi pokazać, które reguły CSS działają na dany element i która z kim przegrała. To najważniejsze narzędzie do szukania błędów w CSS.
+
+**Co widać:** Pięć kroków. Prawy przycisk na elemencie i „Zbadaj”. W panelu po prawej zakładka Styles, czyli Style, pokazuje wszystkie reguły, które dotyczą klikniętego elementu. Deklaracja przekreślona to taka, która przegrała z inną regułą. Kliknięcie wartości pozwala ją zmienić, a efekt widać od razu. Kolorowy kwadracik przy kolorze otwiera próbnik.
+
+**Pokaz na żywo, 3 minuty:** najlepiej na stronie od agenta z poprzedniego zadania. Zbadaj nagłówek, pokaż przekreśloną regułę, zmień kolor próbnikiem, odznacz pole wyboru przy deklaracji, żeby ją chwilowo wyłączyć.
+
+**Jak pracują zawodowcy:** eksperymentują w przeglądarce, a gdy efekt jest dobry, przepisują wartości do pliku. Zmiany w narzędziach deweloperskich znikają po odświeżeniu, tak jak przy „Redaktorze naczelnym” z ćwiczeń 1.
+
+**Zdanie do zapamiętania:** od dziś odpowiedź na pytanie „dlaczego mój styl nie działa” brzmi: Zbadaj i zobacz, co jest przekreślone.
+
+</Notes>
+
+---
+
+<Exercise title="Pięć zmian ręcznie" time="15 min" result="Strona od agenta zmieniona w pięciu miejscach bez udziału AI.">
+
+1. Znajdźcie w `style.css`, gdzie ustawiony jest kolor akcentu, i zmieńcie go na całej stronie.
+2. Zmieńcie krój pisma strony: właściwość `font-family` dla `body`.
+3. Nadajcie jednemu akapitowi klasę `wazne` i napiszcie dla niej regułę z innym kolorem.
+4. Zmieńcie tekst nagłówka `h1` i treść znacznika `title`.
+5. **Dla szybszych:** poprawcie jeden opis `alt` tak, żeby mówił, co naprawdę widać, i dodajcie czwartą kartę z ofertą.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie bez AI. Agent jest zamknięty, studenci edytują pliki sami. To ich pierwsze własne linijki CSS, a wszystkie cztery kroki odpowiadają temu, co było na wykładzie: reguła, kolor, krój pisma, selektor klasy.
+
+**Co robią studenci:** Szukają w style.css koloru akcentu i zmieniają go. Zmieniają font-family w regule dla body. Dopisują w HTML atrybut class="wazne" do jednego akapitu, a w CSS regułę `.wazne` z kolorem. Zmieniają tekst w h1 i w title, a potem sprawdzają kartę przeglądarki.
+
+**Czego uczy pierwszy krok:** pokazuje jakość kodu od agenta. Jeśli kolor jest zapisany raz, np. w zmiennej CSS na górze pliku, to jedna linijka. Jeśli agent wpisał go w dwudziestu miejscach, to dwadzieścia poprawek albo funkcja „znajdź i zamień” w edytorze (Ctrl+H).
+
+**Pojęcia:** Zmienna CSS to nazwa zaczynająca się od dwóch myślników, np. --akcent, zapisana w regule :root i używana przez var(--akcent). Studenci mogą ją zobaczyć w kodzie od agenta pierwszy raz. Wystarczy wiedzieć, że to „kolor zapisany raz pod nazwą”.
+
+**Pułapki:** Kropka w HTML (`class=".wazne"`) albo brak kropki w CSS. Zmiana w złym pliku, np. w kopii z innego folderu. Plik niezapisany. Jeśli zmiana nie działa: „Zbadaj”, zakładka Styles i szukanie przekreślonej deklaracji, jak na poprzednim slajdzie.
+
+**Zasada na wypadek utknięcia:** kto stoi w miejscu dłużej niż trzy minuty, może zapytać AI o wyjaśnienie fragmentu kodu. Poprawkę wpisuje jednak sam.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Wy poprawiacie">Gdzie AI się myli</Head>
+
+<Agenda>
+  <AgendaItem title="Zmyślone pliki i linki" note="Obrazy, których nie ma, adresy donikąd" />
+  <AgendaItem title="Za dużo kodu" note="Klasy i reguły, których nic nie używa" />
+  <AgendaItem title="Ogólnikowe opisy" note="alt o treści „obraz” albo „zdjęcie”" />
+  <AgendaItem title="Słaby kontrast" note="Modny jasnoszary tekst na białym tle" />
+  <AgendaItem title="Ignorowanie ograniczeń" note="Framework albo skrypt mimo prośby" />
+  <AgendaItem title="Pewność siebie" note="„Gotowe, wszystko działa” bez sprawdzenia" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć typowych błędów AI przy budowaniu stron. Po zadaniu prawie każdy student ma u siebie co najmniej dwa.
+
+**Co widać, punkt po punkcie:** Zmyślone pliki i linki: obrazy, których nie ma, i adresy prowadzące donikąd. Za dużo kodu: klasy i reguły, których nic nie używa. Ogólnikowe opisy: alt o treści „obraz” albo „zdjęcie”. Słaby kontrast: modny jasnoszary tekst na białym tle. Ignorowanie ograniczeń: framework albo skrypt mimo wyraźnej prośby, żeby ich nie było. Pewność siebie: komunikat „Gotowe, wszystko działa” bez sprawdzenia.
+
+**Skąd te błędy:** nie wynikają ze „złej woli” AI. Model przewiduje najbardziej prawdopodobny kod, a w internecie, na którym się uczył, jest mnóstwo stron z dokładnie tymi wadami.
+
+**Zapytaj salę:** które z tych błędów ktoś znalazł u siebie?
+
+**Najgroźniejszy jest ostatni:** agent raportuje sukces tym samym tonem, niezależnie od tego, czy strona działa. Raport agenta nie jest dowodem. Dowodem jest otwarta strona, walidator i Lighthouse.
+
+</Notes>
+
+---
+
+<Head kicker="Wy poprawiacie">Jak prosić o poprawkę</Head>
+
+<TwoCol>
+<Col label="Agent musi zgadywać" alt>
+
+- „Popraw to”
+- „Zrób ładniej”
+- „Nie działa na telefonie”
+- „Coś jest nie tak z menu”
+
+</Col>
+<Col label="Agent wie, co zrobić">
+
+- „W sekcji hero wyśrodkuj tekst w pionie”
+- „Poniżej 700 pikseli karty mają stać w kolumnie”
+- „Walidator zgłasza: [wklejony komunikat]”
+- Zrzut ekranu z zaznaczonym problemem
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Jak poprosić agenta o poprawkę, żeby nie musiał zgadywać.
+
+**Co widać:** Po lewej prośby, przy których agent zgaduje: „Popraw to”, „Zrób ładniej”, „Nie działa na telefonie”, „Coś jest nie tak z menu”. Po prawej prośby, po których agent wie, co zrobić: „W sekcji hero wyśrodkuj tekst w pionie”. „Poniżej 700 pikseli karty mają stać w kolumnie”. „Walidator zgłasza:” i wklejony komunikat. Zrzut ekranu z zaznaczonym problemem.
+
+**Trzy składniki dobrej poprawki:** gdzie (która sekcja, który element), co jest teraz i co ma być.
+
+**Tu widać, po co uczymy się podstaw:** żeby powiedzieć „karty w kolumnie poniżej 700 pikseli”, trzeba wiedzieć, że istnieje flex-direction i media query. Te pojęcia będą na następnym zjeździe. Słownictwo z zajęć jest językiem rozmowy z agentem.
+
+**Rada:** komunikat walidatora wklejony w całości to jedna z najskuteczniejszych poprawek. Agent dostaje dokładny opis błędu i numer linii.
+
+</Notes>
+
+---
+
+<Head kicker="Zamknięcie">Na co uważać przy pracy z agentem</Head>
+
+<Agenda>
+  <AgendaItem title="Osobny folder" note="Agent widzi wszystko, co jest w folderze, w którym pracuje" />
+  <AgendaItem title="Zgody" note="Czytajcie, o co pyta, zanim klikniecie „tak”" />
+  <AgendaItem title="Hasła i dane" note="Nigdy w poleceniach ani w plikach projektu" />
+  <AgendaItem title="Kopia" note="Zapiszcie działającą wersję, zanim poprosicie o dużą zmianę" />
+  <AgendaItem title="Prawa do treści" note="Obrazy i teksty na stronie muszą być Wasze albo na licencji" />
+  <AgendaItem title="Limity" note="Darmowy plan kończy się szybciej, niż się wydaje" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć zasad bezpiecznej pracy z agentem. Przydadzą się w każdej pracy, nie tylko przy stronach.
+
+**Co widać, punkt po punkcie:** Osobny folder: agent widzi wszystko, co jest w folderze, w którym pracuje. Zgody: czytajcie, o co agent pyta, zanim klikniecie „tak”. Hasła i dane: nigdy w poleceniach ani w plikach projektu. Kopia: zapiszcie działającą wersję, zanim poprosicie o dużą zmianę. Prawa do treści: obrazy i teksty na stronie muszą być Wasze albo użyte zgodnie z licencją. Limity: darmowy plan kończy się szybciej, niż się wydaje.
+
+**O kopii:** na tym etapie to po prostu skopiowany folder z dopiskiem w nazwie, np. z datą. Programiści używają do tego systemu Git, który zapisuje historię zmian w plikach. Jest poza zakresem przedmiotu, ale warto wiedzieć, że istnieje.
+
+**O danych:** danych klientów i danych firmowych nie wkleja się do narzędzi AI bez zgody pracodawcy. To zasada, która przyda się w każdej pracy.
+
+**Czas:** około 85. minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Projekt">Kamień milowy 2: projekt dostaje wygląd</Head>
+
+<Agenda>
+  <AgendaItem title="Kopia" note="Skopiujcie folder projektu z ćwiczeń 2, zanim uruchomicie agenta" />
+  <AgendaItem title="Arkusz z agentem" note="Jeden style.css podpięty do wszystkich trzech podstron" />
+  <AgendaItem title="Paleta i krój" note="Trzy kolory, krój pisma, interlinia" />
+  <AgendaItem title="Trzy zmiany Waszą ręką" note="Wpisane bez AI i sprawdzone w zakładce Styles" />
+  <AgendaItem title="Komentarz" note="Na górze style.css: co zrobił agent, co zmieniliście sami" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Drugi etap projektu zaliczeniowego, do następnego zjazdu. Strona z ćwiczeń 2 dostaje wygląd, tym razem z pomocą agenta.
+
+**Co widać, punkt po punkcie:** Kopia: przed uruchomieniem agenta student kopiuje folder projektu. Jeśli agent coś zepsuje, jest do czego wrócić. Arkusz z agentem: agent tworzy style.css i podpina go do wszystkich trzech podstron. Paleta i krój: trzy kolory (tło, tekst, akcent), krój pisma i interlinia. Trzy zmiany ręką studenta: wpisane bez AI i sprawdzone w zakładce Styles narzędzi przeglądarki. Komentarz: na samej górze arkusza, w znacznikach komentarza CSS, czyli między `/*` a `*/`, dwa zdania o tym, co zrobił agent, a co student.
+
+**Pojęcia:** Kamień milowy to etap projektu z jasno określonym wynikiem. Komentarz w CSS to tekst między `/*` a `*/`, pomijany przez przeglądarkę.
+
+**Dobre polecenie dla agenta do projektu:** „W tym folderze jest strona z trzech podstron w czystym HTML. Dodaj jeden plik style.css i podepnij go do wszystkich podstron. Nie zmieniaj treści ani struktury HTML. Jasny wygląd, dużo bieli, jeden kolor akcentu, krój bezszeryfowy. Bez frameworków i JavaScriptu. Najpierw pokaż plan.”
+
+**Pułapki:** Agent „przy okazji” przepisuje treść albo strukturę HTML. Stąd zdanie „nie zmieniaj treści” w poleceniu i kopia folderu.
+
+**Termin:** przed zjazdem 3.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="IDE" note="Edytor, terminal, podgląd i rozszerzenia w jednym programie" />
+  <AgendaItem title="Pięć poziomów AI" note="Podpowiedzi, czat, agent w edytorze, w terminalu, w chmurze" />
+  <AgendaItem title="Agent" note="Planuje, pisze pliki, sprawdza, poprawia. Kończy, gdy sam uzna" />
+  <AgendaItem title="Zadanie" note="Cel, ograniczenia, struktura, styl, jakość, najpierw plan" />
+  <AgendaItem title="Czytanie kodu" note="Sześć pytań do każdej strony od AI" />
+  <AgendaItem title="Wasza rola" note="Opisać cel, ocenić wynik, poprawić ręcznie" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie w sześciu hasłach. Zapytaj salę o każde, zamiast czytać.
+
+**Co powtarzasz:** IDE to program, w którym jest edytor, terminal, podgląd i rozszerzenia. AI pomaga na pięciu poziomach: podpowiedzi w edytorze, czat, agent w edytorze, agent w terminalu, agent w chmurze. Agent sam planuje, pisze pliki, sprawdza i poprawia, a kończy wtedy, gdy uzna zadanie za wykonane. Dobre zadanie dla agenta ma cel, ograniczenia, strukturę, styl, wymagania jakości i prośbę o plan. Kod od AI czyta się według sześciu pytań: struktura, nagłówki, obrazy, CSS, układ, telefon. Rola człowieka to opisać cel, ocenić wynik i poprawić ręcznie to, co trzeba.
+
+**Pytanie na pożegnanie:** co było dziś szybsze z AI, a co szybciej zrobilibyście sami? Odpowiedzi bywają zaskakujące: zmiana jednego koloru czy tekstu jest szybsza ręcznie.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Po przerwie"
+  title="Strona, która rozmawia z innymi programami"
+  lead="Dane z internetu na Waszej stronie i formularz, który naprawdę zapisuje zgłoszenia. API i automatyzacje."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zapowiedź ćwiczeń 4, które są zaraz po przerwie. Dotąd strona była zamkniętą całością: pliki leżały w folderze i nic nie przychodziło z zewnątrz. Na kolejnych zajęciach strona zacznie pobierać dane z innych serwisów, np. aktualny kurs euro, a formularz kontaktowy będzie zapisywał zgłoszenia w arkuszu.
+
+**Pojęcia:** API (Application Programming Interface, interfejs programistyczny aplikacji) to umówiony sposób, w jaki jeden program prosi drugi o dane albo o wykonanie czynności. Automatyzacja to łańcuch kroków wykonywanych przez program bez udziału człowieka.
+
+**Przypomnij:** folder z landingiem z dzisiejszego zadania będzie potrzebny po przerwie. Niech nikt go nie kasuje.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa, gdy grupa skończy przed czasem. Trzy zadania, razem około 40 minut.
+
+**Co jest w środku:** gra CSS Diner o selektorach, czyli utrwalenie wykładu. Pojedynek poleceń w parach, który pokazuje, że jakość wyniku zależy od polecenia. Audyt strony od AI walidatorem i narzędziem Lighthouse.
+
+</Notes>
+
+---
+
+<Exercise title="CSS Diner" time="15 min" result="Dziesięć poziomów gry o selektorach.">
+
+1. Otwórzcie [flukeout.github.io](https://flukeout.github.io).
+2. Na stole leżą talerze i owoce. Wpisujecie selektor, który wybiera drgające elementy.
+3. Przejdźcie poziomy od 1 do 10.
+4. Gdy utkniecie, przeczytajcie podpowiedź po prawej stronie.
+5. **Dla szybszych:** poziomy 11–20.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Gra, w której ćwiczy się selektory. Na stole leżą talerze i jedzenie. Trzeba wpisać selektor, który wybierze elementy, które się poruszają.
+
+**Co robią studenci:** Otwierają flukeout.github.io. Na dole ekranu wpisują selektor i zatwierdzają klawiszem Enter. Po prawej jest podpowiedź do każdego poziomu, a obok kod HTML „stołu”. Przechodzą poziomy od 1 do 10.
+
+**Słowniczek, bo gra jest po angielsku:** plate to talerz, apple to jabłko, orange to pomarańcza, bento to pudełko na jedzenie, pickle to ogórek konserwowy, small to mały, fancy to ozdobny.
+
+**Rozwiązania poziomów 1 do 10:** `plate`. `bento`. `#fancy`. `plate apple`. `#fancy pickle`. `.small`. `orange.small`. `bento orange.small`. `plate, bento`. Gwiazdka `*`.
+
+**Co ćwiczą te poziomy:** dokładnie to, co było na wykładzie o CSS. Nazwę znacznika, id, element w elemencie, klasę, przecinek. Nowe są dwie rzeczy. Zapis `orange.small` bez spacji znaczy „pomarańcza, która ma klasę small”. Gwiazdka znaczy „każdy element”.
+
+**Jak prowadzić:** pokaż pierwszy poziom na rzutniku, potem puść salę. Pary są w porządku: jedna osoba pisze, druga podpowiada.
+
+**Plan B, gdy strona gry nie działa w pracowni:** zrób z sali quiz „jaki selektor wybierze…” na przykładach z wykładu (prezentacja W1) otwartych w piaskownicy.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Pojedynek promptów" time="10 min" result="Dwie wersje tej samej sekcji i wniosek, które polecenie było lepsze.">
+
+1. W parach wybierzcie jedną sekcję do zbudowania, np. cennik.
+2. Każda osoba pisze własne polecenie, bez podglądania.
+3. Porównajcie wyniki: kod i wygląd.
+4. Które polecenie dało lepszy efekt? Co w nim było?
+5. **Dla szybszych:** napiszcie wspólnie trzecie polecenie z najlepszych części obu.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie dodatkowe w parach. Pokazuje wprost, że jakość wyniku zależy od polecenia.
+
+**Co robią studenci:** W parach wybierają jedną sekcję do zbudowania, np. cennik. Każda osoba pisze własne polecenie, bez podglądania sąsiada. Porównują wyniki: kod i wygląd. Ustalają, które polecenie dało lepszy efekt i co w nim było.
+
+**Jak podsumować:** poproś jedną parę o przeczytanie obu poleceń na głos i pokazanie różnicy w wyniku. Zwykle wygrywa polecenie z ograniczeniami i z opisem struktury.
+
+**Krok dla szybszych:** trzecie, wspólne polecenie złożone z najlepszych części obu.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Audyt" time="10 min" result="Lista problemów znalezionych na stronie od AI i co najmniej jeden naprawiony.">
+
+1. Sprawdźcie `index.html` w walidatorze W3C. Ile błędów?
+2. Uruchomcie Lighthouse: kategorie Accessibility i Best practices.
+3. Wybierzcie jeden problem i poproście agenta o naprawę konkretnym poleceniem.
+4. Sprawdźcie ponownie. Naprawił? Czy czegoś przy okazji nie zepsuł?
+5. **Dla szybszych:** naprawcie drugi problem ręcznie i porównajcie, co było szybsze.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie: sprawdzić stronę od AI dwoma narzędziami, znaleźć problemy i naprawić przynajmniej jeden.
+
+**Co robią studenci:** Sprawdzają index.html w walidatorze W3C i liczą błędy. Uruchamiają Lighthouse z kategoriami Accessibility i Best practices. Wybierają jeden problem i proszą agenta o naprawę konkretnym poleceniem. Sprawdzają ponownie tym samym narzędziem.
+
+**Gdzie są narzędzia:** walidator to strona validator.w3.org, zakładka „Validate by Direct Input”, do której wkleja się cały kod. Lighthouse to zakładka w narzędziach deweloperskich Chrome, otwieranych klawiszem F12.
+
+**Pojęcia:** Audyt to systematyczne sprawdzenie według listy kryteriów. Accessibility to dostępność. Best practices to dobre praktyki, czyli zestaw ogólnych zasad poprawnej i bezpiecznej strony.
+
+**Najważniejszy jest krok czwarty:** każdą poprawkę agenta sprawdzamy sami, tym samym narzędziem, które wykryło problem. Zdarza się, że agent naprawia jeden błąd i wprowadza dwa nowe. Jeśli komuś się to trafi, pokaż to całej sali.
+
+**Czas:** 10 minut.
+
+</Notes>

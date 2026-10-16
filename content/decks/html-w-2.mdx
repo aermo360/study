@@ -1,0 +1,985 @@
+---
+title: "HTML i CSS · W2 · Jak programy rozmawiają ze sobą"
+footer: "Podstawy HTML i CSS · wykład 2"
+course: Podstawy HTML i CSS
+folder: Podstawy HTML i CSS
+order: 6
+description: "Wykład 2 — od adresu do strony (URL, DNS, HTTP, kody odpowiedzi, HTTPS), GET i POST, API i REST, klucze i limity, API w marketingu, webhooki i iPaaS (Zapier, Make, n8n), modele AI przez API, agenci i MCP."
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Wykład 2"
+  subtitle="Jak programy rozmawiają ze sobą: HTTP, API, integracje"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Drugi wykład, po ćwiczeniach 3 i 4. Na ćwiczeniach studenci kazali agentowi zbudować stronę, pobrali kurs euro z API NBP i podpięli formularz pod automatyzację w Make. Dziś wyjaśniasz, co działo się pod spodem: jak przeglądarka znajduje serwer, jak wygląda rozmowa HTTP, czym jest API i jak przez nie rozmawiają ze sobą systemy reklamowe, sklepy, platformy automatyzacji i agenci AI.
+
+**Pojęcia:** HTTP (HyperText Transfer Protocol) to zasady rozmowy przeglądarki albo programu z serwerem. API (Application Programming Interface) to umówiony sposób, w jaki jeden program prosi drugi o dane albo czynność. iPaaS (Integration Platform as a Service) to platforma do łączenia aplikacji w automatyczne łańcuchy kroków.
+
+**Czas:** 90 minut. Start 5 · od adresu do strony 25 · API 20 · integracje i iPaaS 20 · AI przez API 15 · zamknięcie 5. Pokazy na żywo zajmują około 12 minut.
+
+**Przed wykładem przygotuj w przeglądarce:** stronę uczelni, widżet kursu euro (study.growthhacking.pl/materialy/html-css/api/kurs.html) i plik formularz.html z paczki api-start.zip z adresem z webhook.site w action. Narzędzia deweloperskie otwiera F12.
+
+**Skąd materiał:** część pierwsza to slajdy z dawnego wykładu „Jak działa WWW”, który nie odbył się na pierwszym zjeździe. To temat 1 z karty przedmiotu. Reszta jest nowa. Dawny wykład leży w archiwum w panelu („Podstawy HTML i CSS · archiwum”).
+
+**Liczby i nazwy:** stan na październik 2026, źródła w notatkach przy slajdach.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan wykładu</Head>
+
+<Agenda>
+  <AgendaItem title="Od adresu do strony" note="URL, DNS, HTTP, kody odpowiedzi, GET i POST" />
+  <AgendaItem title="API" note="Umowa między programami, REST, klucze, API w marketingu" />
+  <AgendaItem title="Integracje i iPaaS" note="Webhooki, Zapier, Make, n8n, kiedy kod" />
+  <AgendaItem title="AI przez API" note="Model jako usługa, agent z narzędziami, MCP" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Cztery części. Każda zaczyna się od czegoś, co studenci zrobili na ćwiczeniach, i tłumaczy, jak to działa.
+
+**Co znaczą punkty:** Od adresu do strony: co dzieje się w sekundę po wpisaniu adresu albo kliknięciu „Wyślij” w formularzu. URL to adres, DNS to system nazw, HTTP to zasady rozmowy, GET i POST to dwa sposoby wysyłania zapytań. API: jak programy proszą się nawzajem o dane, czym jest REST, po co klucze i jak API wykorzystuje się w marketingu. Integracje i iPaaS: webhooki i platformy, które łączą aplikacje bez pisania kodu. AI przez API: jak firmy wbudowują modele AI w swoje produkty i jak agent korzysta z narzędzi.
+
+</Notes>
+
+---
+
+<Head kicker="Punkt wyjścia">Na ćwiczeniach zrobiliście trzy rzeczy</Head>
+
+<Tools>
+  <Tool name="Agent zbudował stronę" by="Ćwiczenia 3" tag="model AI">
+    Antigravity wysyłał Wasze polecenie do modelu AI na serwerach Google i zapisywał odpowiedź w plikach.
+  </Tool>
+  <Tool name="Widżet pobrał kurs" by="Ćwiczenia 4" tag="API">
+    Strona zapytała serwer NBP o kurs euro i wpisała liczbę w akapit.
+  </Tool>
+  <Tool name="Formularz wysłał zgłoszenie" by="Ćwiczenia 4" tag="webhook">
+    Przeglądarka wysłała dane do Make, a Make dopisał wiersz w arkuszu.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Punkt wyjścia całego wykładu. W każdej z trzech rzeczy z ćwiczeń jeden program rozmawiał z drugim przez internet. Dziś zobaczymy, jak taka rozmowa wygląda.
+
+**Co widać:** Trzy karty. Agent zbudował stronę: program Antigravity wysyłał polecenie studenta do modelu AI, który działa na serwerach Google, i zapisywał odpowiedź w plikach. Widżet pobrał kurs: strona wysłała zapytanie do serwera Narodowego Banku Polskiego i dostała dane. Formularz wysłał zgłoszenie: przeglądarka wysłała dane pod adres webhooka w Make, a Make przez API Google dopisał wiersz w arkuszu.
+
+**Wspólny mianownik:** we wszystkich trzech przypadkach jest zapytanie, serwer i odpowiedź. Zasady tej rozmowy to HTTP, a umówiony sposób proszenia o konkretne rzeczy to API.
+
+**Zapytaj salę:** kto widział w zadaniu błąd 404? To pierwsza rzecz, którą dziś wyjaśnimy.
+
+</Notes>
+
+---
+
+<Section number="01" title="Od adresu do strony" note="Co dzieje się w sekundę po naciśnięciu Enter albo „Wyślij”" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Droga zapytania od przeglądarki do serwera i z powrotem. Ta sama droga dotyczy zwykłej strony, zapytania do API i wysyłki formularza.
+
+**Co będzie w tej części:** pięć kroków od adresu do strony, budowa adresu, DNS, rozmowa HTTP, kody odpowiedzi, HTTPS, różnica między GET a POST i pokaz w zakładce Network.
+
+**Czas:** około 5. minuty. Ta część trwa 25 minut, w tym 5 minut pokazu. To najtrudniejsza część wykładu: mów wolniej i wracaj do schematu z następnego slajdu.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">Pięć kroków w jedną sekundę</Head>
+
+<NodeFlow nodes="Adres:wpisujesz albo klikasz link|DNS:zamienia nazwę na numer serwera|Żądanie:przeglądarka prosi o plik|Odpowiedź:serwer odsyła HTML|Strona:przeglądarka dobiera resztę i rysuje" />
+
+<Notes>
+
+**O czym mówisz:** Mapa całej części. Każdy z kolejnych slajdów rozwija jeden bloczek tego schematu.
+
+**Co widać:** Pięć kroków. Adres: wpisujesz go albo klikasz link. DNS: system, który zamienia nazwę strony na numer serwera. Żądanie: przeglądarka wysyła do serwera prośbę o plik. Odpowiedź: serwer odsyła plik HTML. Strona: przeglądarka pobiera resztę potrzebnych plików i rysuje stronę.
+
+**Opowiedz to jak historię jednej wizyty:** Wpisuję adres uczelni. Przeglądarka nie wie, gdzie stoi ten serwer, więc pyta DNS. Dostaje numer i wysyła pod ten numer prośbę o stronę. Serwer odsyła plik HTML. Przeglądarka czyta go i odkrywa, że potrzebuje jeszcze arkusza CSS i pięciu zdjęć, więc wysyła kolejne prośby. Dopiero z kompletu rysuje stronę.
+
+**Pojęcia:** Żądanie, po angielsku request, to prośba przeglądarki. Odpowiedź, po angielsku response, to to, co odsyła serwer. Serwer to komputer włączony całą dobę, na którym leżą pliki strony.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">Adres rozłożony na części</Head>
+
+<Anatomy
+  lang="Adres URL"
+  parts="https://:protokół|uczelnia.pl:domena|/plan.html:ścieżka do pliku|?dzien=sobota:parametry"
+/>
+
+<Explain>
+  <Term word="URL (Uniform Resource Locator)">Pełny adres jednego zasobu w sieci: strony, obrazu, pliku.</Term>
+  <Term word="Protokół">Umówiony sposób rozmowy między przeglądarką a serwerem. Dla stron to HTTP albo jego szyfrowana wersja HTTPS.</Term>
+  <Term word="Domena">Nazwa serwisu, łatwa do zapamiętania dla ludzi.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Adres strony nie jest przypadkowym ciągiem znaków. Składa się z czterech części i każda coś znaczy.
+
+**Co widać:** Adres rozłożony na części. `https://` to protokół, czyli sposób rozmowy z serwerem. `uczelnia.pl` to domena, czyli nazwa serwisu. `/plan.html` to ścieżka do pliku na serwerze. `?dzien=sobota` to parametry, czyli dodatkowe informacje dla serwera.
+
+**Jak to czytać od lewej:** jak rozmawiamy (protokół), z kim (domena), o co prosimy (ścieżka), z jakimi dodatkowymi informacjami (parametry po znaku zapytania).
+
+**Pojęcia:** URL to Uniform Resource Locator, czyli „ujednolicony lokalizator zasobu”: pełny adres jednej rzeczy w sieci. Zasób to wszystko, co ma adres: strona, obraz, plik. Protokół to umówiony sposób rozmowy między przeglądarką a serwerem. Domena to nazwa serwisu łatwa do zapamiętania. Parametr to para nazwa i wartość, np. dzien=sobota. Kilka parametrów oddziela się znakiem &.
+
+**Powiąż z ćwiczeniami:** ścieżka w adresie wygląda jak ścieżka do pliku w folderze, bo często właśnie nią jest. Tak samo studenci układają pliki projektu. Gdy ścieżki nie ma, serwer szuka pliku index.html. Stąd nazwa strony głównej.
+
+**Przykłady parametrów z życia:** wyszukiwana fraza w adresie Google, numer strony wyników w sklepie. W marketingu parametry UTM, czyli dopiski w linku z kampanii, po których narzędzia analityczne rozpoznają, z której reklamy przyszedł użytkownik.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">DNS: książka telefoniczna internetu</Head>
+
+<NodeFlow nodes="uczelnia.pl:nazwa dla ludzi|Serwer DNS:sprawdza w spisie|203.0.113.10:adres IP dla maszyn" />
+
+<Explain>
+  <Term word="Adres IP">Numer urządzenia w sieci. Komputery odnajdują się po numerach, nie po nazwach.</Term>
+  <Term word="DNS (Domain Name System)">System, który zamienia nazwę domeny na adres IP serwera. Działa jak kontakty w telefonie: wybierasz imię, telefon dzwoni pod numer.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Komputery w sieci odnajdują się po numerach, a ludzie wolą nazwy. System DNS tłumaczy jedno na drugie.
+
+**Co widać:** Trzy bloczki. Po lewej nazwa uczelnia.pl, wygodna dla ludzi. W środku serwer DNS, który sprawdza nazwę w spisie. Po prawej numer 203.0.113.10, czyli adres IP, po którym odnajdują się maszyny.
+
+**Pojęcia:** Adres IP to numer urządzenia w sieci. IP to skrót od Internet Protocol. DNS to Domain Name System, czyli system nazw domen: ogólnoświatowy spis, który każdej nazwie domeny przypisuje adres IP serwera.
+
+**Porównanie:** kontakty w telefonie. Wybierasz „Mama”, a telefon dzwoni pod numer. Nie musisz go pamiętać.
+
+**Skutek praktyczny:** zapytanie do DNS trwa ułamek sekundy, a wynik jest przez jakiś czas zapamiętywany. Dlatego po kupieniu domeny albo przeniesieniu strony na inny serwer zmiana rozchodzi się po świecie od kilku minut do kilkudziesięciu godzin. W tym czasie jedni widzą starą stronę, inni nową. To normalne i częste źródło paniki przy uruchamianiu serwisów.
+
+**Jeśli zapytają o numer ze slajdu:** 203.0.113.10 jest przykładowy, z puli adresów zarezerwowanej do podręczników i dokumentacji.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">HTTP: pytanie i odpowiedź</Head>
+
+<TwoCol>
+<Col label="Żądanie przeglądarki">
+
+```text
+GET /plan.html HTTP/1.1
+Host: uczelnia.pl
+```
+
+</Col>
+<Col label="Odpowiedź serwera" panel>
+
+```text
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<!DOCTYPE html>
+<html lang="pl">
+  ...
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="HTTP (HyperText Transfer Protocol)">Zasady rozmowy przeglądarki z serwerem: przeglądarka wysyła żądanie, serwer odsyła odpowiedź z kodem i treścią.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Gdy przeglądarka zna już numer serwera, wysyła do niego prośbę. Serwer odpowiada. Ta rozmowa ma ścisłe zasady i nazywa się HTTP.
+
+**Co widać:** Po lewej żądanie przeglądarki, po prawej odpowiedź serwera. To prawdziwy zapis, tylko skrócony.
+
+**Żądanie, linijka po linijce:** `GET /plan.html HTTP/1.1` znaczy: „daj mi plik plan.html, rozmawiamy w wersji 1.1 protokołu HTTP”. GET to po angielsku „pobierz”. `Host: uczelnia.pl` mówi, o który serwis chodzi, bo na jednym serwerze może leżeć wiele serwisów.
+
+**Odpowiedź, linijka po linijce:** `HTTP/1.1 200 OK` to kod odpowiedzi: 200 znaczy „wszystko w porządku”. `Content-Type: text/html` to typ treści: serwer informuje, że przysyła stronę HTML. Po pustej linii zaczyna się sama treść, czyli plik HTML. Taki sam, jaki studenci piszą na ćwiczeniach.
+
+**Pojęcia:** HTTP to HyperText Transfer Protocol, protokół przesyłania hipertekstu. Nagłówek to linijka z dodatkową informacją, np. Host albo Content-Type.
+
+Dwie rzeczy do dopowiedzenia. Po pierwsze: każdy obraz, arkusz CSS i krój pisma to osobne żądanie i osobna odpowiedź. Typowa strona to kilkadziesiąt takich wymian. Po drugie: HTTP nie pamięta poprzednich rozmów, każde żądanie jest osobne. Dlatego strony używają ciasteczek (cookies), czyli małych porcji danych zapisywanych w przeglądarce, po których serwer rozpoznaje, że to wciąż ten sam zalogowany użytkownik.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">Kod odpowiedzi mówi, co się stało</Head>
+
+| Kod | Znaczenie | Kiedy go zobaczycie |
+| --- | --- | --- |
+| 200 OK | Wszystko w porządku | Przy każdej poprawnie wczytanej stronie |
+| 301 Moved Permanently | Strona przeniesiona na stałe | Stary adres kieruje na nowy |
+| 404 Not Found | Nie ma takiego pliku | Literówka w adresie, usunięta podstrona |
+| 500 Internal Server Error | Serwer ma awarię | Błąd w programie po stronie serwera |
+
+<Caption>Pierwsza cyfra wystarczy: 2 to sukces, 3 to przekierowanie, 4 to błąd pytającego, 5 to błąd serwera.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Każda odpowiedź serwera zaczyna się od trzycyfrowego kodu. Kod mówi, czy się udało, a jeśli nie, to dlaczego.
+
+**Co widać:** Tabela z czterema kodami. 200 OK: wszystko w porządku, tak odpowiada serwer przy każdej poprawnie wczytanej stronie. 301 Moved Permanently, czyli „przeniesiono na stałe”: strona ma nowy adres i serwer od razu odsyła tam przeglądarkę. 404 Not Found, czyli „nie znaleziono”: serwer działa, ale pod tym adresem nie ma pliku. 500 Internal Server Error, czyli „wewnętrzny błąd serwera”: zepsuł się program na serwerze.
+
+**Reguła z podpisu pod tabelą:** wystarczy pierwsza cyfra. 2 to sukces. 3 to przekierowanie. 4 to błąd po stronie pytającego, np. zły adres. 5 to błąd po stronie serwera.
+
+**Pojęcia:** Przekierowanie to automatyczne odesłanie przeglądarki pod inny adres.
+
+**Zapytaj salę:** kto widział 404? Wszyscy. Teraz wiedzą, co znaczy. Na ćwiczeniach 4 ten błąd pojawił się w zadaniu „Zapytaj API” po literówce w kodzie waluty, a na ćwiczeniach 2 po literówce w nazwie pliku w linku.
+
+**Po co to marketerowi:** kod 301 jest ważny w SEO. Gdy firma zmienia adresy podstron, przekierowanie 301 przenosi użytkowników i pozycję w Google ze starego adresu na nowy. Bez niego stare linki prowadzą do 404, a ruch i pozycje przepadają.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">HTTPS i kłódka w pasku adresu</Head>
+
+<TwoCol>
+<Col label="HTTP">
+
+- Dane lecą otwartym tekstem
+- Jak pocztówka: po drodze każdy może przeczytać
+- Przeglądarki ostrzegają: „Niezabezpieczona”
+
+</Col>
+<Col label="HTTPS" panel>
+
+- Dane są szyfrowane
+- Jak list w zaklejonej kopercie
+- Dziś standard dla każdej strony
+- Wymaga certyfikatu, często darmowego
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Certyfikat">Elektroniczne potwierdzenie, że łączysz się z serwerem tej domeny, a nie z podstawionym. Umożliwia szyfrowanie.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Różnica między HTTP a HTTPS to jedna litera i szyfrowanie. Litera S pochodzi od słowa secure, czyli bezpieczny.
+
+**Co widać:** Po lewej HTTP: dane lecą otwartym tekstem, jak pocztówka, którą po drodze może przeczytać każdy. Przeglądarki oznaczają takie strony jako „Niezabezpieczona”. Po prawej HTTPS: dane są szyfrowane, jak list w zaklejonej kopercie. To dziś standard dla każdej strony. Wymaga certyfikatu, często darmowego.
+
+**Pojęcia:** Szyfrowanie to zamiana danych na postać nieczytelną dla każdego poza nadawcą i odbiorcą. Certyfikat to elektroniczne potwierdzenie, że łączysz się z prawdziwym serwerem danej domeny, a nie z podstawionym. Kłódka albo podobna ikona w pasku adresu oznacza, że połączenie jest szyfrowane.
+
+**Najważniejsze zastrzeżenie:** kłódka nie oznacza, że strona jest uczciwa. Oznacza tylko, że nikt po drodze nie podsłucha i nie podmieni treści. Strona oszustów też może mieć kłódkę.
+
+Dlaczego HTTPS jest potrzebne nawet na stronie bez logowania: w otwartej sieci Wi-Fi, np. w kawiarni, ktoś mógłby podmienić treść strony w locie. Google od lat traktuje HTTPS jako sygnał jakości strony.
+
+**Skąd wziąć certyfikat:** darmowe wydaje organizacja Let's Encrypt. Większość firm hostingowych włącza je jednym kliknięciem.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">GET pyta, POST wysyła</Head>
+
+```text title="GET: dane w adresie (widżet z kursem)"
+GET /api/exchangerates/rates/a/eur/?format=json
+Host: api.nbp.pl
+```
+
+```text title="POST: dane w treści (formularz do Make)"
+POST /twoj-adres
+Host: hook.eu1.make.com
+Content-Type: application/x-www-form-urlencoded
+
+imie=Ola&email=ola%40example.com
+```
+
+<Explain>
+  <Term word="Metoda HTTP">Pierwsze słowo zapytania. Mówi serwerowi, co chcemy zrobić: GET pobiera, POST wysyła nowe dane.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Każde zapytanie HTTP zaczyna się od metody, czyli słowa, które mówi, co chcemy zrobić. Dwie najczęstsze to GET i POST. Studenci użyli obu na ćwiczeniach 4.
+
+**Co widać:** Po lewej zapytanie GET, takie jak z widżetu kursu euro. GET znaczy „pobierz”. Wszystkie parametry są w adresie: waluta i format odpowiedzi. Treści zapytania nie ma. Na dole zapytanie POST, takie jak z formularza wysłanego do Make. POST znaczy „wyślij”. W nagłówku Content-Type jest informacja, że dane mają postać formularza. Po pustej linii jest treść: pary nazwa=wartość połączone znakiem &, czyli dokładnie pola name z formularza.
+
+**Pojęcia:** Metoda HTTP to rodzaj zapytania. Treść zapytania, po angielsku body, to dane wysyłane po nagłówkach. application/x-www-form-urlencoded to sposób zapisu danych z formularza: nazwa, znak równości, wartość. `%40` to zakodowany znak @: w adresach i formularzach niektóre znaki zapisuje się kodem.
+
+**Dlaczego formularz używa POST:** dane w adresie widać w historii przeglądarki, w logach serwerów i w linkach, które ktoś komuś wyśle. Dane osobowe z formularza nie powinny tam trafiać. Poza tym POST mówi serwerowi „utwórz coś nowego”, np. nowe zgłoszenie.
+
+**Pułapki:** formularz bez method domyślnie wysyła GET. Wtedy imię i e-mail lądują w adresie strony. To częsty błąd w kodzie, także generowanym przez AI.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 5 min">Zapytanie widżetu i formularza w zakładce Network</Head>
+
+1. Otwieram widżet kursu euro, **F12**, zakładka **Network**, odświeżam stronę.
+2. Klikam zapytanie do `api.nbp.pl`: metoda GET, kod 200, w **Response** JSON z kursem.
+3. Otwieram formularz z ćwiczeń 4 i wysyłam zgłoszenie.
+4. Pierwszy wiersz to POST, a w zakładce **Payload** widać pola formularza.
+5. Na webhook.site to samo zapytanie od strony odbiorcy.
+
+<Notes>
+
+**O czym mówisz:** Pokaz, który łączy wykład z ćwiczeniami. To, co było na schematach, widać w narzędziach przeglądarki na żywo.
+
+**Co robisz, krok po kroku:** Otwórz widżet kursu euro (study.growthhacking.pl/materialy/html-css/api/kurs.html). Naciśnij F12, przejdź do zakładki Network i odśwież stronę. Na liście są: dokument HTML, a po nim zapytanie do api.nbp.pl. Kliknij je: w Headers widać metodę GET i kod 200, w Response ten sam JSON co w zadaniu „Zapytaj API”. Potem otwórz plik formularz.html z własnego komputera, z adresem webhook.site w action. Zaznacz w Network opcję Preserve log, żeby lista nie znikała po przejściu na inną stronę. Wyślij formularz. Pierwsze zapytanie na liście to POST, a w zakładce Payload widać pola imie, email i wiadomosc. Na koniec pokaż webhook.site: to samo zapytanie oglądane od strony odbiorcy.
+
+**Pojęcia:** Payload, dosłownie „ładunek”, to treść zapytania, czyli wysyłane dane. Preserve log to opcja, która zachowuje listę zapytań po przejściu na inną stronę.
+
+**Wniosek dla sali:** zapytanie do API i wysyłka formularza to zwykłe zapytania HTTP. Różnią się metodą i tym, gdzie są dane.
+
+**Plan B:** gdy sieć w sali nie działa, pokaż zrzuty ekranu przygotowane wcześniej.
+
+**Czas:** 5 minut.
+
+</Notes>
+
+---
+
+<Ask
+  title="Co oznacza błąd 404?"
+  lead="Serwer działa i zrozumiał pytanie. Pod tym adresem po prostu nie ma pliku."
+/>
+
+<Notes>
+
+**O czym mówisz:** Krótkie sprawdzenie, czy ta część została zrozumiana. Odpowiedź jest na slajdzie: serwer działa i zrozumiał pytanie, ale pod tym adresem nie ma pliku.
+
+**Dopytaj salę, krok po kroku:** Czy przy błędzie 404 zadziałał DNS? Tak, serwer został znaleziony. Czy działa serwer? Tak, skoro odpowiedział. Czego brakuje? Pliku pod tą ścieżką.
+
+**Po co to ćwiczenie:** uczy sposobu myślenia, który przydaje się przy każdej awarii strony. Pytamy, na którym z pięciu kroków się zatrzymało: adres, DNS, żądanie, odpowiedź czy rysowanie.
+
+</Notes>
+
+---
+
+<Section number="02" title="API" note="Umowa, według której programy proszą się o dane" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Na ćwiczeniach API było adresem, który zwraca dane. Dziś szerzej: API to umowa między programami, a w marketingu przez API płyną dane o kampaniach, zamówieniach i konwersjach.
+
+**Co będzie w tej części:** z czego składa się API, metody HTTP, REST w jednym zdaniu, klucze i limity, API w marketingu i pokaz dokumentacji.
+
+**Czas:** około 30. minuty. Ta część trwa 20 minut, w tym 3 minuty pokazu.
+
+</Notes>
+
+---
+
+<Head kicker="API">Z czego składa się API</Head>
+
+<Agenda>
+  <AgendaItem title="Endpoint" note="Adres jednej rzeczy: kurs waluty, lista zamówień, kampania" />
+  <AgendaItem title="Metoda" note="Co robimy: pobieramy, dodajemy, zmieniamy, usuwamy" />
+  <AgendaItem title="Parametry" note="Szczegóły: która waluta, z jakiego dnia, ile wyników" />
+  <AgendaItem title="Odpowiedź" note="Dane, najczęściej w JSON, i kod HTTP" />
+  <AgendaItem title="Klucz" note="Kto pyta i kto płaci. Poza danymi publicznymi prawie zawsze wymagany" />
+  <AgendaItem title="Dokumentacja" note="Opis wszystkich endpointów, parametrów i limitów" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Każde API składa się z tych samych sześciu elementów. Kto je zna, przeczyta dokumentację dowolnego API, od banku po system reklamowy.
+
+**Co widać, punkt po punkcie:** Endpoint: konkretny adres jednej rzeczy, np. kurs waluty w NBP albo lista zamówień w sklepie. Metoda: co chcemy zrobić z tą rzeczą: pobrać, dodać, zmienić albo usunąć. Parametry: szczegóły zapytania, np. kod waluty, data, liczba wyników. Odpowiedź: dane, najczęściej w formacie JSON, razem z kodem HTTP mówiącym, czy się udało. Klucz: identyfikuje pytającego. Poza danymi publicznymi, takimi jak kursy NBP, jest prawie zawsze wymagany. Dokumentacja: opis wszystkich endpointów, parametrów, limitów i przykładów.
+
+**Pojęcia:** API to Application Programming Interface. Endpoint to „punkt końcowy”, czyli adres. JSON to JavaScript Object Notation, tekstowy zapis danych z ćwiczeń 4.
+
+**Porównanie z ćwiczeń:** kelner z karty dań. Endpoint to pozycja w karcie, parametry to „bez cebuli”, klucz to numer stolika, który mówi, komu doliczyć rachunek, a dokumentacja to sama karta.
+
+</Notes>
+
+---
+
+<Head kicker="API">Cztery czynności, pięć metod</Head>
+
+| Metoda | Co robi | Przykład w sklepie internetowym |
+| --- | --- | --- |
+| GET | Pobiera dane | Lista produktów, szczegóły zamówienia |
+| POST | Dodaje nowe | Nowe zamówienie, nowy klient |
+| PUT, PATCH | Zmienia istniejące | Nowa cena, zmiana statusu zamówienia |
+| DELETE | Usuwa | Usunięcie produktu z oferty |
+
+<Caption>Programiści mówią na te cztery czynności CRUD: create, read, update, delete, czyli utwórz, odczytaj, zmień, usuń.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Prawie wszystko, co robi się z danymi, to jedna z czterech czynności: odczytać, dodać, zmienić albo usunąć. HTTP ma na każdą z nich osobną metodę.
+
+**Co widać, wiersz po wierszu:** GET pobiera dane, np. listę produktów albo szczegóły jednego zamówienia. To metoda widżetu z kursem. POST dodaje coś nowego, np. nowe zamówienie albo nowego klienta. To metoda formularza. PUT i PATCH zmieniają istniejące dane, np. cenę produktu albo status zamówienia na „wysłane”. PUT zastępuje całość, PATCH zmienia tylko podane pola. DELETE usuwa, np. produkt z oferty.
+
+**Pojęcia:** CRUD to skrót od create, read, update, delete, czyli utwórz, odczytaj, zmień, usuń. Tego słowa używają programiści w rozmowach o każdej aplikacji z danymi.
+
+**Po co marketerowi:** w dokumentacji narzędzi marketingowych przy każdej operacji stoi metoda. GET przy raporcie z kampanii oznacza, że raport się tylko odczytuje. POST przy wysyłce zdarzenia konwersji oznacza, że dane trafiają do systemu reklamowego.
+
+</Notes>
+
+---
+
+<Head kicker="API">REST: zasoby pod przewidywalnymi adresami</Head>
+
+```text title="API sklepu w stylu REST"
+GET    /produkty            lista produktów
+GET    /produkty/42         produkt numer 42
+POST   /zamowienia          nowe zamówienie
+PATCH  /zamowienia/1001     zmiana statusu zamówienia 1001
+DELETE /produkty/42         usunięcie produktu 42
+```
+
+<Explain>
+  <Term word="REST">Najpopularniejszy styl budowania API: każda rzecz ma swój adres, a metoda HTTP mówi, co z nią zrobić.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Większość API w internecie jest zbudowana w tym samym stylu, który nazywa się REST. Wystarczy jedno zdanie: każda rzecz ma swój adres, a metoda HTTP mówi, co z nią zrobić.
+
+**Co widać, linijka po linijce:** GET na adres /produkty zwraca listę produktów. GET na /produkty/42 zwraca jeden produkt o numerze 42. POST na /zamowienia tworzy nowe zamówienie z danych w treści zapytania. PATCH na /zamowienia/1001 zmienia zamówienie numer 1001, np. jego status. DELETE na /produkty/42 usuwa produkt 42.
+
+**Pojęcia:** REST to skrót od Representational State Transfer. Nazwa jest akademicka, nie trzeba jej zapamiętywać. Zasób, po angielsku resource, to rzecz, którą API udostępnia: produkt, zamówienie, kampania. Identyfikator to numer albo kod jednej rzeczy w adresie, np. 42.
+
+**Powiąż z ćwiczeniami:** API NBP jest zbudowane tak samo. /exchangerates/rates/a/eur to zasób „kursy euro w tabeli A”, a /last/10 to parametr „ostatnie dziesięć”.
+
+**Dlaczego to ważne:** dzięki wspólnemu stylowi programista, ale też agent AI, szybko odnajduje się w nowym API. Wystarczy zajrzeć do dokumentacji, żeby wiedzieć, pod jakim adresem co leży.
+
+</Notes>
+
+---
+
+<Head kicker="API">Klucz, uprawnienia i limity</Head>
+
+| Kod | Znaczenie | Najczęstsza przyczyna |
+| --- | --- | --- |
+| 401 Unauthorized | Nie wiem, kim jesteś | Brak klucza albo zły klucz |
+| 403 Forbidden | Wiem, ale nie wolno ci | Klucz bez uprawnień do tych danych |
+| 429 Too Many Requests | Za dużo zapytań | Przekroczony limit, trzeba zwolnić |
+
+<Caption>Klucz API jest hasłem. Trzyma go serwer albo platforma automatyzacji, nigdy kod strony w przeglądarce.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Większość API, poza danymi publicznymi, wymaga klucza. Z kluczami wiążą się trzy kody błędów, które warto znać, bo pojawiają się w każdej integracji.
+
+**Co widać, wiersz po wierszu:** 401 Unauthorized, czyli „nieautoryzowany”: serwer nie wie, kim jesteś. Najczęściej brakuje klucza albo klucz jest zły lub wygasł. 403 Forbidden, czyli „zabronione”: serwer wie, kim jesteś, ale te dane nie są dla ciebie. Np. klucz do jednego konta reklamowego, a zapytanie o inne. 429 Too Many Requests, czyli „za dużo zapytań”: przekroczony limit. Trzeba zwolnić albo kupić wyższy plan.
+
+**Pojęcia:** Uwierzytelnienie to sprawdzenie, kim jest pytający, np. po kluczu. Autoryzacja to sprawdzenie, do czego ma dostęp. Limit, po angielsku rate limit, to maksymalna liczba zapytań w danym czasie. Token dostępu to rodzaj klucza ważnego przez krótki czas, wydawanego np. po zalogowaniu przez Google.
+
+**Powiąż z ćwiczeniami 4:** slajd „Klucz API to hasło, nie część strony”. Kto wklei klucz w kod strony, udostępnia go każdemu, kto otworzy „Zbadaj”.
+
+**Po co marketerowi:** gdy raport w arkuszu nagle przestaje się aktualizować, pierwsze pytanie brzmi: jaki kod błędu? 401 to wygasłe połączenie z kontem, 429 to za częste odświeżanie.
+
+</Notes>
+
+---
+
+<Head kicker="API">API w codzienności marketera</Head>
+
+<Tools>
+  <Tool name="Meta Conversions API" by="Meta" tag="zdarzenia z serwera">
+    Sklep sam wysyła do Meta informację o zakupie, niezależnie od piksela w przeglądarce.
+  </Tool>
+  <Tool name="Google Ads API" by="Google" tag="kampanie">
+    Raporty, budżety i zmiany w kampaniach z programu zamiast z panelu.
+  </Tool>
+  <Tool name="GA4 Measurement Protocol" by="Google Analytics" tag="zdarzenia">
+    Zdarzenia spoza strony, np. sprzedaż w sklepie stacjonarnym, wysyłane prosto do Analytics.
+  </Tool>
+  <Tool name="API sklepów i CRM" by="Shopify, WooCommerce, HubSpot" tag="dane klientów">
+    Zamówienia, produkty i kontakty. Na nich stoją integracje z magazynem, kurierem i mailingiem.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Cztery przykłady API, z którymi osoba od marketingu spotka się w pracy, nawet jeśli sama nie napisze ani linijki kodu.
+
+**Co widać, karta po karcie:** Meta Conversions API: sklep albo serwer firmy wysyła do Meta informację o zakupie czy rejestracji bezpośrednio, zamiast liczyć wyłącznie na piksel w przeglądarce. Piksel bywa blokowany przez blokery reklam i ustawienia prywatności, a zdarzenia z serwera docierają pewniej. Google Ads API: pozwala pobierać raporty i zmieniać kampanie z programu. Tak działają narzędzia do automatycznego zarządzania budżetem i duże agencje. GA4 Measurement Protocol: wysyłanie do Google Analytics zdarzeń, które nie dzieją się na stronie, np. sprzedaży w sklepie stacjonarnym albo opłaconej faktury. API sklepów i CRM: Shopify i WooCommerce to platformy sklepów, HubSpot to CRM. Przez ich API płyną zamówienia do magazynu, numery przesyłek od kuriera i kontakty do systemu mailingowego.
+
+**Pojęcia:** Piksel to fragment kodu JavaScript od systemu reklamowego, wklejony na stronę, który wysyła informacje o zachowaniu odwiedzających. Konwersja to pożądane działanie użytkownika, np. zakup albo zapis. Zdarzenie, po angielsku event, to pojedyncza zarejestrowana czynność. GA4 to Google Analytics 4, obecna wersja narzędzia analitycznego Google. CRM to Customer Relationship Management, system do zarządzania relacjami z klientami.
+
+**Uwaga o danych:** przez Conversions API i Measurement Protocol przesyła się dane o ludziach. Obowiązują zgody na śledzenie i RODO. Szczegóły to temat innych przedmiotów.
+
+**Po co to wiedzieć:** przy rozmowie z agencją albo działem IT pada zdanie „podepniemy to przez API”. Teraz wiadomo, co to znaczy i o co dopytać: jakie dane, w którą stronę, z jakim kluczem, kto to utrzymuje.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 3 min">Czytamy dokumentację API</Head>
+
+1. Otwieram **api.nbp.pl**: strona z opisem API NBP.
+2. Szukamy endpointu „kursy z okresu”: jak zapisać daty?
+3. Budujemy na sali adres zapytania i wklejamy go do przeglądarki.
+4. Sprawdzamy w dokumentacji limity: z jakiego okresu można pytać?
+
+<Notes>
+
+**O czym mówisz:** Krótki pokaz czytania dokumentacji. Celem jest oswojenie: dokumentacja to zwykła strona z przykładami, a nie tajemnica programistów.
+
+**Co robisz, krok po kroku:** Otwórz api.nbp.pl. Pokaż spis treści: kursy walut, ceny złota, tabele. Znajdź fragment o kursach z zakresu dat. Adres ma postać /api/exchangerates/rates/a/eur/data-od/data-do/, z datami w formacie RRRR-MM-DD. Zbuduj razem z salą zapytanie o kurs euro z ostatniego tygodnia i wklej je do przeglądarki. Na koniec pokaż ograniczenia opisane w dokumentacji, np. maksymalny zakres dat w jednym zapytaniu.
+
+**Pojęcia:** Format daty RRRR-MM-DD, np. 2026-10-16, to międzynarodowy zapis ISO 8601. Używa go większość API, bo daty w tej postaci łatwo sortować.
+
+**Wniosek:** z dokumentacją w ręku zapytanie da się zbudować w dwie minuty. Agent AI robi dokładnie to samo: czyta dokumentację i składa adres. Człowiek sprawdza, czy wynik jest sensowny.
+
+**Plan B:** gdy strona dokumentacji jest niedostępna, pokaż zapytanie last/10 z ćwiczeń i przeczytaj na głos jego części.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Section number="03" title="Integracje i iPaaS" note="Programy łączone w łańcuchy, z kodem albo bez" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część. Na ćwiczeniach 4 studenci zbudowali w Make łańcuch: formularz, arkusz, e-mail. Dziś szerzej: jak programy dowiadują się o zdarzeniach, czym różnią się platformy integracyjne i kiedy lepiej napisać kod.
+
+**Co będzie w tej części:** odpytywanie a webhook, porównanie Zapier, Make i n8n, kiedy platforma, a kiedy kod, i ryzyka integracji.
+
+**Czas:** około 50. minuty. Ta część trwa 20 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Integracje i iPaaS">Pytać co chwilę czy czekać na wiadomość</Head>
+
+<TwoCol>
+<Col label="Odpytywanie (polling)">
+
+- Program co kilka minut pyta: „jest coś nowego?”
+- Zwykle odpowiedź brzmi „nie”
+- Opóźnienie do następnego pytania
+- Zużywa limity zapytań i kredyty
+
+</Col>
+<Col label="Webhook" panel>
+
+- Źródło samo wysyła dane w chwili zdarzenia
+- Bez pustych pytań
+- Działa od razu
+- Odbiorca musi mieć adres, który czeka na dane
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Webhook">Adres, pod który program wysyła dane w chwili zdarzenia. Tak działał formularz z ćwiczeń 4.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Są dwa sposoby, żeby jeden program dowiedział się, że w drugim coś się stało. Różnicę zna każdy z codzienności.
+
+**Co widać:** Po lewej odpytywanie: program co kilka minut pyta „czy jest coś nowego?”. Najczęściej odpowiedź brzmi „nie”. Zdarzenie zostanie zauważone dopiero przy następnym pytaniu, a każde pytanie zużywa limit zapytań albo kredyty w platformie. Po prawej webhook: program, w którym zaszło zdarzenie, sam wysyła dane pod umówiony adres. Nie ma pustych pytań i działa natychmiast. Warunek: odbiorca musi mieć adres, który na dane czeka.
+
+**Porównanie:** odpytywanie to dziecko w samochodzie pytające co minutę „daleko jeszcze?”. Webhook to rodzic, który mówi „powiem ci, jak dojedziemy”.
+
+**Pojęcia:** Polling, czyli odpytywanie, to regularne pytanie o zmiany. Webhook to adres czekający na dane. Interwał to odstęp między kolejnymi pytaniami, np. 15 minut w darmowych planach platform.
+
+**Powiąż z ćwiczeniami 4:** formularz wysyłał dane prosto pod adres webhooka w Make, dlatego wiersz w arkuszu pojawiał się od razu. Gdyby Make co 15 minut sprawdzał skrzynkę e-mail z formularzami, byłoby to odpytywanie.
+
+**Dlaczego Zapier w darmowym planie odpadł:** nie ma w nim webhooków, a automatyzacje oparte na odpytywaniu sprawdzają zmiany co 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Integracje i iPaaS">Trzy platformy, trzy modele</Head>
+
+| | Zapier | Make | n8n |
+| --- | --- | --- | --- |
+| Rozliczenie | Za wykonane zadanie | Za kredyty, czyli kroki | Za uruchomienie całego łańcucha |
+| Darmowo | 100 zadań, dwa kroki | 1000 kredytów, 2 scenariusze | Bez limitu na własnym serwerze |
+| Gdzie działa | Chmura Zapiera | Chmura Make | Chmura n8n albo Wasz serwer |
+| Dla kogo | Najprostsze połączenia | Rozbudowane scenariusze | Firmy dbające o dane, zespoły techniczne |
+
+<Caption>Stan na październik 2026. Ceny i limity zmieniają się często: sprawdzajcie je na stronach platform.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Trzy najpopularniejsze platformy integracyjne robią to samo, a różnią się sposobem liczenia pieniędzy i miejscem, w którym działają. Przy wyborze to drugie bywa ważniejsze od ceny.
+
+**Co widać, wiersz po wierszu:** Rozliczenie: Zapier liczy każde wykonane zadanie, czyli każdą akcję. Make liczy kredyty, zwykle jeden za każdy krok scenariusza. n8n liczy uruchomienia całego łańcucha, niezależnie od liczby kroków. Darmowo: Zapier daje 100 zadań miesięcznie i tylko dwukrokowe automatyzacje. Make daje 1000 kredytów i dwa aktywne scenariusze. n8n jest darmowy bez limitu uruchomień, jeśli zainstaluje się go na własnym serwerze. Gdzie działa: Zapier i Make tylko w swojej chmurze, n8n w chmurze n8n albo na serwerze firmy. Dla kogo: Zapier do najprostszych połączeń, z największą liczbą gotowych aplikacji. Make do rozbudowanych scenariuszy z rozgałęzieniami. n8n dla firm, które chcą trzymać dane u siebie, i zespołów z kimś technicznym.
+
+**Pojęcia:** Chmura to serwery dostawcy, z których korzysta się przez internet. Własny serwer, po angielsku self-hosting, to uruchomienie programu na komputerze firmy. Otwarte oprogramowanie to program z publicznym kodem.
+
+**Rachunek dla sali:** scenariusz z ćwiczeń 4 ma dwa kroki. W Zapierze jedno zgłoszenie to jedno zadanie (wyzwalacz się nie liczy), w Make około dwóch kredytów, w n8n jedno uruchomienie.
+
+**Źródła, październik 2026:** strony cenowe Zapier, Make i n8n oraz zestawienia cenowe z serwisów branżowych (m.in. Jetadmin, wrzesień 2026). Wersja n8n w chmurze kosztuje od około 20 euro miesięcznie.
+
+</Notes>
+
+---
+
+<Head kicker="Integracje i iPaaS">Platforma czy kod?</Head>
+
+<TwoCol>
+<Col label="Platforma (iPaaS)">
+
+- Połączenie gotowych aplikacji z listy
+- Kilka kroków, kilkaset uruchomień w miesiącu
+- Zmienia je osoba od marketingu, bez programisty
+- Szybki test pomysłu
+
+</Col>
+<Col label="Kod" panel>
+
+- Tysiące zdarzeń dziennie: kredyty za drogie
+- Nietypowa logika albo własny system firmy
+- Dane, które nie mogą wyjść poza firmę
+- Gdy od integracji zależy sprzedaż
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Platforma integracyjna nie zawsze jest najlepszym wyborem. Prosta reguła: platforma do szybkich, prostych i średnich połączeń, kod do dużych, nietypowych i krytycznych.
+
+**Co widać:** Po lewej, kiedy platforma: łączymy aplikacje, które są na jej liście. Łańcuch ma kilka kroków i uruchamia się kilkaset razy w miesiącu. Zmienia go osoba od marketingu, bez czekania na programistę. Chcemy szybko sprawdzić pomysł. Po prawej, kiedy kod: zdarzeń są tysiące dziennie, więc kredyty kosztowałyby więcej niż program. Logika jest nietypowa albo trzeba połączyć się z własnym systemem firmy, którego platforma nie zna. Dane nie mogą wyjść poza firmę. Od integracji zależy sprzedaż, więc musi mieć testy, monitoring i kogoś, kto odpowiada za awarie.
+
+**Pojęcia:** Logika to reguły, według których program podejmuje decyzje, np. „jeśli zamówienie powyżej 500 zł, powiadom handlowca”. Monitoring to automatyczne pilnowanie, czy system działa, z alarmem przy awarii. Ścieżka krytyczna to ta część systemu, bez której firma przestaje zarabiać, np. przyjmowanie zamówień.
+
+**Przykład z praktyki:** lead z formularza do arkusza i na Slacka to idealne zadanie dla platformy. Przekazywanie każdego zamówienia ze sklepu do magazynu i kuriera zwykle robi się kodem albo gotową integracją dostawcy.
+
+**Związek z AI:** agent kodujący z ćwiczeń 3 przesuwa tę granicę. Prosty program integracyjny agent napisze w kwadrans, ale ktoś musi go potem utrzymywać i rozumieć.
+
+</Notes>
+
+---
+
+<Head kicker="Integracje i iPaaS">Ryzyka integracji</Head>
+
+<Agenda>
+  <AgendaItem title="Dane osobowe" note="Każda platforma to kolejny podmiot przetwarzający dane. RODO, umowa powierzenia, serwery poza UE" />
+  <AgendaItem title="Cicha awaria" note="Zmiana nazwy kolumny, wygasłe połączenie, nowy kształt danych. Nikt nie zauważa przez tygodnie" />
+  <AgendaItem title="Koszty rosną z ruchem" note="Kampania się udała, kredyty skończyły się w połowie miesiąca" />
+  <AgendaItem title="Uzależnienie od dostawcy" note="Sto scenariuszy w jednej platformie trudno przenieść gdzie indziej" />
+  <AgendaItem title="Splątanie" note="Scenariusze wywołujące się nawzajem, których nikt nie rozumie w całości" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć ryzyk, o których warto pamiętać, zanim firma oprze się na automatyzacjach. Na ćwiczeniach była krótka wersja tej listy. Tu dochodzą sprawy organizacyjne.
+
+**Co widać, punkt po punkcie:** Dane osobowe: każda platforma, przez którą płyną dane klientów, przetwarza je w imieniu firmy. Według RODO potrzebna jest umowa powierzenia przetwarzania i wiedza, czy serwery są w Unii Europejskiej. Cicha awaria: ktoś zmienia nazwę kolumny w arkuszu, połączenie z kontem Google wygasa albo aplikacja zmienia kształt danych. Scenariusz przestaje działać, a nikt tego nie zauważa przez tygodnie. Koszty rosną z ruchem: im lepiej działa kampania, tym więcej zgłoszeń i tym szybciej kończą się kredyty. Uzależnienie od dostawcy: sto scenariuszy zbudowanych w jednej platformie trudno przenieść do innej, gdy ta podniesie ceny. Splątanie: scenariusze, które wywołują się nawzajem, aż nikt nie rozumie całości.
+
+**Pojęcia:** RODO to Rozporządzenie o Ochronie Danych Osobowych. Umowa powierzenia przetwarzania to umowa, w której firma zleca innej firmie operacje na danych swoich klientów. Uzależnienie od dostawcy, po angielsku vendor lock-in, to sytuacja, w której zmiana dostawcy jest tak droga, że praktycznie niemożliwa.
+
+**Dobre praktyki do podania:** powiadomienia o błędach włączone w każdej platformie. Lista wszystkich automatyzacji z opisem i osobą odpowiedzialną. Dane testowe zamiast prawdziwych przy budowie.
+
+</Notes>
+
+---
+
+<Section number="04" title="AI przez API" note="Model jako usługa, agent z narzędziami" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część. Agent z ćwiczeń 3 to też przykład rozmowy programów przez API. Antigravity wysyłał polecenie do modelu AI, a model odsyłał odpowiedź i prosił o użycie narzędzi: zapis pliku, otwarcie strony. Ta sama zasada stoi za każdą aplikacją „z AI w środku”.
+
+**Co będzie w tej części:** model jako usługa i jak się za niego płaci, agent jako model z narzędziami i MCP, czyli wspólne złącze do narzędzi.
+
+**Czas:** około 70. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="AI przez API">Model AI jako usługa</Head>
+
+<NodeFlow nodes="Aplikacja:sklep, CRM, edytor kodu|API modelu:zapytanie z poleceniem i kluczem|Model:działa na serwerach dostawcy|Odpowiedź:tekst, kod albo dane|Rachunek:za tokeny, czyli kawałki tekstu" />
+
+<Explain>
+  <Term word="Token">Kawałek tekstu, w którym model liczy wejście i wyjście: zwykle fragment słowa. Za tokeny płaci się przy korzystaniu z modelu przez API.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Firmy rzadko trzymają modele AI u siebie. Wysyłają zapytania do API dostawcy, takiego jak OpenAI, Anthropic albo Google, i płacą za ilość tekstu.
+
+**Co widać, bloczek po bloczku:** Aplikacja, np. sklep generujący opisy produktów, CRM streszczający rozmowy z klientami albo edytor kodu z agentem. Wysyła zapytanie do API modelu: polecenie, dane i klucz API. Model działa na serwerach dostawcy. Odpowiedź wraca jako tekst, kod albo dane w formacie JSON. Rachunek liczony jest za tokeny, czyli za ilość tekstu wysłanego i otrzymanego.
+
+**Pojęcia:** Model to wytrenowany program AI, np. Gemini od Google, Claude od Anthropic, GPT od OpenAI. Token to kawałek tekstu, zwykle fragment słowa. Po polsku jedno słowo to średnio więcej tokenów niż po angielsku. Okno kontekstu to maksymalna ilość tekstu, jaką model widzi naraz. Cena za milion tokenów to typowy sposób podawania stawek: tańsze modele kosztują ułamki dolara, najmocniejsze kilka do kilkudziesięciu dolarów.
+
+**Dlaczego plany z limitami:** Antigravity, Claude Code i Codex w abonamentach ukrywają tokeny pod limitem tygodniowym albo pięciogodzinnym. Pod spodem każde polecenie agenta to dziesiątki zapytań do API modelu.
+
+**Po co marketerowi:** przy wdrażaniu „AI w firmie” pierwsze pytania to: jakie dane trafiają do dostawcy modelu, ile to kosztuje przy naszym ruchu i co się dzieje, gdy API dostawcy nie odpowiada.
+
+</Notes>
+
+---
+
+<Head kicker="AI przez API">Agent: model, który używa narzędzi</Head>
+
+<NodeFlow nodes="Polecenie:„dodaj widżet z kursem euro”|Model:planuje i wybiera narzędzie|Narzędzie:czyta plik, zapisuje plik, wysyła zapytanie|Wynik:wraca do modelu|Pętla:aż model uzna zadanie za wykonane" />
+
+<Explain>
+  <Term word="Narzędzie (tool)">Funkcja, którą program udostępnia modelowi: odczyt pliku, wyszukiwarka, zapytanie do API. Model nie wykonuje jej sam, tylko prosi program o wykonanie.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Czym agent różni się od czatu, od strony technicznej. Model AI sam w sobie umie tylko pisać tekst. Agentem staje się wtedy, gdy program wokół niego udostępni mu narzędzia.
+
+**Co widać, bloczek po bloczku:** Polecenie od człowieka, np. „dodaj widżet z kursem euro”. Model planuje i wybiera narzędzie, np. „odczytaj plik index.html”. Program wykonuje narzędzie: czyta plik, zapisuje plik albo wysyła zapytanie do API NBP. Wynik wraca do modelu. Pętla trwa, dopóki model nie uzna zadania za wykonane. To ta sama pętla, którą studenci widzieli na ćwiczeniach 3, tylko od środka.
+
+**Pojęcia:** Narzędzie, po angielsku tool, to funkcja udostępniona modelowi przez program. Model nie ma rąk: tylko pisze „chcę użyć narzędzia X z takimi parametrami”, a program to wykonuje i odsyła wynik. Uprawnienie to zgoda na użycie narzędzia. Stąd pytania agenta o zgodę przed zapisem pliku albo uruchomieniem polecenia.
+
+**Dlaczego to ważne:** wszystko, co agent może zrobić, wynika z listy narzędzi i uprawnień. Agent z narzędziem „wysyłaj e-maile” może wysłać e-mail do klienta. Dlatego zgody czyta się, zanim kliknie się „tak”.
+
+</Notes>
+
+---
+
+<Head kicker="AI przez API">MCP: jedno złącze do wielu narzędzi</Head>
+
+<Agenda>
+  <AgendaItem title="Co to jest" note="Wspólny standard, przez który agent łączy się z narzędziami i danymi" />
+  <AgendaItem title="Skąd" note="Zaproponował go Anthropic w 2024 roku. Od grudnia 2025 w fundacji przy Linux Foundation" />
+  <AgendaItem title="Kto używa" note="ChatGPT, Gemini, Copilot, Cursor, VS Code, Claude" />
+  <AgendaItem title="Przykład" note="Agent czyta Arkusz Google, raport z Analytics albo zgłoszenia z CRM" />
+  <AgendaItem title="Ryzyko" note="Każde podłączone narzędzie to nowe uprawnienia. Podłączamy tylko zaufane" />
+</Agenda>
+
+<Explain>
+  <Term word="MCP (Model Context Protocol)">Otwarty standard łączenia agentów AI z narzędziami i źródłami danych. Działa jak wspólne złącze: jedno połączenie pasuje do wielu agentów.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Ostatni element układanki. Skoro agent działa dzięki narzędziom, ktoś musi je podłączyć. Kiedyś każdy agent miał własny sposób. Dziś jest wspólny standard: MCP.
+
+**Co widać, punkt po punkcie:** Co to jest: wspólny standard, przez który agent łączy się z narzędziami i danymi. Skąd: zaproponowała go firma Anthropic w listopadzie 2024 roku. W grudniu 2025 przekazała go fundacji Agentic AI Foundation, działającej przy Linux Foundation, współzałożonej z OpenAI i firmą Block. Kto używa: ChatGPT, Gemini, Microsoft Copilot, Cursor, VS Code i Claude. Przykład: agent podłączony przez MCP do Arkusza Google czyta zgłoszenia z formularza z ćwiczeń 4 i pisze z nich podsumowanie tygodnia. Ryzyko: każde podłączone narzędzie daje agentowi nowe uprawnienia, więc podłącza się tylko narzędzia z zaufanych źródeł.
+
+**Pojęcia:** MCP to Model Context Protocol, protokół kontekstu modelu. „Kontekst” to dane, które model dostaje do pracy. Serwer MCP to mały program, który udostępnia agentowi narzędzia jednej usługi, np. kalendarza albo sklepu. Linux Foundation to organizacja non-profit, która opiekuje się otwartymi projektami, m.in. systemem Linux.
+
+**Porównanie:** MCP to jak złącze USB-C. Zamiast osobnej ładowarki do każdego urządzenia, jedno złącze pasuje do wszystkiego.
+
+**Związek z marketingiem:** platformy z części trzeciej (Zapier, Make, n8n) udostępniają już swoje automatyzacje jako narzędzia dla agentów. Granica między „automatyzacją” a „agentem” się zaciera.
+
+**Źródło:** Anthropic, „Donating the Model Context Protocol and establishing the Agentic AI Foundation”, 9 grudnia 2025.
+
+</Notes>
+
+---
+
+<Head kicker="Pytania kontrolne">Sprawdźcie się przed testem</Head>
+
+<Agenda>
+  <AgendaItem title="Do czego służy DNS?" />
+  <AgendaItem title="Co oznaczają kody 200, 404 i 500?" />
+  <AgendaItem title="Czym różni się GET od POST?" />
+  <AgendaItem title="Co to jest API i endpoint?" />
+  <AgendaItem title="Dlaczego klucza API nie umieszcza się w kodzie strony?" />
+  <AgendaItem title="Czym webhook różni się od odpytywania?" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć pytań kontrolnych. Odpowiedzi z sali, 3 minuty. Z tych pytań powstanie część testu.
+
+**Odpowiedzi:** Pierwsze: DNS zamienia nazwę domeny na adres IP serwera. Drugie: 200 to wszystko w porządku, 404 to brak pliku pod tym adresem, 500 to błąd serwera. Trzecie: GET pobiera dane i ma parametry w adresie, POST wysyła dane w treści zapytania, np. z formularza. Czwarte: API to umówiony sposób, w jaki program prosi inny program o dane albo czynność. Endpoint to adres jednej rzeczy w API. Piąte: bo kod strony może przeczytać każdy przez „Zbadaj”, a klucz działa jak hasło, które pozwala korzystać z API na cudzy rachunek. Szóste: przy odpytywaniu program co jakiś czas pyta o zmiany, a przy webhooku źródło samo wysyła dane w chwili zdarzenia.
+
+**Czas:** około 85. minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Droga zapytania" note="Adres, DNS, HTTP, odpowiedź z kodem. HTTPS szyfruje" />
+  <AgendaItem title="GET i POST" note="Pobieranie z parametrami w adresie, wysyłanie w treści" />
+  <AgendaItem title="API" note="Endpoint, metoda, parametry, odpowiedź, klucz, dokumentacja" />
+  <AgendaItem title="Webhook i iPaaS" note="Dane w chwili zdarzenia. Zapier, Make, n8n albo kod" />
+  <AgendaItem title="AI przez API" note="Płacimy za tokeny. Agent to model z narzędziami, MCP je łączy" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie w pięciu hasłach.
+
+**Co powtarzasz:** Droga zapytania to adres, DNS, zapytanie HTTP i odpowiedź z kodem, a HTTPS szyfruje całą rozmowę. GET pobiera dane z parametrami w adresie, POST wysyła dane w treści zapytania. API składa się z endpointów, metod, parametrów, odpowiedzi, kluczy i dokumentacji. Webhook wysyła dane w chwili zdarzenia, a platformy Zapier, Make i n8n łączą aplikacje bez kodu. Modele AI firmy kupują przez API i płacą za tokeny, agent to model z narzędziami, a MCP to wspólny standard ich podłączania.
+
+**Zdanie na pożegnanie:** każdy przycisk „połącz z…” w narzędziu marketingowym to API, a każda automatyzacja to łańcuch zapytań HTTP.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Następny wykład"
+  title="HTML, który rozumie człowiek, Google i czytnik ekranu"
+  lead="Ta sama strona ma trzech odbiorców. Dwóch z nich w ogóle nie widzi jej wyglądu."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zapowiedź wykładu 3, na następnym zjeździe. Ten sam plik HTML czytają: człowiek, który ogląda stronę, wyszukiwarka, która analizuje kod, i czytnik ekranu, który czyta stronę na głos osobie niewidomej. Coraz częściej czyta go też model AI. Będzie o semantyce, dostępności i o różnicy między HTML a XHTML.
+
+**Pojęcia:** Czytnik ekranu to program czytający zawartość ekranu na głos. Semantyka to znaczenie znaczników.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Gdzie mieszka strona i quiz, gdy zostanie czas" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa na wypadek, gdyby wykład skończył się przed czasem. Około 15 minut: trzy slajdy o tym, co trzeba mieć, żeby strona była w internecie, i quiz z kodów odpowiedzi.
+
+**Skąd te slajdy:** z dawnego wykładu „Jak działa WWW”. Temat wróci praktycznie na ćwiczeniach 7, przy publikacji projektów.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie mieszka strona">Domena to adres, hosting to mieszkanie</Head>
+
+<TwoCol>
+<Col label="Domena">
+
+- Nazwa, którą wpisują ludzie
+- Wynajmowana na rok, z odnowieniem
+- Końcówki: .pl, .com, .eu i setki innych
+- Można ją przenieść do innej firmy
+
+</Col>
+<Col label="Hosting" panel>
+
+- Miejsce na serwerze, gdzie leżą pliki strony
+- Też abonament, zwykle roczny
+- Serwer jest włączony całą dobę
+- Często w pakiecie ze skrzynkami e-mail
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Domena">Wynajmowana nazwa. DNS łączy ją z adresem IP serwera.</Term>
+  <Term word="Hosting">Usługa wynajmu miejsca na serwerze podłączonym do internetu.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Żeby strona była w internecie, potrzeba dwóch rzeczy: nazwy i miejsca. To dwie osobne usługi.
+
+**Co widać:** Po lewej domena: nazwa, którą wpisują ludzie. Wynajmuje się ją na rok i co roku odnawia. Ma końcówkę, np. .pl, .com, .eu. Można ją przenieść do innej firmy. Po prawej hosting: miejsce na serwerze, gdzie leżą pliki strony. Też abonament, zwykle roczny. Serwer jest włączony całą dobę. Często w pakiecie są skrzynki e-mail we własnej domenie.
+
+**Pojęcia:** Domena to wynajmowana nazwa serwisu. Hosting to usługa wynajmu miejsca na serwerze podłączonym do internetu. Od angielskiego host, czyli gospodarz. Rejestrator to firma, w której kupuje się domenę.
+
+**Porównanie ze slajdu:** domena to adres na kopercie, hosting to mieszkanie. Można się przeprowadzić (zmienić hosting) i zachować adres (domenę). Łączy je DNS: w ustawieniach domeny wpisuje się, na który serwer ma wskazywać.
+
+**Rada z praktyki dla przyszłych marketerów:** domena powinna być zarejestrowana na firmę albo osobę, do której należy marka, a nie na agencję czy informatyka. Spory o to, kto „ma” domenę, zdarzają się bardzo często. Domena nieodnowiona na czas wraca na rynek i może ją kupić ktokolwiek.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie mieszka strona">Strona statyczna i dynamiczna</Head>
+
+<TwoCol>
+<Col label="Statyczna">
+
+- Gotowe pliki leżą na serwerze
+- Każdy dostaje to samo
+- Szybka, tania, trudna do zhakowania
+- Wizytówka, portfolio, **Wasz projekt**
+
+</Col>
+<Col label="Dynamiczna" panel>
+
+- Program na serwerze składa stronę w chwili żądania
+- Każdy może dostać coś innego
+- Koszyk, konto, wyniki wyszukiwania
+- Sklepy, portale, serwisy społecznościowe
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Strony dzielą się na dwa rodzaje według tego, skąd bierze się plik HTML, który serwer wysyła.
+
+**Co widać:** Po lewej strona statyczna: gotowe pliki leżą na serwerze i każdy odwiedzający dostaje dokładnie to samo. Jest szybka, tania i trudna do zhakowania, bo nie ma w niej programu, do którego można się włamać. Tak działa wizytówka, portfolio i projekt zaliczeniowy studentów. Po prawej strona dynamiczna: program na serwerze składa stronę w chwili żądania, więc każdy może dostać coś innego. Koszyk, konto użytkownika, wyniki wyszukiwania. Tak działają sklepy, portale i serwisy społecznościowe.
+
+**Kluczowe zdanie:** w obu przypadkach do przeglądarki dociera to samo, czyli HTML i CSS. Różnica jest tylko w tym, czy pochodzą z gotowego pliku, czy z programu, który je właśnie wygenerował.
+
+**Przykład:** sklep nie ma osobnego pliku HTML dla każdego z dziesięciu tysięcy produktów. Ma jeden szablon i bazę danych, a program wypełnia szablon danymi konkretnego produktu.
+
+**Pojęcia:** Szablon to wzór strony z pustymi miejscami na dane. Baza danych to uporządkowany zbiór informacji na serwerze, np. lista produktów z cenami.
+
+**Wniosek:** HTML i CSS są potrzebne wszędzie, niezależnie od tego, czy strona stoi na WordPressie, w sklepie internetowym, czy jest pisana ręcznie.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie mieszka strona">Frontend i backend</Head>
+
+<NodeFlow nodes="Przeglądarka:frontend — HTML, CSS, JavaScript|Serwer:backend — program, np. w PHP lub Pythonie|Baza danych:produkty, konta, zamówienia" />
+
+<Explain>
+  <Term word="Frontend">Wszystko, co działa w przeglądarce i co widzi użytkownik. Ten przedmiot to podstawy frontendu.</Term>
+  <Term word="Backend">Programy i bazy danych po stronie serwera. Użytkownik ich nie widzi, widzi tylko wynik.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Dwa słowa, które studenci będą słyszeć w każdej rozmowie z programistami i w ogłoszeniach o pracę: frontend i backend.
+
+**Co widać:** Trzy bloczki. Przeglądarka to frontend: HTML, CSS i JavaScript. Serwer to backend: program napisany np. w języku PHP albo Python. Baza danych: produkty, konta, zamówienia.
+
+**Pojęcia:** Frontend, dosłownie „przód”, to wszystko, co działa w przeglądarce i co widzi użytkownik. Backend, dosłownie „zaplecze”, to programy i bazy danych na serwerze. Użytkownik ich nie widzi, widzi tylko wynik. PHP i Python to języki programowania używane po stronie serwera. Full stack to osoba, która zajmuje się jednym i drugim.
+
+**Powiąż z kartą przedmiotu:** książka z literatury (Nixon, „PHP, MySQL i JavaScript”) opisuje całość. PHP i MySQL (popularna baza danych) to backend. HTML, CSS i JavaScript to frontend. Na tym przedmiocie zajmujemy się dwiema pierwszymi warstwami frontendu.
+
+**Po co to marketerowi:** osoba od marketingu styka się głównie z frontendem. Treści, wygląd, kody analityczne wklejane w stronę.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zapas · quiz">Zgadnijcie kod odpowiedzi</Head>
+
+<Agenda>
+  <AgendaItem title="Literówka w adresie podstrony" />
+  <AgendaItem title="Strona wczytała się poprawnie" />
+  <AgendaItem title="Sklep zmienił adres kategorii, stary link nadal działa" />
+  <AgendaItem title="W dniu premiery biletów serwis pokazuje komunikat o awarii" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Quiz: czytasz sytuację, sala odpowiada chórem, jaki kod odeśle serwer.
+
+**Odpowiedzi:** Literówka w adresie podstrony: 404, bo pod takim adresem nie ma pliku. Strona wczytała się poprawnie: 200. Sklep zmienił adres kategorii, a stary link nadal działa: 301, czyli przekierowanie ze starego adresu na nowy. W dniu premiery biletów serwis pokazuje komunikat o awarii: 500 albo inny kod z piątką na początku, bo serwer nie wytrzymał liczby odwiedzających.
+
+**Dopytaj przy trzecim:** co by się stało bez przekierowania? Stary link prowadziłby do błędu 404, a sklep traciłby klientów i pozycję w wyszukiwarce.
+
+**Czas:** 5 minut.
+
+</Notes>
