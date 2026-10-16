@@ -1,4 +1,6 @@
-# Ćwiczenia 5: rozwiązania
+# Ćwiczenia 6 (dawne ćwiczenia 5, flexbox): rozwiązania
+
+Rozgrzewka w nowej wersji: 1. `padding`. 2. `margin: 0 auto`. Część o telefonie: rozwiązania w [cw-6-dawne.md](cw-6-dawne.md), sekcja „Telefon”. Hero i grid są w „Zapasie”.
 
 ## Rozgrzewka
 

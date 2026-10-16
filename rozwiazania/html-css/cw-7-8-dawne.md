@@ -1,4 +1,6 @@
-# Ćwiczenia 7 i 8: notatki prowadzącego
+# Dawne ćwiczenia 7 i 8, wykład 4: notatki prowadzącego
+
+Dawne ćwiczenia 7 (agent) są teraz w ćwiczeniach 3, publikacja i pokaz w ćwiczeniach 7 i 8. Rubryka oceny i polecenia do pokazów nadal obowiązują.
 
 ## Ćwiczenia 7
 

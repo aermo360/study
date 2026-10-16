@@ -1,4 +1,7 @@
-# Ćwiczenia 4: rozwiązania
+# Ćwiczenia 5 (dawne ćwiczenia 4): rozwiązania
+
+Rozgrzewka w nowej wersji: 1. Dane w formacie JSON. 2. Atrybutu `name`. 3. Linki wewnątrz `nav`. Wojna selektorów: 1 czerwony, 2 zielony, 3 biały, 4 czerwony (atrybut style).
+Karta ma teraz 15 minut, a zabawa „Odwzoruj obrazek” jest cała w „Zapasie”. Poniżej rozgrzewka z dawnej wersji.
 
 ## Rozgrzewka
 

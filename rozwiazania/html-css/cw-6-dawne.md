@@ -1,4 +1,6 @@
-# Ćwiczenia 6: rozwiązania
+# Dawne ćwiczenia 6 (telefon i formularz): rozwiązania
+
+Część „Telefon” należy teraz do ćwiczeń 6, formularz do ćwiczeń 4 (z wysyłką przez Make).
 
 ## Rozgrzewka
 

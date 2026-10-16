@@ -1,10 +1,10 @@
-# Test z wykładów: pula 30 pytań z kluczem
+# Test z wykładów: pula 38 pytań z kluczem
 
 Pytania zamknięte, cztery odpowiedzi, jedna poprawna. Na test wybierz 15–20 (np. po 5–7 z każdej części).
 Poprawna odpowiedź jest pogrubiona. Przed drukiem przetasuj kolejność odpowiedzi, bo w tym pliku wzór bywa czytelny.
 Plik jest tylko w repozytorium: katalog `rozwiazania/` nie trafia do obrazu Dockera ani na serwer.
 
-## Część 1: jak działa WWW (wykład 1, ćwiczenia 1)
+## Część 1: jak działa WWW (wykład 2, ćwiczenia 1)
 
 1. Czym jest WWW w stosunku do internetu?
    - A. To inna nazwa internetu
@@ -66,7 +66,7 @@ Plik jest tylko w repozytorium: katalog `rozwiazania/` nie trafia do obrazu Dock
     - **C. `index.html`**
     - D. `main.html`
 
-## Część 2: HTML (wykład 2, ćwiczenia 1–2)
+## Część 2: HTML (wykład 3, ćwiczenia 1–2)
 
 11. Co to jest DOM?
     - **A. Drzewo elementów, które przeglądarka buduje z kodu HTML**
@@ -128,7 +128,7 @@ Plik jest tylko w repozytorium: katalog `rozwiazania/` nie trafia do obrazu Dock
     - **C. Sprawdza, czy kod HTML jest zgodny z regułami języka**
     - D. Projektuje wygląd strony
 
-## Część 3: CSS (wykład 3, ćwiczenia 3–6)
+## Część 3: CSS (wykład 1, ćwiczenia 3, 5 i 6)
 
 21. Jak podpina się zewnętrzny arkusz stylów?
     - **A. Znacznikiem `link` w `head`**
@@ -190,8 +190,59 @@ Plik jest tylko w repozytorium: katalog `rozwiazania/` nie trafia do obrazu Dock
     - C. Podpina arkusz stylów
     - **D. Każe telefonowi użyć prawdziwej szerokości ekranu**
 
+## Część 4: API, automatyzacje i AI (wykład 2, ćwiczenia 3–4)
+
+31. Czym jest API?
+    - A. Językiem do opisu wyglądu strony
+    - **B. Umówionym sposobem, w jaki jeden program prosi inny program o dane albo czynność**
+    - C. Rodzajem przeglądarki
+    - D. Plikiem z obrazkami strony
+
+32. W jakim formacie API NBP odsyła kurs waluty po dopisaniu `?format=json`?
+    - A. HTML
+    - B. CSS
+    - **C. JSON**
+    - D. JPG
+
+33. Czym różni się metoda GET od POST?
+    - **A. GET pobiera dane z parametrami w adresie, POST wysyła dane w treści zapytania**
+    - B. GET jest szyfrowany, POST nie
+    - C. POST działa tylko w Make
+    - D. Niczym, to dwie nazwy tego samego
+
+34. Dlaczego klucza API nie wpisuje się w kod strony?
+    - A. Bo spowalnia stronę
+    - B. Bo przeglądarka go nie rozumie
+    - C. Bo walidator zgłosi błąd
+    - **D. Bo każdy może go odczytać przez „Zbadaj”, a klucz działa jak hasło**
+
+35. Pole formularza widać na stronie, ale jego wartość nie dociera do automatyzacji. Czego najpewniej brakuje?
+    - A. Atrybutu `id`
+    - **B. Atrybutu `name`**
+    - C. Znacznika `label`
+    - D. Atrybutu `placeholder`
+
+36. Czym jest webhook?
+    - A. Rodzajem linku do obrazka
+    - B. Programem do pisania kodu
+    - **C. Adresem, pod który program wysyła dane w chwili zdarzenia**
+    - D. Ustawieniem prywatności w przeglądarce
+
+37. Co oznacza kod odpowiedzi 401?
+    - A. Wszystko w porządku
+    - **B. Serwer nie wie, kim jest pytający: brak klucza albo zły klucz**
+    - C. Strona została przeniesiona
+    - D. Serwer ma awarię
+
+38. Czym agent kodujący różni się od czatu AI?
+    - A. Agent nie popełnia błędów
+    - B. Agent działa bez internetu
+    - **C. Agent sam tworzy i zmienia pliki w projekcie i sprawdza wynik**
+    - D. Niczym, to dwie nazwy tego samego
+
 ## Klucz
 
 1 B · 2 B · 3 C · 4 D · 5 B · 6 B · 7 A · 8 B · 9 C · 10 C
 11 A · 12 B · 13 C · 14 D · 15 A · 16 B · 17 C · 18 B · 19 D · 20 C
 21 A · 22 B · 23 C · 24 B · 25 C · 26 A · 27 B · 28 C · 29 B · 30 D
+31 B · 32 C · 33 A · 34 D · 35 B · 36 C · 37 B · 38 C
