@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
+import { compareDecks } from "./deck-library";
 
 const DECKS_DIR = path.join(process.cwd(), "content", "decks");
 const SLUG_RE = /^[a-z0-9-]+$/;
@@ -16,6 +17,8 @@ export type DeckMeta = {
   status?: string;
   /** Folder w bibliotece prezentacji (panel grupuje prezentacje o tym samym folderze). */
   folder?: string;
+  /** Miejsce w folderze (frontmatter `order`), np. kolejność zajęć w semestrze. */
+  order?: number;
 };
 
 /** Pozycja na liście prezentacji: metadane plus liczba slajdów i slajdów z notatkami prelegenta. */
@@ -52,18 +55,18 @@ export async function listDecks(): Promise<DeckListItem[]> {
   );
   return decks
     .filter((d): d is Deck => d !== null)
-    .map(({ slug, title, course, description, status, folder, slides }) => ({
+    .map(({ slug, title, course, description, status, folder, order, slides }) => ({
       slug,
       title,
       course,
       description,
       status,
       folder,
+      order,
       slideCount: slides.length,
       notesCount: slides.filter((slide) => slide.includes("<Notes>")).length,
     }))
-    // numeric: „Prezentacja 10” po „Prezentacja 2”, „Ćw. 10” po „Ćw. 9”.
-    .sort((a, b) => a.title.localeCompare(b.title, "pl", { numeric: true }));
+    .sort(compareDecks);
 }
 
 export async function getDeck(slug: string): Promise<Deck | null> {
@@ -83,6 +86,7 @@ export async function getDeck(slug: string): Promise<Deck | null> {
     status: typeof data.status === "string" ? data.status : undefined,
     footer: typeof data.footer === "string" ? data.footer : undefined,
     folder: typeof data.folder === "string" && data.folder.trim() ? data.folder.trim() : undefined,
+    order: typeof data.order === "number" && Number.isFinite(data.order) ? data.order : undefined,
     slides: splitSlides(content),
   };
 }

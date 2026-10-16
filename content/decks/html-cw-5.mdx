@@ -1,29 +1,30 @@
 ---
-title: "HTML i CSS · Ćw. 5 · Układ strony na flexboksie"
+title: "HTML i CSS · Ćw. 5 · Pudełka i karty"
 footer: "Podstawy HTML i CSS · ćwiczenia 5"
 course: Podstawy HTML i CSS
 folder: Podstawy HTML i CSS
-description: "Ćwiczenia 5 — flexbox: kontener i elementy, oś główna, justify-content, align-items, gap, nawigacja, rząd kart, sekcja hero, grid w pigułce."
+description: "Ćwiczenia 5 — box model (margin, padding, border), box-sizing, specyficzność selektorów, ramki, zaokrąglenia, cienie, :hover, kontener strony."
+order: 7
 ---
 
 <TitleSlide
   title="Podstawy HTML i CSS"
   badge="Ćwiczenia 5"
-  subtitle="Układ strony na flexboksie"
+  subtitle="Box model: pudełka, odstępy, karty"
   meta="Arkadiusz Morawski"
 />
 
 <Notes>
 
-**O czym mówisz:** Piąte ćwiczenia. Dotąd wszystko na stronach studentów stało jedno pod drugim. Dziś strona dostaje układ: menu w jednym rzędzie, karty obok siebie, hasło na środku ekranu. Służy do tego flexbox.
+**O czym mówisz:** Czwarte ćwiczenia. Po dzisiejszych zajęciach strony studentów przestają wyglądać jak dokument tekstowy. Nauczymy się ustawiać odstępy, ramki, zaokrąglone rogi i cienie, a z tych elementów zbudujemy kartę produktu i przycisk.
 
-**Pojęcia:** Układ, po angielsku layout, to rozmieszczenie elementów na stronie: co stoi obok czego, co pod czym. Flexbox, pełna nazwa Flexible Box Layout, czyli układ elastycznych pudełek, to sposób rozmieszczania elementów w CSS w jednym rzędzie albo w jednej kolumnie. Grid to drugi sposób, oparty na siatce wierszy i kolumn.
+**Pojęcia:** Box model, po polsku model pudełkowy, to zasada, według której przeglądarka traktuje każdy element strony jak prostokątne pudełko z czterema warstwami: treścią, odstępem wewnętrznym, ramką i odstępem zewnętrznym. Karta to ramka z obrazem, tytułem, opisem i przyciskiem. Jest na prawie każdej stronie: w sklepach, portalach, aplikacjach.
 
-**Czas:** 90 minut. Start 5 · flexbox od zera 30 · trzy wzorce 40 · grid w pigułce 10 · zamknięcie 5. Zadania z zegarem zajmują 50 minut. „Zapas”: trzy zadania, razem 40 minut.
+**Czas:** 90 minut. Start 5 · pudełka 20 · karta 30 · przycisk i kontener 25 · zamknięcie 10. Zadania z zegarem zajmują 55 minut, w tym 5 minut zabawy na koniec. „Zapas”: dwa kolejne poziomy zabawy „Odwzoruj obrazek” i jedno zadanie, razem 30 minut.
 
-**Przed zajęciami sprawdź:** czy w pracowni otwiera się flexboxfroggy.com. Gra ma polską wersję językową, a wybór języka jest na dole strony.
+**Najważniejszy slajd:** suwaki box modelu. Poświęć mu pełne pięć minut.
 
-**Rozwiązania zadań:** rozwiazania/html-css/cw-5.md.
+Rozwiązania zabawy „Odwzoruj obrazek” są w repozytorium: rozwiazania/html-css/cele/.
 
 </Notes>
 
@@ -32,116 +33,118 @@ description: "Ćwiczenia 5 — flexbox: kontener i elementy, oś główna, justi
 <Head kicker="Agenda">Plan zajęć</Head>
 
 <Agenda>
-  <AgendaItem title="Flexbox od zera" note="Kontener, elementy i dwie osie" />
-  <AgendaItem title="Trzy wzorce" note="Nawigacja, rząd kart, sekcja powitalna" />
-  <AgendaItem title="Grid w pigułce" note="Gdy potrzeba wierszy i kolumn naraz" />
+  <AgendaItem title="Pudełka" note="Margin, border, padding i szerokość" />
+  <AgendaItem title="Karta" note="Ramka, zaokrąglenie, cień, tło" />
+  <AgendaItem title="Przycisk i kontener" note="Reakcja na mysz i treść na środku strony" />
+  <AgendaItem title="Zabawa" note="Odwzoruj obrazek samym CSS" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Trzy części. Cel na dziś: układ strony głównej projektu. Po tych zajęciach strona wygląda jak strona, a nie jak dokument.
+**O czym mówisz:** Cztery części zajęć. Cel: karta produktu z obrazem, tekstem i przyciskiem, wstawiona do własnego projektu.
 
-**Co znaczą punkty:** Flexbox od zera: kontener to pudełko, które rozmieszcza swoją zawartość. Elementy to to, co w nim leży. Dwie osie to dwa kierunki, w których można elementy ustawiać i wyrównywać: wzdłuż rzędu i w poprzek. Trzy wzorce: trzy gotowe układy, z których składa się większość stron. Nawigacja, czyli pasek z nazwą strony i menu. Rząd kart. Sekcja powitalna, czyli duży blok na górze strony z hasłem. Grid w pigułce: krótka informacja o drugim sposobie układania, gdy potrzeba jednocześnie wierszy i kolumn.
+**Co znaczą punkty:** Pudełka: cztery angielskie słowa, które dziś padną dziesiątki razy. Padding to odstęp w środku pudełka, między treścią a ramką. Border to ramka. Margin to odstęp na zewnątrz, między pudełkiem a sąsiadami. Width to szerokość. Karta: ramka, zaokrąglenie rogów, cień i tło. Przycisk i kontener: przycisk, który zmienia kolor po najechaniu myszą, oraz kontener, czyli pudełko, które trzyma treść na środku strony i nie pozwala jej rozlać się na cały monitor. Zabawa: dostajecie obrazek i macie go odtworzyć samym CSS.
 
 </Notes>
 
 ---
 
-<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie o pudełkach</Head>
+<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie z CSS</Head>
 
 <Quiz
-  question="Która właściwość robi odstęp między treścią a ramką pudełka?"
-  answers="`margin`|`padding`|`border`|`outline`"
+  question="Jak w arkuszu zapisujemy regułę dla klasy `cena`?"
+  answers="`#cena`|`.cena`|`cena`|`<cena>`"
   correct="2"
-  why="`padding` jest w środku pudełka, między treścią a ramką. `margin` jest na zewnątrz i odsuwa pudełko od sąsiadów."
+  why="Klasa ma kropkę, id ma krzyżyk, sam znacznik nie ma niczego. W HTML piszemy `class=&quot;cena&quot;` bez kropki."
 />
 
 <Notes>
 
-**O czym mówisz:** Pierwsze pytanie rozgrzewki. Poprawna odpowiedź to druga: `padding`.
+**O czym mówisz:** Pierwsze pytanie rozgrzewki. Poprawna odpowiedź to druga: `.cena`, z kropką.
 
-**Wyjaśnienie:** padding to odstęp w środku pudełka, między treścią a ramką. `margin` jest na zewnątrz i odsuwa pudełko od sąsiadów. `border` to sama ramka. `outline` to obrys rysowany dookoła elementu, który nie zajmuje miejsca.
+**Wyjaśnienie:** w arkuszu klasę zapisuje się z kropką na początku. id zapisuje się z krzyżykiem. Sam znacznik nie ma żadnego znaku.
 
-**Jeśli sala się waha:** przypomnij obraz na ścianie. Padding to kartonowa wkładka między obrazem a ramą. Margin to odstęp od innych obrazów.
+**Dlaczego pozostałe są złe:** `#cena` to id, czyli jeden konkretny element. `cena` bez niczego oznaczałoby znacznik o nazwie cena, którego nie ma. Nawiasy ostre pisze się tylko w HTML, nigdy w CSS.
 
-</Notes>
-
----
-
-<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie o pudełkach</Head>
-
-<Quiz
-  question="Pudełko ma `width: 200px`, `padding: 20px` i `box-sizing: border-box`. Jaką ma szerokość?"
-  answers="160px|200px|220px|240px"
-  correct="2"
-  why="Przy `border-box` szerokość oznacza całe pudełko. Padding mieści się w środku, a na treść zostaje 160px."
-/>
-
-<Notes>
-
-**O czym mówisz:** Drugie pytanie. Poprawna odpowiedź to druga: 200px.
-
-**Wyjaśnienie:** przy `box-sizing: border-box` szerokość oznacza całe pudełko. Padding mieści się w środku, a na treść zostaje 160 pikseli, czyli 200 minus 20 z lewej i 20 z prawej.
-
-**Dla porównania:** bez border-box odpowiedź brzmiałaby 240, bo padding byłby doliczony do szerokości. Dlatego reguła z gwiazdką i border-box stoi na górze każdego arkusza.
+**Przypomnij:** w HTML piszemy class="cena" bez kropki. Kropka jest tylko w arkuszu.
 
 </Notes>
 
 ---
 
-<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie o pudełkach</Head>
+<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie z CSS</Head>
 
 <Quiz
-  question="Co wyśrodkuje w poziomie pudełko o ustalonej szerokości?"
-  answers="`text-align: middle`|`padding: auto`|`margin: 0 auto`|`align: center`"
+  question="Która właściwość zmienia kolor tekstu?"
+  answers="`font-color`|`text-color`|`color`|`background`"
   correct="3"
-  why="`auto` po bokach dzieli wolne miejsce po równo. Tak działa kontener strony. Pozostałe trzy zapisy nie istnieją."
+  why="Kolor tekstu to po prostu `color`. Właściwości `font-color` i `text-color` nie istnieją, a przeglądarka po cichu je pominie."
 />
 
 <Notes>
 
-**O czym mówisz:** Trzecie pytanie. Poprawna odpowiedź to trzecia: `margin: 0 auto`.
+**O czym mówisz:** Drugie pytanie. Poprawna odpowiedź to trzecia: `color`.
 
-**Wyjaśnienie:** wartość auto po bokach dzieli wolne miejsce po równo na lewo i prawo, czyli wyśrodkowuje pudełko. Tak działa kontener strony z ćwiczeń 4.
+**Wyjaśnienie:** kolor tekstu to po prostu color. Właściwości `font-color` i `text-color` nie istnieją, choć brzmią logicznie. `background` to tło, nie tekst.
 
-**Dlaczego pozostałe są złe:** te trzy zapisy po prostu nie istnieją w CSS. text-align przyjmuje wartość center, nie middle, i środkuje tekst w pudełku, a nie samo pudełko. padding nie przyjmuje wartości auto. Właściwości o nazwie align nie ma.
-
-**Przejście:** dziś poznamy drugi sposób środkowania, który działa także w pionie.
+**Dobry moment na przypomnienie:** CSS nie zgłasza błędów. Nieznaną właściwość przeglądarka po cichu pomija. Widać ją dopiero w narzędziach deweloperskich, w zakładce Styles: jest przekreślona i ma żółty trójkąt ostrzeżenia.
 
 </Notes>
 
 ---
 
-<Section number="01" title="Flexbox od zera" note="Jedna linijka zmienia kolumnę w rząd" />
+<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie z CSS</Head>
+
+<Quiz
+  question="Co wybiera selektor `nav a`?"
+  answers="Element `nav` i wszystkie linki|Linki wewnątrz `nav`|Element `nav`, który jest linkiem|Nic, to błąd składni"
+  correct="2"
+  why="Spacja znaczy „w środku”. Element `nav` oraz linki to byłby zapis z przecinkiem: `nav, a`."
+/>
 
 <Notes>
 
-**O czym mówisz:** Pierwsza część. Flexbox włącza się jedną linijką, ale trzeba zrozumieć dwie rzeczy: na którym elemencie się ją pisze i co to są osie.
+**O czym mówisz:** Trzecie pytanie. Poprawna odpowiedź to druga: linki wewnątrz nav.
 
-**Co będzie w tej części:** problem (wszystko stoi w kolumnie), rozwiązanie w jednej linijce, podział ról między rodzicem a dziećmi, przełączniki do klikania i gra Flexbox Froggy.
+**Wyjaśnienie:** spacja w selektorze znaczy „w środku”. `nav a` to każdy link, który leży wewnątrz elementu nav.
 
-**Czas:** około 5. minuty. Ta część trwa 30 minut, w tym 15 minut gry.
+**Dlaczego pozostałe są złe:** „Element nav i wszystkie linki” to byłby zapis z przecinkiem, czyli `nav, a`. Znacznik nie może być jednocześnie nav i a. A zapis jest poprawny, więc to nie błąd składni.
+
+**Po co to pytanie:** ten rodzaj selektora przyda się dziś przy przycisku w karcie, a na następnych ćwiczeniach przy menu.
 
 </Notes>
 
 ---
 
-<Head kicker="Flexbox od zera">Problem: bloki stoją jeden pod drugim</Head>
+<Section number="01" title="Pudełka" note="Każdy element na stronie jest prostokątem" />
 
-<CodeDemo id="bez-flex" title="Zwykły układ">
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Żeby ustawiać odstępy i rozmiary, trzeba najpierw zobaczyć stronę tak, jak widzi ją przeglądarka: jako zbiór prostokątów ułożonych jeden na drugim i jeden w drugim.
+
+**Co będzie w tej części:** dowód, że każdy element jest prostokątem, cztery warstwy pudełka na suwakach, pułapka związana z szerokością i zadanie: pudełko o podanych wymiarach.
+
+**Czas:** około 5. minuty. Ta część trwa 20 minut, w tym 10 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Pudełka">Wszystko jest pudełkiem</Head>
+
+<CodeDemo id="obrys" title="Obrys każdego elementu">
 
 ```html
-<div class="karty">
-  <div>Kawa</div>
-  <div>Sernik</div>
-  <div>Rogalik</div>
-</div>
+<h1>Kawiarnia BREW</h1>
+<p>Kawa z <strong>lokalnej</strong> palarni.</p>
+<ul>
+  <li>Espresso</li>
+</ul>
 ```
 
 ```css
-.karty div {
-  padding: 16px;
-  border: 2px solid teal;
+* {
+  outline: 2px solid tomato;
 }
 ```
 
@@ -149,252 +152,109 @@ description: "Ćwiczenia 5 — flexbox: kontener i elementy, oś główna, justi
 
 <Notes>
 
-**O czym mówisz:** Punkt wyjścia. Tak przeglądarka układa pudełka sama z siebie: każde od nowej linii, na całą szerokość.
+**O czym mówisz:** Każdy element strony, nawet jedno pogrubione słowo, jest dla przeglądarki prostokątem. Zwykle tych prostokątów nie widać. Jedna reguła CSS je odsłania.
 
-**Co widać:** W HTML pudełko div z klasą karty, a w nim trzy mniejsze div: Kawa, Sernik, Rogalik. W CSS każde małe pudełko dostaje padding 16 pikseli i ramkę. Selektor `.karty div` znaczy „każdy div w środku elementu z klasą karty”. W wyniku trzy ramki stoją jedna pod drugą, każda rozciągnięta na całą szerokość.
+**Co widać:** W HTML nagłówek, akapit z pogrubionym słowem i lista z jednym punktem. W CSS jedna reguła: gwiazdka jako selektor i `outline: 2px solid tomato`, czyli obrys o grubości 2 pikseli, ciągły, w kolorze pomidorowym. W wyniku po prawej każdy element ma czerwoną obwódkę.
 
-**Dlaczego tak:** div jest elementem blokowym, a elementy blokowe zawsze zaczynają się od nowej linii. To dobre dla akapitów. Złe dla menu, kart i wszystkiego, co ma stać obok siebie.
+**Na co zwrócić uwagę w wyniku:** Nagłówek i akapit zajmują całą szerokość strony, choć tekst jest krótki. Słowo „lokalnej” w znaczniku strong zajmuje tylko tyle miejsca, ile mają jego litery. To różnica między elementem blokowym a liniowym, do której wrócimy za chwilę.
 
-**Trochę historii:** przez lata obchodzono to sztuczkami. Najpierw tabelami, potem właściwością float, która powstała do opływania zdjęć tekstem. Dziś służy do tego flexbox.
+**Pojęcia:** Gwiazdka to selektor uniwersalny: znaczy „każdy element”. outline to obrys rysowany dookoła elementu, który nie zajmuje miejsca i niczego nie przesuwa. solid znaczy „linia ciągła”.
+
+**Sztuczka na całe życie:** gdy układ strony robi coś dziwnego, dopisz tę regułę na chwilę. Od razu widać, które pudełko jest za duże albo stoi nie tam, gdzie powinno.
 
 </Notes>
 
 ---
 
-<Head kicker="Flexbox od zera">Rozwiązanie: display: flex na rodzicu</Head>
+<Head kicker="Pudełka">Cztery warstwy pudełka</Head>
 
-<CodeDemo id="flex" title="Flexbox">
-
-```html
-<div class="karty">
-  <div>Kawa</div>
-  <div>Sernik</div>
-  <div>Rogalik</div>
-</div>
-```
-
-```css
-.karty { display: flex; }
-.karty div {
-  padding: 16px;
-  border: 2px solid teal;
-}
-```
-
-</CodeDemo>
+<BoxModel margin="20" border="4" padding="20" />
 
 <Notes>
 
-**O czym mówisz:** Rozwiązanie. Ten sam kod co przed chwilą plus jedna linijka.
+**O czym mówisz:** Najważniejszy slajd zajęć. Każde pudełko ma cztery warstwy. Przesuwaj suwaki na oczach sali, po jednym, i nazywaj to, co się zmienia.
 
-**Co widać:** HTML jest bez zmian. W CSS doszła reguła `.karty { display: flex; }`. W wyniku trzy pudełka stoją w jednym rzędzie, a każde ma szerokość swojej treści.
+**Co widać:** Rysunek pudełka z trzema suwakami: margin, border i padding. Obok pojawia się kod CSS z aktualnymi wartościami. Jest też przełącznik sposobu liczenia szerokości.
 
-**Najważniejsza obserwacja:** nowa linijka nie jest na kartach, tylko na pudełku, w którym karty leżą. To rodzic dostaje display: flex, a dzieci same ustawiają się w rzędzie.
+**Cztery warstwy, od środka:** Treść: tekst albo obraz. Padding: odstęp wewnętrzny, między treścią a ramką. Ma kolor tła elementu. Border: ramka. Margin: odstęp zewnętrzny, między pudełkiem a sąsiadami. Jest zawsze przezroczysty.
 
-**Pojęcia:** display to właściwość, która decyduje, jak element się zachowuje i jak układa swoją zawartość. Wartość flex włącza flexbox.
+**Porównanie:** obraz na ścianie. Treść to sam obraz. Padding to passe-partout, czyli kartonowa wkładka między obrazem a ramą. Border to rama. Margin to odstęp od innych obrazów na ścianie.
 
-**Pułapki:** To najczęstsza pomyłka początkujących. Wpisują display: flex na elemencie, który ma się przesunąć, zamiast na pudełku, które go zawiera.
+**Pytania do sali po dwóch minutach:** Chcę odsunąć tekst od ramki, którego suwaka użyć? Padding. Chcę odsunąć całe pudełko od nagłówka nad nim? Margin.
 
-**Pokaz:** otwórz przykład w piaskownicy i usuń display: flex. Karty wracają jedna pod drugą. Dopisz z powrotem: stają w rzędzie.
+**Na koniec:** przełącz na border-box i zapytaj, co się zmieniło. Pudełko przestało rosnąć przy zwiększaniu paddingu, a kurczy się miejsce na treść. O tym jest następny slajd.
+
+**Technicznie:** suwaki działają też u studentów, którzy mają slajdy otwarte u siebie. Twoje kliknięcia nie zmieniają ich widoku, każdy bawi się sam.
 
 </Notes>
 
 ---
 
-<Head kicker="Flexbox od zera">Rodzic rządzi, dzieci się ustawiają</Head>
+<Head kicker="Pudełka">Ile naprawdę ma 200 pikseli</Head>
 
-<TwoCol>
-<Col label="Kontener (rodzic)">
+<CodeDemo id="box-sizing" title="box-sizing">
 
-- Dostaje `display: flex`
-- Decyduje o kierunku i odstępach
-- Rozmieszcza swoje dzieci
+```html
+<div class="a">content-box</div>
+<div class="b">border-box</div>
+```
 
-</Col>
-<Col label="Elementy (dzieci)" panel>
+```css
+div {
+  width: 200px;
+  padding: 20px;
+  border: 4px solid teal;
+}
+.b { box-sizing: border-box; }
+```
 
-- Ustawiają się wzdłuż osi
-- Tylko **bezpośrednie** dzieci, nie wnuki
-- Mogą się rozciągać i kurczyć
-
-</Col>
-</TwoCol>
+</CodeDemo>
 
 <Explain>
-  <Term word="Kontener flex">Element z display: flex. Układa swoje bezpośrednie dzieci w rzędzie albo w kolumnie.</Term>
-  <Term word="Oś główna">Kierunek, w którym ustawiają się elementy: domyślnie poziomo, od lewej do prawej.</Term>
+  <Term word="box-sizing">Decyduje, co oznacza width. Domyślnie: samą treść, a padding i ramka są doliczane. Z wartością border-box: całe pudełko razem z ramką.</Term>
 </Explain>
 
 <Notes>
 
-**O czym mówisz:** We flexboksie są dwie role. Rodzic decyduje, dzieci się ustawiają.
+**O czym mówisz:** Pułapka, w którą wpada każdy początkujący. Ustawiasz szerokość 200 pikseli, a pudełko ma 248. Dlaczego?
 
-**Co widać:** Po lewej rodzic, nazywany kontenerem. To on dostaje display: flex. Decyduje o kierunku i odstępach i rozmieszcza swoje dzieci. Po prawej dzieci, nazywane elementami. Ustawiają się wzdłuż osi. Dotyczy to tylko bezpośrednich dzieci, nie wnuków. Mogą się rozciągać i kurczyć.
+**Co widać:** Dwa pudełka div z tą samą regułą: szerokość 200 pikseli, padding 20 pikseli, ramka 4 piksele. Dolne ma dodatkowo `box-sizing: border-box`. W wyniku górne pudełko jest wyraźnie szersze od dolnego.
 
-**Pojęcia:** Kontener flex to element z display: flex. Oś główna to kierunek, w którym ustawiają się elementy: domyślnie poziomo, od lewej do prawej. Bezpośrednie dziecko to element leżący o jeden poziom niżej, a nie głębiej.
+**Rachunek:** Górne pudełko: 200 pikseli treści, plus 20 paddingu z lewej i 20 z prawej, plus 4 ramki z lewej i 4 z prawej. Razem 248. Dolne: równo 200, a padding i ramka mieszczą się w środku.
 
-**Powiąż z wykładem 2:** „rodzic” i „dziecko” to słowa z drzewa dokumentu. Flexbox działa o jeden poziom w dół. To, co jest w środku dzieci, zostaje po staremu.
+**Pojęcia:** width to szerokość. box-sizing decyduje, co ta szerokość oznacza. Wartość domyślna, content-box, znaczy: szerokość dotyczy samej treści, a padding i ramka są doliczane. Wartość border-box znaczy: szerokość dotyczy całego pudełka razem z ramką. div to pudełko bez znaczenia, znane z ćwiczeń 2. Od dziś zaczyna być potrzebne do grupowania i układu.
 
-**Skutek praktyczny:** układy buduje się piętrowo. Nagłówek strony jest kontenerem flex dla dwojga dzieci: logo i menu. Menu jest osobnym kontenerem flex dla swoich linków. Zobaczymy to za chwilę w pierwszym wzorcu.
+**Skutek w praktyce:** bez border-box powstaje typowy problem „ustawiłem dwóm elementom po 50%, a nie mieszczą się obok siebie”.
 
-</Notes>
-
----
-
-<Head kicker="Flexbox od zera">Oś główna: rząd albo kolumna</Head>
-
-<FlexLab only="direction,gap" />
-
-<Notes>
-
-**O czym mówisz:** Dwa pierwsze ustawienia kontenera: kierunek i odstęp. Klikaj przełączniki na oczach sali.
-
-**Co widać:** Kilka kolorowych pudełek w kontenerze, a nad nimi przełączniki. Pierwszy to flex-direction z wartościami row i column. Drugi to gap. Obok pokazuje się aktualny kod CSS.
-
-**Pojęcia:** flex-direction to kierunek osi głównej. row to rząd, czyli ustawienie domyślne. column to kolumna. gap to odstęp między elementami. Tylko między nimi, nie na brzegach.
-
-**Co pokazać:** kliknij column i z powrotem row. Elementy przestawiają się wzdłuż osi głównej. Potem zmieniaj gap i pokaż, że odstęp pojawia się tylko między pudełkami.
-
-**Dlaczego gap jest wygodny:** nie trzeba dawać marginesów każdemu elementowi osobno i zdejmować ich z ostatniego.
-
-**Technicznie:** przełączniki działają też u studentów, którzy mają slajdy otwarte u siebie. Daj im minutę na klikanie.
+**Co zrobić:** niemal każdy arkusz na świecie zaczyna się od reguły z gwiazdką, która wszystkim elementom ustawia box-sizing: border-box. Poleć studentom dopisać ją na samej górze style.css. Zrobią to w zadaniu.
 
 </Notes>
 
 ---
 
-<Head kicker="Flexbox od zera">Rozmieszczenie wzdłuż osi i w poprzek</Head>
+<Exercise title="Odwzoruj pudełko" time="10 min" result="Pudełko o podanych wymiarach, sprawdzone w narzędziach deweloperskich.">
 
-<FlexLab only="justify,align" />
-
-<Notes>
-
-**O czym mówisz:** Dwie najważniejsze właściwości flexboksa. Jedna rozmieszcza elementy wzdłuż rzędu, druga w poprzek.
-
-**Co widać:** Ten sam zestaw pudełek z dwoma przełącznikami: justify-content i align-items.
-
-**Pojęcia:** justify-content rozmieszcza elementy wzdłuż osi głównej. Wartości: flex-start (na początku), center (na środku), flex-end (na końcu), space-between (pierwszy i ostatni przy krawędziach, reszta w równych odstępach). align-items ustawia elementy w poprzek osi. Wartości: stretch (rozciągnij na całą wysokość, ustawienie domyślne), flex-start (u góry), center (na środku), flex-end (na dole). Oś poprzeczna to kierunek prostopadły do osi głównej.
-
-**Jak zapamiętać:** justify to oś główna, align to oś poprzeczna. W rzędzie justify działa w poziomie, a align w pionie.
-
-**Pytania do sali, z klikaniem:** Jak ustawić elementy na środku w obu kierunkach? center i center. Jak zrobić pasek z logo po lewej i menu po prawej? space-between.
-
-**Dla dociekliwych:** wartości jest więcej, np. space-around, space-evenly i baseline. Te cztery wystarczą na cały projekt.
-
-</Notes>
-
----
-
-<Exercise title="Flexbox Froggy" time="15 min" result="Trzynaście poziomów gry: żaby na właściwych liściach.">
-
-1. Otwórzcie [flexboxfroggy.com](https://flexboxfroggy.com). Język zmienia się na dole strony.
-2. Wpisujecie jedną właściwość, która przeniesie żabę na liść w jej kolorze.
-3. Przejdźcie poziomy od 1 do 13.
-4. Poziomy 1–4 to `justify-content`, 5–7 to `align-items`, 8–13 to `flex-direction`.
-5. **Dla szybszych:** poziomy 14–24.
+1. Dodajcie na stronie `div` z klasą `pudelko` i jednym zdaniem w środku.
+2. Na górze arkusza dopiszcie regułę `*` z `box-sizing: border-box`.
+3. Pudełko: szerokość 300px, padding 24px, ramka 4px w kolorze akcentu, margines 40px.
+4. **Zbadaj** → zakładka **Computed**: rysunek pudełka pokazuje wszystkie cztery liczby.
+5. **Dla szybszych:** inny padding w pionie i w poziomie: `padding: 12px 24px`.
 
 </Exercise>
 
 <Notes>
 
-**O czym mówisz:** Gra, w której ćwiczy się flexbox. Na stawie siedzą żaby i leżą liście. Trzeba wpisać właściwość CSS, która przeniesie każdą żabę na liść w jej kolorze.
+**O czym mówisz:** Zadanie: zbudować pudełko o dokładnie podanych wymiarach i sprawdzić je w narzędziach przeglądarki.
 
-**Co robią studenci:** Otwierają flexboxfroggy.com i na dole strony wybierają język polski. Wpisują jedną albo dwie właściwości w polu po lewej i zatwierdzają. Przechodzą poziomy od 1 do 13.
+**Co robią studenci:** Dodają na stronie div z klasą pudelko i jednym zdaniem w środku. Na górze arkusza dopisują regułę z gwiazdką i box-sizing: border-box. Pudełku ustawiają szerokość 300 pikseli, padding 24, ramkę o grubości 4 pikseli w kolorze akcentu i margines 40. Potem „Zbadaj” i zakładka Computed: jest tam rysunek pudełka z wszystkimi czterema liczbami.
 
-**Podział poziomów:** 1 do 4 to justify-content. 5 do 7 to align-items. 8 do 13 to flex-direction.
+**Zapis ramki:** trzy wartości naraz, czyli grubość, styl i kolor. Na przykład `border: 4px solid teal`. Style ramki: solid to linia ciągła, dashed to kreski, dotted to kropki.
 
-**Rozwiązania dla Ciebie:** Poziom 1: justify-content: flex-end. 2: justify-content: center. 3: justify-content: space-around. 4: justify-content: space-between. 5: align-items: flex-end. 6: justify-content: center oraz align-items: center. 7: justify-content: space-around oraz align-items: flex-end. 8: flex-direction: row-reverse. 9: flex-direction: column. 10: flex-direction: row-reverse oraz justify-content: flex-end. 11: flex-direction: column oraz justify-content: flex-end. 12: flex-direction: column-reverse oraz justify-content: space-between. 13: flex-direction: row-reverse, justify-content: center oraz align-items: flex-end. Przejdź grę raz przed zajęciami, żeby potwierdzić.
+**Skróty zapisu odstępów:** Jedna wartość dotyczy wszystkich czterech stron. Dwie wartości: pierwsza to góra i dół, druga to lewa i prawa strona. Stąd `padding: 12px 24px` w kroku dla szybszych. Można też ustawiać każdą stronę osobno, np. margin-top (margines górny) albo padding-left (odstęp wewnętrzny z lewej).
 
-**Nowe wartości w grze:** space-around to równe odstępy także przy krawędziach. row-reverse i column-reverse to rząd i kolumna w odwróconej kolejności.
+**Pojęcia:** Computed to zakładka narzędzi deweloperskich z ostatecznymi, wyliczonymi wartościami dla klikniętego elementu. Na rysunku margines jest pomarańczowy, a padding zielony.
 
-**Gdzie robi się trudno:** na poziomach 10 do 13. Po zmianie kierunku osie się zamieniają i justify-content zaczyna działać w pionie. To celowe, tak samo jest w prawdziwym CSS.
-
-**Jak prowadzić:** pokaż pierwszy poziom na rzutniku, potem puść salę.
-
-**Plan B, gdy gra nie działa:** klikanie przełączników na dwóch poprzednich slajdach i odwzorowanie trzech ustawień, które narysujesz na tablicy.
-
-**Czas:** 15 minut.
-
-</Notes>
-
----
-
-<Section number="02" title="Trzy wzorce" note="Z tych trzech klocków składa się większość stron" />
-
-<Notes>
-
-**O czym mówisz:** Druga część i główna praca dnia. Trzy wzorce, czyli trzy gotowe układy, z których składa się większość stron. Każdy to krótki pokaz, a potem zadanie we własnym projekcie.
-
-**Co będzie w tej części:** pasek nawigacji z logo po lewej i menu po prawej, rząd kart o równej szerokości, sekcja powitalna z treścią na środku.
-
-**Czas:** około 35. minuty. Ta część trwa 40 minut: trzy pokazy po dwie minuty i trzy zadania (10, 15 i 10 minut). Zadania są ważniejsze niż pokazy.
-
-</Notes>
-
----
-
-<Head kicker="Wzorzec 1">Nawigacja: logo po lewej, menu po prawej</Head>
-
-<CodeDemo id="nawigacja" title="Nagłówek strony" small>
-
-```html
-<header class="naglowek">
-  <a class="logo" href="index.html">BREW</a>
-  <nav>
-    <a href="menu.html">Menu</a>
-    <a href="kontakt.html">Kontakt</a>
-  </nav>
-</header>
-```
-
-```css
-.naglowek {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-nav { display: flex; gap: 24px; }
-```
-
-</CodeDemo>
-
-<Notes>
-
-**O czym mówisz:** Pierwszy wzorzec: pasek na górze strony. Nazwa albo logo po lewej, menu po prawej, wszystko w jednej linii.
-
-**Co widać:** W HTML element header z klasą naglowek. Ma dwoje dzieci: link z klasą logo i element nav z dwoma linkami. W CSS dwie reguły. Pierwsza, dla nagłówka: `display: flex` włącza flexbox, `justify-content: space-between` rozsuwa dwoje dzieci na przeciwne krańce, `align-items: center` wyrównuje je w pionie do środka. Druga, dla nav: `display: flex` ustawia linki w rzędzie, `gap: 24px` daje między nimi odstęp. W wyniku „BREW” stoi po lewej, a „Menu” i „Kontakt” po prawej.
-
-**Co tu jest ważne:** to dwa kontenery flex, jeden w drugim. Nagłówek rozmieszcza logo i menu. Menu rozmieszcza swoje linki.
-
-**Po co align-items:** center: jego efekt widać, gdy logo jest większe niż linki. Bez niego linki przykleiłyby się do górnej krawędzi.
-
-**Powiąż:** to dokładnie ten nagłówek, który ma strona przykładowa kawiarni BREW.
-
-</Notes>
-
----
-
-<Exercise title="Nawigacja" time="10 min" result="Nagłówek projektu: nazwa strony po lewej, menu w rzędzie po prawej.">
-
-1. Upewnijcie się, że w `header` są dwa elementy: nazwa strony i `nav`.
-2. Nadajcie `header` klasę i `display: flex`.
-3. Rozsuńcie elementy przez `justify-content: space-between` i wyrównajcie w pionie.
-4. Linki w `nav` ustawcie w rzędzie z odstępem `gap`.
-5. **Dla szybszych:** `padding` i dolna ramka nagłówka, link bieżącej podstrony w kolorze akcentu.
-
-</Exercise>
-
-<Notes>
-
-**O czym mówisz:** Zadanie: nagłówek własnego projektu ma mieć nazwę strony po lewej i menu w rzędzie po prawej.
-
-**Co robią studenci:** Sprawdzają, że w header są dokładnie dwa elementy: nazwa strony i nav. Nadają header klasę i display: flex. Rozsuwają elementy przez justify-content: space-between i wyrównują w pionie przez align-items: center. Elementowi nav też dają display: flex i odstęp gap między linkami.
-
-**Pułapki:** W header jest nagłówek h1 i kilka luźnych linków, bez nav. Flexbox ustawia bezpośrednie dzieci, więc każdy link staje się osobnym elementem rzędu. Linki muszą być opakowane w nav. Druga: nagłówek h1 ma duże marginesy nadawane przez przeglądarkę i pasek wygląda krzywo. Wystarczy margin: 0 dla h1 w nagłówku.
-
-**Przypomnij:** jeśli budowa header różni się między podstronami, trzeba ją poprawić w HTML każdej z nich. Arkusz CSS jest jeden dla wszystkich.
-
-**Krok dla szybszych:** padding i dolna ramka nagłówka (border-bottom) oraz link bieżącej podstrony w kolorze akcentu.
+**Pułapki:** Brak jednostki. W CSS pisze się 24px, nie 24. Wyjątkiem jest zero.
 
 **Czas:** 10 minut.
 
@@ -402,24 +262,100 @@ nav { display: flex; gap: 24px; }
 
 ---
 
-<Head kicker="Wzorzec 2">Rząd kart o równej szerokości</Head>
+<Section number="02" title="Karta" note="Najczęściej spotykany element w internecie" />
 
-<CodeDemo id="karty" title="Karty w rzędzie" small>
+<Notes>
+
+**O czym mówisz:** Druga część. Karta to najczęściej spotykany element w internecie: produkt w sklepie, artykuł na portalu, post w serwisie społecznościowym. Zbudujemy ją z pudełka, ramki, zaokrąglenia i cienia.
+
+**Co będzie w tej części:** dwa rodzaje elementów (blokowe i liniowe), jednostki miary, ramka z zaokrągleniem i cieniem, tła i największe zadanie dnia: karta produktu.
+
+**Czas:** około 25. minuty. Ta część trwa 30 minut, w tym 20 minut zadania. Slajd o jednostkach można pominąć, gdy brakuje czasu.
+
+</Notes>
+
+---
+
+<Head kicker="Karta">Bloki stoją pod sobą, elementy liniowe w tekście</Head>
+
+<CodeDemo id="blok-linia" title="Blokowe i liniowe">
 
 ```html
-<div class="karty">
-  <article class="karta">Kawa</article>
-  <article class="karta">Sernik</article>
-  <article class="karta">Rogalik</article>
-</div>
+<div>Blok zajmuje całą szerokość.</div>
+<div>Drugi blok staje pod spodem.</div>
+<p>Tekst ze <span>spanem</span> w linii.</p>
 ```
 
 ```css
-.karty { display: flex; gap: 16px; }
+div { background: lightblue; }
+span { background: gold; }
+```
+
+</CodeDemo>
+
+<Explain>
+  <Term word="Element blokowy">Zaczyna się od nowej linii i zajmuje całą dostępną szerokość: div, p, h1, ul, header, main.</Term>
+  <Term word="Element liniowy">Płynie w tekście i zajmuje tyle miejsca, ile ma treści: span, a, strong, em, img.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Elementy strony zachowują się na dwa sposoby. Jedne stają jeden pod drugim. Inne płyną w tekście jak słowa.
+
+**Co widać:** W HTML dwa elementy div i akapit ze słowem w znaczniku span. W CSS divy dostają jasnoniebieskie tło, a span złote. W wyniku każdy div zajmuje całą szerokość i staje pod poprzednim. Złote tło ma tylko jedno słowo w środku zdania.
+
+**Pojęcia:** Element blokowy zaczyna się od nowej linii i zajmuje całą dostępną szerokość. Blokowe są div, p, h1, ul, header, main. Element liniowy płynie w tekście i zajmuje tyle miejsca, ile ma treści. Liniowe są span, a, strong, em, img. span to pudełko bez znaczenia w wersji liniowej, tak jak div jest pudełkiem bez znaczenia w wersji blokowej. Służy do ostylowania kawałka tekstu, np. jednego słowa.
+
+**Ważna konsekwencja:** elementom liniowym nie da się nadać szerokości, wysokości ani pionowych marginesów. Dlatego link, który ma wyglądać jak przycisk, potrzebuje dodatkowego ustawienia. Zobaczymy je za kwadrans.
+
+**Jeśli zapytają, czy da się to zmienić:** tak, właściwością display. Wartość block robi z elementu blokowy, inline liniowy, inline-block coś pośredniego. Na następnych ćwiczeniach dojdzie wartość flex.
+
+</Notes>
+
+---
+
+<Head kicker="Karta">Trzy jednostki, które wystarczą</Head>
+
+| Jednostka | Co oznacza | Do czego |
+| --- | --- | --- |
+| px | Piksel, stały rozmiar | Ramki, cienie, drobne odstępy |
+| % | Część rozmiaru rodzica | Szerokości: `width: 50%` |
+| rem | Wielokrotność rozmiaru tekstu strony | Rozmiary tekstu i odstępy |
+
+<Caption>Domyślnie 1rem to 16px. Gdy użytkownik powiększy tekst w przeglądarce, wszystko w rem urośnie razem z nim.</Caption>
+
+<Notes>
+
+**O czym mówisz:** W CSS każdy rozmiar ma jednostkę. Jest ich kilkanaście, na początek wystarczą trzy.
+
+**Co widać:** Tabela. px, czyli piksel: stały rozmiar, dobry do ramek, cieni i drobnych odstępów. Procent: część rozmiaru rodzica, dobry do szerokości, np. `width: 50%`. rem: wielokrotność podstawowego rozmiaru tekstu strony, dobra do rozmiarów tekstu i odstępów.
+
+**Pojęcia:** Rodzic to element, w którym leży dany element. Procenty liczą się od niego: karta o szerokości 50% w kontenerze szerokim na 600 pikseli ma 300 pikseli. rem to skrót od root em, czyli „em korzenia”: 1rem to rozmiar tekstu ustawiony dla całej strony, domyślnie 16 pikseli. Zatem 1.25rem to 20 pikseli.
+
+**Po co rem:** gdy użytkownik powiększy tekst w ustawieniach przeglądarki, wszystko podane w rem urośnie razem z nim. Rozmiary w pikselach zostaną sztywne. To ważne dla osób słabowidzących.
+
+**Na ćwiczeniach:** piksele są w porządku. rem wystarczy pokazać raz. Pełniejsze omówienie jednostek jest na wykładzie 3.
+
+**Czas:** slajd do pominięcia, gdy brakuje czasu.
+
+</Notes>
+
+---
+
+<Head kicker="Karta">Ramka, zaokrąglenie, cień</Head>
+
+<CodeDemo id="ramka" title="Karta">
+
+```html
+<div class="karta">Karta</div>
+```
+
+```css
 .karta {
-  flex: 1;
-  padding: 16px;
-  border: 2px solid teal;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
 }
 ```
 
@@ -427,67 +363,36 @@ nav { display: flex; gap: 24px; }
 
 <Notes>
 
-**O czym mówisz:** Drugi wzorzec: kilka kart obok siebie, wszystkie tej samej szerokości.
+**O czym mówisz:** Trzy właściwości, które zamieniają zwykłe pudełko w kartę.
 
-**Co widać:** W HTML div z klasą karty, a w nim trzy elementy article z klasą karta. W CSS dwie reguły. Rodzic: `display: flex` i `gap: 16px`. Karta: `flex: 1`, padding i ramka. W wyniku trzy karty zajmują razem całą szerokość i każda ma jedną trzecią.
+**Co widać, linijka po linijce:** `padding: 24px` odsuwa treść od krawędzi o 24 piksele. `border: 1px solid #ddd` rysuje cienką, jasnoszarą ramkę. `border-radius: 16px` zaokrągla rogi promieniem 16 pikseli. `box-shadow: 0 4px 12px rgb(0 0 0 / 0.15)` dodaje delikatny cień pod kartą. W wyniku po prawej widać białe pudełko z zaokrąglonymi rogami, które wygląda, jakby lekko unosiło się nad stroną.
 
-**Pojęcia:** `flex: 1` to właściwość dziecka. Znaczy: „weź równą część wolnego miejsca”. Jeśli wszystkie dzieci mają flex: 1, dzielą się miejscem po równo.
+**Pojęcia:** border-radius to promień zaokrąglenia rogów. Im większa wartość, tym okrąglej. Wartość 50% robi z kwadratu koło. box-shadow to cień pudełka.
 
-**Co by było bez flex:** 1: karty miałyby szerokość swojej treści i tłoczyłyby się po lewej stronie.
+**Jak czytać cień:** cztery części. Pierwsza liczba to przesunięcie w poziomie, tu zero. Druga to przesunięcie w pionie, tu 4 piksele w dół. Trzecia to rozmycie, tu 12 pikseli. Czwarta to kolor. Zapis rgb z ukośnikiem oznacza kolor z przezroczystością: trzy zera to czarny, a 0.15 po ukośniku znaczy „widoczny w 15 procentach”.
 
-**Zaleta:** liczba kart nie ma znaczenia. Czwarta karta dopisana w HTML sama zmieści się w rzędzie, a wszystkie zwężą się do jednej czwartej.
+**Rada:** delikatny cień wygląda lepiej niż mocny.
 
-**Do zapamiętania:** flex: 1 to jedyna właściwość dziecka, której dziś potrzebujemy. Wszystko inne ustawiamy na rodzicu.
-
-**Gdy kart jest za dużo na jeden rząd:** `flex-wrap: wrap` na rodzicu pozwala im przejść do następnej linii. To krok dla szybszych w zadaniu.
+**Uspokój salę:** nikt nie pisze cieni z pamięci. W narzędziach deweloperskich obok box-shadow jest ikona edytora cienia. W sieci są też generatory: wystarczy wyszukać „box shadow generator”.
 
 </Notes>
 
 ---
 
-<Exercise title="Trzy karty" time="15 min" result="Trzy karty z ćwiczeń 4 stoją obok siebie i mają równą szerokość.">
+<Head kicker="Karta">Tło: kolor, gradient, obraz</Head>
 
-1. Skopiujcie kartę z ćwiczeń 4 tak, żeby były trzy, każda z inną treścią.
-2. Opakujcie je w `div` z klasą `karty`.
-3. Rodzicowi dajcie `display: flex` i `gap`.
-4. Kartom zamieńcie stałą szerokość na `flex: 1`.
-5. **Dla szybszych:** `flex-wrap: wrap` i minimalna szerokość karty, żeby na wąskim oknie przeskakiwały do nowej linii.
-
-</Exercise>
-
-<Notes>
-
-**O czym mówisz:** Zadanie: karta z ćwiczeń 4 rozmnaża się do trzech i wszystkie stają obok siebie.
-
-**Co robią studenci:** Kopiują kartę tak, żeby były trzy, każda z inną treścią. Obejmują je pudełkiem div z klasą karty. Temu pudełku dają display: flex i gap. W regule karty zamieniają stałą szerokość na flex: 1.
-
-**Pułapki:** Karta wciąż ma `width: 280px` z poprzednich zajęć. Stała szerokość i flex: 1 się gryzą, więc szerokość trzeba usunąć. Druga: obraz w karcie rozpycha ją ponad należną część. Pomaga upewnienie się, że obraz ma width: 100%, albo dopisanie `min-width: 0` na karcie.
-
-**Krok dla szybszych:** `flex-wrap: wrap` na rodzicu i `flex: 1 1 220px` na karcie. Ten zapis znaczy: karta może rosnąć, może się kurczyć, a jej wyjściowa szerokość to 220 pikseli. Gdy w rzędzie nie mieszczą się trzy karty po 220, ostatnia przeskakuje do nowej linii.
-
-**Czas:** 15 minut.
-
-</Notes>
-
----
-
-<Head kicker="Wzorzec 3">Hero: treść na środku w obu kierunkach</Head>
-
-<CodeDemo id="hero" title="Sekcja powitalna">
+<CodeDemo id="tlo" title="Tło">
 
 ```html
-<section class="hero">
-  <h1>Kawa, na którą warto wstać</h1>
-</section>
+<div class="baner">Kawa dnia</div>
 ```
 
 ```css
-.hero {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 300px;
-  background: #f6f3ee;
+.baner {
+  padding: 40px;
+  color: white;
+  background: linear-gradient(teal, navy);
+  border-radius: 16px;
 }
 ```
 
@@ -495,41 +400,154 @@ nav { display: flex; gap: 24px; }
 
 <Notes>
 
-**O czym mówisz:** Trzeci wzorzec: duża sekcja na górze strony z hasłem dokładnie na środku, w poziomie i w pionie.
+**O czym mówisz:** Tło pudełka nie musi być jednym kolorem. Może być płynnym przejściem między kolorami albo zdjęciem.
 
-**Co widać:** W HTML element section z klasą hero i nagłówkiem h1 w środku. W CSS pięć linijek: `display: flex` włącza flexbox, `justify-content: center` środkuje w poziomie, `align-items: center` środkuje w pionie, `min-height: 300px` daje sekcji wysokość co najmniej 300 pikseli, `background` ustawia kremowe tło. W wyniku hasło stoi na środku kremowego prostokąta.
+**Co widać:** Pudełko z napisem „Kawa dnia”. Reguła ustawia padding 40 pikseli, biały tekst, zaokrąglone rogi i tło `linear-gradient(teal, navy)`, czyli przejście od morskiego na górze do granatowego na dole.
 
-**Pojęcia:** Hero to branżowa nazwa dużej sekcji powitalnej na górze strony: hasło, jedno zdanie i przycisk. min-height to wysokość minimalna: pudełko nie będzie niższe, ale może urosnąć, gdy treści jest więcej.
+**Pojęcia:** Gradient to płynne przejście między kolorami. linear-gradient to gradient liniowy: podaje się dwa lub więcej kolorów, domyślnie od góry do dołu. Kierunek można zmienić, dopisując na początku `to right` (w prawo) albo kąt, np. 45deg, czyli 45 stopni.
 
-**Ciekawostka:** wyśrodkowanie w pionie przez lata było najsłynniejszym problemem CSS, tematem żartów programistów. Z flexboksem to trzy linijki.
+**Obraz jako tło:** `background-image: url(img/kawa.jpg)` wstawia zdjęcie, a `background-size: cover` skaluje je tak, żeby wypełniło całe pudełko.
 
-**Warunek:** kontener musi być wyższy niż jego treść. Inaczej nie ma w czym środkować. Stąd min-height.
+**Ważna różnica:** zdjęcie w tle to ozdoba i nie ma tekstu alternatywnego. Zdjęcie, które jest treścią, np. fotografia produktu, wstawiamy znacznikiem img z atrybutem alt. Dekorację wstawiamy jako tło.
 
-**Gdy w hero jest kilka elementów:** nagłówek, akapit i przycisk domyślnie staną obok siebie w rzędzie. Żeby stały jeden pod drugim, dodaje się `flex-direction: column`. Wtedy osie się zamieniają, tak jak w grze.
+**Pułapki:** Kontrast. Biały tekst na jasnym zdjęciu jest nieczytelny.
 
 </Notes>
 
 ---
 
-<Exercise title="Hero" time="10 min" result="Sekcja powitalna na górze strony głównej, z hasłem na środku.">
+<Exercise title="Karta" time="20 min" result="Karta produktu: obraz, tytuł, opis i link, z ramką, zaokrągleniem i cieniem.">
 
-1. Na górze `main` dodajcie `section` z klasą `hero`: nagłówek, jedno zdanie, przycisk.
-2. Dajcie jej `min-height`, tło i `display: flex`.
-3. Wyśrodkujcie zawartość w obu kierunkach.
-4. Elementy stoją obok siebie? Dodajcie `flex-direction: column`.
-5. **Dla szybszych:** hero z dwiema kolumnami: tekst po lewej, obraz po prawej.
+1. Otwórzcie kod startowy przyciskiem poniżej albo przepiszcie go do swojej strony.
+2. Karta: `padding`, cienka ramka, `border-radius`, `box-shadow`.
+3. Obraz na całą szerokość karty: `width: 100%`.
+4. Ustawcie odstępy tytułu i opisu przez `margin`.
+5. **Dla szybszych:** zaokrąglone rogi obrazu i druga karta z inną treścią.
+
+<CodeDemo id="karta-start" title="Karta: kod startowy" compact>
+
+```html
+<article class="karta">
+  <img src="img/kawa.jpg" alt="Filiżanka kawy widziana z góry">
+  <h3>Flat white</h3>
+  <p>Podwójne espresso i aksamitne mleko.</p>
+  <a class="przycisk" href="menu.html">Zobacz menu</a>
+</article>
+```
+
+```css
+* {
+  box-sizing: border-box;
+}
+
+.karta {
+  width: 280px;
+}
+```
+
+</CodeDemo>
 
 </Exercise>
 
 <Notes>
 
-**O czym mówisz:** Zadanie: sekcja powitalna na górze strony głównej projektu.
+**O czym mówisz:** Największe zadanie dnia: karta produktu. Kod startowy jest gotowy, studenci dopisują wygląd.
 
-**Co robią studenci:** Na górze main dodają section z klasą hero, a w niej nagłówek, jedno zdanie i przycisk. Dają jej min-height, tło i display: flex. Środkują zawartość w obu kierunkach. Gdy elementy staną obok siebie zamiast pod sobą, dodają flex-direction: column.
+**Co widać w kodzie startowym:** W HTML element `<article>` z klasą karta. W środku obraz, nagłówek h3, akapit z opisem i link z klasą przycisk. W CSS reguła z gwiazdką i box-sizing: border-box oraz szerokość karty 280 pikseli. Przycisk pod kodem otwiera go w piaskownicy.
 
-**Co się dzieje po dodaniu column:** osie się zamieniają. align-items: center środkuje teraz w poziomie, a justify-content: center w pionie. Przyda się też `text-align: center`, żeby wyśrodkować sam tekst w nagłówku i akapicie.
+**Pojęcia:** article to znacznik z ćwiczeń 2: samodzielna całość, tutaj karta produktu. Zamiast niego mógłby być div.
 
-**Krok dla szybszych:** hero z dwiema kolumnami, tekst po lewej i obraz po prawej. To układ ze strony przykładowej kawiarni: dwoje dzieci z flex: 1, między nimi gap.
+**Co robią studenci:** Karcie dodają padding, cienką ramkę, zaokrąglenie i cień. Obrazowi ustawiają `width: 100%`, żeby zajął całą szerokość karty. Ustawiają odstępy tytułu i opisu przez margin.
+
+**Wzorcowe wartości, gdy ktoś prosi o podpowiedź:** padding 20px. border 1px solid #ddd. border-radius 16px. box-shadow 0 4px 12px rgb(0 0 0 / 0.15). Margines nagłówka: 16px 0 8px, czyli 16 u góry, zero po bokach, 8 u dołu.
+
+**Pułapki:** Obraz wystaje poza kartę, bo brakuje width: 100%. Brak jednostek. Cień niewidoczny, bo strona ma ciemne tło.
+
+**Kto pracuje we własnym projekcie:** wstawia kartę na stronę główną z własnym zdjęciem i treścią. To część trzeciego etapu projektu.
+
+**Czas:** 20 minut.
+
+</Notes>
+
+---
+
+<Section number="03" title="Przycisk i kontener" note="Dwa wzorce, które ma każda strona" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część. Dwa wzorce, które ma każda strona: przycisk reagujący na mysz i kontener trzymający treść na środku.
+
+**Co będzie w tej części:** link przerobiony na przycisk, zadanie z przyciskiem, kontener, zadanie z kontenerem w projekcie.
+
+**Pojęcia:** Wzorzec to sprawdzone, powtarzalne rozwiązanie częstego problemu.
+
+**Czas:** około 55. minuty. Ta część trwa 25 minut, w tym dwa zadania po 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Przycisk i kontener">Link, który wygląda i reaguje jak przycisk</Head>
+
+<CodeDemo id="przycisk" title="Najedźcie myszą na przycisk" interactive>
+
+```html
+<a class="przycisk" href="menu.html">Zobacz menu</a>
+```
+
+```css
+.przycisk {
+  display: inline-block;
+  padding: 12px 24px;
+  background: teal;
+  color: white;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.przycisk:hover { background: navy; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Przyciski na stronach to najczęściej zwykłe linki, którym CSS nadał wygląd przycisku. Ten na slajdzie dodatkowo reaguje na mysz.
+
+**Co widać, linijka po linijce:** `display: inline-block` sprawia, że link przyjmuje odstępy jak pudełko, ale dalej stoi w linii tekstu. `padding: 12px 24px` daje 12 pikseli odstępu u góry i u dołu oraz 24 po bokach. `background: teal` to morskie tło. `color: white` to biały tekst. `text-decoration: none` usuwa podkreślenie linku. `transition: background 0.2s` wygładza zmianę tła: trwa 0,2 sekundy zamiast nagłego skoku. Druga reguła, `.przycisk:hover`, zmienia tło na granatowe, gdy kursor jest nad przyciskiem.
+
+**Pojęcia:** inline-block to element pośredni między liniowym a blokowym. Bez niego padding w pionie nachodziłby na sąsiednie linie tekstu. Pseudoklasa to dopisek do selektora po dwukropku, który opisuje stan elementu. `:hover` znaczy „gdy kursor myszy jest nad elementem”. transition to płynne przejście między dwiema wartościami.
+
+**Pokaz:** podgląd na tym slajdzie reaguje na mysz. Najedź na przycisk i pokaż zmianę koloru. Nie klikaj go, bo podgląd przejdzie na stronę menu.
+
+**Czego brakuje:** zaokrąglenia. `border-radius: 99px` daje kształt pigułki. Studenci dopiszą je w zadaniu.
+
+**Pułapki:** Na telefonie nie ma myszy, więc :hover nie może być jedynym sposobem pokazania ważnej informacji.
+
+</Notes>
+
+---
+
+<Exercise title="Przycisk, który reaguje" time="10 min" result="Link w karcie wygląda jak przycisk i zmienia kolor po najechaniu.">
+
+1. Nadajcie linkowi w karcie klasę `przycisk`.
+2. Dodajcie `display: inline-block`, `padding`, kolor tła i tekstu.
+3. Usuńcie podkreślenie i zaokrąglijcie rogi.
+4. Dopiszcie regułę `.przycisk:hover` z innym kolorem tła i `transition`.
+5. **Dla szybszych:** drugi wariant przycisku z samą ramką (klasa `przycisk-obrys`).
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie: link w karcie ma wyglądać jak przycisk i zmieniać kolor po najechaniu.
+
+**Co robią studenci:** Sprawdzają, że link w karcie ma klasę przycisk. Dodają display: inline-block, padding, kolor tła i kolor tekstu. Usuwają podkreślenie przez text-decoration: none i zaokrąglają rogi przez border-radius. Dopisują regułę `.przycisk:hover` z innym kolorem tła oraz transition.
+
+**Podpowiedź o kolorach:** kolor przycisku to kolor akcentu z palety z ćwiczeń 3. Kolor po najechaniu to ten sam kolor, tylko ciemniejszy.
+
+**Krok dla szybszych:** przycisk z samą ramką. Przezroczyste tło (background: transparent), ramka 2 piksele w kolorze akcentu, tekst w kolorze akcentu.
+
+**Pułapki:** Gdy :hover nie działa, najczęściej jest spacja przed dwukropkiem. Zapis „.przycisk :hover” ze spacją znaczy „dowolny element wewnątrz przycisku, nad którym jest mysz”, czyli coś innego niż „.przycisk:hover”.
 
 **Czas:** 10 minut.
 
@@ -537,113 +555,143 @@ nav { display: flex; gap: 24px; }
 
 ---
 
-<Section number="03" title="Grid w pigułce" note="Gdy potrzeba wierszy i kolumn naraz" />
+<Head kicker="Przycisk i kontener">Kontener: treść trzyma się środka</Head>
 
-<Notes>
-
-**O czym mówisz:** Trzecia część, krótka i informacyjna. Flexbox układa elementy w jednej linii. Gdy potrzeba siatki, czyli wierszy i kolumn naraz, jest drugi sposób: grid.
-
-**Co będzie w tej części:** jeden przykład siatki i porównanie, kiedy używać flexboksa, a kiedy gridu. Bez zadania w części głównej. Zadania z gridu są w „Zapasie”.
-
-**Czas:** około 75. minuty. Ta część trwa 10 minut. Jeśli jesteś po czasie, pokaż tylko slajd z porównaniem.
-
-</Notes>
-
----
-
-<Head kicker="Grid w pigułce">Trzy kolumny jedną linijką</Head>
-
-<CodeDemo id="grid" title="Grid" small>
+<CodeDemo id="kontener" title="Kontener" zoom="1.2">
 
 ```html
-<div class="galeria">
-  <div>1</div><div>2</div><div>3</div>
-  <div>4</div><div>5</div><div>6</div>
-</div>
+<main class="kontener">
+  <p>Treść trzyma się środka strony.</p>
+</main>
 ```
 
 ```css
-.galeria {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+body { background: lightgray; }
+.kontener {
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 24px;
+  background: white;
 }
-.galeria div { padding: 16px; background: gold; }
 ```
 
 </CodeDemo>
 
 <Notes>
 
-**O czym mówisz:** Grid to drugi system układu w CSS. Też ustawia się go na rodzicu, ale zamiast jednej osi ma siatkę.
+**O czym mówisz:** Na dużym monitorze tekst bez ograniczeń rozlewa się na całą szerokość i czyta się go fatalnie. Rozwiązaniem jest kontener: pudełko o ograniczonej szerokości, ustawione na środku.
 
-**Co widać:** W HTML pudełko z klasą galeria i sześcioma małymi pudełkami ponumerowanymi od 1 do 6. W CSS trzy linijki na rodzicu: `display: grid` włącza siatkę, `grid-template-columns: repeat(3, 1fr)` tworzy trzy równe kolumny, `gap: 12px` daje odstępy. W wyniku sześć złotych pudełek ułożyło się samo w dwa wiersze po trzy.
+**Co widać:** Element main z klasą kontener i jednym akapitem. Strona ma szare tło, kontener białe. Reguła kontenera ma cztery linijki. `max-width: 320px`: pudełko nie będzie szersze niż 320 pikseli. `margin: 0 auto`: zero marginesu u góry i u dołu, a po bokach „auto”. `padding: 24px`: tekst nie dotyka krawędzi. `background: white`: białe tło. W wyniku biały pas stoi na środku szarej strony.
 
-**Pojęcia:** grid znaczy siatka. grid-template-columns to opis kolumn siatki. repeat(3, 1fr) znaczy: „powtórz trzy razy kolumnę o szerokości 1fr”. fr to skrót od fraction, czyli część: jednostka oznaczająca jedną część wolnego miejsca. Trzy kolumny po 1fr to trzy równe części.
+**Pojęcia:** max-width to szerokość maksymalna. Pudełko nie przekroczy tej wartości, ale na wąskim ekranie samo się zwęzi. Dlatego używamy max-width, a nie width. Wartość auto przy marginesach bocznych znaczy: „podziel wolne miejsce po równo na lewo i prawo”, czyli wyśrodkuj.
 
-**Pokaz:** otwórz przykład w piaskownicy i zmień 3 na 2, a potem na 4. Siatka przebudowuje się bez dotykania HTML.
+**Liczby z praktyki:** na slajdzie kontener ma 320 pikseli, żeby zmieścił się w podglądzie. Na prawdziwej stronie to zwykle 900 do 1100 pikseli, a dla samego tekstu około 700.
+
+**Pułapki:** margin: 0 auto wyśrodkowuje tylko elementy blokowe, które mają ograniczoną szerokość. Nie działa w pionie. Do środkowania w pionie posłuży flexbox z następnych ćwiczeń.
 
 </Notes>
 
 ---
 
-<Head kicker="Grid w pigułce">Kiedy flex, kiedy grid</Head>
+<Exercise title="Kontener w projekcie" time="10 min" result="Treść projektu ma maksymalną szerokość i stoi na środku strony.">
 
-<TwoCol>
-<Col label="Flexbox">
+1. Nadajcie elementowi `main` klasę `kontener` na każdej podstronie.
+2. W arkuszu: `max-width` około 900px i `margin: 0 auto`.
+3. Dodajcie `padding` po bokach, żeby tekst nie dotykał krawędzi wąskiego okna.
+4. Zwężajcie okno przeglądarki. Co się dzieje z treścią?
+5. **Dla szybszych:** wyzerujcie margines `body` i dajcie nagłówkowi strony tło na całą szerokość.
 
-- Jeden rząd **albo** jedna kolumna
-- Elementy decydują o swojej szerokości
-- Nawigacja, pasek przycisków, hero
-- Wystarczy na cały projekt zaliczeniowy
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie: treść własnego projektu dostaje maksymalną szerokość i staje na środku strony.
+
+**Co robią studenci:** Na każdej podstronie nadają elementowi main klasę kontener. W arkuszu piszą regułę z max-width około 900 pikseli i margin: 0 auto. Dodają padding po bokach, żeby tekst nie dotykał krawędzi wąskiego okna. Potem zwężają okno przeglądarki i patrzą, co się dzieje: kontener kurczy się razem z oknem.
+
+**Ciekawostka do kroku dla szybszych:** przeglądarka sama dodaje elementowi body margines 8 pikseli. Stąd wąska biała ramka wokół każdej strony. Usuwa ją reguła dla body z margin: 0.
+
+**Dokąd prowadzi krok piąty:** do częstego wzorca. Tło nagłówka sięga od krawędzi do krawędzi okna, a jego treść trzyma się szerokości kontenera. Wymaga to dodatkowego pudełka w środku header. Wrócimy do tego przy menu na ćwiczeniach 5.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Zabawa · poziom 1 · 5 min">Odwzoruj obrazek</Head>
+
+<TwoCol media>
+<Col label="Słońce">
+
+- Jeden `div` i kilka linijek CSS
+- Kolory są podane w kodzie startowym
+- Liczy się kształt i położenie
+
+<CodeDemo id="cel-1" title="Poziom 1" compact>
+
+```html
+<div class="slonce"></div>
+```
+
+```css
+/* Kolory: tło strony #1f3a5f, słońce #f4b942 */
+
+.slonce {
+  width: 200px;
+}
+```
+
+</CodeDemo>
 
 </Col>
-<Col label="Grid" panel>
+<Col>
 
-- Wiersze **i** kolumny naraz
-- Siatka decyduje o szerokości elementów
-- Galeria zdjęć, układ całej strony
-- Dla chętnych, w zapasie i po zajęciach
+![Cel poziomu 1: żółte koło na granatowym tle](/materialy/html-css/cele/poziom-1.png)
 
 </Col>
 </TwoCol>
 
 <Notes>
 
-**O czym mówisz:** Kiedy używać flexboksa, a kiedy gridu.
+**O czym mówisz:** Zabawa na koniec. Po prawej jest obrazek: żółte koło na granatowym tle. Zadanie: napisać CSS, który da to samo. Kto pierwszy, podnosi rękę.
 
-**Co widać:** Po lewej flexbox: jeden rząd albo jedna kolumna. Elementy same decydują o swojej szerokości. Nadaje się do nawigacji, paska przycisków i hero. Wystarczy na cały projekt zaliczeniowy. Po prawej grid: wiersze i kolumny naraz. To siatka decyduje o szerokości elementów. Nadaje się do galerii zdjęć i układu całej strony. Na tym przedmiocie jest dla chętnych.
+**Co widać:** Po lewej trzy wskazówki i kod startowy. W HTML jeden pusty div z klasą slonce. W CSS komentarz z kolorami (tło strony #1f3a5f, słońce #f4b942) i sama szerokość 200 pikseli. Po prawej obrazek docelowy.
 
-**Prosta reguła:** układ w jednej linii to flexbox. Układ w siatce to grid.
+**Pojęcia:** Zapis między `/*` a `*/` to komentarz w CSS: notatka dla ludzi, pomijana przez przeglądarkę.
 
-**W praktyce:** na jednej stronie używa się obu. Siatka dla całości, flexbox w środku poszczególnych pudełek.
+**Podpowiedzi, gdy sala utknie:** Pusty div nie ma wysokości, trzeba ją podać właściwością height. Koło to kwadrat z border-radius: 50%. Wyśrodkowanie w poziomie to margin z auto po bokach.
 
-**Wymagania:** na tym przedmiocie wymagany jest flexbox. Grid jest dodatkiem. Kto użyje go w projekcie i potrafi wyjaśnić, ma plus.
+**Rozwiązanie:** Reguła body: background #1f3a5f. Reguła .slonce: width 200px, height 200px, margin 80px auto, background #f4b942, border-radius 50%.
+
+**Skąd pomysł:** zabawa jest wzorowana na serwisie CSSBattle, w którym programiści ścigają się w odwzorowywaniu obrazków. Poziomy 2 i 3 są w sekcji „Zapas”.
+
+**Czas:** 5 minut.
 
 </Notes>
 
 ---
 
-<Head kicker="Projekt">Kamień milowy 4: strona ma układ</Head>
+<Head kicker="Projekt">Kamień milowy 3: pudełka i odstępy</Head>
 
 <Agenda>
-  <AgendaItem title="Nagłówek" note="Nazwa strony i menu w jednym rzędzie" />
-  <AgendaItem title="Hero" note="Sekcja powitalna z wyśrodkowaną treścią" />
-  <AgendaItem title="Karty" note="Co najmniej trzy obok siebie, równej szerokości" />
-  <AgendaItem title="Odstępy" note="gap zamiast marginesów na każdym elemencie" />
-  <AgendaItem title="Kontener" note="Wszystko nadal trzyma się środka strony" />
-  <AgendaItem title="Wszystkie podstrony" note="Ten sam nagłówek i ta sama stopka" />
+  <AgendaItem title="box-sizing" note="Reguła z gwiazdką na górze arkusza" />
+  <AgendaItem title="Kontener" note="Treść ma maksymalną szerokość i stoi na środku" />
+  <AgendaItem title="Karta" note="Co najmniej jedna, z ramką lub cieniem i zaokrągleniem" />
+  <AgendaItem title="Przycisk" note="Link z klasą, który reaguje na najechanie" />
+  <AgendaItem title="Odstępy" note="Świadomie ustawione marginesy nagłówków i sekcji" />
+  <AgendaItem title="Obrazy" note="Żaden nie wystaje poza swoje pudełko" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Czwarty etap projektu zaliczeniowego. Do następnych ćwiczeń strona ma mieć układ.
+**O czym mówisz:** Trzeci etap projektu zaliczeniowego. Do następnych ćwiczeń strona ma mieć porządne pudełka i odstępy.
 
-**Co musi mieć strona po tym etapie:** Nagłówek z nazwą strony i menu w jednym rzędzie. Sekcję powitalną z wyśrodkowaną treścią. Co najmniej trzy karty obok siebie, równej szerokości. Odstępy robione przez gap, a nie marginesami na każdym elemencie. Kontener, czyli wszystko nadal trzyma się środka strony. Ten sam nagłówek i tę samą stopkę na wszystkich podstronach.
+**Co musi mieć strona po tym etapie:** Regułę z gwiazdką i box-sizing: border-box na górze arkusza. Kontener: treść ma maksymalną szerokość i stoi na środku. Co najmniej jedną kartę z ramką albo cieniem i zaokrągleniem. Przycisk, czyli link z klasą, który reaguje na najechanie myszą. Świadomie ustawione marginesy nagłówków i sekcji. Obrazy, z których żaden nie wystaje poza swoje pudełko.
 
-**Uprzedź:** na telefonie ten układ będzie wyglądał źle i tak ma być. Trzy karty obok siebie nie mieszczą się na wąskim ekranie. Naprawimy to na następnych zajęciach.
+**Czego jeszcze nie wymagamy:** ustawiania elementów obok siebie. Karty mogą na razie stać jedna pod drugą. Obok siebie ustawimy je na następnych zajęciach.
 
-**Termin:** przed ćwiczeniami 6.
+**Termin:** przed ćwiczeniami 5.
 
 **Czas:** około 85. minuty.
 
@@ -654,25 +702,21 @@ nav { display: flex; gap: 24px; }
 <Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
 
 <Agenda>
-  <AgendaItem title="display: flex" note="Na rodzicu. Dzieci ustawiają się w rzędzie" />
-  <AgendaItem title="Dwie osie" note="flex-direction: row albo column" />
-  <AgendaItem title="justify-content" note="Rozmieszczenie wzdłuż osi głównej" />
-  <AgendaItem title="align-items" note="Wyrównanie w poprzek osi" />
-  <AgendaItem title="gap i flex: 1" note="Odstępy między elementami i równy podział miejsca" />
-  <AgendaItem title="Grid" note="Siatka wierszy i kolumn: repeat(3, 1fr)" />
+  <AgendaItem title="Box model" note="Treść, padding, border, margin" />
+  <AgendaItem title="box-sizing" note="border-box: szerokość oznacza całe pudełko" />
+  <AgendaItem title="Blokowe i liniowe" note="div i span, display: inline-block" />
+  <AgendaItem title="Karta" note="border, border-radius, box-shadow, background" />
+  <AgendaItem title=":hover" note="Styl po najechaniu myszą, wygładzony przez transition" />
+  <AgendaItem title="Kontener" note="max-width i margin: 0 auto" />
 </Agenda>
-
-<Download href="/materialy/html-css/sciagi/css.html" label="Ściąga CSS" note="flexbox jest w trzecim rzędzie" open />
 
 <Notes>
 
 **O czym mówisz:** Podsumowanie w sześciu hasłach.
 
-**Co powtarzasz:** display: flex pisze się na rodzicu, a dzieci ustawiają się w rzędzie. Są dwie osie, a kierunek ustawia flex-direction: row albo column. justify-content rozmieszcza elementy wzdłuż osi głównej. align-items wyrównuje je w poprzek osi. gap robi odstępy między elementami, a flex: 1 dzieli miejsce po równo. Grid to siatka wierszy i kolumn, np. repeat(3, 1fr).
+**Co powtarzasz:** Box model: każde pudełko to treść, padding (odstęp w środku), border (ramka) i margin (odstęp na zewnątrz). box-sizing: border-box sprawia, że szerokość oznacza całe pudełko. Elementy są blokowe (div) albo liniowe (span), a display: inline-block daje coś pośredniego. Kartę robią border, border-radius, box-shadow i background. :hover to wygląd po najechaniu myszą, a transition wygładza zmianę. Kontener to max-width i margin: 0 auto.
 
-**Co widać na dole:** przycisk otwierający ściągę CSS. Flexbox jest tam w trzecim rzędzie.
-
-**Pytanie na pożegnanie:** na którym elemencie piszemy display: flex? Na rodzicu.
+**Pytanie na pożegnanie:** czym różni się padding od margin? Padding jest w środku pudełka, między treścią a ramką, i ma kolor tła. Margin jest na zewnątrz, między pudełkiem a sąsiadami, i jest przezroczysty. Jeśli pierwsza zapytana osoba odpowie bez wahania, zajęcia się udały.
 
 </Notes>
 
@@ -680,15 +724,15 @@ nav { display: flex; gap: 24px; }
 
 <Ask
   kicker="Następne ćwiczenia"
-  title="Otwórzcie swoją stronę na telefonie"
-  lead="Trzy karty obok siebie na ekranie szerokości dłoni. Zobaczymy, co się psuje, i naprawimy to."
+  title="Jak postawić pudełka obok siebie"
+  lead="Menu w jednym rzędzie, trzy karty w kolumnach, treść na środku ekranu. Flexbox."
 />
 
 <Notes>
 
-**O czym mówisz:** Zapowiedź ćwiczeń 6. Większość ludzi ogląda strony na telefonie. Układ zrobiony dziś na dużym ekranie na telefonie się rozsypie: trzy karty obok siebie na ekranie szerokości dłoni są nieczytelne. Następnym razem zobaczymy, co się psuje, i to naprawimy.
+**O czym mówisz:** Zapowiedź ćwiczeń 5. Dziś pudełka stały jedno pod drugim. Następnym razem nauczymy się stawiać je obok siebie: menu w jednym rzędzie, trzy karty w kolumnach, treść na środku ekranu.
 
-**Zadanie na pożegnanie:** przed następnymi zajęciami zwęźcie okno przeglądarki ze swoją stroną do szerokości telefonu i zapamiętajcie, co wygląda najgorzej.
+**Pojęcia:** Flexbox to sposób układania elementów w CSS, włączany jedną linijką. Pełna nazwa to Flexible Box Layout, czyli układ elastycznych pudełek.
 
 **Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
 
@@ -696,89 +740,149 @@ nav { display: flex; gap: 24px; }
 
 ---
 
-<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
+<Section title="Zapas" note="Kolejne poziomy zabawy i dodatkowe zadanie" />
 
 <Notes>
 
-**O czym mówisz:** Część dodatkowa. Trzy zadania, razem 40 minut. Dwa dotyczą gridu, jedno powtarza flexbox.
+**O czym mówisz:** Część dodatkowa, razem 30 minut. Dwa kolejne poziomy zabawy „Odwzoruj obrazek” i jedno zadanie do projektu.
 
-**Co jest w środku:** gra Grid Garden, galeria zdjęć na siatce i stopka w trzech kolumnach.
+**Jak prowadzić:** poziomy zabawy dobrze działają jako wyścig. Kto pierwszy pokaże zgodny obrazek, wygrywa. Rozwiązania są w notatkach przy każdym poziomie i w repozytorium: rozwiazania/html-css/cele/.
 
 </Notes>
 
 ---
 
-<Exercise title="Grid Garden" time="15 min" result="Dziesięć poziomów gry o gridzie: podlane marchewki.">
+<Head kicker="Zabawa · poziom 2 · 10 min">Odwzoruj obrazek</Head>
 
-1. Otwórzcie [cssgridgarden.com](https://cssgridgarden.com).
-2. Wpisujecie właściwość, która podleje wskazane grządki.
-3. Przejdźcie poziomy od 1 do 10.
-4. Zwróćcie uwagę: kolumny i wiersze liczy się od 1, nie od 0.
-5. **Dla szybszych:** kolejne poziomy do końca gry.
+<TwoCol media>
+<Col label="Tarcza">
 
-</Exercise>
+- Trzy pudełka, jedno w drugim
+- Rozmiar robi `padding`, nie `width`
+- Każde pudełko jest kołem
+
+<CodeDemo id="cel-2" title="Poziom 2" compact>
+
+```html
+<div class="a">
+  <div class="b">
+    <div class="c"></div>
+  </div>
+</div>
+```
+
+```css
+/* Kolory: tło strony #f6f3ee, czerwony #c8553d, biały #ffffff */
+
+.a {
+  width: 100px;
+}
+```
+
+</CodeDemo>
+
+</Col>
+<Col>
+
+![Cel poziomu 2: czerwono-biała tarcza na jasnym tle](/materialy/html-css/cele/poziom-2.png)
+
+</Col>
+</TwoCol>
 
 <Notes>
 
-**O czym mówisz:** Druga gra tych samych autorów, tym razem o gridzie. Zamiast żab jest ogród: trzeba wpisać właściwość, która podleje grządki z marchewkami.
+**O czym mówisz:** Poziom drugi: czerwono-biała tarcza, czyli trzy koła jedno w drugim.
 
-**Co robią studenci:** Otwierają cssgridgarden.com. Wpisują właściwość, która umieści wodę na wskazanych polach siatki. Przechodzą poziomy od 1 do 10.
+**Co widać:** Po lewej wskazówki i kod startowy. W HTML trzy elementy div zagnieżdżone jeden w drugim, z klasami a, b i c. W CSS komentarz z kolorami i szerokość zewnętrznego pudełka. Po prawej obrazek docelowy.
 
-**Pojęcia:** grid-column-start i grid-column-end to właściwości elementu w siatce. Mówią, od której linii siatki element się zaczyna i na której kończy. Linie siatki liczy się od 1, nie od 0: pierwsza kolumna leży między linią 1 a linią 2.
+**Lekcja z tego poziomu:** padding rodzica odsuwa dziecko od krawędzi. Trzy zagnieżdżone pudełka z paddingiem dają więc pierścienie. Rozmiar robi tu padding, a nie width.
 
-**Jak traktować to zadanie:** to materiał ponad program. Nagroda dla grupy, która szybko skończyła wzorce.
+**Rozwiązanie:** Reguła body: background #f6f3ee. Klasa a: width 100px, margin 90px auto, padding 40px, background #c8553d, border-radius 50%. Klasa b: padding 30px, background #ffffff, border-radius 50%. Klasa c: height 40px, background #c8553d, border-radius 50%.
 
-**Czas:** 15 minut.
+**Skąd te liczby:** zewnętrzne pudełko ma 100 pikseli miejsca w środku i 40 pikseli paddingu z każdej strony, czyli koło o średnicy 180. Środkowe pudełko wypełnia te 100 pikseli. Ma padding 30 z każdej strony, więc na najmniejsze zostaje 40 pikseli szerokości. Dlatego najmniejsze dostaje wysokość 40: szerokość i wysokość muszą być równe, żeby wyszło koło.
+
+**Podpowiedź, gdy środek nie jest kołem:** najmniejsze pudełko potrzebuje wysokości równej swojej szerokości.
+
+**Czas:** 10 minut.
 
 </Notes>
 
 ---
 
-<Exercise title="Galeria na gridzie" time="15 min" result="Galeria zdjęć w trzech kolumnach na jednej z podstron.">
+<Head kicker="Zabawa · poziom 3 · 10 min">Odwzoruj obrazek</Head>
 
-1. Dodajcie `div` z klasą `galeria` i sześcioma obrazami.
-2. Rodzicowi dajcie `display: grid` i trzy równe kolumny.
-3. Dodajcie `gap` i zaokrąglenie obrazów.
-4. Obrazy mają różne proporcje? Ustawcie im tę samą wysokość i `object-fit: cover`.
-5. **Dla szybszych:** pierwszy obraz na szerokość dwóch kolumn: `grid-column: span 2`.
+<TwoCol media>
+<Col label="Bilet">
 
-</Exercise>
+- Karta z cieniem i paskiem u góry
+- Kod rabatowy w ramce z kresek
+- Wszystko, czego uczyliśmy się dziś
+
+<CodeDemo id="cel-3" title="Poziom 3" compact>
+
+```html
+<div class="bilet">
+  <h2>BREW</h2>
+  <p>Kawa gratis</p>
+  <span class="kod">KOD: HTML</span>
+</div>
+```
+
+```css
+/* Kolory: tło strony #e9eef5, zielony #1f6f5c, biały #ffffff */
+
+body {
+  font-family: sans-serif;
+}
+```
+
+</CodeDemo>
+
+</Col>
+<Col>
+
+![Cel poziomu 3: biały bilet z zielonym paskiem i kodem w ramce z kresek](/materialy/html-css/cele/poziom-3.png)
+
+</Col>
+</TwoCol>
 
 <Notes>
 
-**O czym mówisz:** Zadanie dodatkowe: galeria zdjęć w trzech kolumnach na jednej z podstron projektu.
+**O czym mówisz:** Poziom trzeci: bilet z kodem rabatowym. Łączy wszystko, czego uczyliśmy się dziś.
 
-**Co robią studenci:** Dodają div z klasą galeria i sześcioma obrazami. Rodzicowi dają display: grid i trzy równe kolumny. Dodają gap i zaokrąglenie obrazów. Gdy obrazy mają różne proporcje, ustawiają im tę samą wysokość i object-fit: cover.
+**Co widać:** Po lewej wskazówki i kod startowy. W HTML div z klasą bilet, a w nim nagłówek „BREW”, akapit „Kawa gratis” i span z klasą kod. W CSS komentarz z kolorami i krój bezszeryfowy. Po prawej cel: biała karta z cieniem, zielonym paskiem u góry i kodem w ramce z kresek.
 
-**Wzorcowe rozwiązanie:** Reguła .galeria: display: grid, grid-template-columns: repeat(3, 1fr), gap: 12px. Reguła dla obrazów w galerii: width: 100%, height: 180px, object-fit: cover.
+**Rozwiązanie:** Reguła body: background #e9eef5. Klasa bilet: width 300px, margin 50px auto, padding 32px, background #ffffff, border-top 16px solid #1f6f5c, border-radius 16px, box-shadow 0 10px 30px rgb(0 0 0 / 0.15), text-align center. Klasa kod: display inline-block, padding 8px 20px, border 2px dashed #1f6f5c, border-radius 99px.
 
-**Pojęcia:** object-fit: cover przycina obraz do rozmiaru pudełka zamiast go rozciągać. To ta sama właściwość co w karcie profilowej z zapasu ćwiczeń 4. `grid-column: span 2` z kroku dla szybszych znaczy: „ten element zajmuje dwie kolumny”.
+**Dwie pułapki:** Zielony pasek to ramka tylko z jednej strony, czyli border-top. span jest elementem liniowym, więc bez display: inline-block jego padding w pionie nachodzi na tekst.
 
-**Kto nie ma sześciu zdjęć:** używa trzech z paczki zdjecia.zip po dwa razy.
+**Pojęcia:** dashed to styl ramki z kresek. border-top to ramka tylko u góry.
 
-**Czas:** 15 minut.
+**Czas:** 10 minut.
 
 </Notes>
 
 ---
 
-<Exercise title="Stopka w trzech kolumnach" time="10 min" result="Stopka z trzema kolumnami: o stronie, linki, kontakt.">
+<Exercise title="Karta profilowa" time="10 min" result="Wizytówka: okrągłe zdjęcie, imię, jedno zdanie i przycisk.">
 
-1. W `footer` zróbcie trzy `div`: krótki opis, lista linków, dane kontaktowe.
-2. Stopce dajcie `display: flex` i `gap`.
-3. Kolumnom dajcie `flex: 1`.
-4. Dodajcie tło, `padding` i mniejszy rozmiar tekstu.
-5. **Dla szybszych:** wiersz z prawami autorskimi pod kolumnami, na całą szerokość.
+1. Zbudujcie kartę z `img`, `h3`, `p` i linkiem z klasą `przycisk`.
+2. Zdjęcie: kwadrat o boku 120px i `border-radius: 50%`.
+3. Wyśrodkujcie zawartość karty przez `text-align: center`.
+4. Dodajcie kartę do podstrony „O mnie” lub „Kontakt” w projekcie.
+5. **Dla szybszych:** cienka ramka wokół zdjęcia w kolorze akcentu i odstęp między ramką a zdjęciem.
 
 </Exercise>
 
 <Notes>
 
-**O czym mówisz:** Zadanie dodatkowe: stopka z trzema kolumnami. To ten sam wzorzec co rząd kart, tylko w stopce. Dobre powtórzenie dla osób, które potrzebują drugiego podejścia do flexboksa.
+**O czym mówisz:** Zadanie dodatkowe do projektu: karta profilowa, czyli wizytówka z okrągłym zdjęciem.
 
-**Co robią studenci:** W footer robią trzy pudełka div: krótki opis strony, lista linków, dane kontaktowe. Stopce dają display: flex i gap. Kolumnom dają flex: 1. Dodają tło, padding i mniejszy rozmiar tekstu.
+**Co robią studenci:** Budują kartę z obrazu, nagłówka h3, akapitu i linku z klasą przycisk. Zdjęciu ustawiają szerokość i wysokość po 120 pikseli oraz border-radius: 50%, co daje koło. Zawartość karty środkują przez text-align: center. Kartę wstawiają na podstronę „O mnie” albo „Kontakt”.
 
-**Krok dla szybszych:** wiersz z prawami autorskimi pod kolumnami, na całą szerokość. Wymaga dodatkowego pudełka: trzy kolumny trafiają do jednego div z flexboksem, a wiersz z prawami autorskimi stoi pod nim, poza kontenerem flex.
+**Pułapki:** Zdjęcie, które nie jest kwadratem, po nadaniu równej szerokości i wysokości się zniekształci. Rozwiązanie to `object-fit: cover`: obraz zostaje przycięty do kwadratu zamiast rozciągnięty.
+
+**Krok dla szybszych:** ramka wokół zdjęcia to border na elemencie img. Odstęp między ramką a zdjęciem to padding na tym samym elemencie.
 
 **Czas:** 10 minut.
 

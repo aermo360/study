@@ -1,625 +1,712 @@
 ---
-title: "HTML i CSS · W1 · Jak działa WWW"
+title: "HTML i CSS · W1 · Pierwszy CSS"
 footer: "Podstawy HTML i CSS · wykład 1"
 course: Podstawy HTML i CSS
 folder: Podstawy HTML i CSS
-description: "Wykład 1 — internet a WWW, droga od adresu do strony (URL, DNS, HTTP, HTTPS), domena i hosting, wersje HTML, XHTML, standardy i przeglądarki."
+description: "Wykład 1 — podpięcie arkusza stylów, reguła CSS, kolory, typografia, selektory znacznika, klasy i id, kaskada w jednym zdaniu."
+order: 3
 ---
 
 <TitleSlide
   title="Podstawy HTML i CSS"
   badge="Wykład 1"
-  subtitle="Jak działa WWW: od adresu do strony"
+  subtitle="Pierwszy CSS: kolory, tekst, selektory"
   meta="Arkadiusz Morawski"
 />
 
 <Notes>
 
-**O czym mówisz:** Pierwszy wykład. Na ćwiczeniach studenci piszą strony. Na wykładach dowiadują się, co dzieje się dookoła: skąd strona bierze się na ekranie, gdzie leży, ile kosztuje i kto ustala zasady języka, w którym jest napisana.
+**O czym mówisz:** Trzecie ćwiczenia i pierwszy kontakt z CSS. Strona z ćwiczeń 2 ma treść i strukturę, ale wygląda jak dokument sprzed trzydziestu lat. Dziś dostaje kolory i kroje pisma. To pierwszy moment, w którym zaczyna wyglądać jak prawdziwa strona.
 
-**Pojęcia:** WWW to skrót od World Wide Web, czyli „ogólnoświatowa pajęczyna”: system stron połączonych linkami. Potocznie mówi się po prostu „sieć” albo „strony internetowe”.
+**Pojęcia:** CSS to Cascading Style Sheets, czyli kaskadowe arkusze stylów: język opisujący wygląd strony. Arkusz stylów to plik z regułami wyglądu. Selektor to część reguły, która mówi, którego elementu strony reguła dotyczy. Kaskadowe znaczy, że gdy kilka reguł dotyczy tego samego elementu, przeglądarka wybiera zwycięzcę według ustalonych zasad.
 
-**Czas:** 90 minut. Start 5 · skąd się wzięła sieć 15 · od adresu do strony 25 · gdzie mieszka strona 15 · język stron 20 · zamknięcie 10. Pokazy na żywo zajmują około 15 minut, pytania do sali około 10.
+**Czas:** 90 minut. Start 5 · pierwsza reguła 15 · kolory i tekst 25 · selektory 25 · AI jako korepetytor 15 · zamknięcie 5. Zadania z zegarem zajmują 45 minut. Po slajdzie końcowym jest „Zapas”: dwa zadania na 30 minut.
 
-**Przed wykładem:** otwórz w przeglądarce trzy karty do pokazów: info.cern.ch, stronę uczelni i caniuse.com. Narzędzia deweloperskie otwiera klawisz F12. Liczby, ceny i daty na slajdach były sprawdzane jesienią 2026. Ceny domen i hostingu oraz udział WordPressa sprawdź sam przed zajęciami, bo się zmieniają.
+**Czego potrzebują studenci:** strony z ćwiczeń 2, czyli trzech podstron bez wyglądu. Kto jej nie ma, pracuje w piaskownicy na przykładach ze slajdów.
 
-**Po slajdzie końcowym jest sekcja „Zapas”:** dwa krótkie pokazy na 15 minut.
+**Przed zajęciami sprawdź:** czy w pracowni otwierają się strony flukeout.github.io (gra CSS Diner) i fonts.google.com oraz z jakiego czatu AI studenci mogą korzystać w części czwartej.
 
 </Notes>
 
 ---
 
-<Head kicker="Agenda">Plan wykładu</Head>
+<Head kicker="Agenda">Plan zajęć</Head>
 
 <Agenda>
-  <AgendaItem title="Skąd się wzięła sieć" note="Internet a WWW, pierwsza strona świata" />
-  <AgendaItem title="Od adresu do strony" note="URL, DNS, HTTP i kłódka w pasku" />
-  <AgendaItem title="Gdzie mieszka strona" note="Domena, hosting, frontend i backend" />
-  <AgendaItem title="Język stron" note="HTML, XHTML i kto ustala zasady" />
+  <AgendaItem title="Pierwsza reguła" note="Jak podpiąć arkusz i co to jest selektor" />
+  <AgendaItem title="Kolory i tekst" note="Tło, kolor, krój pisma, rozmiar" />
+  <AgendaItem title="Selektory" note="Znacznik, klasa, id i co wygrywa" />
+  <AgendaItem title="AI jako korepetytor" note="Jak pytać, żeby się nauczyć" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Cztery części wykładu. Całość odpowiada na pytanie z pierwszych ćwiczeń: co się dzieje, gdy wpisujemy adres strony. Tam był jeden prosty obrazek, tu jest cała droga.
+**O czym mówisz:** Cztery części zajęć. Na końcu każdy ma stronę z własnymi kolorami i krojem pisma.
 
-**Co znaczą punkty:** Skąd się wzięła sieć: różnica między internetem a WWW i krótka historia. Od adresu do strony: co po kolei dzieje się między naciśnięciem Enter a zobaczeniem strony. Padną skróty URL (adres strony), DNS (system zamieniający nazwy stron na numery serwerów) i HTTP (sposób rozmowy przeglądarki z serwerem). Gdzie mieszka strona: domena to nazwa strony, hosting to miejsce na serwerze. Frontend to część strony działająca w przeglądarce, backend to część działająca na serwerze. Język stron: HTML, jego surowsza odmiana XHTML i organizacje, które ustalają zasady.
+**Co znaczą punkty:** Pierwsza reguła: jak połączyć plik z wyglądem z plikiem HTML i jak wygląda jedno polecenie CSS. Kolory i tekst: tło, kolor liter, krój pisma, rozmiar. Selektory: sposoby wskazania, którego elementu dotyczy reguła. Według nazwy znacznika, według klasy (nazwy, którą sami nadajemy elementom) i według id (nazwy jednego konkretnego elementu). Oraz co się dzieje, gdy dwie reguły się kłócą. AI jako korepetytor: jak pytać czat AI, żeby się czegoś nauczyć, a nie tylko dostać gotowy kod.
 
-**Powiedz studentom:** wszystkie skróty zostaną rozwinięte na kolejnych slajdach. Nie trzeba ich teraz zapisywać.
-
-</Notes>
-
----
-
-<Head kicker="Wykłady">Cztery spotkania i test</Head>
-
-<Agenda>
-  <AgendaItem title="Wykład 1: jak działa WWW" note="Dziś" />
-  <AgendaItem title="Wykład 2: HTML" note="Dla ludzi, wyszukiwarek i czytników ekranu" />
-  <AgendaItem title="Wykład 3: CSS" note="Kaskada, pudełka i układ strony" />
-  <AgendaItem title="Wykład 4: jak dziś powstają strony" note="CMS-y, AI, powtórka i test" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Jak wyglądają wykłady w całym semestrze i jak się je zalicza.
-
-**Co widać:** Cztery spotkania. Pierwsze, dzisiejsze: jak działa sieć WWW. Drugie: HTML z punktu widzenia trzech odbiorców, czyli człowieka, wyszukiwarki i czytnika ekranu (programu czytającego strony na głos osobom niewidomym). Trzecie: CSS, czyli język wyglądu. Czwarte: jak dziś powstają strony, w tym CMS-y (programy do robienia stron bez pisania kodu, np. WordPress) i AI, a na koniec powtórka i test.
-
-**O teście:** odbywa się na ostatnim wykładzie. Pytania zamknięte z pojęć, około 20 minut. Każdy wykład kończy się slajdem „Pytania kontrolne”. Z tych pytań powstaje test, więc warto je notować.
-
-**Powiedz też:** slajdy są dostępne na stronie grupy i można je wydrukować do PDF z przeglądarki.
-
-**Dopasuj do regulaminu uczelni:** formę zaliczenia wykładu, termin i skalę ocen.
+**Zaraz po planie jest rozgrzewka:** trzy pytania do kliknięcia. Sala głosuje rękami albo chórem, Ty klikasz wybraną odpowiedź.
 
 </Notes>
 
 ---
 
-<Section number="01" title="Skąd się wzięła sieć" note="Internet i WWW to dwie różne rzeczy" />
+<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie z HTML</Head>
 
-<Notes>
-
-**O czym mówisz:** Pierwsza część. Słów „internet” i „WWW” używamy zamiennie, a to dwie różne rzeczy. Internet jest o ponad dwadzieścia lat starszy. Ta część tłumaczy różnicę i pokazuje, skąd wzięły się strony.
-
-**Co będzie w tej części:** pytanie do sali, porównanie internetu i WWW, oś czasu od 1969 do 1993 roku, pokaz pierwszej strony świata i jeden cytat.
-
-**Czas:** około 5. minuty. Ta część trwa 15 minut.
-
-</Notes>
-
----
-
-<Ask
-  title="Internet i WWW to to samo?"
-  lead="Używamy tych słów zamiennie. Jedno z nich jest o dwadzieścia lat starsze."
+<Quiz
+  question="Który atrybut obrazu jest obowiązkowy poza `src`?"
+  answers="`alt`|`title`|`width`|`href`"
+  correct="1"
+  why="`alt` to tekst alternatywny: czyta go czytnik ekranu, widzi wyszukiwarka i każdy, komu obraz się nie wczyta."
 />
 
 <Notes>
 
-**O czym mówisz:** Zadaj pytanie i poproś salę o przykłady. Czy komunikator w telefonie, gra sieciowa albo Netflix w telewizorze to „strona WWW”? Nie. A jednak wszystkie działają przez internet.
+**O czym mówisz:** Pierwsze pytanie rozgrzewki. Poprawna odpowiedź to pierwsza: `alt`.
 
-**Odpowiedź, która pojawi się na następnym slajdzie:** internet to sieć połączonych komputerów. WWW to jedna z wielu rzeczy, które w tej sieci działają.
+**Wyjaśnienie:** alt to tekst alternatywny, czyli opis obrazu słowami. Czyta go czytnik ekranu osobom niewidomym, widzi go wyszukiwarka i każdy, komu obraz się nie wczytał.
 
-**Wyjaśnienie zagadki ze slajdu:** starszy jest internet. Jego początki to 1969 rok. Sieć WWW ruszyła publicznie w 1991 roku, czyli 22 lata później.
+**Dlaczego pozostałe odpowiedzi są złe:** `title` to nieobowiązkowy atrybut, którego treść pojawia się w dymku po najechaniu myszą. `width` to szerokość obrazu, przydatna, ale nieobowiązkowa. `href` to atrybut linku, a nie obrazu.
+
+**Jak działa quiz:** kliknięcie odpowiedzi pokazuje, czy była dobra, i wyświetla wyjaśnienie. Przycisk „Jeszcze raz” czyści wybór. Kliknięcia widać też w oknie prelegenta.
 
 </Notes>
 
 ---
 
-<Head kicker="Skąd się wzięła sieć">Sieć dróg i to, co po niej jeździ</Head>
+<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie z HTML</Head>
 
-<TwoCol>
-<Col label="Internet">
-
-- Sieć połączonych komputerów i kabli
-- Działa od 1969 roku
-- Przenosi dowolne dane
-- Poczta, gry, komunikatory, wideo
-
-</Col>
-<Col label="WWW" panel>
-
-- Strony połączone linkami
-- Działa od 1991 roku
-- Jedna z wielu usług internetu
-- To nią zajmujemy się na tym przedmiocie
-
-</Col>
-</TwoCol>
-
-<Explain>
-  <Term word="Internet">Ogólnoświatowa sieć połączonych urządzeń. Sama infrastruktura: kable, routery i zasady przesyłania danych.</Term>
-  <Term word="WWW (World Wide Web)">System stron połączonych linkami, oglądanych w przeglądarce. Korzysta z internetu, tak jak samochód korzysta z dróg.</Term>
-</Explain>
+<Quiz
+  question="Który znacznik oznacza główną treść strony?"
+  answers="`<main>`|`<body>`|`<header>`|`<div>`"
+  correct="1"
+  why="`body` to cała widoczna strona, `header` to jej nagłówek, a `div` nie mówi nic. Główną treść oznacza `main`, jeden na stronę."
+/>
 
 <Notes>
 
-**O czym mówisz:** Internet to infrastruktura, czyli kable, urządzenia i zasady przesyłania danych. WWW to jedna z usług, które z tej infrastruktury korzystają.
+**O czym mówisz:** Drugie pytanie. Poprawna odpowiedź to pierwsza: `<main>`.
 
-**Co widać:** Po lewej internet: sieć połączonych komputerów, działa od 1969 roku, przenosi dowolne dane. Korzystają z niego poczta elektroniczna, gry, komunikatory, serwisy z filmami. Po prawej WWW: strony połączone linkami, działa od 1991 roku, jedna z wielu usług internetu i jedyna, którą zajmujemy się na tym przedmiocie.
+**Wyjaśnienie:** main oznacza główną treść strony, czyli to, po co użytkownik przyszedł. Jest jeden na stronę.
 
-**Pojęcia:** Internet to ogólnoświatowa sieć połączonych urządzeń. Router to urządzenie, które kieruje dane właściwą drogą przez sieć: takie samo, tylko mniejsze, stoi w domu przy Wi-Fi. WWW, czyli World Wide Web, to system dokumentów połączonych linkami, oglądanych w przeglądarce.
+**Dlaczego pozostałe są złe:** `<body>` zawiera całą widoczną stronę, razem z nagłówkiem, menu i stopką. `<header>` to nagłówek strony, czyli górna część z nazwą i menu. `<div>` to pudełko bez znaczenia: nic nie mówi o tym, co zawiera.
 
-**Porównanie:** internet to sieć dróg. WWW to jeden z rodzajów ruchu po tych drogach, np. autobusy. Po tych samych drogach jeżdżą też inne pojazdy: poczta, komunikatory, gry, filmy.
-
-**Wniosek praktyczny:** aplikacja w telefonie korzysta z internetu, ale nie musi korzystać z WWW. Strona internetowa zawsze korzysta z obu.
+**Jeśli większość wybierze body:** przypomnij różnicę. body to wszystko, main to tylko najważniejsza część w środku.
 
 </Notes>
 
 ---
 
-<Head kicker="Skąd się wzięła sieć">Od sieci wojskowo-naukowej do stron dla każdego</Head>
+<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie z HTML</Head>
 
-<Timeline>
-  <TimelineItem year="1969" title="ARPANET" note="Pierwsze połączenie między komputerami uczelni w USA" />
-  <TimelineItem year="1983" title="TCP/IP" note="Wspólny język sieci. Tak powstaje internet" />
-  <TimelineItem year="1989" title="Pomysł WWW" note="Propozycja systemu dokumentów połączonych linkami" who="Tim Berners-Lee, CERN" />
-  <TimelineItem year="1991" title="Pierwsza strona" note="6 sierpnia publicznie. 17 sierpnia Polska łączy się z internetem" />
-  <TimelineItem year="1993" title="WWW dla wszystkich" note="CERN oddaje technologię za darmo. Pojawia się przeglądarka Mosaic z obrazkami" />
-</Timeline>
+<Quiz
+  question="Plik `kontakt.html` leży obok `index.html`. Który link jest poprawny?"
+  answers='`href="kontakt.html"`|`href="C:\strona\kontakt.html"`|`src="kontakt.html"`|`link="kontakt.html"`'
+  correct="1"
+  why="Link ma atrybut `href`, a ścieżka względna to sama nazwa pliku. Ścieżka z dysku C: działa tylko na jednym komputerze."
+/>
 
 <Notes>
 
-**O czym mówisz:** Historia w pięciu datach. Najpierw powstała sieć łącząca komputery, dopiero potem ktoś wymyślił, jak w tej sieci publikować dokumenty z linkami.
+**O czym mówisz:** Trzecie pytanie. Poprawna odpowiedź to pierwsza: `href="kontakt.html"`.
 
-**Co widać, data po dacie:** 1969: ARPANET, pierwsza sieć łącząca komputery kilku amerykańskich uczelni. Finansowało ją wojsko USA, używali naukowcy. 1983: ARPANET przechodzi na TCP/IP, wspólny zestaw zasad przesyłania danych. Od tego momentu różne sieci mogą się ze sobą łączyć i mówimy o internecie. 1989: Tim Berners-Lee, brytyjski informatyk pracujący w CERN, proponuje system dokumentów połączonych linkami. 1991: 6 sierpnia publicznie ogłasza projekt WWW i pierwszą stronę. 17 sierpnia tego samego roku Polska po raz pierwszy łączy się z internetem. 1993: CERN oddaje technologię WWW za darmo, a przeglądarka Mosaic jako pierwsza popularna pokazuje obrazki w treści strony.
+**Wyjaśnienie:** link ma atrybut href. Skoro plik leży w tym samym folderze, wystarczy sama nazwa pliku. To ścieżka względna, czyli liczona od pliku, w którym piszemy.
 
-**Pojęcia:** ARPANET to sieć agencji ARPA (Advanced Research Projects Agency), działającej przy amerykańskim Departamencie Obrony. TCP/IP to Transmission Control Protocol i Internet Protocol: dwa zestawy reguł, które opisują, jak dzielić dane na paczki, adresować je i składać z powrotem. CERN to Europejska Organizacja Badań Jądrowych, ośrodek fizyki pod Genewą. Mosaic to przeglądarka stworzona na Uniwersytecie Illinois, przodek późniejszych przeglądarek.
+**Dlaczego pozostałe są złe:** ścieżka zaczynająca się od `C:\` wskazuje miejsce na dysku jednego komputera, więc po przeniesieniu strony przestaje działać. `src` to atrybut obrazu, nie linku. Atrybut o nazwie `link` nie istnieje.
 
-**Dlaczego Berners-Lee to wymyślił:** naukowcy z całego świata nie mogli łatwo wymieniać się dokumentami, bo każdy komputer miał inny system. Zaproponował trzy rzeczy: wspólny format dokumentu (HTML), wspólny sposób przesyłania (HTTP) i wspólny sposób adresowania (URL). Wszystkie trzy działają do dziś i wszystkie trzy pojawią się na tym wykładzie.
-
-**Najważniejsza decyzja:** 30 kwietnia 1993 CERN udostępnił technologię WWW każdemu, bez opłat i licencji. Dzięki temu sieć nie ma właściciela.
-
-**Polski wątek:** 17 sierpnia 1991 z Wydziału Fizyki Uniwersytetu Warszawskiego nawiązano pierwsze połączenie internetowe z Uniwersytetem w Kopenhadze.
-
-**Źródła:** CERN, „A short history of the Web” (home.cern). Postępy Fizyki, „Początki Internetu w Polsce”.
+**Po co to pytanie:** przyda się za pięć minut. Arkusz stylów podpina się do strony tak samo: ścieżką względną w atrybucie href.
 
 </Notes>
 
 ---
 
-<Head kicker="Skąd się wzięła sieć">Pierwsza strona świata wciąż działa</Head>
-
-<Tools>
-  <Tool name="info.cern.ch" by="CERN · 1991" tag="pokaz na żywo" url="info.cern.ch">
-    Pod tym adresem działał pierwszy serwer WWW na świecie. CERN przywrócił tam pierwszą stronę.
-  </Tool>
-  <Tool name="Co na niej jest" by="Sam tekst i linki">
-    Żadnych obrazów, kolorów ani menu. Wyjaśnia, czym jest WWW i jak postawić własny serwer.
-  </Tool>
-</Tools>
-
-<Explain>
-  <Term word="Hipertekst">Tekst z linkami do innych tekstów. Od niego pochodzi „HT” w skrótach HTML i HTTP.</Term>
-</Explain>
+<Section number="01" title="Pierwsza reguła" note="Jeden plik zmienia wygląd całej strony" />
 
 <Notes>
 
-**O czym mówisz:** Pierwsza strona internetowa na świecie istnieje do dziś i można ją otworzyć. Za chwilę pokażesz ją na żywo.
+**O czym mówisz:** Pierwsza część. Wygląd strony zapisuje się w osobnym pliku. Jeden taki plik potrafi zmienić wygląd wszystkich podstron naraz. Zaczniemy od jednej reguły i od tego, jak połączyć plik CSS z plikiem HTML.
 
-**Co widać:** Dwie karty. Pierwsza: adres info.cern.ch. Pod tym adresem działał pierwszy serwer WWW, a CERN przywrócił tam kopię pierwszej strony. Druga: co na tej stronie jest. Sam tekst i linki, bez obrazów, kolorów i menu. Strona wyjaśnia, czym jest WWW i jak uruchomić własny serwer.
+**Co będzie w tej części:** pokaz jednej strony w trzech różnych „ubraniach”, budowa reguły CSS, podpięcie arkusza do strony i krótkie zadanie: zmiana koloru tła.
 
-**Pojęcia:** Hipertekst to tekst z linkami do innych tekstów. Od tego słowa pochodzą litery „HT” w skrótach HTML (HyperText Markup Language) i HTTP (HyperText Transfer Protocol).
-
-**Pokaz, 3 minuty:** otwórz info.cern.ch i wejdź w link „Browse the first website”. Kliknij prawym przyciskiem i wybierz „Wyświetl źródło strony”. Pokaż sali, że w kodzie są znaczniki znane z ćwiczeń: nagłówki, akapity i linki z atrybutem href.
-
-**Wniosek:** strona napisana ponad trzydzieści lat temu wyświetla się poprawnie w dzisiejszej przeglądarce. To celowa cecha WWW: nowe przeglądarki rozumieją stare strony.
-
-**Gdyby adres się zmienił:** wyszukaj „CERN first website”.
+**Czas:** około 5. minuty. Ta część trwa 15 minut, w tym 5 minut zadania.
 
 </Notes>
 
 ---
 
-<Quote author="Tim Berners-Lee" role="twórca WWW, ceremonia otwarcia igrzysk w Londynie, 2012">
-This is for everyone. To jest dla wszystkich.
-</Quote>
+<Head kicker="Pierwsza reguła">Ten sam HTML, trzy arkusze</Head>
+
+<Row>
+  <Browser src="/materialy/html-css/demo/wizytowka.html" css="/materialy/html-css/demo/arkusze/klasyczny.css" url="klasyczny.css" zoom="1.5" />
+  <Browser src="/materialy/html-css/demo/wizytowka.html" css="/materialy/html-css/demo/arkusze/nowoczesny.css" url="nowoczesny.css" zoom="1.5" />
+  <Browser src="/materialy/html-css/demo/wizytowka.html" css="/materialy/html-css/demo/arkusze/nocny.css" url="nocny.css" zoom="1.5" />
+</Row>
 
 <Notes>
 
-**O czym mówisz:** Cytat twórcy WWW. Zdanie „This is for everyone”, czyli „To jest dla wszystkich”, Tim Berners-Lee wysłał na żywo ze stadionu podczas ceremonii otwarcia igrzysk olimpijskich w Londynie w 2012 roku. Siedział przy komputerze na środku stadionu, a zdanie wyświetliło się na trybunach.
+**O czym mówisz:** Najważniejsza idea CSS w jednym obrazku. Treść strony i jej wygląd to dwie osobne rzeczy. Wygląd można wymienić bez dotykania treści.
 
-**Co ono znaczy:** sieć WWW nie ma właściciela, a strony mają działać u każdego. Na dowolnym urządzeniu, w dowolnej przeglądarce, także dla osoby niewidomej, która strony słucha, a nie ogląda.
+**Co widać:** Trzy okienka przeglądarki obok siebie. We wszystkich jest dokładnie ten sam plik HTML: wizytówka „Ola Nowak”, podobna do strony z ćwiczeń 2. Różni je tylko podpięty plik CSS. Pierwszy arkusz, klasyczny: krój szeryfowy, stonowane kolory. Drugi, nowoczesny: krój bezszeryfowy i mocniejszy akcent. Trzeci, nocny: ciemne tło i jasny tekst. Nazwa arkusza jest w pasku adresu każdego okienka.
 
-**Powiedz:** do tej myśli wrócimy na wykładzie 2, przy dostępności, czyli projektowaniu stron tak, żeby mogły z nich korzystać osoby z niepełnosprawnościami.
+**Pojęcia:** Krój szeryfowy ma małe „stopki” na końcach liter, jak Times New Roman. Bezszeryfowy ich nie ma, jak Arial.
 
-</Notes>
+**Liczby do podania:** każdy z trzech arkuszy ma około trzydziestu linijek.
 
----
+**Wniosek:** zmiana jednego pliku CSS zmienia wygląd wszystkich podstron, do których jest podpięty. Dlatego firmy mogą odświeżyć wygląd całego serwisu bez przepisywania treści.
 
-<Section number="02" title="Od adresu do strony" note="Co dzieje się w sekundę po naciśnięciu Enter" />
-
-<Notes>
-
-**O czym mówisz:** Druga część i najważniejsza na tym wykładzie. Prześledzimy krok po kroku, co dzieje się w sekundę po naciśnięciu Enter w pasku adresu.
-
-**Co będzie w tej części:** schemat pięciu kroków, budowa adresu strony, system nazw DNS, rozmowa przeglądarki z serwerem (HTTP), kody odpowiedzi takie jak 404, szyfrowanie (HTTPS) i pokaz na żywo w narzędziach przeglądarki.
-
-**Czas:** około 20. minuty. Ta część trwa 25 minut, w tym 8 minut pokazu. To najtrudniejszy fragment wykładu: mów wolniej i wracaj do schematu z następnego slajdu.
+**Dla chętnych:** arkusze można obejrzeć pod adresem study.growthhacking.pl/materialy/html-css/demo/arkusze/klasyczny.css (oraz nowoczesny.css i nocny.css) i po zajęciach podpiąć do własnej strony.
 
 </Notes>
 
 ---
 
-<Head kicker="Od adresu do strony">Pięć kroków w jedną sekundę</Head>
-
-<NodeFlow nodes="Adres:wpisujesz albo klikasz link|DNS:zamienia nazwę na numer serwera|Żądanie:przeglądarka prosi o plik|Odpowiedź:serwer odsyła HTML|Strona:przeglądarka dobiera resztę i rysuje" />
-
-<Notes>
-
-**O czym mówisz:** Mapa całej części. Każdy z kolejnych slajdów rozwija jeden bloczek tego schematu.
-
-**Co widać:** Pięć kroków. Adres: wpisujesz go albo klikasz link. DNS: system, który zamienia nazwę strony na numer serwera. Żądanie: przeglądarka wysyła do serwera prośbę o plik. Odpowiedź: serwer odsyła plik HTML. Strona: przeglądarka pobiera resztę potrzebnych plików i rysuje stronę.
-
-**Opowiedz to jak historię jednej wizyty:** Wpisuję adres uczelni. Przeglądarka nie wie, gdzie stoi ten serwer, więc pyta DNS. Dostaje numer i wysyła pod ten numer prośbę o stronę. Serwer odsyła plik HTML. Przeglądarka czyta go i odkrywa, że potrzebuje jeszcze arkusza CSS i pięciu zdjęć, więc wysyła kolejne prośby. Dopiero z kompletu rysuje stronę.
-
-**Pojęcia:** Żądanie, po angielsku request, to prośba przeglądarki. Odpowiedź, po angielsku response, to to, co odsyła serwer. Serwer to komputer włączony całą dobę, na którym leżą pliki strony.
-
-</Notes>
-
----
-
-<Head kicker="Od adresu do strony">Adres rozłożony na części</Head>
+<Head kicker="Pierwsza reguła">Anatomia reguły CSS</Head>
 
 <Anatomy
-  lang="Adres URL"
-  parts="https://:protokół|uczelnia.pl:domena|/plan.html:ścieżka do pliku|?dzien=sobota:parametry"
+  lang="Jedna reguła"
+  parts="h1:selektor|{:|color:właściwość|::|green:wartość|;:|}:"
 />
 
 <Explain>
-  <Term word="URL (Uniform Resource Locator)">Pełny adres jednego zasobu w sieci: strony, obrazu, pliku.</Term>
-  <Term word="Protokół">Umówiony sposób rozmowy między przeglądarką a serwerem. Dla stron to HTTP albo jego szyfrowana wersja HTTPS.</Term>
-  <Term word="Domena">Nazwa serwisu, łatwa do zapamiętania dla ludzi.</Term>
+  <Term word="Selektor">Mówi, których elementów dotyczy reguła. Tutaj: wszystkich nagłówków h1.</Term>
+  <Term word="Deklaracja">Para właściwość i wartość, zakończona średnikiem. W jednej regule może być wiele deklaracji.</Term>
 </Explain>
 
 <Notes>
 
-**O czym mówisz:** Adres strony nie jest przypadkowym ciągiem znaków. Składa się z czterech części i każda coś znaczy.
+**O czym mówisz:** CSS składa się z reguł. Każda reguła mówi: „te elementy mają wyglądać tak”. Na slajdzie jest jedna reguła rozłożona na części.
 
-**Co widać:** Adres rozłożony na części. `https://` to protokół, czyli sposób rozmowy z serwerem. `uczelnia.pl` to domena, czyli nazwa serwisu. `/plan.html` to ścieżka do pliku na serwerze. `?dzien=sobota` to parametry, czyli dodatkowe informacje dla serwera.
+**Co widać:** `h1` to selektor: wskazuje, których elementów dotyczy reguła, tu wszystkich nagłówków h1. Nawias klamrowy otwiera listę ustawień. `color` to właściwość, czyli cecha, którą zmieniamy, tu kolor tekstu. Dwukropek oddziela właściwość od wartości. `green` to wartość, czyli zielony. Średnik kończy ustawienie. Nawias klamrowy zamyka regułę.
 
-**Jak to czytać od lewej:** jak rozmawiamy (protokół), z kim (domena), o co prosimy (ścieżka), z jakimi dodatkowymi informacjami (parametry po znaku zapytania).
+**Jak to przeczytać na głos:** „każdy nagłówek h1 ma mieć kolor zielony”.
 
-**Pojęcia:** URL to Uniform Resource Locator, czyli „ujednolicony lokalizator zasobu”: pełny adres jednej rzeczy w sieci. Zasób to wszystko, co ma adres: strona, obraz, plik. Protokół to umówiony sposób rozmowy między przeglądarką a serwerem. Domena to nazwa serwisu łatwa do zapamiętania. Parametr to para nazwa i wartość, np. dzien=sobota. Kilka parametrów oddziela się znakiem &.
+**Pojęcia:** Selektor to wskazanie elementów. Właściwość to cecha wyglądu, np. kolor, rozmiar, tło. Wartość to to, na co ją ustawiamy. Deklaracja to para właściwość i wartość zakończona średnikiem. W jednej regule może być wiele deklaracji, każda w osobnej linii.
 
-**Powiąż z ćwiczeniami:** ścieżka w adresie wygląda jak ścieżka do pliku w folderze, bo często właśnie nią jest. Tak samo studenci układają pliki projektu. Gdy ścieżki nie ma, serwer szuka pliku index.html. Stąd nazwa strony głównej.
+**Gdzie są nawiasy klamrowe na klawiaturze:** Shift i dwa klawisze na prawo od litery P.
 
-**Przykłady parametrów z życia:** wyszukiwana fraza w adresie Google, numer strony wyników w sklepie. W marketingu parametry UTM, czyli dopiski w linku z kampanii, po których narzędzia analityczne rozpoznają, z której reklamy przyszedł użytkownik.
+**Pułapki:** Brak średnika na końcu deklaracji: wtedy następna deklaracja nie działa. Brak nawiasu zamykającego: wtedy nie działa reszta pliku. CSS, tak jak HTML, nie zgłasza błędów. Po prostu pomija to, czego nie rozumie.
 
 </Notes>
 
 ---
 
-<Head kicker="Od adresu do strony">DNS: książka telefoniczna internetu</Head>
-
-<NodeFlow nodes="uczelnia.pl:nazwa dla ludzi|Serwer DNS:sprawdza w spisie|203.0.113.10:adres IP dla maszyn" />
-
-<Explain>
-  <Term word="Adres IP">Numer urządzenia w sieci. Komputery odnajdują się po numerach, nie po nazwach.</Term>
-  <Term word="DNS (Domain Name System)">System, który zamienia nazwę domeny na adres IP serwera. Działa jak kontakty w telefonie: wybierasz imię, telefon dzwoni pod numer.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Komputery w sieci odnajdują się po numerach, a ludzie wolą nazwy. System DNS tłumaczy jedno na drugie.
-
-**Co widać:** Trzy bloczki. Po lewej nazwa uczelnia.pl, wygodna dla ludzi. W środku serwer DNS, który sprawdza nazwę w spisie. Po prawej numer 203.0.113.10, czyli adres IP, po którym odnajdują się maszyny.
-
-**Pojęcia:** Adres IP to numer urządzenia w sieci. IP to skrót od Internet Protocol. DNS to Domain Name System, czyli system nazw domen: ogólnoświatowy spis, który każdej nazwie domeny przypisuje adres IP serwera.
-
-**Porównanie:** kontakty w telefonie. Wybierasz „Mama”, a telefon dzwoni pod numer. Nie musisz go pamiętać.
-
-**Skutek praktyczny:** zapytanie do DNS trwa ułamek sekundy, a wynik jest przez jakiś czas zapamiętywany. Dlatego po kupieniu domeny albo przeniesieniu strony na inny serwer zmiana rozchodzi się po świecie od kilku minut do kilkudziesięciu godzin. W tym czasie jedni widzą starą stronę, inni nową. To normalne i częste źródło paniki przy uruchamianiu serwisów.
-
-**Jeśli zapytają o numer ze slajdu:** 203.0.113.10 jest przykładowy, z puli adresów zarezerwowanej do podręczników i dokumentacji.
-
-</Notes>
-
----
-
-<Head kicker="Od adresu do strony">HTTP: pytanie i odpowiedź</Head>
+<Head kicker="Pierwsza reguła">Arkusz to osobny plik, podpięty w head</Head>
 
 <TwoCol>
-<Col label="Żądanie przeglądarki">
+<Col label="index.html">
 
-```text
-GET /plan.html HTTP/1.1
-Host: uczelnia.pl
+```html
+<head>
+  <meta charset="utf-8">
+  <title>Ola Nowak</title>
+  <link rel="stylesheet"
+        href="style.css">
+</head>
 ```
 
 </Col>
-<Col label="Odpowiedź serwera" panel>
+<Col label="style.css" panel>
 
-```text
-HTTP/1.1 200 OK
-Content-Type: text/html
-
-<!DOCTYPE html>
-<html lang="pl">
-  ...
+```css
+body {
+  background: lightyellow;
+}
 ```
 
 </Col>
 </TwoCol>
 
 <Explain>
-  <Term word="HTTP (HyperText Transfer Protocol)">Zasady rozmowy przeglądarki z serwerem: przeglądarka wysyła żądanie, serwer odsyła odpowiedź z kodem i treścią.</Term>
+  <Term word="Arkusz stylów">Plik z rozszerzeniem .css, w którym są same reguły wyglądu. Jeden arkusz można podpiąć do wszystkich podstron.</Term>
 </Explain>
 
 <Notes>
 
-**O czym mówisz:** Gdy przeglądarka zna już numer serwera, wysyła do niego prośbę. Serwer odpowiada. Ta rozmowa ma ścisłe zasady i nazywa się HTTP.
+**O czym mówisz:** Reguły CSS zapisuje się w osobnym pliku. Plik HTML musi wiedzieć, że ma z niego skorzystać. Służy do tego jedna linijka w części head.
 
-**Co widać:** Po lewej żądanie przeglądarki, po prawej odpowiedź serwera. To prawdziwy zapis, tylko skrócony.
+**Co widać:** Po lewej część head pliku index.html. Nowa jest tylko linijka ze znacznikiem `<link>`. Atrybut `rel="stylesheet"` mówi przeglądarce, czym jest dołączany plik: arkuszem stylów. Atrybut `href="style.css"` to ścieżka do pliku, taka sama jak w linkach i obrazach. Po prawej zawartość pliku style.css: jedna reguła, która ustawia tło całej strony (body) na jasnożółte.
 
-**Żądanie, linijka po linijce:** `GET /plan.html HTTP/1.1` znaczy: „daj mi plik plan.html, rozmawiamy w wersji 1.1 protokołu HTTP”. GET to po angielsku „pobierz”. `Host: uczelnia.pl` mówi, o który serwis chodzi, bo na jednym serwerze może leżeć wiele serwisów.
+**Pojęcia:** Arkusz stylów to plik z rozszerzeniem .css, w którym są same reguły wyglądu. link to znacznik, który dołącza do strony zewnętrzny plik. Uwaga: mimo nazwy nie jest klikalnym linkiem, do tego służy znacznik a. rel to skrót od relationship, czyli relacja: informacja, czym dołączany plik jest dla strony. background to tło. lightyellow to nazwa koloru: jasnożółty.
 
-**Odpowiedź, linijka po linijce:** `HTTP/1.1 200 OK` to kod odpowiedzi: 200 znaczy „wszystko w porządku”. `Content-Type: text/html` to typ treści: serwer informuje, że przysyła stronę HTML. Po pustej linii zaczyna się sama treść, czyli plik HTML. Taki sam, jaki studenci piszą na ćwiczeniach.
+**Ważne:** tę samą linijkę link trzeba wkleić do head każdej podstrony. Jeden arkusz obsługuje wtedy cały serwis.
 
-**Pojęcia:** HTTP to HyperText Transfer Protocol, protokół przesyłania hipertekstu. Nagłówek to linijka z dodatkową informacją, np. Host albo Content-Type.
+**Jeśli zapytają o inne sposoby:** są jeszcze dwa. Atrybut style wpisany w znacznik i znacznik style w head. Działają, ale mieszają wygląd z treścią. Na tym przedmiocie używamy tylko osobnego pliku.
 
-Dwie rzeczy do dopowiedzenia. Po pierwsze: każdy obraz, arkusz CSS i krój pisma to osobne żądanie i osobna odpowiedź. Typowa strona to kilkadziesiąt takich wymian. Po drugie: HTTP nie pamięta poprzednich rozmów, każde żądanie jest osobne. Dlatego strony używają ciasteczek (cookies), czyli małych porcji danych zapisywanych w przeglądarce, po których serwer rozpoznaje, że to wciąż ten sam zalogowany użytkownik.
+**Pułapki:** Plik nazwany style.css.txt. Plik w innym folderze niż index.html. Literówka w nazwie, np. styles.css w href, a style.css na dysku. Znacznik link wklejony do body zamiast do head.
 
 </Notes>
 
 ---
 
-<Head kicker="Od adresu do strony">Kod odpowiedzi mówi, co się stało</Head>
+<Exercise title="Działa!" time="5 min" result="Strona główna z innym kolorem tła.">
 
-| Kod | Znaczenie | Kiedy go zobaczycie |
-| --- | --- | --- |
-| 200 OK | Wszystko w porządku | Przy każdej poprawnie wczytanej stronie |
-| 301 Moved Permanently | Strona przeniesiona na stałe | Stary adres kieruje na nowy |
-| 404 Not Found | Nie ma takiego pliku | Literówka w adresie, usunięta podstrona |
-| 500 Internal Server Error | Serwer ma awarię | Błąd w programie po stronie serwera |
+1. W folderze projektu utwórzcie plik `style.css`.
+2. W `head` pliku `index.html` dodajcie znacznik `link` do arkusza.
+3. W arkuszu napiszcie regułę dla `body` z właściwością `background`.
+4. Zapiszcie oba pliki i sprawdźcie stronę.
+5. **Dla szybszych:** podepnijcie arkusz do pozostałych podstron.
 
-<Caption>Pierwsza cyfra wystarczy: 2 to sukces, 3 to przekierowanie, 4 to błąd pytającego, 5 to błąd serwera.</Caption>
+</Exercise>
 
 <Notes>
 
-**O czym mówisz:** Każda odpowiedź serwera zaczyna się od trzycyfrowego kodu. Kod mówi, czy się udało, a jeśli nie, to dlaczego.
+**O czym mówisz:** Pierwsze zadanie ma jeden cel: żeby u każdego zadziałało połączenie HTML z CSS. Zmiana koloru tła jest dowodem, że działa.
 
-**Co widać:** Tabela z czterema kodami. 200 OK: wszystko w porządku, tak odpowiada serwer przy każdej poprawnie wczytanej stronie. 301 Moved Permanently, czyli „przeniesiono na stałe”: strona ma nowy adres i serwer od razu odsyła tam przeglądarkę. 404 Not Found, czyli „nie znaleziono”: serwer działa, ale pod tym adresem nie ma pliku. 500 Internal Server Error, czyli „wewnętrzny błąd serwera”: zepsuł się program na serwerze.
+**Co robią studenci:** Tworzą w folderze projektu plik style.css. W head pliku index.html dopisują znacznik link do arkusza. W arkuszu piszą regułę dla body z właściwością background i wybranym kolorem. Zapisują oba pliki i sprawdzają stronę w przeglądarce.
 
-**Reguła z podpisu pod tabelą:** wystarczy pierwsza cyfra. 2 to sukces. 3 to przekierowanie. 4 to błąd po stronie pytającego, np. zły adres. 5 to błąd po stronie serwera.
+**Nazwy kolorów do podpowiedzenia:** lightyellow (jasnożółty), lavender (lawendowy), mistyrose (bladoróżowy), honeydew (bladozielony), aliceblue (bladoniebieski).
 
-**Pojęcia:** Przekierowanie to automatyczne odesłanie przeglądarki pod inny adres.
+Nie idź dalej, dopóki ktoś ma białe tło. Diagnoza w trzech krokach: Czy oba pliki są zapisane? Czy nazwa w href zgadza się z nazwą pliku litera po literze? Czy reguła ma oba nawiasy klamrowe i średnik?
 
-**Zapytaj salę:** kto widział 404? Wszyscy. Teraz wiedzą, co znaczy. Na ćwiczeniach ten błąd dostaje się po literówce w nazwie pliku w linku.
+**W piaskownicy:** arkusz otwiera przycisk „+ style.css” pod kodem HTML. Tam niczego nie trzeba podpinać, połączenie jest gotowe.
 
-**Po co to marketerowi:** kod 301 jest ważny w SEO. Gdy firma zmienia adresy podstron, przekierowanie 301 przenosi użytkowników i pozycję w Google ze starego adresu na nowy. Bez niego stare linki prowadzą do 404, a ruch i pozycje przepadają.
+**Czas:** 5 minut.
 
 </Notes>
 
 ---
 
-<Head kicker="Od adresu do strony">HTTPS i kłódka w pasku adresu</Head>
+<Section number="02" title="Kolory i tekst" note="Najmniejszym kosztem największa zmiana" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Kolory i krój pisma to najtańszy sposób, żeby strona przestała wyglądać jak dokument z lat dziewięćdziesiątych. Kilka linijek zmienia wszystko.
+
+**Co będzie w tej części:** kolor tekstu i tła, trzy sposoby zapisu koloru, krój pisma, rozmiar i odstęp między wierszami, kroje z Google Fonts i zadanie: własna paleta.
+
+**Czas:** około 20. minuty. Ta część trwa 25 minut, w tym 15 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Kolory i tekst">Kolor tekstu i kolor tła</Head>
+
+<CodeDemo id="kolory" title="Kolory">
+
+```html
+<h1>Kawiarnia BREW</h1>
+<p>Kawa, na którą warto wstać.</p>
+```
+
+```css
+body {
+  background: #f6f3ee;
+  color: #1f1a17;
+}
+
+h1 {
+  color: rgb(31, 111, 92);
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Dwie podstawowe właściwości: kolor tekstu i kolor tła. I trzy sposoby zapisania koloru.
+
+**Co widać:** Po lewej HTML (nagłówek i akapit) oraz CSS, po prawej wynik. Reguła dla body ustawia tło strony na kremowe i kolor tekstu na bardzo ciemny brąz, prawie czarny. Reguła dla h1 zmienia kolor samego nagłówka na ciemnozielony.
+
+**Pojęcia:** color to kolor tekstu. background to tło. Zapis szesnastkowy, po angielsku hex, to krzyżyk i sześć znaków: po dwa na składową czerwoną, zieloną i niebieską. Każda para to liczba od 00 do ff, czyli od 0 do 255. Zapis rgb to te same trzy składowe podane zwykłymi liczbami od 0 do 255. RGB to skrót od red, green, blue: czerwony, zielony, niebieski. Z tych trzech świateł ekran miesza każdy kolor.
+
+**Trzy zapisy, to samo znaczenie:** nazwa po angielsku (jest ich około 140, dobre na start), zapis z krzyżykiem i zapis rgb.
+
+**Dziedziczenie:** kolor tekstu ustawiony dla body obowiązuje w całej stronie, bo elementy w środku przejmują go po elemencie, w którym leżą. Dlatego akapit jest ciemnobrązowy, choć nie ma własnej reguły.
+
+**Uspokój salę:** nikt nie liczy tych wartości w głowie. W VS Code kliknij kolorowy kwadracik obok wartości: otwiera się próbnik kolorów. To samo w narzędziach deweloperskich.
+
+**Zasada kontrastu:** ciemny tekst na jasnym tle albo odwrotnie. Jasnoszary tekst na białym tle wygląda elegancko i jest nieczytelny.
+
+</Notes>
+
+---
+
+<Head kicker="Kolory i tekst">Krój, rozmiar, interlinia</Head>
+
+<CodeDemo id="tekst" title="Tekst">
+
+```html
+<h1>Kawiarnia BREW</h1>
+<p>Kawa z lokalnej palarni.</p>
+```
+
+```css
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+h1 {
+  font-size: 40px;
+  text-align: center;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Cztery właściwości, które decydują o wyglądzie tekstu: krój pisma, odstęp między wierszami, rozmiar i wyrównanie.
+
+**Co widać:** Reguła dla body ustawia krój Arial i interlinię 1.6. Reguła dla h1 ustawia rozmiar 40 pikseli i wyśrodkowanie. W wyniku po prawej nagłówek jest duży i na środku, a tekst pisany krojem bez szeryfów.
+
+**Pojęcia:** font-family to krój pisma, potocznie czcionka. Podaje się listę oddzieloną przecinkami: przeglądarka bierze pierwszy krój, który jest na komputerze użytkownika. Na końcu listy zawsze stoi rodzina ogólna: sans-serif (bezszeryfowy), serif (szeryfowy) albo monospace (o stałej szerokości znaków, jak w kodzie). font-size to rozmiar liter. Na razie podajemy go w pikselach, w skrócie px. Typowy tekst na stronie ma 16 do 18 pikseli. line-height to interlinia, czyli wysokość wiersza. Wartość 1.6 bez jednostki znaczy „1,6 raza rozmiar liter”. text-align to wyrównanie: left (do lewej), center (do środka), right (do prawej).
+
+**Rada:** interlinia między 1.5 a 1.7 sprawia, że tekst „oddycha”. To jedna linijka, która najbardziej poprawia czytelność. Wyśrodkowany tekst sprawdza się w nagłówkach, a w długich akapitach męczy.
+
+**Inne właściwości, o które zapytają:** font-weight: bold to pogrubienie. font-style: italic to kursywa. text-transform: uppercase zamienia litery na wielkie. text-decoration: none usuwa podkreślenie linku.
+
+**Pułapki:** W CSS liczby dziesiętne pisze się z kropką, nie z przecinkiem: 1.6, nie 1,6.
+
+</Notes>
+
+---
+
+<Head kicker="Kolory i tekst">Własny krój z Google Fonts</Head>
+
+1. Wejdźcie na [fonts.google.com](https://fonts.google.com) i wybierzcie krój.
+2. Kliknijcie przycisk pobierania kodu i skopiujcie znaczniki `link`.
+3. Wklejcie je do `head`, **nad** linkiem do `style.css`.
+4. W arkuszu użyjcie nazwy kroju: `font-family: "Inter", sans-serif;`
+
+<Explain>
+  <Term word="Krój internetowy (web font)">Krój pobierany razem ze stroną, więc wygląda tak samo u każdego, niezależnie od tego, co ma zainstalowane.</Term>
+  <Term word="Krój zapasowy">Kolejna pozycja na liście font-family. Zadziała, gdy pierwszy krój się nie wczyta.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Na komputerze użytkownika jest tylko kilkanaście krojów pisma. Żeby użyć innego, trzeba go dołączyć do strony. Najprościej zrobić to przez Google Fonts.
+
+**Co widać:** Cztery kroki. Wejście na fonts.google.com i wybór kroju. Kliknięcie przycisku, który pokazuje kod do wklejenia, i skopiowanie znaczników link. Wklejenie ich do head, nad linkiem do style.css. Użycie nazwy kroju w arkuszu, np. `font-family: "Inter", sans-serif;`.
+
+**Pojęcia:** Google Fonts to darmowa biblioteka krojów pisma. Krój internetowy, po angielsku web font, to krój pobierany razem ze stroną. Dzięki temu strona wygląda tak samo u każdego, niezależnie od tego, co ma zainstalowane. Krój zapasowy to kolejna pozycja na liście font-family: zadziała, gdy pierwszy krój się nie wczyta.
+
+**Pokaz na żywo, 3 minuty:** wybierz jeden krój, np. Inter albo Figtree. Skopiuj kod, wklej do piaskownicy albo własnego pliku, zmień font-family. Przejdź tę ścieżkę przed zajęciami, bo wygląd strony Google Fonts i nazwy przycisków zmieniają się co jakiś czas.
+
+**Zasady dobierania:** jeden krój na całą stronę wystarcza. Najwyżej dwa: jeden na nagłówki, drugi na tekst. Nazwę kroju ze spacją albo wielką literą pisze się w cudzysłowie.
+
+**Dla dociekliwych:** w projektach komercyjnych kroje często kopiuje się na własny serwer, między innymi ze względu na ochronę danych osobowych, bo pobieranie kroju z serwerów Google ujawnia Google adres IP odwiedzającego. Na zajęciach link do Google wystarcza.
+
+</Notes>
+
+---
+
+<Exercise title="Paleta i typografia" time="15 min" result="Strona z własnymi kolorami i krojem pisma na wszystkich podstronach.">
+
+1. Wybierzcie trzy kolory: tło, tekst i jeden kolor akcentu.
+2. Dla `body` ustawcie `background`, `color`, `font-family` i `line-height`.
+3. Nagłówkom `h1` i `h2` nadajcie kolor akcentu i rozmiary.
+4. Zmieńcie kolor linków (selektor `a`).
+5. **Dla szybszych:** krój z Google Fonts i inny rozmiar tekstu w stopce.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Główne zadanie tej części: każdy nadaje swojej stronie własne kolory i krój pisma.
+
+**Co robią studenci:** Wybierają trzy kolory: tło, tekst i jeden kolor akcentu, czyli wyróżniający. W regule dla body ustawiają background, color, font-family i line-height. Nagłówkom h1 i h2 nadają kolor akcentu i rozmiary. Zmieniają kolor linków regułą z selektorem a.
+
+**Pojęcia:** Paleta to zestaw kolorów używanych na stronie. Kolor akcentu to jeden wyrazisty kolor na nagłówki, linki i przyciski. Typografia to wszystko, co dotyczy wyglądu tekstu.
+
+**Podpowiedź dla osób bez pomysłu:** strona coolors.co generuje gotowe palety, a spacja losuje następną. Wystarczą trzy kolory. Więcej zwykle szkodzi.
+
+**Na co patrzeć, chodząc po sali:** kontrast. Jeśli tekst słabo widać z dwóch metrów, poproś o ciemniejszy tekst albo jaśniejsze tło.
+
+**Pułapki:** Brak średnika. Literówka w nazwie właściwości, np. backgroud albo brytyjskie colour zamiast color. Dwukropek zamiast średnika na końcu linii.
+
+**Gdy zmiana nie działa:** prawy przycisk, „Zbadaj”, zakładka Styles. Właściwość z żółtym trójkątem ostrzeżenia to literówka.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Section number="03" title="Selektory" note="Jak wskazać dokładnie ten element, o który chodzi" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część. Dotąd reguły dotyczyły wszystkich elementów danego rodzaju: każdego akapitu, każdego nagłówka. Często chcemy zmienić tylko jeden akapit albo tylko linki w menu. Do tego służą dokładniejsze selektory.
+
+**Co będzie w tej części:** selektor znacznika, klasy i id, łączenie klas, selektor „element w elemencie”, gra CSS Diner, zasada rozstrzygania konfliktów między regułami i podgląd stylów w przeglądarce.
+
+**Czas:** około 45. minuty. Ta część trwa 25 minut, w tym 15 minut gry. Trzy slajdy z przykładami omów szybko: gra utrwali je lepiej niż tłumaczenie.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Znacznik, klasa, id</Head>
+
+<CodeDemo id="selektory" title="Trzy selektory">
+
+```html
+<p>Zwykły akapit.</p>
+<p class="wazne">Ważny akapit.</p>
+<p id="stopka">Stopka strony.</p>
+```
+
+```css
+p { color: gray; }
+.wazne { color: crimson; }
+#stopka { font-size: 12px; }
+```
+
+</CodeDemo>
+
+<Explain>
+  <Term word="Klasa">Nazwa nadana elementom atrybutem class. W CSS piszemy ją z kropką. Tę samą klasę może mieć wiele elementów.</Term>
+  <Term word="id">Unikalna nazwa jednego elementu. W CSS piszemy ją z krzyżykiem. Na stronie może wystąpić tylko raz.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Trzy sposoby wskazania elementu, od najszerszego do najwęższego.
+
+**Co widać:** W HTML trzy akapity. Pierwszy zwykły. Drugi ma atrybut `class="wazne"`. Trzeci ma atrybut `id="stopka"`. W CSS trzy reguły. `p` dotyczy wszystkich akapitów: kolor szary. `.wazne`, z kropką, dotyczy elementów z klasą wazne: kolor karmazynowy, czyli ciemnoczerwony. `#stopka`, z krzyżykiem, dotyczy jednego elementu o id stopka: rozmiar 12 pikseli. W wyniku pierwszy akapit jest szary, drugi czerwony, trzeci szary i mały.
+
+**Pojęcia:** Klasa to nazwa, którą sami nadajemy elementom atrybutem class. Tę samą klasę może mieć wiele elementów. W CSS pisze się ją z kropką na początku. id to unikalna nazwa jednego elementu. Na stronie może wystąpić tylko raz. W CSS pisze się ją z krzyżykiem.
+
+**Jak nazywać klasy:** małe litery, bez spacji i polskich znaków. Nazwa mówi, czym element jest (cena, wazne, karta), a nie jak wygląda (czerwony). Wygląd może się zmienić, a nazwa zostanie.
+
+**Rada z praktyki:** do stylów używa się niemal wyłącznie klas. id przydaje się do kotwic w linkach, czyli przewijania do miejsca na stronie.
+
+**Pułapki:** Kropka wpisana w HTML (`class=".wazne"`) albo brak kropki w CSS. Kropkę pisze się tylko w arkuszu.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Jedna klasa, wiele elementów</Head>
+
+<CodeDemo id="klasy" title="Klasy">
+
+```html
+<p class="cena">Espresso: 9 zł</p>
+<p class="cena promocja">Latte: 12 zł</p>
+<p class="cena">Sernik: 19 zł</p>
+```
+
+```css
+.cena { font-weight: bold; }
+.promocja { color: crimson; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Siła klas: regułę piszemy raz, a używamy jej na dowolnej liczbie elementów. Jeden element może też mieć kilka klas.
+
+**Co widać:** Trzy akapity z cenami, wszystkie z klasą cena. Środkowy ma dwie klasy rozdzielone spacją: cena i promocja. W CSS dwie reguły: `.cena` pogrubia tekst, `.promocja` zmienia kolor na ciemnoczerwony. W wyniku wszystkie trzy ceny są pogrubione, a środkowa jest dodatkowo czerwona.
+
+**Dwie rzeczy do zauważenia:** Po pierwsze, klasa cena jest na trzech elementach, a regułę napisaliśmy raz. Po drugie, środkowy akapit dostaje style z obu klas naraz.
+
+**Pojęcia:** font-weight to grubość liter. bold znaczy pogrubione.
+
+**Wniosek:** tak buduje się wygląd stron. Małe klasy, z których każda robi jedną rzecz i które można łączyć.
+
+**Pułapki:** Dwie klasy rozdziela się spacją w jednym atrybucie class. Dwa osobne atrybuty class w jednym znaczniku nie zadziałają: przeglądarka weźmie tylko pierwszy.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Element w elemencie i kilka naraz</Head>
+
+<CodeDemo id="potomek" title="Potomek i grupowanie">
+
+```html
+<h2>Menu</h2>
+<nav>
+  <a href="menu.html">Kawa</a>
+</nav>
+<p>Albo <a href="menu.html">herbata</a>.</p>
+```
+
+```css
+h1, h2 { color: teal; }
+nav a { font-weight: bold; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Dwa znaki, które zmieniają znaczenie selektora: przecinek i spacja.
+
+**Co widać:** W HTML nagłówek h2, menu nav z jednym linkiem i akapit z drugim linkiem. W CSS dwie reguły. `h1, h2` z przecinkiem: reguła dotyczy nagłówków h1 oraz h2, oba dostają kolor morski (teal to ciemny turkus). `nav a` ze spacją: reguła dotyczy tylko linków, które leżą w środku nav. W wyniku link „Kawa” w menu jest pogrubiony, a link „herbata” w akapicie zostaje zwykły.
+
+**Pojęcia:** Grupowanie to kilka selektorów oddzielonych przecinkiem. Przecinek znaczy „i”. Oszczędza powtarzania tej samej reguły. Selektor potomka to dwa selektory oddzielone spacją. Spacja znaczy „w środku”. Potomek to element leżący wewnątrz innego elementu.
+
+**Po co selektor potomka:** pozwala ostylować menu bez nadawania klasy każdemu linkowi.
+
+**Pułapki:** Te dwa zapisy łatwo pomylić. „h1, h2” to dwa rodzaje nagłówków. „h1 h2” bez przecinka to nagłówek h2 leżący wewnątrz h1, czyli coś, czego na poprawnej stronie nie ma, więc reguła nie zadziała na nic.
+
+</Notes>
+
+---
+
+<Exercise title="CSS Diner" time="15 min" result="Dziesięć poziomów gry o selektorach.">
+
+1. Otwórzcie [flukeout.github.io](https://flukeout.github.io).
+2. Na stole leżą talerze i owoce. Wpisujecie selektor, który wybiera drgające elementy.
+3. Przejdźcie poziomy od 1 do 10.
+4. Gdy utkniecie, przeczytajcie podpowiedź po prawej stronie.
+5. **Dla szybszych:** poziomy 11–20.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Gra, w której ćwiczy się selektory. Na stole leżą talerze i jedzenie. Trzeba wpisać selektor, który wybierze elementy, które się poruszają.
+
+**Co robią studenci:** Otwierają flukeout.github.io. Na dole ekranu wpisują selektor i zatwierdzają klawiszem Enter. Po prawej jest podpowiedź do każdego poziomu, a obok kod HTML „stołu”. Przechodzą poziomy od 1 do 10.
+
+**Słowniczek, bo gra jest po angielsku:** plate to talerz, apple to jabłko, orange to pomarańcza, bento to pudełko na jedzenie, pickle to ogórek konserwowy, small to mały, fancy to ozdobny.
+
+**Rozwiązania poziomów 1 do 10:** `plate`. `bento`. `#fancy`. `plate apple`. `#fancy pickle`. `.small`. `orange.small`. `bento orange.small`. `plate, bento`. Gwiazdka `*`.
+
+**Co ćwiczą te poziomy:** dokładnie to, co było na trzech poprzednich slajdach. Nazwę znacznika, id, element w elemencie, klasę, przecinek. Nowe są dwie rzeczy. Zapis `orange.small` bez spacji znaczy „pomarańcza, która ma klasę small”. Gwiazdka znaczy „każdy element”.
+
+**Jak prowadzić:** pokaż pierwszy poziom na rzutniku, potem puść salę. Pary są w porządku: jedna osoba pisze, druga podpowiada.
+
+**Plan B, gdy strona gry nie działa w pracowni:** zrób z sali quiz „jaki selektor wybierze…” na przykładach z poprzednich slajdów otwartych w piaskownicy.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Dwie reguły, jeden element</Head>
+
+<Quiz
+  question="Akapit ma klasę `wazne`. Arkusz mówi kolejno: `p` szary, `.wazne` czerwony, `p` granatowy. Jaki będzie kolor?"
+  answers="Szary|Czerwony|Granatowy|Żaden, to błąd"
+  correct="2"
+  why="Wygrywa reguła dokładniejsza: klasa jest ważniejsza niż sam znacznik. Dopiero przy równej dokładności wygrywa ta, która jest niżej w pliku."
+/>
+
+<Explain>
+  <Term word="Kaskada">Zasady, według których przeglądarka wybiera zwycięzcę, gdy kilka reguł ustawia tę samą właściwość: najpierw dokładność selektora, potem kolejność w pliku.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Co się dzieje, gdy trzy reguły próbują ustawić kolor tego samego akapitu. Niech sala zagłosuje, zanim klikniesz.
+
+**Odpowiedź:** Poprawna jest druga: czerwony. Akapit ma klasę wazne, a reguła z klasą jest dokładniejsza niż reguła z samą nazwą znacznika. Dokładniejsza wygrywa, nawet jeśli jest wyżej w pliku. Kolejność w pliku rozstrzyga dopiero wtedy, gdy reguły są równie dokładne. Dlatego z dwóch reguł dla p granatowa wygrywa z szarą, ale obie przegrywają z klasą.
+
+**Czego się spodziewać:** sala zwykle wybiera „granatowy”, bo jest ostatni. To dobra pomyłka: pokazuje, że kolejność to dopiero druga zasada.
+
+**Pojęcia:** Kaskada to zasady, według których przeglądarka wybiera zwycięzcę, gdy kilka reguł ustawia tę samą właściwość. Od niej pochodzi słowo „Cascading” w nazwie CSS. Kolejność dokładności: id jest mocniejsze od klasy, klasa od samego znacznika. Przy remisie wygrywa reguła zapisana niżej.
+
+**Sprawdź na żywo:** otwórz w piaskownicy przykład z klasami z wcześniejszego slajdu i dopisz reguły z pytania.
+
+**Na później:** pełna wersja tych zasad, z liczeniem „punktów” selektora, będzie na wykładzie 3.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Podgląd stylów w przeglądarce</Head>
+
+1. Kliknijcie element prawym przyciskiem → **Zbadaj**.
+2. W zakładce **Styles** są wszystkie reguły, które go dotyczą.
+3. **Przekreślona** deklaracja przegrała z inną regułą.
+4. Kliknijcie wartość, żeby ją zmienić. Efekt widać od razu.
+5. Kolorowy kwadracik otwiera próbnik kolorów.
+
+<Notes>
+
+**O czym mówisz:** Przeglądarka potrafi pokazać, które reguły CSS działają na dany element i która z kim przegrała. To najważniejsze narzędzie do szukania błędów w CSS.
+
+**Co widać:** Pięć kroków. Prawy przycisk na elemencie i „Zbadaj”. W panelu po prawej zakładka Styles, czyli Style, pokazuje wszystkie reguły, które dotyczą klikniętego elementu. Deklaracja przekreślona to taka, która przegrała z inną regułą. Kliknięcie wartości pozwala ją zmienić, a efekt widać od razu. Kolorowy kwadracik przy kolorze otwiera próbnik.
+
+Pokaz na żywo, 3 minuty, najlepiej na stronie przykładowej kawiarni: zbadaj nagłówek, pokaż przekreśloną regułę, zmień kolor próbnikiem, odznacz pole wyboru przy deklaracji, żeby ją chwilowo wyłączyć.
+
+**Jak pracują zawodowcy:** eksperymentują w przeglądarce, a gdy efekt jest dobry, przepisują wartości do pliku. Zmiany w narzędziach deweloperskich znikają po odświeżeniu, tak jak przy „Redaktorze naczelnym” z ćwiczeń 1.
+
+**Zdanie do zapamiętania:** od dziś odpowiedź na pytanie „dlaczego mój styl nie działa” brzmi: Zbadaj i zobacz, co jest przekreślone.
+
+</Notes>
+
+---
+
+<Section number="04" title="AI jako korepetytor" note="Pomaga zrozumieć, nie pisze za Was" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część. Studenci i tak używają czatów AI. Lepiej nauczyć ich, jak robić to mądrze. Dziś AI ma jedną rolę: korepetytora, który tłumaczy. Nie pisze kodu za studenta.
+
+**Co będzie w tej części:** pytania, które uczą, i takie, które nie uczą, budowa dobrego pytania, zadanie: poproś AI o wyjaśnienie własnego kodu.
+
+**Kontekst:** to pierwsze z trzech spotkań z AI na tym przedmiocie. Na ćwiczeniach 7 AI będzie budować całe strony. Na wykładzie 4 będzie mowa o AI w zawodzie.
+
+**Czas:** około 70. minuty. Ta część trwa 15 minut, w tym 10 minut zadania. Jeśli jesteś po czasie, pomiń slajd z anatomią pytania.
+
+</Notes>
+
+---
+
+<Head kicker="AI jako korepetytor">Pytania, które uczą, i takie, które nie</Head>
 
 <TwoCol>
-<Col label="HTTP">
+<Col label="Uczą">
 
-- Dane lecą otwartym tekstem
-- Jak pocztówka: po drodze każdy może przeczytać
-- Przeglądarki ostrzegają: „Niezabezpieczona”
+- „Wyjaśnij ten kod linijka po linijce”
+- „Dlaczego mój nagłówek nie zmienia koloru?”
+- „Czym różni się klasa od id? Daj przykład”
+- „Wskaż błędy, ale ich nie poprawiaj”
 
 </Col>
-<Col label="HTTPS" panel>
+<Col label="Nie uczą" alt>
 
-- Dane są szyfrowane
-- Jak list w zaklejonej kopercie
-- Dziś standard dla każdej strony
-- Wymaga certyfikatu, często darmowego
+- „Zrób mi stronę o kawiarni”
+- „Napisz CSS do tego HTML”
+- „Popraw to”
+- Kopiowanie odpowiedzi bez czytania
 
 </Col>
 </TwoCol>
 
-<Explain>
-  <Term word="Certyfikat">Elektroniczne potwierdzenie, że łączysz się z serwerem tej domeny, a nie z podstawionym. Umożliwia szyfrowanie.</Term>
-</Explain>
-
 <Notes>
 
-**O czym mówisz:** Różnica między HTTP a HTTPS to jedna litera i szyfrowanie. Litera S pochodzi od słowa secure, czyli bezpieczny.
+**O czym mówisz:** To samo narzędzie może uczyć albo wyręczać. Różnica jest w tym, kto wykonuje pracę myślową.
 
-**Co widać:** Po lewej HTTP: dane lecą otwartym tekstem, jak pocztówka, którą po drodze może przeczytać każdy. Przeglądarki oznaczają takie strony jako „Niezabezpieczona”. Po prawej HTTPS: dane są szyfrowane, jak list w zaklejonej kopercie. To dziś standard dla każdej strony. Wymaga certyfikatu, często darmowego.
+**Co widać:** Po lewej pytania, po których student wie więcej: prośba o wyjaśnienie kodu linijka po linijce, pytanie o przyczynę błędu, prośba o porównanie dwóch pojęć z przykładem, prośba o wskazanie błędów bez ich poprawiania. Po prawej pytania, po których student ma kod, ale nic nie rozumie: „zrób mi stronę”, „napisz CSS”, „popraw to” oraz kopiowanie odpowiedzi bez czytania.
 
-**Pojęcia:** Szyfrowanie to zamiana danych na postać nieczytelną dla każdego poza nadawcą i odbiorcą. Certyfikat to elektroniczne potwierdzenie, że łączysz się z prawdziwym serwerem danej domeny, a nie z podstawionym. Kłódka albo podobna ikona w pasku adresu oznacza, że połączenie jest szyfrowane.
+**Dlaczego to ważne dla zaliczenia:** przy oddaniu projektu każdy musi wyjaśnić dwa wskazane fragmenty własnego kodu. Kod skopiowany bez zrozumienia tego nie przetrwa.
 
-**Najważniejsze zastrzeżenie:** kłódka nie oznacza, że strona jest uczciwa. Oznacza tylko, że nikt po drodze nie podsłucha i nie podmieni treści. Strona oszustów też może mieć kłódkę.
+**Ostrzeżenie:** AI bywa przekonująco w błędzie. Odpowiada pewnym tonem także wtedy, gdy się myli.
 
-Dlaczego HTTPS jest potrzebne nawet na stronie bez logowania: w otwartej sieci Wi-Fi, np. w kawiarni, ktoś mógłby podmienić treść strony w locie. Google od lat traktuje HTTPS jako sygnał jakości strony.
-
-**Skąd wziąć certyfikat:** darmowe wydaje organizacja Let's Encrypt. Większość firm hostingowych włącza je jednym kliknięciem.
+**Dobra wiadomość:** w CSS łatwo to sprawdzić. Wklejasz kod do przeglądarki i widzisz, czy działa. To jedna z niewielu dziedzin, w których odpowiedź AI da się zweryfikować w dziesięć sekund.
 
 </Notes>
 
 ---
 
-<Head kicker="Pokaz na żywo">Zobaczcie tę rozmowę na własne oczy</Head>
+<Head kicker="AI jako korepetytor">Anatomia dobrego pytania</Head>
 
-1. Otwórzcie dowolną stronę i naciśnijcie **F12**.
-2. Wybierzcie zakładkę **Network** (Sieć) i odświeżcie stronę.
-3. Pierwszy wiersz to dokument HTML. Reszta to style, obrazy, kroje pisma, skrypty.
-4. W kolumnie **Status** są kody odpowiedzi.
-5. Na dole: liczba żądań i łączna waga strony.
-
-<Notes>
-
-**O czym mówisz:** Wszystko, co było na poprzednich slajdach, można zobaczyć na własne oczy w przeglądarce. Teraz pokaz na żywo.
-
-**Co widać:** Pięć kroków instrukcji. Klawisz F12 otwiera narzędzia deweloperskie. Zakładka Network, po polsku Sieć, pokazuje listę wszystkich plików, o które przeglądarka poprosiła serwer. Pierwszy wiersz to dokument HTML, kolejne to arkusze stylów, obrazy, kroje pisma i skrypty. Kolumna Status zawiera kody odpowiedzi. Na dole jest podsumowanie: liczba żądań i łączna waga strony.
-
-**Pojęcia:** Narzędzia deweloperskie (DevTools) to panel wbudowany w przeglądarkę, znany studentom z ćwiczeń jako „Zbadaj”. Skrypt to plik z kodem JavaScript. Waga strony to łączna wielkość wszystkich pobranych plików.
-
-Pokaz, 8 minut, na stronie uczelni albo dużego portalu: Otwórz Network i odśwież stronę. Kliknij pierwszy wiersz i zakładkę Headers: widać żądanie GET i kod 200, dokładnie jak na slajdzie o HTTP. Przejdź do zakładki Response: to kod HTML, który przyjechał z serwera. Pokaż pasek podsumowania na dole: portal informacyjny to często ponad sto żądań i kilka megabajtów. Dla kontrastu otwórz info.cern.ch: jedno, dwa żądania i kilka kilobajtów.
-
-**Pułapki:** Jeśli lista jest pusta, zakładkę Network trzeba otworzyć przed odświeżeniem strony.
-
-</Notes>
-
----
-
-<Ask
-  title="Co oznacza błąd 404?"
-  lead="Serwer działa i zrozumiał pytanie. Pod tym adresem po prostu nie ma pliku."
+<PromptParts
+  lang="Pytanie do czatu AI"
+  parts="Uczę się CSS od zera:kim jestem;mój nagłówek nie zmienia koloru:problem;[wklejony HTML i CSS]:kod;wyjaśnij przyczynę zamiast podawać gotową poprawkę:czego chcę;prostym językiem, po polsku:forma"
 />
 
 <Notes>
 
-**O czym mówisz:** Krótkie sprawdzenie, czy ta część została zrozumiana. Odpowiedź jest na slajdzie: serwer działa i zrozumiał pytanie, ale pod tym adresem nie ma pliku.
+**O czym mówisz:** Dobre pytanie do AI ma pięć części. Im więcej z nich podamy, tym lepsza odpowiedź.
 
-**Dopytaj salę, krok po kroku:** Czy przy błędzie 404 zadziałał DNS? Tak, serwer został znaleziony. Czy działa serwer? Tak, skoro odpowiedział. Czego brakuje? Pliku pod tą ścieżką.
+**Co widać:** Jedno pytanie rozłożone na części. „Uczę się CSS od zera”: kim jestem, dzięki czemu AI dobierze poziom wyjaśnienia. „Mój nagłówek nie zmienia koloru”: konkretny problem. Wklejony HTML i CSS: kod, którego dotyczy pytanie. „Wyjaśnij przyczynę zamiast podawać gotową poprawkę”: czego oczekuję. „Prostym językiem, po polsku”: w jakiej formie.
 
-**Po co to ćwiczenie:** uczy sposobu myślenia, który przydaje się przy każdej awarii strony. Pytamy, na którym z pięciu kroków się zatrzymało: adres, DNS, żądanie, odpowiedź czy rysowanie.
+**Pojęcia:** Prompt to polecenie albo pytanie wpisywane do czatu AI.
 
-</Notes>
+**Najważniejsze dwa elementy:** wklejony kod, bo bez niego AI zgaduje, oraz prośba o wyjaśnienie zamiast poprawki.
 
----
-
-<Section number="03" title="Gdzie mieszka strona" note="Co trzeba mieć, żeby strona była w internecie" />
-
-<Notes>
-
-**O czym mówisz:** Trzecia część. Wiemy już, jak strona dociera do przeglądarki. Teraz: co trzeba mieć i ile zapłacić, żeby własna strona była w internecie.
-
-**Co będzie w tej części:** domena i hosting, ich koszty, różnica między stroną statyczną a dynamiczną, podział na frontend i backend oraz najpopularniejszy program do robienia stron, czyli WordPress.
-
-**Czas:** około 45. minuty. Ta część trwa 15 minut. Jeśli jesteś po czasie, pomiń slajd o frontendzie i backendzie: wróci na wykładzie 4.
-
-</Notes>
-
----
-
-<Head kicker="Gdzie mieszka strona">Domena to adres, hosting to mieszkanie</Head>
-
-<TwoCol>
-<Col label="Domena">
-
-- Nazwa, którą wpisują ludzie
-- Wynajmowana na rok, z odnowieniem
-- Końcówki: .pl, .com, .eu i setki innych
-- Można ją przenieść do innej firmy
-
-</Col>
-<Col label="Hosting" panel>
-
-- Miejsce na serwerze, gdzie leżą pliki strony
-- Też abonament, zwykle roczny
-- Serwer jest włączony całą dobę
-- Często w pakiecie ze skrzynkami e-mail
-
-</Col>
-</TwoCol>
-
-<Explain>
-  <Term word="Domena">Wynajmowana nazwa. DNS łączy ją z adresem IP serwera.</Term>
-  <Term word="Hosting">Usługa wynajmu miejsca na serwerze podłączonym do internetu.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Żeby strona była w internecie, potrzeba dwóch rzeczy: nazwy i miejsca. To dwie osobne usługi.
-
-**Co widać:** Po lewej domena: nazwa, którą wpisują ludzie. Wynajmuje się ją na rok i co roku odnawia. Ma końcówkę, np. .pl, .com, .eu. Można ją przenieść do innej firmy. Po prawej hosting: miejsce na serwerze, gdzie leżą pliki strony. Też abonament, zwykle roczny. Serwer jest włączony całą dobę. Często w pakiecie są skrzynki e-mail we własnej domenie.
-
-**Pojęcia:** Domena to wynajmowana nazwa serwisu. Hosting to usługa wynajmu miejsca na serwerze podłączonym do internetu. Od angielskiego host, czyli gospodarz. Rejestrator to firma, w której kupuje się domenę.
-
-**Porównanie ze slajdu:** domena to adres na kopercie, hosting to mieszkanie. Można się przeprowadzić (zmienić hosting) i zachować adres (domenę). Łączy je DNS: w ustawieniach domeny wpisuje się, na który serwer ma wskazywać.
-
-**Rada z praktyki dla przyszłych marketerów:** domena powinna być zarejestrowana na firmę albo osobę, do której należy marka, a nie na agencję czy informatyka. Spory o to, kto „ma” domenę, zdarzają się bardzo często. Domena nieodnowiona na czas wraca na rynek i może ją kupić ktokolwiek.
-
-</Notes>
-
----
-
-<Head kicker="Gdzie mieszka strona">Ile to kosztuje</Head>
-
-| Co | Koszt | Uwaga |
-| --- | --- | --- |
-| Domena .pl, pierwszy rok | od 0 do ok. 20 zł | Cena promocyjna na start |
-| Domena .pl, odnowienie | ok. 60–90 zł rocznie | Tę cenę płaci się co roku |
-| Hosting współdzielony | od ok. 100 zł rocznie | Wystarcza na małą stronę |
-| Darmowy hosting stron statycznych | 0 zł | Tak opublikujemy projekty |
-
-<Caption>Ceny brutto z cenników polskich firm, jesień 2026. Zawsze sprawdzajcie cenę odnowienia, nie pierwszego roku.</Caption>
-
-<Notes>
-
-**O czym mówisz:** Ile kosztuje własna strona w internecie. Mniej, niż się wydaje.
-
-**Co widać:** Tabela z czterema pozycjami. Domena .pl w pierwszym roku: od 0 do około 20 zł, to cena promocyjna. Odnowienie domeny .pl: około 60 do 90 zł rocznie, i tę cenę płaci się co roku. Hosting współdzielony: od około 100 zł rocznie, wystarcza na małą stronę. Darmowy hosting stron statycznych: 0 zł, w ten sposób opublikujemy projekty zaliczeniowe.
-
-**Pojęcia:** Hosting współdzielony to najtańszy rodzaj hostingu: jeden serwer dzieli między siebie wielu klientów. Strona statyczna to strona z gotowych plików, bez programu na serwerze (wyjaśnienie na następnym slajdzie). Brutto znaczy z podatkiem VAT.
-
-**Wniosek dla studentów:** własna strona to koszt rzędu 150 do 200 zł rocznie. Projekt zaliczeniowy opublikujemy za darmo.
-
-**Pułapka cenowa:** „domena za 0 zł” dotyczy pierwszego roku. Liczy się cena odnowienia.
-
-**Źródła, jesień 2026:** cenniki OVHcloud, SeoHost i Hostido. Odnowienie .pl około 62 do 73 zł brutto rocznie, hosting współdzielony od około 8 zł miesięcznie. Sprawdź przed zajęciami i popraw tabelę, jeśli ceny się zmieniły. Darmowy hosting stron statycznych oferują między innymi GitHub Pages i Netlify. Wybór usługi i instrukcja będą na ćwiczeniach 8.
-
-</Notes>
-
----
-
-<Head kicker="Gdzie mieszka strona">Strona statyczna i dynamiczna</Head>
-
-<TwoCol>
-<Col label="Statyczna">
-
-- Gotowe pliki leżą na serwerze
-- Każdy dostaje to samo
-- Szybka, tania, trudna do zhakowania
-- Wizytówka, portfolio, **Wasz projekt**
-
-</Col>
-<Col label="Dynamiczna" panel>
-
-- Program na serwerze składa stronę w chwili żądania
-- Każdy może dostać coś innego
-- Koszyk, konto, wyniki wyszukiwania
-- Sklepy, portale, serwisy społecznościowe
-
-</Col>
-</TwoCol>
-
-<Notes>
-
-**O czym mówisz:** Strony dzielą się na dwa rodzaje według tego, skąd bierze się plik HTML, który serwer wysyła.
-
-**Co widać:** Po lewej strona statyczna: gotowe pliki leżą na serwerze i każdy odwiedzający dostaje dokładnie to samo. Jest szybka, tania i trudna do zhakowania, bo nie ma w niej programu, do którego można się włamać. Tak działa wizytówka, portfolio i projekt zaliczeniowy studentów. Po prawej strona dynamiczna: program na serwerze składa stronę w chwili żądania, więc każdy może dostać coś innego. Koszyk, konto użytkownika, wyniki wyszukiwania. Tak działają sklepy, portale i serwisy społecznościowe.
-
-**Kluczowe zdanie:** w obu przypadkach do przeglądarki dociera to samo, czyli HTML i CSS. Różnica jest tylko w tym, czy pochodzą z gotowego pliku, czy z programu, który je właśnie wygenerował.
-
-**Przykład:** sklep nie ma osobnego pliku HTML dla każdego z dziesięciu tysięcy produktów. Ma jeden szablon i bazę danych, a program wypełnia szablon danymi konkretnego produktu.
-
-**Pojęcia:** Szablon to wzór strony z pustymi miejscami na dane. Baza danych to uporządkowany zbiór informacji na serwerze, np. lista produktów z cenami.
-
-**Wniosek:** HTML i CSS są potrzebne wszędzie, niezależnie od tego, czy strona stoi na WordPressie, w sklepie internetowym, czy jest pisana ręcznie.
-
-</Notes>
-
----
-
-<Head kicker="Gdzie mieszka strona">Frontend i backend</Head>
-
-<NodeFlow nodes="Przeglądarka:frontend — HTML, CSS, JavaScript|Serwer:backend — program, np. w PHP lub Pythonie|Baza danych:produkty, konta, zamówienia" />
-
-<Explain>
-  <Term word="Frontend">Wszystko, co działa w przeglądarce i co widzi użytkownik. Ten przedmiot to podstawy frontendu.</Term>
-  <Term word="Backend">Programy i bazy danych po stronie serwera. Użytkownik ich nie widzi, widzi tylko wynik.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Dwa słowa, które studenci będą słyszeć w każdej rozmowie z programistami i w ogłoszeniach o pracę: frontend i backend.
-
-**Co widać:** Trzy bloczki. Przeglądarka to frontend: HTML, CSS i JavaScript. Serwer to backend: program napisany np. w języku PHP albo Python. Baza danych: produkty, konta, zamówienia.
-
-**Pojęcia:** Frontend, dosłownie „przód”, to wszystko, co działa w przeglądarce i co widzi użytkownik. Backend, dosłownie „zaplecze”, to programy i bazy danych na serwerze. Użytkownik ich nie widzi, widzi tylko wynik. PHP i Python to języki programowania używane po stronie serwera. Full stack to osoba, która zajmuje się jednym i drugim.
-
-**Powiąż z kartą przedmiotu:** książka z literatury (Nixon, „PHP, MySQL i JavaScript”) opisuje całość. PHP i MySQL (popularna baza danych) to backend. HTML, CSS i JavaScript to frontend. Na tym przedmiocie zajmujemy się dwiema pierwszymi warstwami frontendu.
-
-**Po co to marketerowi:** osoba od marketingu styka się głównie z frontendem. Treści, wygląd, kody analityczne wklejane w stronę.
+**Dobre pytania uzupełniające:** „Zadaj mi trzy pytania kontrolne z tego tematu”. „Podaj porównanie z życia codziennego”. „Co się stanie, jeśli usunę tę linijkę?”.
 
 **Czas:** slajd do pominięcia, gdy brakuje czasu.
 
@@ -627,340 +714,74 @@ Pokaz, 8 minut, na stronie uczelni albo dużego portalu: Otwórz Network i odśw
 
 ---
 
-<Head kicker="Gdzie mieszka strona">Najpopularniejszy sposób robienia stron</Head>
+<Exercise title="Wyjaśnij mi mój kod" time="10 min" result="Jedna rzecz z CSS, którą rozumiecie lepiej niż dziesięć minut temu.">
 
-<Stat value="43" unit="%" source="Źródło: W3Techs, 2026">
-  wszystkich stron w internecie działa na WordPressie. Każda z nich wysyła do przeglądarki zwykły HTML i CSS.
-</Stat>
+1. Otwórzcie czat AI, z którego korzystacie.
+2. Wklejcie swój `style.css` i poproście o wyjaśnienie linijka po linijce.
+3. Dopytajcie o jedną rzecz, której nie rozumiecie.
+4. Sprawdźcie odpowiedź: zmieńcie wartość w kodzie i zobaczcie, czy AI miało rację.
+5. **Dla szybszych:** poproście o trzy pytania kontrolne i odpowiedzcie na nie bez podglądania.
 
-<Explain>
-  <Term word="CMS (Content Management System)">System zarządzania treścią: program, w którym stronę edytuje się w panelu, bez pisania kodu. WordPress jest najpopularniejszy.</Term>
-</Explain>
+</Exercise>
 
 <Notes>
 
-**O czym mówisz:** Większości stron nikt nie pisze ręcznie od zera. Najpopularniejszym narzędziem jest WordPress.
+**O czym mówisz:** Zadanie: każdy prosi AI o wyjaśnienie arkusza, który sam przed chwilą napisał, a potem sprawdza, czy AI miało rację.
 
-**Co widać:** Jedna liczba: około 43% wszystkich stron w internecie działa na WordPressie. Każda z nich wysyła do przeglądarki zwykły HTML i CSS.
+**Co robią studenci:** Otwierają czat AI, z którego korzystają. Wklejają zawartość swojego pliku style.css i proszą o wyjaśnienie linijka po linijce. Dopytują o jedną rzecz, której nie rozumieją. Sprawdzają odpowiedź: zmieniają wartość w kodzie i patrzą w przeglądarce, czy stało się to, co zapowiedziało AI.
 
-**Pojęcia:** CMS to Content Management System, czyli system zarządzania treścią: program, w którym stronę edytuje się w panelu, klikając i wpisując teksty, bez pisania kodu. WordPress to darmowy i najpopularniejszy CMS. Jest stroną dynamiczną: program w PHP i baza danych składają HTML przy każdym żądaniu.
+**Najważniejszy jest krok czwarty:** nawyk sprawdzania odpowiedzi AI w przeglądarce, zamiast wierzenia na słowo.
 
-**Po co znać HTML, skoro jest panel:** bo panel nie zrobi wszystkiego. Poprawka w szablonie, wklejenie kodu analityki, naprawa rozjechanego układu, ocena, czy agencja zrobiła stronę porządnie. To wszystko wymaga umiejętności czytania HTML i CSS.
+**Narzędzie jest dowolne:** Gemini, Claude, ChatGPT, Copilot. Darmowe wersje wystarczą. Kto nie ma konta, pracuje w parze z sąsiadem.
 
-**Źródło:** W3Techs, „Usage statistics of content management systems”, 2026. Około 43% wszystkich stron i ponad 60% stron korzystających z jakiegokolwiek CMS-a. Sprawdź aktualną wartość przed zajęciami na w3techs.com.
+**Na koniec zapytaj dwie osoby:** czego się dowiedziały i czy AI gdzieś się pomyliło.
+
+**Czas:** 10 minut.
 
 </Notes>
 
 ---
 
-<Section number="04" title="Język stron" note="HTML, XHTML i kto ustala zasady" />
+<Ask
+  kicker="Zasada do ćwiczeń 7"
+  title="AI tłumaczy, Wy piszecie"
+  lead="Kod w projekcie piszecie sami. AI pytacie, dlaczego nie działa i co znaczy."
+/>
 
 <Notes>
 
-**O czym mówisz:** Czwarta część. Wracamy do samego języka: skąd wziął się HTML, czym jest XHTML z karty przedmiotu i kto decyduje, jakie znaczniki istnieją.
+**O czym mówisz:** Zasada obowiązująca do ćwiczeń 7: kod w projekcie studenci piszą sami. AI wolno pytać, dlaczego coś nie działa i co znaczy dana linijka.
 
-**Co będzie w tej części:** co przeglądarka robi z plikiem HTML, podział na trzy języki, historia wersji HTML, porównanie HTML z XHTML, organizacje ustalające standardy i silniki przeglądarek.
+**Uzasadnienie w jednym zdaniu:** na ćwiczeniach 7 agent AI, czyli program, który sam pisze i zapisuje pliki, zbuduje stronę w trzy minuty. Żeby ocenić, czy zrobił to dobrze, trzeba najpierw umieć zrobić to samodzielnie, powoli.
 
-**Czas:** około 60. minuty. Ta część trwa 20 minut. To materiał wprost z karty przedmiotu: „znaczniki HTML i XHTML”.
+**Porównanie, jeśli się przyda:** kalkulator jest przydatny dla kogoś, kto rozumie, co liczy. Dla kogoś, kto nie rozumie, jest źródłem błędów, których nie potrafi zauważyć.
 
 </Notes>
 
 ---
 
-<Head kicker="Język stron">Co przeglądarka robi z plikiem HTML</Head>
-
-<NodeFlow nodes="HTML:tekst ze znacznikami|Drzewo:elementy i ich zagnieżdżenie|Style:reguły CSS dla elementów|Układ:co, gdzie i jak duże|Obraz:piksele na ekranie" />
-
-<Explain>
-  <Term word="DOM (Document Object Model)">Drzewo elementów, które przeglądarka buduje z kodu HTML. To je widać w narzędziach deweloperskich po kliknięciu „Zbadaj”.</Term>
-  <Term word="Renderowanie">Zamiana kodu na obraz na ekranie: od czytania HTML do narysowania pikseli.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Co dokładnie robi przeglądarka między otrzymaniem pliku HTML a pokazaniem strony. Pięć kroków.
-
-**Co widać, krok po kroku:** HTML: przeglądarka dostaje tekst ze znacznikami. Drzewo: czyta go od góry do dołu i buduje strukturę elementów, w której widać, co jest w środku czego. Style: dopasowuje reguły CSS do elementów. Układ: oblicza, gdzie leży każdy element i ile zajmuje miejsca. Obraz: rysuje punkty na ekranie.
-
-**Pojęcia:** DOM to Document Object Model, czyli obiektowy model dokumentu: drzewo elementów, które przeglądarka buduje z kodu HTML. Nazywa się drzewem, bo się rozgałęzia: html zawiera head i body, body zawiera nagłówki i akapity, i tak dalej. Renderowanie to zamiana kodu na obraz. Piksel to pojedynczy punkt ekranu.
-
-**Powiąż z ćwiczeniami:** zagnieżdżanie znaczników z ćwiczeń to gałęzie tego drzewa. A to, co widać po kliknięciu „Zbadaj”, to właśnie DOM, a nie oryginalny plik.
-
-**Wyjaśnienie zagadki z pierwszych ćwiczeń:** zmiana w „Zbadaj” zmienia drzewo w pamięci przeglądarki, a nie plik na serwerze. Dlatego po odświeżeniu znika.
-
-</Notes>
-
----
-
-<Head kicker="Język stron">Trzy języki, trzy zadania</Head>
-
-<Tools>
-  <Tool name="HTML" by="Treść i struktura" tag="co to jest">
-    Nagłówek, akapit, link, obraz. Mówi, czym jest każdy fragment strony.
-  </Tool>
-  <Tool name="CSS" by="Wygląd" tag="jak wygląda">
-    Kolory, kroje pisma, odstępy, układ. Jeden arkusz ubiera wszystkie podstrony.
-  </Tool>
-  <Tool name="JavaScript" by="Zachowanie" tag="co robi">
-    Reakcje na kliknięcia, formularze, animacje. Prawdziwy język programowania.
-  </Tool>
-</Tools>
-
-<Notes>
-
-**O czym mówisz:** Stronę tworzą trzy języki i każdy ma inne zadanie. Studenci znają ten podział z ćwiczeń 1, tu jest krótkie przypomnienie i uzasadnienie.
-
-**Co widać:** Trzy karty. HTML mówi, co to jest: nagłówek, akapit, link, obraz. CSS mówi, jak to wygląda: kolory, kroje pisma, odstępy, układ. JavaScript mówi, co strona robi: reakcje na kliknięcia, sprawdzanie formularzy, animacje. Tylko JavaScript jest prawdziwym językiem programowania.
-
-**Dlaczego to rozdzielono:** Pierwszy powód: zmiana wyglądu nie wymaga ruszania treści. Jeden plik CSS obsługuje sto podstron, więc zmiana koloru marki to poprawka w jednym miejscu. Drugi powód: ta sama treść może mieć różne „ubrania”. Inny układ na telefonie, inny na dużym ekranie, inny w druku. Czytnik ekranu w ogóle pomija wygląd i czyta samą strukturę.
-
-**Zakres przedmiotu:** HTML i CSS. JavaScript jest poza zakresem, wystarczy wiedzieć, że istnieje i do czego służy.
-
-</Notes>
-
----
-
-<Head kicker="Język stron">Ta sama treść, osobno wygląd</Head>
-
-<CodeDemo id="warstwy" title="HTML i CSS razem">
-
-```html title="index.html"
-<h1>Kawiarnia BREW</h1>
-<p>Kawa, na którą warto wstać.</p>
-```
-
-```css title="style.css"
-h1 { color: #1f6f5c; }
-p { font-style: italic; }
-```
-
-</CodeDemo>
-
-<Notes>
-
-**O czym mówisz:** Podział na treść i wygląd na najmniejszym możliwym przykładzie: dwa pliki po dwie linijki.
-
-**Co widać:** Po lewej dwa bloki kodu, po prawej wynik. Górny blok to plik index.html: nagłówek „Kawiarnia BREW” i akapit. Nie ma w nim ani słowa o kolorach. Dolny blok to plik style.css z dwiema regułami. Pierwsza: `h1 { color: #1f6f5c; }` ustawia kolor nagłówka na ciemnozielony. Druga: `p { font-style: italic; }` pochyla tekst akapitu. W wyniku nagłówek jest zielony, a akapit pisany kursywą.
-
-**Jak czytać regułę CSS:** najpierw nazwa elementu, którego reguła dotyczy. W nawiasach klamrowych cecha i jej wartość, oddzielone dwukropkiem. Zapis zaczynający się od krzyżyka to kolor w zapisie szesnastkowym. Składnię CSS studenci poznają na ćwiczeniach 3. Tu wystarczy zobaczyć podział ról.
-
-**Pokaz, 2 minuty:** otwórz piaskownicę przyciskiem na slajdzie. Skasuj cały CSS: treść zostaje, znika wygląd. Potem przywróć CSS i zmień kolor: treść jest nietknięta.
-
-</Notes>
-
----
-
-<Head kicker="Język stron">HTML ma ponad trzydzieści lat</Head>
-
-<Timeline>
-  <TimelineItem year="1991" title="HTML Tags" note="Pierwszy opis języka: 18 znaczników" who="Tim Berners-Lee" />
-  <TimelineItem year="1995" title="HTML 2.0" note="Pierwszy oficjalny standard" />
-  <TimelineItem year="1999" title="HTML 4.01" note="Wersja, na której wyrosła większość sieci" />
-  <TimelineItem year="2000" title="XHTML 1.0" note="Ten sam język, ścisłe reguły zapisu" />
-  <TimelineItem year="2014" title="HTML5" note="Wideo, znaczniki struktury, strony na telefony" />
-  <TimelineItem year="2019" title="Living Standard" note="Jedna wersja, aktualizowana na bieżąco" />
-</Timeline>
-
-<Notes>
-
-**O czym mówisz:** HTML ma ponad trzydzieści lat i przez ten czas kilka razy się zmieniał. Oś czasu pokazuje najważniejsze wersje.
-
-**Co widać, data po dacie:** 1991: „HTML Tags”, pierwszy opis języka autorstwa Tima Bernersa-Lee, 18 znaczników. 1995: HTML 2.0, pierwszy oficjalny standard. 1999: HTML 4.01, wersja, na której wyrosła większość ówczesnej sieci. 2000: XHTML 1.0, ten sam język ze ścisłymi regułami zapisu. 2014: HTML5, który dodał wideo bez dodatkowych wtyczek, znaczniki struktury i lepszą obsługę telefonów. 2019: Living Standard, czyli „żywy standard”: jedna wersja, aktualizowana na bieżąco.
-
-**Co warto dopowiedzieć:** Większość z 18 pierwszych znaczników działa do dziś: nagłówki, akapit, listy, link. Lata dziewięćdziesiąte to tak zwane wojny przeglądarek: Netscape i Internet Explorer dodawały własne znaczniki, a na stronach były napisy „najlepiej oglądać w…”. Standardy powstały, żeby to zakończyć. HTML5 przyniósł znaczniki, których studenci używają na ćwiczeniach 2: header, nav, main, footer.
-
-**Ważne dla testu:** od 2019 roku nie ma już numerów wersji. Gdy ktoś mówi „HTML5”, ma na myśli po prostu współczesny HTML.
-
-**Źródła:** W3C (daty rekomendacji HTML 4.01, XHTML 1.0, HTML5), wspólny komunikat W3C i WHATWG z 28 maja 2019.
-
-</Notes>
-
----
-
-<Head kicker="Język stron">XHTML: te same znaczniki, ścisłe zasady</Head>
-
-<TwoCol>
-<Col label="HTML wybacza">
-
-```html
-<P>Pierwszy akapit
-<P>Drugi akapit
-<IMG SRC=kot.jpg>
-<BR>
-```
-
-</Col>
-<Col label="XHTML wymaga" panel>
-
-```html
-<p>Pierwszy akapit</p>
-<p>Drugi akapit</p>
-<img src="kot.jpg" alt="Kot" />
-<br />
-```
-
-</Col>
-</TwoCol>
-
-<Explain>
-  <Term word="XHTML (Extensible HyperText Markup Language)">HTML zapisany według surowych reguł języka XML: wszystko zamknięte, małymi literami, w cudzysłowach.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** XHTML to nie inny język. To te same znaczniki co w HTML, tylko zapisywane według surowych zasad.
-
-**Co widać:** Ten sam fragment strony zapisany na dwa sposoby. Po lewej dopuszczalny, ale niechlujny HTML: znaczniki wielkimi literami, akapity bez zamknięcia, wartość atrybutu bez cudzysłowu. Po prawej zapis wymagany przez XHTML: małe litery, każdy akapit zamknięty, wartości w cudzysłowach, a znaczniki bez treści (img, br) zakończone ukośnikiem. Przeglądarka wyświetli oba fragmenty tak samo.
-
-**Pojęcia:** XHTML to Extensible HyperText Markup Language, czyli rozszerzalny hipertekstowy język znaczników. XML to Extensible Markup Language: ogólny, bardzo ścisły format zapisu danych w znacznikach. XHTML to HTML zapisany według reguł XML.
-
-**Cztery zasady XHTML:** Każdy znacznik zamknięty, także br i img, przez ukośnik na końcu. Nazwy znaczników i atrybutów małymi literami. Wartości atrybutów w cudzysłowach. Poprawne zagnieżdżenie.
-
-**Po co powstał:** niechlujny kod był trudny do przetwarzania przez programy. W lewym przykładzie przeglądarka musi sama zgadywać, gdzie kończy się akapit.
-
-**Co z tego zostało:** ukośnik w znacznikach bez zamknięcia (`<br />`) to pamiątka po XHTML. We współczesnym HTML jest dozwolony, ale niepotrzebny. Studenci zobaczą oba zapisy w cudzych kodach.
-
-</Notes>
-
----
-
-<Head kicker="Język stron">HTML a XHTML</Head>
-
-| | HTML | XHTML |
-| --- | --- | --- |
-| Zamykanie znaczników | Część można pominąć | Każdy trzeba zamknąć |
-| Wielkość liter | Dowolna | Tylko małe |
-| Cudzysłowy w atrybutach | Można pominąć | Obowiązkowe |
-| Błąd w kodzie | Przeglądarka zgaduje, co autor miał na myśli | Strona może się w ogóle nie wyświetlić |
-| Dziś | Obowiązujący standard | Dobry nawyk, nie obowiązek |
-
-<Caption>Piszemy w HTML, ale z dyscypliną XHTML: małe litery, cudzysłowy, zamknięte znaczniki.</Caption>
-
-<Notes>
-
-**O czym mówisz:** Porównanie HTML i XHTML w tabeli. To pytanie prawie na pewno pojawi się na teście.
-
-**Co widać, wiersz po wierszu:** Zamykanie znaczników: w HTML część można pominąć, w XHTML każdy trzeba zamknąć. Wielkość liter: w HTML dowolna, w XHTML tylko małe. Cudzysłowy przy wartościach atrybutów: w HTML można je pominąć, w XHTML są obowiązkowe. Błąd w kodzie: w HTML przeglądarka zgaduje, co autor miał na myśli, w XHTML strona może się w ogóle nie wyświetlić. Dziś: HTML jest obowiązującym standardem, XHTML to dobry nawyk, nie obowiązek.
-
-**Zasada z podpisu pod tabelą:** piszemy w HTML, ale z dyscypliną XHTML. Małe litery, cudzysłowy, zamknięte znaczniki.
-
-**Dlaczego XHTML nie wygrał:** był bezlitosny. Jeden niezamknięty znacznik i zamiast strony pojawiał się komunikat o błędzie. Twórcy stron woleli język, który wybacza. Następca, XHTML 2, został porzucony, a rozwój wrócił do HTML.
-
-**Co po nim zostało:** nawyki. Walidator, edytory i zespoły programistów oczekują dziś kodu pisanego „po XHTML-owemu”, bo jest czytelny i przewidywalny.
-
-**Jeśli ktoś dopyta:** ostra reakcja na błędy dotyczyła stron wysyłanych przez serwer jako prawdziwy XML. Większość stron XHTML wysyłano jak zwykły HTML i przeglądarki im wybaczały.
-
-</Notes>
-
----
-
-<Head kicker="Język stron">Kto ustala zasady</Head>
-
-<Tools>
-  <Tool name="WHATWG" by="Apple, Google, Mozilla, Microsoft" tag="HTML" url="html.spec.whatwg.org">
-    Grupa producentów przeglądarek. Prowadzi żywy standard HTML.
-  </Tool>
-  <Tool name="W3C" by="World Wide Web Consortium · od 1994" tag="CSS i dostępność" url="w3.org">
-    Organizacja założona przez Tima Bernersa-Lee. Prowadzi CSS i wytyczne dostępności WCAG, udostępnia walidator.
-  </Tool>
-  <Tool name="Can I use" by="Tabele zgodności" tag="praktyka" url="caniuse.com">
-    Sprawdza, które przeglądarki i od której wersji obsługują daną funkcję.
-  </Tool>
-</Tools>
-
-<Explain>
-  <Term word="Standard sieciowy">Publiczny dokument opisujący, jak ma działać znacznik albo właściwość CSS. Przeglądarki wdrażają go dobrowolnie, bo wszystkim się to opłaca.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Nikt nie jest „szefem internetu”. Zasady języków HTML i CSS ustalają otwarte organizacje, a każdy może czytać ich dokumenty.
-
-**Co widać:** Trzy karty. WHATWG: grupa producentów przeglądarek (Apple, Google, Mozilla, Microsoft), prowadzi żywy standard HTML. W3C: organizacja założona w 1994 roku przez Tima Bernersa-Lee, prowadzi standard CSS i wytyczne dostępności WCAG, udostępnia walidator znany z ćwiczeń 2. Can I use: strona caniuse.com z tabelami, które pokazują, w których przeglądarkach i od której wersji działa dana funkcja.
-
-**Pojęcia:** WHATWG to Web Hypertext Application Technology Working Group, grupa robocza założona w 2004 roku. W3C to World Wide Web Consortium. WCAG to Web Content Accessibility Guidelines, czyli wytyczne dostępności treści internetowych. Standard sieciowy to publiczny dokument opisujący, jak ma działać znacznik albo właściwość CSS. Przeglądarki wdrażają go dobrowolnie, bo wszystkim się to opłaca: strona działa wtedy wszędzie tak samo.
-
-**Podział pracy od 2019 roku:** WHATWG prowadzi HTML. W3C prowadzi CSS i dostępność.
-
-**Pokaz, 2 minuty:** otwórz caniuse.com i wpisz „flexbox” albo „grid”. Zielone pola to wersje przeglądarek, które daną funkcję obsługują. Wszystko, czego uczymy się na tym przedmiocie, jest zielone od wielu lat.
-
-</Notes>
-
----
-
-<Head kicker="Język stron">Trzy silniki, jeden standard</Head>
-
-| Silnik | Przeglądarki | Kto rozwija |
-| --- | --- | --- |
-| Blink | Chrome, Edge, Opera, Brave | Google i projekt Chromium |
-| WebKit | Safari | Apple |
-| Gecko | Firefox | Mozilla |
-
-<Caption>Przeglądarek są dziesiątki, silników trzy. Strona napisana zgodnie ze standardem działa we wszystkich.</Caption>
-
-<Explain>
-  <Term word="Silnik przeglądarki">Część przeglądarki, która czyta HTML i CSS i rysuje stronę. Różne przeglądarki często dzielą ten sam silnik.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Przeglądarek są dziesiątki, ale prawie wszystkie korzystają z jednego z trzech silników.
-
-**Co widać:** Tabela. Blink: silnik przeglądarek Chrome, Edge, Opera i Brave, rozwijany przez Google w ramach otwartego projektu Chromium. WebKit: silnik Safari, rozwijany przez Apple. Gecko: silnik Firefoksa, rozwijany przez Mozillę.
-
-**Pojęcia:** Silnik przeglądarki to jej część, która czyta HTML i CSS i rysuje stronę. Reszta przeglądarki, czyli zakładki, historia i pasek adresu, to „nadwozie”. Chromium to otwarty projekt, na którym zbudowano Chrome i wiele innych przeglądarek.
-
-**Skutek praktyczny:** stronę warto sprawdzić w trzech przeglądarkach, po jednej na silnik: Chrome, Firefox i Safari. Edge i Opera zachowają się jak Chrome.
-
-**Dla uspokojenia:** różnice między silnikami są dziś małe i dotyczą głównie nowości. W zakresie tego przedmiotu praktycznie ich nie ma.
-
-**Ciekawostka:** na iPhone'ach przez lata każda przeglądarka musiała używać silnika Safari. Dlatego strona, która działała w Chrome na komputerze, mogła nie działać w Chrome na iPhonie.
-
-</Notes>
-
----
-
-<Head kicker="Zamknięcie">Po co to wiedzieć, nie będąc programistą</Head>
+<Head kicker="Projekt">Kamień milowy 2: strona ma wygląd</Head>
 
 <Agenda>
-  <AgendaItem title="Rozmowa z agencją i informatykiem" note="Rozumiecie, o czym mówią i za co płacicie" />
-  <AgendaItem title="SEO" note="Wyszukiwarka czyta HTML, nie ogląda strony" />
-  <AgendaItem title="Analityka i reklama" note="Kody śledzące to fragmenty wklejane w HTML" />
-  <AgendaItem title="CMS" note="Drobną poprawkę zrobicie sami, od ręki" />
-  <AgendaItem title="AI" note="Ocenicie i poprawicie to, co wygeneruje" />
-  <AgendaItem title="Awarie" note="404, brak kłódki, wolna strona: wiecie, gdzie szukać" />
+  <AgendaItem title="Jeden arkusz" note="style.css podpięty do każdej podstrony" />
+  <AgendaItem title="Paleta" note="Trzy kolory: tło, tekst, akcent" />
+  <AgendaItem title="Krój i interlinia" note="font-family i line-height dla body" />
+  <AgendaItem title="Nagłówki" note="Własne rozmiary i kolor" />
+  <AgendaItem title="Linki" note="Kolor pasujący do palety" />
+  <AgendaItem title="Klasa" note="Co najmniej jedna własna klasa użyta w HTML i CSS" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Odpowiedź na pytanie, które część sali zadaje sobie od początku: po co mi to, skoro nie będę programistą. Sześć powodów.
+**O czym mówisz:** Drugi etap projektu zaliczeniowego. Do następnych ćwiczeń strona projektu ma dostać wygląd.
 
-**Co widać, punkt po punkcie:** Rozmowa z agencją i informatykiem: rozumiecie, o czym mówią i za co płacicie. SEO: wyszukiwarka nie ogląda strony, tylko czyta jej kod HTML. Analityka i reklama: kody śledzące, czyli fragmenty kodu zbierające dane o odwiedzających, wkleja się w HTML strony. CMS: drobną poprawkę w WordPressie zrobicie sami, bez czekania na informatyka. AI: ocenicie i poprawicie to, co wygeneruje. Awarie: błąd 404, brak kłódki, wolna strona. Wiecie, na którym kroku szukać przyczyny.
+**Co musi mieć strona po tym etapie:** Jeden arkusz style.css podpięty do każdej podstrony. Paletę trzech kolorów: tło, tekst, akcent. Krój pisma i interlinię ustawione dla body, czyli właściwości font-family i line-height. Nagłówki z własnymi rozmiarami i kolorem. Linki w kolorze pasującym do palety. Co najmniej jedną własną klasę, użytą i w HTML, i w CSS.
 
-**Podaj przykład z własnej praktyki:** jedną sytuację, w której znajomość HTML oszczędziła Ci czas albo pieniądze.
+**Czego jeszcze nie wymagamy:** układu strony. Kolumny, odstępy i karty dojdą na kolejnych zajęciach. Na razie wszystko może stać jedno pod drugim.
 
-**Czas:** około 80. minuty.
+**Termin:** przed ćwiczeniami 4.
 
-</Notes>
-
----
-
-<Head kicker="Pytania kontrolne">Sprawdźcie się przed testem</Head>
-
-<Agenda>
-  <AgendaItem title="Czym różni się internet od WWW?" />
-  <AgendaItem title="Z jakich części składa się adres URL?" />
-  <AgendaItem title="Do czego służy DNS?" />
-  <AgendaItem title="Co oznaczają kody 200, 301, 404 i 500?" />
-  <AgendaItem title="Czym różni się domena od hostingu?" />
-  <AgendaItem title="Wymień trzy różnice między XHTML a HTML" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Sześć pytań kontrolnych. Głosowanie rękami albo odpowiedzi z sali, 5 minut. Powiedz wprost: z tych pytań powstanie część testu.
-
-**Odpowiedzi:** Pierwsze: internet to sieć połączonych urządzeń. WWW to jedna z usług działających w tej sieci: strony połączone linkami. Drugie: adres URL składa się z protokołu, domeny, ścieżki i parametrów. Trzecie: DNS zamienia nazwę domeny na adres IP serwera. Czwarte: 200 to wszystko w porządku, 301 to przeniesiono na stałe, 404 to nie znaleziono, 500 to błąd serwera. Piąte: domena to nazwa, czyli adres. Hosting to miejsce na serwerze, gdzie leżą pliki. Szóste: w XHTML każdy znacznik musi być zamknięty, nazwy pisze się małymi literami, a wartości atrybutów w cudzysłowach.
+**Czas:** około 85. minuty.
 
 </Notes>
 
@@ -969,37 +790,41 @@ p { font-style: italic; }
 <Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
 
 <Agenda>
-  <AgendaItem title="Internet i WWW" note="Sieć i jedna z jej usług, otwarta dla każdego od 1993" />
-  <AgendaItem title="Droga strony" note="Adres, DNS, żądanie, odpowiedź, rysowanie" />
-  <AgendaItem title="HTTP i HTTPS" note="Pytanie, odpowiedź z kodem, szyfrowanie" />
-  <AgendaItem title="Domena i hosting" note="Adres i mieszkanie strony" />
-  <AgendaItem title="HTML i XHTML" note="Język, który wybacza, i dyscyplina, która po XHTML została" />
-  <AgendaItem title="Standardy" note="WHATWG, W3C i trzy silniki przeglądarek" />
+  <AgendaItem title="Arkusz stylów" note="Osobny plik, podpięty znacznikiem link w head" />
+  <AgendaItem title="Reguła" note="Selektor, a w klamrach deklaracje ze średnikami" />
+  <AgendaItem title="Kolory" note="Nazwa, zapis z krzyżykiem albo rgb" />
+  <AgendaItem title="Tekst" note="font-family, font-size, line-height, text-align" />
+  <AgendaItem title="Selektory" note="Znacznik, .klasa, #id, spacja i przecinek" />
+  <AgendaItem title="Kaskada" note="Wygrywa dokładniejsza reguła, przy remisie późniejsza" />
 </Agenda>
+
+<Download href="/materialy/html-css/sciagi/css.html" label="Ściąga CSS" note="jedna strona, przyda się do końca semestru" open />
 
 <Notes>
 
 **O czym mówisz:** Podsumowanie w sześciu hasłach.
 
-**Co powtarzasz:** Internet i WWW: sieć i jedna z jej usług, otwarta dla każdego od 1993 roku. Droga strony: adres, DNS, żądanie, odpowiedź, rysowanie. HTTP i HTTPS: pytanie, odpowiedź z kodem, a w wersji z literą S także szyfrowanie. Domena i hosting: adres i mieszkanie strony. HTML i XHTML: język, który wybacza błędy, i dyscyplina zapisu, która po XHTML została. Standardy: organizacje WHATWG i W3C oraz trzy silniki przeglądarek.
+**Co powtarzasz:** Arkusz stylów to osobny plik .css, podpięty znacznikiem link w head. Reguła to selektor, a w nawiasach klamrowych deklaracje zakończone średnikami. Kolor zapisuje się nazwą, zapisem z krzyżykiem albo rgb. Wygląd tekstu ustawiają font-family (krój), font-size (rozmiar), line-height (interlinia) i text-align (wyrównanie). Selektory: nazwa znacznika, klasa z kropką, id z krzyżykiem, spacja znaczy „w środku”, przecinek znaczy „i”. Kaskada: wygrywa reguła dokładniejsza, a przy remisie ta zapisana niżej.
 
-**Zdanie na pożegnanie:** wszystko, co dziś widzieliście w zakładce Network, na ćwiczeniach piszecie sami, tylko w mniejszej skali.
+**Co widać na dole:** przycisk otwierający ściągę CSS. Jedna strona z najważniejszymi właściwościami, przyda się do końca semestru.
+
+**Zapytaj jedną osobę:** co dziś zmieniło wygląd strony najbardziej? Najczęstsza odpowiedź to krój pisma i interlinia.
 
 </Notes>
 
 ---
 
 <Ask
-  kicker="Następny wykład"
-  title="HTML, który rozumie człowiek, Google i czytnik ekranu"
-  lead="Ta sama strona ma trzech odbiorców. Każdy z nich czyta ją inaczej."
+  kicker="Następne ćwiczenia"
+  title="Wszystko na stronie jest pudełkiem"
+  lead="Odstępy, ramki, zaokrąglenia, cienie. Zbudujemy pierwszą kartę i przycisk."
 />
 
 <Notes>
 
-**O czym mówisz:** Zapowiedź wykładu 2. Ten sam plik HTML czytają trzej odbiorcy: człowiek, który ogląda stronę, Google, który ją analizuje, i czytnik ekranu, który czyta ją na głos osobie niewidomej. Każdy z nich zwraca uwagę na coś innego. Dobrze napisany HTML służy wszystkim trzem.
+**O czym mówisz:** Zapowiedź ćwiczeń 4. Każdy element strony, nawet jedno słowo, przeglądarka traktuje jak prostokątne pudełko. Pudełku można ustawić odstępy, ramkę, zaokrąglone rogi i cień. Z takich pudełek zbudujemy kartę, czyli ramkę ze zdjęciem i tekstem, oraz przycisk.
 
-**Pojęcia:** Czytnik ekranu to program, który czyta zawartość ekranu na głos.
+**Przypomnij:** cały folder projektu trzeba mieć na następnych zajęciach.
 
 **Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
 
@@ -1007,61 +832,66 @@ p { font-style: italic; }
 
 ---
 
-<Section title="Zapas" note="Dwa pokazy, gdy zostanie czas" />
+<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
 
 <Notes>
 
-**O czym mówisz:** Część dodatkowa na wypadek, gdyby wykład skończył się przed czasem. Dwa pokazy, razem około 15 minut.
+**O czym mówisz:** Część dodatkowa, gdy grupa skończy przed czasem. Dwa zadania, razem 30 minut. Kto woli, może kontynuować grę CSS Diner od poziomu 11.
 
-**Co jest w środku:** rozbiór strony uczelni na części znane z wykładu i krótki quiz z kodów odpowiedzi. Oba utrwalają materiał i wymagają tylko otwartej przeglądarki.
+**Co jest w środku:** „Menu i stopka” ćwiczy selektor potomka i wprowadza efekt najechania myszą. „Tryb nocny” powtarza lekcję z początku zajęć: ten sam HTML, inny arkusz.
 
 </Notes>
 
 ---
 
-<Head kicker="Zapas · pokaz">Rozbieramy stronę uczelni</Head>
+<Exercise title="Menu i stopka" time="15 min" result="Menu i stopka wyglądające inaczej niż reszta strony.">
 
-1. Otwórzcie stronę uczelni i wybierzcie **Wyświetl źródło strony** (Ctrl+U).
-2. Znajdźcie `DOCTYPE`, `head` i `body`.
-3. Co jest w znaczniku `title`? Porównajcie z kartą przeglądarki.
-4. Policzcie w zakładce Network, ile plików pobiera strona główna.
-5. Ile z nich to obrazy, a ile arkusze CSS?
+1. Ostylujcie linki w menu selektorem `nav a`: kolor, pogrubienie, bez podkreślenia.
+2. Dodajcie efekt po najechaniu: selektor `nav a:hover` z innym kolorem.
+3. Stopce nadajcie mniejszy rozmiar tekstu i jaśniejszy kolor.
+4. Oznaczcie link do bieżącej podstrony klasą `aktywny` i wyróżnijcie go.
+5. **Dla szybszych:** wielkie litery w menu przez `text-transform` i `letter-spacing`.
+
+</Exercise>
 
 <Notes>
 
-**O czym mówisz:** Pokaz: zaglądamy do kodu strony uczelni i szukamy w nim rzeczy z wykładu i z ćwiczeń. Prowadź go pytaniami: niech sala mówi, gdzie kliknąć.
+**O czym mówisz:** Zadanie dodatkowe: menu i stopka dostają własny wygląd, inny niż reszta strony.
 
-**Co robisz, krok po kroku:** Otwórz stronę uczelni i naciśnij Ctrl+U albo wybierz prawym przyciskiem „Wyświetl źródło strony”. Otworzy się nowa karta z kodem HTML, który przysłał serwer. Znajdźcie razem `DOCTYPE` na samej górze, potem `head` i `body`. Odszukajcie znacznik `title` i porównajcie jego treść z napisem na karcie przeglądarki. Następnie F12, zakładka Network, odśwież stronę i odczytaj z paska na dole liczbę pobranych plików. Policzcie, ile z nich to obrazy, a ile arkusze CSS.
+**Co robią studenci:** Stylują linki w menu selektorem `nav a`: kolor, pogrubienie, usunięcie podkreślenia. Dodają regułę `nav a:hover` z innym kolorem. Stopce nadają mniejszy rozmiar tekstu i jaśniejszy kolor. Link do bieżącej podstrony oznaczają klasą aktywny i wyróżniają.
 
-**Pojęcia:** Źródło strony to oryginalny plik HTML z serwera. Różni się od widoku „Zbadaj”, który pokazuje drzewo zbudowane przez przeglądarkę.
+**Pojęcia:** text-decoration: none usuwa podkreślenie linku. `:hover` to dopisek do selektora, który działa tylko wtedy, gdy kursor myszy jest nad elementem. Od angielskiego hover, czyli unosić się nad czymś. Wrócimy do niego na ćwiczeniach 4 przy przyciskach. letter-spacing to odstęp między literami. text-transform: uppercase zamienia litery na wielkie.
 
-**Przydatne:** w zakładce Network można filtrować listę po typie pliku przyciskami Img, CSS, JS, Font.
+**Co warto zauważyć:** klasa aktywny na każdej podstronie stoi przy innym linku. To pierwszy przypadek, w którym pliki HTML podstron różnią się w części menu.
 
-**Wniosek dla sali:** duża, profesjonalna strona składa się z tych samych elementów co strona „O mnie” z ćwiczeń. Jest ich po prostu więcej.
-
-**Czas:** 10 minut.
+**Czas:** 15 minut.
 
 </Notes>
 
 ---
 
-<Head kicker="Zapas · quiz">Zgadnijcie kod odpowiedzi</Head>
+<Exercise title="Tryb nocny" time="15 min" result="Drugi arkusz, który zamienia stronę w wersję ciemną.">
 
-<Agenda>
-  <AgendaItem title="Literówka w adresie podstrony" />
-  <AgendaItem title="Strona wczytała się poprawnie" />
-  <AgendaItem title="Sklep zmienił adres kategorii, stary link nadal działa" />
-  <AgendaItem title="W dniu premiery biletów serwis pokazuje komunikat o awarii" />
-</Agenda>
+1. Skopiujcie `style.css` jako `nocny.css`.
+2. Zmieńcie w nim tylko kolory: ciemne tło, jasny tekst, jasny akcent.
+3. W `head` jednej podstrony podmieńcie nazwę arkusza na `nocny.css`.
+4. Porównajcie obie wersje. Czy tekst jest czytelny?
+5. **Dla szybszych:** obejrzyjcie arkusz `nocny.css` ze strony przykładowej i podpatrzcie jeden pomysł.
+
+</Exercise>
 
 <Notes>
 
-**O czym mówisz:** Quiz: czytasz sytuację, sala odpowiada chórem, jaki kod odeśle serwer.
+**O czym mówisz:** Zadanie dodatkowe: drugi arkusz, który zamienia stronę w wersję ciemną.
 
-**Odpowiedzi:** Literówka w adresie podstrony: 404, bo pod takim adresem nie ma pliku. Strona wczytała się poprawnie: 200. Sklep zmienił adres kategorii, a stary link nadal działa: 301, czyli przekierowanie ze starego adresu na nowy. W dniu premiery biletów serwis pokazuje komunikat o awarii: 500 albo inny kod z piątką na początku, bo serwer nie wytrzymał liczby odwiedzających.
+**Co robią studenci:** Kopiują style.css jako nocny.css. W kopii zmieniają tylko kolory: ciemne tło, jasny tekst, jasny akcent. W head jednej podstrony podmieniają nazwę arkusza w znaczniku link na nocny.css. Porównują obie wersje i oceniają czytelność.
 
-**Dopytaj przy trzecim:** co by się stało bez przekierowania? Stary link prowadziłby do błędu 404, a sklep traciłby klientów i pozycję w wyszukiwarce.
+**Po co to zadanie:** powtarza lekcję z początku zajęć. Ten sam HTML, inny arkusz, zupełnie inny wygląd.
 
-**Czas:** 5 minut.
+**Rada projektowa:** w wersji ciemnej unika się czystej czerni i czystej bieli. Ciemnoszare tło i lekko przygaszony tekst mniej męczą wzrok.
+
+**Jeśli zapytają o przełącznik trybu:** prawdziwe przełączanie przez użytkownika wymaga JavaScriptu. Automatyczne dopasowanie do ustawień systemu robi reguła prefers-color-scheme, która jest w zapasie ćwiczeń 6.
+
+**Czas:** 15 minut.
 
 </Notes>

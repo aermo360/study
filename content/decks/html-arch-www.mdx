@@ -1,0 +1,1068 @@
+---
+title: "HTML i CSS · Archiwum · Jak działa WWW"
+footer: "Podstawy HTML i CSS · wykład 1"
+course: Podstawy HTML i CSS
+folder: Podstawy HTML i CSS · archiwum
+description: "Archiwum: dawny wykład 1 (internet a WWW, URL, DNS, HTTP, hosting, XHTML). Slajdy przeszły do W2 i W3."
+order: 1
+---
+
+<TitleSlide
+  title="Podstawy HTML i CSS"
+  badge="Wykład 1"
+  subtitle="Jak działa WWW: od adresu do strony"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Pierwszy wykład. Na ćwiczeniach studenci piszą strony. Na wykładach dowiadują się, co dzieje się dookoła: skąd strona bierze się na ekranie, gdzie leży, ile kosztuje i kto ustala zasady języka, w którym jest napisana.
+
+**Pojęcia:** WWW to skrót od World Wide Web, czyli „ogólnoświatowa pajęczyna”: system stron połączonych linkami. Potocznie mówi się po prostu „sieć” albo „strony internetowe”.
+
+**Czas:** 90 minut. Start 5 · skąd się wzięła sieć 15 · od adresu do strony 25 · gdzie mieszka strona 15 · język stron 20 · zamknięcie 10. Pokazy na żywo zajmują około 15 minut, pytania do sali około 10.
+
+**Przed wykładem:** otwórz w przeglądarce trzy karty do pokazów: info.cern.ch, stronę uczelni i caniuse.com. Narzędzia deweloperskie otwiera klawisz F12. Liczby, ceny i daty na slajdach były sprawdzane jesienią 2026. Ceny domen i hostingu oraz udział WordPressa sprawdź sam przed zajęciami, bo się zmieniają.
+
+**Po slajdzie końcowym jest sekcja „Zapas”:** dwa krótkie pokazy na 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan wykładu</Head>
+
+<Agenda>
+  <AgendaItem title="Skąd się wzięła sieć" note="Internet a WWW, pierwsza strona świata" />
+  <AgendaItem title="Od adresu do strony" note="URL, DNS, HTTP i kłódka w pasku" />
+  <AgendaItem title="Gdzie mieszka strona" note="Domena, hosting, frontend i backend" />
+  <AgendaItem title="Język stron" note="HTML, XHTML i kto ustala zasady" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Cztery części wykładu. Całość odpowiada na pytanie z pierwszych ćwiczeń: co się dzieje, gdy wpisujemy adres strony. Tam był jeden prosty obrazek, tu jest cała droga.
+
+**Co znaczą punkty:** Skąd się wzięła sieć: różnica między internetem a WWW i krótka historia. Od adresu do strony: co po kolei dzieje się między naciśnięciem Enter a zobaczeniem strony. Padną skróty URL (adres strony), DNS (system zamieniający nazwy stron na numery serwerów) i HTTP (sposób rozmowy przeglądarki z serwerem). Gdzie mieszka strona: domena to nazwa strony, hosting to miejsce na serwerze. Frontend to część strony działająca w przeglądarce, backend to część działająca na serwerze. Język stron: HTML, jego surowsza odmiana XHTML i organizacje, które ustalają zasady.
+
+**Powiedz studentom:** wszystkie skróty zostaną rozwinięte na kolejnych slajdach. Nie trzeba ich teraz zapisywać.
+
+</Notes>
+
+---
+
+<Head kicker="Wykłady">Cztery spotkania i test</Head>
+
+<Agenda>
+  <AgendaItem title="Wykład 1: jak działa WWW" note="Dziś" />
+  <AgendaItem title="Wykład 2: HTML" note="Dla ludzi, wyszukiwarek i czytników ekranu" />
+  <AgendaItem title="Wykład 3: CSS" note="Kaskada, pudełka i układ strony" />
+  <AgendaItem title="Wykład 4: jak dziś powstają strony" note="CMS-y, AI, powtórka i test" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Jak wyglądają wykłady w całym semestrze i jak się je zalicza.
+
+**Co widać:** Cztery spotkania. Pierwsze, dzisiejsze: jak działa sieć WWW. Drugie: HTML z punktu widzenia trzech odbiorców, czyli człowieka, wyszukiwarki i czytnika ekranu (programu czytającego strony na głos osobom niewidomym). Trzecie: CSS, czyli język wyglądu. Czwarte: jak dziś powstają strony, w tym CMS-y (programy do robienia stron bez pisania kodu, np. WordPress) i AI, a na koniec powtórka i test.
+
+**O teście:** odbywa się na ostatnim wykładzie. Pytania zamknięte z pojęć, około 20 minut. Każdy wykład kończy się slajdem „Pytania kontrolne”. Z tych pytań powstaje test, więc warto je notować.
+
+**Powiedz też:** slajdy są dostępne na stronie grupy i można je wydrukować do PDF z przeglądarki.
+
+**Dopasuj do regulaminu uczelni:** formę zaliczenia wykładu, termin i skalę ocen.
+
+</Notes>
+
+---
+
+<Section number="01" title="Skąd się wzięła sieć" note="Internet i WWW to dwie różne rzeczy" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Słów „internet” i „WWW” używamy zamiennie, a to dwie różne rzeczy. Internet jest o ponad dwadzieścia lat starszy. Ta część tłumaczy różnicę i pokazuje, skąd wzięły się strony.
+
+**Co będzie w tej części:** pytanie do sali, porównanie internetu i WWW, oś czasu od 1969 do 1993 roku, pokaz pierwszej strony świata i jeden cytat.
+
+**Czas:** około 5. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Ask
+  title="Internet i WWW to to samo?"
+  lead="Używamy tych słów zamiennie. Jedno z nich jest o dwadzieścia lat starsze."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zadaj pytanie i poproś salę o przykłady. Czy komunikator w telefonie, gra sieciowa albo Netflix w telewizorze to „strona WWW”? Nie. A jednak wszystkie działają przez internet.
+
+**Odpowiedź, która pojawi się na następnym slajdzie:** internet to sieć połączonych komputerów. WWW to jedna z wielu rzeczy, które w tej sieci działają.
+
+**Wyjaśnienie zagadki ze slajdu:** starszy jest internet. Jego początki to 1969 rok. Sieć WWW ruszyła publicznie w 1991 roku, czyli 22 lata później.
+
+</Notes>
+
+---
+
+<Head kicker="Skąd się wzięła sieć">Sieć dróg i to, co po niej jeździ</Head>
+
+<TwoCol>
+<Col label="Internet">
+
+- Sieć połączonych komputerów i kabli
+- Działa od 1969 roku
+- Przenosi dowolne dane
+- Poczta, gry, komunikatory, wideo
+
+</Col>
+<Col label="WWW" panel>
+
+- Strony połączone linkami
+- Działa od 1991 roku
+- Jedna z wielu usług internetu
+- To nią zajmujemy się na tym przedmiocie
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Internet">Ogólnoświatowa sieć połączonych urządzeń. Sama infrastruktura: kable, routery i zasady przesyłania danych.</Term>
+  <Term word="WWW (World Wide Web)">System stron połączonych linkami, oglądanych w przeglądarce. Korzysta z internetu, tak jak samochód korzysta z dróg.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Internet to infrastruktura, czyli kable, urządzenia i zasady przesyłania danych. WWW to jedna z usług, które z tej infrastruktury korzystają.
+
+**Co widać:** Po lewej internet: sieć połączonych komputerów, działa od 1969 roku, przenosi dowolne dane. Korzystają z niego poczta elektroniczna, gry, komunikatory, serwisy z filmami. Po prawej WWW: strony połączone linkami, działa od 1991 roku, jedna z wielu usług internetu i jedyna, którą zajmujemy się na tym przedmiocie.
+
+**Pojęcia:** Internet to ogólnoświatowa sieć połączonych urządzeń. Router to urządzenie, które kieruje dane właściwą drogą przez sieć: takie samo, tylko mniejsze, stoi w domu przy Wi-Fi. WWW, czyli World Wide Web, to system dokumentów połączonych linkami, oglądanych w przeglądarce.
+
+**Porównanie:** internet to sieć dróg. WWW to jeden z rodzajów ruchu po tych drogach, np. autobusy. Po tych samych drogach jeżdżą też inne pojazdy: poczta, komunikatory, gry, filmy.
+
+**Wniosek praktyczny:** aplikacja w telefonie korzysta z internetu, ale nie musi korzystać z WWW. Strona internetowa zawsze korzysta z obu.
+
+</Notes>
+
+---
+
+<Head kicker="Skąd się wzięła sieć">Od sieci wojskowo-naukowej do stron dla każdego</Head>
+
+<Timeline>
+  <TimelineItem year="1969" title="ARPANET" note="Pierwsze połączenie między komputerami uczelni w USA" />
+  <TimelineItem year="1983" title="TCP/IP" note="Wspólny język sieci. Tak powstaje internet" />
+  <TimelineItem year="1989" title="Pomysł WWW" note="Propozycja systemu dokumentów połączonych linkami" who="Tim Berners-Lee, CERN" />
+  <TimelineItem year="1991" title="Pierwsza strona" note="6 sierpnia publicznie. 17 sierpnia Polska łączy się z internetem" />
+  <TimelineItem year="1993" title="WWW dla wszystkich" note="CERN oddaje technologię za darmo. Pojawia się przeglądarka Mosaic z obrazkami" />
+</Timeline>
+
+<Notes>
+
+**O czym mówisz:** Historia w pięciu datach. Najpierw powstała sieć łącząca komputery, dopiero potem ktoś wymyślił, jak w tej sieci publikować dokumenty z linkami.
+
+**Co widać, data po dacie:** 1969: ARPANET, pierwsza sieć łącząca komputery kilku amerykańskich uczelni. Finansowało ją wojsko USA, używali naukowcy. 1983: ARPANET przechodzi na TCP/IP, wspólny zestaw zasad przesyłania danych. Od tego momentu różne sieci mogą się ze sobą łączyć i mówimy o internecie. 1989: Tim Berners-Lee, brytyjski informatyk pracujący w CERN, proponuje system dokumentów połączonych linkami. 1991: 6 sierpnia publicznie ogłasza projekt WWW i pierwszą stronę. 17 sierpnia tego samego roku Polska po raz pierwszy łączy się z internetem. 1993: CERN oddaje technologię WWW za darmo, a przeglądarka Mosaic jako pierwsza popularna pokazuje obrazki w treści strony.
+
+**Pojęcia:** ARPANET to sieć agencji ARPA (Advanced Research Projects Agency), działającej przy amerykańskim Departamencie Obrony. TCP/IP to Transmission Control Protocol i Internet Protocol: dwa zestawy reguł, które opisują, jak dzielić dane na paczki, adresować je i składać z powrotem. CERN to Europejska Organizacja Badań Jądrowych, ośrodek fizyki pod Genewą. Mosaic to przeglądarka stworzona na Uniwersytecie Illinois, przodek późniejszych przeglądarek.
+
+**Dlaczego Berners-Lee to wymyślił:** naukowcy z całego świata nie mogli łatwo wymieniać się dokumentami, bo każdy komputer miał inny system. Zaproponował trzy rzeczy: wspólny format dokumentu (HTML), wspólny sposób przesyłania (HTTP) i wspólny sposób adresowania (URL). Wszystkie trzy działają do dziś i wszystkie trzy pojawią się na tym wykładzie.
+
+**Najważniejsza decyzja:** 30 kwietnia 1993 CERN udostępnił technologię WWW każdemu, bez opłat i licencji. Dzięki temu sieć nie ma właściciela.
+
+**Polski wątek:** 17 sierpnia 1991 z Wydziału Fizyki Uniwersytetu Warszawskiego nawiązano pierwsze połączenie internetowe z Uniwersytetem w Kopenhadze.
+
+**Źródła:** CERN, „A short history of the Web” (home.cern). Postępy Fizyki, „Początki Internetu w Polsce”.
+
+</Notes>
+
+---
+
+<Head kicker="Skąd się wzięła sieć">Pierwsza strona świata wciąż działa</Head>
+
+<Tools>
+  <Tool name="info.cern.ch" by="CERN · 1991" tag="pokaz na żywo" url="info.cern.ch">
+    Pod tym adresem działał pierwszy serwer WWW na świecie. CERN przywrócił tam pierwszą stronę.
+  </Tool>
+  <Tool name="Co na niej jest" by="Sam tekst i linki">
+    Żadnych obrazów, kolorów ani menu. Wyjaśnia, czym jest WWW i jak postawić własny serwer.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="Hipertekst">Tekst z linkami do innych tekstów. Od niego pochodzi „HT” w skrótach HTML i HTTP.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Pierwsza strona internetowa na świecie istnieje do dziś i można ją otworzyć. Za chwilę pokażesz ją na żywo.
+
+**Co widać:** Dwie karty. Pierwsza: adres info.cern.ch. Pod tym adresem działał pierwszy serwer WWW, a CERN przywrócił tam kopię pierwszej strony. Druga: co na tej stronie jest. Sam tekst i linki, bez obrazów, kolorów i menu. Strona wyjaśnia, czym jest WWW i jak uruchomić własny serwer.
+
+**Pojęcia:** Hipertekst to tekst z linkami do innych tekstów. Od tego słowa pochodzą litery „HT” w skrótach HTML (HyperText Markup Language) i HTTP (HyperText Transfer Protocol).
+
+**Pokaz, 3 minuty:** otwórz info.cern.ch i wejdź w link „Browse the first website”. Kliknij prawym przyciskiem i wybierz „Wyświetl źródło strony”. Pokaż sali, że w kodzie są znaczniki znane z ćwiczeń: nagłówki, akapity i linki z atrybutem href.
+
+**Wniosek:** strona napisana ponad trzydzieści lat temu wyświetla się poprawnie w dzisiejszej przeglądarce. To celowa cecha WWW: nowe przeglądarki rozumieją stare strony.
+
+**Gdyby adres się zmienił:** wyszukaj „CERN first website”.
+
+</Notes>
+
+---
+
+<Quote author="Tim Berners-Lee" role="twórca WWW, ceremonia otwarcia igrzysk w Londynie, 2012">
+This is for everyone. To jest dla wszystkich.
+</Quote>
+
+<Notes>
+
+**O czym mówisz:** Cytat twórcy WWW. Zdanie „This is for everyone”, czyli „To jest dla wszystkich”, Tim Berners-Lee wysłał na żywo ze stadionu podczas ceremonii otwarcia igrzysk olimpijskich w Londynie w 2012 roku. Siedział przy komputerze na środku stadionu, a zdanie wyświetliło się na trybunach.
+
+**Co ono znaczy:** sieć WWW nie ma właściciela, a strony mają działać u każdego. Na dowolnym urządzeniu, w dowolnej przeglądarce, także dla osoby niewidomej, która strony słucha, a nie ogląda.
+
+**Powiedz:** do tej myśli wrócimy na wykładzie 2, przy dostępności, czyli projektowaniu stron tak, żeby mogły z nich korzystać osoby z niepełnosprawnościami.
+
+</Notes>
+
+---
+
+<Section number="02" title="Od adresu do strony" note="Co dzieje się w sekundę po naciśnięciu Enter" />
+
+<Notes>
+
+**O czym mówisz:** Druga część i najważniejsza na tym wykładzie. Prześledzimy krok po kroku, co dzieje się w sekundę po naciśnięciu Enter w pasku adresu.
+
+**Co będzie w tej części:** schemat pięciu kroków, budowa adresu strony, system nazw DNS, rozmowa przeglądarki z serwerem (HTTP), kody odpowiedzi takie jak 404, szyfrowanie (HTTPS) i pokaz na żywo w narzędziach przeglądarki.
+
+**Czas:** około 20. minuty. Ta część trwa 25 minut, w tym 8 minut pokazu. To najtrudniejszy fragment wykładu: mów wolniej i wracaj do schematu z następnego slajdu.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">Pięć kroków w jedną sekundę</Head>
+
+<NodeFlow nodes="Adres:wpisujesz albo klikasz link|DNS:zamienia nazwę na numer serwera|Żądanie:przeglądarka prosi o plik|Odpowiedź:serwer odsyła HTML|Strona:przeglądarka dobiera resztę i rysuje" />
+
+<Notes>
+
+**O czym mówisz:** Mapa całej części. Każdy z kolejnych slajdów rozwija jeden bloczek tego schematu.
+
+**Co widać:** Pięć kroków. Adres: wpisujesz go albo klikasz link. DNS: system, który zamienia nazwę strony na numer serwera. Żądanie: przeglądarka wysyła do serwera prośbę o plik. Odpowiedź: serwer odsyła plik HTML. Strona: przeglądarka pobiera resztę potrzebnych plików i rysuje stronę.
+
+**Opowiedz to jak historię jednej wizyty:** Wpisuję adres uczelni. Przeglądarka nie wie, gdzie stoi ten serwer, więc pyta DNS. Dostaje numer i wysyła pod ten numer prośbę o stronę. Serwer odsyła plik HTML. Przeglądarka czyta go i odkrywa, że potrzebuje jeszcze arkusza CSS i pięciu zdjęć, więc wysyła kolejne prośby. Dopiero z kompletu rysuje stronę.
+
+**Pojęcia:** Żądanie, po angielsku request, to prośba przeglądarki. Odpowiedź, po angielsku response, to to, co odsyła serwer. Serwer to komputer włączony całą dobę, na którym leżą pliki strony.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">Adres rozłożony na części</Head>
+
+<Anatomy
+  lang="Adres URL"
+  parts="https://:protokół|uczelnia.pl:domena|/plan.html:ścieżka do pliku|?dzien=sobota:parametry"
+/>
+
+<Explain>
+  <Term word="URL (Uniform Resource Locator)">Pełny adres jednego zasobu w sieci: strony, obrazu, pliku.</Term>
+  <Term word="Protokół">Umówiony sposób rozmowy między przeglądarką a serwerem. Dla stron to HTTP albo jego szyfrowana wersja HTTPS.</Term>
+  <Term word="Domena">Nazwa serwisu, łatwa do zapamiętania dla ludzi.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Adres strony nie jest przypadkowym ciągiem znaków. Składa się z czterech części i każda coś znaczy.
+
+**Co widać:** Adres rozłożony na części. `https://` to protokół, czyli sposób rozmowy z serwerem. `uczelnia.pl` to domena, czyli nazwa serwisu. `/plan.html` to ścieżka do pliku na serwerze. `?dzien=sobota` to parametry, czyli dodatkowe informacje dla serwera.
+
+**Jak to czytać od lewej:** jak rozmawiamy (protokół), z kim (domena), o co prosimy (ścieżka), z jakimi dodatkowymi informacjami (parametry po znaku zapytania).
+
+**Pojęcia:** URL to Uniform Resource Locator, czyli „ujednolicony lokalizator zasobu”: pełny adres jednej rzeczy w sieci. Zasób to wszystko, co ma adres: strona, obraz, plik. Protokół to umówiony sposób rozmowy między przeglądarką a serwerem. Domena to nazwa serwisu łatwa do zapamiętania. Parametr to para nazwa i wartość, np. dzien=sobota. Kilka parametrów oddziela się znakiem &.
+
+**Powiąż z ćwiczeniami:** ścieżka w adresie wygląda jak ścieżka do pliku w folderze, bo często właśnie nią jest. Tak samo studenci układają pliki projektu. Gdy ścieżki nie ma, serwer szuka pliku index.html. Stąd nazwa strony głównej.
+
+**Przykłady parametrów z życia:** wyszukiwana fraza w adresie Google, numer strony wyników w sklepie. W marketingu parametry UTM, czyli dopiski w linku z kampanii, po których narzędzia analityczne rozpoznają, z której reklamy przyszedł użytkownik.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">DNS: książka telefoniczna internetu</Head>
+
+<NodeFlow nodes="uczelnia.pl:nazwa dla ludzi|Serwer DNS:sprawdza w spisie|203.0.113.10:adres IP dla maszyn" />
+
+<Explain>
+  <Term word="Adres IP">Numer urządzenia w sieci. Komputery odnajdują się po numerach, nie po nazwach.</Term>
+  <Term word="DNS (Domain Name System)">System, który zamienia nazwę domeny na adres IP serwera. Działa jak kontakty w telefonie: wybierasz imię, telefon dzwoni pod numer.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Komputery w sieci odnajdują się po numerach, a ludzie wolą nazwy. System DNS tłumaczy jedno na drugie.
+
+**Co widać:** Trzy bloczki. Po lewej nazwa uczelnia.pl, wygodna dla ludzi. W środku serwer DNS, który sprawdza nazwę w spisie. Po prawej numer 203.0.113.10, czyli adres IP, po którym odnajdują się maszyny.
+
+**Pojęcia:** Adres IP to numer urządzenia w sieci. IP to skrót od Internet Protocol. DNS to Domain Name System, czyli system nazw domen: ogólnoświatowy spis, który każdej nazwie domeny przypisuje adres IP serwera.
+
+**Porównanie:** kontakty w telefonie. Wybierasz „Mama”, a telefon dzwoni pod numer. Nie musisz go pamiętać.
+
+**Skutek praktyczny:** zapytanie do DNS trwa ułamek sekundy, a wynik jest przez jakiś czas zapamiętywany. Dlatego po kupieniu domeny albo przeniesieniu strony na inny serwer zmiana rozchodzi się po świecie od kilku minut do kilkudziesięciu godzin. W tym czasie jedni widzą starą stronę, inni nową. To normalne i częste źródło paniki przy uruchamianiu serwisów.
+
+**Jeśli zapytają o numer ze slajdu:** 203.0.113.10 jest przykładowy, z puli adresów zarezerwowanej do podręczników i dokumentacji.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">HTTP: pytanie i odpowiedź</Head>
+
+<TwoCol>
+<Col label="Żądanie przeglądarki">
+
+```text
+GET /plan.html HTTP/1.1
+Host: uczelnia.pl
+```
+
+</Col>
+<Col label="Odpowiedź serwera" panel>
+
+```text
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<!DOCTYPE html>
+<html lang="pl">
+  ...
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="HTTP (HyperText Transfer Protocol)">Zasady rozmowy przeglądarki z serwerem: przeglądarka wysyła żądanie, serwer odsyła odpowiedź z kodem i treścią.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Gdy przeglądarka zna już numer serwera, wysyła do niego prośbę. Serwer odpowiada. Ta rozmowa ma ścisłe zasady i nazywa się HTTP.
+
+**Co widać:** Po lewej żądanie przeglądarki, po prawej odpowiedź serwera. To prawdziwy zapis, tylko skrócony.
+
+**Żądanie, linijka po linijce:** `GET /plan.html HTTP/1.1` znaczy: „daj mi plik plan.html, rozmawiamy w wersji 1.1 protokołu HTTP”. GET to po angielsku „pobierz”. `Host: uczelnia.pl` mówi, o który serwis chodzi, bo na jednym serwerze może leżeć wiele serwisów.
+
+**Odpowiedź, linijka po linijce:** `HTTP/1.1 200 OK` to kod odpowiedzi: 200 znaczy „wszystko w porządku”. `Content-Type: text/html` to typ treści: serwer informuje, że przysyła stronę HTML. Po pustej linii zaczyna się sama treść, czyli plik HTML. Taki sam, jaki studenci piszą na ćwiczeniach.
+
+**Pojęcia:** HTTP to HyperText Transfer Protocol, protokół przesyłania hipertekstu. Nagłówek to linijka z dodatkową informacją, np. Host albo Content-Type.
+
+Dwie rzeczy do dopowiedzenia. Po pierwsze: każdy obraz, arkusz CSS i krój pisma to osobne żądanie i osobna odpowiedź. Typowa strona to kilkadziesiąt takich wymian. Po drugie: HTTP nie pamięta poprzednich rozmów, każde żądanie jest osobne. Dlatego strony używają ciasteczek (cookies), czyli małych porcji danych zapisywanych w przeglądarce, po których serwer rozpoznaje, że to wciąż ten sam zalogowany użytkownik.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">Kod odpowiedzi mówi, co się stało</Head>
+
+| Kod | Znaczenie | Kiedy go zobaczycie |
+| --- | --- | --- |
+| 200 OK | Wszystko w porządku | Przy każdej poprawnie wczytanej stronie |
+| 301 Moved Permanently | Strona przeniesiona na stałe | Stary adres kieruje na nowy |
+| 404 Not Found | Nie ma takiego pliku | Literówka w adresie, usunięta podstrona |
+| 500 Internal Server Error | Serwer ma awarię | Błąd w programie po stronie serwera |
+
+<Caption>Pierwsza cyfra wystarczy: 2 to sukces, 3 to przekierowanie, 4 to błąd pytającego, 5 to błąd serwera.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Każda odpowiedź serwera zaczyna się od trzycyfrowego kodu. Kod mówi, czy się udało, a jeśli nie, to dlaczego.
+
+**Co widać:** Tabela z czterema kodami. 200 OK: wszystko w porządku, tak odpowiada serwer przy każdej poprawnie wczytanej stronie. 301 Moved Permanently, czyli „przeniesiono na stałe”: strona ma nowy adres i serwer od razu odsyła tam przeglądarkę. 404 Not Found, czyli „nie znaleziono”: serwer działa, ale pod tym adresem nie ma pliku. 500 Internal Server Error, czyli „wewnętrzny błąd serwera”: zepsuł się program na serwerze.
+
+**Reguła z podpisu pod tabelą:** wystarczy pierwsza cyfra. 2 to sukces. 3 to przekierowanie. 4 to błąd po stronie pytającego, np. zły adres. 5 to błąd po stronie serwera.
+
+**Pojęcia:** Przekierowanie to automatyczne odesłanie przeglądarki pod inny adres.
+
+**Zapytaj salę:** kto widział 404? Wszyscy. Teraz wiedzą, co znaczy. Na ćwiczeniach ten błąd dostaje się po literówce w nazwie pliku w linku.
+
+**Po co to marketerowi:** kod 301 jest ważny w SEO. Gdy firma zmienia adresy podstron, przekierowanie 301 przenosi użytkowników i pozycję w Google ze starego adresu na nowy. Bez niego stare linki prowadzą do 404, a ruch i pozycje przepadają.
+
+</Notes>
+
+---
+
+<Head kicker="Od adresu do strony">HTTPS i kłódka w pasku adresu</Head>
+
+<TwoCol>
+<Col label="HTTP">
+
+- Dane lecą otwartym tekstem
+- Jak pocztówka: po drodze każdy może przeczytać
+- Przeglądarki ostrzegają: „Niezabezpieczona”
+
+</Col>
+<Col label="HTTPS" panel>
+
+- Dane są szyfrowane
+- Jak list w zaklejonej kopercie
+- Dziś standard dla każdej strony
+- Wymaga certyfikatu, często darmowego
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Certyfikat">Elektroniczne potwierdzenie, że łączysz się z serwerem tej domeny, a nie z podstawionym. Umożliwia szyfrowanie.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Różnica między HTTP a HTTPS to jedna litera i szyfrowanie. Litera S pochodzi od słowa secure, czyli bezpieczny.
+
+**Co widać:** Po lewej HTTP: dane lecą otwartym tekstem, jak pocztówka, którą po drodze może przeczytać każdy. Przeglądarki oznaczają takie strony jako „Niezabezpieczona”. Po prawej HTTPS: dane są szyfrowane, jak list w zaklejonej kopercie. To dziś standard dla każdej strony. Wymaga certyfikatu, często darmowego.
+
+**Pojęcia:** Szyfrowanie to zamiana danych na postać nieczytelną dla każdego poza nadawcą i odbiorcą. Certyfikat to elektroniczne potwierdzenie, że łączysz się z prawdziwym serwerem danej domeny, a nie z podstawionym. Kłódka albo podobna ikona w pasku adresu oznacza, że połączenie jest szyfrowane.
+
+**Najważniejsze zastrzeżenie:** kłódka nie oznacza, że strona jest uczciwa. Oznacza tylko, że nikt po drodze nie podsłucha i nie podmieni treści. Strona oszustów też może mieć kłódkę.
+
+Dlaczego HTTPS jest potrzebne nawet na stronie bez logowania: w otwartej sieci Wi-Fi, np. w kawiarni, ktoś mógłby podmienić treść strony w locie. Google od lat traktuje HTTPS jako sygnał jakości strony.
+
+**Skąd wziąć certyfikat:** darmowe wydaje organizacja Let's Encrypt. Większość firm hostingowych włącza je jednym kliknięciem.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo">Zobaczcie tę rozmowę na własne oczy</Head>
+
+1. Otwórzcie dowolną stronę i naciśnijcie **F12**.
+2. Wybierzcie zakładkę **Network** (Sieć) i odświeżcie stronę.
+3. Pierwszy wiersz to dokument HTML. Reszta to style, obrazy, kroje pisma, skrypty.
+4. W kolumnie **Status** są kody odpowiedzi.
+5. Na dole: liczba żądań i łączna waga strony.
+
+<Notes>
+
+**O czym mówisz:** Wszystko, co było na poprzednich slajdach, można zobaczyć na własne oczy w przeglądarce. Teraz pokaz na żywo.
+
+**Co widać:** Pięć kroków instrukcji. Klawisz F12 otwiera narzędzia deweloperskie. Zakładka Network, po polsku Sieć, pokazuje listę wszystkich plików, o które przeglądarka poprosiła serwer. Pierwszy wiersz to dokument HTML, kolejne to arkusze stylów, obrazy, kroje pisma i skrypty. Kolumna Status zawiera kody odpowiedzi. Na dole jest podsumowanie: liczba żądań i łączna waga strony.
+
+**Pojęcia:** Narzędzia deweloperskie (DevTools) to panel wbudowany w przeglądarkę, znany studentom z ćwiczeń jako „Zbadaj”. Skrypt to plik z kodem JavaScript. Waga strony to łączna wielkość wszystkich pobranych plików.
+
+Pokaz, 8 minut, na stronie uczelni albo dużego portalu: Otwórz Network i odśwież stronę. Kliknij pierwszy wiersz i zakładkę Headers: widać żądanie GET i kod 200, dokładnie jak na slajdzie o HTTP. Przejdź do zakładki Response: to kod HTML, który przyjechał z serwera. Pokaż pasek podsumowania na dole: portal informacyjny to często ponad sto żądań i kilka megabajtów. Dla kontrastu otwórz info.cern.ch: jedno, dwa żądania i kilka kilobajtów.
+
+**Pułapki:** Jeśli lista jest pusta, zakładkę Network trzeba otworzyć przed odświeżeniem strony.
+
+</Notes>
+
+---
+
+<Ask
+  title="Co oznacza błąd 404?"
+  lead="Serwer działa i zrozumiał pytanie. Pod tym adresem po prostu nie ma pliku."
+/>
+
+<Notes>
+
+**O czym mówisz:** Krótkie sprawdzenie, czy ta część została zrozumiana. Odpowiedź jest na slajdzie: serwer działa i zrozumiał pytanie, ale pod tym adresem nie ma pliku.
+
+**Dopytaj salę, krok po kroku:** Czy przy błędzie 404 zadziałał DNS? Tak, serwer został znaleziony. Czy działa serwer? Tak, skoro odpowiedział. Czego brakuje? Pliku pod tą ścieżką.
+
+**Po co to ćwiczenie:** uczy sposobu myślenia, który przydaje się przy każdej awarii strony. Pytamy, na którym z pięciu kroków się zatrzymało: adres, DNS, żądanie, odpowiedź czy rysowanie.
+
+</Notes>
+
+---
+
+<Section number="03" title="Gdzie mieszka strona" note="Co trzeba mieć, żeby strona była w internecie" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część. Wiemy już, jak strona dociera do przeglądarki. Teraz: co trzeba mieć i ile zapłacić, żeby własna strona była w internecie.
+
+**Co będzie w tej części:** domena i hosting, ich koszty, różnica między stroną statyczną a dynamiczną, podział na frontend i backend oraz najpopularniejszy program do robienia stron, czyli WordPress.
+
+**Czas:** około 45. minuty. Ta część trwa 15 minut. Jeśli jesteś po czasie, pomiń slajd o frontendzie i backendzie: wróci na wykładzie 4.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie mieszka strona">Domena to adres, hosting to mieszkanie</Head>
+
+<TwoCol>
+<Col label="Domena">
+
+- Nazwa, którą wpisują ludzie
+- Wynajmowana na rok, z odnowieniem
+- Końcówki: .pl, .com, .eu i setki innych
+- Można ją przenieść do innej firmy
+
+</Col>
+<Col label="Hosting" panel>
+
+- Miejsce na serwerze, gdzie leżą pliki strony
+- Też abonament, zwykle roczny
+- Serwer jest włączony całą dobę
+- Często w pakiecie ze skrzynkami e-mail
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Domena">Wynajmowana nazwa. DNS łączy ją z adresem IP serwera.</Term>
+  <Term word="Hosting">Usługa wynajmu miejsca na serwerze podłączonym do internetu.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Żeby strona była w internecie, potrzeba dwóch rzeczy: nazwy i miejsca. To dwie osobne usługi.
+
+**Co widać:** Po lewej domena: nazwa, którą wpisują ludzie. Wynajmuje się ją na rok i co roku odnawia. Ma końcówkę, np. .pl, .com, .eu. Można ją przenieść do innej firmy. Po prawej hosting: miejsce na serwerze, gdzie leżą pliki strony. Też abonament, zwykle roczny. Serwer jest włączony całą dobę. Często w pakiecie są skrzynki e-mail we własnej domenie.
+
+**Pojęcia:** Domena to wynajmowana nazwa serwisu. Hosting to usługa wynajmu miejsca na serwerze podłączonym do internetu. Od angielskiego host, czyli gospodarz. Rejestrator to firma, w której kupuje się domenę.
+
+**Porównanie ze slajdu:** domena to adres na kopercie, hosting to mieszkanie. Można się przeprowadzić (zmienić hosting) i zachować adres (domenę). Łączy je DNS: w ustawieniach domeny wpisuje się, na który serwer ma wskazywać.
+
+**Rada z praktyki dla przyszłych marketerów:** domena powinna być zarejestrowana na firmę albo osobę, do której należy marka, a nie na agencję czy informatyka. Spory o to, kto „ma” domenę, zdarzają się bardzo często. Domena nieodnowiona na czas wraca na rynek i może ją kupić ktokolwiek.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie mieszka strona">Ile to kosztuje</Head>
+
+| Co | Koszt | Uwaga |
+| --- | --- | --- |
+| Domena .pl, pierwszy rok | od 0 do ok. 20 zł | Cena promocyjna na start |
+| Domena .pl, odnowienie | ok. 60–90 zł rocznie | Tę cenę płaci się co roku |
+| Hosting współdzielony | od ok. 100 zł rocznie | Wystarcza na małą stronę |
+| Darmowy hosting stron statycznych | 0 zł | Tak opublikujemy projekty |
+
+<Caption>Ceny brutto z cenników polskich firm, jesień 2026. Zawsze sprawdzajcie cenę odnowienia, nie pierwszego roku.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Ile kosztuje własna strona w internecie. Mniej, niż się wydaje.
+
+**Co widać:** Tabela z czterema pozycjami. Domena .pl w pierwszym roku: od 0 do około 20 zł, to cena promocyjna. Odnowienie domeny .pl: około 60 do 90 zł rocznie, i tę cenę płaci się co roku. Hosting współdzielony: od około 100 zł rocznie, wystarcza na małą stronę. Darmowy hosting stron statycznych: 0 zł, w ten sposób opublikujemy projekty zaliczeniowe.
+
+**Pojęcia:** Hosting współdzielony to najtańszy rodzaj hostingu: jeden serwer dzieli między siebie wielu klientów. Strona statyczna to strona z gotowych plików, bez programu na serwerze (wyjaśnienie na następnym slajdzie). Brutto znaczy z podatkiem VAT.
+
+**Wniosek dla studentów:** własna strona to koszt rzędu 150 do 200 zł rocznie. Projekt zaliczeniowy opublikujemy za darmo.
+
+**Pułapka cenowa:** „domena za 0 zł” dotyczy pierwszego roku. Liczy się cena odnowienia.
+
+**Źródła, jesień 2026:** cenniki OVHcloud, SeoHost i Hostido. Odnowienie .pl około 62 do 73 zł brutto rocznie, hosting współdzielony od około 8 zł miesięcznie. Sprawdź przed zajęciami i popraw tabelę, jeśli ceny się zmieniły. Darmowy hosting stron statycznych oferują między innymi GitHub Pages i Netlify. Wybór usługi i instrukcja będą na ćwiczeniach 8.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie mieszka strona">Strona statyczna i dynamiczna</Head>
+
+<TwoCol>
+<Col label="Statyczna">
+
+- Gotowe pliki leżą na serwerze
+- Każdy dostaje to samo
+- Szybka, tania, trudna do zhakowania
+- Wizytówka, portfolio, **Wasz projekt**
+
+</Col>
+<Col label="Dynamiczna" panel>
+
+- Program na serwerze składa stronę w chwili żądania
+- Każdy może dostać coś innego
+- Koszyk, konto, wyniki wyszukiwania
+- Sklepy, portale, serwisy społecznościowe
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Strony dzielą się na dwa rodzaje według tego, skąd bierze się plik HTML, który serwer wysyła.
+
+**Co widać:** Po lewej strona statyczna: gotowe pliki leżą na serwerze i każdy odwiedzający dostaje dokładnie to samo. Jest szybka, tania i trudna do zhakowania, bo nie ma w niej programu, do którego można się włamać. Tak działa wizytówka, portfolio i projekt zaliczeniowy studentów. Po prawej strona dynamiczna: program na serwerze składa stronę w chwili żądania, więc każdy może dostać coś innego. Koszyk, konto użytkownika, wyniki wyszukiwania. Tak działają sklepy, portale i serwisy społecznościowe.
+
+**Kluczowe zdanie:** w obu przypadkach do przeglądarki dociera to samo, czyli HTML i CSS. Różnica jest tylko w tym, czy pochodzą z gotowego pliku, czy z programu, który je właśnie wygenerował.
+
+**Przykład:** sklep nie ma osobnego pliku HTML dla każdego z dziesięciu tysięcy produktów. Ma jeden szablon i bazę danych, a program wypełnia szablon danymi konkretnego produktu.
+
+**Pojęcia:** Szablon to wzór strony z pustymi miejscami na dane. Baza danych to uporządkowany zbiór informacji na serwerze, np. lista produktów z cenami.
+
+**Wniosek:** HTML i CSS są potrzebne wszędzie, niezależnie od tego, czy strona stoi na WordPressie, w sklepie internetowym, czy jest pisana ręcznie.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie mieszka strona">Frontend i backend</Head>
+
+<NodeFlow nodes="Przeglądarka:frontend — HTML, CSS, JavaScript|Serwer:backend — program, np. w PHP lub Pythonie|Baza danych:produkty, konta, zamówienia" />
+
+<Explain>
+  <Term word="Frontend">Wszystko, co działa w przeglądarce i co widzi użytkownik. Ten przedmiot to podstawy frontendu.</Term>
+  <Term word="Backend">Programy i bazy danych po stronie serwera. Użytkownik ich nie widzi, widzi tylko wynik.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Dwa słowa, które studenci będą słyszeć w każdej rozmowie z programistami i w ogłoszeniach o pracę: frontend i backend.
+
+**Co widać:** Trzy bloczki. Przeglądarka to frontend: HTML, CSS i JavaScript. Serwer to backend: program napisany np. w języku PHP albo Python. Baza danych: produkty, konta, zamówienia.
+
+**Pojęcia:** Frontend, dosłownie „przód”, to wszystko, co działa w przeglądarce i co widzi użytkownik. Backend, dosłownie „zaplecze”, to programy i bazy danych na serwerze. Użytkownik ich nie widzi, widzi tylko wynik. PHP i Python to języki programowania używane po stronie serwera. Full stack to osoba, która zajmuje się jednym i drugim.
+
+**Powiąż z kartą przedmiotu:** książka z literatury (Nixon, „PHP, MySQL i JavaScript”) opisuje całość. PHP i MySQL (popularna baza danych) to backend. HTML, CSS i JavaScript to frontend. Na tym przedmiocie zajmujemy się dwiema pierwszymi warstwami frontendu.
+
+**Po co to marketerowi:** osoba od marketingu styka się głównie z frontendem. Treści, wygląd, kody analityczne wklejane w stronę.
+
+**Czas:** slajd do pominięcia, gdy brakuje czasu.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie mieszka strona">Najpopularniejszy sposób robienia stron</Head>
+
+<Stat value="43" unit="%" source="Źródło: W3Techs, 2026">
+  wszystkich stron w internecie działa na WordPressie. Każda z nich wysyła do przeglądarki zwykły HTML i CSS.
+</Stat>
+
+<Explain>
+  <Term word="CMS (Content Management System)">System zarządzania treścią: program, w którym stronę edytuje się w panelu, bez pisania kodu. WordPress jest najpopularniejszy.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Większości stron nikt nie pisze ręcznie od zera. Najpopularniejszym narzędziem jest WordPress.
+
+**Co widać:** Jedna liczba: około 43% wszystkich stron w internecie działa na WordPressie. Każda z nich wysyła do przeglądarki zwykły HTML i CSS.
+
+**Pojęcia:** CMS to Content Management System, czyli system zarządzania treścią: program, w którym stronę edytuje się w panelu, klikając i wpisując teksty, bez pisania kodu. WordPress to darmowy i najpopularniejszy CMS. Jest stroną dynamiczną: program w PHP i baza danych składają HTML przy każdym żądaniu.
+
+**Po co znać HTML, skoro jest panel:** bo panel nie zrobi wszystkiego. Poprawka w szablonie, wklejenie kodu analityki, naprawa rozjechanego układu, ocena, czy agencja zrobiła stronę porządnie. To wszystko wymaga umiejętności czytania HTML i CSS.
+
+**Źródło:** W3Techs, „Usage statistics of content management systems”, 2026. Około 43% wszystkich stron i ponad 60% stron korzystających z jakiegokolwiek CMS-a. Sprawdź aktualną wartość przed zajęciami na w3techs.com.
+
+</Notes>
+
+---
+
+<Section number="04" title="Język stron" note="HTML, XHTML i kto ustala zasady" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część. Wracamy do samego języka: skąd wziął się HTML, czym jest XHTML z karty przedmiotu i kto decyduje, jakie znaczniki istnieją.
+
+**Co będzie w tej części:** co przeglądarka robi z plikiem HTML, podział na trzy języki, historia wersji HTML, porównanie HTML z XHTML, organizacje ustalające standardy i silniki przeglądarek.
+
+**Czas:** około 60. minuty. Ta część trwa 20 minut. To materiał wprost z karty przedmiotu: „znaczniki HTML i XHTML”.
+
+</Notes>
+
+---
+
+<Head kicker="Język stron">Co przeglądarka robi z plikiem HTML</Head>
+
+<NodeFlow nodes="HTML:tekst ze znacznikami|Drzewo:elementy i ich zagnieżdżenie|Style:reguły CSS dla elementów|Układ:co, gdzie i jak duże|Obraz:piksele na ekranie" />
+
+<Explain>
+  <Term word="DOM (Document Object Model)">Drzewo elementów, które przeglądarka buduje z kodu HTML. To je widać w narzędziach deweloperskich po kliknięciu „Zbadaj”.</Term>
+  <Term word="Renderowanie">Zamiana kodu na obraz na ekranie: od czytania HTML do narysowania pikseli.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Co dokładnie robi przeglądarka między otrzymaniem pliku HTML a pokazaniem strony. Pięć kroków.
+
+**Co widać, krok po kroku:** HTML: przeglądarka dostaje tekst ze znacznikami. Drzewo: czyta go od góry do dołu i buduje strukturę elementów, w której widać, co jest w środku czego. Style: dopasowuje reguły CSS do elementów. Układ: oblicza, gdzie leży każdy element i ile zajmuje miejsca. Obraz: rysuje punkty na ekranie.
+
+**Pojęcia:** DOM to Document Object Model, czyli obiektowy model dokumentu: drzewo elementów, które przeglądarka buduje z kodu HTML. Nazywa się drzewem, bo się rozgałęzia: html zawiera head i body, body zawiera nagłówki i akapity, i tak dalej. Renderowanie to zamiana kodu na obraz. Piksel to pojedynczy punkt ekranu.
+
+**Powiąż z ćwiczeniami:** zagnieżdżanie znaczników z ćwiczeń to gałęzie tego drzewa. A to, co widać po kliknięciu „Zbadaj”, to właśnie DOM, a nie oryginalny plik.
+
+**Wyjaśnienie zagadki z pierwszych ćwiczeń:** zmiana w „Zbadaj” zmienia drzewo w pamięci przeglądarki, a nie plik na serwerze. Dlatego po odświeżeniu znika.
+
+</Notes>
+
+---
+
+<Head kicker="Język stron">Trzy języki, trzy zadania</Head>
+
+<Tools>
+  <Tool name="HTML" by="Treść i struktura" tag="co to jest">
+    Nagłówek, akapit, link, obraz. Mówi, czym jest każdy fragment strony.
+  </Tool>
+  <Tool name="CSS" by="Wygląd" tag="jak wygląda">
+    Kolory, kroje pisma, odstępy, układ. Jeden arkusz ubiera wszystkie podstrony.
+  </Tool>
+  <Tool name="JavaScript" by="Zachowanie" tag="co robi">
+    Reakcje na kliknięcia, formularze, animacje. Prawdziwy język programowania.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Stronę tworzą trzy języki i każdy ma inne zadanie. Studenci znają ten podział z ćwiczeń 1, tu jest krótkie przypomnienie i uzasadnienie.
+
+**Co widać:** Trzy karty. HTML mówi, co to jest: nagłówek, akapit, link, obraz. CSS mówi, jak to wygląda: kolory, kroje pisma, odstępy, układ. JavaScript mówi, co strona robi: reakcje na kliknięcia, sprawdzanie formularzy, animacje. Tylko JavaScript jest prawdziwym językiem programowania.
+
+**Dlaczego to rozdzielono:** Pierwszy powód: zmiana wyglądu nie wymaga ruszania treści. Jeden plik CSS obsługuje sto podstron, więc zmiana koloru marki to poprawka w jednym miejscu. Drugi powód: ta sama treść może mieć różne „ubrania”. Inny układ na telefonie, inny na dużym ekranie, inny w druku. Czytnik ekranu w ogóle pomija wygląd i czyta samą strukturę.
+
+**Zakres przedmiotu:** HTML i CSS. JavaScript jest poza zakresem, wystarczy wiedzieć, że istnieje i do czego służy.
+
+</Notes>
+
+---
+
+<Head kicker="Język stron">Ta sama treść, osobno wygląd</Head>
+
+<CodeDemo id="warstwy" title="HTML i CSS razem">
+
+```html title="index.html"
+<h1>Kawiarnia BREW</h1>
+<p>Kawa, na którą warto wstać.</p>
+```
+
+```css title="style.css"
+h1 { color: #1f6f5c; }
+p { font-style: italic; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Podział na treść i wygląd na najmniejszym możliwym przykładzie: dwa pliki po dwie linijki.
+
+**Co widać:** Po lewej dwa bloki kodu, po prawej wynik. Górny blok to plik index.html: nagłówek „Kawiarnia BREW” i akapit. Nie ma w nim ani słowa o kolorach. Dolny blok to plik style.css z dwiema regułami. Pierwsza: `h1 { color: #1f6f5c; }` ustawia kolor nagłówka na ciemnozielony. Druga: `p { font-style: italic; }` pochyla tekst akapitu. W wyniku nagłówek jest zielony, a akapit pisany kursywą.
+
+**Jak czytać regułę CSS:** najpierw nazwa elementu, którego reguła dotyczy. W nawiasach klamrowych cecha i jej wartość, oddzielone dwukropkiem. Zapis zaczynający się od krzyżyka to kolor w zapisie szesnastkowym. Składnię CSS studenci poznają na ćwiczeniach 3. Tu wystarczy zobaczyć podział ról.
+
+**Pokaz, 2 minuty:** otwórz piaskownicę przyciskiem na slajdzie. Skasuj cały CSS: treść zostaje, znika wygląd. Potem przywróć CSS i zmień kolor: treść jest nietknięta.
+
+</Notes>
+
+---
+
+<Head kicker="Język stron">HTML ma ponad trzydzieści lat</Head>
+
+<Timeline>
+  <TimelineItem year="1991" title="HTML Tags" note="Pierwszy opis języka: 18 znaczników" who="Tim Berners-Lee" />
+  <TimelineItem year="1995" title="HTML 2.0" note="Pierwszy oficjalny standard" />
+  <TimelineItem year="1999" title="HTML 4.01" note="Wersja, na której wyrosła większość sieci" />
+  <TimelineItem year="2000" title="XHTML 1.0" note="Ten sam język, ścisłe reguły zapisu" />
+  <TimelineItem year="2014" title="HTML5" note="Wideo, znaczniki struktury, strony na telefony" />
+  <TimelineItem year="2019" title="Living Standard" note="Jedna wersja, aktualizowana na bieżąco" />
+</Timeline>
+
+<Notes>
+
+**O czym mówisz:** HTML ma ponad trzydzieści lat i przez ten czas kilka razy się zmieniał. Oś czasu pokazuje najważniejsze wersje.
+
+**Co widać, data po dacie:** 1991: „HTML Tags”, pierwszy opis języka autorstwa Tima Bernersa-Lee, 18 znaczników. 1995: HTML 2.0, pierwszy oficjalny standard. 1999: HTML 4.01, wersja, na której wyrosła większość ówczesnej sieci. 2000: XHTML 1.0, ten sam język ze ścisłymi regułami zapisu. 2014: HTML5, który dodał wideo bez dodatkowych wtyczek, znaczniki struktury i lepszą obsługę telefonów. 2019: Living Standard, czyli „żywy standard”: jedna wersja, aktualizowana na bieżąco.
+
+**Co warto dopowiedzieć:** Większość z 18 pierwszych znaczników działa do dziś: nagłówki, akapit, listy, link. Lata dziewięćdziesiąte to tak zwane wojny przeglądarek: Netscape i Internet Explorer dodawały własne znaczniki, a na stronach były napisy „najlepiej oglądać w…”. Standardy powstały, żeby to zakończyć. HTML5 przyniósł znaczniki, których studenci używają na ćwiczeniach 2: header, nav, main, footer.
+
+**Ważne dla testu:** od 2019 roku nie ma już numerów wersji. Gdy ktoś mówi „HTML5”, ma na myśli po prostu współczesny HTML.
+
+**Źródła:** W3C (daty rekomendacji HTML 4.01, XHTML 1.0, HTML5), wspólny komunikat W3C i WHATWG z 28 maja 2019.
+
+</Notes>
+
+---
+
+<Head kicker="Język stron">XHTML: te same znaczniki, ścisłe zasady</Head>
+
+<TwoCol>
+<Col label="HTML wybacza">
+
+```html
+<P>Pierwszy akapit
+<P>Drugi akapit
+<IMG SRC=kot.jpg>
+<BR>
+```
+
+</Col>
+<Col label="XHTML wymaga" panel>
+
+```html
+<p>Pierwszy akapit</p>
+<p>Drugi akapit</p>
+<img src="kot.jpg" alt="Kot" />
+<br />
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="XHTML (Extensible HyperText Markup Language)">HTML zapisany według surowych reguł języka XML: wszystko zamknięte, małymi literami, w cudzysłowach.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** XHTML to nie inny język. To te same znaczniki co w HTML, tylko zapisywane według surowych zasad.
+
+**Co widać:** Ten sam fragment strony zapisany na dwa sposoby. Po lewej dopuszczalny, ale niechlujny HTML: znaczniki wielkimi literami, akapity bez zamknięcia, wartość atrybutu bez cudzysłowu. Po prawej zapis wymagany przez XHTML: małe litery, każdy akapit zamknięty, wartości w cudzysłowach, a znaczniki bez treści (img, br) zakończone ukośnikiem. Przeglądarka wyświetli oba fragmenty tak samo.
+
+**Pojęcia:** XHTML to Extensible HyperText Markup Language, czyli rozszerzalny hipertekstowy język znaczników. XML to Extensible Markup Language: ogólny, bardzo ścisły format zapisu danych w znacznikach. XHTML to HTML zapisany według reguł XML.
+
+**Cztery zasady XHTML:** Każdy znacznik zamknięty, także br i img, przez ukośnik na końcu. Nazwy znaczników i atrybutów małymi literami. Wartości atrybutów w cudzysłowach. Poprawne zagnieżdżenie.
+
+**Po co powstał:** niechlujny kod był trudny do przetwarzania przez programy. W lewym przykładzie przeglądarka musi sama zgadywać, gdzie kończy się akapit.
+
+**Co z tego zostało:** ukośnik w znacznikach bez zamknięcia (`<br />`) to pamiątka po XHTML. We współczesnym HTML jest dozwolony, ale niepotrzebny. Studenci zobaczą oba zapisy w cudzych kodach.
+
+</Notes>
+
+---
+
+<Head kicker="Język stron">HTML a XHTML</Head>
+
+| | HTML | XHTML |
+| --- | --- | --- |
+| Zamykanie znaczników | Część można pominąć | Każdy trzeba zamknąć |
+| Wielkość liter | Dowolna | Tylko małe |
+| Cudzysłowy w atrybutach | Można pominąć | Obowiązkowe |
+| Błąd w kodzie | Przeglądarka zgaduje, co autor miał na myśli | Strona może się w ogóle nie wyświetlić |
+| Dziś | Obowiązujący standard | Dobry nawyk, nie obowiązek |
+
+<Caption>Piszemy w HTML, ale z dyscypliną XHTML: małe litery, cudzysłowy, zamknięte znaczniki.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Porównanie HTML i XHTML w tabeli. To pytanie prawie na pewno pojawi się na teście.
+
+**Co widać, wiersz po wierszu:** Zamykanie znaczników: w HTML część można pominąć, w XHTML każdy trzeba zamknąć. Wielkość liter: w HTML dowolna, w XHTML tylko małe. Cudzysłowy przy wartościach atrybutów: w HTML można je pominąć, w XHTML są obowiązkowe. Błąd w kodzie: w HTML przeglądarka zgaduje, co autor miał na myśli, w XHTML strona może się w ogóle nie wyświetlić. Dziś: HTML jest obowiązującym standardem, XHTML to dobry nawyk, nie obowiązek.
+
+**Zasada z podpisu pod tabelą:** piszemy w HTML, ale z dyscypliną XHTML. Małe litery, cudzysłowy, zamknięte znaczniki.
+
+**Dlaczego XHTML nie wygrał:** był bezlitosny. Jeden niezamknięty znacznik i zamiast strony pojawiał się komunikat o błędzie. Twórcy stron woleli język, który wybacza. Następca, XHTML 2, został porzucony, a rozwój wrócił do HTML.
+
+**Co po nim zostało:** nawyki. Walidator, edytory i zespoły programistów oczekują dziś kodu pisanego „po XHTML-owemu”, bo jest czytelny i przewidywalny.
+
+**Jeśli ktoś dopyta:** ostra reakcja na błędy dotyczyła stron wysyłanych przez serwer jako prawdziwy XML. Większość stron XHTML wysyłano jak zwykły HTML i przeglądarki im wybaczały.
+
+</Notes>
+
+---
+
+<Head kicker="Język stron">Kto ustala zasady</Head>
+
+<Tools>
+  <Tool name="WHATWG" by="Apple, Google, Mozilla, Microsoft" tag="HTML" url="html.spec.whatwg.org">
+    Grupa producentów przeglądarek. Prowadzi żywy standard HTML.
+  </Tool>
+  <Tool name="W3C" by="World Wide Web Consortium · od 1994" tag="CSS i dostępność" url="w3.org">
+    Organizacja założona przez Tima Bernersa-Lee. Prowadzi CSS i wytyczne dostępności WCAG, udostępnia walidator.
+  </Tool>
+  <Tool name="Can I use" by="Tabele zgodności" tag="praktyka" url="caniuse.com">
+    Sprawdza, które przeglądarki i od której wersji obsługują daną funkcję.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="Standard sieciowy">Publiczny dokument opisujący, jak ma działać znacznik albo właściwość CSS. Przeglądarki wdrażają go dobrowolnie, bo wszystkim się to opłaca.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Nikt nie jest „szefem internetu”. Zasady języków HTML i CSS ustalają otwarte organizacje, a każdy może czytać ich dokumenty.
+
+**Co widać:** Trzy karty. WHATWG: grupa producentów przeglądarek (Apple, Google, Mozilla, Microsoft), prowadzi żywy standard HTML. W3C: organizacja założona w 1994 roku przez Tima Bernersa-Lee, prowadzi standard CSS i wytyczne dostępności WCAG, udostępnia walidator znany z ćwiczeń 2. Can I use: strona caniuse.com z tabelami, które pokazują, w których przeglądarkach i od której wersji działa dana funkcja.
+
+**Pojęcia:** WHATWG to Web Hypertext Application Technology Working Group, grupa robocza założona w 2004 roku. W3C to World Wide Web Consortium. WCAG to Web Content Accessibility Guidelines, czyli wytyczne dostępności treści internetowych. Standard sieciowy to publiczny dokument opisujący, jak ma działać znacznik albo właściwość CSS. Przeglądarki wdrażają go dobrowolnie, bo wszystkim się to opłaca: strona działa wtedy wszędzie tak samo.
+
+**Podział pracy od 2019 roku:** WHATWG prowadzi HTML. W3C prowadzi CSS i dostępność.
+
+**Pokaz, 2 minuty:** otwórz caniuse.com i wpisz „flexbox” albo „grid”. Zielone pola to wersje przeglądarek, które daną funkcję obsługują. Wszystko, czego uczymy się na tym przedmiocie, jest zielone od wielu lat.
+
+</Notes>
+
+---
+
+<Head kicker="Język stron">Trzy silniki, jeden standard</Head>
+
+| Silnik | Przeglądarki | Kto rozwija |
+| --- | --- | --- |
+| Blink | Chrome, Edge, Opera, Brave | Google i projekt Chromium |
+| WebKit | Safari | Apple |
+| Gecko | Firefox | Mozilla |
+
+<Caption>Przeglądarek są dziesiątki, silników trzy. Strona napisana zgodnie ze standardem działa we wszystkich.</Caption>
+
+<Explain>
+  <Term word="Silnik przeglądarki">Część przeglądarki, która czyta HTML i CSS i rysuje stronę. Różne przeglądarki często dzielą ten sam silnik.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Przeglądarek są dziesiątki, ale prawie wszystkie korzystają z jednego z trzech silników.
+
+**Co widać:** Tabela. Blink: silnik przeglądarek Chrome, Edge, Opera i Brave, rozwijany przez Google w ramach otwartego projektu Chromium. WebKit: silnik Safari, rozwijany przez Apple. Gecko: silnik Firefoksa, rozwijany przez Mozillę.
+
+**Pojęcia:** Silnik przeglądarki to jej część, która czyta HTML i CSS i rysuje stronę. Reszta przeglądarki, czyli zakładki, historia i pasek adresu, to „nadwozie”. Chromium to otwarty projekt, na którym zbudowano Chrome i wiele innych przeglądarek.
+
+**Skutek praktyczny:** stronę warto sprawdzić w trzech przeglądarkach, po jednej na silnik: Chrome, Firefox i Safari. Edge i Opera zachowają się jak Chrome.
+
+**Dla uspokojenia:** różnice między silnikami są dziś małe i dotyczą głównie nowości. W zakresie tego przedmiotu praktycznie ich nie ma.
+
+**Ciekawostka:** na iPhone'ach przez lata każda przeglądarka musiała używać silnika Safari. Dlatego strona, która działała w Chrome na komputerze, mogła nie działać w Chrome na iPhonie.
+
+</Notes>
+
+---
+
+<Head kicker="Zamknięcie">Po co to wiedzieć, nie będąc programistą</Head>
+
+<Agenda>
+  <AgendaItem title="Rozmowa z agencją i informatykiem" note="Rozumiecie, o czym mówią i za co płacicie" />
+  <AgendaItem title="SEO" note="Wyszukiwarka czyta HTML, nie ogląda strony" />
+  <AgendaItem title="Analityka i reklama" note="Kody śledzące to fragmenty wklejane w HTML" />
+  <AgendaItem title="CMS" note="Drobną poprawkę zrobicie sami, od ręki" />
+  <AgendaItem title="AI" note="Ocenicie i poprawicie to, co wygeneruje" />
+  <AgendaItem title="Awarie" note="404, brak kłódki, wolna strona: wiecie, gdzie szukać" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Odpowiedź na pytanie, które część sali zadaje sobie od początku: po co mi to, skoro nie będę programistą. Sześć powodów.
+
+**Co widać, punkt po punkcie:** Rozmowa z agencją i informatykiem: rozumiecie, o czym mówią i za co płacicie. SEO: wyszukiwarka nie ogląda strony, tylko czyta jej kod HTML. Analityka i reklama: kody śledzące, czyli fragmenty kodu zbierające dane o odwiedzających, wkleja się w HTML strony. CMS: drobną poprawkę w WordPressie zrobicie sami, bez czekania na informatyka. AI: ocenicie i poprawicie to, co wygeneruje. Awarie: błąd 404, brak kłódki, wolna strona. Wiecie, na którym kroku szukać przyczyny.
+
+**Podaj przykład z własnej praktyki:** jedną sytuację, w której znajomość HTML oszczędziła Ci czas albo pieniądze.
+
+**Czas:** około 80. minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Pytania kontrolne">Sprawdźcie się przed testem</Head>
+
+<Agenda>
+  <AgendaItem title="Czym różni się internet od WWW?" />
+  <AgendaItem title="Z jakich części składa się adres URL?" />
+  <AgendaItem title="Do czego służy DNS?" />
+  <AgendaItem title="Co oznaczają kody 200, 301, 404 i 500?" />
+  <AgendaItem title="Czym różni się domena od hostingu?" />
+  <AgendaItem title="Wymień trzy różnice między XHTML a HTML" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć pytań kontrolnych. Głosowanie rękami albo odpowiedzi z sali, 5 minut. Powiedz wprost: z tych pytań powstanie część testu.
+
+**Odpowiedzi:** Pierwsze: internet to sieć połączonych urządzeń. WWW to jedna z usług działających w tej sieci: strony połączone linkami. Drugie: adres URL składa się z protokołu, domeny, ścieżki i parametrów. Trzecie: DNS zamienia nazwę domeny na adres IP serwera. Czwarte: 200 to wszystko w porządku, 301 to przeniesiono na stałe, 404 to nie znaleziono, 500 to błąd serwera. Piąte: domena to nazwa, czyli adres. Hosting to miejsce na serwerze, gdzie leżą pliki. Szóste: w XHTML każdy znacznik musi być zamknięty, nazwy pisze się małymi literami, a wartości atrybutów w cudzysłowach.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Internet i WWW" note="Sieć i jedna z jej usług, otwarta dla każdego od 1993" />
+  <AgendaItem title="Droga strony" note="Adres, DNS, żądanie, odpowiedź, rysowanie" />
+  <AgendaItem title="HTTP i HTTPS" note="Pytanie, odpowiedź z kodem, szyfrowanie" />
+  <AgendaItem title="Domena i hosting" note="Adres i mieszkanie strony" />
+  <AgendaItem title="HTML i XHTML" note="Język, który wybacza, i dyscyplina, która po XHTML została" />
+  <AgendaItem title="Standardy" note="WHATWG, W3C i trzy silniki przeglądarek" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie w sześciu hasłach.
+
+**Co powtarzasz:** Internet i WWW: sieć i jedna z jej usług, otwarta dla każdego od 1993 roku. Droga strony: adres, DNS, żądanie, odpowiedź, rysowanie. HTTP i HTTPS: pytanie, odpowiedź z kodem, a w wersji z literą S także szyfrowanie. Domena i hosting: adres i mieszkanie strony. HTML i XHTML: język, który wybacza błędy, i dyscyplina zapisu, która po XHTML została. Standardy: organizacje WHATWG i W3C oraz trzy silniki przeglądarek.
+
+**Zdanie na pożegnanie:** wszystko, co dziś widzieliście w zakładce Network, na ćwiczeniach piszecie sami, tylko w mniejszej skali.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Następny wykład"
+  title="HTML, który rozumie człowiek, Google i czytnik ekranu"
+  lead="Ta sama strona ma trzech odbiorców. Każdy z nich czyta ją inaczej."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zapowiedź wykładu 2. Ten sam plik HTML czytają trzej odbiorcy: człowiek, który ogląda stronę, Google, który ją analizuje, i czytnik ekranu, który czyta ją na głos osobie niewidomej. Każdy z nich zwraca uwagę na coś innego. Dobrze napisany HTML służy wszystkim trzem.
+
+**Pojęcia:** Czytnik ekranu to program, który czyta zawartość ekranu na głos.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dwa pokazy, gdy zostanie czas" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa na wypadek, gdyby wykład skończył się przed czasem. Dwa pokazy, razem około 15 minut.
+
+**Co jest w środku:** rozbiór strony uczelni na części znane z wykładu i krótki quiz z kodów odpowiedzi. Oba utrwalają materiał i wymagają tylko otwartej przeglądarki.
+
+</Notes>
+
+---
+
+<Head kicker="Zapas · pokaz">Rozbieramy stronę uczelni</Head>
+
+1. Otwórzcie stronę uczelni i wybierzcie **Wyświetl źródło strony** (Ctrl+U).
+2. Znajdźcie `DOCTYPE`, `head` i `body`.
+3. Co jest w znaczniku `title`? Porównajcie z kartą przeglądarki.
+4. Policzcie w zakładce Network, ile plików pobiera strona główna.
+5. Ile z nich to obrazy, a ile arkusze CSS?
+
+<Notes>
+
+**O czym mówisz:** Pokaz: zaglądamy do kodu strony uczelni i szukamy w nim rzeczy z wykładu i z ćwiczeń. Prowadź go pytaniami: niech sala mówi, gdzie kliknąć.
+
+**Co robisz, krok po kroku:** Otwórz stronę uczelni i naciśnij Ctrl+U albo wybierz prawym przyciskiem „Wyświetl źródło strony”. Otworzy się nowa karta z kodem HTML, który przysłał serwer. Znajdźcie razem `DOCTYPE` na samej górze, potem `head` i `body`. Odszukajcie znacznik `title` i porównajcie jego treść z napisem na karcie przeglądarki. Następnie F12, zakładka Network, odśwież stronę i odczytaj z paska na dole liczbę pobranych plików. Policzcie, ile z nich to obrazy, a ile arkusze CSS.
+
+**Pojęcia:** Źródło strony to oryginalny plik HTML z serwera. Różni się od widoku „Zbadaj”, który pokazuje drzewo zbudowane przez przeglądarkę.
+
+**Przydatne:** w zakładce Network można filtrować listę po typie pliku przyciskami Img, CSS, JS, Font.
+
+**Wniosek dla sali:** duża, profesjonalna strona składa się z tych samych elementów co strona „O mnie” z ćwiczeń. Jest ich po prostu więcej.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Zapas · quiz">Zgadnijcie kod odpowiedzi</Head>
+
+<Agenda>
+  <AgendaItem title="Literówka w adresie podstrony" />
+  <AgendaItem title="Strona wczytała się poprawnie" />
+  <AgendaItem title="Sklep zmienił adres kategorii, stary link nadal działa" />
+  <AgendaItem title="W dniu premiery biletów serwis pokazuje komunikat o awarii" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Quiz: czytasz sytuację, sala odpowiada chórem, jaki kod odeśle serwer.
+
+**Odpowiedzi:** Literówka w adresie podstrony: 404, bo pod takim adresem nie ma pliku. Strona wczytała się poprawnie: 200. Sklep zmienił adres kategorii, a stary link nadal działa: 301, czyli przekierowanie ze starego adresu na nowy. W dniu premiery biletów serwis pokazuje komunikat o awarii: 500 albo inny kod z piątką na początku, bo serwer nie wytrzymał liczby odwiedzających.
+
+**Dopytaj przy trzecim:** co by się stało bez przekierowania? Stary link prowadziłby do błędu 404, a sklep traciłby klientów i pozycję w wyszukiwarce.
+
+**Czas:** 5 minut.
+
+</Notes>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeckListItem } from "./decks";
-import { decksLabel, filterDecks, groupByFolder, normalize, slidesLabel } from "./deck-library";
+import { compareDecks, decksLabel, filterDecks, groupByFolder, normalize, slidesLabel } from "./deck-library";
 
 const deck = (slug: string, title: string, folder?: string, description?: string): DeckListItem => ({
   slug,
@@ -63,5 +63,24 @@ describe("slidesLabel", () => {
   });
   it("counts decks too", () => {
     expect([1, 3, 12, 15].map(decksLabel)).toEqual(["1 prezentacja", "3 prezentacje", "12 prezentacji", "15 prezentacji"]);
+  });
+});
+
+describe("compareDecks", () => {
+  it("puts decks with an order first, in semester order, then the rest by title", () => {
+    const list = [
+      { title: "Prezentacja 10" },
+      { title: "HTML i CSS · W1 · Pierwszy CSS", order: 3 },
+      { title: "Prezentacja 2" },
+      { title: "HTML i CSS · Ćw. 2", order: 2 },
+      { title: "HTML i CSS · Ćw. 1", order: 1 },
+    ];
+    expect([...list].sort(compareDecks).map((d) => d.title)).toEqual([
+      "HTML i CSS · Ćw. 1",
+      "HTML i CSS · Ćw. 2",
+      "HTML i CSS · W1 · Pierwszy CSS",
+      "Prezentacja 2",
+      "Prezentacja 10",
+    ]);
   });
 });

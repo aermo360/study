@@ -1,31 +1,32 @@
 ---
-title: "HTML i CSS · W3 · CSS: kaskada, pudełka i układ"
+title: "HTML i CSS · W3 · HTML dla ludzi, Google i czytników ekranu"
 footer: "Podstawy HTML i CSS · wykład 3"
 course: Podstawy HTML i CSS
 folder: Podstawy HTML i CSS
-description: "Wykład 3 — po co CSS, selektory i specyficzność, kaskada i dziedziczenie, box model i jednostki, flexbox a grid, responsywność, zmienne CSS i frameworki."
+description: "Wykład 3 — dokument jako drzewo, sekcja head, tytuł i opis w wyszukiwarce, semantyka, dostępność, wersje HTML, HTML a XHTML."
+order: 9
 ---
 
 <TitleSlide
   title="Podstawy HTML i CSS"
   badge="Wykład 3"
-  subtitle="CSS: kaskada, pudełka i układ"
+  subtitle="HTML, który rozumie człowiek, Google i czytnik ekranu"
   meta="Arkadiusz Morawski"
 />
 
 <Notes>
 
-**O czym mówisz:** Trzeci wykład, w całości o CSS. Porządkuje to, co studenci robili na ćwiczeniach 3 do 6. Na ćwiczeniach pisali CSS tak, żeby działał. Dziś dowiadują się, dlaczego działa i dlaczego czasem nie działa.
+**O czym mówisz:** Drugi wykład. Na ćwiczeniach 1 i 2 studenci pisali HTML tak, żeby działał. Dziś pytanie brzmi: dla kogo działa i jak dobrze. Tę samą stronę „czytają” trzej odbiorcy: człowiek, wyszukiwarka i czytnik ekranu.
 
-**Pojęcia:** CSS to Cascading Style Sheets, kaskadowe arkusze stylów. Kaskada to zasady, według których przeglądarka wybiera zwycięzcę, gdy kilka reguł ustawia to samo. Pudełka to box model, czyli sposób liczenia rozmiarów i odstępów elementów. Układ to rozmieszczenie elementów na stronie.
+**Pojęcia:** Czytnik ekranu to program, który czyta zawartość ekranu na głos. Korzystają z niego osoby niewidome i słabowidzące. Semantyka to znaczenie znaczników. Dostępność to budowanie stron tak, żeby mogły z nich korzystać osoby z niepełnosprawnościami.
 
-**Czas:** 90 minut. Start 5 · po co CSS 10 · kaskada 25 · pudełka i miary 15 · układ 20 · CSS w dużych projektach 10 · zamknięcie 5.
+**Czas:** 90 minut. Start 5 · dokument jako drzewo 15 · głowa dokumentu 15 · semantyka 20 · dostępność 20 · porządny kod 10 · zamknięcie 5. Pokazy na żywo zajmują około 15 minut.
 
-**Co jest najważniejsze:** kaskada. Ma najwięcej czasu, bo to jedyna część CSS, której nie da się zrozumieć metodą prób i błędów.
+**Przed wykładem przećwicz dwa pokazy:** Czytnik ekranu: na Macu VoiceOver włącza Cmd+F5, w Windows Narrator włącza Win+Ctrl+Enter. Ten sam skrót go wyłącza. Za pierwszym razem czytnik potrafi zaskoczyć, więc sprawdź wcześniej, jak go uciszyć. Lighthouse: zakładka w narzędziach deweloperskich Chrome (F12).
 
-Przed wykładem przeklikaj trzy interaktywne slajdy: „wojna selektorów” (cztery rundy quizu), suwaki box modelu i przełączniki flexboksa. W części piątej jest pokaz na samych slajdach: klawisz T zmienia skórkę uczelni, klawisz D włącza tryb ciemny.
+**Liczby na slajdach, sprawdzone jesienią 2026:** WHO, 16% ludzi żyje z niepełnosprawnością. WebAIM Million 2026, 95,9% stron głównych ma błędy dostępności. Polski Akt o Dostępności obowiązuje od 28 czerwca 2025. Źródła są w notatkach przy slajdach.
 
-„Zapas”: pokaz i quiz na 15 minut.
+„Zapas” po slajdzie końcowym: pokaz i quiz na 15 minut.
 
 </Notes>
 
@@ -34,705 +35,859 @@ Przed wykładem przeklikaj trzy interaktywne slajdy: „wojna selektorów” (cz
 <Head kicker="Agenda">Plan wykładu</Head>
 
 <Agenda>
-  <AgendaItem title="Po co CSS" note="Treść osobno, wygląd osobno" />
-  <AgendaItem title="Kaskada" note="Kto wygrywa, gdy reguły się kłócą" />
-  <AgendaItem title="Pudełka i miary" note="Box model, jednostki, kolory" />
-  <AgendaItem title="Układ" note="Flexbox, grid i strona na telefonie" />
-  <AgendaItem title="CSS w dużych projektach" note="Zmienne, tokeny, frameworki" />
+  <AgendaItem title="Dokument jako drzewo" note="Jak przeglądarka widzi Wasz kod" />
+  <AgendaItem title="Głowa dokumentu" note="Tytuł, opis, kodowanie, podgląd linku" />
+  <AgendaItem title="Semantyka" note="Znaczniki, które mówią, czym jest treść" />
+  <AgendaItem title="Dostępność" note="Strona dla każdego, także bez myszy i bez wzroku" />
+  <AgendaItem title="Porządny kod" note="Przeglądarka wybacza, ale zgaduje" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Pięć części wykładu. Całość odpowiada na pytanie, które pada na każdych ćwiczeniach: „dlaczego mój styl nie działa?”.
+**O czym mówisz:** Pięć części wykładu.
 
-**Co znaczą punkty:** Po co CSS: dlaczego wygląd trzyma się osobno od treści. Kaskada: która reguła wygrywa, gdy dwie się kłócą. Pudełka i miary: box model, jednostki takie jak piksele i procenty, sposoby zapisu kolorów. Układ: flexbox i grid, czyli dwa sposoby rozmieszczania elementów, oraz strona na telefonie. CSS w dużych projektach: zmienne (wartości zapisane raz i używane w wielu miejscach), tokeny (nazwane decyzje projektowe) i frameworki (gotowe zestawy stylów).
+**Co znaczą punkty:** Dokument jako drzewo: przeglądarka nie widzi kodu jako tekstu, tylko jako strukturę elementów ułożonych jeden w drugim. Głowa dokumentu: część head, czyli informacje o stronie, których nie widać na samej stronie, ale widać w Google i w komunikatorach. Semantyka: dobieranie znaczników według tego, czym treść jest. Dostępność: strona dla każdego, także dla kogoś, kto nie widzi ekranu albo nie używa myszy. Porządny kod: przeglądarka wybacza błędy, ale zgaduje, co autor miał na myśli, i czasem zgaduje źle.
 
 </Notes>
 
 ---
 
-<Section number="01" title="Po co CSS" note="Treść osobno, wygląd osobno" />
+<Head kicker="Punkt wyjścia">Jedna strona, trzech odbiorców</Head>
+
+<Tools>
+  <Tool name="Człowiek" by="Ogląda" tag="widzi wygląd">
+    Patrzy na ekran. Ocenia po wyglądzie i nie zagląda do kodu.
+  </Tool>
+  <Tool name="Wyszukiwarka" by="Czyta kod" tag="nie widzi wyglądu">
+    Program, który pobiera HTML i z niego wnioskuje, o czym jest strona i co jest w niej ważne.
+  </Tool>
+  <Tool name="Czytnik ekranu" by="Czyta na głos" tag="słyszy strukturę">
+    Program dla osób niewidomych. Zamienia kod strony na mowę i pozwala skakać po nagłówkach i linkach.
+  </Tool>
+</Tools>
 
 <Notes>
 
-**O czym mówisz:** Pierwsza część, krótka. Żeby docenić CSS, trzeba zobaczyć, jak wyglądało robienie stron bez niego.
+**O czym mówisz:** Oś całego wykładu. Tę samą stronę odbierają trzej odbiorcy i każdy robi to inaczej.
 
-**Co będzie w tej części:** kod strony z lat dziewięćdziesiątych, cztery korzyści z rozdzielenia treści i wyglądu oraz krótka historia CSS.
+**Co widać:** Trzy karty. Człowiek: patrzy na ekran, ocenia po wyglądzie, do kodu nie zagląda. Wyszukiwarka: to program, który pobiera kod HTML i z niego wnioskuje, o czym jest strona i co jest na niej ważne. Wyglądu nie widzi. Czytnik ekranu: program dla osób niewidomych, który zamienia kod strony na mowę i pozwala przeskakiwać po nagłówkach i linkach.
 
-**Czas:** około 5. minuty. Ta część trwa 10 minut.
+**Najważniejsze zdanie:** dwóch z trzech odbiorców w ogóle nie widzi wyglądu strony. Dla nich liczy się wyłącznie to, jakich znaczników użyliście.
+
+**Czwarty odbiorca, coraz ważniejszy:** modele AI, które czytają strony, żeby odpowiadać na pytania użytkowników. One też czytają kod, a nie wygląd. Dla marketera to nowy powód, żeby dbać o porządny HTML.
+
+**Wniosek:** dobry HTML to taki, który rozumieją wszyscy trzej.
 
 </Notes>
 
 ---
 
-<Head kicker="Po co CSS">Tak wyglądał kod strony przed CSS</Head>
-
-<CodeDemo id="lata-90" title="To wciąż działa">
-
-```html
-<body bgcolor="#ffffcc">
-<center>
-  <font face="Arial" size="6" color="red">
-    <b>Kawiarnia BREW</b>
-  </font>
-</center>
-<p><font color="navy">Kawa z palarni.</font></p>
-```
-
-</CodeDemo>
+<Section number="01" title="Dokument jako drzewo" note="Jak przeglądarka widzi Wasz kod" />
 
 <Notes>
 
-**O czym mówisz:** Tak pisano strony, zanim CSS się upowszechnił. Wygląd wpisywano prosto w HTML.
+**O czym mówisz:** Pierwsza część. Zanim powiemy, jak pisać dobry HTML, trzeba zobaczyć, co przeglądarka robi z kodem. Zamienia go w strukturę nazywaną drzewem.
 
-**Co widać, linijka po linijce:** `<body bgcolor="#ffffcc">` ustawia kolor tła strony atrybutem bgcolor, od background color. `<center>` wyśrodkowuje zawartość. `<font face="Arial" size="6" color="red">` ustawia krój, rozmiar i kolor tekstu. `<b>` pogrubia. Niżej akapit z drugim znacznikiem font w kolorze granatowym. W wyniku po prawej widać żółtawe tło, czerwony nagłówek na środku i granatowy tekst.
+**Co będzie w tej części:** kod obok drzewa, nazwy „rodzinne” elementów (rodzic, dziecko, rodzeństwo), pokaz drzewa w narzędziach przeglądarki i jedno pytanie kontrolne.
 
-**Co z tego wynika:** przeglądarki do dziś to rozumieją, co widać w podglądzie. Te znaczniki i atrybuty są jednak od dawna wycofane ze standardu.
-
-**Dlaczego to było złe:** żeby zmienić kolor nagłówków na stu podstronach, trzeba było poprawić sto plików, każdy nagłówek osobno. Do tego układ strony robiono tabelami wkładanymi w tabele.
-
-**Po co to pokazujesz:** studenci mogą spotkać taki kod w starych stronach i w starych poradnikach. Teraz rozpoznają, że jest przestarzały.
+**Czas:** około 5. minuty. Ta część trwa 15 minut, w tym 3 minuty pokazu.
 
 </Notes>
 
 ---
 
-<Head kicker="Po co CSS">Co daje rozdzielenie</Head>
-
-<Agenda>
-  <AgendaItem title="Jedna zmiana, cała strona" note="Kolor marki poprawiacie w jednym pliku" />
-  <AgendaItem title="Spójność" note="Każdy nagłówek wygląda tak samo, bo ma tę samą regułę" />
-  <AgendaItem title="Różne ekrany" note="Ta sama treść, inny układ na telefonie i monitorze" />
-  <AgendaItem title="Dostępność" note="Czytnik ekranu dostaje czystą strukturę bez ozdobników" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Cztery korzyści z trzymania wyglądu w osobnym pliku.
-
-**Co widać, punkt po punkcie:** Jedna zmiana, cała strona: kolor marki poprawia się w jednym pliku, a zmienia się na wszystkich podstronach. Spójność: każdy nagłówek wygląda tak samo, bo dotyczy go ta sama reguła. Różne ekrany: ta sama treść dostaje inny układ na telefonie i na monitorze. Dostępność: czytnik ekranu dostaje czystą strukturę, bez znaczników dodanych tylko dla ozdoby.
-
-**Powiąż z ćwiczeniami 3:** to te same argumenty, które tam pokazywały trzy różne arkusze dla jednego pliku HTML.
-
-**Przykład dla marketerów:** zmiana identyfikacji wizualnej firmy, czyli kolorów i krojów pisma, na stronie zbudowanej porządnie to praca na godzinę. Na stronie z wyglądem wpisanym w HTML to praca na miesiąc.
-
-</Notes>
-
----
-
-<Head kicker="Po co CSS">Krótka historia CSS</Head>
-
-<Timeline>
-  <TimelineItem year="1996" title="CSS 1" note="Kolory, kroje pisma, marginesy" />
-  <TimelineItem year="1998" title="CSS 2" note="Pozycjonowanie elementów, style do druku" />
-  <TimelineItem year="2010" title="Strony responsywne" note="Jeden kod na telefon i monitor" who="Ethan Marcotte" />
-  <TimelineItem year="2017" title="Grid" note="Prawdziwe narzędzie do układu trafia do przeglądarek" />
-  <TimelineItem year="dziś" title="Moduły" note="Nie ma już numerów wersji: CSS rośnie po kawałku" />
-</Timeline>
-
-<Notes>
-
-**O czym mówisz:** Historia CSS w pięciu punktach. Najważniejsza myśl: przez dwadzieścia lat CSS nie miał dobrego narzędzia do układania stron.
-
-**Co widać, data po dacie:** 1996: CSS 1, pierwsza wersja. Kolory, kroje pisma, marginesy. 1998: CSS 2. Dochodzi pozycjonowanie elementów, czyli ustawianie ich w wybranym miejscu strony, oraz osobne style do druku. 2010: strony responsywne. Projektant Ethan Marcotte publikuje artykuł „Responsive Web Design” i nazywa podejście, którego dziś używa cały internet: jeden kod na telefon i monitor. 2017: grid, pierwsze prawdziwe narzędzie do układu, trafia do przeglądarek. Dziś: CSS nie ma już numerów wersji.
-
-**Pojęcia:** Moduł to osobna część standardu CSS, np. kolory, flexbox, grid, selektory. Każdy moduł rozwija się niezależnie. Dlatego nie ma „CSS 4”, podobnie jak nie ma już numerów wersji HTML.
-
-**Co warto dopowiedzieć:** brak narzędzia do układu to powód, dla którego strony układano najpierw tabelami, a potem sztuczkami z właściwością float. Flexbox i grid to stosunkowo nowe rzeczy.
-
-**Źródła:** W3C (rekomendacje CSS1 z grudnia 1996 i CSS2 z maja 1998). Serwis A List Apart (artykuł Marcotte'a z maja 2010).
-
-</Notes>
-
----
-
-<Section number="02" title="Kaskada" note="Kto wygrywa, gdy reguły się kłócą" />
-
-<Notes>
-
-**O czym mówisz:** Druga część i najważniejsza. Na jeden element strony działa zwykle wiele reguł naraz. Kaskada to zasady, które rozstrzygają, która wygrywa, gdy dwie reguły ustawiają to samo.
-
-**Co będzie w tej części:** budowa reguły, sześć rodzajów selektorów, trzy pytania kaskady, liczenie „siły” selektora, cztery rundy quizu, dziedziczenie i dopisek !important.
-
-**Czas:** około 15. minuty. Ta część trwa 25 minut, w tym cztery rundy quizu, razem około 8 minut.
-
-</Notes>
-
----
-
-<Head kicker="Kaskada">Reguła: selektor i deklaracje</Head>
-
-<Anatomy
-  lang="Reguła CSS"
-  parts="nav a:selektor|{:|color:właściwość|::|teal:wartość|;:|}:"
-/>
-
-<Explain>
-  <Term word="Selektor">Wskazuje elementy w drzewie dokumentu. Tutaj: linki, które są gdzieś wewnątrz nav.</Term>
-  <Term word="Deklaracja">Właściwość, dwukropek, wartość, średnik. Na jeden element może działać wiele reguł naraz.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Szybkie przypomnienie budowy reguły z ćwiczeń 3 i jedna nowa myśl.
-
-**Co widać:** Reguła rozłożona na części. `nav a` to selektor: linki, które leżą gdzieś wewnątrz nav. W nawiasach klamrowych jest deklaracja: `color` to właściwość, `teal` to wartość (kolor morski), średnik kończy deklarację.
-
-**Pojęcia:** Selektor wskazuje elementy w drzewie dokumentu. Deklaracja to właściwość, dwukropek, wartość, średnik.
-
-**Nowa myśl:** na jeden element działa zwykle kilka, a często kilkanaście reguł. Większość się uzupełnia: jedna ustawia kolor, druga rozmiar, trzecia odstęp. Problem zaczyna się, gdy dwie reguły ustawiają tę samą właściwość na różne wartości. Wtedy potrzebny jest sędzia.
-
-</Notes>
-
----
-
-<Head kicker="Kaskada">Sześć selektorów, które wystarczą</Head>
-
-| Selektor | Co wybiera | Nazwa |
-| --- | --- | --- |
-| `p` | Wszystkie akapity | Selektor znacznika |
-| `.cena` | Elementy z klasą cena | Selektor klasy |
-| `#stopka` | Jeden element o tym id | Selektor id |
-| `nav a` | Linki wewnątrz nav | Selektor potomka |
-| `a:hover` | Link pod kursorem myszy | Pseudoklasa |
-| `input[type="email"]` | Pola o podanym atrybucie | Selektor atrybutu |
-
-<Notes>
-
-**O czym mówisz:** Selektorów jest kilkadziesiąt, ale sześć pokrywa niemal wszystko, co spotyka się w prostych projektach.
-
-**Co widać, wiersz po wierszu:** `p` to selektor znacznika: wszystkie akapity. `.cena` to selektor klasy: elementy z klasą cena. `#stopka` to selektor id: jeden element o tym id. `nav a` to selektor potomka: linki wewnątrz nav. `a:hover` to pseudoklasa: link, nad którym jest kursor myszy. `input[type="email"]` to selektor atrybutu: pola input, które mają atrybut type o wartości email.
-
-**Co jest nowe:** pierwsze pięć studenci znają z ćwiczeń. Szósty jest nowy. Nawiasy kwadratowe wybierają elementy po atrybucie. Przydaje się w formularzach, gdy chcemy inaczej ostylować pola różnych typów.
-
-**Pojęcia:** Pseudoklasa to dopisek po dwukropku, który opisuje stan elementu, a nie jego miejsce w kodzie.
-
-</Notes>
-
----
-
-<Head kicker="Kaskada">Trzy pytania, które zadaje przeglądarka</Head>
-
-<NodeFlow nodes="Skąd reguła?:arkusz strony wygrywa z ustawieniami przeglądarki|Który selektor dokładniejszy?:wygrywa bardziej szczegółowy|Która reguła późniejsza?:przy remisie wygrywa ta niżej" />
-
-<Explain>
-  <Term word="Kaskada">Zasady wyboru zwycięzcy, gdy kilka reguł ustawia tę samą właściwość tego samego elementu. Od niej pochodzi „C” w nazwie CSS.</Term>
-  <Term word="Specyficzność">Miara dokładności selektora. Im dokładniej selektor wskazuje element, tym trudniej go nadpisać.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Gdy kilka reguł ustawia to samo, przeglądarka zadaje po kolei trzy pytania i zatrzymuje się na pierwszym, które rozstrzyga.
-
-**Co widać:** Trzy bloczki. Pierwsze pytanie: skąd pochodzi reguła? Arkusz strony wygrywa z ustawieniami samej przeglądarki. Drugie: który selektor jest dokładniejszy? Wygrywa bardziej szczegółowy. Trzecie: która reguła jest późniejsza? Przy remisie wygrywa ta zapisana niżej.
-
-**Pojęcia:** Kaskada to te zasady wyboru zwycięzcy. Od niej pochodzi litera C w nazwie CSS. Specyficzność to miara dokładności selektora: im dokładniej selektor wskazuje element, tym trudniej go nadpisać.
-
-**Wyjaśnienie pierwszego pytania:** strona bez CSS nie jest zupełnie goła. Przeglądarka ma własny, wbudowany arkusz stylów: nagłówki są duże, linki niebieskie i podkreślone. Każda reguła napisana przez autora strony z nim wygrywa.
-
-**Najważniejsza obserwacja:** kolejność w pliku, którą studenci uważają za najważniejszą, jest dopiero na trzecim miejscu.
-
-</Notes>
-
----
-
-<Head kicker="Kaskada">Specyficzność w trzech liczbach</Head>
-
-| Selektor | id | klasy | znaczniki |
-| --- | --- | --- | --- |
-| `p` | 0 | 0 | 1 |
-| `.cena` | 0 | 1 | 0 |
-| `p.cena` | 0 | 1 | 1 |
-| `nav a:hover` | 0 | 1 | 2 |
-| `#stopka` | 1 | 0 | 0 |
-| `#stopka p.cena` | 1 | 1 | 1 |
-
-<Caption>Porównujemy od lewej, jak numery wersji programu: jedno id wygrywa z dowolną liczbą klas, jedna klasa z dowolną liczbą znaczników.</Caption>
-
-<Notes>
-
-**O czym mówisz:** Dokładność selektora da się policzyć. Wystarczą trzy liczby.
-
-**Co widać:** Tabela z sześcioma selektorami i trzema kolumnami liczb: ile selektor ma id, ile klas, ile znaczników. `p` to 0-0-1. `.cena` to 0-1-0. `p.cena` to 0-1-1, czyli akapit z klasą cena. `nav a:hover` to 0-1-2: dwa znaczniki i pseudoklasa, która liczy się jak klasa. `#stopka` to 1-0-0. `#stopka p.cena` to 1-1-1.
-
-**Jak liczyć:** liczymy id, potem klasy, potem znaczniki. Do klas wlicza się też pseudoklasy, takie jak :hover, oraz selektory atrybutu w nawiasach kwadratowych.
-
-**Jak porównywać:** od lewej, jak numery wersji programu albo medale olimpijskie. Najpierw porównuje się liczbę id. Dopiero przy remisie liczbę klas. Dopiero przy kolejnym remisie liczbę znaczników. Dziesięć klas nie pokona jednego id.
-
-**Przydatne:** w narzędziach deweloperskich po najechaniu myszą na selektor w zakładce Styles pojawia się jego specyficzność w tej właśnie postaci.
-
-**Zapowiedź:** za chwilę cztery rundy quizu na te liczby.
-
-</Notes>
-
----
-
-<Head kicker="Wojna selektorów · runda 1">Kto wygra</Head>
-
-<Quiz
-  question="Akapit ma klasę `wazne`. Reguła `p` daje kolor szary, reguła `.wazne` czerwony. Reguła `p` jest niżej w pliku."
-  answers="Szary, bo jest niżej|Czerwony, bo klasa jest dokładniejsza|Fioletowy, kolory się mieszają|Żaden"
-  correct="2"
-  why="`.wazne` to 0-1-0, `p` to 0-0-1. Klasa wygrywa ze znacznikiem, a kolejność w pliku nie ma tu nic do powiedzenia."
-/>
-
-<Notes>
-
-**O czym mówisz:** Runda pierwsza. Głosowanie rękami przed kliknięciem. Poprawna odpowiedź to druga: czerwony.
-
-**Rachunek:** `.wazne` ma specyficzność 0-1-0. `p` ma 0-0-1. Klasa wygrywa ze znacznikiem na drugim pytaniu kaskady, więc do trzeciego, o kolejność, w ogóle nie dochodzi. To, że reguła p jest niżej w pliku, nie ma znaczenia.
-
-**Dlaczego pozostałe są złe:** kolory się nie mieszają, zawsze wygrywa jedna deklaracja. Odpowiedź „żaden” też odpada, bo przeglądarka zawsze wybierze zwycięzcę.
-
-**Sprawdź pamięć sali:** to samo pytanie było na ćwiczeniach 3.
-
-</Notes>
-
----
-
-<Head kicker="Wojna selektorów · runda 2">Kto wygra</Head>
-
-<Quiz
-  question="Link w menu ma klasę `aktywny`. Reguła `.menu a` daje granatowy, niżej reguła `a.aktywny` daje zielony."
-  answers="Granatowy|Zielony|Zależy od przeglądarki|Żaden, to konflikt"
-  correct="2"
-  why="Remis: oba selektory mają 0-1-1 (jedna klasa, jeden znacznik). Przy remisie wygrywa reguła zapisana niżej, czyli zielony."
-/>
-
-<Notes>
-
-**O czym mówisz:** Runda druga, podchwytliwa. Poprawna odpowiedź to druga: zielony.
-
-**Rachunek:** `.menu a` to jedna klasa i jeden znacznik, czyli 0-1-1. `a.aktywny` to też jeden znacznik i jedna klasa, czyli 0-1-1. Remis. Przy remisie rozstrzyga kolejność: wygrywa reguła zapisana niżej, czyli zielony.
-
-**Czego się spodziewać:** większość sali uzna, że `.menu a` jest dokładniejsze, bo wygląda na „dłuższe” albo „bardziej konkretne”. Liczy się liczba klas i znaczników, a nie długość zapisu.
-
-**Wniosek praktyczny:** gdyby reguły zamienić kolejnością, wygrałby granatowy. To częsta przyczyna sytuacji „przeniosłem regułę w inne miejsce pliku i przestało działać”.
-
-</Notes>
-
----
-
-<Head kicker="Wojna selektorów · runda 3">Kto wygra</Head>
-
-<Quiz
-  question="Reguła `#stopka a` daje biały. Niżej reguła `footer nav ul li a.link` daje żółty."
-  answers="Biały|Żółty, bo selektor jest dłuższy|Żółty, bo jest niżej|Przeglądarka zgłosi błąd"
-  correct="1"
-  why="`#stopka a` to 1-0-1. Długi selektor to 0-1-5. Porównujemy od lewej: jedno id wygrywa z każdą liczbą klas i znaczników."
-/>
-
-<Notes>
-
-**O czym mówisz:** Runda trzecia. Poprawna odpowiedź to pierwsza: biały.
-
-**Rachunek:** `#stopka a` to jedno id i jeden znacznik, czyli 1-0-1. Długi selektor `footer nav ul li a.link` to jedna klasa i pięć znaczników, czyli 0-1-5. Porównujemy od lewej: jeden do zera w kolumnie id. Koniec. Jedno id wygrywa z każdą liczbą klas i znaczników, a pozycja w pliku nie ma znaczenia.
-
-**Wniosek praktyczny:** id w selektorach działa jak młotek. Raz użyte, wymusza jeszcze mocniejsze selektory wszędzie dalej, żeby cokolwiek zmienić. Dlatego w CSS styluje się klasami, a id zostawia do kotwic, czyli do linków przewijających stronę.
-
-</Notes>
-
----
-
-<Head kicker="Wojna selektorów · runda 4">Kto wygra</Head>
-
-<Quiz
-  question="Reguła `#tytul` w arkuszu daje zielony. Sam znacznik ma atrybut `style` z kolorem czerwonym."
-  answers="Zielony, bo id jest najmocniejsze|Czerwony, bo styl w znaczniku wygrywa z arkuszem|Remis|Zależy od kolejności"
-  correct="2"
-  why="Styl wpisany w atrybucie `style` wygrywa z każdym selektorem z arkusza. To jeden z powodów, żeby go nie używać."
-/>
-
-<Notes>
-
-**O czym mówisz:** Runda czwarta. Poprawna odpowiedź to druga: czerwony.
-
-**Wyjaśnienie:** styl wpisany prosto w znacznik, w atrybucie style, wygrywa z każdym selektorem z arkusza, także z id.
-
-**Pojęcia:** Atrybut style to sposób wpisania deklaracji CSS bezpośrednio w znacznik HTML, np. style="color: red". Nazywa się to stylem wpisanym w linii, po angielsku inline style.
-
-**Pełna drabina, od najsłabszego:** znacznik, klasa, id, atrybut style. Ponad wszystkim stoi dopisek !important, o którym za dwa slajdy.
-
-**Dlaczego to ważne:** studenci spotkają atrybut style w kodzie generowanym przez edytory wizualne i przez AI. Teraz wiedzą, dlaczego potem „arkusz nie działa”: przegrywa ze stylem wpisanym w znacznik.
-
-</Notes>
-
----
-
-<Head kicker="Kaskada">Dziedziczenie: dzieci biorą po rodzicach</Head>
-
-<CodeDemo id="dziedziczenie" title="Dziedziczenie" small>
-
-```html
-<div class="karta">
-  <h3>Flat white</h3>
-  <p>Espresso i <a href="menu.html">mleko</a>.</p>
-</div>
-```
-
-```css
-.karta {
-  color: teal;
-  border: 2px solid;
-}
-```
-
-</CodeDemo>
-
-<Explain>
-  <Term word="Dziedziczenie">Właściwości tekstu (kolor, krój, rozmiar, interlinia) przechodzą z rodzica na potomków. Właściwości pudełka (ramka, marginesy, tło) nie przechodzą.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Druga zasada obok kaskady. Część właściwości ustawionych dla elementu przechodzi na wszystko, co w nim leży.
-
-**Co widać:** W HTML karta z nagłówkiem h3 i akapitem, w którym jest link. W CSS jedna reguła dla karty: `color: teal` i `border: 2px solid`. W wyniku nagłówek i akapit są morskie, choć żadna reguła ich nie dotyczy. Ramkę ma tylko karta. Link jest niebieski.
-
-**Pojęcia:** Dziedziczenie to przechodzenie wartości z rodzica na potomków. Dziedziczą się właściwości tekstu: kolor, krój, rozmiar, interlinia. Nie dziedziczą się właściwości pudełka: ramka, marginesy, tło.
-
-**Dlaczego tak:** gdyby ramka się dziedziczyła, każdy element w środku karty miałby własną ramkę. Byłoby to bez sensu.
-
-**Skutek praktyczny:** kolor i krój pisma ustawia się raz, dla body.
-
-**Zagadka z linkiem:** link został niebieski nie dlatego, że dziedziczenie nie działa. Wbudowany arkusz przeglądarki ma osobną regułę dla linków. Każda reguła, nawet najsłabsza, wygrywa z wartością odziedziczoną.
-
-**Drobiazg:** ramka nie ma podanego koloru, więc bierze kolor tekstu elementu, czyli morski.
-
-</Notes>
-
----
-
-<Head kicker="Kaskada">Wyjście awaryjne: !important</Head>
+<Head kicker="Dokument jako drzewo">Z kodu powstaje drzewo</Head>
 
 <TwoCol>
-<Col label="Co robi">
+<Col label="Kod">
 
-- Dopisek do deklaracji: `color: red !important;`
-- Wygrywa ze wszystkim, bez względu na selektor
-- Kusi, bo „od razu działa”
+```html
+<html>
+  <head>
+    <title>BREW</title>
+  </head>
+  <body>
+    <h1>Kawiarnia</h1>
+    <p>Kawa z <strong>palarni</strong>.</p>
+  </body>
+</html>
+```
 
 </Col>
-<Col label="Dlaczego go unikamy" alt>
+<Col label="Drzewo" panel>
 
-- Następną zmianę też trzeba będzie oznaczyć jako ważną
-- Po miesiącu nikt nie wie, co z czym wygrywa
-- Prawie zawsze wystarczy dokładniejszy selektor
+```text
+html
+├── head
+│   └── title
+└── body
+    ├── h1
+    └── p
+        └── strong
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="DOM (Document Object Model)">Drzewo elementów, które przeglądarka buduje z kodu HTML. Wszystko dalej, czyli CSS, wyszukiwarka i czytnik ekranu, pracuje na tym drzewie.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Przeglądarka czyta kod HTML i buduje z niego drzewo elementów. Wszystko dalej pracuje już na drzewie, a nie na tekście pliku.
+
+**Co widać:** Po lewej krótki kod strony. Po prawej to samo narysowane jako drzewo. Na górze html. Od niego odchodzą dwie gałęzie: head i body. W head jest title. W body są h1 i p. W p jest strong.
+
+**Jak to czytać:** wcięcia w kodzie i gałęzie drzewa to to samo. Element wpisany w środek innego elementu jest w drzewie jego gałęzią.
+
+**Pojęcia:** DOM to Document Object Model, czyli obiektowy model dokumentu: drzewo elementów, które przeglądarka buduje z kodu HTML. Nazwa „drzewo” bierze się z rozgałęzień, choć rysuje się je korzeniem do góry, jak drzewo genealogiczne.
+
+**Powiąż z ćwiczeniami:** to drzewo widać po kliknięciu „Zbadaj”. Zmiany robione tam na ćwiczeniach 1 zmieniały drzewo w pamięci przeglądarki, a nie plik. Dlatego znikały po odświeżeniu.
+
+**Dlaczego to ważne:** selektory CSS opisują miejsca w drzewie. Zapis `nav a` z ćwiczeń 3 znaczy „link, który jest gdzieś w gałęzi nav”.
+
+</Notes>
+
+---
+
+<Head kicker="Dokument jako drzewo">Rodzina elementów</Head>
+
+<Agenda>
+  <AgendaItem title="Rodzic" note="Element, w którym bezpośrednio leży inny: p jest rodzicem strong" />
+  <AgendaItem title="Dziecko" note="Element bezpośrednio w środku: h1 i p to dzieci body" />
+  <AgendaItem title="Rodzeństwo" note="Elementy o wspólnym rodzicu: h1 i p" />
+  <AgendaItem title="Przodek i potomek" note="Dowolnie daleko w górę lub w dół: body jest przodkiem strong" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Elementy w drzewie opisuje się słowami wziętymi z rodziny. Te cztery określenia pojawiają się w każdej dokumentacji i w każdej odpowiedzi AI o CSS.
+
+**Co widać, na przykładzie z poprzedniego slajdu:** Rodzic: element, w którym bezpośrednio leży inny. Akapit p jest rodzicem strong. Dziecko: element leżący bezpośrednio w środku. h1 i p to dzieci body. Rodzeństwo: elementy o wspólnym rodzicu. h1 i p są rodzeństwem. Przodek i potomek: to samo, ale dowolnie daleko w górę albo w dół drzewa. body jest przodkiem strong, choć nie jest jego rodzicem.
+
+**Po angielsku, bo tak piszą dokumentacje:** parent to rodzic, child to dziecko, sibling to rodzeństwo, ancestor to przodek, descendant to potomek.
+
+**Dwa praktyczne skutki:** Dziedziczenie: kolor i krój pisma ustawione dla body przechodzą na wszystkich potomków. Układ: flexbox z ćwiczeń 5 ustawia dzieci elementu, a nie wnuki.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo">Drzewo w narzędziach deweloperskich</Head>
+
+1. Otwórzcie stronę przykładową kawiarni i kliknijcie **Zbadaj**.
+2. Strzałki przy elementach zwijają i rozwijają gałęzie.
+3. Na dole panelu jest ścieżka od `html` do zaznaczonego elementu.
+4. Najechanie na element w kodzie podświetla go na stronie.
+
+<Notes>
+
+**O czym mówisz:** Drzewo można obejrzeć w każdej przeglądarce. Pokaz na żywo.
+
+**Co widać:** Cztery kroki. „Zbadaj” na stronie przykładowej kawiarni. Strzałki przy elementach zwijają i rozwijają gałęzie. Na dole panelu jest ścieżka od html do zaznaczonego elementu. Najechanie na element w kodzie podświetla go na stronie.
+
+**Pokaz, 3 minuty:** otwórz study.growthhacking.pl/materialy/html-css/demo/index.html. Zwiń body i rozwijaj po kolei header, main, footer. Kliknij w zdjęcie kawy i pokaż ścieżkę na dole panelu: html, body, main, section, img. To jest lista przodków tego elementu, od najdalszego do rodzica.
+
+**Co sala ma zobaczyć:** strona to pudełka w pudełkach, a narzędzie pokazuje dokładnie, co w czym leży.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Kto jest rodzicem</Head>
+
+<Quiz
+  question="W kodzie `<ul><li><a>Start</a></li></ul>` rodzicem linku jest:"
+  answers="`ul`|`li`|`body`|Link nie ma rodzica"
+  correct="2"
+  why="Rodzic to element, w którym link leży bezpośrednio, czyli `li`. Lista `ul` jest jego przodkiem, o poziom wyżej."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie kontrolne. Głosowanie rękami. Poprawna odpowiedź to druga: `li`.
+
+**Wyjaśnienie:** rodzic to element, w którym link leży bezpośrednio. Link a jest w środku punktu listy li, więc li jest rodzicem. Lista ul jest o poziom wyżej: to przodek, a dokładniej „dziadek” linku.
+
+**Dlaczego pozostałe są złe:** body jest przodkiem bardzo odległym. Odpowiedź „link nie ma rodzica” jest błędna, bo każdy element poza html ma rodzica.
+
+**Jeśli sala wybiera ul:** narysuj drzewo na tablicy. Na górze ul, pod nim li, pod nim a.
+
+</Notes>
+
+---
+
+<Section number="02" title="Głowa dokumentu" note="Niewidoczna na stronie, widoczna wszędzie indziej" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Część head nie wyświetla się na stronie, ale to z niej pochodzi wszystko, co o stronie widać poza nią: tytuł na karcie przeglądarki, wynik w Google, podgląd linku w komunikatorze.
+
+**Co będzie w tej części:** lista sześciu linijek, które warto mieć w head, tytuł i opis w wynikach wyszukiwania, podgląd linku w mediach społecznościowych oraz kodowanie znaków i język strony.
+
+**Czas:** około 20. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Głowa dokumentu">Co warto mieć w head</Head>
+
+```html
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — Kawiarnia BREW</title>
+  <meta name="description" content="Kawa, herbata i ciasta. Aktualne ceny.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+```
+
+<Notes>
+
+**O czym mówisz:** Sześć linijek, które powinna mieć część head każdej podstrony. Każda ma inne zadanie i żadna nie wyświetla niczego na samej stronie.
+
+**Co widać, linijka po linijce:** `<meta charset="utf-8">` ustawia kodowanie znaków, czyli sposób zapisu liter. Dzięki niej działają polskie znaki. `<meta name="viewport" …>` sprawia, że strona poprawnie wyświetla się na telefonie. Wrócimy do niej na ćwiczeniach 6. `<title>` to tytuł strony: widać go na karcie przeglądarki i w wynikach wyszukiwania. `<meta name="description" …>` to opis strony, który wyszukiwarka może pokazać pod tytułem. `<link rel="icon" …>` wskazuje małą ikonę widoczną na karcie przeglądarki. `<link rel="stylesheet" …>` podpina arkusz stylów CSS.
+
+**Pojęcia:** meta to znacznik z informacją o stronie, od greckiego „meta”, czyli „o czymś”. Metadane to dane o danych. viewport to obszar okna, w którym wyświetla się strona. Favicon to ikona strony, od „favorite icon”, czyli ikona ulubionych.
+
+**Wniosek:** wszystkie te linijki działają „na zewnątrz”: na karcie przeglądarki, w Google, w komunikatorze, na telefonie.
+
+**Do projektu:** to dobra lista kontrolna. Każda podstrona powinna mieć te sześć linijek, z własnym tytułem i własnym opisem.
+
+</Notes>
+
+---
+
+<Head kicker="Głowa dokumentu">Tytuł i opis: Wasza reklama w wyszukiwarce</Head>
+
+<TwoCol>
+<Col label="W kodzie">
+
+```html
+<title>Menu — Kawiarnia BREW</title>
+<meta name="description"
+  content="Kawa, herbata i ciasta.
+  Aktualne ceny.">
+```
+
+</Col>
+<Col label="W wynikach wyszukiwania" panel>
+
+kawiarnia-brew.pl › menu
+
+**Menu — Kawiarnia BREW**
+
+Kawa, herbata i ciasta. Aktualne ceny.
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="title">Najważniejszy pojedynczy znacznik dla wyszukiwarki. Każda podstrona ma własny, konkretny tytuł, najlepiej do około 60 znaków.</Term>
+  <Term word="Opis (meta description)">Jedno, dwa zdania zachęty, do około 150 znaków. Wyszukiwarka może go pokazać pod tytułem.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Tytuł i opis to reklama strony w wynikach wyszukiwania. Od nich zależy, czy ktoś kliknie.
+
+**Co widać:** Po lewej dwa znaczniki w kodzie: title z tekstem „Menu — Kawiarnia BREW” i meta description z dwoma zdaniami. Po prawej to, co z nich powstaje w wynikach wyszukiwania: adres strony, pod nim niebieski tytuł, a pod tytułem opis.
+
+**Pojęcia:** title to tytuł dokumentu. To najważniejszy pojedynczy znacznik dla wyszukiwarki. Meta description to opis strony w jednym, dwóch zdaniach.
+
+**Zasady:** Każda podstrona ma własny, konkretny tytuł, najlepiej do około 60 znaków. Opis ma do około 150 znaków. Długości są orientacyjne: dłuższy tekst wyszukiwarka utnie wielokropkiem.
+
+**Pokaz, 2 minuty:** wyszukaj w Google nazwę uczelni i pokaż, że niebieski nagłówek wyniku to treść znacznika title strony głównej.
+
+**Trzy częste błędy:** Ten sam tytuł na każdej podstronie. Tytuł „Strona główna” albo „Home”. Brak opisu.
+
+**Uczciwe zastrzeżenie:** wyszukiwarka nie musi użyć Waszego tytułu i opisu. Jeśli uzna, że inny fragment strony lepiej pasuje do pytania użytkownika, pokaże go zamiast nich. Dobry tytuł i opis zwiększają szansę, że pokaże to, co chcecie.
+
+</Notes>
+
+---
+
+<Head kicker="Głowa dokumentu">Podgląd linku w komunikatorze</Head>
+
+```html
+<meta property="og:title" content="Kawiarnia BREW">
+<meta property="og:description" content="Kawa, na którą warto wstać.">
+<meta property="og:image" content="https://kawiarnia-brew.pl/img/kawa.jpg">
+```
+
+<Explain>
+  <Term word="Open Graph">Zestaw znaczników meta, z których komunikatory i serwisy społecznościowe budują kartę z obrazkiem, tytułem i opisem po wklejeniu linku.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Gdy wklejamy link w komunikatorze albo w poście, pojawia się karta z obrazkiem, tytułem i opisem. O tym, co na niej jest, decydują trzy linijki w head.
+
+**Co widać:** Trzy znaczniki meta. `og:title` to tytuł na karcie. `og:description` to opis na karcie. `og:image` to adres obrazka, który pojawi się na karcie.
+
+**Pojęcia:** Open Graph to zestaw znaczników wymyślony przez Facebooka, dziś używany przez większość komunikatorów i serwisów społecznościowych. Skrót og w nazwach pochodzi właśnie od Open Graph.
+
+**Pokaz, 2 minuty:** wklej link do dowolnego portalu w oknie komunikatora albo nowego posta. Pojawia się karta z obrazkiem. Te trzy linijki decydują, co na niej jest.
+
+**Co się dzieje bez nich:** serwis zgaduje. Bierze pierwszy lepszy obraz ze strony albo nie pokazuje żadnego.
+
+**Po co to marketerowi:** to jeden z najbardziej opłacalnych fragmentów HTML. Link z dobrym obrazkiem jest klikany wyraźnie częściej niż goły adres.
+
+**Pułapki:** Adres obrazu musi być pełny, z https i domeną. Ścieżka względna, taka jak na ćwiczeniach, tutaj nie zadziała, bo obraz pobiera obcy serwis, a nie przeglądarka otwierająca naszą stronę.
+
+</Notes>
+
+---
+
+<Head kicker="Głowa dokumentu">Kodowanie i język strony</Head>
+
+<TwoCol>
+<Col label='charset="utf-8"'>
+
+- Mówi, jak zapisane są litery w pliku
+- Bez niego polskie znaki zamieniają się w „krzaczki”
+- Zamiast „żółć” pojawia się „Å¼Ã³Å‚Ä‡”
+- Zawsze pierwsza linijka w `head`
+
+</Col>
+<Col label='lang="pl"' panel>
+
+- Mówi, w jakim języku jest treść
+- Czytnik ekranu dobiera polską wymowę
+- Przeglądarka wie, czy proponować tłumaczenie
+- Atrybut znacznika `html`
 
 </Col>
 </TwoCol>
 
 <Notes>
 
-**O czym mówisz:** Dopisek, który wygrywa ze wszystkim. Kuszący i niebezpieczny.
+**O czym mówisz:** Dwie drobne informacje w kodzie, których brak psuje stronę dla dużej grupy ludzi: kodowanie znaków i język.
 
-**Co widać:** Po lewej, co robi: dopisuje się go do deklaracji, np. `color: red !important;`. Taka deklaracja wygrywa bez względu na selektor. Kusi, bo „od razu działa”. Po prawej, dlaczego go unikamy: następną zmianę też trzeba będzie oznaczyć jako ważną. Po miesiącu nikt nie wie, co z czym wygrywa. Prawie zawsze wystarczy dokładniejszy selektor.
+**Co widać:** Po lewej `charset="utf-8"`. Mówi przeglądarce, jak zapisane są litery w pliku. Bez niego polskie znaki zamieniają się w „krzaczki”: zamiast słowa „żółć” pojawia się ciąg dziwnych symboli. Powinna to być pierwsza linijka w head. Po prawej `lang="pl"`. To atrybut znacznika html, który mówi, w jakim języku jest treść. Dzięki niemu czytnik ekranu dobiera polską wymowę, a przeglądarka wie, czy proponować tłumaczenie.
 
-**Pojęcia:** important znaczy „ważne”. Wykrzyknik jest częścią zapisu.
+**Pojęcia:** Kodowanie znaków to sposób zamiany liter na liczby zapisywane w pliku. UTF-8 to najpopularniejsze kodowanie na świecie, obejmuje wszystkie alfabety. Bajt to najmniejsza porcja danych w pliku.
 
-**Porównanie:** to jak pisanie WIELKIMI LITERAMI w mailach. Gdy robi to jedna osoba, działa. Gdy robią wszyscy, przestaje cokolwiek znaczyć.
+**Skąd biorą się krzaczki:** polska litera zajmuje w pliku dwa bajty. Przeglądarka bez wskazówki potrafi odczytać je jako dwa osobne znaki.
 
-**Kiedy bywa uzasadniony:** gdy trzeba nadpisać cudzy kod, którego nie można zmienić. Na przykład style wtyczki w systemie zarządzania treścią takim jak WordPress.
+**Co się dzieje przy złym lang:** strona po polsku oznaczona jako angielska jest czytana przez czytnik ekranu z angielskim akcentem i staje się praktycznie niezrozumiała.
 
-**Rada na ćwiczenia 7:** jeśli AI proponuje !important jako rozwiązanie problemu, to znak, że nie znalazło prawdziwej przyczyny.
+**Liczba do podania:** brak atrybutu lang to jeden z sześciu najczęstszych błędów dostępności w internecie.
 
 </Notes>
 
 ---
 
-<Section number="03" title="Pudełka i miary" note="Box model, jednostki, kolory" />
+<Section number="03" title="Semantyka" note="Znaczniki, które mówią, czym jest treść" />
 
 <Notes>
 
-**O czym mówisz:** Trzecia część. Powtórka i uporządkowanie tego, co było na ćwiczeniach 4: z czego składa się pudełko, w czym mierzy się rozmiary i jak zapisuje się kolory.
+**O czym mówisz:** Trzecia część. Semantyka, czyli znaczenie. Każdy znacznik HTML coś znaczy: „to jest nagłówek”, „to jest menu”, „to jest tabela z danymi”. Dobry HTML to taki, w którym znacznik pasuje do treści.
 
-**Co będzie w tej części:** box model z liczbami, zapadanie się marginesów, pięć jednostek miary i cztery zapisy koloru.
+**Co będzie w tej części:** pytanie do sali, porównanie strony z samych pudełek div ze stroną ze znaczników z nazwą, tabela znaczników struktury, hierarchia nagłówków, tekst linków, obrazy oraz tabele i formularze.
 
-**Czas:** około 40. minuty. Ta część trwa 15 minut.
+**Czas:** około 35. minuty. Ta część trwa 20 minut. Slajd o tabelach i formularzach można pominąć, gdy brakuje czasu.
 
 </Notes>
 
 ---
 
-<Head kicker="Pudełka i miary">Box model jeszcze raz, z liczbami</Head>
-
-<BoxModel margin="20" border="6" padding="24" label="Treść 200px" />
+<Ask
+  title="Po co znaczniki z nazwą, skoro strona wygląda tak samo?"
+  lead="Dwie strony mogą być identyczne na ekranie i zupełnie różne dla wyszukiwarki i czytnika ekranu."
+/>
 
 <Notes>
 
-**O czym mówisz:** Powtórka z ćwiczeń 4 w dwie minuty, na suwakach. To klasyczne pytanie testowe: z czego składa się box model i co oznacza width.
+**O czym mówisz:** Zadaj pytanie sali. Dwie strony mogą wyglądać identycznie, a być zbudowane z zupełnie innych znaczników. Po co się starać?
 
-**Co widać:** Rysunek pudełka z treścią szerokości 200 pikseli i suwakami: margin 20, border 6, padding 24. Jest też przełącznik sposobu liczenia szerokości.
+**Typowe odpowiedzi:** „dla porządku” i „dla Google”. Obie są dobre.
 
-**Cztery warstwy, od środka:** treść, padding (odstęp wewnętrzny), border (ramka), margin (odstęp zewnętrzny).
+**Której zwykle brakuje:** dla ludzi, którzy strony nie widzą. Osoba niewidoma słyszy od czytnika ekranu nazwy znaczników: „nawigacja”, „nagłówek poziomu drugiego”, „lista, trzy elementy”. Jeśli wszystko jest zbudowane z anonimowych pudełek, nie słyszy żadnej z tych podpowiedzi.
 
-**Trzy pytania do sali, sprawdzane suwakami:** Ile szerokości zajmuje pudełko przy ustawieniach startowych? 200 plus dwa razy 24 plus dwa razy 6, czyli 260 pikseli. Co się zmieni po przełączeniu na border-box? Pudełko ma równo 200, a kurczy się miejsce na treść. Czy margin wlicza się do szerokości pudełka? Nie, to odstęp na zewnątrz.
-
-**Pojęcia:** box-sizing: border-box to ustawienie, przy którym width oznacza całe pudełko razem z paddingiem i ramką.
+**Przejście:** następny slajd pokazuje tę różnicę w kodzie.
 
 </Notes>
 
 ---
 
-<Head kicker="Pudełka i miary">Marginesy w pionie się nie sumują</Head>
-
-<CodeDemo id="marginesy" title="Zapadanie marginesów">
-
-```html
-<p class="a">Margines dolny 40px</p>
-<p class="b">Margines górny 40px</p>
-```
-
-```css
-p { background: gold; }
-.a { margin-bottom: 40px; }
-.b { margin-top: 40px; }
-```
-
-</CodeDemo>
-
-<Explain>
-  <Term word="Zapadanie marginesów">Pionowe marginesy sąsiednich bloków nakładają się na siebie. Odstęp między nimi to większy z dwóch marginesów, a nie ich suma.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Niespodzianka, która zaskakuje każdego, kto próbuje dokładnie odmierzyć odstęp. Pionowe marginesy sąsiednich elementów się nie sumują.
-
-**Co widać:** Dwa akapity ze złotym tłem. Pierwszy ma margines dolny 40 pikseli. Drugi ma margines górny 40 pikseli. W wyniku odstęp między nimi to 40 pikseli, a nie 80.
-
-**Pojęcia:** Zapadanie marginesów, po angielsku margin collapsing: pionowe marginesy sąsiednich bloków nakładają się na siebie. Odstęp między nimi to większy z dwóch marginesów, a nie ich suma. margin-bottom to margines dolny, margin-top to górny.
-
-**Dlaczego tak to wymyślono:** dzięki temu akapity w tekście mają równe odstępy, choć każdy ma margines i u góry, i u dołu. Bez tej zasady odstęp między akapitami byłby dwa razy większy niż nad pierwszym.
-
-**Kiedy to nie działa:** zasada dotyczy tylko marginesów w pionie i tylko zwykłych bloków. W kontenerze flex marginesy się nie zapadają, a odstępy i tak wygodniej robić przez gap.
-
-</Notes>
-
----
-
-<Head kicker="Pudełka i miary">Jednostki: stałe i względne</Head>
-
-| Jednostka | Względem czego | Typowe użycie |
-| --- | --- | --- |
-| px | Niczego, stała wielkość | Ramki, cienie |
-| % | Rozmiaru rodzica | Szerokości kolumn i obrazów |
-| rem | Rozmiaru tekstu całej strony | Rozmiary tekstu, odstępy |
-| em | Rozmiaru tekstu tego elementu | Odstępy zależne od wielkości tekstu |
-| vw, vh | Szerokości i wysokości okna | Sekcje na cały ekran |
-
-<Caption>Jednostki względne skalują się same: z oknem, z rodzicem albo z ustawieniami użytkownika.</Caption>
-
-<Notes>
-
-**O czym mówisz:** Jednostki miary w CSS dzielą się na stałe i względne. Względne same się skalują.
-
-**Co widać, wiersz po wierszu:** px, czyli piksel: stała wielkość, niezależna od niczego. Do ramek i cieni. Procent: część rozmiaru rodzica. Do szerokości kolumn i obrazów. rem: wielokrotność rozmiaru tekstu całej strony. Do rozmiarów tekstu i odstępów. em: wielokrotność rozmiaru tekstu danego elementu. Do odstępów, które mają rosnąć razem z tekstem tego elementu. vw i vh: jedna setna szerokości i wysokości okna przeglądarki. Do sekcji na cały ekran.
-
-**Pojęcia:** rem to root em, czyli „em korzenia dokumentu”. vw to viewport width, szerokość okna. vh to viewport height, wysokość okna. Nazwa em pochodzi z drukarstwa, od szerokości litery M.
-
-**Liczby:** domyślny rozmiar tekstu w przeglądarce to 16 pikseli. Zatem 1rem to 16px, a 1.5rem to 24px. 100vh to pełna wysokość okna: tak robi się sekcję powitalną „na cały ekran”.
-
-**Po co rem, skoro są piksele:** część użytkowników powiększa tekst w ustawieniach przeglądarki. Strona zbudowana w rem rośnie wtedy cała, proporcjonalnie. To element dostępności z wykładu 2.
-
-</Notes>
-
----
-
-<Head kicker="Pudełka i miary">Jeden kolor, trzy zapisy</Head>
-
-| Zapis | Przykład | Jak czytać |
-| --- | --- | --- |
-| Szesnastkowy | `#1f6f5c` | Po dwa znaki na czerwony, zielony, niebieski |
-| rgb | `rgb(31 111 92)` | Trzy liczby od 0 do 255 |
-| hsl | `hsl(166 56% 28%)` | Barwa na kole kolorów, nasycenie, jasność |
-| Z przezroczystością | `rgb(31 111 92 / 0.5)` | To samo, widoczne w połowie |
-
-<Caption>Wszystkie cztery linijki opisują tę samą zieleń. hsl jest najwygodniejszy dla ludzi: jaśniejszy odcień to większa ostatnia liczba.</Caption>
-
-<Notes>
-
-**O czym mówisz:** Ten sam kolor można zapisać na kilka sposobów. Wszystkie cztery linijki w tabeli opisują tę samą zieleń ze strony kawiarni.
-
-**Co widać, wiersz po wierszu:** Zapis szesnastkowy `#1f6f5c`: po dwa znaki na składową czerwoną, zieloną i niebieską. Zapis rgb `rgb(31 111 92)`: te same trzy składowe jako liczby od 0 do 255. Zapis hsl `hsl(166 56% 28%)`: barwa, nasycenie i jasność. Zapis z przezroczystością `rgb(31 111 92 / 0.5)`: ten sam kolor widoczny w połowie.
-
-**Pojęcia:** System szesnastkowy, po angielsku hex, to sposób zapisu liczb z cyframi od 0 do 9 i literami od a do f. Para ff to 255, para 00 to zero. RGB to red, green, blue: czerwony, zielony, niebieski. HSL to hue, saturation, lightness: barwa, nasycenie, jasność. Barwa to kąt na kole kolorów od 0 do 360: zero to czerwony, 120 to zielony, 240 to niebieski. Nasycenie mówi, jak żywy jest kolor: 0% to szary. Jasność: 0% to czarny, 100% to biały.
-
-**Który kiedy:** zapis szesnastkowy jest najczęstszy, bo jest krótki i łatwo go skopiować z programu graficznego. hsl jest najwygodniejszy dla człowieka: jaśniejszy odcień to po prostu większa ostatnia liczba. Pozwala zbudować komplet odcieni jednego koloru na tła, ramki i tekst.
-
-**Przypomnij z wykładu 2:** kolory dobiera się z myślą o kontraście, minimum 4,5:1 dla zwykłego tekstu.
-
-</Notes>
-
----
-
-<Section number="04" title="Układ" note="Flexbox, grid i strona na telefonie" />
-
-<Notes>
-
-**O czym mówisz:** Czwarta część. Układ, czyli rozmieszczenie elementów na stronie. Powtórka ćwiczeń 5 i 6 z szerszej perspektywy: skąd wzięły się flexbox i grid i jak robi się stronę, która działa na każdym ekranie.
-
-**Co będzie w tej części:** cztery epoki układania stron, flexbox na przełącznikach, porównanie flexboksa z gridem, trzy składniki strony responsywnej i podejście mobile first.
-
-**Czas:** około 55. minuty. Ta część trwa 20 minut.
-
-</Notes>
-
----
-
-<Head kicker="Układ">Cztery epoki układania stron</Head>
-
-<NodeFlow nodes="Tabele:lata 90. — treść w komórkach tabeli|Float:lata 2000. — sztuczka z opływaniem obrazów|Flexbox:jeden rząd albo kolumna|Grid:wiersze i kolumny naraz" />
-
-<Explain>
-  <Term word="Zwykły przepływ">Domyślny układ: bloki jeden pod drugim, elementy liniowe w tekście. Flexbox i grid to świadome wyjście z tego układu.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Sposób układania stron zmieniał się cztery razy. Dwa pierwsze sposoby to przeżytki, dwa ostatnie to współczesność.
-
-**Co widać:** Cztery bloczki. Tabele, lata dziewięćdziesiąte: treść wkładano w komórki tabeli. Float, lata dwutysięczne: sztuczka z właściwością stworzoną do opływania obrazów tekstem. Flexbox: jeden rząd albo jedna kolumna. Grid: wiersze i kolumny naraz.
-
-**Pojęcia:** Zwykły przepływ, po angielsku normal flow, to domyślny układ: bloki jeden pod drugim, elementy liniowe w tekście. Flexbox i grid to świadome wyjście z tego układu. float to właściwość, która „przykleja” element do lewej albo prawej krawędzi i pozwala tekstowi go opływać.
-
-**Co warto dopowiedzieć:** float powstał do opływania obrazu tekstem, jak w gazecie. Przez dziesięć lat robiono nim całe układy stron, bo nie było nic lepszego.
-
-**Rada praktyczna:** tabele i float studenci zobaczą jeszcze w starym kodzie i w starych poradnikach. Jeśli poradnik w internecie albo odpowiedź AI proponuje float albo tabelę do zbudowania układu strony, to jest to przestarzała rada.
-
-</Notes>
-
----
-
-<Head kicker="Układ">Flexbox: jedna oś</Head>
-
-<FlexLab only="direction,justify,align" />
-
-<Notes>
-
-**O czym mówisz:** Powtórka flexboksa z ćwiczeń 5 w trzy minuty, na przełącznikach.
-
-**Co widać:** Kilka pudełek w kontenerze i trzy przełączniki: flex-direction (kierunek: rząd albo kolumna), justify-content (rozmieszczenie wzdłuż osi głównej) i align-items (wyrównanie w poprzek osi).
-
-**Pokaż trzy ustawienia:** space-between: pierwszy i ostatni element na krańcach. Tak robi się pasek z logo i menu. center w obu przełącznikach: elementy na środku w obu kierunkach. Tak robi się sekcję powitalną. column: elementy jeden pod drugim. Tak wygląda wersja na telefon.
-
-**Pojęcia:** Oś główna to kierunek, w którym ustawiają się elementy. Oś poprzeczna jest do niej prostopadła.
-
-**Pytanie do sali:** któremu elementowi dajemy display: flex? Rodzicowi, czyli pudełku, w którym leżą ustawiane elementy.
-
-</Notes>
-
----
-
-<Head kicker="Układ">Flexbox a grid</Head>
+<Head kicker="Semantyka">Ten sam układ, dwa sposoby zapisu</Head>
 
 <TwoCol>
-<Col label="Flexbox">
+<Col label="Same pudełka">
 
-- Jeden wymiar: rząd **albo** kolumna
-- Treść decyduje o rozmiarach
-- Menu, pasek przycisków, wyśrodkowanie
-- `display: flex`
+```html
+<div class="naglowek">...</div>
+<div class="menu">...</div>
+<div class="tresc">...</div>
+<div class="stopka">...</div>
+```
 
 </Col>
-<Col label="Grid" panel>
+<Col label="Pudełka z nazwami" panel>
 
-- Dwa wymiary: wiersze **i** kolumny
-- Siatka decyduje o rozmiarach
-- Galeria, układ całej strony
-- `display: grid`
+```html
+<header>...</header>
+<nav>...</nav>
+<main>...</main>
+<footer>...</footer>
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Semantyka">Znaczenie znacznika. Dobieramy znacznik do tego, czym treść jest, a nie do tego, jak ma wyglądać.</Term>
+  <Term word="Punkty orientacyjne">Miejsca strony rozpoznawane przez czytnik ekranu: nagłówek, nawigacja, główna treść, stopka. Pozwalają przeskoczyć od razu do treści.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Ta sama strona zapisana na dwa sposoby. Na ekranie obie wersje mogą wyglądać identycznie.
+
+**Co widać:** Po lewej cztery pudełka div z klasami naglowek, menu, tresc i stopka. Po prawej cztery znaczniki z nazwami: header, nav, main i footer.
+
+**Pojęcia:** Semantyka to znaczenie znacznika. Dobieramy znacznik do tego, czym treść jest, a nie do tego, jak ma wyglądać. Punkty orientacyjne, po angielsku landmarks, to miejsca strony rozpoznawane przez czytnik ekranu: nagłówek, nawigacja, główna treść, stopka. Użytkownik może między nimi przeskakiwać jednym klawiszem.
+
+**Dlaczego lewa wersja jest gorsza:** nazwa klasy „menu” jest czytelna dla człowieka, który pisał kod. Dla programu to dowolny napis, równie dobry jak „xyz”. Znacznik nav jest zrozumiały dla każdego programu na świecie.
+
+**Przykład, który przekonuje salę:** osoba widząca omija menu jednym spojrzeniem. Osoba niewidoma na stronie z samych div musi wysłuchać wszystkich dwudziestu linków menu na każdej podstronie, zanim dotrze do treści. Gdy strona ma main, czytnik oferuje skrót „przejdź do treści”.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Znaczniki struktury strony</Head>
+
+| Znacznik | Co oznacza | Ile na stronie |
+| --- | --- | --- |
+| `header` | Nagłówek strony: logo, tytuł, menu | Zwykle jeden |
+| `nav` | Nawigacja | Jeden lub dwa |
+| `main` | Główna treść | Dokładnie jeden |
+| `section` | Część treści z własnym nagłówkiem | Dowolnie |
+| `article` | Samodzielna całość: wpis, karta produktu | Dowolnie |
+| `aside` | Treść poboczna | Dowolnie |
+| `footer` | Stopka | Zwykle jedna |
+
+<Notes>
+
+**O czym mówisz:** Siedem znaczników, które opisują budowę strony. Część studenci znają z ćwiczeń 2.
+
+**Co widać, wiersz po wierszu:** header to nagłówek strony z logo, tytułem i menu, zwykle jeden. nav to nawigacja, jedna albo dwie, np. menu główne i menu w stopce. main to główna treść, dokładnie jedna na stronie. section to część treści z własnym nagłówkiem, dowolna liczba. article to samodzielna całość, np. wpis albo karta produktu, dowolna liczba. aside to treść poboczna, np. ramka z ciekawostką albo boczna kolumna. footer to stopka, zwykle jedna.
+
+**Zasada wyboru:** zadajcie pytanie „czym to jest?”. Jeśli odpowiedź to jedno ze słów z tabeli, używacie tego znacznika. Jeśli odpowiedź brzmi „pudełkiem potrzebnym do ustawienia układu”, używacie div.
+
+**Częste pytanie:** czym różni się section od article? article ma sens wyrwany ze strony: wpis na blogu, opinia klienta, produkt. section to rozdział większej całości.
+
+**Uspokój salę:** nie ma obowiązku używania wszystkich. Strona z header, nav, main i footer jest już dobrze opisana.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Nagłówki to spis treści strony</Head>
+
+<TwoCol>
+<Col label="Dobrze">
+
+```text
+h1 Kawiarnia BREW
+  h2 Menu
+    h3 Kawa
+    h3 Ciasta
+  h2 Kontakt
+```
+
+</Col>
+<Col label="Źle" alt>
+
+```text
+h1 Kawiarnia BREW
+h1 Menu
+      h4 Kawa
+  h2 Ciasta
+    h3 Kontakt
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Hierarchia nagłówków">Jeden h1 jako tytuł strony, pod nim h2 jako rozdziały, pod nimi h3. Bez przeskakiwania poziomów.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Nagłówki od h1 do h6 tworzą spis treści strony. Wybiera się je według struktury, a nie według wielkości liter.
+
+**Co widać:** Po lewej dobry układ: jeden h1 „Kawiarnia BREW” jako tytuł strony. Pod nim dwa h2: „Menu” i „Kontakt”. Pod „Menu” dwa h3: „Kawa” i „Ciasta”. Po prawej zły układ z tymi samymi tekstami.
+
+**Błędy po prawej:** Dwa nagłówki h1. Przeskok z h1 od razu do h4. „Ciasta” jako h2, choć to podrozdział menu. „Kontakt” jako h3, czyli podrozdział ciast.
+
+**Skąd się biorą:** z wybierania nagłówka według wielkości liter. Ktoś chciał mniejszy napis, więc wziął h4. Wielkość ustawia się w CSS, a poziom nagłówka wybiera według struktury.
+
+**Pojęcia:** Hierarchia nagłówków to układ poziomów: jeden h1 jako tytuł strony, pod nim h2 jako rozdziały, pod nimi h3 jako podrozdziały. Bez przeskakiwania poziomów.
+
+**Dlaczego to ważne:** użytkownicy czytników ekranu najczęściej poruszają się po stronie właśnie po nagłówkach. Jeden klawisz przenosi do następnego. Wyszukiwarka używa nagłówków podobnie: jako konspektu strony.
+
+**Pokaz, jeśli jest czas:** rozszerzenie przeglądarki HeadingsMap albo zakładka Accessibility w narzędziach deweloperskich pokazuje konspekt dowolnej strony.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Link mówi, dokąd prowadzi</Head>
+
+<TwoCol>
+<Col label="Nic nie mówi" alt>
+
+- „Kliknij tutaj”
+- „Więcej”
+- „Link”
+- Sam adres: `kawiarnia-brew.pl/menu`
+
+</Col>
+<Col label="Mówi wszystko">
+
+- „Zobacz menu kawiarni”
+- „Czytaj więcej o naszej palarni”
+- „Pobierz cennik (PDF, 200 kB)”
+- „Napisz do nas”
 
 </Col>
 </TwoCol>
 
 <Notes>
 
-**O czym mówisz:** Flexbox i grid to nie konkurenci. Każdy służy do czegoś innego.
+**O czym mówisz:** Tekst linku powinien mówić, dokąd link prowadzi. Najlepiej tak, żeby miał sens przeczytany osobno, bez zdania dookoła.
 
-**Co widać:** Po lewej flexbox: jeden wymiar, czyli rząd albo kolumna. O rozmiarach decyduje treść elementów. Nadaje się do menu, paska przycisków i środkowania. Włącza go display: flex. Po prawej grid: dwa wymiary, czyli wiersze i kolumny jednocześnie. O rozmiarach decyduje siatka. Nadaje się do galerii i układu całej strony. Włącza go display: grid.
+**Co widać:** Po lewej teksty, które nic nie mówią: „Kliknij tutaj”, „Więcej”, „Link”, sam adres strony. Po prawej teksty, które mówią wszystko: „Zobacz menu kawiarni”, „Czytaj więcej o naszej palarni”, „Pobierz cennik (PDF, 200 kB)”, „Napisz do nas”.
 
-**Jak pracują razem:** na jednej stronie grid ustawia duże obszary, czyli nagłówek, treść, panel boczny i stopkę. Flexbox rozmieszcza elementy w środku każdego z nich.
+**Dwa powody:** Czytnik ekranu potrafi wyświetlić listę wszystkich linków na stronie. Lista z dziesięcioma pozycjami „kliknij tutaj” jest bezużyteczna. Wyszukiwarka traktuje tekst linku jako opis strony docelowej. „Zobacz menu kawiarni” mówi jej, o czym jest podstrona menu. „Kliknij tutaj” nie mówi nic.
 
-**Pytanie testowe:** wymień różnicę między flexboksem a gridem. Odpowiedź: flexbox układa w jednym wymiarze, grid w dwóch.
+**Pojęcia:** Tekst linku, w SEO nazywany anchor text albo tekstem kotwicy, to klikalny napis między znacznikami a.
+
+**Drobiazg z trzeciego przykładu:** przy linku do pliku warto podać format i wielkość. Użytkownik wie wtedy, że nie otworzy się strona, tylko pobierze plik.
 
 </Notes>
 
 ---
 
-<Head kicker="Układ">Strona responsywna: trzy składniki</Head>
+<Head kicker="Semantyka">Obraz: nie tylko alt</Head>
 
 <Agenda>
-  <AgendaItem title="Elastyczny układ" note="Szerokości w procentach, flex i fr zamiast stałych pikseli" />
-  <AgendaItem title="Elastyczne obrazy" note="max-width: 100%: obraz nigdy nie jest szerszy niż ekran" />
-  <AgendaItem title="Media queries" note="Inne reguły dla wąskiego, inne dla szerokiego ekranu" />
+  <AgendaItem title="alt" note="Opisuje, co widać. Dla ozdobników pusty" />
+  <AgendaItem title="width i height" note="Przeglądarka rezerwuje miejsce, strona nie skacze przy wczytywaniu" />
+  <AgendaItem title='loading="lazy"' note="Obraz pobiera się dopiero, gdy użytkownik do niego przewinie" />
+  <AgendaItem title="Waga pliku" note="Zdjęcie na stronę to 100–300 kB, nie 5 MB" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Przy obrazie liczy się nie tylko opis alt. Są jeszcze trzy rzeczy, które wpływają na wygodę i szybkość strony.
+
+**Co widać, punkt po punkcie:** alt opisuje, co widać na obrazie. Dla ozdobników jest pusty. width i height, czyli szerokość i wysokość podane w kodzie: przeglądarka z góry rezerwuje miejsce na obraz i strona nie „skacze” przy wczytywaniu. `loading="lazy"` to leniwe wczytywanie: obraz pobiera się dopiero wtedy, gdy użytkownik do niego przewinie. Waga pliku: zdjęcie na stronę powinno ważyć 100 do 300 kB, a nie 5 MB.
+
+**Przykład skaczącej strony, który zna każdy:** chcemy kliknąć link, w tym momencie nad nim wczytuje się obraz, wszystko zjeżdża w dół i klikamy w reklamę.
+
+**O leniwym wczytywaniu:** to jeden atrybut, który potrafi skrócić ładowanie długiej strony o połowę. Nie dajemy go obrazom widocznym od razu po wejściu na stronę, bo te mają się wczytać natychmiast.
+
+**Po co to marketerowi:** szybkość strony wpływa i na zachowanie użytkowników, i na pozycję w wyszukiwarce. Wrócimy do tego na wykładzie 4.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Tabele i formularze też mają znaczenie</Head>
+
+<TwoCol>
+<Col label="Tabela">
+
+- Tylko do danych, nie do układu strony
+- `th` dla nagłówków kolumn i wierszy
+- `caption` jako podpis tabeli
+- Czytnik ekranu mówi wtedy: „Cena, 16 złotych”
+
+</Col>
+<Col label="Formularz" panel>
+
+- Każde pole ma etykietę `label`
+- Etykieta i pole są połączone w kodzie
+- Kliknięcie w etykietę ustawia kursor w polu
+- Bez etykiety czytnik mówi tylko „pole tekstowe”
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Tabele i formularze też mają swoją semantykę. Dobrze opisane są zrozumiałe dla czytnika ekranu, źle opisane są dla niego chaosem.
+
+**Co widać:** Po lewej tabela: służy tylko do danych, nie do układu strony. Nagłówki kolumn i wierszy oznacza się znacznikiem th. Podpis tabeli to znacznik caption. Czytnik ekranu czyta wtedy komórkę razem z nagłówkiem kolumny, np. „Cena, 16 złotych”. Po prawej formularz: każde pole ma etykietę, czyli znacznik label. Etykieta i pole są połączone w kodzie. Kliknięcie w etykietę ustawia kursor w polu. Bez etykiety czytnik mówi tylko „pole tekstowe” i użytkownik nie wie, co wpisać.
+
+**Pojęcia:** label to etykieta, czyli podpis pola formularza. caption to podpis tabeli.
+
+**Liczba do podania:** brak etykiet pól formularza to trzeci najczęstszy błąd dostępności. Dotyczy mniej więcej połowy stron głównych w internecie.
+
+**Zapowiedź:** formularze będą na ćwiczeniach 6.
+
+**Czas:** slajd do pominięcia, gdy brakuje czasu.
+
+</Notes>
+
+---
+
+<Section number="04" title="Dostępność" note="Strona dla każdego, także bez myszy i bez wzroku" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część. Dostępność to budowanie stron tak, żeby mógł z nich korzystać każdy, także osoba, która nie widzi, nie słyszy albo nie może używać myszy. To nie jest dodatek dla nielicznych: dotyczy jednej osoby na sześć, a od 2025 roku jest także obowiązkiem prawnym dla wielu firm.
+
+**Co będzie w tej części:** skala zjawiska, kto korzysta z ułatwień, pokaz czytnika ekranu, kontrast, obsługa klawiaturą, stan internetu w liczbach, przepisy i narzędzie do automatycznego sprawdzania.
+
+**Czas:** około 55. minuty. Ta część trwa 20 minut, w tym dwa pokazy: czytnik ekranu (5 minut) i Lighthouse (3 minuty).
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">To nie jest margines</Head>
+
+<Stat value="16" unit="%" source="Źródło: Światowa Organizacja Zdrowia (WHO), Disability fact sheet">
+  ludzi na świecie żyje ze znaczną niepełnosprawnością. To 1,3 miliarda osób, jedna na sześć.
+</Stat>
+
+<Explain>
+  <Term word="Dostępność (accessibility, a11y)">Budowanie stron tak, żeby mogli z nich korzystać ludzie o różnej sprawności wzroku, słuchu, rąk i koncentracji.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Jedna liczba, która zmienia sposób myślenia o dostępności. 16% ludzi na świecie żyje ze znaczną niepełnosprawnością. To 1,3 miliarda osób, czyli jedna na sześć.
+
+**Pojęcia:** Dostępność, po angielsku accessibility. Skrót a11y, często spotykany w dokumentacji, to pierwsza i ostatnia litera słowa accessibility oraz liczba liter pomiędzy nimi: jedenaście. WHO to Światowa Organizacja Zdrowia.
+
+**Jak to przełożyć na biznes:** niedostępny sklep internetowy traci część klientów, zanim ci zobaczą ofertę. Jeśli osoba niewidoma nie może przejść przez formularz zamówienia, kupi u konkurencji.
+
+**Źródło:** WHO, „Disability”, fact sheet: 1,3 miliarda osób, 16% populacji.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Kto z tego korzysta</Head>
+
+<Agenda>
+  <AgendaItem title="Osoby niewidome" note="Czytnik ekranu zamienia stronę na mowę" />
+  <AgendaItem title="Osoby słabowidzące" note="Powiększenie, wysoki kontrast, własne kolory" />
+  <AgendaItem title="Osoby niesłyszące" note="Napisy i transkrypcje do filmów" />
+  <AgendaItem title="Osoby z ograniczoną sprawnością rąk" note="Sama klawiatura, sterowanie głosem" />
+  <AgendaItem title="Osoby starsze" note="Większy tekst, wyraźne przyciski" />
+  <AgendaItem title="Każdy z nas czasem" note="Słońce na ekranie, ręka w gipsie, głośny tramwaj" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Kto konkretnie korzysta z dostępnych stron. Lista jest dłuższa, niż się wydaje.
+
+**Co widać, punkt po punkcie:** Osoby niewidome: czytnik ekranu zamienia stronę na mowę. Osoby słabowidzące: powiększają stronę, włączają wysoki kontrast albo własne kolory. Osoby niesłyszące: potrzebują napisów i transkrypcji, czyli zapisu tekstowego, do filmów. Osoby z ograniczoną sprawnością rąk: obsługują stronę samą klawiaturą albo głosem. Osoby starsze: potrzebują większego tekstu i wyraźnych przycisków. Każdy z nas czasem: słońce świeci na ekran, ręka jest w gipsie, w tramwaju jest głośno.
+
+**Najważniejszy jest ostatni punkt:** dostępność pomaga wszystkim. Napisy do filmów oglądają ludzie w komunikacji miejskiej. Dobry kontrast ratuje każdego, kto czyta na telefonie w słońcu. Obsługa klawiaturą przydaje się, gdy rozładuje się mysz.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo">Posłuchajcie strony</Head>
+
+1. Włączcie czytnik ekranu: na Macu **Cmd+F5**, w Windows **Win+Ctrl+Enter**.
+2. Otwórzcie stronę przykładową kawiarni i przejdźcie ją klawiszem **Tab**.
+3. Posłuchajcie, jak czytane są nagłówki, linki i obrazy.
+4. Otwórzcie stronę z obrazami bez opisów. Co słychać?
+5. Ten sam skrót wyłącza czytnik.
+
+<Notes>
+
+**O czym mówisz:** Pokaz, który sala zapamięta z całego wykładu. Posłuchamy, jak stronę „widzi” osoba niewidoma.
+
+**Co widać:** Pięć kroków. Włączenie czytnika: na Macu Cmd+F5, w Windows Win+Ctrl+Enter. Otwarcie strony przykładowej kawiarni i przejście po niej klawiszem Tab. Słuchanie, jak czytane są nagłówki, linki i obrazy. Otwarcie strony z obrazami bez opisów. Wyłączenie czytnika tym samym skrótem.
+
+**Pojęcia:** VoiceOver to czytnik ekranu wbudowany w komputery i telefony Apple. Narrator to czytnik wbudowany w Windows.
+
+**Pokaz, 5 minut:** podkręć głośniki. Na stronie kawiarni czytnik mówi na przykład: „nawigacja, link, Start”, „nagłówek poziomu 1, Kawa, na którą warto wstać”, „obraz, filiżanka kawy z sercem z mlecznej pianki”. Słychać dokładnie, do czego służą nav, h1 i alt.
+
+**Dla kontrastu:** znajdź wcześniej stronę z obrazami bez alt. Czytnik powie samo „obraz” albo przeczyta nazwę pliku, np. „IMG 2034 kopia jpg”.
+
+**Plan B, gdy czytnik nie działa w sali:** opowiedz to samo na przykładzie i pokaż zakładkę Accessibility w narzędziach deweloperskich.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Kontrast: najczęstszy błąd w internecie</Head>
+
+<CodeDemo id="kontrast" title="Kontrast tekstu">
+
+```html
+<p class="slabo">Ten tekst ledwo widać.</p>
+<p class="dobrze">Ten tekst czyta się wygodnie.</p>
+```
+
+```css
+.slabo { color: #b0b0b0; }
+.dobrze { color: #333333; }
+```
+
+</CodeDemo>
+
+<Explain>
+  <Term word="Współczynnik kontrastu">Liczba opisująca różnicę jasności tekstu i tła. Wytyczne WCAG wymagają co najmniej 4,5:1 dla zwykłego tekstu.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Najczęstszy błąd dostępności w internecie jest zarazem najprostszy do naprawienia: za słaby kontrast między tekstem a tłem.
+
+**Co widać:** Dwa akapity na białym tle. Pierwszy ma kolor #b0b0b0, czyli jasnoszary, i ledwo go widać. Drugi ma kolor #333333, czyli ciemnoszary, i czyta się go wygodnie.
+
+**Pojęcia:** Współczynnik kontrastu to liczba opisująca różnicę jasności między tekstem a tłem. Zapisuje się ją jako stosunek, od 1:1 (brak różnicy) do 21:1 (czarny na białym). WCAG to międzynarodowe wytyczne dostępności stron. Wymagają co najmniej 4,5:1 dla zwykłego tekstu.
+
+**Liczby:** jasnoszary tekst ze slajdu ma na białym tle kontrast około 2:1, czyli ponad dwa razy za mało. Ciemnoszary ma ponad 12:1.
+
+**Jak sprawdzić w pięć sekund:** w narzędziach deweloperskich kliknij kolorowy kwadracik przy właściwości color. Próbnik pokazuje współczynnik kontrastu i znak, czy spełnia wymagania.
+
+**Skąd ten błąd:** jasnoszary tekst jest modny, bo wygląda „lekko”. Na rzutniku i na telefonie w słońcu po prostu znika.
+
+**Sprawdź na sali:** zapytaj ostatni rząd, czy widzi górny akapit.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Strona bez myszy</Head>
+
+- Klawisz **Tab** przechodzi po linkach, przyciskach i polach formularza
+- Zaznaczony element ma widoczną ramkę (fokus)
+- Kolejność jest taka jak w kodzie HTML
+- **Enter** działa jak kliknięcie
+
+<Explain>
+  <Term word="Fokus">Wskazanie, który element przyjmie teraz naciśnięcia klawiszy. Przeglądarka rysuje wokół niego ramkę.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Wiele osób obsługuje strony bez myszy: samą klawiaturą. Dobrze napisana strona to umożliwia.
+
+**Co widać:** Cztery fakty. Klawisz Tab przechodzi po kolei po linkach, przyciskach i polach formularza. Zaznaczony element ma widoczną ramkę. Kolejność przechodzenia jest taka jak w kodzie HTML. Enter działa jak kliknięcie.
+
+**Pojęcia:** Fokus, po angielsku focus, to wskazanie, który element przyjmie teraz naciśnięcia klawiszy. Przeglądarka rysuje wokół niego ramkę.
+
+**Pokaz, 2 minuty:** odłóż mysz i przejdź stronę uczelni klawiszem Tab. Policz na głos, ile naciśnięć potrzeba, żeby dojść do treści.
+
+**Związek z semantyką:** linki i przyciski zrobione właściwymi znacznikami, czyli a i button, działają z klawiatury za darmo. Pudełko div, któremu programista doczepił reakcję na kliknięcie, nie działa z klawiatury wcale. To kolejny powód, żeby używać znaczników zgodnie z przeznaczeniem.
+
+**Najgorszy nawyk:** usuwanie ramki fokusu w CSS, bo „brzydko wygląda”. Dla osoby korzystającej z klawiatury to jak zgaszenie kursora myszy.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Jak jest naprawdę</Head>
+
+<Stat value="96" unit="%" source="Źródło: WebAIM Million 2026, badanie miliona stron głównych">
+  stron głównych ma błędy dostępności wykrywalne automatem. Najczęstsze: za słaby kontrast (84% stron) i obrazy bez opisu (53%).
+</Stat>
+
+<Notes>
+
+**O czym mówisz:** Jak wygląda dostępność w praktyce. Źle: prawie każda strona główna w internecie ma błędy, które wykrywa automat.
+
+**Co widać:** Liczba 96%. Tyle stron głównych ma błędy dostępności wykrywalne automatycznie. Najczęstsze: za słaby kontrast na 84% stron i obrazy bez opisu na 53%.
+
+**Dokładne wartości z raportu:** 95,9% stron z wykrytymi błędami. Niski kontrast na 83,9% stron. Brak tekstu alternatywnego na 53,1%.
+
+**Pojęcia:** WebAIM to amerykańska organizacja zajmująca się dostępnością stron. Co roku bada automatem milion najpopularniejszych stron głównych i publikuje raport „The WebAIM Million”.
+
+**Wniosek dla studentów jest optymistyczny:** sześć typów błędów odpowiada za 96% wszystkich wykrytych problemów i od lat są to te same typy. Wszystkie są proste: kontrast, alt, etykiety pól formularza, puste linki, puste przyciski i brak atrybutu lang. Kto pilnuje rzeczy z tego wykładu, robi stronę lepszą niż większość internetu.
+
+**Źródło:** WebAIM, The WebAIM Million 2026. Raport wychodzi co roku wiosną. Sprawdź, czy nie ma nowszego.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">To także obowiązek prawny</Head>
+
+<Agenda>
+  <AgendaItem title="Sektor publiczny" note="Od 2019 roku: strony urzędów, szkół i uczelni" />
+  <AgendaItem title="Firmy" note="Polski Akt o Dostępności, od 28 czerwca 2025" />
+  <AgendaItem title="Kogo dotyczy" note="Między innymi sklepy internetowe, bankowość, transport pasażerski" />
+  <AgendaItem title="Wyjątek" note="Usługi świadczone przez mikroprzedsiębiorców" />
+  <AgendaItem title="Standard" note="Wytyczne WCAG, poziom AA" />
 </Agenda>
 
 <Explain>
-  <Term word="Responsive Web Design (RWD)">Podejście opisane w 2010 roku: zamiast osobnej strony „mobilnej” jedna strona, która sama dopasowuje układ do ekranu.</Term>
+  <Term word="WCAG (Web Content Accessibility Guidelines)">Międzynarodowe wytyczne dostępności stron, publikowane przez W3C. Na nich opierają się przepisy.</Term>
 </Explain>
 
 <Notes>
 
-**O czym mówisz:** Strona responsywna, czyli dopasowująca się do ekranu, wymaga trzech składników.
+**O czym mówisz:** Dostępność to także prawo. W Polsce obowiązują dwie ustawy.
 
-**Co widać, punkt po punkcie:** Elastyczny układ: szerokości w procentach, flex: 1 i jednostka fr zamiast stałych pikseli. Elastyczne obrazy: max-width: 100%, czyli obraz nigdy nie jest szerszy niż ekran. Media queries: inne reguły dla wąskiego ekranu, inne dla szerokiego.
+**Co widać, punkt po punkcie:** Sektor publiczny: od 2019 roku dostępne muszą być strony urzędów, szkół i uczelni. Firmy: od 28 czerwca 2025 obowiązuje Polski Akt o Dostępności. Kogo dotyczy: między innymi sklepów internetowych, bankowości i transportu pasażerskiego. Wyjątek: usługi świadczone przez mikroprzedsiębiorców. Standard: wytyczne WCAG na poziomie AA.
 
-**Pojęcia:** Responsive Web Design, w skrócie RWD, to podejście opisane w 2010 roku: zamiast osobnej strony „mobilnej” jedna strona, która sama dopasowuje układ do ekranu. Media query to warunek w CSS, najczęściej dotyczący szerokości okna.
+**Pojęcia:** WCAG to Web Content Accessibility Guidelines, czyli wytyczne dostępności treści internetowych, publikowane przez organizację W3C. Mają trzy poziomy: A (minimum), AA (wymagany przez przepisy) i AAA (najwyższy). Mikroprzedsiębiorca to firma zatrudniająca mniej niż 10 osób, z obrotem do 2 milionów euro rocznie.
 
-**Jak było wcześniej:** przed 2010 rokiem firmy robiły dwie strony, zwykłą i „mobilną” pod osobnym adresem. Dwa razy więcej pracy i dwie wersje treści do utrzymania.
+**Dwie ustawy:** Pierwsza: ustawa z 4 kwietnia 2019 o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych. Druga: ustawa z 26 kwietnia 2024, nazywana Polskim Aktem o Dostępności. Wdraża unijny Europejski Akt o Dostępności.
 
-**Czwarty składnik:** bez niego trzy pierwsze nie działają na prawdziwym telefonie. To znacznik meta viewport w head, znany z ćwiczeń 6.
+**Konkret dla studentów marketingu i e-commerce:** sklep internetowy firmy większej niż mikroprzedsiębiorstwo musi być dostępny, a za brak dostępności grożą kary.
 
-**Liczba:** mniej więcej połowa ruchu w sieci pochodzi dziś z telefonów (StatCounter, lato 2026). Responsywność nie jest dodatkiem.
+**Przy pytaniach szczegółowych:** nie jesteś prawnikiem i sala też nie. Odeślij do serwisu gov.pl/web/dostepnosc-cyfrowa.
+
+**Źródła:** gov.pl (Polski Akt o Dostępności), broszura PARP o PAD.
 
 </Notes>
 
 ---
 
-<Head kicker="Układ">Media query i podejście „mobile first”</Head>
+<Head kicker="Pokaz na żywo">Lighthouse: audyt jednym kliknięciem</Head>
 
-```css
-.karty {
-  display: flex;
-  flex-direction: column;
-}
-
-@media (min-width: 700px) {
-  .karty { flex-direction: row; }
-}
-```
-
-<Explain>
-  <Term word="Mobile first">Zaczynamy od układu na telefon, a regułami min-width dokładamy kolumny dla większych ekranów.</Term>
-</Explain>
+1. Otwórzcie stronę w Chrome i naciśnijcie **F12**.
+2. Wybierzcie zakładkę **Lighthouse**.
+3. Zaznaczcie kategorię **Accessibility** i uruchomcie analizę.
+4. Wynik to liczba od 0 do 100 i lista problemów z miejscem w kodzie.
 
 <Notes>
 
-**O czym mówisz:** Jak wygląda media query w podejściu „najpierw telefon”.
+**O czym mówisz:** Przeglądarka Chrome ma wbudowane narzędzie, które jednym kliknięciem sprawdza stronę i wypisuje problemy z dostępnością.
 
-**Co widać, linijka po linijce:** Pierwsza reguła działa zawsze: karty są kontenerem flex i stoją w kolumnie. Niżej blok `@media (min-width: 700px)`: jego zawartość działa tylko wtedy, gdy okno ma co najmniej 700 pikseli szerokości. W środku jedna reguła zmienia kierunek na rząd.
+**Co widać:** Cztery kroki. Otwarcie strony w Chrome i F12. Zakładka Lighthouse. Zaznaczenie kategorii Accessibility, czyli dostępność, i uruchomienie analizy. Wynik: liczba od 0 do 100 oraz lista problemów ze wskazaniem miejsca w kodzie.
 
-**Jak to przeczytać:** karty stoją jedna pod drugą. Od 700 pikseli szerokości w górę stają obok siebie.
+**Pojęcia:** Lighthouse, dosłownie „latarnia morska”, to narzędzie Google do automatycznej oceny stron. Sprawdza też szybkość i podstawy SEO. Audyt to systematyczne sprawdzenie strony według listy kryteriów.
 
-**Pojęcia:** Mobile first, czyli „najpierw telefon”: zaczyna się od układu na telefon, a regułami z min-width dokłada kolumny dla większych ekranów. min-width znaczy „co najmniej taka szerokość”.
+**Pokaz, 3 minuty:** najpierw strona przykładowa kawiarni, która dostanie wysoki wynik. Potem dowolna duża strona komercyjna. Kliknij jeden problem z listy: Lighthouse pokazuje konkretny element i wyjaśnia, co poprawić.
 
-**Powiąż z ćwiczeniami 6:** tam studenci robili to w drugą stronę, z max-width, bo strona na komputer już istniała. Efekt jest ten sam.
+**Ważne zastrzeżenie:** automat wykrywa tylko część problemów. Nie oceni, czy opis obrazu ma sens ani czy kolejność treści jest logiczna. Wynik 100 nie oznacza, że strona jest dostępna. Wynik 60 na pewno oznacza, że ma problemy.
 
-**Zaleta:** mobile first zwykle daje krótszy arkusz, bo układ na telefon to jedna kolumna, czyli prawie nic do napisania.
-
-**Pytanie testowe:** do czego służy media query.
+**Zapowiedź:** Lighthouse wróci na ćwiczeniach 7 i 8 jako narzędzie do sprawdzania projektów.
 
 </Notes>
 
 ---
 
-<Section number="05" title="CSS w dużych projektach" note="Zmienne, tokeny, frameworki" />
+<Section number="05" title="Porządny kod" note="Przeglądarka wybacza, ale zgaduje" />
 
 <Notes>
 
-**O czym mówisz:** Piąta część, krótka. Jak pisze się CSS w dużych serwisach, gdzie arkusze mają tysiące linijek i pracuje nad nimi wiele osób.
+**O czym mówisz:** Piąta część, krótka. HTML jest językiem, który wybacza błędy. To wygodne, ale ma cenę: przeglądarka zgaduje, co autor miał na myśli, i nie zawsze zgaduje dobrze.
 
-**Co będzie w tej części:** zmienne CSS, pokaz na żywo na tych slajdach i frameworki, czyli gotowe zestawy stylów.
+**Co będzie w tej części:** przykład kodu bez zamknięć, który mimo to działa, cztery powody, żeby pisać porządnie, i cztery typowe błędy początkujących.
+
+**Powiązanie:** to praktyczna strona tematu z wykładu 1, czyli różnicy między HTML a XHTML.
 
 **Czas:** około 75. minuty. Ta część trwa 10 minut.
 
@@ -740,96 +895,80 @@ p { background: gold; }
 
 ---
 
-<Head kicker="CSS w dużych projektach">Zmienne: wartość zapisana raz</Head>
+<Head kicker="Porządny kod">Brakuje pięciu zamknięć, a strona działa</Head>
 
-<CodeDemo id="zmienne" title="Zmienne CSS">
+<CodeDemo id="wybacza" title="Przeglądarka domyka sama">
 
 ```html
 <h1>Kawiarnia BREW</h1>
-<a class="przycisk" href="menu.html">Menu</a>
-```
-
-```css
-:root { --akcent: teal; }
-h1 { color: var(--akcent); }
-.przycisk {
-  background: var(--akcent);
-  color: white;
-}
+<p>Pierwszy akapit
+<p>Drugi akapit
+<ul>
+  <li>Espresso
+  <li>Latte
+  <li>Flat white
+</ul>
 ```
 
 </CodeDemo>
 
 <Notes>
 
-**O czym mówisz:** Zmienna to wartość zapisana raz pod własną nazwą i używana w wielu miejscach.
+**O czym mówisz:** Kod, w którym brakuje pięciu znaczników zamykających, a strona wyświetla się poprawnie.
 
-**Co widać, linijka po linijce:** `:root { --akcent: teal; }` definiuje zmienną o nazwie --akcent i wartości teal, czyli kolor morski. `h1 { color: var(--akcent); }` używa jej jako koloru nagłówka. Reguła .przycisk używa tej samej zmiennej jako tła. W wyniku nagłówek i przycisk mają ten sam kolor.
+**Co widać:** Po lewej kod: nagłówek, dwa akapity bez zamknięcia i lista z trzema punktami bez zamknięcia. Po prawej wynik: wygląda tak, jakby wszystko było w porządku.
 
-**Pojęcia:** Zmienna CSS, oficjalnie custom property, to nazwa zaczynająca się od dwóch myślników. `:root` to selektor całego dokumentu: zmienne zapisane tam są dostępne wszędzie. `var(…)` to sposób użycia zmiennej, od angielskiego variable.
+**Dlaczego to działa:** standard HTML mówi przeglądarce, kiedy może domknąć element sama. Nowy akapit zamyka poprzedni akapit. Nowy punkt listy zamyka poprzedni punkt. Koniec listy zamyka ostatni punkt.
 
-**Pokaz:** otwórz przykład w piaskownicy i zmień teal na crimson. Nagłówek i przycisk zmieniają kolor razem, choć reguły są dwie.
+**Pokaz, 2 minuty:** otwórz przykład w piaskownicy i usuń zamknięcie nagłówka h1. Teraz cała reszta strony jest wielka i pogrubiona. Przeglądarka też „zgadła”, tylko inaczej, niż chcieliśmy: nagłówka nie wolno jej domknąć samodzielnie, więc uznała, że wszystko poniżej do niego należy.
 
-**W prawdziwym projekcie:** w :root jest cała paleta, rozmiary tekstu i odstępy. Zmiana identyfikacji wizualnej to edycja kilkunastu linijek.
-
-</Notes>
-
----
-
-<Head kicker="Pokaz na żywo">Te slajdy to też HTML i CSS</Head>
-
-1. Naciskam klawisz **T**: zmienia się skórka uczelni.
-2. Naciskam **D**: tryb ciemny.
-3. Zmieniło się kilkanaście zmiennych, a z nimi każdy slajd.
-4. **Zbadaj** na dowolnym nagłówku pokazuje zmienną `--uni-brand`.
-
-<Explain>
-  <Term word="Tokeny projektowe">Nazwane decyzje projektowe: kolory, rozmiary, odstępy. Zapisane jako zmienne, wspólne dla projektantów i programistów.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Dowód na żywo, że zmienne działają. Te slajdy to też strona napisana w HTML i CSS, a ich kolory są zapisane w zmiennych.
-
-**Co widać:** Cztery kroki pokazu. Klawisz T zmienia skórkę uczelni. Klawisz D włącza tryb ciemny. Zmienia się kilkanaście zmiennych, a z nimi każdy slajd. „Zbadaj” na nagłówku pokazuje zmienną --uni-brand.
-
-**Pojęcia:** Tokeny projektowe, po angielsku design tokens, to nazwane decyzje projektowe: kolory, rozmiary, odstępy. Zapisuje się je jako zmienne, wspólne dla projektantów i programistów. Skórka to zestaw wartości tych zmiennych dla jednej marki.
-
-**Pokaz, 3 minuty:** naciśnij T dwa razy, żeby pokazać trzy uczelnie. Potem D. Każdy slajd, wykresy i tabele zmieniają kolory. Potem „Zbadaj” na nagłówku slajdu: w zakładce Styles widać `color: var(--uni-brand)`, a wyżej definicję zmiennej dla wybranej uczelni.
-
-**Wniosek:** to praktyczna odpowiedź na pytanie „po co zmienne”. Jedna prezentacja, trzy identyfikacje wizualne, dwa tryby, zero przepisywania.
-
-**Po pokazie:** wróć do swojej skórki klawiszem T i wyłącz tryb ciemny klawiszem D.
+**Powiąż z wykładem 1:** to jest różnica między HTML a XHTML w praktyce. XHTML odrzuciłby ten kod w całości.
 
 </Notes>
 
 ---
 
-<Head kicker="CSS w dużych projektach">Frameworki: gotowe klocki</Head>
+<Head kicker="Porządny kod">Dlaczego i tak zamykamy wszystko</Head>
 
-<Tools>
-  <Tool name="Bootstrap" by="Gotowe komponenty" tag="od 2011" url="getbootstrap.com">
-    Przyciski, karty, menu i siatka gotowe do użycia. Szybki start, strony podobne do siebie.
-  </Tool>
-  <Tool name="Tailwind CSS" by="Klasy narzędziowe" tag="popularny dziś" url="tailwindcss.com">
-    Setki małych klas w rodzaju „odstęp 4” i „tekst niebieski”. Wygląd składa się w HTML.
-  </Tool>
-  <Tool name="Czysty CSS" by="To, czego się uczycie" tag="fundament">
-    Każdy framework jest zbudowany z tego samego CSS. Bez podstaw nie da się go poprawić ani zrozumieć.
-  </Tool>
-</Tools>
+<Agenda>
+  <AgendaItem title="Przewidywalność" note="Nie trzeba pamiętać, co przeglądarka domknie, a czego nie" />
+  <AgendaItem title="Czytelność" note="Kod czyta człowiek: Wy za miesiąc albo ktoś z zespołu" />
+  <AgendaItem title="Narzędzia" note="Walidator, edytor i AI lepiej pracują na porządnym kodzie" />
+  <AgendaItem title="Diagnoza" note="Błąd w czystym kodzie znajduje się w minutę" />
+</Agenda>
 
 <Notes>
 
-**O czym mówisz:** W praktyce CSS rzadko pisze się od zera. Często używa się frameworka.
+**O czym mówisz:** Skoro przeglądarka i tak domyka znaczniki, po co się męczyć? Cztery powody.
 
-**Co widać:** Trzy karty. Bootstrap, od 2011 roku: gotowe przyciski, karty, menu i siatka. Szybki start, ale strony są podobne do siebie. Tailwind CSS: setki małych klas, z których każda robi jedną rzecz, np. „odstęp 4” albo „tekst niebieski”. Wygląd składa się z nich w HTML. Czysty CSS: to, czego uczą się studenci, i fundament obu powyższych.
+**Co widać, punkt po punkcie:** Przewidywalność: nie trzeba pamiętać, co przeglądarka domknie sama, a czego nie. Czytelność: kod czyta człowiek, czyli Wy za miesiąc albo ktoś z zespołu. Narzędzia: walidator, edytor i AI lepiej pracują na porządnym kodzie. Diagnoza: błąd w czystym kodzie znajduje się w minutę, w niechlujnym w godzinę.
 
-**Pojęcia:** Framework CSS to cudzy, gotowy arkusz stylów razem z umową, jak go używać. Komponent to gotowy element, np. przycisk albo karta. Klasa narzędziowa, po angielsku utility class, to klasa, która ustawia jedną właściwość.
+**Zasady, które zostały po XHTML jako dobry nawyk:** Każdy element zamknięty. Nazwy znaczników małymi literami. Wartości atrybutów w cudzysłowie. Poprawne zagnieżdżenie, czyli zamykanie w odwrotnej kolejności niż otwieranie.
 
-**Gdzie studenci to zobaczą:** w ogłoszeniach o pracę i w kodzie generowanym przez AI. Kod z AI bardzo często używa Tailwinda: stąd długie ciągi klas w znacznikach.
+**Powiąż z projektem:** walidator W3C z ćwiczeń 2 sprawdza dokładnie te zasady. W projekcie zaliczeniowym warunkiem jest zero błędów.
 
-**Dlaczego uczymy się czystego CSS:** kto rozumie box model, kaskadę i flexbox, nauczy się dowolnego frameworka w kilka dni. W drugą stronę to nie działa.
+</Notes>
+
+---
+
+<Head kicker="Porządny kod">Cztery błędy początkujących</Head>
+
+<Agenda>
+  <AgendaItem title="div na wszystko" note="Menu, nagłówek i stopka jako anonimowe pudełka" />
+  <AgendaItem title="br do odstępów" note="Odstępy robi CSS: margin i padding" />
+  <AgendaItem title="Nagłówek dla wielkości liter" note="h3 tylko dlatego, że ma pasujący rozmiar" />
+  <AgendaItem title="Tekst w obrazku" note="Hasło wklejone jako grafika: nie przeczyta go nikt poza widzącym człowiekiem" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Cztery błędy, które popełnia prawie każdy początkujący. Mają wspólną przyczynę.
+
+**Co widać, punkt po punkcie:** div na wszystko: menu, nagłówek i stopka zrobione jako anonimowe pudełka, bez znaczników z nazwą. br do odstępów: kilka znaczników nowej linii pod rząd zamiast odstępu ustawionego w CSS właściwościami margin i padding. Nagłówek dla wielkości liter: h3 wybrany tylko dlatego, że ma pasujący rozmiar. Tekst w obrazku: hasło wklejone jako grafika, którego nie przeczyta nikt poza widzącym człowiekiem.
+
+**Wspólny mianownik:** w każdym z tych przypadków znacznik został wybrany ze względu na wygląd, a nie znaczenie. Strona dla człowieka wygląda dobrze, a dla dwóch pozostałych odbiorców jest pusta albo myląca.
+
+**Uwaga dla marketerów:** czwarty błąd jest w marketingu bardzo częsty. Baner z promocją, w którym cała treść jest grafiką. Wyszukiwarka i czytnik ekranu nie widzą ani słowa. Minimum to atrybut alt z treścią banera.
 
 </Notes>
 
@@ -838,19 +977,19 @@ h1 { color: var(--akcent); }
 <Head kicker="Pytania kontrolne">Sprawdźcie się przed testem</Head>
 
 <Agenda>
-  <AgendaItem title="Co wygrywa: klasa czy znacznik? id czy klasa?" />
-  <AgendaItem title="Co rozstrzyga, gdy selektory są równie dokładne?" />
-  <AgendaItem title="Wymień cztery warstwy box modelu" />
-  <AgendaItem title="Czym różni się padding od margin?" />
-  <AgendaItem title="Czym różni się flexbox od gridu?" />
-  <AgendaItem title="Do czego służy media query?" />
+  <AgendaItem title="Co to jest DOM?" />
+  <AgendaItem title="Co robi znacznik title i gdzie go widać?" />
+  <AgendaItem title="Czym różni się header od head?" />
+  <AgendaItem title="Dlaczego na stronie jest jeden h1?" />
+  <AgendaItem title="Do czego służy atrybut alt?" />
+  <AgendaItem title="Podaj trzy rzeczy, które poprawiają dostępność strony" />
 </Agenda>
 
 <Notes>
 
 **O czym mówisz:** Sześć pytań kontrolnych. Z nich powstanie część testu.
 
-**Odpowiedzi:** Pierwsze: klasa wygrywa ze znacznikiem, id wygrywa z klasą. Drugie: kolejność, czyli wygrywa reguła zapisana niżej. Trzecie: treść, padding, border, margin. Czwarte: padding to odstęp wewnątrz pudełka, między treścią a ramką. Margin to odstęp na zewnątrz, od sąsiadów. Piąte: flexbox układa elementy w jednym wymiarze, czyli w rzędzie albo kolumnie. Grid układa w dwóch, czyli w wierszach i kolumnach. Szóste: do stosowania reguł tylko wtedy, gdy spełniony jest warunek, najczęściej dotyczący szerokości ekranu. Tak robi się strony responsywne.
+**Odpowiedzi:** Pierwsze: DOM to drzewo elementów zbudowane przez przeglądarkę z kodu HTML. Drugie: title nadaje tytuł dokumentowi. Widać go na karcie przeglądarki, w zakładkach i w wynikach wyszukiwania. Trzecie: head to niewidoczna część dokumentu z informacjami o stronie. header to widoczny nagłówek strony, leżący w body. Czwarte: bo h1 to tytuł całej strony, a nagłówki tworzą jej spis treści. Piąte: alt opisuje obraz dla czytnika ekranu, dla wyszukiwarki i na wypadek, gdy obraz się nie wczyta. Szóste, do wyboru: opisy obrazów, wystarczający kontrast, poprawna hierarchia nagłówków, etykiety pól formularza, sensowny tekst linków, atrybut lang, obsługa klawiaturą.
 
 **Czas:** około 85. minuty.
 
@@ -861,21 +1000,21 @@ h1 { color: var(--akcent); }
 <Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
 
 <Agenda>
-  <AgendaItem title="Rozdzielenie" note="HTML to treść, CSS to wygląd" />
-  <AgendaItem title="Kaskada" note="Pochodzenie, specyficzność, kolejność" />
-  <AgendaItem title="Dziedziczenie" note="Właściwości tekstu przechodzą na potomków" />
-  <AgendaItem title="Box model i jednostki" note="Cztery warstwy, px, %, rem" />
-  <AgendaItem title="Układ" note="Flexbox, grid i media queries" />
-  <AgendaItem title="Zmienne" note="Jedna wartość, wiele miejsc użycia" />
+  <AgendaItem title="Drzewo" note="Kod staje się drzewem elementów: rodzice, dzieci, rodzeństwo" />
+  <AgendaItem title="head" note="Tytuł, opis, kodowanie, podgląd linku" />
+  <AgendaItem title="Semantyka" note="Znacznik według znaczenia, nie wyglądu" />
+  <AgendaItem title="Nagłówki i linki" note="Spis treści strony i tekst, który mówi, dokąd prowadzi" />
+  <AgendaItem title="Dostępność" note="Kontrast, alt, klawiatura, czytnik ekranu, prawo" />
+  <AgendaItem title="Porządek" note="Przeglądarka wybacza, ale lepiej nie dawać jej zgadywać" />
 </Agenda>
 
 <Notes>
 
 **O czym mówisz:** Podsumowanie w sześciu hasłach.
 
-**Co powtarzasz:** Rozdzielenie: HTML to treść, CSS to wygląd. Kaskada: trzy pytania po kolei, czyli pochodzenie reguły, specyficzność selektora, kolejność w pliku. Dziedziczenie: właściwości tekstu przechodzą z rodzica na potomków. Box model i jednostki: cztery warstwy pudełka oraz piksele, procenty i rem. Układ: flexbox, grid i media queries. Zmienne: jedna wartość, wiele miejsc użycia.
+**Co powtarzasz:** Drzewo: kod staje się drzewem elementów, w którym są rodzice, dzieci i rodzeństwo. head: tytuł, opis, kodowanie znaków i podgląd linku. Semantyka: znacznik wybieramy według znaczenia, a nie wyglądu. Nagłówki i linki: nagłówki to spis treści strony, a tekst linku mówi, dokąd prowadzi. Dostępność: kontrast, alt, klawiatura, czytnik ekranu i przepisy. Porządek: przeglądarka wybacza, ale lepiej nie dawać jej zgadywać.
 
-**Jedno zdanie do zapamiętania:** gdy styl nie działa, nie dopisuj kolejnej reguły. Otwórz „Zbadaj” i sprawdź, która reguła wygrywa i dlaczego.
+**Jedno zdanie do zapamiętania:** wybierajcie znacznik, pytając „czym to jest”, a nie „jak ma wyglądać”.
 
 </Notes>
 
@@ -883,15 +1022,13 @@ h1 { color: var(--akcent); }
 
 <Ask
   kicker="Następny wykład"
-  title="Kto dziś naprawdę pisze strony"
-  lead="Systemy zarządzania treścią, frameworki i agenci AI. Potem powtórka i test."
+  title="CSS: kto wygrywa, gdy dwie reguły się kłócą"
+  lead="Kaskada, pudełka i układ. I dlaczego ta sama strona wygląda inaczej na telefonie."
 />
 
 <Notes>
 
-**O czym mówisz:** Zapowiedź ostatniego wykładu. Kto dziś naprawdę „pisze” strony: systemy zarządzania treścią takie jak WordPress, frameworki i agenci AI. Potem powtórka z trzech wykładów i test.
-
-**Przypomnij:** termin i formę testu. Pytania kontrolne z trzech wykładów to pula, z której test powstanie.
+**O czym mówisz:** Zapowiedź wykładu 3, o CSS. Trzy tematy. Kaskada: zasady, według których przeglądarka wybiera zwycięzcę, gdy dwie reguły ustawiają to samo. Pudełka: model, według którego liczone są rozmiary i odstępy. Układ: jak ustawiać elementy obok siebie i dlaczego ta sama strona wygląda inaczej na telefonie.
 
 **Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
 
@@ -903,31 +1040,29 @@ h1 { color: var(--akcent); }
 
 <Notes>
 
-**O czym mówisz:** Część dodatkowa, razem około 15 minut. Pokaz czytania cudzego CSS na prawdziwej stronie i jedna dodatkowa runda quizu.
+**O czym mówisz:** Część dodatkowa, razem około 15 minut. Pokaz audytu prawdziwej strony i jedno pytanie quizowe o opisy obrazów.
 
 </Notes>
 
 ---
 
-<Head kicker="Zapas · pokaz">Czytamy cudzy CSS</Head>
+<Head kicker="Zapas · pokaz">Audyt prawdziwej strony</Head>
 
-1. Otwórzcie dowolną dużą stronę i kliknijcie **Zbadaj** na przycisku.
-2. Ile reguł go dotyczy? Ile deklaracji jest przekreślonych?
-3. Znajdźcie regułę, która ustawia kolor tła.
-4. Wyłączcie ją polem wyboru. Co zostało pod spodem?
-5. Zakładka **Computed**: ostateczne wartości po rozstrzygnięciu kaskady.
+1. Sala wybiera znaną stronę: sklep, portal, urząd.
+2. Lighthouse, kategoria Accessibility: jaki wynik?
+3. Przejdźcie stronę klawiszem Tab. Widać, gdzie jesteście?
+4. **Zbadaj** na trzech obrazach: mają `alt`? Co w nim jest?
+5. Ile jest nagłówków `h1`?
 
 <Notes>
 
-**O czym mówisz:** Pokaz: zaglądamy do CSS dużej, prawdziwej strony i oglądamy kaskadę w praktyce.
+**O czym mówisz:** Pokaz: sprawdzamy dostępność prawdziwej, znanej strony. Prowadź go pytaniami do sali.
 
-**Co robisz, krok po kroku:** Otwórz dowolną dużą stronę i kliknij „Zbadaj” na przycisku. W zakładce Styles policz razem z salą, ile reguł dotyczy tego jednego elementu i ile deklaracji jest przekreślonych. Znajdź regułę, która ustawia kolor tła. Wyłącz ją polem wyboru po lewej stronie deklaracji i zobacz, co było „pod spodem”, czyli która reguła z nią przegrywała. Na koniec otwórz zakładkę Computed.
+**Co robisz, krok po kroku:** Sala wybiera znaną stronę: sklep, portal albo urząd. Uruchamiasz Lighthouse z kategorią Accessibility i odczytujesz wynik. Przechodzisz stronę klawiszem Tab i pytasz, czy widać, gdzie jest fokus. Klikasz „Zbadaj” na trzech obrazach i sprawdzasz, czy mają alt i co w nim jest. Liczysz nagłówki h1: w zakładce Elements naciśnij Ctrl+F i wpisz `<h1`.
 
-**Pojęcia:** Deklaracja przekreślona to taka, która przegrała w kaskadzie. Computed to zakładka z ostatecznymi wartościami: jedna wartość każdej właściwości po rozstrzygnięciu wszystkich konfliktów. Kliknięcie strzałki przy wartości pokazuje, która reguła ją ustawiła.
+**Cel:** zobaczyć, że błędy z wykładu występują na dużych, drogich stronach.
 
-**Czego się spodziewać:** na dużej stronie przycisk miewa kilkanaście reguł, a połowa deklaracji jest przekreślona.
-
-**Wniosek:** zakładka Computed to najszybsza droga do odpowiedzi na pytanie „skąd się wziął ten kolor”.
+**Ton:** rzeczowy. Nie chodzi o wyśmianie czyjejś strony, tylko o listę rzeczy do poprawienia. Tak wygląda zlecenie „audyt dostępności”, za które firmy płacą.
 
 **Czas:** 10 minut.
 
@@ -935,24 +1070,24 @@ h1 { color: var(--akcent); }
 
 ---
 
-<Head kicker="Zapas · quiz">Runda dodatkowa</Head>
+<Head kicker="Zapas · quiz">Który opis obrazu jest najlepszy</Head>
 
 <Quiz
-  question="Karta ma regułę z `color: teal`. Link w środku karty pozostał niebieski. Dlaczego?"
-  answers="Dziedziczenie nie działa na linki|Przeglądarka ma własną regułę dla linków, a każda reguła wygrywa z dziedziczeniem|To błąd przeglądarki|Trzeba użyć `!important`"
-  correct="2"
-  why="Wartość odziedziczona jest słabsza niż jakakolwiek reguła wprost dla elementu, nawet ta z wbudowanego arkusza przeglądarki. Wystarczy reguła `.karta a`."
+  question="Zdjęcie w sklepie pokazuje czerwony kubek z białym napisem BREW. Który `alt` wybrać?"
+  answers="`zdjęcie`|`IMG_2034.jpg`|`Czerwony kubek z białym napisem BREW`|`kubek kubki kubek ceramiczny tani kubek sklep`"
+  correct="3"
+  why="Dobry opis mówi, co widać, jednym zdaniem. Lista słów kluczowych to spam: szkodzi i ludziom, i pozycji w wyszukiwarce."
 />
 
 <Notes>
 
-**O czym mówisz:** Runda dodatkowa quizu. Łączy dwa tematy wykładu: dziedziczenie i kaskadę. Poprawna odpowiedź to druga.
+**O czym mówisz:** Pytanie quizowe o opis obrazu. Poprawna odpowiedź to trzecia: „Czerwony kubek z białym napisem BREW”.
 
-**Wyjaśnienie:** wartość odziedziczona jest słabsza niż jakakolwiek reguła napisana wprost dla elementu, nawet ta z wbudowanego arkusza przeglądarki. Przeglądarka ma własną regułę dla linków, która ustawia im niebieski kolor. Ta reguła wygrywa z kolorem odziedziczonym po karcie.
+**Wyjaśnienie:** dobry opis mówi, co widać, jednym zdaniem.
 
-**Dlaczego pozostałe są złe:** dziedziczenie działa na linki tak samo jak na inne elementy, tylko przegrywa. To nie błąd przeglądarki. !important zadziałałby, ale jest niepotrzebny.
+**Dlaczego pozostałe są złe:** „zdjęcie” nic nie mówi, bo czytnik ekranu i tak zapowiada, że to obraz. Nazwa pliku „IMG_2034.jpg” jest bezużyteczna. Lista słów kluczowych to spam.
 
-Rozwiązanie bez !important: reguła z selektorem `.karta a` i własnym kolorem. Albo `color: inherit` dla linku, czyli polecenie „weź kolor po rodzicu”.
+**Pojęcia:** Upychanie słów kluczowych, po angielsku keyword stuffing, to stara praktyka wpisywania w opis wielu wyszukiwanych słów zamiast normalnego zdania. Wyszukiwarki ją rozpoznają i traktują jako próbę manipulacji. Szkodzi i ludziom, i pozycji strony.
 
 **Czas:** 3 minuty.
 

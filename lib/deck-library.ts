@@ -19,6 +19,13 @@ export function filterDecks<T extends DeckListItem>(decks: T[], query: string): 
   });
 }
 
+/** Najpierw prezentacje z `order` (rosnąco), potem reszta po tytule. numeric: „Prezentacja 10” po „Prezentacja 2”. */
+export function compareDecks(a: Pick<DeckListItem, "title" | "order">, b: Pick<DeckListItem, "title" | "order">): number {
+  const byOrder = (a.order ?? Number.POSITIVE_INFINITY) - (b.order ?? Number.POSITIVE_INFINITY);
+  if (byOrder !== 0 && !Number.isNaN(byOrder)) return byOrder;
+  return a.title.localeCompare(b.title, "pl", { numeric: true });
+}
+
 export type DeckGroup<T> = { folder: string | null; decks: T[] };
 
 /** Foldery alfabetycznie, prezentacje bez folderu na końcu. Kolejność prezentacji w folderze zostaje. */
