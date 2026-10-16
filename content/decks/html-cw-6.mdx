@@ -3,28 +3,30 @@ title: "HTML i CSS · Ćw. 6 · Układ i telefon"
 footer: "Podstawy HTML i CSS · ćwiczenia 6"
 course: Podstawy HTML i CSS
 folder: Podstawy HTML i CSS
-description: "Ćwiczenia 6 — flexbox (kontener, osie, justify-content, align-items, gap), nawigacja i rząd kart, viewport, elastyczne obrazy, media queries."
 order: 8
+description: "Ćwiczenia 6 — flexbox (kontener, osie, justify-content, align-items, gap), nawigacja i rząd kart, viewport, elastyczne obrazy, media queries, tryb urządzenia w przeglądarce."
 ---
 
 <TitleSlide
   title="Podstawy HTML i CSS"
   badge="Ćwiczenia 6"
-  subtitle="Układ strony na flexboksie"
+  subtitle="Układ i telefon: flexbox i media queries"
   meta="Arkadiusz Morawski"
 />
 
 <Notes>
 
-**O czym mówisz:** Piąte ćwiczenia. Dotąd wszystko na stronach studentów stało jedno pod drugim. Dziś strona dostaje układ: menu w jednym rzędzie, karty obok siebie, hasło na środku ekranu. Służy do tego flexbox.
+**O czym mówisz:** Szóste ćwiczenia, druga część trzeciego zjazdu. Na ćwiczeniach 5 pudełka stały jedno pod drugim. Dziś dwie rzeczy, które robią z dokumentu stronę: ustawianie pudełek obok siebie flexboksem i dopasowanie strony do ekranu telefonu.
 
-**Pojęcia:** Układ, po angielsku layout, to rozmieszczenie elementów na stronie: co stoi obok czego, co pod czym. Flexbox, pełna nazwa Flexible Box Layout, czyli układ elastycznych pudełek, to sposób rozmieszczania elementów w CSS w jednym rzędzie albo w jednej kolumnie. Grid to drugi sposób, oparty na siatce wierszy i kolumn.
+**Pojęcia:** Flexbox, pełna nazwa Flexible Box Layout, czyli układ elastycznych pudełek, to sposób rozmieszczania elementów w CSS w jednym rzędzie albo w jednej kolumnie. Media query to warunek w CSS: reguły w jego środku działają tylko przy określonej szerokości ekranu. Strona responsywna to taka, która sama dopasowuje układ do ekranu.
 
-**Czas:** 90 minut. Start 5 · flexbox od zera 30 · trzy wzorce 40 · grid w pigułce 10 · zamknięcie 5. Zadania z zegarem zajmują 50 minut. „Zapas”: trzy zadania, razem 40 minut.
+**Czas:** 90 minut. Start 5 · flexbox od zera 23 · dwa wzorce 24 · strona na telefonie 33 · zamknięcie 5. Zadania z zegarem zajmują 45 minut. „Zapas”: sekcja hero, grid i trzy zadania, razem około 50 minut.
 
-**Przed zajęciami sprawdź:** czy w pracowni otwiera się flexboxfroggy.com. Gra ma polską wersję językową, a wybór języka jest na dole strony.
+**Przed zajęciami sprawdź:** czy w pracowni otwiera się flexboxfroggy.com. Gra ma polską wersję językową, wybór języka jest na dole strony. Liczba na slajdzie o ruchu z telefonów pochodzi ze StatCounter (lato 2026): sprawdź aktualną wartość na gs.statcounter.com.
 
-**Rozwiązania zadań:** rozwiazania/html-css/cw-5.md.
+**AI na tych zajęciach:** agent mógł już zrobić w projektach układ i wersję na telefon. Dziś studenci rozumieją, jak to działa, i wpisują poprawki sami. Przy oddaniu padną pytania „który element jest kontenerem flex” i „gdzie jest media query”.
+
+**Skąd materiał:** flexbox z dawnych ćwiczeń 5, część o telefonie z dawnych ćwiczeń 6. Formularz był już na ćwiczeniach 4.
 
 </Notes>
 
@@ -34,21 +36,23 @@ order: 8
 
 <Agenda>
   <AgendaItem title="Flexbox od zera" note="Kontener, elementy i dwie osie" />
-  <AgendaItem title="Trzy wzorce" note="Nawigacja, rząd kart, sekcja powitalna" />
-  <AgendaItem title="Grid w pigułce" note="Gdy potrzeba wierszy i kolumn naraz" />
+  <AgendaItem title="Dwa wzorce" note="Nawigacja i rząd kart" />
+  <AgendaItem title="Strona na telefonie" note="Viewport, elastyczne obrazy, media queries" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Trzy części. Cel na dziś: układ strony głównej projektu. Po tych zajęciach strona wygląda jak strona, a nie jak dokument.
+**O czym mówisz:** Trzy części. Cel na dziś: strona projektu ma menu w jednym rzędzie, karty obok siebie, a na telefonie wszystko układa się w jedną kolumnę.
 
-**Co znaczą punkty:** Flexbox od zera: kontener to pudełko, które rozmieszcza swoją zawartość. Elementy to to, co w nim leży. Dwie osie to dwa kierunki, w których można elementy ustawiać i wyrównywać: wzdłuż rzędu i w poprzek. Trzy wzorce: trzy gotowe układy, z których składa się większość stron. Nawigacja, czyli pasek z nazwą strony i menu. Rząd kart. Sekcja powitalna, czyli duży blok na górze strony z hasłem. Grid w pigułce: krótka informacja o drugim sposobie układania, gdy potrzeba jednocześnie wierszy i kolumn.
+**Co znaczą punkty:** Flexbox od zera: kontener to pudełko, które rozmieszcza swoją zawartość, elementy to to, co w nim leży. Dwie osie to dwa kierunki: wzdłuż rzędu i w poprzek. Dwa wzorce: pasek z nazwą strony i menu oraz rząd kart o równej szerokości. Strona na telefonie: trzy kroki, czyli jedna linijka w head (viewport), obrazy, które nie wystają poza ekran, i reguły zależne od szerokości ekranu.
+
+**Pojęcia:** Viewport to obszar okna, w którym przeglądarka rysuje stronę.
 
 </Notes>
 
 ---
 
-<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie o pudełkach</Head>
+<Head kicker="Rozgrzewka · 1 z 2">Co pamiętacie o pudełkach</Head>
 
 <Quiz
   question="Która właściwość robi odstęp między treścią a ramką pudełka?"
@@ -69,28 +73,7 @@ order: 8
 
 ---
 
-<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie o pudełkach</Head>
-
-<Quiz
-  question="Pudełko ma `width: 200px`, `padding: 20px` i `box-sizing: border-box`. Jaką ma szerokość?"
-  answers="160px|200px|220px|240px"
-  correct="2"
-  why="Przy `border-box` szerokość oznacza całe pudełko. Padding mieści się w środku, a na treść zostaje 160px."
-/>
-
-<Notes>
-
-**O czym mówisz:** Drugie pytanie. Poprawna odpowiedź to druga: 200px.
-
-**Wyjaśnienie:** przy `box-sizing: border-box` szerokość oznacza całe pudełko. Padding mieści się w środku, a na treść zostaje 160 pikseli, czyli 200 minus 20 z lewej i 20 z prawej.
-
-**Dla porównania:** bez border-box odpowiedź brzmiałaby 240, bo padding byłby doliczony do szerokości. Dlatego reguła z gwiazdką i border-box stoi na górze każdego arkusza.
-
-</Notes>
-
----
-
-<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie o pudełkach</Head>
+<Head kicker="Rozgrzewka · 2 z 2">Co pamiętacie o pudełkach</Head>
 
 <Quiz
   question="Co wyśrodkuje w poziomie pudełko o ustalonej szerokości?"
@@ -103,7 +86,7 @@ order: 8
 
 **O czym mówisz:** Trzecie pytanie. Poprawna odpowiedź to trzecia: `margin: 0 auto`.
 
-**Wyjaśnienie:** wartość auto po bokach dzieli wolne miejsce po równo na lewo i prawo, czyli wyśrodkowuje pudełko. Tak działa kontener strony z ćwiczeń 4.
+**Wyjaśnienie:** wartość auto po bokach dzieli wolne miejsce po równo na lewo i prawo, czyli wyśrodkowuje pudełko. Tak działa kontener strony z ćwiczeń 5.
 
 **Dlaczego pozostałe są złe:** te trzy zapisy po prostu nie istnieją w CSS. text-align przyjmuje wartość center, nie middle, i środkuje tekst w pudełku, a nie samo pudełko. padding nie przyjmuje wartości auto. Właściwości o nazwie align nie ma.
 
@@ -121,7 +104,7 @@ order: 8
 
 **Co będzie w tej części:** problem (wszystko stoi w kolumnie), rozwiązanie w jednej linijce, podział ról między rodzicem a dziećmi, przełączniki do klikania i gra Flexbox Froggy.
 
-**Czas:** około 5. minuty. Ta część trwa 30 minut, w tym 15 minut gry.
+**Czas:** około 5. minuty. Ta część trwa 23 minuty, w tym 10 minut gry.
 
 </Notes>
 
@@ -234,7 +217,7 @@ order: 8
 
 **Pojęcia:** Kontener flex to element z display: flex. Oś główna to kierunek, w którym ustawiają się elementy: domyślnie poziomo, od lewej do prawej. Bezpośrednie dziecko to element leżący o jeden poziom niżej, a nie głębiej.
 
-**Powiąż z wykładem 2:** „rodzic” i „dziecko” to słowa z drzewa dokumentu. Flexbox działa o jeden poziom w dół. To, co jest w środku dzieci, zostaje po staremu.
+**Skąd te słowa:** „rodzic” i „dziecko” to słowa z drzewa dokumentu, o którym będzie wykład 3. Flexbox działa o jeden poziom w dół. To, co jest w środku dzieci, zostaje po staremu.
 
 **Skutek praktyczny:** układy buduje się piętrowo. Nagłówek strony jest kontenerem flex dla dwojga dzieci: logo i menu. Menu jest osobnym kontenerem flex dla swoich linków. Zobaczymy to za chwilę w pierwszym wzorcu.
 
@@ -286,13 +269,13 @@ order: 8
 
 ---
 
-<Exercise title="Flexbox Froggy" time="15 min" result="Trzynaście poziomów gry: żaby na właściwych liściach.">
+<Exercise title="Flexbox Froggy" time="10 min" result="Dziewięć poziomów gry: żaby na właściwych liściach.">
 
 1. Otwórzcie [flexboxfroggy.com](https://flexboxfroggy.com). Język zmienia się na dole strony.
 2. Wpisujecie jedną właściwość, która przeniesie żabę na liść w jej kolorze.
-3. Przejdźcie poziomy od 1 do 13.
+3. Przejdźcie poziomy od 1 do 9.
 4. Poziomy 1–4 to `justify-content`, 5–7 to `align-items`, 8–13 to `flex-direction`.
-5. **Dla szybszych:** poziomy 14–24.
+5. **Dla szybszych:** poziomy 10–24.
 
 </Exercise>
 
@@ -300,7 +283,7 @@ order: 8
 
 **O czym mówisz:** Gra, w której ćwiczy się flexbox. Na stawie siedzą żaby i leżą liście. Trzeba wpisać właściwość CSS, która przeniesie każdą żabę na liść w jej kolorze.
 
-**Co robią studenci:** Otwierają flexboxfroggy.com i na dole strony wybierają język polski. Wpisują jedną albo dwie właściwości w polu po lewej i zatwierdzają. Przechodzą poziomy od 1 do 13.
+**Co robią studenci:** Otwierają flexboxfroggy.com i na dole strony wybierają język polski. Wpisują jedną albo dwie właściwości w polu po lewej i zatwierdzają. Przechodzą poziomy od 1 do 9. Kto zdąży, idzie dalej.
 
 **Podział poziomów:** 1 do 4 to justify-content. 5 do 7 to align-items. 8 do 13 to flex-direction.
 
@@ -314,21 +297,21 @@ order: 8
 
 **Plan B, gdy gra nie działa:** klikanie przełączników na dwóch poprzednich slajdach i odwzorowanie trzech ustawień, które narysujesz na tablicy.
 
-**Czas:** 15 minut.
+**Czas:** 10 minut.
 
 </Notes>
 
 ---
 
-<Section number="02" title="Trzy wzorce" note="Z tych trzech klocków składa się większość stron" />
+<Section number="02" title="Dwa wzorce" note="Menu i rząd kart: na nich stoi większość stron" />
 
 <Notes>
 
 **O czym mówisz:** Druga część i główna praca dnia. Trzy wzorce, czyli trzy gotowe układy, z których składa się większość stron. Każdy to krótki pokaz, a potem zadanie we własnym projekcie.
 
-**Co będzie w tej części:** pasek nawigacji z logo po lewej i menu po prawej, rząd kart o równej szerokości, sekcja powitalna z treścią na środku.
+**Co będzie w tej części:** pasek nawigacji z logo po lewej i menu po prawej oraz rząd kart o równej szerokości. Trzeci wzorzec, sekcja powitalna z treścią na środku, jest w „Zapasie”.
 
-**Czas:** około 35. minuty. Ta część trwa 40 minut: trzy pokazy po dwie minuty i trzy zadania (10, 15 i 10 minut). Zadania są ważniejsze niż pokazy.
+**Czas:** około 28. minuty. Ta część trwa 24 minuty: dwa pokazy po dwie minuty i dwa zadania po 10 minut. Zadania są ważniejsze niż pokazy.
 
 </Notes>
 
@@ -446,9 +429,9 @@ nav { display: flex; gap: 24px; }
 
 ---
 
-<Exercise title="Trzy karty" time="15 min" result="Trzy karty z ćwiczeń 4 stoją obok siebie i mają równą szerokość.">
+<Exercise title="Trzy karty" time="10 min" result="Trzy karty z ćwiczeń 5 stoją obok siebie i mają równą szerokość.">
 
-1. Skopiujcie kartę z ćwiczeń 4 tak, żeby były trzy, każda z inną treścią.
+1. Skopiujcie kartę z ćwiczeń 5 tak, żeby były trzy, każda z inną treścią.
 2. Opakujcie je w `div` z klasą `karty`.
 3. Rodzicowi dajcie `display: flex` i `gap`.
 4. Kartom zamieńcie stałą szerokość na `flex: 1`.
@@ -458,7 +441,7 @@ nav { display: flex; gap: 24px; }
 
 <Notes>
 
-**O czym mówisz:** Zadanie: karta z ćwiczeń 4 rozmnaża się do trzech i wszystkie stają obok siebie.
+**O czym mówisz:** Zadanie: karta z ćwiczeń 5 rozmnaża się do trzech i wszystkie stają obok siebie.
 
 **Co robią studenci:** Kopiują kartę tak, żeby były trzy, każda z inną treścią. Obejmują je pudełkiem div z klasą karty. Temu pudełku dają display: flex i gap. W regule karty zamieniają stałą szerokość na flex: 1.
 
@@ -466,7 +449,341 @@ nav { display: flex; gap: 24px; }
 
 **Krok dla szybszych:** `flex-wrap: wrap` na rodzicu i `flex: 1 1 220px` na karcie. Ten zapis znaczy: karta może rosnąć, może się kurczyć, a jej wyjściowa szerokość to 220 pikseli. Gdy w rzędzie nie mieszczą się trzy karty po 220, ostatnia przeskakuje do nowej linii.
 
-**Czas:** 15 minut.
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Section number="03" title="Strona na telefonie" note="Jeden plik HTML, każdy rozmiar ekranu" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Nie robi się osobnej strony na telefon i osobnej na komputer. Jest jeden plik HTML i jeden arkusz CSS, a strona sama dopasowuje się do ekranu. Dziś nauczymy się, jak to osiągnąć w trzech krokach.
+
+**Co będzie w tej części:** ile osób ogląda strony na telefonie, porównanie tej samej strony z poprawkami i bez, trzy kroki (viewport, elastyczne obrazy, media query), duże zadanie i sprawdzenie w trybie telefonu w przeglądarce.
+
+**Czas:** około 52. minuty. Ta część trwa 33 minuty, w tym 15 minut zadania i 3 minuty sprawdzania w trybie urządzenia.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Co drugi odwiedzający ma telefon</Head>
+
+<Stat value="50" unit="%" source="Źródło: StatCounter, udział telefonów w ruchu w sieci, lato 2026">
+  odsłon stron na świecie pochodzi z telefonów. Strona, która działa tylko na komputerze, traci połowę odbiorców.
+</Stat>
+
+<Explain>
+  <Term word="Responsywność (RWD)">Strona sama dopasowuje układ do szerokości ekranu. Jeden kod HTML i CSS działa na telefonie, tablecie i monitorze.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Dlaczego to ważne. Mniej więcej połowa odsłon stron na świecie pochodzi z telefonów. Strona, która działa tylko na komputerze, traci połowę odbiorców.
+
+**Pojęcia:** Responsywność to cecha strony, która sama dopasowuje układ do szerokości ekranu. RWD to skrót od Responsive Web Design, czyli responsywne projektowanie stron. Odsłona to jedno wyświetlenie strony. StatCounter to serwis, który publikuje statystyki ruchu w internecie.
+
+**Dokładniejsze liczby:** StatCounter podaje dla świata 50 do 53% ruchu z telefonów (czerwiec do sierpnia 2026). W Polsce według tego samego źródła udział telefonów jest niższy, około 38%. Wartości wahają się z miesiąca na miesiąc.
+
+**Ważniejsze od średniej:** dane własnej strony. W sklepach internetowych i przy ruchu z mediów społecznościowych telefonów bywa 70 do 80%. W narzędziach do pracy biurowej odwrotnie. Osoby od marketingu sprawdzają to w analityce swojej strony.
+
+**Zapytaj salę:** na czym ostatnio kupowaliście coś w internecie?
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Ta sama strona, dwa arkusze</Head>
+
+<Row>
+  <Browser src="/materialy/html-css/demo/index.html" css="/materialy/html-css/demo/style.css" nomedia phone url="bez reguł dla telefonu" />
+  <Browser src="/materialy/html-css/demo/index.html" phone url="z regułami dla telefonu" />
+</Row>
+
+<Notes>
+
+**O czym mówisz:** Ta sama strona kawiarni w dwóch okienkach o szerokości telefonu. Różni je kilkanaście linijek CSS.
+
+**Co widać:** Po lewej strona z arkuszem, z którego usunięto reguły dla wąskich ekranów. Tekst i zdjęcie stoją obok siebie ściśnięte, menu się tłoczy, litery są małe. Po prawej strona z pełnym arkuszem: wszystko ułożone w jednej kolumnie, czytelne, z dużymi przyciskami.
+
+**Wniosek:** HTML w obu okienkach jest identyczny. Różnica to kilkanaście linijek na końcu pliku style.css. Dziś studenci napiszą takie same dla własnego projektu.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Krok 1: jedna linijka w head</Head>
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+
+<Explain>
+  <Term word="Viewport">Obszar, w którym przeglądarka rysuje stronę. Ta linijka mówi telefonowi: użyj prawdziwej szerokości ekranu, nie udawaj komputera.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Krok pierwszy i warunek wszystkiego, co dalej. Jedna linijka w części head każdej podstrony.
+
+**Co widać:** Znacznik meta o nazwie viewport. Jego treść ma dwie części. `width=device-width` znaczy: „szerokość strony ma być równa szerokości ekranu urządzenia”. `initial-scale=1` znaczy: „na starcie nie powiększaj ani nie pomniejszaj”.
+
+**Pojęcia:** Viewport to obszar, w którym przeglądarka rysuje stronę. device to po angielsku urządzenie.
+
+**Co się dzieje bez tej linijki:** telefon zakłada, że strona jest zrobiona dla komputera. Rysuje ją na szerokość około 980 pikseli i pomniejsza, żeby zmieściła się na ekranie. Efekt: mikroskopijny tekst, który trzeba powiększać palcami.
+
+**Co się dzieje z nią:** strona ma szerokość ekranu telefonu, zwykle 360 do 430 pikseli.
+
+**Do zrobienia teraz:** niech każdy sprawdzi head wszystkich swoich podstron. Kto generował szkielet w VS Code wykrzyknikiem i klawiszem Tab, ma tę linijkę od początku. Kto przepisywał szkielet ręcznie z ćwiczeń 1, musi ją dopisać. Bez niej nie działa nic z dalszej części zajęć.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Krok 2: nic nie wystaje poza ekran</Head>
+
+<CodeDemo id="elastyczne" title="Elastyczny obraz">
+
+```html
+<div class="kontener">
+  <img src="img/gory.jpg" alt="Góry">
+  <p>Obraz nie wystaje poza ekran.</p>
+</div>
+```
+
+```css
+img { max-width: 100%; }
+.kontener {
+  max-width: 600px;
+  padding: 16px;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Krok drugi. Nic nie może wystawać poza ekran. Najczęstszy winowajca to duże zdjęcie.
+
+**Co widać:** W HTML pudełko z klasą kontener, a w nim zdjęcie gór i akapit. W CSS dwie reguły. `img { max-width: 100%; }`: obraz nie może być szerszy niż pudełko, w którym leży. Kontener: szerokość najwyżej 600 pikseli i padding 16. W wyniku zdjęcie mieści się w podglądzie.
+
+**Liczby:** zdjęcie ma 1200 pikseli szerokości, a podgląd około 470. Bez tej reguły obraz wystawałby daleko poza ekran.
+
+**Pojęcia:** max-width: 100% znaczy „najwyżej tak szeroki jak rodzic”. Obraz może być mniejszy niż jego pudełko, ale nigdy większy.
+
+**Objaw problemu:** poziomy pasek przewijania na dole strony. To najbardziej typowy znak, że strona nie działa na telefonie.
+
+**Druga połowa tej samej zasady:** max-width zamiast width na kontenerze, znane z ćwiczeń 5. Na dużym ekranie 600 pikseli, na małym tyle, ile jest miejsca.
+
+**Pokaz:** usuń w piaskownicy regułę dla img i pokaż pasek przewijania.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Krok 3: inne reguły dla wąskiego ekranu</Head>
+
+<CodeDemo id="media" title="Podgląd ma szerokość telefonu" small>
+
+```html
+<div class="karty">
+  <div>Kawa</div>
+  <div>Sernik</div>
+  <div>Rogalik</div>
+</div>
+```
+
+```css
+.karty { display: flex; gap: 12px; }
+.karty div { flex: 1; background: gold; }
+
+@media (max-width: 500px) {
+  .karty { flex-direction: column; }
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Krok trzeci i najważniejszy. CSS potrafi stosować inne reguły w zależności od szerokości ekranu.
+
+**Co widać:** Trzy pudełka w kontenerze z klasą karty. W CSS dwie zwykłe reguły: karty w rzędzie, każda z flex: 1 i złotym tłem. Niżej blok zaczynający się od `@media (max-width: 500px)`. W jego klamrach jest reguła, która zmienia kierunek na kolumnę. W wyniku na slajdzie karty stoją jedna pod drugą.
+
+**Jak to działa:** pierwsze dwie reguły działają zawsze. Blok @media działa tylko wtedy, gdy okno ma najwyżej 500 pikseli szerokości. Podgląd na slajdzie ma około 470 pikseli, więc widać wersję dla telefonu.
+
+**Pokaz:** otwórz przykład w piaskownicy i rozciągaj okno przeglądarki. W pewnym momencie karty przeskakują do rzędu. To jest cały mechanizm responsywności.
+
+**Gdzie pisać:** reguły w @media umieszcza się na końcu arkusza. Dzięki temu wygrywają z regułami ogólnymi, bo przy tej samej dokładności selektora wygrywa reguła zapisana niżej. To kaskada z wykładu 1 i z wojny selektorów na ćwiczeniach 5.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Jak czytać media query</Head>
+
+<Anatomy
+  lang="Reguła warunkowa"
+  parts="@media:początek warunku|(max-width: 700px):gdy okno ma najwyżej 700 pikseli|{ ... }:reguły tylko dla takiego okna"
+/>
+
+<Explain>
+  <Term word="Media query">Warunek w CSS. Reguły w jego klamrach działają tylko wtedy, gdy ekran spełnia warunek, najczęściej dotyczący szerokości.</Term>
+  <Term word="Punkt przełamania (breakpoint)">Szerokość, przy której układ się zmienia. Dobieramy ją do treści: tam, gdzie strona zaczyna wyglądać źle.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Jak czytać zapis z poprzedniego slajdu. Trzy części.
+
+**Co widać:** `@media` to początek warunku. `(max-width: 700px)` to sam warunek: „gdy okno ma najwyżej 700 pikseli szerokości”. W nawiasach klamrowych są zwykłe reguły CSS, które działają tylko wtedy, gdy warunek jest spełniony.
+
+**Pojęcia:** Media query, dosłownie „zapytanie o medium”, to warunek w CSS dotyczący urządzenia, najczęściej szerokości ekranu. Punkt przełamania, po angielsku breakpoint, to szerokość, przy której układ się zmienia.
+
+**Jak czytać dwa najczęstsze warunki:** max-width: 700px to „do 700 pikseli szerokości”. min-width: 700px to „od 700 pikseli w górę”.
+
+**Jaką liczbę wybrać:** nie ma jednej magicznej. Często spotykane progi to okolice 600 do 800 pikseli dla telefonu i około 1000 dla tabletu. Najlepsza metoda: zwężać okno, aż układ zacznie się psuć, i tam postawić próg.
+
+**Pułapki:** W klamrach media query są zwykłe reguły, które mają własne klamry. Stąd dwa nawiasy zamykające na końcu. Brak jednego z nich psuje resztę arkusza.
+
+</Notes>
+
+---
+
+<Exercise title="Telefon" time="15 min" result="Projekt wygląda dobrze w oknie o szerokości telefonu: jedna kolumna, nic nie wystaje.">
+
+1. Sprawdźcie, czy każda podstrona ma w `head` znacznik `meta viewport`.
+2. Dodajcie na górze arkusza `img` z `max-width: 100%`.
+3. Zwężajcie okno. Przy jakiej szerokości strona zaczyna wyglądać źle?
+4. Na końcu arkusza dodajcie `@media` z tym progiem: karty i hero w kolumnie, nagłówek w kolumnie.
+5. **Dla szybszych:** mniejszy `h1` i mniejsze odstępy sekcji na telefonie.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Największe zadanie dnia: własny projekt ma dobrze wyglądać w oknie o szerokości telefonu.
+
+**Co robią studenci:** Sprawdzają, że każda podstrona ma w head znacznik meta viewport. Na górze arkusza dodają regułę dla img z max-width: 100%. Zwężają okno przeglądarki i notują szerokość, przy której strona zaczyna wyglądać źle. Na końcu arkusza dodają blok @media z tym progiem.
+
+**Minimalny zestaw reguł w bloku @media:** Kontener kart: flex-direction: column. Sekcja hero: flex-direction: column. Nagłówek strony: flex-direction: column i mniejszy odstęp.
+
+**Pułapki:** Media query wpisane na górze arkusza, przez co przegrywa z regułami poniżej. Brak drugiej klamry zamykającej. Literówka w max-width. Brak meta viewport: wtedy w zwężonym oknie komputera strona wygląda dobrze, a na prawdziwym telefonie nic nie działa.
+
+**Częsty kłopot:** tabela z planem zajęć albo cennikiem jest za szeroka na telefon. Najprostsze wyjście: objąć ją pudełkiem div z `overflow-x: auto`. Wtedy w poziomie przewija się sama tabela, a nie cała strona. To zadanie z „Zapasu”.
+
+**Czas:** 15 minut. Kto nie skończy, dokańcza w domu: to część kamienia milowego 5.
+
+</Notes>
+
+---
+
+<Head kicker="Strona na telefonie">Telefon w przeglądarce</Head>
+
+1. Otwórzcie narzędzia deweloperskie: **F12**.
+2. Kliknijcie ikonę telefonu i tabletu (albo **Ctrl+Shift+M**).
+3. Wybierzcie z listy model telefonu albo przeciągajcie krawędź podglądu.
+4. Przejdźcie wszystkie podstrony. Czy da się kliknąć każdy link kciukiem?
+
+<Notes>
+
+**O czym mówisz:** Przeglądarka na komputerze potrafi udawać telefon. To najszybszy sposób sprawdzania strony.
+
+**Co widać:** Cztery kroki. F12 otwiera narzędzia deweloperskie. Ikona telefonu i tabletu w lewym górnym rogu panelu, albo skrót Ctrl+Shift+M, włącza tryb urządzenia. Z listy na górze wybiera się model telefonu albo przeciąga krawędź podglądu. Potem trzeba przejść wszystkie podstrony i sprawdzić, czy każdy link da się kliknąć kciukiem.
+
+**Pojęcia:** Tryb urządzenia to widok w narzędziach deweloperskich, który udaje rozmiar ekranu i dotyk wybranego telefonu.
+
+**Zastrzeżenie:** to wciąż przeglądarka z komputera. Ostateczny test to prawdziwy telefon. Zrobimy go na ćwiczeniach 7, gdy strony będą opublikowane w internecie.
+
+**Co sprawdzić poza układem:** linki i przyciski powinny mieć co najmniej około 44 pikseli wysokości, żeby dało się w nie trafić palcem. Tekst powinien mieć co najmniej 16 pikseli.
+
+**Czas:** 3 minuty. Każdy sprawdza własny projekt.
+
+</Notes>
+
+---
+
+<Head kicker="Projekt">Kamień milowy 5: układ i telefon</Head>
+
+<Agenda>
+  <AgendaItem title="Nagłówek" note="Nazwa strony i menu w jednym rzędzie, na flexboksie" />
+  <AgendaItem title="Karty" note="Co najmniej trzy obok siebie, równej szerokości" />
+  <AgendaItem title="meta viewport" note="W head każdej podstrony" />
+  <AgendaItem title="Media query" note="Na wąskim ekranie menu i karty w jednej kolumnie" />
+  <AgendaItem title="Bez paska poziomego" note="Na żadnej podstronie w trybie telefonu" />
+  <AgendaItem title="Wiecie, gdzie co jest" note="Kontener flex, gap, blok @media: pokażecie je w kodzie" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Piąty etap projektu zaliczeniowego. Do zjazdu 4 strona ma mieć układ i działać na telefonie.
+
+**Co widać, punkt po punkcie:** Nagłówek: nazwa strony i menu w jednym rzędzie, ustawione flexboksem. Karty: co najmniej trzy obok siebie, równej szerokości (flex: 1 albo grid). meta viewport: w części head każdej podstrony. Media query: na wąskim ekranie menu i karty układają się w jedną kolumnę. Bez paska poziomego: na żadnej podstronie w trybie telefonu nic nie wystaje poza ekran. Wiecie, gdzie co jest: student pokazuje w kodzie kontener flex, właściwość gap i blok @media.
+
+**Pojęcia:** Kamień milowy to etap projektu z jasno określonym wynikiem. Pasek poziomy to pasek przewijania na dole strony, znak, że coś wystaje poza ekran.
+
+**Uwaga o AI:** jeśli układ zrobił agent, to w porządku. Warunek ten sam co zawsze: student umie wskazać i wyjaśnić te reguły.
+
+**Termin:** przed zjazdem 4. Wtedy projekty idą do internetu.
+
+**Czas:** około 85. minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="display: flex" note="Na rodzicu. Dzieci ustawiają się w rzędzie" />
+  <AgendaItem title="Osie" note="justify-content wzdłuż osi, align-items w poprzek" />
+  <AgendaItem title="gap i flex: 1" note="Odstępy między elementami i równy podział miejsca" />
+  <AgendaItem title="meta viewport" note="Telefon używa prawdziwej szerokości ekranu" />
+  <AgendaItem title="Elastyczność" note="max-width zamiast width, obrazy do 100%" />
+  <AgendaItem title="Media query" note="Reguły tylko dla wybranej szerokości ekranu" />
+</Agenda>
+
+<Download href="/materialy/html-css/sciagi/css.html" label="Ściąga CSS" note="flexbox i media queries na jednej stronie" open />
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie w sześciu hasłach. Zapytaj salę o każde.
+
+**Co powtarzasz:** display: flex pisze się na rodzicu, a jego bezpośrednie dzieci ustawiają się w rzędzie. justify-content rozmieszcza elementy wzdłuż osi głównej, align-items w poprzek. gap robi odstępy między elementami, a flex: 1 dzieli miejsce po równo. meta viewport sprawia, że telefon używa prawdziwej szerokości ekranu. Elastyczność to max-width zamiast width i obrazy ograniczone do 100% szerokości pudełka. Media query to reguły działające tylko przy wybranej szerokości ekranu.
+
+**Pytania na pożegnanie:** na którym elemencie piszemy display: flex? Na rodzicu. Jaka jedna linijka w head jest warunkiem działania strony na telefonie? meta viewport.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Następny zjazd"
+  title="Wasza strona trafia do internetu"
+  lead="Szlify z agentem, audyt i publikacja pod prawdziwym adresem. A potem pokaz projektów."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zapowiedź zjazdu 4. Na ćwiczeniach 7 projekty dostają ostatnie poprawki, przechodzą audyt walidatorem i narzędziem Lighthouse i trafiają do internetu. Na ćwiczeniach 8 każdy pokazuje swoją stronę i odpowiada na dwa pytania o własny kod.
+
+**Przypomnij:** na zjazd 4 trzeba mieć cały folder projektu i telefon, bo strony sprawdzimy na prawdziwych urządzeniach.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Sekcja hero, grid i dodatkowe zadania" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa, gdy grupa skończy przed czasem. Około 50 minut materiału: trzeci wzorzec flexboksa (sekcja hero), grid w pigułce z grą Grid Garden i zadaniem z galerią, podejście „mobile first”, tryb ciemny i tabela na telefonie.
+
+**Jak wybierać:** hero i grid przydają się w projekcie, więc idą pierwsze. Tryb ciemny to zabawa dla szybszych.
 
 </Notes>
 
@@ -533,20 +850,6 @@ nav { display: flex; gap: 24px; }
 **Krok dla szybszych:** hero z dwiema kolumnami, tekst po lewej i obraz po prawej. To układ ze strony przykładowej kawiarni: dwoje dzieci z flex: 1, między nimi gap.
 
 **Czas:** 10 minut.
-
-</Notes>
-
----
-
-<Section number="03" title="Grid w pigułce" note="Gdy potrzeba wierszy i kolumn naraz" />
-
-<Notes>
-
-**O czym mówisz:** Trzecia część, krótka i informacyjna. Flexbox układa elementy w jednej linii. Gdy potrzeba siatki, czyli wierszy i kolumn naraz, jest drugi sposób: grid.
-
-**Co będzie w tej części:** jeden przykład siatki i porównanie, kiedy używać flexboksa, a kiedy gridu. Bez zadania w części głównej. Zadania z gridu są w „Zapasie”.
-
-**Czas:** około 75. minuty. Ta część trwa 10 minut. Jeśli jesteś po czasie, pokaż tylko slajd z porównaniem.
 
 </Notes>
 
@@ -625,90 +928,6 @@ nav { display: flex; gap: 24px; }
 
 ---
 
-<Head kicker="Projekt">Kamień milowy 4: strona ma układ</Head>
-
-<Agenda>
-  <AgendaItem title="Nagłówek" note="Nazwa strony i menu w jednym rzędzie" />
-  <AgendaItem title="Hero" note="Sekcja powitalna z wyśrodkowaną treścią" />
-  <AgendaItem title="Karty" note="Co najmniej trzy obok siebie, równej szerokości" />
-  <AgendaItem title="Odstępy" note="gap zamiast marginesów na każdym elemencie" />
-  <AgendaItem title="Kontener" note="Wszystko nadal trzyma się środka strony" />
-  <AgendaItem title="Wszystkie podstrony" note="Ten sam nagłówek i ta sama stopka" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Czwarty etap projektu zaliczeniowego. Do następnych ćwiczeń strona ma mieć układ.
-
-**Co musi mieć strona po tym etapie:** Nagłówek z nazwą strony i menu w jednym rzędzie. Sekcję powitalną z wyśrodkowaną treścią. Co najmniej trzy karty obok siebie, równej szerokości. Odstępy robione przez gap, a nie marginesami na każdym elemencie. Kontener, czyli wszystko nadal trzyma się środka strony. Ten sam nagłówek i tę samą stopkę na wszystkich podstronach.
-
-**Uprzedź:** na telefonie ten układ będzie wyglądał źle i tak ma być. Trzy karty obok siebie nie mieszczą się na wąskim ekranie. Naprawimy to na następnych zajęciach.
-
-**Termin:** przed ćwiczeniami 6.
-
-**Czas:** około 85. minuty.
-
-</Notes>
-
----
-
-<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
-
-<Agenda>
-  <AgendaItem title="display: flex" note="Na rodzicu. Dzieci ustawiają się w rzędzie" />
-  <AgendaItem title="Dwie osie" note="flex-direction: row albo column" />
-  <AgendaItem title="justify-content" note="Rozmieszczenie wzdłuż osi głównej" />
-  <AgendaItem title="align-items" note="Wyrównanie w poprzek osi" />
-  <AgendaItem title="gap i flex: 1" note="Odstępy między elementami i równy podział miejsca" />
-  <AgendaItem title="Grid" note="Siatka wierszy i kolumn: repeat(3, 1fr)" />
-</Agenda>
-
-<Download href="/materialy/html-css/sciagi/css.html" label="Ściąga CSS" note="flexbox jest w trzecim rzędzie" open />
-
-<Notes>
-
-**O czym mówisz:** Podsumowanie w sześciu hasłach.
-
-**Co powtarzasz:** display: flex pisze się na rodzicu, a dzieci ustawiają się w rzędzie. Są dwie osie, a kierunek ustawia flex-direction: row albo column. justify-content rozmieszcza elementy wzdłuż osi głównej. align-items wyrównuje je w poprzek osi. gap robi odstępy między elementami, a flex: 1 dzieli miejsce po równo. Grid to siatka wierszy i kolumn, np. repeat(3, 1fr).
-
-**Co widać na dole:** przycisk otwierający ściągę CSS. Flexbox jest tam w trzecim rzędzie.
-
-**Pytanie na pożegnanie:** na którym elemencie piszemy display: flex? Na rodzicu.
-
-</Notes>
-
----
-
-<Ask
-  kicker="Następne ćwiczenia"
-  title="Otwórzcie swoją stronę na telefonie"
-  lead="Trzy karty obok siebie na ekranie szerokości dłoni. Zobaczymy, co się psuje, i naprawimy to."
-/>
-
-<Notes>
-
-**O czym mówisz:** Zapowiedź ćwiczeń 6. Większość ludzi ogląda strony na telefonie. Układ zrobiony dziś na dużym ekranie na telefonie się rozsypie: trzy karty obok siebie na ekranie szerokości dłoni są nieczytelne. Następnym razem zobaczymy, co się psuje, i to naprawimy.
-
-**Zadanie na pożegnanie:** przed następnymi zajęciami zwęźcie okno przeglądarki ze swoją stroną do szerokości telefonu i zapamiętajcie, co wygląda najgorzej.
-
-**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
-
-</Notes>
-
----
-
-<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
-
-<Notes>
-
-**O czym mówisz:** Część dodatkowa. Trzy zadania, razem 40 minut. Dwa dotyczą gridu, jedno powtarza flexbox.
-
-**Co jest w środku:** gra Grid Garden, galeria zdjęć na siatce i stopka w trzech kolumnach.
-
-</Notes>
-
----
-
 <Exercise title="Grid Garden" time="15 min" result="Dziesięć poziomów gry o gridzie: podlane marchewki.">
 
 1. Otwórzcie [cssgridgarden.com](https://cssgridgarden.com).
@@ -753,7 +972,7 @@ nav { display: flex; gap: 24px; }
 
 **Wzorcowe rozwiązanie:** Reguła .galeria: display: grid, grid-template-columns: repeat(3, 1fr), gap: 12px. Reguła dla obrazów w galerii: width: 100%, height: 180px, object-fit: cover.
 
-**Pojęcia:** object-fit: cover przycina obraz do rozmiaru pudełka zamiast go rozciągać. To ta sama właściwość co w karcie profilowej z zapasu ćwiczeń 4. `grid-column: span 2` z kroku dla szybszych znaczy: „ten element zajmuje dwie kolumny”.
+**Pojęcia:** object-fit: cover przycina obraz do rozmiaru pudełka zamiast go rozciągać. To ta sama właściwość co w karcie profilowej z zapasu ćwiczeń 5. `grid-column: span 2` z kroku dla szybszych znaczy: „ten element zajmuje dwie kolumny”.
 
 **Kto nie ma sześciu zdjęć:** używa trzech z paczki zdjecia.zip po dwa razy.
 
@@ -763,23 +982,93 @@ nav { display: flex; gap: 24px; }
 
 ---
 
-<Exercise title="Stopka w trzech kolumnach" time="10 min" result="Stopka z trzema kolumnami: o stronie, linki, kontakt.">
+<Head kicker="Strona na telefonie">Od którego końca zacząć</Head>
 
-1. W `footer` zróbcie trzy `div`: krótki opis, lista linków, dane kontaktowe.
-2. Stopce dajcie `display: flex` i `gap`.
-3. Kolumnom dajcie `flex: 1`.
-4. Dodajcie tło, `padding` i mniejszy rozmiar tekstu.
-5. **Dla szybszych:** wiersz z prawami autorskimi pod kolumnami, na całą szerokość.
+<TwoCol>
+<Col label="Od komputera w dół">
+
+- Arkusz opisuje dużą stronę
+- `@media (max-width: …)` poprawia telefon
+- Tak robimy dziś: macie gotową stronę na komputer
+
+</Col>
+<Col label="Od telefonu w górę" panel>
+
+- Arkusz opisuje stronę na telefon
+- `@media (min-width: …)` dodaje kolumny
+- „Mobile first”: standard w branży
+- Mniej kodu, bo wersja na telefon jest prostsza
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Są dwie drogi do strony responsywnej. Obie dają ten sam efekt.
+
+**Co widać:** Po lewej podejście „od komputera w dół”: arkusz opisuje dużą stronę, a blok @media z max-width poprawia wersję na telefon. Tak robimy dziś, bo studenci mają gotową stronę na komputer. Po prawej podejście „od telefonu w górę”: arkusz opisuje stronę na telefon, a bloki @media z min-width dokładają kolumny na szerszych ekranach.
+
+**Pojęcia:** Mobile first, czyli „najpierw telefon”, to nazwa drugiego podejścia. Jest standardem w branży.
+
+**Dlaczego mobile first jest popularne:** układ na telefon to zwykle jedna kolumna, czyli domyślne zachowanie przeglądarki. Prawie nic nie trzeba pisać. Dopiero dla szerszych ekranów dokłada się kolumny.
+
+**Rada:** w nowym projekcie warto zacząć od telefonu. W istniejącym, takim jak projekt studentów, szybciej jest dopisać poprawki dla wąskiego ekranu.
+
+**Czas:** slajd do pominięcia, gdy brakuje czasu.
+
+</Notes>
+
+---
+
+<Exercise title="Tryb ciemny" time="15 min" result="Strona sama przechodzi w ciemne kolory, gdy system ma włączony tryb ciemny.">
+
+1. Na końcu arkusza dodajcie `@media (prefers-color-scheme: dark)`.
+2. W środku zmieńcie kolory `body`: ciemne tło, jasny tekst.
+3. Poprawcie kolory kart, linków i pól formularza.
+4. Przełączcie tryb w ustawieniach systemu albo w narzędziach deweloperskich (zakładka Rendering).
+5. **Dla szybszych:** przenieście kolory do zmiennych w `:root` i w media query zmieńcie tylko zmienne.
 
 </Exercise>
 
 <Notes>
 
-**O czym mówisz:** Zadanie dodatkowe: stopka z trzema kolumnami. To ten sam wzorzec co rząd kart, tylko w stopce. Dobre powtórzenie dla osób, które potrzebują drugiego podejścia do flexboksa.
+**O czym mówisz:** Zadanie dodatkowe: strona sama przechodzi w ciemne kolory, gdy użytkownik ma w systemie włączony tryb ciemny.
 
-**Co robią studenci:** W footer robią trzy pudełka div: krótki opis strony, lista linków, dane kontaktowe. Stopce dają display: flex i gap. Kolumnom dają flex: 1. Dodają tło, padding i mniejszy rozmiar tekstu.
+**Co robią studenci:** Na końcu arkusza dodają blok `@media (prefers-color-scheme: dark)`. W środku zmieniają kolory body na ciemne tło i jasny tekst. Poprawiają kolory kart, linków i pól formularza. Sprawdzają efekt, przełączając tryb w ustawieniach systemu albo w narzędziach deweloperskich.
 
-**Krok dla szybszych:** wiersz z prawami autorskimi pod kolumnami, na całą szerokość. Wymaga dodatkowego pudełka: trzy kolumny trafiają do jednego div z flexboksem, a wiersz z prawami autorskimi stoi pod nim, poza kontenerem flex.
+**Pojęcia:** Media query potrafi pytać nie tylko o szerokość. prefers-color-scheme: dark, dosłownie „preferowany schemat kolorów: ciemny”, jest spełnione, gdy użytkownik ma w systemie włączony ciemny motyw.
+
+Jak przełączyć w Chrome bez zmiany ustawień systemu: w narzędziach deweloperskich trzy kropki, More tools, Rendering, a tam pozycja Emulate CSS media feature prefers-color-scheme.
+
+**Krok dla szybszych:** zmienne CSS, czyli nazwane wartości zapisane raz w regule `:root` i używane w całym arkuszu. Widzieliście je w kodzie od agenta na ćwiczeniach 3. Tutaj jest dobry powód, żeby ich użyć: tryb ciemny zmienia wtedy pięć linijek zamiast pięćdziesięciu.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Cennik" time="10 min" result="Tabela, która na telefonie przewija się w poziomie, zamiast rozpychać stronę.">
+
+1. Otwórzcie podstronę z tabelą w trybie telefonu. Czy mieści się na ekranie?
+2. Opakujcie tabelę w `div` z klasą `przewijana`.
+3. Dajcie temu pudełku `overflow-x: auto`.
+4. Dodajcie tabeli linie: `border-collapse: collapse` i dolną ramkę komórek.
+5. **Dla szybszych:** co drugi wiersz z jaśniejszym tłem: selektor `tr:nth-child(even)`.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie dodatkowe: tabela, która na telefonie przewija się w poziomie, zamiast rozpychać całą stronę.
+
+**Co robią studenci:** Otwierają podstronę z tabelą w trybie telefonu i sprawdzają, czy się mieści. Obejmują tabelę pudełkiem div z klasą przewijana. Temu pudełku dają overflow-x: auto. Dodają tabeli linie.
+
+**Pojęcia:** overflow to „przelewanie się” zawartości poza pudełko. overflow-x dotyczy kierunku poziomego. Wartość auto pokazuje pasek przewijania tylko wtedy, gdy zawartość się nie mieści. border-collapse: collapse scala podwójne linie między komórkami tabeli w jedną.
+
+**Wzór na linie:** Reguła table: border-collapse: collapse i width: 100%. Reguła dla th i td: padding 12px 8px i border-bottom 1px solid.
+
+**Krok dla szybszych:** `tr:nth-child(even)` to selektor, który wybiera co drugi wiersz. even znaczy „parzysty”. Daje efekt „zebry”, czyli naprzemiennych jasnych i ciemniejszych wierszy.
 
 **Czas:** 10 minut.
 

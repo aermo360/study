@@ -3,8 +3,8 @@ title: "HTML i CSS · W4 · Jak dziś powstają strony"
 footer: "Podstawy HTML i CSS · wykład 4"
 course: Podstawy HTML i CSS
 folder: Podstawy HTML i CSS
-description: "Wykład 4 — kreatory, CMS-y i frameworki, JavaScript w pięć minut, szybkość strony, SEO techniczne, AI w tworzeniu stron, powtórka i test."
 order: 12
+description: "Wykład 4 — kreatory, CMS-y i frameworki, JavaScript w pięć minut, Core Web Vitals, SEO techniczne, AI w zawodzie i odpowiedzialność za kod, powtórka z wykładów 1–3 i test."
 ---
 
 <TitleSlide
@@ -18,9 +18,9 @@ order: 12
 
 **O czym mówisz:** Ostatni wykład. Trzy rzeczy: jak strony powstają dziś w praktyce, jaką rolę gra w tym AI, a na koniec powtórka z trzech wykładów i test.
 
-**Czas:** 90 minut. Start 5 · jak dziś powstają strony 20 · AI w tworzeniu stron 25 · powtórka 15 · test 20 · zamknięcie 5. Test jest na końcu.
+**Czas:** 90 minut. Start 5 · jak dziś powstają strony 20 · AI w tworzeniu stron 20 · powtórka 20 · test 20 · zamknięcie 5. Test jest na końcu.
 
-**Przygotowanie testu:** pula 30 pytań z kluczem jest w repozytorium, w pliku rozwiazania/html-css/test-pula.md. Wybierz 15 do 20 pytań i przygotuj je w formie, której wymaga uczelnia: papier, formularz internetowy albo platforma. Sześć pytań próbnych na slajdach nie powtarza się w puli dosłownie.
+**Przygotowanie testu:** pula 38 pytań z kluczem jest w repozytorium, w pliku rozwiazania/html-css/test-pula.md. Wybierz 15 do 20 pytań i przygotuj je w formie, której wymaga uczelnia: papier, formularz internetowy albo platforma. Sześć pytań próbnych na slajdach nie powtarza się w puli dosłownie.
 
 **Jeśli test ma inny termin albo formę:** część czwarta skraca się do jednego slajdu z zasadami. Zyskane 15 minut przeznacz na pokaz agenta i dłuższą powtórkę.
 
@@ -94,7 +94,7 @@ order: 12
 
 **Dla osób z marketingu:** najczęstsza codzienność to druga droga. Panel WordPressa albo sklepu, w którym co jakiś czas trzeba „zajrzeć do kodu”.
 
-**Źródło udziału WordPressa:** W3Techs, 2026, jak na wykładzie 1.
+**Źródło udziału WordPressa:** W3Techs, 2026.
 
 </Notes>
 
@@ -175,7 +175,7 @@ przycisk.addEventListener("click", () => {
 
 **Po ludzku:** jak szybko coś widać, jak szybko strona reaguje i czy nic nie ucieka spod palca.
 
-**Co psuje każdy z nich:** LCP: ciężkie zdjęcia. INP: nadmiar skryptów, zwłaszcza reklamowych i śledzących. CLS: obrazy bez podanych wymiarów. Było o tym na wykładzie 2, przy atrybutach width i height.
+**Co psuje każdy z nich:** LCP: ciężkie zdjęcia. INP: nadmiar skryptów, zwłaszcza reklamowych i śledzących. CLS: obrazy bez podanych wymiarów. Było o tym na wykładzie 3, przy atrybutach width i height.
 
 **Po co to marketerowi:** wolna strona traci klientów, zanim zobaczą ofertę. A szybkość jest jednym z sygnałów branych pod uwagę przez wyszukiwarkę.
 
@@ -210,7 +210,7 @@ przycisk.addEventListener("click", () => {
 
 **Pojęcia:** SEO to Search Engine Optimization, optymalizacja pod wyszukiwarki: dbanie o to, żeby wyszukiwarka dobrze rozumiała stronę i chętnie ją pokazywała. SEO techniczne to ta część, która dotyczy kodu strony, a nie treści.
 
-**Gdzie to było:** tytuł, opis, nagłówki i alt na wykładzie 2. Telefon na ćwiczeniach 6. HTTPS na wykładzie 1.
+**Gdzie to było:** tytuł, opis, nagłówki i alt na wykładzie 3. Telefon na ćwiczeniach 6. HTTPS na wykładzie 2.
 
 **Wniosek:** techniczne SEO i dostępność to w dużej mierze ta sama praca. Strona dobrze opisana dla czytnika ekranu jest dobrze opisana dla wyszukiwarki i dla modeli AI, które czytają strony.
 
@@ -224,59 +224,11 @@ przycisk.addEventListener("click", () => {
 
 <Notes>
 
-**O czym mówisz:** Druga część. AI zmienia sposób powstawania stron szybciej niż cokolwiek wcześniej. Studenci widzieli to na ćwiczeniach 7. Tu jest szersze spojrzenie: co AI potrafi, czego nie potrafi i kto odpowiada za wynik.
+**O czym mówisz:** Druga część. AI zmienia sposób powstawania stron szybciej niż cokolwiek wcześniej. Studenci pracowali z agentem od ćwiczeń 3, a na wykładzie 2 zobaczyli, jak agent działa od środka. Tu jest szersze spojrzenie: co AI potrafi, czego nie potrafi i kto odpowiada za wynik.
 
-**Co będzie w tej części:** szczeble pomocy AI, schemat pracy agenta, pokaz na żywo, mocne i słabe strony AI, „programowanie przez rozmowę”, odpowiedzialność i zawody związane ze stronami.
+**Co będzie w tej części:** pokaz na żywo, mocne i słabe strony AI, „programowanie przez rozmowę”, odpowiedzialność i zawody związane ze stronami. Pięć poziomów pomocy AI i pętla agenta były na ćwiczeniach 3, a agent z narzędziami na wykładzie 2, więc tu ich nie powtarzamy.
 
-**Czas:** około 25. minuty. Ta część trwa 25 minut, w tym 8 minut pokazu.
-
-</Notes>
-
----
-
-<Head kicker="AI w tworzeniu stron">Od podpowiedzi do agenta</Head>
-
-<Agenda>
-  <AgendaItem title="Podpowiedzi w edytorze" note="Dokańcza linijkę, którą zaczęliście pisać" />
-  <AgendaItem title="Czat" note="Tłumaczy i daje kod do skopiowania" />
-  <AgendaItem title="Agent w edytorze" note="Sam tworzy i zmienia pliki w projekcie" />
-  <AgendaItem title="Agent w tle" note="Dostaje zadanie i wraca z gotowym wynikiem" />
-  <AgendaItem title="Wy" note="Opisujecie cel i sprawdzacie efekt" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** AI pomaga przy kodzie na kilku poziomach. Z każdym kolejnym robi więcej samodzielnie.
-
-**Co widać, szczebel po szczeblu:** Podpowiedzi w edytorze: AI dokańcza linijkę, którą człowiek zaczął pisać. Czat: tłumaczy i daje kod do skopiowania. Agent w edytorze: sam tworzy i zmienia pliki w projekcie. Agent w tle: dostaje zadanie, pracuje samodzielnie i wraca z gotowym wynikiem. Wy: opisujecie cel i sprawdzacie efekt.
-
-**Co się zmienia:** z każdym szczeblem rola człowieka przesuwa się od pisania do oceniania.
-
-**Gdzie byli studenci:** na ćwiczeniach 3 na drugim szczeblu, gdy czat był korepetytorem. Na ćwiczeniach 7 na trzecim, gdy pracowali z agentem w programie Antigravity.
-
-</Notes>
-
----
-
-<Head kicker="AI w tworzeniu stron">Jak pracuje agent</Head>
-
-<NodeFlow nodes="Zadanie:człowiek opisuje cel|Plan:agent rozpisuje kroki|Kod:tworzy i zmienia pliki|Sprawdzenie:uruchamia, szuka błędów, poprawia|Ocena:człowiek przegląda i akceptuje" />
-
-<Explain>
-  <Term word="Agent kodujący">Program z modelem AI, który sam planuje pracę, zapisuje pliki i sprawdza wynik. Przykłady: Claude Code, Antigravity, Codex.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Schemat pracy agenta. Studenci z ćwiczeń go znają, ale wykładu słuchają też osoby z innych grup, więc warto go powtórzyć.
-
-**Co widać:** Pięć bloczków. Zadanie: człowiek opisuje cel. Plan: agent rozpisuje kroki. Kod: agent tworzy i zmienia pliki. Sprawdzenie: agent uruchamia stronę, szuka błędów i poprawia. Ocena: człowiek przegląda wynik i akceptuje.
-
-**Pojęcia:** Agent kodujący to program z modelem AI, który sam planuje pracę, zapisuje pliki i sprawdza wynik. Przykłady: Claude Code od firmy Anthropic, Antigravity od Google, Codex od OpenAI.
-
-**Najważniejsze:** pierwszy i ostatni bloczek należą do człowieka. Środek wykonuje agent, w pętli: pisze, sprawdza, poprawia.
-
-**Wniosek:** im lepiej opisany cel i im uważniejsza ocena, tym lepszy wynik. To dwie umiejętności ćwiczone na ćwiczeniach 7.
+**Czas:** około 25. minuty. Ta część trwa 20 minut, w tym 8 minut pokazu.
 
 </Notes>
 
@@ -394,7 +346,7 @@ przycisk.addEventListener("click", () => {
 
 **Zdanie do zapamiętania:** w firmie pytanie „kto to sprawdził?” zawsze ma odpowiedź z imieniem i nazwiskiem.
 
-**Powiązania:** dostępność łączy się z wykładem 2, czyli z Polskim Aktem o Dostępności. Dane osobowe łączą się z przedmiotami o prawie w marketingu.
+**Powiązania:** dostępność łączy się z wykładem 3, czyli z Polskim Aktem o Dostępności. Dane osobowe łączą się z przedmiotami o prawie w marketingu.
 
 **Nie wchodź w szczegóły prawne:** wystarczy świadomość, że te tematy istnieją i że narzędzie ich za nas nie załatwi.
 
@@ -433,65 +385,17 @@ przycisk.addEventListener("click", () => {
 
 <Notes>
 
-**O czym mówisz:** Trzecia część: powtórka przed testem. Trzy slajdy z mapą pojęć, po jednym na każdy wykład, a potem sześć pytań próbnych w formie identycznej jak na teście.
+**O czym mówisz:** Trzecia część: powtórka przed testem. Trzy slajdy z mapą pojęć, po jednym na każdy wykład, a potem osiem pytań próbnych w formie identycznej jak na teście.
 
 **Jak prowadzić mapy pojęć:** czytasz hasło, sala dopowiada resztę. Zatrzymujesz się tylko tam, gdzie jest cisza. Minuta na slajd.
 
-**Czas:** około 50. minuty. Ta część trwa 15 minut.
+**Czas:** około 45. minuty. Ta część trwa 20 minut.
 
 </Notes>
 
 ---
 
-<Head kicker="Powtórka · wykład 1">Jak działa WWW</Head>
-
-<Agenda>
-  <AgendaItem title="Internet a WWW" note="Sieć urządzeń i jedna z jej usług" />
-  <AgendaItem title="Adres URL" note="Protokół, domena, ścieżka, parametry" />
-  <AgendaItem title="DNS" note="Zamienia nazwę domeny na adres IP" />
-  <AgendaItem title="HTTP i kody" note="200, 301, 404, 500. HTTPS szyfruje" />
-  <AgendaItem title="Domena i hosting" note="Adres i miejsce na pliki" />
-  <AgendaItem title="HTML a XHTML" note="Język, który wybacza, i ścisłe zasady zapisu" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Powtórka z wykładu 1. Czytasz hasło, sala dopowiada.
-
-**Pełne odpowiedzi, gdyby była cisza:** Internet a WWW: internet to sieć połączonych urządzeń. WWW to jedna z jego usług: strony połączone linkami. Adres URL: składa się z protokołu (https), domeny (nazwa serwisu), ścieżki (który plik) i parametrów (dodatkowe informacje po znaku zapytania). DNS: system nazw domen, który zamienia nazwę domeny na adres IP, czyli numer serwera. HTTP i kody: HTTP to zasady rozmowy przeglądarki z serwerem. 200 to wszystko w porządku. 301 to przeniesiono na stałe. 404 to nie znaleziono. 500 to błąd serwera. HTTPS to ta sama rozmowa, ale szyfrowana. Domena i hosting: domena to nazwa, czyli adres. Hosting to miejsce na serwerze, gdzie leżą pliki strony. HTML a XHTML: HTML wybacza błędy. XHTML to te same znaczniki ze ścisłymi zasadami zapisu: wszystko zamknięte, małymi literami, wartości w cudzysłowach.
-
-**Czas:** 1 minuta.
-
-</Notes>
-
----
-
-<Head kicker="Powtórka · wykład 2">HTML dla trzech odbiorców</Head>
-
-<Agenda>
-  <AgendaItem title="DOM" note="Drzewo elementów: rodzic, dziecko, rodzeństwo" />
-  <AgendaItem title="head" note="title, description, charset, viewport" />
-  <AgendaItem title="Semantyka" note="header, nav, main, footer zamiast div" />
-  <AgendaItem title="Nagłówki" note="Jeden h1, poziomy po kolei" />
-  <AgendaItem title="Dostępność" note="alt, kontrast, etykiety, klawiatura" />
-  <AgendaItem title="Walidacja" note="Przeglądarka wybacza, walidator wypisuje błędy" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Powtórka z wykładu 2. Czytasz hasło, sala dopowiada.
-
-**Pełne odpowiedzi, gdyby była cisza:** DOM: drzewo elementów, które przeglądarka buduje z kodu HTML. Rodzic to element, w którym leży inny. Dziecko to element bezpośrednio w środku. Rodzeństwo to elementy o wspólnym rodzicu. head: niewidoczna część dokumentu. title to tytuł na karcie i w Google. description to opis w wynikach wyszukiwania. charset to kodowanie, czyli polskie znaki. viewport to poprawna szerokość strony na telefonie. Semantyka: wybieranie znaczników według znaczenia treści. header, nav, main i footer zamiast anonimowych pudełek div. Nagłówki: jeden h1 jako tytuł strony, niższe poziomy po kolei, bez przeskakiwania. Dostępność: opisy alt, wystarczający kontrast, etykiety pól formularza, obsługa klawiaturą. Walidacja: przeglądarka wybacza błędy i zgaduje, a walidator je wypisuje.
-
-**Najczęściej mylone na teście:** head a header oraz title a h1. head i title są niewidoczne na stronie. header i h1 są na niej widoczne.
-
-**Czas:** 1 minuta.
-
-</Notes>
-
----
-
-<Head kicker="Powtórka · wykład 3">CSS</Head>
+<Head kicker="Powtórka · wykład 1 i ćwiczenia 5–6">CSS</Head>
 
 <Agenda>
   <AgendaItem title="Reguła" note="Selektor, a w klamrach deklaracje" />
@@ -504,7 +408,7 @@ przycisk.addEventListener("click", () => {
 
 <Notes>
 
-**O czym mówisz:** Powtórka z wykładu 3. Czytasz hasło, sala dopowiada.
+**O czym mówisz:** Powtórka z CSS: wykład 1 (reguła, kaskada) i ćwiczenia 5 i 6 (pudełka, układ, telefon). Czytasz hasło, sala dopowiada.
 
 **Pełne odpowiedzi, gdyby była cisza:** Reguła: selektor wskazuje elementy, a w nawiasach klamrowych są deklaracje, czyli pary właściwość i wartość. Kaskada: gdy dwie reguły ustawiają to samo, wygrywa dokładniejszy selektor. id jest mocniejsze od klasy, klasa od znacznika. Przy remisie wygrywa reguła zapisana niżej. Box model: cztery warstwy pudełka od środka: treść, padding (odstęp wewnętrzny), border (ramka), margin (odstęp zewnętrzny). Jednostki: piksele są stałe. Procenty liczą się od rodzica, a rem od rozmiaru tekstu strony, więc są względne. Układ: flexbox układa elementy w jednym wymiarze, czyli w rzędzie albo kolumnie. Grid układa w dwóch, czyli w wierszach i kolumnach. Responsywność: znacznik meta viewport, obrazy z max-width: 100% i media queries, czyli reguły zależne od szerokości ekranu.
 
@@ -516,7 +420,56 @@ przycisk.addEventListener("click", () => {
 
 ---
 
-<Head kicker="Próbny test · 1 z 6">Tak wyglądają pytania</Head>
+<Head kicker="Powtórka · wykład 2">Jak programy rozmawiają ze sobą</Head>
+
+<Agenda>
+  <AgendaItem title="Internet a WWW" note="Sieć urządzeń i jedna z jej usług" />
+  <AgendaItem title="Adres URL" note="Protokół, domena, ścieżka, parametry" />
+  <AgendaItem title="DNS" note="Zamienia nazwę domeny na adres IP" />
+  <AgendaItem title="HTTP i kody" note="200, 301, 404, 500. HTTPS szyfruje" />
+  <AgendaItem title="API" note="Endpoint, metoda, parametry, JSON, klucz" />
+  <AgendaItem title="Webhook i iPaaS" note="Dane w chwili zdarzenia. Zapier, Make, n8n" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Powtórka z wykładu 2. Czytasz hasło, sala dopowiada.
+
+**Pełne odpowiedzi, gdyby była cisza:** Internet a WWW: internet to sieć połączonych urządzeń. WWW to jedna z jego usług: strony połączone linkami. Adres URL: składa się z protokołu (https), domeny (nazwa serwisu), ścieżki (który plik) i parametrów (dodatkowe informacje po znaku zapytania). DNS: system nazw domen, który zamienia nazwę domeny na adres IP, czyli numer serwera. HTTP i kody: HTTP to zasady rozmowy przeglądarki z serwerem. 200 to wszystko w porządku. 301 to przeniesiono na stałe. 404 to nie znaleziono. 500 to błąd serwera. HTTPS to ta sama rozmowa, ale szyfrowana. API: umówiony sposób, w jaki program prosi inny program o dane. Endpoint to adres jednej rzeczy, metoda mówi, co z nią zrobić (GET pobiera, POST wysyła), odpowiedź przychodzi zwykle w JSON, a klucz API jest hasłem, którego nie wpisuje się w kod strony. Webhook i iPaaS: webhook to adres, na który dane przychodzą w chwili zdarzenia. Zapier, Make i n8n to platformy, które łączą aplikacje w łańcuchy bez kodu.
+
+**Czas:** 1 minuta.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · wykład 3">HTML dla trzech odbiorców</Head>
+
+<Agenda>
+  <AgendaItem title="DOM" note="Drzewo elementów: rodzic, dziecko, rodzeństwo" />
+  <AgendaItem title="head" note="title, description, charset, viewport" />
+  <AgendaItem title="Semantyka" note="header, nav, main, footer zamiast div" />
+  <AgendaItem title="Nagłówki" note="Jeden h1, poziomy po kolei" />
+  <AgendaItem title="Dostępność" note="alt, kontrast, etykiety, klawiatura" />
+  <AgendaItem title="Walidacja" note="Przeglądarka wybacza, walidator wypisuje błędy" />
+  <AgendaItem title="HTML a XHTML" note="Język, który wybacza, i ścisłe zasady zapisu" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Powtórka z wykładu 3. Czytasz hasło, sala dopowiada.
+
+**Pełne odpowiedzi, gdyby była cisza:** DOM: drzewo elementów, które przeglądarka buduje z kodu HTML. Rodzic to element, w którym leży inny. Dziecko to element bezpośrednio w środku. Rodzeństwo to elementy o wspólnym rodzicu. head: niewidoczna część dokumentu. title to tytuł na karcie i w Google. description to opis w wynikach wyszukiwania. charset to kodowanie, czyli polskie znaki. viewport to poprawna szerokość strony na telefonie. Semantyka: wybieranie znaczników według znaczenia treści. header, nav, main i footer zamiast anonimowych pudełek div. Nagłówki: jeden h1 jako tytuł strony, niższe poziomy po kolei, bez przeskakiwania. Dostępność: opisy alt, wystarczający kontrast, etykiety pól formularza, obsługa klawiaturą. Walidacja: przeglądarka wybacza błędy i zgaduje, a walidator je wypisuje. HTML a XHTML: XHTML to te same znaczniki ze ścisłymi zasadami zapisu: wszystko zamknięte, małymi literami, wartości w cudzysłowach.
+
+**Najczęściej mylone na teście:** head a header oraz title a h1. head i title są niewidoczne na stronie. header i h1 są na niej widoczne.
+
+**Czas:** 1 minuta.
+
+</Notes>
+
+---
+
+<Head kicker="Próbny test · 1 z 8">Tak wyglądają pytania</Head>
 
 <Quiz
   question="Do czego służy DNS?"
@@ -527,7 +480,7 @@ przycisk.addEventListener("click", () => {
 
 <Notes>
 
-**O czym mówisz:** Pierwsze z sześciu pytań próbnych. Format jest taki sam jak na teście: cztery odpowiedzi, jedna poprawna. Głosowanie rękami, kliknięcie, jedno zdanie wyjaśnienia. Około minuty na pytanie.
+**O czym mówisz:** Pierwsze z ośmiu pytań próbnych. Format jest taki sam jak na teście: cztery odpowiedzi, jedna poprawna. Głosowanie rękami, kliknięcie, jedno zdanie wyjaśnienia. Około minuty na pytanie.
 
 **Odpowiedź:** Druga: DNS zamienia nazwę domeny na adres IP serwera. Porównanie: książka telefoniczna internetu.
 
@@ -537,7 +490,7 @@ przycisk.addEventListener("click", () => {
 
 ---
 
-<Head kicker="Próbny test · 2 z 6">Tak wyglądają pytania</Head>
+<Head kicker="Próbny test · 2 z 8">Tak wyglądają pytania</Head>
 
 <Quiz
   question="Która cecha odróżnia XHTML od HTML?"
@@ -560,7 +513,7 @@ przycisk.addEventListener("click", () => {
 
 ---
 
-<Head kicker="Próbny test · 3 z 6">Tak wyglądają pytania</Head>
+<Head kicker="Próbny test · 3 z 8">Tak wyglądają pytania</Head>
 
 <Quiz
   question="Gdzie widać treść znacznika `title`?"
@@ -583,7 +536,7 @@ przycisk.addEventListener("click", () => {
 
 ---
 
-<Head kicker="Próbny test · 4 z 6">Tak wyglądają pytania</Head>
+<Head kicker="Próbny test · 4 z 8">Tak wyglądają pytania</Head>
 
 <Quiz
   question="Która warstwa box modelu leży między treścią a ramką?"
@@ -606,7 +559,7 @@ przycisk.addEventListener("click", () => {
 
 ---
 
-<Head kicker="Próbny test · 5 z 6">Tak wyglądają pytania</Head>
+<Head kicker="Próbny test · 5 z 8">Tak wyglądają pytania</Head>
 
 <Quiz
   question="Która reguła wygra dla elementu `<p class=&quot;cena&quot; id=&quot;promo&quot;>`?"
@@ -629,7 +582,7 @@ przycisk.addEventListener("click", () => {
 
 ---
 
-<Head kicker="Próbny test · 6 z 6">Tak wyglądają pytania</Head>
+<Head kicker="Próbny test · 6 z 8">Tak wyglądają pytania</Head>
 
 <Quiz
   question="Po co na stronie znacznik `meta viewport`?"
@@ -647,6 +600,48 @@ przycisk.addEventListener("click", () => {
 **Wyjaśnienie:** bez niego telefon udaje szeroki ekran komputera i pomniejsza stronę.
 
 **Co robią pozostałe:** polskie znaki ustawia meta charset. Arkusz stylów podpina znacznik link. Opis strony dla wyszukiwarki to meta description.
+
+</Notes>
+
+---
+
+<Head kicker="Próbny test · 7 z 8">Tak wyglądają pytania</Head>
+
+<Quiz
+  question="Formularz kontaktowy wysyła imię i e-mail. Której metody HTTP powinien użyć?"
+  answers="GET, bo jest prostsza|POST, bo dane jadą w treści, a nie w adresie|DELETE|Żadnej, formularz nie używa HTTP"
+  correct="2"
+  why="GET dopisuje dane do adresu, który zostaje w historii i logach. POST wkłada je w treść zapytania, dlatego formularze używają POST."
+/>
+
+<Notes>
+
+**O czym mówisz:** Siódme pytanie próbne, z wykładu 2 i ćwiczeń 4. Poprawna odpowiedź to druga: POST.
+
+**Wyjaśnienie:** GET dopisuje dane do adresu po znaku zapytania. Adres zostaje w historii przeglądarki, w logach serwerów i w linkach wysyłanych dalej, więc dane osobowe nie powinny tam trafiać. POST wkłada dane w treść zapytania i mówi serwerowi „utwórz coś nowego”, np. nowe zgłoszenie.
+
+**Dlaczego pozostałe są złe:** DELETE służy do usuwania danych. Formularz jak najbardziej używa HTTP: wysyłka formularza to zwykłe zapytanie, które studenci oglądali w zakładce Network.
+
+</Notes>
+
+---
+
+<Head kicker="Próbny test · 8 z 8">Tak wyglądają pytania</Head>
+
+<Quiz
+  question="Integracja z API zwraca kod 401. Co to najczęściej znaczy?"
+  answers="Serwer ma awarię|Brak klucza API albo zły klucz|Strona została przeniesiona|Wszystko w porządku"
+  correct="2"
+  why="401 Unauthorized: serwer nie wie, kim jest pytający. Awaria serwera to kody z piątką, przeniesienie to 301, a sukces to 200."
+/>
+
+<Notes>
+
+**O czym mówisz:** Ósme pytanie próbne, z wykładu 2. Poprawna odpowiedź to druga: brak klucza albo zły klucz.
+
+**Wyjaśnienie:** 401 Unauthorized znaczy „nie wiem, kim jesteś”. Najczęściej brakuje klucza API, klucz jest zły albo wygasł.
+
+**Dlaczego pozostałe są złe:** awaria serwera to kody zaczynające się od piątki, np. 500. Przeniesienie na stałe to 301. Wszystko w porządku to 200. Pokrewny kod 403 znaczy „wiem, kim jesteś, ale nie wolno ci”, a 429 „za dużo zapytań”.
 
 </Notes>
 
@@ -671,7 +666,7 @@ przycisk.addEventListener("click", () => {
 <Agenda>
   <AgendaItem title="Czas" note="20 minut" />
   <AgendaItem title="Forma" note="Pytania zamknięte, cztery odpowiedzi, jedna poprawna" />
-  <AgendaItem title="Zakres" note="Pytania kontrolne z wykładów 1–3 i pojęcia z ćwiczeń" />
+  <AgendaItem title="Zakres" note="Pytania kontrolne z wykładów 2 i 3, CSS z wykładu 1 i pojęcia z ćwiczeń" />
   <AgendaItem title="Samodzielnie" note="Bez telefonów, notatek i narzędzi AI" />
 </Agenda>
 
@@ -679,13 +674,13 @@ przycisk.addEventListener("click", () => {
 
 **O czym mówisz:** Zasady testu. Przeczytaj je na głos i zapytaj, czy są pytania.
 
-**Co widać, punkt po punkcie:** Czas: 20 minut. Forma: pytania zamknięte, cztery odpowiedzi, jedna poprawna. Zakres: pytania kontrolne z wykładów 1 do 3 i pojęcia z ćwiczeń. Samodzielnie: bez telefonów, notatek i narzędzi AI.
+**Co widać, punkt po punkcie:** Czas: 20 minut. Forma: pytania zamknięte, cztery odpowiedzi, jedna poprawna. Zakres: pytania kontrolne z wykładów 2 i 3, CSS z wykładu 1 i pojęcia z ćwiczeń, w tym API i automatyzacje. Samodzielnie: bez telefonów, notatek i narzędzi AI.
 
 **Dopasuj do regulaminu uczelni:** liczbę pytań, próg zaliczenia, zasady poprawy i formę, czyli papier albo formularz.
 
 **W trakcie testu:** zostaw ten slajd na ekranie albo przełącz na pusty ekran.
 
-**Skąd wziąć pytania:** pula 30 pytań z kluczem jest w pliku rozwiazania/html-css/test-pula.md w repozytorium. Ten plik nie trafia na serwer, więc studenci nie mają do niego dostępu.
+**Skąd wziąć pytania:** pula 38 pytań z kluczem jest w pliku rozwiazania/html-css/test-pula.md w repozytorium. Ten plik nie trafia na serwer, więc studenci nie mają do niego dostępu.
 
 </Notes>
 

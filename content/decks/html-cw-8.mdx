@@ -1,32 +1,30 @@
 ---
-title: "HTML i CSS · Ćw. 8 · Publikacja i oddanie projektu"
+title: "HTML i CSS · Ćw. 8 · Pokaz projektów i powtórka"
 footer: "Podstawy HTML i CSS · ćwiczenia 8"
 course: Podstawy HTML i CSS
 folder: Podstawy HTML i CSS
-description: "Ćwiczenia 8 — lista kontrolna projektu, publikacja strony w internecie, ostatnie szlify w head, wzajemna recenzja, pokaz projektów i obrona."
 order: 11
+description: "Ćwiczenia 8 — pokaz projektów zaliczeniowych, dwa pytania o własny kod, powtórka przed testem z całego semestru, co dalej po przedmiocie."
 ---
 
 <TitleSlide
   title="Podstawy HTML i CSS"
   badge="Ćwiczenia 8"
-  subtitle="Publikacja i oddanie projektu"
+  subtitle="Pokaz projektów i powtórka"
   meta="Arkadiusz Morawski"
 />
 
 <Notes>
 
-**O czym mówisz:** Ostatnie ćwiczenia. Strony studentów trafiają do internetu, pod prawdziwy adres, który można wysłać każdemu. Potem ostatnie poprawki i pokaz projektów z dwoma pytaniami o kod.
+**O czym mówisz:** Ostatnie ćwiczenia. Każdy pokazuje swoją stronę, opublikowaną na ćwiczeniach 7, i odpowiada na dwa pytania o własny kod. Potem powtórka przed testem z całego semestru.
 
-**Pojęcia:** Publikacja to umieszczenie plików strony na serwerze w internecie, żeby każdy mógł ją otworzyć. Hosting to usługa przechowywania plików strony na takim serwerze.
+**Pojęcia:** Projekt zaliczeniowy to strona budowana przez cały semestr w sześciu etapach, czyli kamieniach milowych. Obrona projektu to krótka rozmowa, w której student wyjaśnia wskazane fragmenty kodu.
 
-**Czas:** 90 minut. Start 5 · publikacja 25 · szlify 20 · pokaz 35 · zamknięcie 5.
+**Czas:** 90 minut. Start 5 · pokaz 55 · powtórka 20 · zamknięcie 10.
 
-**Ile trwa pokaz:** zależy od liczby osób. Przy dwóch minutach na osobę 35 minut wystarcza na około piętnaście projektów. Przy większej grupie zrób pokaz w czwórkach przy stanowiskach, a sam chodź i zadawaj pytania. Przy mniejszej sięgnij po quiz z sekcji „Zapas”.
+**Ile trwa pokaz:** zależy od liczby osób. Dwie minuty na pokaz i dwie na pytania to około czterech minut na osobę, więc 55 minut wystarcza na mniej więcej czternaście projektów. Przy większej grupie zrób pokaz w czwórkach przy stanowiskach, a sam chodź i zadawaj pytania. Przy mniejszej rozbuduj powtórkę.
 
-**Sprawdź przed zajęciami:** stan usług jest z jesieni 2026. Netlify Drop publikuje folder przeciągnięty do przeglądarki. Strona opublikowana bez konta znika po godzinie, a darmowe konto ją zatrzymuje. Przejdź całą ścieżkę raz samodzielnie i upewnij się, że działa tak samo.
-
-**Ustal wcześniej:** gdzie studenci wysyłają linki. Czat grupy, formularz albo e-mail.
+**Test na ćwiczeniach:** na pierwszych zajęciach slajd „Zasady zaliczenia” mówił „test na koniec, także na ćwiczeniach”. Jeśli chcesz osobny test z ćwiczeń, sześć pytań powtórki można przeprowadzić jako krótki test. Pula 38 pytań z kluczem jest w repozytorium: rozwiazania/html-css/test-pula.md.
 
 </Notes>
 
@@ -35,286 +33,22 @@ order: 11
 <Head kicker="Agenda">Plan zajęć</Head>
 
 <Agenda>
-  <AgendaItem title="Publikacja" note="Z folderu na komputerze do adresu w internecie" />
-  <AgendaItem title="Szlify" note="Tytuły, opisy i recenzja od sąsiada" />
-  <AgendaItem title="Pokaz" note="Dwie minuty na projekt i dwa pytania o kod" />
+  <AgendaItem title="Pokaz projektów" note="Dwie minuty na stronę i dwa pytania o kod" />
+  <AgendaItem title="Powtórka przed testem" note="Sześć pytań z całego semestru" />
+  <AgendaItem title="Co dalej" note="Gdzie uczyć się po tym przedmiocie" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Trzy części zajęć.
+**O czym mówisz:** Trzy części. Najwięcej czasu ma pokaz, bo to ocena projektu. Potem powtórka w formie pytań testowych i na koniec kilka wskazówek, gdzie uczyć się dalej.
 
-**Co znaczą punkty:** Publikacja: droga z folderu na komputerze do adresu w internecie. Szlify: ostatnie drobiazgi, czyli tytuły i opisy podstron oraz recenzja od sąsiada. Pokaz: dwie minuty na każdy projekt i dwa pytania o własny kod.
-
-Powiedz na początku, jak będzie wyglądać ocenianie: kiedy jest pokaz, kiedy padają pytania i do kiedy można jeszcze poprawiać stronę.
+**Powiedz na początku:** w jakiej kolejności idą pokazy (najprościej: w kolejności, w jakiej przyszły linki) i jak oceniasz: lista kontrolna z ćwiczeń 7 plus dwa pytania o kod.
 
 </Notes>
 
 ---
 
-<Head kicker="Zanim opublikujecie">Lista kontrolna projektu</Head>
-
-<Agenda>
-  <AgendaItem title="Poprawny HTML" note="Walidator bez błędów na każdej podstronie" />
-  <AgendaItem title="Struktura" note="header, nav, main, footer, jeden h1, nagłówki po kolei" />
-  <AgendaItem title="Osobny CSS" note="Jeden arkusz podpięty do wszystkich podstron" />
-  <AgendaItem title="Układ" note="Nawigacja i karty na flexboksie, treść w kontenerze" />
-  <AgendaItem title="Telefon" note="Jedna kolumna, nic nie wystaje, formularz działa" />
-  <AgendaItem title="Dostępność" note="Opisy alt, czytelny kontrast, etykiety pól" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Lista kontrolna projektu. To jest zarazem rubryka oceny, czyli lista kryteriów, według których oceniasz.
-
-**Co widać, punkt po punkcie:** Poprawny HTML: walidator W3C nie zgłasza błędów na żadnej podstronie. Struktura: znaczniki header, nav, main i footer, jeden nagłówek h1, kolejne poziomy nagłówków bez przeskakiwania. Osobny CSS: jeden arkusz podpięty do wszystkich podstron. Układ: nawigacja i karty ustawione flexboksem, treść w kontenerze, czyli pudełku o ograniczonej szerokości na środku strony. Telefon: jedna kolumna, nic nie wystaje poza ekran, formularz działa. Dostępność: opisy alt przy obrazach, czytelny kontrast, etykiety pól formularza.
-
-**Siódme kryterium, którego nie ma na liście:** rozmowa. Student wyjaśnia dwa wskazane fragmenty własnego kodu.
-
-**Jak prowadzić:** daj trzy minuty na samodzielne przejście listy. Kto ma braki, poprawia je w części „Szlify”, już po publikacji. Opublikowaną stronę można aktualizować.
-
-</Notes>
-
----
-
-<Section number="01" title="Publikacja" note="Z folderu na komputerze do adresu w internecie" />
-
-<Notes>
-
-**O czym mówisz:** Pierwsza część. Dotąd strony studentów istniały tylko na ich komputerach. Za chwilę każda dostanie adres, który działa u każdego na świecie.
-
-**Co będzie w tej części:** schemat publikacji, usługi, z których można skorzystać, instrukcja krok po kroku, zadanie i cztery najczęstsze przyczyny problemów po publikacji.
-
-**Czas:** około 5. minuty. Ta część trwa 25 minut, w tym 15 minut zadania.
-
-</Notes>
-
----
-
-<Head kicker="Publikacja">Od folderu do adresu</Head>
-
-<NodeFlow nodes="Folder:pliki na Waszym komputerze|Wysyłka:przeciągacie folder do usługi|Serwer:pliki leżą na hostingu|Adres:link, który działa u każdego" />
-
-<Explain>
-  <Term word="Hosting statyczny">Usługa, która przechowuje gotowe pliki HTML, CSS i obrazy i wysyła je każdemu, kto wejdzie pod adres. Dla małych stron bywa darmowa.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Publikacja to przeniesienie plików z własnego komputera na serwer. Cztery kroki.
-
-**Co widać:** Cztery bloczki. Folder: pliki na komputerze studenta. Wysyłka: folder przeciąga się do usługi. Serwer: pliki leżą na hostingu. Adres: link, który działa u każdego.
-
-**Pojęcia:** Hosting statyczny to usługa, która przechowuje gotowe pliki HTML, CSS i obrazy i wysyła je każdemu, kto wejdzie pod adres. Dla małych stron bywa darmowa. Strona statyczna to strona z samych plików, bez programu na serwerze i bez bazy danych.
-
-**Powiąż z pierwszymi ćwiczeniami:** to ten sam obrazek „przeglądarka pyta, serwer odpowiada”, tylko od drugiej strony. Wtedy studenci byli po stronie przeglądarki, która prosi o pliki. Dziś umieszczają pliki na serwerze.
-
-**Dlaczego to takie proste:** nasze strony są statyczne, o czym był wykład 1. Nie potrzebują programu na serwerze, więc wystarczy skopiować pliki.
-
-</Notes>
-
----
-
-<Head kicker="Publikacja">Gdzie publikujemy</Head>
-
-<Tools>
-  <Tool name="Netlify Drop" by="Przeciągnij folder" tag="używamy dziś" url="app.netlify.com/drop">
-    Folder przeciągnięty do przeglądarki staje się stroną. Darmowe konto sprawia, że strona zostaje.
-  </Tool>
-  <Tool name="GitHub Pages" by="Dla chętnych" tag="darmowe" url="pages.github.com">
-    Publikacja z repozytorium kodu. Więcej kroków, ale tak pracują programiści.
-  </Tool>
-  <Tool name="Własna domena" by="Później" tag="ok. 60–90 zł rocznie">
-    Adres w rodzaju mojafirma.pl zamiast adresu usługi. Podpina się go do tej samej strony.
-  </Tool>
-</Tools>
-
-<Notes>
-
-**O czym mówisz:** Gdzie można opublikować stronę. Trzy możliwości.
-
-**Co widać:** Trzy karty. Netlify Drop: folder przeciągnięty do przeglądarki staje się stroną. Tego używamy dziś. GitHub Pages: publikacja z repozytorium kodu, dla chętnych. Więcej kroków, ale tak pracują programiści. Własna domena: adres w rodzaju mojafirma.pl zamiast adresu usługi, za około 60 do 90 zł rocznie. Podpina się go do tej samej strony.
-
-**Pojęcia:** Netlify to firma oferująca hosting stron. GitHub to serwis do przechowywania kodu. Repozytorium to folder projektu przechowywany w takim serwisie razem z historią zmian. Domena to własna nazwa strony w internecie.
-
-**Szczegóły Netlify Drop:** bez konta adres działa godzinę. Po założeniu darmowego konta na adres e-mail strona zostaje i można ją aktualizować. Adres ma postać losowa-nazwa.netlify.app, a nazwę można zmienić w ustawieniach strony.
-
-Szczegóły GitHub Pages, dla chętnych z kontem na GitHubie: nowe publiczne repozytorium, wgranie plików przez przeglądarkę (Add file, potem Upload files), następnie Settings, Pages i publikacja z gałęzi main. Strona pojawia się po minucie lub dwóch pod adresem nazwa-konta.github.io/nazwa-repozytorium.
-
-**Sprawdź przed zajęciami:** warunki darmowych planów się zmieniają.
-
-</Notes>
-
----
-
-<Head kicker="Publikacja">Krok po kroku</Head>
-
-1. Strona główna nazywa się `index.html` i leży bezpośrednio w folderze projektu.
-2. Otwórzcie [app.netlify.com/drop](https://app.netlify.com/drop).
-3. Przeciągnijcie **cały folder** projektu na stronę.
-4. Załóżcie darmowe konto, żeby strona nie zniknęła po godzinie.
-5. W ustawieniach strony zmieńcie nazwę na czytelną.
-
-<Notes>
-
-**O czym mówisz:** Instrukcja publikacji w pięciu krokach. Pokaż całą ścieżkę na rzutniku na własnym folderze, zanim sala zacznie.
-
-**Co widać, krok po kroku:** Strona główna nazywa się index.html i leży bezpośrednio w folderze projektu, a nie w podfolderze. Otwarcie adresu app.netlify.com/drop. Przeciągnięcie całego folderu projektu na stronę. Założenie darmowego konta, żeby strona nie zniknęła po godzinie. Zmiana nazwy strony na czytelną w ustawieniach.
-
-**Pułapki:** Przeciągnięcie samego pliku index.html zamiast całego folderu. Strona nie ma wtedy arkusza stylów ani obrazów. Druga: folder w folderze. Jeśli index.html leży głębiej, np. w projekt/strona/index.html, adres główny pokaże błąd 404.
-
-**O koncie:** założenie konta to decyzja studenta. Kto nie chce go zakładać, pokazuje projekt w ciągu godziny od publikacji albo z własnego komputera.
-
-</Notes>
-
----
-
-<Exercise title="Opublikuj i wyślij link" time="15 min" result="Projekt działa pod publicznym adresem, a link jest u prowadzącego.">
-
-1. Sprawdźcie nazwę i miejsce pliku `index.html`.
-2. Opublikujcie folder projektu.
-3. Otwórzcie adres **na własnym telefonie**. Przejdźcie wszystkie podstrony.
-4. Wyślijcie link w miejsce wskazane przez prowadzącego.
-5. **Dla szybszych:** zmieńcie nazwę strony w adresie na własną.
-
-</Exercise>
-
-<Notes>
-
-**O czym mówisz:** Zadanie: każdy publikuje swój projekt i wysyła Ci link.
-
-**Co robią studenci:** Sprawdzają nazwę i miejsce pliku index.html. Publikują folder projektu. Otwierają adres na własnym telefonie i przechodzą wszystkie podstrony. Wysyłają link w miejsce, które wskazałeś.
-
-**Dlaczego krok trzeci jest ważny:** to pierwszy prawdziwy test na telefonie w tym semestrze. Do tej pory był tylko tryb urządzenia w przeglądarce na komputerze.
-
-**Na co się przygotować:** większość problemów po publikacji ma jedną z czterech przyczyn z następnego slajdu. Miej je w głowie, chodząc po sali.
-
-**Czas:** 15 minut.
-
-</Notes>
-
----
-
-<Head kicker="Publikacja">Działało u mnie, a w internecie nie</Head>
-
-<Agenda>
-  <AgendaItem title="Wielkość liter" note="Plik Kawa.JPG i adres kawa.jpg to na serwerze dwie różne rzeczy" />
-  <AgendaItem title="Ścieżka z dysku" note="Adres zaczynający się od C: albo file: działa tylko na Waszym komputerze" />
-  <AgendaItem title="Spacje i polskie znaki" note="W nazwach plików i folderów" />
-  <AgendaItem title="Brak index.html" note="Albo index.html schowany w podfolderze" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Cztery powody, dla których strona działała na komputerze, a w internecie nie działa. Wszystkie padły już na ćwiczeniach 1 i 2. Teraz widać, po co były tamte zasady.
-
-**Co widać, punkt po punkcie:** Wielkość liter: plik Kawa.JPG i adres kawa.jpg to na serwerze dwie różne rzeczy. Ścieżka z dysku: adres zaczynający się od C: albo file: działa tylko na jednym komputerze. Spacje i polskie znaki w nazwach plików i folderów. Brak pliku index.html albo index.html schowany w podfolderze.
-
-**Skąd różnica:** system Windows wybacza wielkość liter i spacje. Serwer nie wybacza.
-
-Jak zdiagnozować zepsuty obraz na opublikowanej stronie: prawy przycisk, „Zbadaj”, zakładka Network, odświeżenie strony. Plik z kodem 404 w kolumnie Status ma złą ścieżkę albo nazwę. To wykład 1 w praktyce.
-
-**Po poprawce:** trzeba opublikować folder jeszcze raz. W panelu usługi, w zakładce z wdrożeniami (Deploys), przeciąga się nową wersję folderu.
-
-</Notes>
-
----
-
-<Section number="02" title="Szlify" note="Drobiazgi, po których widać staranną stronę" />
-
-<Notes>
-
-**O czym mówisz:** Druga część. Drobiazgi, po których widać, że strona jest zrobiona starannie: własny tytuł i opis każdej podstrony, ikona, podgląd linku. Do tego recenzja od sąsiada.
-
-**Co będzie w tej części:** przypomnienie znaczników z części head, zadanie z ostatnimi poprawkami i wzajemna recenzja na prawdziwych telefonach.
-
-**Czas:** około 30. minuty. Ta część trwa 20 minut: dwa zadania po 10 minut.
-
-</Notes>
-
----
-
-<Head kicker="Szlify">Co widać poza stroną</Head>
-
-```html
-<title>Menu — Kawiarnia BREW</title>
-<meta name="description" content="Kawa, herbata i ciasta. Aktualne ceny.">
-<meta property="og:title" content="Kawiarnia BREW">
-<meta property="og:image" content="https://adres-strony/img/kawa.jpg">
-<link rel="icon" href="favicon.png">
-```
-
-<Notes>
-
-**O czym mówisz:** Pięć linijek w części head, które decydują o tym, jak strona wygląda poza samą stroną: w Google, w komunikatorze i na karcie przeglądarki. Przypomnienie z wykładu 2.
-
-**Co widać, linijka po linijce:** `<title>` to tytuł podstrony: widać go na karcie przeglądarki i w wynikach wyszukiwania. `<meta name="description">` to opis, który wyszukiwarka może pokazać pod tytułem. `og:title` to tytuł na karcie, która pojawia się po wklejeniu linku w komunikatorze. `og:image` to obrazek na tej karcie. `<link rel="icon">` wskazuje małą ikonę widoczną na karcie przeglądarki.
-
-**Pojęcia:** Open Graph, skrót og, to zestaw znaczników, z których komunikatory i serwisy społecznościowe budują podgląd linku. Favicon to ikona strony.
-
-**Zasady:** każda podstrona ma własny tytuł i opis. Adres obrazu w og:image musi być pełny, z https i domeną: studenci wpisują tam adres swojej opublikowanej strony. Ikona to mały kwadratowy obraz, np. 64 na 64 piksele, w formacie PNG.
-
-**Jak sprawdzić podgląd linku:** wkleić link do własnej strony w komunikatorze, w rozmowie z samym sobą.
-
-</Notes>
-
----
-
-<Exercise title="Ostatnie poprawki" time="10 min" result="Każda podstrona ma własny tytuł i opis, a projekt przechodzi listę kontrolną.">
-
-1. Nadajcie każdej podstronie własny `title` i `meta description`.
-2. Uruchomcie walidator i Lighthouse na opublikowanej stronie.
-3. Poprawcie to, co znalazły, i to, co wyszło na telefonie.
-4. Opublikujcie poprawioną wersję.
-5. **Dla szybszych:** znaczniki `og:` i ikona strony.
-
-</Exercise>
-
-<Notes>
-
-**O czym mówisz:** Zadanie: ostatnie poprawki przed pokazem.
-
-**Co robią studenci:** Nadają każdej podstronie własny title i meta description. Uruchamiają walidator i Lighthouse na opublikowanej stronie. Poprawiają to, co znalazły narzędzia, i to, co wyszło na telefonie. Publikują poprawioną wersję.
-
-**Pojęcia:** Lighthouse to narzędzie w przeglądarce Chrome (F12, zakładka Lighthouse), które ocenia stronę w skali od 0 do 100 w kilku kategoriach. Performance to kategoria szybkości.
-
-**Wskazówka:** Lighthouse na opublikowanej stronie mierzy też szybkość. Jeśli wynik Performance jest niski, przyczyną są prawie zawsze za ciężkie zdjęcia. Trzeba je zmniejszyć, np. na stronie squoosh.app.
-
-**Kto ma wszystko gotowe:** pomaga sąsiadom albo robi krok dla szybszych, czyli znaczniki og i ikonę strony.
-
-**Czas:** 10 minut.
-
-</Notes>
-
----
-
-<Exercise title="Recenzja" time="10 min" result="Każdy projekt obejrzany przez drugą osobę na prawdziwym telefonie.">
-
-1. Wymieńcie się linkami z sąsiadem.
-2. Otwórzcie jego stronę na swoim telefonie i przejdźcie wszystkie podstrony.
-3. Powiedzcie dwie rzeczy, które są zrobione dobrze.
-4. Wskażcie jedną, konkretną rzecz do poprawy.
-5. **Dla szybszych:** sprawdźcie stronę sąsiada samą klawiaturą, klawiszem Tab.
-
-</Exercise>
-
-<Notes>
-
-**O czym mówisz:** Wzajemna recenzja na prawdziwych telefonach. Inny telefon, inna przeglądarka, inne oczy: w dziesięć minut wychodzi więcej problemów niż przez godzinę samodzielnego oglądania.
-
-**Co robią studenci:** Wymieniają się linkami z sąsiadem. Otwierają jego stronę na swoim telefonie i przechodzą wszystkie podstrony. Mówią dwie rzeczy zrobione dobrze. Wskazują jedną konkretną rzecz do poprawy.
-
-**Krok dla szybszych:** sprawdzenie strony sąsiada samą klawiaturą. Klawisz Tab przechodzi po linkach i polach, Enter działa jak kliknięcie. To test dostępności z wykładu 2.
-
-**Powiedz jasno:** do kiedy przyjmujesz ostateczną wersję. Poprawki z recenzji można wprowadzić od razu albo po zajęciach, jeśli termin na to pozwala.
-
-**Czas:** 10 minut.
-
-</Notes>
-
----
-
-<Section number="03" title="Pokaz" note="Dwie minuty na projekt i dwa pytania o kod" />
+<Section number="01" title="Pokaz" note="Dwie minuty na projekt i dwa pytania o kod" />
 
 <Notes>
 
@@ -322,7 +56,7 @@ Jak zdiagnozować zepsuty obraz na opublikowanej stronie: prawy przycisk, „Zba
 
 **Co będzie w tej części:** zasady prezentacji, przykładowe pytania i same prezentacje.
 
-**Czas:** około 50. minuty. Ta część trwa 35 minut.
+**Czas:** około 5. minuty. Ta część trwa 55 minut.
 
 </Notes>
 
@@ -374,7 +108,147 @@ Jak zdiagnozować zepsuty obraz na opublikowanej stronie: prawy przycisk, „Zba
 
 **Jak oceniać:** dobra odpowiedź nie musi być podręcznikowa. „To odstęp w środku karty, bez niego tekst dotyka ramki” jest pełną odpowiedzią na pytanie o padding.
 
-Gdy ktoś nie umie wyjaśnić fragmentu napisanego przez AI: to jest sytuacja, przed którą ostrzegały ćwiczenia 7. Daj drugą szansę na innym fragmencie.
+Gdy ktoś nie umie wyjaśnić fragmentu napisanego przez AI: to jest sytuacja, przed którą ostrzegały ćwiczenia 3. Daj drugą szansę na innym fragmencie.
+
+</Notes>
+
+---
+
+<Section number="02" title="Powtórka przed testem" note="Sześć pytań z całego semestru" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Sześć pytań w formie, która będzie na teście: cztery odpowiedzi, jedna poprawna. Sala głosuje rękami, Ty klikasz.
+
+**Co będzie w tej części:** pytania o kody odpowiedzi HTTP, znaczniki struktury, kaskadę CSS, media queries, klucze API i webhooki.
+
+**Czas:** około 60. minuty. Ta część trwa 20 minut: po około trzy minuty na pytanie z omówieniem.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 1 z 6">Przed testem</Head>
+
+<Quiz
+  question="Strona wyświetla błąd 404. Co to znaczy?"
+  answers="Serwer ma awarię|Pod tym adresem nie ma pliku|Brakuje połączenia z internetem|Strona została przeniesiona na stałe"
+  correct="2"
+  why="Kod 404 oznacza, że serwer działa i zrozumiał pytanie, ale pod tą ścieżką nic nie ma. Awaria serwera to kody z piątką, przeniesienie to 301."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie pierwsze, z wykładu 2 i ćwiczeń 4. Poprawna odpowiedź to druga: pod tym adresem nie ma pliku.
+
+**Wyjaśnienie:** kod 404 oznacza, że serwer działa i zrozumiał pytanie, ale pod tą ścieżką nic nie ma.
+
+**Dlaczego pozostałe są złe:** awaria serwera to kody zaczynające się od piątki, np. 500. Przy braku połączenia z internetem przeglądarka w ogóle nie dostaje odpowiedzi od serwera, więc nie ma żadnego kodu. Przeniesienie strony na stałe to kod 301.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 2 z 6">Przed testem</Head>
+
+<Quiz
+  question="Który znacznik najlepiej opisuje menu strony?"
+  answers="`<div class=&quot;menu&quot;>`|`<nav>`|`<header>`|`<ul>`"
+  correct="2"
+  why="`nav` oznacza nawigację i jest rozumiany przez wyszukiwarki i czytniki ekranu. Nazwa klasy jest zrozumiała tylko dla autora."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie drugie, z ćwiczeń 2 i wykładu 3. Poprawna odpowiedź to druga: `<nav>`.
+
+**Wyjaśnienie:** nav oznacza nawigację i jest rozumiany przez wyszukiwarki i czytniki ekranu.
+
+**Dlaczego pozostałe są złe:** div z klasą menu działa i wygląda tak samo, ale nazwa klasy jest zrozumiała tylko dla autora, a nie dla programów. header to cały nagłówek strony, w którym menu zwykle leży. ul to lista: często jest w środku nav, ale sama nie mówi, że to menu.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 3 z 6">Przed testem</Head>
+
+<Quiz
+  question="Reguła `.cena` daje kolor czerwony, a niżej reguła `p` daje czarny. Jaki kolor ma akapit z klasą `cena`?"
+  answers="Czarny, bo reguła jest niżej|Czerwony, bo klasa jest dokładniejsza niż znacznik|Żaden|Zależy od przeglądarki"
+  correct="2"
+  why="Najpierw liczy się dokładność selektora, dopiero przy remisie kolejność w pliku."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie trzecie, z wykładu 1 i ćwiczeń 5. Poprawna odpowiedź to druga: czerwony.
+
+**Wyjaśnienie:** najpierw liczy się dokładność selektora, czyli specyficzność. Klasa jest dokładniejsza niż sam znacznik. Kolejność w pliku rozstrzyga dopiero przy remisie.
+
+**Dlaczego pierwsza odpowiedź kusi:** reguła p jest niżej, a wielu osobom wydaje się, że „ostatnia wygrywa”. To prawda tylko dla selektorów o tej samej dokładności.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 4 z 6">Przed testem</Head>
+
+<Quiz
+  question="Co robi reguła w bloku `@media (max-width: 700px)`?"
+  answers="Działa tylko w druku|Działa na ekranach szerszych niż 700 pikseli|Działa na ekranach o szerokości do 700 pikseli|Ustawia szerokość strony na 700 pikseli"
+  correct="3"
+  why="`max-width: 700px` to warunek „najwyżej 700 pikseli”. Tak dopasowuje się układ do telefonu."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie czwarte, z ćwiczeń 6. Poprawna odpowiedź to trzecia: reguła działa na ekranach o szerokości do 700 pikseli.
+
+**Wyjaśnienie:** max-width: 700px to warunek „najwyżej 700 pikseli”. Tak dopasowuje się układ do telefonu.
+
+**Dlaczego pozostałe są złe:** do druku służy osobny warunek, @media print. Ekrany szersze niż 700 pikseli to warunek min-width. Blok @media niczego sam nie ustawia: tylko decyduje, kiedy reguły w jego środku działają.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 5 z 6">Przed testem</Head>
+
+<Quiz
+  question="Gdzie trzymać klucz do płatnego API?"
+  answers="W kodzie strony, w znaczniku script|W komentarzu HTML|Na serwerze albo w platformie automatyzacji|W atrybucie alt obrazu"
+  correct="3"
+  why="Kod strony może przeczytać każdy przez „Zbadaj”. Klucz działa jak hasło, więc trzyma go serwer albo platforma taka jak Make."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie piąte, z ćwiczeń 4 i wykładu 2. Poprawna odpowiedź to trzecia: na serwerze albo w platformie automatyzacji.
+
+**Wyjaśnienie:** klucz API identyfikuje pytającego i decyduje, kto płaci. Kto go zna, korzysta z API na cudzy rachunek.
+
+**Dlaczego pozostałe są złe:** kod strony, razem z komentarzami i atrybutami, przyjeżdża do przeglądarki każdego odwiedzającego. Każdy może go zobaczyć przez „Zbadaj” albo „Wyświetl źródło strony”.
+
+</Notes>
+
+---
+
+<Head kicker="Powtórka · 6 z 6">Przed testem</Head>
+
+<Quiz
+  question="Czym webhook różni się od odpytywania (pollingu)?"
+  answers="Webhook jest wolniejszy|Przy webhooku źródło samo wysyła dane w chwili zdarzenia|Webhook działa tylko w Zapierze|Nie ma różnicy"
+  correct="2"
+  why="Przy odpytywaniu program co jakiś czas pyta „jest coś nowego?”. Webhook to adres, na który dane przychodzą od razu, jak formularz wysłany do Make."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie szóste, z ćwiczeń 4 i wykładu 2. Poprawna odpowiedź to druga.
+
+**Wyjaśnienie:** odpytywanie to regularne pytanie o zmiany, np. co 15 minut. Webhook to adres, który czeka na dane, a źródło wysyła je w chwili zdarzenia. Formularz z ćwiczeń 4 wysyłał dane prosto pod adres webhooka w Make.
+
+**Dlaczego pozostałe są złe:** webhook jest szybszy, nie wolniejszy, bo nie czeka na następne pytanie. Działa w każdej platformie i w zwykłym kodzie, a w darmowym planie Zapiera akurat go nie ma.
 
 </Notes>
 
@@ -404,7 +278,7 @@ Gdy ktoś nie umie wyjaśnić fragmentu napisanego przez AI: to jest sytuacja, p
 
 **Dla osób z marketingu:** najbardziej praktyczne następne kroki to nie programowanie. To system zarządzania treścią, czyli WordPress, podstawy SEO technicznego i analityka. Do wszystkich trzech HTML i CSS z tego semestru są fundamentem.
 
-**Zapowiedź:** wykład 4 pokaże, jak te elementy składają się w całość, i zakończy się testem.
+**Zapowiedź:** wykład 4, na tym samym zjeździe, pokaże, jak te elementy składają się w całość, i zakończy się testem.
 
 **Czas:** około 85. minuty.
 
@@ -420,14 +294,15 @@ Gdy ktoś nie umie wyjaśnić fragmentu napisanego przez AI: to jest sytuacja, p
   <AgendaItem title="Stylować w CSS" note="Kolory, typografia, pudełka, układ" />
   <AgendaItem title="Dopasować stronę do telefonu" note="Viewport, elastyczne obrazy, media queries" />
   <AgendaItem title="Pracować z agentem AI" note="Opisać zadanie i ocenić wynik" />
+  <AgendaItem title="Połączyć stronę z innymi programami" note="API, formularz i automatyzacja" />
   <AgendaItem title="Opublikować stronę" note="I zdiagnozować, gdy coś nie działa" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Podsumowanie całego semestru ćwiczeń. Sześć umiejętności, które studenci mają po ośmiu spotkaniach.
+**O czym mówisz:** Podsumowanie całego semestru ćwiczeń. Siedem umiejętności, które studenci mają po ośmiu spotkaniach.
 
-**Co widać, punkt po punkcie:** Czytać kod strony: każdej, nie tylko własnej. Pisać HTML: ze strukturą, którą rozumie człowiek, Google i czytnik ekranu. Stylować w CSS: kolory, typografia, pudełka, układ. Dopasować stronę do telefonu: viewport, elastyczne obrazy, media queries. Pracować z agentem AI: opisać zadanie i ocenić wynik. Opublikować stronę: i zdiagnozować, gdy coś nie działa.
+**Co widać, punkt po punkcie:** Czytać kod strony: każdej, nie tylko własnej. Pisać HTML: ze strukturą, którą rozumie człowiek, Google i czytnik ekranu. Stylować w CSS: kolory, typografia, pudełka, układ. Dopasować stronę do telefonu: viewport, elastyczne obrazy, media queries. Pracować z agentem AI: opisać zadanie i ocenić wynik. Połączyć stronę z innymi programami: pobrać dane z API i podpiąć formularz pod automatyzację. Opublikować stronę: i zdiagnozować, gdy coś nie działa.
 
 **Wróć do pierwszych ćwiczeń:** wtedy pokazałeś gotową stronę kawiarni i powiedziałeś „taką zbudujecie sami”. Każdy na sali ma teraz własną, pod publicznym adresem.
 
@@ -445,102 +320,8 @@ Gdy ktoś nie umie wyjaśnić fragmentu napisanego przez AI: to jest sytuacja, p
 
 **O czym mówisz:** Zakończenie ćwiczeń. Każdy ma własną stronę w internecie, zbudowaną od pustego pliku. Zachęć, żeby wysłali link komuś bliskiemu.
 
-**Przypomnij:** termin testu na wykładzie 4. Pytania testowe powstały ze slajdów „Pytania kontrolne”, które kończyły wykłady 1 do 3.
+**Przypomnij:** termin testu na wykładzie 4. Pytania testowe powstały ze slajdów „Pytania kontrolne”, które kończyły wykłady 2 i 3, oraz z pojęć z ćwiczeń.
 
 **Jeśli grupa jest mała i został czas:** przejdź do sekcji „Zapas” z quizem powtórkowym.
-
-</Notes>
-
----
-
-<Section title="Zapas" note="Quiz powtórkowy przed testem" />
-
-<Notes>
-
-**O czym mówisz:** Część dodatkowa: cztery pytania powtórkowe przed testem, około 10 minut. Przekrój przez cały semestr, w stylu pytań testowych. Sala głosuje, Ty klikasz.
-
-</Notes>
-
----
-
-<Head kicker="Powtórka · 1 z 4">Przed testem</Head>
-
-<Quiz
-  question="Strona wyświetla błąd 404. Co to znaczy?"
-  answers="Serwer ma awarię|Pod tym adresem nie ma pliku|Brakuje połączenia z internetem|Strona została przeniesiona na stałe"
-  correct="2"
-  why="Kod 404 oznacza, że serwer działa i zrozumiał pytanie, ale pod tą ścieżką nic nie ma. Awaria serwera to kody z piątką, przeniesienie to 301."
-/>
-
-<Notes>
-
-**O czym mówisz:** Pytanie pierwsze, z wykładu 1. Poprawna odpowiedź to druga: pod tym adresem nie ma pliku.
-
-**Wyjaśnienie:** kod 404 oznacza, że serwer działa i zrozumiał pytanie, ale pod tą ścieżką nic nie ma.
-
-**Dlaczego pozostałe są złe:** awaria serwera to kody zaczynające się od piątki, np. 500. Przy braku połączenia z internetem przeglądarka w ogóle nie dostaje odpowiedzi od serwera, więc nie ma żadnego kodu. Przeniesienie strony na stałe to kod 301.
-
-</Notes>
-
----
-
-<Head kicker="Powtórka · 2 z 4">Przed testem</Head>
-
-<Quiz
-  question="Który znacznik najlepiej opisuje menu strony?"
-  answers="`<div class=&quot;menu&quot;>`|`<nav>`|`<header>`|`<ul>`"
-  correct="2"
-  why="`nav` oznacza nawigację i jest rozumiany przez wyszukiwarki i czytniki ekranu. Nazwa klasy jest zrozumiała tylko dla autora."
-/>
-
-<Notes>
-
-**O czym mówisz:** Pytanie drugie, z ćwiczeń 2 i wykładu 2. Poprawna odpowiedź to druga: `<nav>`.
-
-**Wyjaśnienie:** nav oznacza nawigację i jest rozumiany przez wyszukiwarki i czytniki ekranu.
-
-**Dlaczego pozostałe są złe:** div z klasą menu działa i wygląda tak samo, ale nazwa klasy jest zrozumiała tylko dla autora, a nie dla programów. header to cały nagłówek strony, w którym menu zwykle leży. ul to lista: często jest w środku nav, ale sama nie mówi, że to menu.
-
-</Notes>
-
----
-
-<Head kicker="Powtórka · 3 z 4">Przed testem</Head>
-
-<Quiz
-  question="Reguła `.cena` daje kolor czerwony, a niżej reguła `p` daje czarny. Jaki kolor ma akapit z klasą `cena`?"
-  answers="Czarny, bo reguła jest niżej|Czerwony, bo klasa jest dokładniejsza niż znacznik|Żaden|Zależy od przeglądarki"
-  correct="2"
-  why="Najpierw liczy się dokładność selektora, dopiero przy remisie kolejność w pliku."
-/>
-
-<Notes>
-
-**O czym mówisz:** Pytanie trzecie, z ćwiczeń 3 i wykładu 3. Poprawna odpowiedź to druga: czerwony.
-
-**Wyjaśnienie:** najpierw liczy się dokładność selektora, czyli specyficzność. Klasa jest dokładniejsza niż sam znacznik. Kolejność w pliku rozstrzyga dopiero przy remisie.
-
-**Dlaczego pierwsza odpowiedź kusi:** reguła p jest niżej, a wielu osobom wydaje się, że „ostatnia wygrywa”. To prawda tylko dla selektorów o tej samej dokładności.
-
-</Notes>
-
----
-
-<Head kicker="Powtórka · 4 z 4">Przed testem</Head>
-
-<Quiz
-  question="Co robi reguła w bloku `@media (max-width: 700px)`?"
-  answers="Działa tylko w druku|Działa na ekranach szerszych niż 700 pikseli|Działa na ekranach o szerokości do 700 pikseli|Ustawia szerokość strony na 700 pikseli"
-  correct="3"
-  why="`max-width: 700px` to warunek „najwyżej 700 pikseli”. Tak dopasowuje się układ do telefonu."
-/>
-
-<Notes>
-
-**O czym mówisz:** Pytanie czwarte, z ćwiczeń 6 i wykładu 3. Poprawna odpowiedź to trzecia: reguła działa na ekranach o szerokości do 700 pikseli.
-
-**Wyjaśnienie:** max-width: 700px to warunek „najwyżej 700 pikseli”. Tak dopasowuje się układ do telefonu.
-
-**Dlaczego pozostałe są złe:** do druku służy osobny warunek, @media print. Ekrany szersze niż 700 pikseli to warunek min-width. Blok @media niczego sam nie ustawia: tylko decyduje, kiedy reguły w jego środku działają.
 
 </Notes>

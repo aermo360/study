@@ -1,32 +1,30 @@
 ---
-title: "HTML i CSS · Ćw. 7 · Budujemy z AI"
+title: "HTML i CSS · Ćw. 7 · Szlify, audyt i publikacja"
 footer: "Podstawy HTML i CSS · ćwiczenia 7"
 course: Podstawy HTML i CSS
 folder: Podstawy HTML i CSS
-description: "Ćwiczenia 7 — agent kodujący zamiast czatu, zadanie dla agenta, czytanie i ręczne poprawianie kodu od AI, audyt walidatorem i Lighthouse, zasady AI w projekcie."
 order: 10
+description: "Ćwiczenia 7 — brakująca sekcja projektu z agentem, audyt walidatorem i Lighthouse, publikacja na Netlify Drop, tytuły, opisy i podgląd linku, wzajemna recenzja na telefonach."
 ---
 
 <TitleSlide
   title="Podstawy HTML i CSS"
   badge="Ćwiczenia 7"
-  subtitle="Budujemy z AI: agent pisze, Wy oceniacie"
+  subtitle="Szlify, audyt i publikacja"
   meta="Arkadiusz Morawski"
 />
 
 <Notes>
 
-**O czym mówisz:** Siódme ćwiczenia. Przez sześć spotkań studenci pisali strony ręcznie. Dziś stronę napisze AI, a studenci wchodzą w rolę recenzentów: opisują, czego chcą, czytają wynik, znajdują błędy i je poprawiają.
+**O czym mówisz:** Siódme ćwiczenia, pierwsze na ostatnim zjeździe. Projekt ma już treść, wygląd, układ, formularz i wersję na telefon. Dziś trzy kroki: agent pomaga dokończyć to, czego brakuje, narzędzia sprawdzają jakość, a strona trafia do internetu pod adres, który można wysłać każdemu. Na ćwiczeniach 8 każdy pokaże swój projekt.
 
-**Pojęcia:** Agent AI to program z modelem sztucznej inteligencji, który na polecenie sam pisze kod, tworzy pliki i sprawdza wynik. Różni się od czatu tym, że nie tylko odpowiada tekstem, ale wykonuje pracę na plikach.
+**Pojęcia:** Audyt to systematyczne sprawdzenie strony według listy kryteriów. Publikacja to umieszczenie plików strony na serwerze w internecie. Hosting to usługa przechowywania plików strony na takim serwerze.
 
-**Czas:** 90 minut. Start 5 · agent zamiast czatu 20 · pierwsza strona z agentem 30 · Wy poprawiacie 25 · zamknięcie 10. Zadania z zegarem zajmują 45 minut, pokaz na żywo 10 minut. „Zapas”: dwa zadania na 25 minut.
+**Czas:** 90 minut. Start 5 · agent dopracowuje projekt 25 · publikacja 30 · szlify 25 · zamknięcie 5. Zadania z zegarem zajmują 60 minut. „Zapas”: dwa zadania, razem około 20 minut.
 
-**Przygotowanie sali:** program Antigravity zainstalowany na komputerach w pracowni albo zgoda na instalację. Studenci z kontami Google, co było zapowiedziane na ćwiczeniach 6. Ty pokazujesz w Claude Code ze swojego konta.
+**Sprawdź przed zajęciami:** stan usług jest z października 2026. Netlify Drop publikuje folder przeciągnięty do przeglądarki. Strona opublikowana bez konta znika po godzinie, a darmowe konto ją zatrzymuje. Przejdź całą ścieżkę raz samodzielnie. Ustal też, gdzie studenci wysyłają linki: czat grupy, formularz albo e-mail.
 
-**Sprawdź przed zajęciami:** stan narzędzi jest z jesieni 2026, a ten rynek zmienia się co kilka tygodni. Sprawdź, czy Antigravity nadal ma darmowy plan i jakie ma limity.
-
-**Plan B, gdy instalacja się nie uda:** dowolny czat AI w przeglądarce plus piaskownica. Student prosi czat o kod HTML i CSS, wkleja go do piaskownicy i robi te same zadania. Traci tylko to, że agent sam zapisuje pliki.
+**Skąd materiał:** publikacja i szlify z dawnych ćwiczeń 8, sekcja z agentem i audyt z dawnych ćwiczeń 7.
 
 </Notes>
 
@@ -35,607 +33,59 @@ order: 10
 <Head kicker="Agenda">Plan zajęć</Head>
 
 <Agenda>
-  <AgendaItem title="Agent zamiast czatu" note="Czym różni się od tego, co robiliśmy na ćwiczeniach 3" />
-  <AgendaItem title="Pierwsza strona z agentem" note="Dobre zadanie i dwadzieścia minut pracy" />
-  <AgendaItem title="Wy poprawiacie" note="Pięć zmian ręcznie i audyt" />
-  <AgendaItem title="Zasady" note="AI w projekcie zaliczeniowym" />
+  <AgendaItem title="Agent dopracowuje projekt" note="Brakująca sekcja i audyt walidatorem oraz Lighthouse" />
+  <AgendaItem title="Publikacja" note="Z folderu na komputerze do adresu w internecie" />
+  <AgendaItem title="Szlify" note="Tytuły, opisy, podgląd linku i recenzja od sąsiada" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Cztery części zajęć.
+**O czym mówisz:** Trzy części, każda kończy się zadaniem w projekcie zaliczeniowym. Na koniec zajęć każdy ma stronę pod publicznym adresem.
 
-**Co znaczą punkty:** Agent zamiast czatu: czym agent różni się od czatu AI, którego studenci używali na ćwiczeniach 3 jako korepetytora. Pierwsza strona z agentem: jak napisać dobre zadanie i dwadzieścia minut pracy z agentem. Wy poprawiacie: pięć zmian w kodzie zrobionych ręcznie, bez AI, oraz audyt, czyli sprawdzenie strony narzędziami. Zasady: na jakich warunkach wolno używać AI w projekcie zaliczeniowym.
+**Co znaczą punkty:** Agent dopracowuje projekt: jedna nowa sekcja zrobiona z agentem, a potem sprawdzenie całej strony walidatorem i narzędziem Lighthouse. Publikacja: przeniesienie folderu projektu na serwer w internecie. Szlify: znaczniki w head, które decydują, jak strona wygląda w Google i w komunikatorach, oraz recenzja od sąsiada na prawdziwym telefonie.
 
-**Zapowiedz ton zajęć:** to nie są zajęcia z zachwytu nad AI ani ze straszenia nią. Sprawdzamy na własnych oczach, co agent robi dobrze, a co źle. I ćwiczymy rolę, która zostaje dla człowieka: opisać cel i ocenić wynik.
+**Pojęcia:** Walidator W3C to narzędzie, które wypisuje błędy w kodzie HTML. Lighthouse to narzędzie w Chrome, które ocenia dostępność, szybkość i dobre praktyki strony.
 
-</Notes>
-
----
-
-<Head kicker="Rozgrzewka · 1 z 3">Zanim oddamy klawiaturę</Head>
-
-<Quiz
-  question="Która linijka w `head` jest warunkiem poprawnego działania strony na telefonie?"
-  answers="`meta charset`|`meta viewport`|`title`|`link rel=&quot;icon&quot;`"
-  correct="2"
-  why="Bez `meta viewport` telefon udaje szeroki ekran komputera i pomniejsza stronę. Za chwilę sprawdzicie, czy agent o niej pamiętał."
-/>
-
-<Notes>
-
-**O czym mówisz:** Pierwsze pytanie rozgrzewki. Poprawna odpowiedź to druga: `meta viewport`.
-
-**Wyjaśnienie:** bez tej linijki telefon udaje szeroki ekran komputera i pomniejsza stronę, przez co tekst jest mikroskopijny.
-
-**Dlaczego pozostałe są złe:** `meta charset` odpowiada za polskie znaki. `title` to tytuł na karcie przeglądarki. Znacznik link z rel="icon" wskazuje ikonę strony. Wszystkie są potrzebne, ale żadna nie dotyczy telefonu.
-
-**Po co ta rozgrzewka:** trzy pytania to jednocześnie lista rzeczy, których studenci będą za chwilę szukać w kodzie napisanym przez AI. Czy agent pamiętał o viewport?
+**Powiedz na początku:** jak będzie wyglądać ocenianie na ćwiczeniach 8 i do kiedy można poprawiać stronę.
 
 </Notes>
 
 ---
 
-<Head kicker="Rozgrzewka · 2 z 3">Zanim oddamy klawiaturę</Head>
-
-<Quiz
-  question="Co łączy etykietę `label` z polem formularza?"
-  answers="Atrybuty `for` i `id` o tej samej wartości|Atrybuty `name` i `class`|Kolejność w kodzie|Nic, wystarczy, że stoją obok siebie"
-  correct="1"
-  why="`for` w etykiecie i takie samo `id` w polu. Bez tego czytnik ekranu nie wie, czego dotyczy pole."
-/>
-
-<Notes>
-
-**O czym mówisz:** Drugie pytanie. Poprawna odpowiedź to pierwsza: atrybuty for i id o tej samej wartości.
-
-**Wyjaśnienie:** atrybut for w etykiecie i takie samo id w polu łączą je w parę. Bez tego czytnik ekranu nie wie, czego dotyczy pole, a kliknięcie w etykietę nie ustawia kursora.
-
-**Dlaczego pozostałe są złe:** name to nazwa, pod którą dane trafiają do serwera, a class służy do stylów. Kolejność w kodzie i sąsiedztwo niczego nie łączą.
-
-**Po co to pytanie:** formularze bez poprawnych etykiet to częsty błąd w kodzie generowanym przez AI.
-
-</Notes>
-
----
-
-<Head kicker="Rozgrzewka · 3 z 3">Zanim oddamy klawiaturę</Head>
-
-<Quiz
-  question="Dlaczego obraz musi mieć atrybut `alt`?"
-  answers="Bo inaczej się nie wyświetli|Bo opisuje obraz czytnikowi ekranu i wyszukiwarce|Bo ustawia rozmiar obrazu|Nie musi, to ozdobnik"
-  correct="2"
-  why="Tekst alternatywny zastępuje obraz wszędzie tam, gdzie nie da się go zobaczyć. Walidator zgłasza jego brak jako błąd."
-/>
-
-<Notes>
-
-**O czym mówisz:** Trzecie pytanie. Poprawna odpowiedź to druga: alt opisuje obraz czytnikowi ekranu i wyszukiwarce.
-
-**Wyjaśnienie:** tekst alternatywny zastępuje obraz wszędzie tam, gdzie nie da się go zobaczyć. Walidator zgłasza jego brak jako błąd.
-
-**Dlaczego pozostałe są złe:** obraz bez alt wyświetli się normalnie. Rozmiar ustawiają width i height. Odpowiedź „nie musi” jest błędna: alt jest obowiązkowy, a przy obrazie czysto ozdobnym zostawia się go pustego.
-
-**Po co to pytanie:** AI zwykle dodaje alt, ale często ogólnikowy, np. „obraz” albo „zdjęcie produktu”. To też będzie do sprawdzenia.
-
-</Notes>
-
----
-
-<Section number="01" title="Agent zamiast czatu" note="Nie odpowiada na pytania, tylko wykonuje pracę" />
-
-<Notes>
-
-**O czym mówisz:** Pierwsza część. Na ćwiczeniach 3 studenci rozmawiali z czatem AI. Agent to następny krok: nie odpowiada na pytania, tylko wykonuje pracę. Sam tworzy pliki, sam je zmienia i sam sprawdza wynik.
-
-**Co będzie w tej części:** porównanie czatu z agentem, schemat pracy agenta, narzędzia na dziś, pokaz na żywo i pytanie do sali.
-
-**Czas:** około 5. minuty. Ta część trwa 20 minut, w tym 10 minut pokazu.
-
-</Notes>
-
----
-
-<Head kicker="Agent zamiast czatu">Czat a agent</Head>
-
-<TwoCol>
-<Col label="Czat (ćwiczenia 3)">
-
-- Odpowiada tekstem
-- Kod kopiujecie i wklejacie sami
-- Nie widzi Waszych plików
-- Dobry do tłumaczenia i pytań
-
-</Col>
-<Col label="Agent (dziś)" panel>
-
-- Pracuje w Waszym folderze
-- Sam tworzy i zmienia pliki
-- Uruchamia, sprawdza i poprawia
-- Dobry do wykonania zadania od początku do końca
-
-</Col>
-</TwoCol>
-
-<Explain>
-  <Term word="Agent kodujący">Program z modelem AI, który dostaje cel, sam planuje kroki, zapisuje pliki i sprawdza wynik. Człowiek zatwierdza i ocenia.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Czat i agent korzystają z tego samego rodzaju AI, ale pracują inaczej.
-
-**Co widać:** Po lewej czat, znany z ćwiczeń 3: odpowiada tekstem. Kod trzeba samemu skopiować i wkleić. Nie widzi plików na komputerze. Jest dobry do tłumaczenia i odpowiadania na pytania. Po prawej agent: pracuje w folderze na komputerze użytkownika. Sam tworzy i zmienia pliki. Uruchamia, sprawdza i poprawia. Jest dobry do wykonania zadania od początku do końca.
-
-**Pojęcia:** Agent kodujący to program z modelem AI, który dostaje cel, sam planuje kroki, zapisuje pliki i sprawdza wynik. Człowiek zatwierdza i ocenia.
-
-**Zmiana ról:** na ćwiczeniach 3 AI było korepetytorem: tłumaczyło, a studenci pisali. Dziś role się odwracają: AI pisze, a studenci są recenzentami.
-
-**Zasada bezpieczeństwa:** agent widzi wszystko, co jest w folderze, w którym go uruchomiono. Dlatego uruchamia się go w osobnym, pustym folderze, a nie na pulpicie ani w folderze z dokumentami.
-
-</Notes>
-
----
-
-<Head kicker="Agent zamiast czatu">Jak pracuje agent</Head>
-
-<NodeFlow nodes="Zadanie:opisujecie cel|Plan:agent rozpisuje kroki|Kod:tworzy i zmienia pliki|Sprawdzenie:otwiera stronę, szuka błędów|Wy:przeglądacie i akceptujecie" />
-
-<Explain>
-  <Term word="Pętla agenta">Agent nie kończy na napisaniu kodu. Sprawdza wynik, widzi błąd, poprawia i sprawdza ponownie, aż uzna zadanie za wykonane.</Term>
-</Explain>
-
-<Notes>
-
-**O czym mówisz:** Agent pracuje w pętli. Nie kończy na napisaniu kodu, tylko sam sprawdza, co mu wyszło.
-
-**Co widać:** Pięć bloczków. Zadanie: człowiek opisuje cel. Plan: agent rozpisuje kroki. Kod: agent tworzy i zmienia pliki. Sprawdzenie: agent otwiera stronę i szuka błędów. Wy: człowiek przegląda wynik i go akceptuje.
-
-**Pojęcia:** Pętla agenta to powtarzany cykl: agent sprawdza wynik, widzi błąd, poprawia i sprawdza ponownie, aż uzna zadanie za wykonane.
-
-**Najważniejszy jest ostatni bloczek:** agent kończy pracę wtedy, gdy sam uzna, że skończył. To, czy wynik jest dobry, ocenia człowiek.
-
-**O zgodach:** agent pyta o zgodę przed działaniami, które zmieniają coś poza folderem albo usuwają pliki. Tych pytań nie wyłączamy i nie klikamy „tak” bez czytania.
-
-</Notes>
-
----
-
-<Head kicker="Agent zamiast czatu">Narzędzia na dziś</Head>
-
-<Tools>
-  <Tool name="Antigravity" by="Google" tag="darmowy plan" url="antigravity.google">
-    Na nim pracujecie. Edytor kodu z wbudowanym agentem, logowanie kontem Google.
-  </Tool>
-  <Tool name="Claude Code" by="Anthropic" tag="płatny plan" url="claude.com/product/claude-code">
-    Na nim pokazuję. Agent w terminalu, w edytorze i w aplikacji. Tak powstała strona z tymi slajdami.
-  </Tool>
-  <Tool name="Plan B" by="Czat AI i piaskownica" tag="bez instalacji">
-    Prosicie czat o kod, wklejacie do piaskownicy. Dalsze zadania są te same.
-  </Tool>
-</Tools>
-
-<Notes>
-
-**O czym mówisz:** Z jakich narzędzi korzystamy dziś.
-
-**Co widać:** Trzy karty. Antigravity od Google: na nim pracują studenci. To edytor kodu z wbudowanym agentem, z darmowym planem i logowaniem kontem Google. Claude Code od firmy Anthropic: na nim pokazujesz Ty. Agent działający w terminalu, w edytorze i w aplikacji, na płatnym planie. Tym narzędziem powstała strona z tymi slajdami. Plan B: czat AI i piaskownica, bez instalacji.
-
-**Pojęcia:** Terminal to okno, w którym wpisuje się polecenia tekstowe zamiast klikać. Plan to rodzaj abonamentu: darmowy ma limity liczby zadań.
-
-**Stan na jesień 2026:** Antigravity ma darmowy plan z limitami dla osób prywatnych. Claude Code jest dostępny od płatnego planu Pro. Sprawdź oba przed zajęciami.
-
-**Podobne narzędzia:** Codex od OpenAI, Cursor, GitHub Copilot. Zasada pracy jest ta sama, więc umiejętność z dzisiejszych zajęć przenosi się na każde z nich.
-
-**Uprzedź o limitach:** darmowy plan pozwala na ograniczoną liczbę zadań. Dlatego jedno, dobrze opisane zadanie jest lepsze niż dziesięć poprawek w stylu „zrób ładniej”.
-
-</Notes>
-
----
-
-<Head kicker="Pokaz na żywo · 10 min">Pusty folder, jedno polecenie, gotowa strona</Head>
-
-1. Tworzę pusty folder i uruchamiam w nim agenta.
-2. Wpisuję zadanie i proszę najpierw o plan.
-3. Czytam plan. Poprawiam, jeśli agent zrozumiał coś inaczej.
-4. Agent tworzy pliki. Patrzymy, jakie i w jakiej kolejności.
-5. Otwieram stronę w przeglądarce.
-
-<Notes>
-
-**O czym mówisz:** Pokaz na żywo. W pustym folderze, jednym poleceniem, powstaje gotowa strona. Komentuj na głos wszystko, co widać na ekranie.
-
-**Co widać:** Pięć kroków pokazu. Pusty folder i uruchomienie agenta. Wpisanie zadania z prośbą o plan. Czytanie planu i ewentualna poprawka. Agent tworzy pliki. Otwarcie strony w przeglądarce.
-
-**Polecenie do wpisania:** „Zbuduj w tym folderze stronę główną kawiarni BREW we Wrocławiu. Czysty HTML i jeden plik style.css, bez frameworków i bez JavaScriptu. Sekcje: nagłówek z menu, hero, trzy karty z ofertą, formularz kontaktowy, stopka. Jasna, dużo bieli, jeden kolor akcentu. Semantyczne znaczniki, opisy alt, wersja na telefon. Najpierw pokaż plan.”
-
-**Na co zwrócić uwagę sali:** agent tworzy index.html i style.css, czyli dokładnie te pliki, które studenci pisali ręcznie. Otwórz index.html w edytorze i pokaż znajome znaczniki: header, nav, main, section, footer.
-
-**Nie ukrywaj potknięć:** jeśli agent wstawi obraz, którego nie ma, albo zrobi coś inaczej niż w poleceniu, to najlepszy moment pokazu. Powiedz: „właśnie dlatego ktoś musi to sprawdzić”.
-
-**Plan B, gdy pokaz się nie uda (sieć, limit):** otwórz stronę przykładową kawiarni i powiedz, że powstała tym samym sposobem.
-
-**Czas:** 10 minut.
-
-</Notes>
-
----
-
-<Ask
-  title="Po co uczyliśmy się tego ręcznie?"
-  lead="Żeby wiedzieć, co agent zrobił dobrze, co źle i jak to poprawić. Bez tego jesteście pasażerami."
-/>
-
-<Notes>
-
-**O czym mówisz:** Zadaj pytanie sali, zanim przeczytasz odpowiedź ze slajdu. Skoro agent robi stronę w trzy minuty, po co było sześć spotkań pracy ręcznej?
-
-**Dobre odpowiedzi z sali:** „żeby umieć poprawić”, „żeby wiedzieć, o co prosić”, „żeby zauważyć błąd”.
-
-**Odpowiedź ze slajdu:** żeby wiedzieć, co agent zrobił dobrze, co źle i jak to poprawić. Bez tej wiedzy człowiek jest pasażerem: jedzie tam, dokąd wiezie go AI, i nie wie, czy to dobry kierunek.
-
-**Porównanie:** kalkulator nie zwalnia z rozumienia, czy wynik ma sens. Kto nie umie oszacować wyniku, nie zauważy, że wpisał o jedno zero za dużo.
-
-</Notes>
-
----
-
-<Section number="02" title="Pierwsza strona z agentem" note="Dobre zadanie to połowa wyniku" />
-
-<Notes>
-
-**O czym mówisz:** Druga część. Teraz studenci sami budują stronę z agentem. Jakość wyniku zależy głównie od tego, jak opiszą zadanie.
-
-**Co będzie w tej części:** budowa dobrego polecenia, losowanie „klienta”, zadanie na 20 minut i lista kontrolna do czytania kodu od AI.
-
-**Czas:** około 25. minuty. Ta część trwa 30 minut, w tym 20 minut zadania.
-
-</Notes>
-
----
-
-<Head kicker="Pierwsza strona z agentem">Anatomia zadania dla agenta</Head>
-
-<PromptParts
-  lang="Polecenie dla agenta"
-  parts="Zbuduj stronę główną dla pracowni ceramiki:cel;czysty HTML i jeden plik CSS, bez frameworków i JavaScriptu:ograniczenia;nagłówek z menu, hero, trzy karty, formularz, stopka:struktura;jasna, dużo bieli, jeden kolor akcentu:styl;semantyczne znaczniki, opisy alt, wersja na telefon:jakość;najpierw pokaż plan:sposób pracy"
-/>
-
-<Notes>
-
-**O czym mówisz:** Dobre polecenie dla agenta ma sześć części. Im mniej agent musi zgadywać, tym mniej trzeba potem poprawiać.
-
-**Co widać:** Jedno polecenie rozłożone na części. Cel: zbuduj stronę główną dla pracowni ceramiki. Ograniczenia: czysty HTML i jeden plik CSS, bez frameworków i JavaScriptu. Struktura: nagłówek z menu, hero, trzy karty, formularz, stopka. Styl: jasna, dużo bieli, jeden kolor akcentu. Jakość: semantyczne znaczniki, opisy alt, wersja na telefon. Sposób pracy: najpierw pokaż plan.
-
-**Pojęcia:** Prompt to polecenie wpisywane do AI. Framework to gotowy zestaw cudzego kodu, np. Bootstrap albo Tailwind. Hero to duża sekcja powitalna na górze strony. Semantyczne znaczniki to znaczniki z nazwą mówiącą, czym jest treść, np. header, nav, main.
-
-**Trzy części najważniejsze dla nas:** Ograniczenia: bez nich agent chętnie sięga po frameworki i JavaScript, a wtedy student dostaje kod, którego nie umie przeczytać. Jakość: to lista wymagań z naszych wykładów, podana wprost. Sposób pracy: „najpierw plan” pozwala złapać nieporozumienie, zanim powstanie pięćset linijek kodu.
-
-</Notes>
-
----
-
-<Head kicker="Pierwsza strona z agentem">Wasz klient na dziś</Head>
+<Head kicker="Zanim opublikujecie">Lista kontrolna projektu</Head>
 
 <Agenda>
-  <AgendaItem title="Piekarnia rzemieślnicza" note="Chleb na zakwasie, sprzedaż w sobotę rano" />
-  <AgendaItem title="Fryzjer dla psów" note="Strzyżenie, kąpiele, odbiór z domu" />
-  <AgendaItem title="Szkoła jogi" note="Zajęcia dla początkujących, grafik tygodniowy" />
-  <AgendaItem title="Serwis rowerowy" note="Przeglądy przed sezonem, naprawy od ręki" />
-  <AgendaItem title="Wypożyczalnia kajaków" note="Spływy jednodniowe, transport w cenie" />
-  <AgendaItem title="Food truck z pierogami" note="Menu tygodnia i miejsca postoju" />
+  <AgendaItem title="Poprawny HTML" note="Walidator bez błędów na każdej podstronie" />
+  <AgendaItem title="Struktura" note="header, nav, main, footer, jeden h1, nagłówki po kolei" />
+  <AgendaItem title="Osobny CSS" note="Jeden arkusz podpięty do wszystkich podstron" />
+  <AgendaItem title="Układ" note="Nawigacja i karty na flexboksie, treść w kontenerze" />
+  <AgendaItem title="Telefon" note="Jedna kolumna, nic nie wystaje, formularz działa" />
+  <AgendaItem title="Dostępność" note="Opisy alt, czytelny kontrast, etykiety pól" />
 </Agenda>
 
 <Notes>
 
-**O czym mówisz:** Każdy dostaje wymyślonego klienta, dla którego zbuduje stronę. Sześć firm do wyboru.
+**O czym mówisz:** Lista kontrolna projektu. To jest zarazem rubryka oceny, czyli lista kryteriów, według których oceniasz.
 
-**Co widać:** Sześć firm z krótkim opisem: piekarnia rzemieślnicza, fryzjer dla psów, szkoła jogi, serwis rowerowy, wypożyczalnia kajaków, food truck z pierogami. Opis przy każdej to podpowiedź, co ma być na stronie.
+**Co widać, punkt po punkcie:** Poprawny HTML: walidator W3C nie zgłasza błędów na żadnej podstronie. Struktura: znaczniki header, nav, main i footer, jeden nagłówek h1, kolejne poziomy nagłówków bez przeskakiwania. Osobny CSS: jeden arkusz podpięty do wszystkich podstron. Układ: nawigacja i karty ustawione flexboksem, treść w kontenerze, czyli pudełku o ograniczonej szerokości na środku strony. Telefon: jedna kolumna, nic nie wystaje poza ekran, formularz działa. Dostępność: opisy alt przy obrazach, czytelny kontrast, etykiety pól formularza.
 
-**Jak przydzielić:** bez dyskusji. Numer stanowiska albo miejsce w rzędzie, liczone od jednego do sześciu. Sąsiedzi mają wtedy różne firmy i nie da się skopiować polecenia.
+**Siódme kryterium, którego nie ma na liście:** rozmowa. Student wyjaśnia dwa wskazane fragmenty własnego kodu.
 
-**Wyjątek:** kto ma własny pomysł, może go użyć. Ważne, żeby to nie był temat projektu zaliczeniowego. Dziś ćwiczymy na boku.
-
-</Notes>
-
----
-
-<Exercise title="Landing z agentem" time="20 min" result="Strona główna wylosowanej firmy: działa w przeglądarce, powstała z jednego polecenia i najwyżej trzech poprawek.">
-
-1. Utwórzcie pusty folder i otwórzcie go w Antigravity.
-2. Napiszcie zadanie według anatomii z poprzedniego slajdu. Poproście najpierw o plan.
-3. Przeczytajcie plan. Jeśli czegoś brakuje, dopiszcie to przed startem.
-4. Otwórzcie gotową stronę w przeglądarce i w trybie telefonu.
-5. **Dla szybszych:** poproście o podstronę z cennikiem w tym samym stylu.
-
-</Exercise>
-
-<Notes>
-
-**O czym mówisz:** Główne zadanie: strona główna dla przydzielonej firmy, zbudowana jednym poleceniem i najwyżej trzema poprawkami.
-
-**Co robią studenci:** Tworzą pusty folder i otwierają go w Antigravity. Piszą zadanie według sześciu części z poprzedniego slajdu i proszą najpierw o plan. Czytają plan i dopisują to, czego brakuje, zanim agent zacznie. Otwierają gotową stronę w przeglądarce i w trybie telefonu.
-
-**Pojęcia:** Landing, pełna nazwa landing page, to strona, na którą trafia użytkownik po kliknięciu w reklamę albo link. Tu po prostu: jednostronicowa strona firmy.
-
-**Na co patrzeć, chodząc po sali:** czytaj polecenia. Najczęstszy błąd to jedno zdanie w rodzaju „zrób stronę dla piekarni”. Poproś o dopisanie ograniczeń i struktury.
-
-**Po co limit trzech poprawek:** uczy pisać pełne polecenie zamiast poprawiać po kawałku. Przy okazji oszczędza darmowy plan.
-
-**Typowe problemy techniczne:** Logowanie kontem Google. Agent pracujący w złym folderze. Pytania o zgodę zatwierdzane bez czytania.
-
-**Plan B:** czat AI w przeglądarce. Student prosi o plik index.html z CSS w znaczniku style albo o dwa osobne pliki, a kod wkleja do piaskownicy.
-
-**Czas:** 20 minut.
+**Jak prowadzić:** daj trzy minuty na samodzielne przejście listy. Kto ma braki, poprawia je dziś: w części z agentem albo w „Szlifach”, już po publikacji. Opublikowaną stronę można aktualizować.
 
 </Notes>
 
 ---
 
-<Head kicker="Pierwsza strona z agentem">Czego szukać w kodzie od AI</Head>
-
-<Agenda>
-  <AgendaItem title="Struktura" note="Są header, nav, main i footer czy same div?" />
-  <AgendaItem title="Nagłówki" note="Jeden h1? Poziomy po kolei?" />
-  <AgendaItem title="Obrazy" note="Skąd są? Czy pliki istnieją? Co jest w alt?" />
-  <AgendaItem title="CSS" note="Jeden plik z klasami czy style wpisane w znaczniki?" />
-  <AgendaItem title="Układ" note="Flexbox lub grid? Gdzie jest display: flex?" />
-  <AgendaItem title="Telefon" note="Jest meta viewport? Są media queries?" />
-</Agenda>
+<Section number="01" title="Agent dopracowuje projekt" note="Brakująca sekcja i twarde sprawdzenie jakości" />
 
 <Notes>
 
-**O czym mówisz:** Strona jest gotowa. Teraz najważniejsza umiejętność: przeczytać kod, którego się nie pisało. Sześć pytań do każdej strony od AI.
+**O czym mówisz:** Pierwsza część. Agent pomaga dokończyć projekt, ale ostatnie słowo mają narzędzia i człowiek. Najpierw jedna nowa sekcja, potem audyt całej strony.
 
-**Co widać, punkt po punkcie:** Struktura: czy są header, nav, main i footer, czy same pudełka div? Nagłówki: czy jest jeden h1 i czy poziomy idą po kolei? Obrazy: skąd są, czy pliki istnieją i co jest w alt? CSS: czy jest jeden plik z klasami, czy style wpisane w znaczniki atrybutem style? Układ: flexbox czy grid, i na którym elemencie jest display: flex? Telefon: czy jest meta viewport i czy są media queries?
+**Co będzie w tej części:** zadanie „Sekcja w Waszym projekcie” z agentem i zadanie „Audyt” z walidatorem W3C i Lighthouse.
 
-**Jak prowadzić:** pięć minut czytania własnego kodu z tą listą. Niech każdy znajdzie odpowiedź na wszystkie sześć pytań. To dokładnie te tematy, które przerabialiśmy przez sześć ćwiczeń.
-
-**Moment satysfakcji:** kod, który dwa miesiące temu wyglądał jak szyfr, teraz da się przeczytać. Powiedz to głośno.
-
-**Zapytaj trzy osoby, co znalazły:** zwykle wychodzą obrazy z adresów, które nie istnieją, albo z zewnętrznego serwisu, o który nikt nie prosił.
-
-</Notes>
-
----
-
-<Section number="03" title="Wy poprawiacie" note="Agent napisał. Teraz praca człowieka" />
-
-<Notes>
-
-**O czym mówisz:** Trzecia część. Agent napisał stronę. Teraz praca człowieka: zmienić to, co trzeba, własnymi rękami i sprawdzić jakość narzędziami.
-
-**Co będzie w tej części:** pięć ręcznych zmian w kodzie od AI, lista typowych błędów AI, jak prosić o poprawkę i audyt walidatorem oraz narzędziem Lighthouse.
-
-**Czas:** około 55. minuty. Ta część trwa 25 minut: zadania 15 i 10 minut.
-
-</Notes>
-
----
-
-<Exercise title="Pięć zmian ręcznie" time="15 min" result="Strona zmieniona w pięciu miejscach bez udziału AI.">
-
-1. Zmieńcie kolor akcentu na całej stronie.
-2. Dodajcie czwartą kartę z własną treścią.
-3. Zmieńcie tekst `h1` i treść `title`.
-4. Poprawcie jeden opis `alt` tak, żeby mówił, co naprawdę widać.
-5. **Dla szybszych:** znajdźcie w CSS regułę, która nic nie robi, i ją usuńcie.
-
-</Exercise>
-
-<Notes>
-
-**O czym mówisz:** Zadanie bez AI. Agent jest zamknięty, studenci edytują pliki sami. To sprawdzian z całego semestru, tylko na cudzym kodzie.
-
-**Co robią studenci:** Zmieniają kolor akcentu na całej stronie. Dodają czwartą kartę z własną treścią. Zmieniają tekst nagłówka h1 i treść znacznika title. Poprawiają jeden opis alt tak, żeby mówił, co naprawdę widać.
-
-**Czego uczy każda zmiana:** Kolor akcentu pokazuje jakość kodu. Jeśli agent użył zmiennej CSS, to jedna linijka. Jeśli wpisał kolor w dwudziestu miejscach, to dwadzieścia poprawek albo funkcja „znajdź i zamień” w edytorze (Ctrl+H). Czwarta karta wymaga zrozumienia, jak agent zbudował układ. Skopiowanie bloku HTML wystarczy, jeśli karty mają flex: 1 albo leżą w siatce grid.
-
-**Krok dla szybszych:** reguła, która nic nie robi, to np. reguła dla klasy, której nie ma w HTML.
-
-**Zasada na wypadek utknięcia:** kto stoi w miejscu dłużej niż trzy minuty, może zapytać AI o wyjaśnienie fragmentu kodu. Poprawkę wpisuje jednak sam.
-
-**Czas:** 15 minut.
-
-</Notes>
-
----
-
-<Head kicker="Wy poprawiacie">Gdzie AI się myli</Head>
-
-<Agenda>
-  <AgendaItem title="Zmyślone pliki i linki" note="Obrazy, których nie ma, adresy donikąd" />
-  <AgendaItem title="Za dużo kodu" note="Klasy i reguły, których nic nie używa" />
-  <AgendaItem title="Ogólnikowe opisy" note="alt o treści „obraz” albo „zdjęcie”" />
-  <AgendaItem title="Słaby kontrast" note="Modny jasnoszary tekst na białym tle" />
-  <AgendaItem title="Ignorowanie ograniczeń" note="Framework albo skrypt mimo prośby" />
-  <AgendaItem title="Pewność siebie" note="„Gotowe, wszystko działa” bez sprawdzenia" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Sześć typowych błędów AI przy budowaniu stron. Po zadaniu prawie każdy student ma u siebie co najmniej dwa.
-
-**Co widać, punkt po punkcie:** Zmyślone pliki i linki: obrazy, których nie ma, i adresy prowadzące donikąd. Za dużo kodu: klasy i reguły, których nic nie używa. Ogólnikowe opisy: alt o treści „obraz” albo „zdjęcie”. Słaby kontrast: modny jasnoszary tekst na białym tle. Ignorowanie ograniczeń: framework albo skrypt mimo wyraźnej prośby, żeby ich nie było. Pewność siebie: komunikat „Gotowe, wszystko działa” bez sprawdzenia.
-
-**Skąd te błędy:** nie wynikają ze „złej woli” AI. Model przewiduje najbardziej prawdopodobny kod, a w internecie, na którym się uczył, jest mnóstwo stron z dokładnie tymi wadami.
-
-**Zapytaj salę:** które z tych błędów ktoś znalazł u siebie?
-
-**Najgroźniejszy jest ostatni:** agent raportuje sukces tym samym tonem, niezależnie od tego, czy strona działa. Raport agenta nie jest dowodem. Dowodem jest otwarta strona, walidator i Lighthouse.
-
-</Notes>
-
----
-
-<Head kicker="Wy poprawiacie">Jak prosić o poprawkę</Head>
-
-<TwoCol>
-<Col label="Agent musi zgadywać" alt>
-
-- „Popraw to”
-- „Zrób ładniej”
-- „Nie działa na telefonie”
-- „Coś jest nie tak z menu”
-
-</Col>
-<Col label="Agent wie, co zrobić">
-
-- „W sekcji hero wyśrodkuj tekst w pionie”
-- „Poniżej 700 pikseli karty mają stać w kolumnie”
-- „Walidator zgłasza: [wklejony komunikat]”
-- Zrzut ekranu z zaznaczonym problemem
-
-</Col>
-</TwoCol>
-
-<Notes>
-
-**O czym mówisz:** Jak poprosić agenta o poprawkę, żeby nie musiał zgadywać.
-
-**Co widać:** Po lewej prośby, przy których agent zgaduje: „Popraw to”, „Zrób ładniej”, „Nie działa na telefonie”, „Coś jest nie tak z menu”. Po prawej prośby, po których agent wie, co zrobić: „W sekcji hero wyśrodkuj tekst w pionie”. „Poniżej 700 pikseli karty mają stać w kolumnie”. „Walidator zgłasza:” i wklejony komunikat. Zrzut ekranu z zaznaczonym problemem.
-
-**Trzy składniki dobrej poprawki:** gdzie (która sekcja, który element), co jest teraz i co ma być.
-
-**Tu widać, po co był semestr:** żeby powiedzieć „karty w kolumnie poniżej 700 pikseli”, trzeba wiedzieć, że istnieje flex-direction i media query. Słownictwo z zajęć jest językiem rozmowy z agentem.
-
-**Rada:** komunikat walidatora wklejony w całości to jedna z najskuteczniejszych poprawek. Agent dostaje dokładny opis błędu i numer linii.
-
-</Notes>
-
----
-
-<Exercise title="Audyt" time="10 min" result="Lista problemów znalezionych na stronie od AI i co najmniej jeden naprawiony.">
-
-1. Sprawdźcie `index.html` w walidatorze W3C. Ile błędów?
-2. Uruchomcie Lighthouse: kategorie Accessibility i Best practices.
-3. Wybierzcie jeden problem i poproście agenta o naprawę konkretnym poleceniem.
-4. Sprawdźcie ponownie. Naprawił? Czy czegoś przy okazji nie zepsuł?
-5. **Dla szybszych:** naprawcie drugi problem ręcznie i porównajcie, co było szybsze.
-
-</Exercise>
-
-<Notes>
-
-**O czym mówisz:** Zadanie: sprawdzić stronę od AI dwoma narzędziami, znaleźć problemy i naprawić przynajmniej jeden.
-
-**Co robią studenci:** Sprawdzają index.html w walidatorze W3C i liczą błędy. Uruchamiają Lighthouse z kategoriami Accessibility i Best practices. Wybierają jeden problem i proszą agenta o naprawę konkretnym poleceniem. Sprawdzają ponownie tym samym narzędziem.
-
-**Gdzie są narzędzia:** walidator to strona validator.w3.org, zakładka „Validate by Direct Input”, do której wkleja się cały kod. Lighthouse to zakładka w narzędziach deweloperskich Chrome, otwieranych klawiszem F12.
-
-**Pojęcia:** Audyt to systematyczne sprawdzenie według listy kryteriów. Accessibility to dostępność. Best practices to dobre praktyki, czyli zestaw ogólnych zasad poprawnej i bezpiecznej strony.
-
-**Najważniejszy jest krok czwarty:** każdą poprawkę agenta sprawdzamy sami, tym samym narzędziem, które wykryło problem. Zdarza się, że agent naprawia jeden błąd i wprowadza dwa nowe. Jeśli komuś się to trafi, pokaż to całej sali.
-
-**Czas:** 10 minut.
-
-</Notes>
-
----
-
-<Head kicker="Zamknięcie">Na co uważać przy pracy z agentem</Head>
-
-<Agenda>
-  <AgendaItem title="Osobny folder" note="Agent widzi wszystko, co jest w folderze, w którym pracuje" />
-  <AgendaItem title="Zgody" note="Czytajcie, o co pyta, zanim klikniecie „tak”" />
-  <AgendaItem title="Hasła i dane" note="Nigdy w poleceniach ani w plikach projektu" />
-  <AgendaItem title="Kopia" note="Zapiszcie działającą wersję, zanim poprosicie o dużą zmianę" />
-  <AgendaItem title="Prawa do treści" note="Obrazy i teksty na stronie muszą być Wasze albo na licencji" />
-  <AgendaItem title="Limity" note="Darmowy plan kończy się szybciej, niż się wydaje" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Sześć zasad bezpiecznej pracy z agentem. Przydadzą się w każdej pracy, nie tylko przy stronach.
-
-**Co widać, punkt po punkcie:** Osobny folder: agent widzi wszystko, co jest w folderze, w którym pracuje. Zgody: czytajcie, o co agent pyta, zanim klikniecie „tak”. Hasła i dane: nigdy w poleceniach ani w plikach projektu. Kopia: zapiszcie działającą wersję, zanim poprosicie o dużą zmianę. Prawa do treści: obrazy i teksty na stronie muszą być Wasze albo użyte zgodnie z licencją. Limity: darmowy plan kończy się szybciej, niż się wydaje.
-
-**O kopii:** na tym etapie to po prostu skopiowany folder z dopiskiem w nazwie, np. z datą. Programiści używają do tego systemu Git, który zapisuje historię zmian w plikach. Jest poza zakresem przedmiotu, ale warto wiedzieć, że istnieje.
-
-**O danych:** danych klientów i danych firmowych nie wkleja się do narzędzi AI bez zgody pracodawcy. To zasada, która przyda się w każdej pracy.
-
-**Czas:** około 80. minuty.
-
-</Notes>
-
----
-
-<Head kicker="Projekt">AI w projekcie zaliczeniowym</Head>
-
-<Agenda>
-  <AgendaItem title="Wolno, od dziś" note="Agent i czat jako pomoc przy projekcie" />
-  <AgendaItem title="Rozumiecie każdy fragment" note="Przy oddaniu padną dwa pytania o Wasz kod" />
-  <AgendaItem title="Kamień milowy 6" note="Jedna nowa sekcja zrobiona z AI i sprawdzona przez Was" />
-  <AgendaItem title="Opis własnymi słowami" note="Komentarz w kodzie: co zrobiło AI, co poprawiliście" />
-  <AgendaItem title="Te same wymagania" note="Walidator bez błędów, alt, kontrast, wersja na telefon" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Zasady używania AI w projekcie zaliczeniowym i szósty etap projektu.
-
-**Co widać, punkt po punkcie:** Wolno, od dziś: agent i czat jako pomoc przy projekcie. Rozumiecie każdy fragment: przy oddaniu padną dwa pytania o Wasz kod. Kamień milowy 6: jedna nowa sekcja zrobiona z AI i sprawdzona przez Was. Opis własnymi słowami: komentarz w kodzie o tym, co zrobiło AI, a co poprawiliście. Te same wymagania: walidator bez błędów, opisy alt, kontrast, wersja na telefon.
-
-**Zasada łatwa do zapamiętania:** wolno użyć wszystkiego, co potraficie wyjaśnić. Kod, którego autor nie rozumie, nie jest zaliczony, niezależnie od tego, kto go napisał.
-
-**Pomysły na nową sekcję:** opinie klientów, cennik, najczęstsze pytania, galeria.
-
-**Jak ma wyglądać opis:** komentarz w HTML, czyli tekst między `<!--` a `-->`, nad nową sekcją. Dwa zdania: co wygenerowało AI i co zostało poprawione ręcznie.
-
-**Dopasuj:** do własnych zasad zaliczenia i do regulaminu uczelni dotyczącego AI.
-
-</Notes>
-
----
-
-<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
-
-<Agenda>
-  <AgendaItem title="Agent" note="Planuje, pisze pliki, sprawdza, poprawia" />
-  <AgendaItem title="Zadanie" note="Cel, ograniczenia, struktura, styl, jakość, najpierw plan" />
-  <AgendaItem title="Czytanie kodu" note="Sześć pytań do każdej strony od AI" />
-  <AgendaItem title="Poprawki" note="Gdzie, co jest, co ma być" />
-  <AgendaItem title="Dowód" note="Przeglądarka, walidator, Lighthouse, a nie raport agenta" />
-  <AgendaItem title="Wasza rola" note="Opisać cel i ocenić wynik" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Podsumowanie w sześciu hasłach.
-
-**Co powtarzasz:** Agent planuje, pisze pliki, sprawdza i poprawia. Dobre zadanie ma cel, ograniczenia, strukturę, styl, wymagania jakości i prośbę o plan. Czytanie kodu to sześć pytań do każdej strony od AI: struktura, nagłówki, obrazy, CSS, układ, telefon. Dobra poprawka mówi: gdzie, co jest teraz i co ma być. Dowodem jakości jest przeglądarka, walidator i Lighthouse, a nie raport agenta. Rola człowieka to opisać cel i ocenić wynik.
-
-**Pytanie na pożegnanie:** co było dziś szybsze z AI, a co szybciej zrobilibyście sami? Odpowiedzi bywają zaskakujące: zmiana jednego koloru czy tekstu jest szybsza ręcznie.
-
-</Notes>
-
----
-
-<Ask
-  kicker="Następne ćwiczenia"
-  title="Wasze strony trafiają do internetu"
-  lead="Publikacja, ostatnie szlify i pokaz projektów. Przynieście gotowy projekt i telefon."
-/>
-
-<Notes>
-
-**O czym mówisz:** Zapowiedź ostatnich ćwiczeń. Strony studentów trafią do internetu, pod prawdziwy adres. Będą też ostatnie poprawki i pokaz projektów.
-
-**Przypomnij, co ma być gotowe na ćwiczenia 8:** wszystkie sześć kamieni milowych i cały folder projektu ze sobą. Do tego telefon, bo strony będziemy sprawdzać na prawdziwych urządzeniach.
-
-**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
-
-</Notes>
-
----
-
-<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
-
-<Notes>
-
-**O czym mówisz:** Część dodatkowa. Dwa zadania, razem 25 minut.
-
-**Co jest w środku:** nowa sekcja w projekcie zaliczeniowym zrobiona z agentem, czyli początek szóstego etapu projektu, oraz pojedynek na polecenia w parach.
+**Czas:** około 5. minuty. Ta część trwa 25 minut: zadania 15 i 10 minut.
 
 </Notes>
 
@@ -653,7 +103,7 @@ order: 10
 
 <Notes>
 
-**O czym mówisz:** Zadanie dodatkowe i zarazem początek szóstego etapu projektu: nowa sekcja we własnej stronie, zrobiona z agentem.
+**O czym mówisz:** Pierwsze zadanie dnia: projekt dostaje jedną nową sekcję, zrobioną z agentem. To ostatnia okazja, żeby uzupełnić braki z listy kontrolnej przed publikacją.
 
 **Co robią studenci:** Robią kopię folderu projektu. Otwierają projekt w Antigravity i proszą o jedną nową sekcję w istniejącym stylu. W poleceniu piszą wprost: użyj klas i kolorów, które już są w style.css. Czytają zmiany i sprawdzają, czy agent ruszył coś poza nową sekcją.
 
@@ -661,7 +111,7 @@ order: 10
 
 **Pułapki:** Agent dopisuje własne kolory i klasy zamiast użyć istniejących. Albo „przy okazji” przepisuje pół arkusza. Stąd kopia folderu przed startem i czytanie zmian po zakończeniu.
 
-**Krok dla szybszych:** komentarz w HTML o tym, co zrobiło AI, a co zostało poprawione ręcznie. To wymóg szóstego etapu projektu.
+**Krok dla szybszych:** komentarz w HTML o tym, co zrobiło AI, a co zostało poprawione ręcznie. Przyda się przy pytaniach o kod na ćwiczeniach 8.
 
 **Czas:** 15 minut.
 
@@ -669,26 +119,378 @@ order: 10
 
 ---
 
-<Exercise title="Pojedynek promptów" time="10 min" result="Dwie wersje tej samej sekcji i wniosek, które polecenie było lepsze.">
+<Exercise title="Audyt" time="10 min" result="Lista problemów znalezionych na stronie od AI i co najmniej jeden naprawiony.">
 
-1. W parach wybierzcie jedną sekcję do zbudowania, np. cennik.
-2. Każda osoba pisze własne polecenie, bez podglądania.
-3. Porównajcie wyniki: kod i wygląd.
-4. Które polecenie dało lepszy efekt? Co w nim było?
-5. **Dla szybszych:** napiszcie wspólnie trzecie polecenie z najlepszych części obu.
+1. Sprawdźcie `index.html` w walidatorze W3C. Ile błędów?
+2. Uruchomcie Lighthouse: kategorie Accessibility i Best practices.
+3. Wybierzcie jeden problem i poproście agenta o naprawę konkretnym poleceniem.
+4. Sprawdźcie ponownie. Naprawił? Czy czegoś przy okazji nie zepsuł?
+5. **Dla szybszych:** naprawcie drugi problem ręcznie i porównajcie, co było szybsze.
 
 </Exercise>
 
 <Notes>
 
-**O czym mówisz:** Zadanie dodatkowe w parach. Pokazuje wprost, że jakość wyniku zależy od polecenia.
+**O czym mówisz:** Zadanie: sprawdzić cały projekt dwoma narzędziami, znaleźć problemy i naprawić przynajmniej jeden. Walidator bez błędów to warunek zaliczenia projektu.
 
-**Co robią studenci:** W parach wybierają jedną sekcję do zbudowania, np. cennik. Każda osoba pisze własne polecenie, bez podglądania sąsiada. Porównują wyniki: kod i wygląd. Ustalają, które polecenie dało lepszy efekt i co w nim było.
+**Co robią studenci:** Sprawdzają index.html w walidatorze W3C i liczą błędy. Uruchamiają Lighthouse z kategoriami Accessibility i Best practices. Wybierają jeden problem i proszą agenta o naprawę konkretnym poleceniem. Sprawdzają ponownie tym samym narzędziem.
 
-**Jak podsumować:** poproś jedną parę o przeczytanie obu poleceń na głos i pokazanie różnicy w wyniku. Zwykle wygrywa polecenie z ograniczeniami i z opisem struktury.
+**Gdzie są narzędzia:** walidator to strona validator.w3.org, zakładka „Validate by Direct Input”, do której wkleja się cały kod. Lighthouse to zakładka w narzędziach deweloperskich Chrome, otwieranych klawiszem F12.
 
-**Krok dla szybszych:** trzecie, wspólne polecenie złożone z najlepszych części obu.
+**Pojęcia:** Audyt to systematyczne sprawdzenie według listy kryteriów. Accessibility to dostępność. Best practices to dobre praktyki, czyli zestaw ogólnych zasad poprawnej i bezpiecznej strony.
+
+**Najważniejszy jest krok czwarty:** każdą poprawkę agenta sprawdzamy sami, tym samym narzędziem, które wykryło problem. Zdarza się, że agent naprawia jeden błąd i wprowadza dwa nowe. Jeśli komuś się to trafi, pokaż to całej sali.
 
 **Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Section number="02" title="Publikacja" note="Z folderu na komputerze do adresu w internecie" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Dotąd strony studentów istniały tylko na ich komputerach. Za chwilę każda dostanie adres, który działa u każdego na świecie.
+
+**Co będzie w tej części:** schemat publikacji, usługi, z których można skorzystać, instrukcja krok po kroku, zadanie i cztery najczęstsze przyczyny problemów po publikacji.
+
+**Czas:** około 30. minuty. Ta część trwa 30 minut, w tym 15 minut zadania.
+
+</Notes>
+
+---
+
+<Head kicker="Publikacja">Od folderu do adresu</Head>
+
+<NodeFlow nodes="Folder:pliki na Waszym komputerze|Wysyłka:przeciągacie folder do usługi|Serwer:pliki leżą na hostingu|Adres:link, który działa u każdego" />
+
+<Explain>
+  <Term word="Hosting statyczny">Usługa, która przechowuje gotowe pliki HTML, CSS i obrazy i wysyła je każdemu, kto wejdzie pod adres. Dla małych stron bywa darmowa.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Publikacja to przeniesienie plików z własnego komputera na serwer. Cztery kroki.
+
+**Co widać:** Cztery bloczki. Folder: pliki na komputerze studenta. Wysyłka: folder przeciąga się do usługi. Serwer: pliki leżą na hostingu. Adres: link, który działa u każdego.
+
+**Pojęcia:** Hosting statyczny to usługa, która przechowuje gotowe pliki HTML, CSS i obrazy i wysyła je każdemu, kto wejdzie pod adres. Dla małych stron bywa darmowa. Strona statyczna to strona z samych plików, bez programu na serwerze i bez bazy danych.
+
+**Powiąż z pierwszymi ćwiczeniami:** to ten sam obrazek „przeglądarka pyta, serwer odpowiada”, tylko od drugiej strony. Wtedy studenci byli po stronie przeglądarki, która prosi o pliki. Dziś umieszczają pliki na serwerze.
+
+**Dlaczego to takie proste:** nasze strony są statyczne, o czym była mowa na wykładzie 2. Nie potrzebują programu na serwerze, więc wystarczy skopiować pliki.
+
+</Notes>
+
+---
+
+<Head kicker="Publikacja">Gdzie publikujemy</Head>
+
+<Tools>
+  <Tool name="Netlify Drop" by="Przeciągnij folder" tag="używamy dziś" url="app.netlify.com/drop">
+    Folder przeciągnięty do przeglądarki staje się stroną. Darmowe konto sprawia, że strona zostaje.
+  </Tool>
+  <Tool name="GitHub Pages" by="Dla chętnych" tag="darmowe" url="pages.github.com">
+    Publikacja z repozytorium kodu. Więcej kroków, ale tak pracują programiści.
+  </Tool>
+  <Tool name="Własna domena" by="Później" tag="ok. 60–90 zł rocznie">
+    Adres w rodzaju mojafirma.pl zamiast adresu usługi. Podpina się go do tej samej strony.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Gdzie można opublikować stronę. Trzy możliwości.
+
+**Co widać:** Trzy karty. Netlify Drop: folder przeciągnięty do przeglądarki staje się stroną. Tego używamy dziś. GitHub Pages: publikacja z repozytorium kodu, dla chętnych. Więcej kroków, ale tak pracują programiści. Własna domena: adres w rodzaju mojafirma.pl zamiast adresu usługi, za około 60 do 90 zł rocznie. Podpina się go do tej samej strony.
+
+**Pojęcia:** Netlify to firma oferująca hosting stron. GitHub to serwis do przechowywania kodu. Repozytorium to folder projektu przechowywany w takim serwisie razem z historią zmian. Domena to własna nazwa strony w internecie.
+
+**Szczegóły Netlify Drop:** bez konta adres działa godzinę. Po założeniu darmowego konta na adres e-mail strona zostaje i można ją aktualizować. Adres ma postać losowa-nazwa.netlify.app, a nazwę można zmienić w ustawieniach strony.
+
+Szczegóły GitHub Pages, dla chętnych z kontem na GitHubie: nowe publiczne repozytorium, wgranie plików przez przeglądarkę (Add file, potem Upload files), następnie Settings, Pages i publikacja z gałęzi main. Strona pojawia się po minucie lub dwóch pod adresem nazwa-konta.github.io/nazwa-repozytorium.
+
+**Sprawdź przed zajęciami:** warunki darmowych planów się zmieniają.
+
+</Notes>
+
+---
+
+<Head kicker="Publikacja">Krok po kroku</Head>
+
+1. Strona główna nazywa się `index.html` i leży bezpośrednio w folderze projektu.
+2. Otwórzcie [app.netlify.com/drop](https://app.netlify.com/drop).
+3. Przeciągnijcie **cały folder** projektu na stronę.
+4. Załóżcie darmowe konto, żeby strona nie zniknęła po godzinie.
+5. W ustawieniach strony zmieńcie nazwę na czytelną.
+
+<Notes>
+
+**O czym mówisz:** Instrukcja publikacji w pięciu krokach. Pokaż całą ścieżkę na rzutniku na własnym folderze, zanim sala zacznie.
+
+**Co widać, krok po kroku:** Strona główna nazywa się index.html i leży bezpośrednio w folderze projektu, a nie w podfolderze. Otwarcie adresu app.netlify.com/drop. Przeciągnięcie całego folderu projektu na stronę. Założenie darmowego konta, żeby strona nie zniknęła po godzinie. Zmiana nazwy strony na czytelną w ustawieniach.
+
+**Pułapki:** Przeciągnięcie samego pliku index.html zamiast całego folderu. Strona nie ma wtedy arkusza stylów ani obrazów. Druga: folder w folderze. Jeśli index.html leży głębiej, np. w projekt/strona/index.html, adres główny pokaże błąd 404.
+
+**O koncie:** założenie konta to decyzja studenta. Kto nie chce go zakładać, pokazuje projekt w ciągu godziny od publikacji albo z własnego komputera.
+
+</Notes>
+
+---
+
+<Exercise title="Opublikuj i wyślij link" time="15 min" result="Projekt działa pod publicznym adresem, a link jest u prowadzącego.">
+
+1. Sprawdźcie nazwę i miejsce pliku `index.html`.
+2. Opublikujcie folder projektu.
+3. Otwórzcie adres **na własnym telefonie**. Przejdźcie wszystkie podstrony.
+4. Wyślijcie link w miejsce wskazane przez prowadzącego.
+5. **Dla szybszych:** zmieńcie nazwę strony w adresie na własną.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie: każdy publikuje swój projekt i wysyła Ci link.
+
+**Co robią studenci:** Sprawdzają nazwę i miejsce pliku index.html. Publikują folder projektu. Otwierają adres na własnym telefonie i przechodzą wszystkie podstrony. Wysyłają link w miejsce, które wskazałeś.
+
+**Dlaczego krok trzeci jest ważny:** to pierwszy prawdziwy test na telefonie w tym semestrze. Do tej pory był tylko tryb urządzenia w przeglądarce na komputerze.
+
+**Na co się przygotować:** większość problemów po publikacji ma jedną z czterech przyczyn z następnego slajdu. Miej je w głowie, chodząc po sali.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Publikacja">Działało u mnie, a w internecie nie</Head>
+
+<Agenda>
+  <AgendaItem title="Wielkość liter" note="Plik Kawa.JPG i adres kawa.jpg to na serwerze dwie różne rzeczy" />
+  <AgendaItem title="Ścieżka z dysku" note="Adres zaczynający się od C: albo file: działa tylko na Waszym komputerze" />
+  <AgendaItem title="Spacje i polskie znaki" note="W nazwach plików i folderów" />
+  <AgendaItem title="Brak index.html" note="Albo index.html schowany w podfolderze" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Cztery powody, dla których strona działała na komputerze, a w internecie nie działa. Wszystkie padły już na ćwiczeniach 1 i 2. Teraz widać, po co były tamte zasady.
+
+**Co widać, punkt po punkcie:** Wielkość liter: plik Kawa.JPG i adres kawa.jpg to na serwerze dwie różne rzeczy. Ścieżka z dysku: adres zaczynający się od C: albo file: działa tylko na jednym komputerze. Spacje i polskie znaki w nazwach plików i folderów. Brak pliku index.html albo index.html schowany w podfolderze.
+
+**Skąd różnica:** system Windows wybacza wielkość liter i spacje. Serwer nie wybacza.
+
+Jak zdiagnozować zepsuty obraz na opublikowanej stronie: prawy przycisk, „Zbadaj”, zakładka Network, odświeżenie strony. Plik z kodem 404 w kolumnie Status ma złą ścieżkę albo nazwę. To wykład 2 w praktyce: kody odpowiedzi HTTP.
+
+**Po poprawce:** trzeba opublikować folder jeszcze raz. W panelu usługi, w zakładce z wdrożeniami (Deploys), przeciąga się nową wersję folderu.
+
+</Notes>
+
+---
+
+<Section number="03" title="Szlify" note="Drobiazgi, po których widać staranną stronę" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Drobiazgi, po których widać, że strona jest zrobiona starannie: własny tytuł i opis każdej podstrony, ikona, podgląd linku. Do tego recenzja od sąsiada.
+
+**Co będzie w tej części:** przypomnienie znaczników z części head, zadanie z ostatnimi poprawkami i wzajemna recenzja na prawdziwych telefonach.
+
+**Czas:** około 60. minuty. Ta część trwa 25 minut: przypomnienie znaczników i dwa zadania po 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Szlify">Co widać poza stroną</Head>
+
+```html
+<title>Menu — Kawiarnia BREW</title>
+<meta name="description" content="Kawa, herbata i ciasta. Aktualne ceny.">
+<meta property="og:title" content="Kawiarnia BREW">
+<meta property="og:image" content="https://adres-strony/img/kawa.jpg">
+<link rel="icon" href="favicon.png">
+```
+
+<Notes>
+
+**O czym mówisz:** Pięć linijek w części head, które decydują o tym, jak strona wygląda poza samą stroną: w Google, w komunikatorze i na karcie przeglądarki. Przypomnienie z wykładu 3.
+
+**Co widać, linijka po linijce:** `<title>` to tytuł podstrony: widać go na karcie przeglądarki i w wynikach wyszukiwania. `<meta name="description">` to opis, który wyszukiwarka może pokazać pod tytułem. `og:title` to tytuł na karcie, która pojawia się po wklejeniu linku w komunikatorze. `og:image` to obrazek na tej karcie. `<link rel="icon">` wskazuje małą ikonę widoczną na karcie przeglądarki.
+
+**Pojęcia:** Open Graph, skrót og, to zestaw znaczników, z których komunikatory i serwisy społecznościowe budują podgląd linku. Favicon to ikona strony.
+
+**Zasady:** każda podstrona ma własny tytuł i opis. Adres obrazu w og:image musi być pełny, z https i domeną: studenci wpisują tam adres swojej opublikowanej strony. Ikona to mały kwadratowy obraz, np. 64 na 64 piksele, w formacie PNG.
+
+**Jak sprawdzić podgląd linku:** wkleić link do własnej strony w komunikatorze, w rozmowie z samym sobą.
+
+</Notes>
+
+---
+
+<Exercise title="Ostatnie poprawki" time="10 min" result="Każda podstrona ma własny tytuł i opis, a projekt przechodzi listę kontrolną.">
+
+1. Nadajcie każdej podstronie własny `title` i `meta description`.
+2. Uruchomcie walidator i Lighthouse na opublikowanej stronie.
+3. Poprawcie to, co znalazły, i to, co wyszło na telefonie.
+4. Opublikujcie poprawioną wersję.
+5. **Dla szybszych:** znaczniki `og:` i ikona strony.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie: ostatnie poprawki przed pokazem.
+
+**Co robią studenci:** Nadają każdej podstronie własny title i meta description. Uruchamiają walidator i Lighthouse na opublikowanej stronie. Poprawiają to, co znalazły narzędzia, i to, co wyszło na telefonie. Publikują poprawioną wersję.
+
+**Pojęcia:** Lighthouse to narzędzie w przeglądarce Chrome (F12, zakładka Lighthouse), które ocenia stronę w skali od 0 do 100 w kilku kategoriach. Performance to kategoria szybkości.
+
+**Wskazówka:** Lighthouse na opublikowanej stronie mierzy też szybkość. Jeśli wynik Performance jest niski, przyczyną są prawie zawsze za ciężkie zdjęcia. Trzeba je zmniejszyć, np. na stronie squoosh.app.
+
+**Kto ma wszystko gotowe:** pomaga sąsiadom albo robi krok dla szybszych, czyli znaczniki og i ikonę strony.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Recenzja" time="10 min" result="Każdy projekt obejrzany przez drugą osobę na prawdziwym telefonie.">
+
+1. Wymieńcie się linkami z sąsiadem.
+2. Otwórzcie jego stronę na swoim telefonie i przejdźcie wszystkie podstrony.
+3. Powiedzcie dwie rzeczy, które są zrobione dobrze.
+4. Wskażcie jedną, konkretną rzecz do poprawy.
+5. **Dla szybszych:** sprawdźcie stronę sąsiada samą klawiaturą, klawiszem Tab.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Wzajemna recenzja na prawdziwych telefonach. Inny telefon, inna przeglądarka, inne oczy: w dziesięć minut wychodzi więcej problemów niż przez godzinę samodzielnego oglądania.
+
+**Co robią studenci:** Wymieniają się linkami z sąsiadem. Otwierają jego stronę na swoim telefonie i przechodzą wszystkie podstrony. Mówią dwie rzeczy zrobione dobrze. Wskazują jedną konkretną rzecz do poprawy.
+
+**Krok dla szybszych:** sprawdzenie strony sąsiada samą klawiaturą. Klawisz Tab przechodzi po linkach i polach, Enter działa jak kliknięcie. To test dostępności z wykładu 3.
+
+**Powiedz jasno:** do kiedy przyjmujesz ostateczną wersję. Poprawki z recenzji można wprowadzić od razu albo po zajęciach, jeśli termin na to pozwala.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Projekt">Kamień milowy 6: strona w internecie</Head>
+
+<Agenda>
+  <AgendaItem title="Publiczny adres" note="Projekt działa pod adresem usługi i link jest u prowadzącego" />
+  <AgendaItem title="Walidator" note="Zero błędów na każdej podstronie" />
+  <AgendaItem title="Lighthouse" note="Dostępność sprawdzona, najważniejsze problemy poprawione" />
+  <AgendaItem title="Tytuły i opisy" note="Własny title i meta description na każdej podstronie" />
+  <AgendaItem title="Telefon" note="Sprawdzone na prawdziwym telefonie, nie tylko w trybie urządzenia" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Szósty etap projektu. Po dzisiejszych zajęciach strona jest w internecie i przeszła audyt. Na ćwiczeniach 8 zostaje już tylko pokaz i pytania o kod.
+
+**Co widać, punkt po punkcie:** Publiczny adres: projekt działa pod adresem usługi (np. nazwa.netlify.app), a link jest u prowadzącego. Walidator: zero błędów na każdej podstronie. Lighthouse: sprawdzona kategoria dostępności i poprawione najważniejsze problemy. Tytuły i opisy: każda podstrona ma własny title i meta description. Telefon: strona sprawdzona na prawdziwym telefonie.
+
+**Pojęcia:** Meta description to opis strony, który wyszukiwarka może pokazać pod tytułem.
+
+**Pułapki:** Strona opublikowana bez konta w Netlify znika po godzinie. Kto nie założył konta, publikuje ponownie przed pokazem albo pokazuje projekt z własnego komputera.
+
+**Termin:** ostateczna wersja do ćwiczeń 8, chyba że ustalisz inaczej.
+
+**Czas:** około 85. minuty.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Po przerwie"
+  title="Pokaz projektów"
+  lead="Dwie minuty na stronę, dwa pytania o Wasz kod. Przygotujcie link i jedno zdanie o projekcie."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zapowiedź ćwiczeń 8, zaraz po przerwie. Każdy pokaże swoją stronę na rzutniku i odpowie na dwa pytania o własny kod. Przykładowe pytania są znane z góry, żeby nikogo nie zaskoczyć: gdzie jest reguła od tego koloru, który element jest kontenerem flex, gdzie jest media query, co robi atrybut name w formularzu.
+
+**Przypomnij:** link do strony musi być u prowadzącego przed pokazem. Kto pracuje bez konta w Netlify, publikuje stronę jeszcze raz w przerwie.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dodatkowe zadania, gdy zostanie czas" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa, razem około 20 minut. Oba zadania wymagają opublikowanej strony, więc pasują dopiero teraz.
+
+**Co jest w środku:** strona z podziękowaniem po wysłaniu formularza, czyli zadanie z „Zapasu” ćwiczeń 4, i slajd o kosztach własnej domeny z wykładu o tym, gdzie mieszka strona.
+
+</Notes>
+
+---
+
+<Exercise title="Strona z podziękowaniem" time="10 min" result="Po wysłaniu formularza użytkownik widzi Waszą stronę z podziękowaniem zamiast słowa „Accepted”.">
+
+1. Utwórzcie w projekcie plik `dziekujemy.html` w stylu strony.
+2. Opublikujcie go albo zanotujcie jego pełny adres.
+3. W Make dodajcie na końcu moduł **Webhooks → Webhook response**.
+4. Status `302`, a w nagłówkach `Location` z adresem strony z podziękowaniem.
+5. **Dla szybszych:** dodajcie na tej stronie link powrotny na stronę główną.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie dodatkowe. Po wysłaniu formularza przeglądarka pokazuje surowe słowo „Accepted” od Make. Prawdziwa strona przekierowuje na własną stronę z podziękowaniem.
+
+**Co robią studenci:** Tworzą stronę dziekujemy.html. Dodają w scenariuszu moduł Webhook response, który decyduje, co Make odpowie przeglądarce. Ustawiają kod 302 i nagłówek Location z adresem strony z podziękowaniem.
+
+**Pojęcia:** Kod 302 to przekierowanie tymczasowe: przeglądarka dostaje polecenie „idź pod inny adres”. Location to nagłówek odpowiedzi HTTP z tym adresem. Oba pojęcia będą na wykładzie, przy kodach odpowiedzi.
+
+**Pułapki:** Adres w Location musi być pełny, z https, czyli strona musi być opublikowana. Po dzisiejszej publikacji strona ma już taki adres. Przy pliku otwartym z dysku adres file:// nie zadziała.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie mieszka strona">Ile to kosztuje</Head>
+
+| Co | Koszt | Uwaga |
+| --- | --- | --- |
+| Domena .pl, pierwszy rok | od 0 do ok. 20 zł | Cena promocyjna na start |
+| Domena .pl, odnowienie | ok. 60–90 zł rocznie | Tę cenę płaci się co roku |
+| Hosting współdzielony | od ok. 100 zł rocznie | Wystarcza na małą stronę |
+| Darmowy hosting stron statycznych | 0 zł | Tak opublikujemy projekty |
+
+<Caption>Ceny brutto z cenników polskich firm, jesień 2026. Zawsze sprawdzajcie cenę odnowienia, nie pierwszego roku.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Ile kosztuje własna strona w internecie. Mniej, niż się wydaje.
+
+**Co widać:** Tabela z czterema pozycjami. Domena .pl w pierwszym roku: od 0 do około 20 zł, to cena promocyjna. Odnowienie domeny .pl: około 60 do 90 zł rocznie, i tę cenę płaci się co roku. Hosting współdzielony: od około 100 zł rocznie, wystarcza na małą stronę. Darmowy hosting stron statycznych: 0 zł, w ten sposób opublikujemy projekty zaliczeniowe.
+
+**Pojęcia:** Hosting współdzielony to najtańszy rodzaj hostingu: jeden serwer dzieli między siebie wielu klientów. Strona statyczna to strona z gotowych plików, bez programu na serwerze (wyjaśnienie na następnym slajdzie). Brutto znaczy z podatkiem VAT.
+
+**Wniosek dla studentów:** własna strona to koszt rzędu 150 do 200 zł rocznie. Projekt zaliczeniowy opublikujemy za darmo.
+
+**Pułapka cenowa:** „domena za 0 zł” dotyczy pierwszego roku. Liczy się cena odnowienia.
+
+**Źródła, jesień 2026:** cenniki OVHcloud, SeoHost i Hostido. Odnowienie .pl około 62 do 73 zł brutto rocznie, hosting współdzielony od około 8 zł miesięcznie. Sprawdź przed zajęciami i popraw tabelę, jeśli ceny się zmieniły. Darmowy hosting stron statycznych oferują między innymi GitHub Pages i Netlify. Dziś publikujemy na Netlify Drop. Własną domenę podpina się do tej samej strony w ustawieniach usługi.
 
 </Notes>

@@ -1,139 +1,101 @@
-# Ćwiczenia 6: rozwiązania
+# Ćwiczenia 5: rozwiązania
 
 ## Rozgrzewka
 
-1. Rodzicowi kart. 2. `justify-content: space-between`. 3. Karty staną jedna pod drugą.
+1. `padding`. 2. 200px. 3. `margin: 0 auto`.
 
-## „Telefon”
+## Flexbox Froggy, poziomy 1–13
 
-W `head` każdej podstrony:
+1. `justify-content: flex-end;`
+2. `justify-content: center;`
+3. `justify-content: space-around;`
+4. `justify-content: space-between;`
+5. `align-items: flex-end;`
+6. `justify-content: center; align-items: center;`
+7. `justify-content: space-around; align-items: flex-end;`
+8. `flex-direction: row-reverse;`
+9. `flex-direction: column;`
+10. `flex-direction: row-reverse; justify-content: flex-end;`
+11. `flex-direction: column; justify-content: flex-end;`
+12. `flex-direction: column-reverse; justify-content: space-between;`
+13. `flex-direction: row-reverse; justify-content: center; align-items: flex-end;`
 
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1">
-```
+Gra bywa aktualizowana. Przejdź poziomy przed zajęciami i popraw listę, jeśli się zmieniła.
 
-Na górze arkusza:
-
-```css
-img {
-  max-width: 100%;
-}
-```
-
-Na końcu arkusza:
-
-```css
-@media (max-width: 700px) {
-  h1 {
-    font-size: 32px;
-  }
-
-  .naglowek {
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .hero,
-  .karty {
-    flex-direction: column;
-  }
-}
-```
-
-## „Formularz kontaktowy” i „Formularz w stylu projektu”
-
-```html
-<form>
-  <label for="imie">Imię</label>
-  <input type="text" id="imie" name="imie" required>
-
-  <label for="email">E-mail</label>
-  <input type="email" id="email" name="email" required>
-
-  <label for="tresc">Wiadomość</label>
-  <textarea id="tresc" name="tresc" rows="5"></textarea>
-
-  <button type="submit" class="przycisk">Wyślij</button>
-</form>
-```
+## Wzorce w projekcie
 
 ```css
-label {
-  display: block;
-  margin-top: 16px;
-  font-weight: 600;
+.naglowek {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #e6dfd6;
 }
 
-input,
-textarea {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #c9c2b8;
-  border-radius: 10px;
-  font: inherit;
+.naglowek h1 {
+  margin: 0;
 }
 
-input:focus,
-textarea:focus {
-  outline: 3px solid #cfe5df;
-  border-color: #1f6f5c;
+nav {
+  display: flex;
+  gap: 24px;
 }
 
-button.przycisk {
-  margin-top: 16px;
-  border: 0;
-  cursor: pointer;
+.karty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.karta {
+  flex: 1 1 220px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 320px;
+  text-align: center;
 }
 ```
 
 ## Zapas
 
 ```css
-@media (prefers-color-scheme: dark) {
-  body {
-    background: #14171c;
-    color: #e8eaee;
-  }
-
-  a {
-    color: #7ee0a1;
-  }
-
-  .karta,
-  input,
-  textarea {
-    background: #1c2027;
-    border-color: #2f3640;
-    color: inherit;
-  }
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
-.przewijana {
-  overflow-x: auto;
-}
-
-table {
+.galeria img {
   width: 100%;
-  border-collapse: collapse;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
-th,
-td {
-  padding: 12px 8px;
-  border-bottom: 1px solid #e6dfd6;
-  text-align: left;
+.galeria img:first-child {
+  grid-column: span 2;
 }
 
-tr:nth-child(even) {
-  background: #f6f3ee;
+.stopka-kolumny {
+  display: flex;
+  gap: 32px;
+}
+
+.stopka-kolumny > div {
+  flex: 1;
 }
 ```
 
-## Kamień milowy 5: lista do odhaczenia
+## Kamień milowy 4: lista do odhaczenia
 
-- `meta viewport` na każdej podstronie.
-- W trybie telefonu (ok. 375 px) żadna podstrona nie ma poziomego paska przewijania.
-- Karty, hero i nagłówek w jednej kolumnie na wąskim ekranie.
-- Formularz: trzy pola, każde z `label` połączonym przez `for` i `id`, przycisk.
-- Pola ostylowane, fokus widoczny.
+- Nagłówek: nazwa strony i `nav` w jednym rzędzie, na każdej podstronie.
+- Hero z wyśrodkowaną treścią.
+- Co najmniej trzy karty w rzędzie, równej szerokości (bez stałego `width`).
+- Odstępy przez `gap`.
+- Treść nadal w kontenerze o maksymalnej szerokości.

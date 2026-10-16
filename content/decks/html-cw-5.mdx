@@ -3,8 +3,8 @@ title: "HTML i CSS · Ćw. 5 · Pudełka i karty"
 footer: "Podstawy HTML i CSS · ćwiczenia 5"
 course: Podstawy HTML i CSS
 folder: Podstawy HTML i CSS
-description: "Ćwiczenia 5 — box model (margin, padding, border), box-sizing, specyficzność selektorów, ramki, zaokrąglenia, cienie, :hover, kontener strony."
 order: 7
+description: "Ćwiczenia 5 — wojna selektorów (specyficzność), box model (margin, padding, border), box-sizing, elementy blokowe i liniowe, ramki, zaokrąglenia, cienie, :hover, kontener strony."
 ---
 
 <TitleSlide
@@ -16,11 +16,13 @@ order: 7
 
 <Notes>
 
-**O czym mówisz:** Czwarte ćwiczenia. Po dzisiejszych zajęciach strony studentów przestają wyglądać jak dokument tekstowy. Nauczymy się ustawiać odstępy, ramki, zaokrąglone rogi i cienie, a z tych elementów zbudujemy kartę produktu i przycisk.
+**O czym mówisz:** Piąte ćwiczenia, pierwsze na trzecim zjeździe. Na zjeździe 2 stronę pisał agent, a studenci ją poprawiali. Dziś wracamy do podstaw, których agent nie zastąpi: jak przeglądarka liczy rozmiary i odstępy. Po dzisiejszych zajęciach strony studentów przestają wyglądać jak dokument tekstowy. Nauczymy się ustawiać odstępy, ramki, zaokrąglone rogi i cienie, a z tych elementów zbudujemy kartę produktu i przycisk.
 
 **Pojęcia:** Box model, po polsku model pudełkowy, to zasada, według której przeglądarka traktuje każdy element strony jak prostokątne pudełko z czterema warstwami: treścią, odstępem wewnętrznym, ramką i odstępem zewnętrznym. Karta to ramka z obrazem, tytułem, opisem i przyciskiem. Jest na prawie każdej stronie: w sklepach, portalach, aplikacjach.
 
-**Czas:** 90 minut. Start 5 · pudełka 20 · karta 30 · przycisk i kontener 25 · zamknięcie 10. Zadania z zegarem zajmują 55 minut, w tym 5 minut zabawy na koniec. „Zapas”: dwa kolejne poziomy zabawy „Odwzoruj obrazek” i jedno zadanie, razem 30 minut.
+**Czas:** 90 minut. Start 15 (rozgrzewka i wojna selektorów) · pudełka 20 · karta 25 · przycisk i kontener 25 · zamknięcie 5. Zadania z zegarem zajmują 45 minut. „Zapas”: trzy poziomy zabawy „Odwzoruj obrazek” i jedno zadanie, razem 35 minut.
+
+**AI na tych zajęciach:** wolno pytać czat albo agenta o wyjaśnienie kodu, ale zadania z pudełkami studenci wpisują ręcznie. Bez tego nie zrozumieją, co agent robi z odstępami w ich projekcie.
 
 **Najważniejszy slajd:** suwaki box modelu. Poświęć mu pełne pięć minut.
 
@@ -33,67 +35,69 @@ Rozwiązania zabawy „Odwzoruj obrazek” są w repozytorium: rozwiazania/html-
 <Head kicker="Agenda">Plan zajęć</Head>
 
 <Agenda>
+  <AgendaItem title="Kto wygrywa" note="Wojna selektorów: specyficzność w czterech rundach" />
   <AgendaItem title="Pudełka" note="Margin, border, padding i szerokość" />
   <AgendaItem title="Karta" note="Ramka, zaokrąglenie, cień, tło" />
   <AgendaItem title="Przycisk i kontener" note="Reakcja na mysz i treść na środku strony" />
-  <AgendaItem title="Zabawa" note="Odwzoruj obrazek samym CSS" />
 </Agenda>
 
 <Notes>
 
 **O czym mówisz:** Cztery części zajęć. Cel: karta produktu z obrazem, tekstem i przyciskiem, wstawiona do własnego projektu.
 
-**Co znaczą punkty:** Pudełka: cztery angielskie słowa, które dziś padną dziesiątki razy. Padding to odstęp w środku pudełka, między treścią a ramką. Border to ramka. Margin to odstęp na zewnątrz, między pudełkiem a sąsiadami. Width to szerokość. Karta: ramka, zaokrąglenie rogów, cień i tło. Przycisk i kontener: przycisk, który zmienia kolor po najechaniu myszą, oraz kontener, czyli pudełko, które trzyma treść na środku strony i nie pozwala jej rozlać się na cały monitor. Zabawa: dostajecie obrazek i macie go odtworzyć samym CSS.
+**Co znaczą punkty:** Kto wygrywa: krótka gra w odgadywanie, która reguła CSS wygra, gdy dwie się kłócą. Na wykładzie 1 była ta zasada w jednym zdaniu, dziś liczymy ją dokładnie. Pudełka: cztery angielskie słowa, które dziś padną dziesiątki razy. Padding to odstęp w środku pudełka, między treścią a ramką. Border to ramka. Margin to odstęp na zewnątrz, między pudełkiem a sąsiadami. Width to szerokość. Karta: ramka, zaokrąglenie rogów, cień i tło. Przycisk i kontener: przycisk, który zmienia kolor po najechaniu myszą, oraz kontener, czyli pudełko, które trzyma treść na środku strony i nie pozwala jej rozlać się na cały monitor.
+
+**Pojęcia:** Specyficzność to miara dokładności selektora CSS: im dokładniej selektor wskazuje element, tym trudniej go nadpisać.
+
+**Zabawa „Odwzoruj obrazek”:** wszystkie trzy poziomy są w „Zapasie”. Jeśli grupa idzie szybko, pierwszy poziom zmieści się przed końcem.
 
 </Notes>
 
 ---
 
-<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie z CSS</Head>
+<Head kicker="Rozgrzewka · 1 z 3">Co pamiętacie ze zjazdu 2</Head>
 
 <Quiz
-  question="Jak w arkuszu zapisujemy regułę dla klasy `cena`?"
-  answers="`#cena`|`.cena`|`cena`|`<cena>`"
+  question="Co odsyła API NBP pod adresem z kursem euro?"
+  answers="Stronę HTML z tabelą kursów|Dane w formacie JSON|Plik CSS|Obrazek z wykresem"
   correct="2"
-  why="Klasa ma kropkę, id ma krzyżyk, sam znacznik nie ma niczego. W HTML piszemy `class=&quot;cena&quot;` bez kropki."
+  why="API odsyła same dane dla programu, najczęściej w JSON: pary nazwa i wartość, np. „mid”: 4.3661."
 />
 
 <Notes>
 
-**O czym mówisz:** Pierwsze pytanie rozgrzewki. Poprawna odpowiedź to druga: `.cena`, z kropką.
+**O czym mówisz:** Pierwsze pytanie rozgrzewki, z ćwiczeń 4. Poprawna odpowiedź to druga: dane w formacie JSON.
 
-**Wyjaśnienie:** w arkuszu klasę zapisuje się z kropką na początku. id zapisuje się z krzyżykiem. Sam znacznik nie ma żadnego znaku.
+**Wyjaśnienie:** pod zwykłym adresem strony serwer odsyła HTML dla człowieka. Pod adresem API odsyła same dane dla programu. JSON to tekstowy zapis takich danych: nazwa w cudzysłowie, dwukropek, wartość.
 
-**Dlaczego pozostałe są złe:** `#cena` to id, czyli jeden konkretny element. `cena` bez niczego oznaczałoby znacznik o nazwie cena, którego nie ma. Nawiasy ostre pisze się tylko w HTML, nigdy w CSS.
-
-**Przypomnij:** w HTML piszemy class="cena" bez kropki. Kropka jest tylko w arkuszu.
+**Dlaczego pozostałe są złe:** tabelę kursów dla ludzi NBP ma na zwykłej stronie, nie w API. CSS opisuje wygląd, nie dane. Wykres trzeba by narysować samemu z danych.
 
 </Notes>
 
 ---
 
-<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie z CSS</Head>
+<Head kicker="Rozgrzewka · 2 z 3">Co pamiętacie ze zjazdu 2</Head>
 
 <Quiz
-  question="Która właściwość zmienia kolor tekstu?"
-  answers="`font-color`|`text-color`|`color`|`background`"
-  correct="3"
-  why="Kolor tekstu to po prostu `color`. Właściwości `font-color` i `text-color` nie istnieją, a przeglądarka po cichu je pominie."
+  question="Formularz wysyła się do Make, ale w arkuszu kolumna z e-mailem jest pusta. Czego najpewniej brakuje polu?"
+  answers="Atrybutu `id`|Atrybutu `name`|Znacznika `label`|Atrybutu `required`"
+  correct="2"
+  why="Przeglądarka wysyła tylko pola, które mają `name`. Bez niego wartość pola nie wychodzi ze strony."
 />
 
 <Notes>
 
-**O czym mówisz:** Drugie pytanie. Poprawna odpowiedź to trzecia: `color`.
+**O czym mówisz:** Drugie pytanie, z zadania „Formularz, który działa”. Poprawna odpowiedź to druga: atrybutu name.
 
-**Wyjaśnienie:** kolor tekstu to po prostu color. Właściwości `font-color` i `text-color` nie istnieją, choć brzmią logicznie. `background` to tło, nie tekst.
+**Wyjaśnienie:** przeglądarka wysyła pary „name i wartość”. Pole bez name widać na stronie, ale jego wartość nie zostanie wysłana.
 
-**Dobry moment na przypomnienie:** CSS nie zgłasza błędów. Nieznaną właściwość przeglądarka po cichu pomija. Widać ją dopiero w narzędziach deweloperskich, w zakładce Styles: jest przekreślona i ma żółty trójkąt ostrzeżenia.
+**Dlaczego pozostałe są złe:** id łączy pole z etykietą i służy do stylów, ale nie decyduje o wysyłce. label to podpis pola, ważny dla wygody i dostępności. required nie pozwala wysłać pustego pola, ale samo pole wysyła się i bez niego.
 
 </Notes>
 
 ---
 
-<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie z CSS</Head>
+<Head kicker="Rozgrzewka · 3 z 3">Co pamiętacie z wykładu 1</Head>
 
 <Quiz
   question="Co wybiera selektor `nav a`?"
@@ -110,7 +114,130 @@ Rozwiązania zabawy „Odwzoruj obrazek” są w repozytorium: rozwiazania/html-
 
 **Dlaczego pozostałe są złe:** „Element nav i wszystkie linki” to byłby zapis z przecinkiem, czyli `nav, a`. Znacznik nie może być jednocześnie nav i a. A zapis jest poprawny, więc to nie błąd składni.
 
-**Po co to pytanie:** ten rodzaj selektora przyda się dziś przy przycisku w karcie, a na następnych ćwiczeniach przy menu.
+**Po co to pytanie:** ten rodzaj selektora przyda się za chwilę w wojnie selektorów, potem przy przycisku w karcie, a na ćwiczeniach 6 przy menu.
+
+</Notes>
+
+---
+
+<Head kicker="Kaskada">Specyficzność w trzech liczbach</Head>
+
+| Selektor | id | klasy | znaczniki |
+| --- | --- | --- | --- |
+| `p` | 0 | 0 | 1 |
+| `.cena` | 0 | 1 | 0 |
+| `p.cena` | 0 | 1 | 1 |
+| `nav a:hover` | 0 | 1 | 2 |
+| `#stopka` | 1 | 0 | 0 |
+| `#stopka p.cena` | 1 | 1 | 1 |
+
+<Caption>Porównujemy od lewej, jak numery wersji programu: jedno id wygrywa z dowolną liczbą klas, jedna klasa z dowolną liczbą znaczników.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Dokładność selektora da się policzyć. Wystarczą trzy liczby.
+
+**Co widać:** Tabela z sześcioma selektorami i trzema kolumnami liczb: ile selektor ma id, ile klas, ile znaczników. `p` to 0-0-1. `.cena` to 0-1-0. `p.cena` to 0-1-1, czyli akapit z klasą cena. `nav a:hover` to 0-1-2: dwa znaczniki i pseudoklasa, która liczy się jak klasa. `#stopka` to 1-0-0. `#stopka p.cena` to 1-1-1.
+
+**Jak liczyć:** liczymy id, potem klasy, potem znaczniki. Do klas wlicza się też pseudoklasy, takie jak :hover, oraz selektory atrybutu w nawiasach kwadratowych.
+
+**Jak porównywać:** od lewej, jak numery wersji programu albo medale olimpijskie. Najpierw porównuje się liczbę id. Dopiero przy remisie liczbę klas. Dopiero przy kolejnym remisie liczbę znaczników. Dziesięć klas nie pokona jednego id.
+
+**Przydatne:** w narzędziach deweloperskich po najechaniu myszą na selektor w zakładce Styles pojawia się jego specyficzność w tej właśnie postaci.
+
+**Zapowiedź:** za chwilę cztery rundy quizu na te liczby.
+
+</Notes>
+
+---
+
+<Head kicker="Wojna selektorów · runda 1">Kto wygra</Head>
+
+<Quiz
+  question="Akapit ma klasę `wazne`. Reguła `p` daje kolor szary, reguła `.wazne` czerwony. Reguła `p` jest niżej w pliku."
+  answers="Szary, bo jest niżej|Czerwony, bo klasa jest dokładniejsza|Fioletowy, kolory się mieszają|Żaden"
+  correct="2"
+  why="`.wazne` to 0-1-0, `p` to 0-0-1. Klasa wygrywa ze znacznikiem, a kolejność w pliku nie ma tu nic do powiedzenia."
+/>
+
+<Notes>
+
+**O czym mówisz:** Runda pierwsza. Głosowanie rękami przed kliknięciem. Poprawna odpowiedź to druga: czerwony.
+
+**Rachunek:** `.wazne` ma specyficzność 0-1-0. `p` ma 0-0-1. Klasa wygrywa ze znacznikiem na drugim pytaniu kaskady, więc do trzeciego, o kolejność, w ogóle nie dochodzi. To, że reguła p jest niżej w pliku, nie ma znaczenia.
+
+**Dlaczego pozostałe są złe:** kolory się nie mieszają, zawsze wygrywa jedna deklaracja. Odpowiedź „żaden” też odpada, bo przeglądarka zawsze wybierze zwycięzcę.
+
+**Sprawdź pamięć sali:** zasada „dokładniejszy selektor wygrywa” była na wykładzie 1.
+
+</Notes>
+
+---
+
+<Head kicker="Wojna selektorów · runda 2">Kto wygra</Head>
+
+<Quiz
+  question="Link w menu ma klasę `aktywny`. Reguła `.menu a` daje granatowy, niżej reguła `a.aktywny` daje zielony."
+  answers="Granatowy|Zielony|Zależy od przeglądarki|Żaden, to konflikt"
+  correct="2"
+  why="Remis: oba selektory mają 0-1-1 (jedna klasa, jeden znacznik). Przy remisie wygrywa reguła zapisana niżej, czyli zielony."
+/>
+
+<Notes>
+
+**O czym mówisz:** Runda druga, podchwytliwa. Poprawna odpowiedź to druga: zielony.
+
+**Rachunek:** `.menu a` to jedna klasa i jeden znacznik, czyli 0-1-1. `a.aktywny` to też jeden znacznik i jedna klasa, czyli 0-1-1. Remis. Przy remisie rozstrzyga kolejność: wygrywa reguła zapisana niżej, czyli zielony.
+
+**Czego się spodziewać:** większość sali uzna, że `.menu a` jest dokładniejsze, bo wygląda na „dłuższe” albo „bardziej konkretne”. Liczy się liczba klas i znaczników, a nie długość zapisu.
+
+**Wniosek praktyczny:** gdyby reguły zamienić kolejnością, wygrałby granatowy. To częsta przyczyna sytuacji „przeniosłem regułę w inne miejsce pliku i przestało działać”.
+
+</Notes>
+
+---
+
+<Head kicker="Wojna selektorów · runda 3">Kto wygra</Head>
+
+<Quiz
+  question="Reguła `#stopka a` daje biały. Niżej reguła `footer nav ul li a.link` daje żółty."
+  answers="Biały|Żółty, bo selektor jest dłuższy|Żółty, bo jest niżej|Przeglądarka zgłosi błąd"
+  correct="1"
+  why="`#stopka a` to 1-0-1. Długi selektor to 0-1-5. Porównujemy od lewej: jedno id wygrywa z każdą liczbą klas i znaczników."
+/>
+
+<Notes>
+
+**O czym mówisz:** Runda trzecia. Poprawna odpowiedź to pierwsza: biały.
+
+**Rachunek:** `#stopka a` to jedno id i jeden znacznik, czyli 1-0-1. Długi selektor `footer nav ul li a.link` to jedna klasa i pięć znaczników, czyli 0-1-5. Porównujemy od lewej: jeden do zera w kolumnie id. Koniec. Jedno id wygrywa z każdą liczbą klas i znaczników, a pozycja w pliku nie ma znaczenia.
+
+**Wniosek praktyczny:** id w selektorach działa jak młotek. Raz użyte, wymusza jeszcze mocniejsze selektory wszędzie dalej, żeby cokolwiek zmienić. Dlatego w CSS styluje się klasami, a id zostawia do kotwic, czyli do linków przewijających stronę.
+
+</Notes>
+
+---
+
+<Head kicker="Wojna selektorów · runda 4">Kto wygra</Head>
+
+<Quiz
+  question="Reguła `#tytul` w arkuszu daje zielony. Sam znacznik ma atrybut `style` z kolorem czerwonym."
+  answers="Zielony, bo id jest najmocniejsze|Czerwony, bo styl w znaczniku wygrywa z arkuszem|Remis|Zależy od kolejności"
+  correct="2"
+  why="Styl wpisany w atrybucie `style` wygrywa z każdym selektorem z arkusza. To jeden z powodów, żeby go nie używać."
+/>
+
+<Notes>
+
+**O czym mówisz:** Runda czwarta. Poprawna odpowiedź to druga: czerwony.
+
+**Wyjaśnienie:** styl wpisany prosto w znacznik, w atrybucie style, wygrywa z każdym selektorem z arkusza, także z id.
+
+**Pojęcia:** Atrybut style to sposób wpisania deklaracji CSS bezpośrednio w znacznik HTML, np. style="color: red". Nazywa się to stylem wpisanym w linii, po angielsku inline style.
+
+**Pełna drabina, od najsłabszego:** znacznik, klasa, id, atrybut style. Ponad wszystkim stoi dopisek !important dopisywany do deklaracji. Wygrywa ze wszystkim, ale psuje porządek w arkuszu: następną zmianę też trzeba oznaczyć jako ważną. Jeśli agent AI proponuje !important, to znak, że nie znalazł prawdziwej przyczyny.
+
+**Dlaczego to ważne:** studenci spotkają atrybut style w kodzie generowanym przez edytory wizualne i przez AI. Teraz wiedzą, dlaczego potem „arkusz nie działa”: przegrywa ze stylem wpisanym w znacznik.
 
 </Notes>
 
@@ -124,7 +251,7 @@ Rozwiązania zabawy „Odwzoruj obrazek” są w repozytorium: rozwiazania/html-
 
 **Co będzie w tej części:** dowód, że każdy element jest prostokątem, cztery warstwy pudełka na suwakach, pułapka związana z szerokością i zadanie: pudełko o podanych wymiarach.
 
-**Czas:** około 5. minuty. Ta część trwa 20 minut, w tym 10 minut zadania.
+**Czas:** około 15. minuty. Ta część trwa 20 minut, w tym 10 minut zadania.
 
 </Notes>
 
@@ -270,7 +397,7 @@ div {
 
 **Co będzie w tej części:** dwa rodzaje elementów (blokowe i liniowe), jednostki miary, ramka z zaokrągleniem i cieniem, tła i największe zadanie dnia: karta produktu.
 
-**Czas:** około 25. minuty. Ta część trwa 30 minut, w tym 20 minut zadania. Slajd o jednostkach można pominąć, gdy brakuje czasu.
+**Czas:** około 35. minuty. Ta część trwa 25 minut, w tym 15 minut zadania. Slajd o jednostkach można pominąć, gdy brakuje czasu.
 
 </Notes>
 
@@ -334,7 +461,7 @@ span { background: gold; }
 
 **Po co rem:** gdy użytkownik powiększy tekst w ustawieniach przeglądarki, wszystko podane w rem urośnie razem z nim. Rozmiary w pikselach zostaną sztywne. To ważne dla osób słabowidzących.
 
-**Na ćwiczeniach:** piksele są w porządku. rem wystarczy pokazać raz. Pełniejsze omówienie jednostek jest na wykładzie 3.
+**Na ćwiczeniach:** piksele są w porządku. rem wystarczy pokazać raz. Pozostałe jednostki (em, vw, vh) są w ściądze CSS.
 
 **Czas:** slajd do pominięcia, gdy brakuje czasu.
 
@@ -416,7 +543,7 @@ span { background: gold; }
 
 ---
 
-<Exercise title="Karta" time="20 min" result="Karta produktu: obraz, tytuł, opis i link, z ramką, zaokrągleniem i cieniem.">
+<Exercise title="Karta" time="15 min" result="Karta produktu: obraz, tytuł, opis i link, z ramką, zaokrągleniem i cieniem.">
 
 1. Otwórzcie kod startowy przyciskiem poniżej albo przepiszcie go do swojej strony.
 2. Karta: `padding`, cienka ramka, `border-radius`, `box-shadow`.
@@ -465,7 +592,7 @@ span { background: gold; }
 
 **Kto pracuje we własnym projekcie:** wstawia kartę na stronę główną z własnym zdjęciem i treścią. To część trzeciego etapu projektu.
 
-**Czas:** 20 minut.
+**Czas:** 15 minut. Kto nie skończy, dokańcza kartę w projekcie po zajęciach.
 
 </Notes>
 
@@ -611,9 +738,89 @@ body { background: lightgray; }
 
 **Ciekawostka do kroku dla szybszych:** przeglądarka sama dodaje elementowi body margines 8 pikseli. Stąd wąska biała ramka wokół każdej strony. Usuwa ją reguła dla body z margin: 0.
 
-**Dokąd prowadzi krok piąty:** do częstego wzorca. Tło nagłówka sięga od krawędzi do krawędzi okna, a jego treść trzyma się szerokości kontenera. Wymaga to dodatkowego pudełka w środku header. Wrócimy do tego przy menu na ćwiczeniach 5.
+**Dokąd prowadzi krok piąty:** do częstego wzorca. Tło nagłówka sięga od krawędzi do krawędzi okna, a jego treść trzyma się szerokości kontenera. Wymaga to dodatkowego pudełka w środku header. Wrócimy do tego przy menu na ćwiczeniach 6.
 
 **Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Projekt">Kamień milowy 4: pudełka i odstępy</Head>
+
+<Agenda>
+  <AgendaItem title="box-sizing" note="Reguła z gwiazdką na górze arkusza" />
+  <AgendaItem title="Kontener" note="Treść ma maksymalną szerokość i stoi na środku" />
+  <AgendaItem title="Karta" note="Co najmniej jedna, z ramką lub cieniem i zaokrągleniem" />
+  <AgendaItem title="Przycisk" note="Link z klasą, który reaguje na najechanie" />
+  <AgendaItem title="Odstępy" note="Świadomie ustawione marginesy nagłówków i sekcji" />
+  <AgendaItem title="Obrazy" note="Żaden nie wystaje poza swoje pudełko" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Czwarty etap projektu zaliczeniowego. Jeśli agent zrobił już w projekcie karty i odstępy, student sprawdza je według tej listy i umie wskazać, która reguła za co odpowiada. Do następnych ćwiczeń strona ma mieć porządne pudełka i odstępy.
+
+**Co musi mieć strona po tym etapie:** Regułę z gwiazdką i box-sizing: border-box na górze arkusza. Kontener: treść ma maksymalną szerokość i stoi na środku. Co najmniej jedną kartę z ramką albo cieniem i zaokrągleniem. Przycisk, czyli link z klasą, który reaguje na najechanie myszą. Świadomie ustawione marginesy nagłówków i sekcji. Obrazy, z których żaden nie wystaje poza swoje pudełko.
+
+**Czego jeszcze nie wymagamy:** ustawiania elementów obok siebie. Karty mogą na razie stać jedna pod drugą. Obok siebie ustawimy je na następnych zajęciach.
+
+**Termin:** przed zjazdem 4, razem z kamieniem milowym 5 z ćwiczeń 6.
+
+**Czas:** około 85. minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Box model" note="Treść, padding, border, margin" />
+  <AgendaItem title="box-sizing" note="border-box: szerokość oznacza całe pudełko" />
+  <AgendaItem title="Blokowe i liniowe" note="div i span, display: inline-block" />
+  <AgendaItem title="Karta" note="border, border-radius, box-shadow, background" />
+  <AgendaItem title=":hover" note="Styl po najechaniu myszą, wygładzony przez transition" />
+  <AgendaItem title="Kontener" note="max-width i margin: 0 auto" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie w sześciu hasłach.
+
+**Co powtarzasz:** Box model: każde pudełko to treść, padding (odstęp w środku), border (ramka) i margin (odstęp na zewnątrz). box-sizing: border-box sprawia, że szerokość oznacza całe pudełko. Elementy są blokowe (div) albo liniowe (span), a display: inline-block daje coś pośredniego. Kartę robią border, border-radius, box-shadow i background. :hover to wygląd po najechaniu myszą, a transition wygładza zmianę. Kontener to max-width i margin: 0 auto.
+
+**Pytanie na pożegnanie:** czym różni się padding od margin? Padding jest w środku pudełka, między treścią a ramką, i ma kolor tła. Margin jest na zewnątrz, między pudełkiem a sąsiadami, i jest przezroczysty. Jeśli pierwsza zapytana osoba odpowie bez wahania, zajęcia się udały.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Po przerwie"
+  title="Jak postawić pudełka obok siebie"
+  lead="Menu w jednym rzędzie, trzy karty w kolumnach i strona, która działa na telefonie. Flexbox i media queries."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zapowiedź ćwiczeń 6, zaraz po przerwie. Dziś pudełka stały jedno pod drugim. Następnym razem nauczymy się stawiać je obok siebie: menu w jednym rzędzie, trzy karty w kolumnach, treść na środku ekranu.
+
+**Pojęcia:** Flexbox to sposób układania elementów w CSS, włączany jedną linijką. Pełna nazwa to Flexible Box Layout, czyli układ elastycznych pudełek.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Kolejne poziomy zabawy i dodatkowe zadanie" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa, razem 35 minut. Trzy poziomy zabawy „Odwzoruj obrazek” i jedno zadanie do projektu.
+
+**Jak prowadzić:** poziomy zabawy dobrze działają jako wyścig. Kto pierwszy pokaże zgodny obrazek, wygrywa. Rozwiązania są w notatkach przy każdym poziomie i w repozytorium: rozwiazania/html-css/cele/.
 
 </Notes>
 
@@ -664,89 +871,9 @@ body { background: lightgray; }
 
 **Rozwiązanie:** Reguła body: background #1f3a5f. Reguła .slonce: width 200px, height 200px, margin 80px auto, background #f4b942, border-radius 50%.
 
-**Skąd pomysł:** zabawa jest wzorowana na serwisie CSSBattle, w którym programiści ścigają się w odwzorowywaniu obrazków. Poziomy 2 i 3 są w sekcji „Zapas”.
+**Skąd pomysł:** zabawa jest wzorowana na serwisie CSSBattle, w którym programiści ścigają się w odwzorowywaniu obrazków. Poziomy 2 i 3 są na kolejnych slajdach.
 
 **Czas:** 5 minut.
-
-</Notes>
-
----
-
-<Head kicker="Projekt">Kamień milowy 3: pudełka i odstępy</Head>
-
-<Agenda>
-  <AgendaItem title="box-sizing" note="Reguła z gwiazdką na górze arkusza" />
-  <AgendaItem title="Kontener" note="Treść ma maksymalną szerokość i stoi na środku" />
-  <AgendaItem title="Karta" note="Co najmniej jedna, z ramką lub cieniem i zaokrągleniem" />
-  <AgendaItem title="Przycisk" note="Link z klasą, który reaguje na najechanie" />
-  <AgendaItem title="Odstępy" note="Świadomie ustawione marginesy nagłówków i sekcji" />
-  <AgendaItem title="Obrazy" note="Żaden nie wystaje poza swoje pudełko" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Trzeci etap projektu zaliczeniowego. Do następnych ćwiczeń strona ma mieć porządne pudełka i odstępy.
-
-**Co musi mieć strona po tym etapie:** Regułę z gwiazdką i box-sizing: border-box na górze arkusza. Kontener: treść ma maksymalną szerokość i stoi na środku. Co najmniej jedną kartę z ramką albo cieniem i zaokrągleniem. Przycisk, czyli link z klasą, który reaguje na najechanie myszą. Świadomie ustawione marginesy nagłówków i sekcji. Obrazy, z których żaden nie wystaje poza swoje pudełko.
-
-**Czego jeszcze nie wymagamy:** ustawiania elementów obok siebie. Karty mogą na razie stać jedna pod drugą. Obok siebie ustawimy je na następnych zajęciach.
-
-**Termin:** przed ćwiczeniami 5.
-
-**Czas:** około 85. minuty.
-
-</Notes>
-
----
-
-<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
-
-<Agenda>
-  <AgendaItem title="Box model" note="Treść, padding, border, margin" />
-  <AgendaItem title="box-sizing" note="border-box: szerokość oznacza całe pudełko" />
-  <AgendaItem title="Blokowe i liniowe" note="div i span, display: inline-block" />
-  <AgendaItem title="Karta" note="border, border-radius, box-shadow, background" />
-  <AgendaItem title=":hover" note="Styl po najechaniu myszą, wygładzony przez transition" />
-  <AgendaItem title="Kontener" note="max-width i margin: 0 auto" />
-</Agenda>
-
-<Notes>
-
-**O czym mówisz:** Podsumowanie w sześciu hasłach.
-
-**Co powtarzasz:** Box model: każde pudełko to treść, padding (odstęp w środku), border (ramka) i margin (odstęp na zewnątrz). box-sizing: border-box sprawia, że szerokość oznacza całe pudełko. Elementy są blokowe (div) albo liniowe (span), a display: inline-block daje coś pośredniego. Kartę robią border, border-radius, box-shadow i background. :hover to wygląd po najechaniu myszą, a transition wygładza zmianę. Kontener to max-width i margin: 0 auto.
-
-**Pytanie na pożegnanie:** czym różni się padding od margin? Padding jest w środku pudełka, między treścią a ramką, i ma kolor tła. Margin jest na zewnątrz, między pudełkiem a sąsiadami, i jest przezroczysty. Jeśli pierwsza zapytana osoba odpowie bez wahania, zajęcia się udały.
-
-</Notes>
-
----
-
-<Ask
-  kicker="Następne ćwiczenia"
-  title="Jak postawić pudełka obok siebie"
-  lead="Menu w jednym rzędzie, trzy karty w kolumnach, treść na środku ekranu. Flexbox."
-/>
-
-<Notes>
-
-**O czym mówisz:** Zapowiedź ćwiczeń 5. Dziś pudełka stały jedno pod drugim. Następnym razem nauczymy się stawiać je obok siebie: menu w jednym rzędzie, trzy karty w kolumnach, treść na środku ekranu.
-
-**Pojęcia:** Flexbox to sposób układania elementów w CSS, włączany jedną linijką. Pełna nazwa to Flexible Box Layout, czyli układ elastycznych pudełek.
-
-**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
-
-</Notes>
-
----
-
-<Section title="Zapas" note="Kolejne poziomy zabawy i dodatkowe zadanie" />
-
-<Notes>
-
-**O czym mówisz:** Część dodatkowa, razem 30 minut. Dwa kolejne poziomy zabawy „Odwzoruj obrazek” i jedno zadanie do projektu.
-
-**Jak prowadzić:** poziomy zabawy dobrze działają jako wyścig. Kto pierwszy pokaże zgodny obrazek, wygrywa. Rozwiązania są w notatkach przy każdym poziomie i w repozytorium: rozwiazania/html-css/cele/.
 
 </Notes>
 

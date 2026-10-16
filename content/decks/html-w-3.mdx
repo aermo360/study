@@ -3,8 +3,8 @@ title: "HTML i CSS · W3 · HTML dla ludzi, Google i czytników ekranu"
 footer: "Podstawy HTML i CSS · wykład 3"
 course: Podstawy HTML i CSS
 folder: Podstawy HTML i CSS
-description: "Wykład 3 — dokument jako drzewo, sekcja head, tytuł i opis w wyszukiwarce, semantyka, dostępność, wersje HTML, HTML a XHTML."
 order: 9
+description: "Wykład 3 — dokument jako drzewo, sekcja head, tytuł i opis w wyszukiwarce, semantyka, dostępność, wersje HTML, HTML a XHTML, porządny kod."
 ---
 
 <TitleSlide
@@ -16,11 +16,11 @@ order: 9
 
 <Notes>
 
-**O czym mówisz:** Drugi wykład. Na ćwiczeniach 1 i 2 studenci pisali HTML tak, żeby działał. Dziś pytanie brzmi: dla kogo działa i jak dobrze. Tę samą stronę „czytają” trzej odbiorcy: człowiek, wyszukiwarka i czytnik ekranu.
+**O czym mówisz:** Trzeci wykład. Na ćwiczeniach 1 i 2 studenci pisali HTML ręcznie, a od ćwiczeń 3 dużą część kodu pisze agent. W obu przypadkach strona ma działać, ale pytanie brzmi: dla kogo działa i jak dobrze. Dziś pytanie brzmi: dla kogo działa i jak dobrze. Tę samą stronę „czytają” trzej odbiorcy: człowiek, wyszukiwarka i czytnik ekranu.
 
 **Pojęcia:** Czytnik ekranu to program, który czyta zawartość ekranu na głos. Korzystają z niego osoby niewidome i słabowidzące. Semantyka to znaczenie znaczników. Dostępność to budowanie stron tak, żeby mogły z nich korzystać osoby z niepełnosprawnościami.
 
-**Czas:** 90 minut. Start 5 · dokument jako drzewo 15 · głowa dokumentu 15 · semantyka 20 · dostępność 20 · porządny kod 10 · zamknięcie 5. Pokazy na żywo zajmują około 15 minut.
+**Czas:** 90 minut. Start 5 · dokument jako drzewo 15 · głowa dokumentu 15 · semantyka 17 · dostępność 17 · HTML, XHTML i porządny kod 16 · zamknięcie 5. Pokazy na żywo zajmują około 15 minut.
 
 **Przed wykładem przećwicz dwa pokazy:** Czytnik ekranu: na Macu VoiceOver włącza Cmd+F5, w Windows Narrator włącza Win+Ctrl+Enter. Ten sam skrót go wyłącza. Za pierwszym razem czytnik potrafi zaskoczyć, więc sprawdź wcześniej, jak go uciszyć. Lighthouse: zakładka w narzędziach deweloperskich Chrome (F12).
 
@@ -39,14 +39,14 @@ order: 9
   <AgendaItem title="Głowa dokumentu" note="Tytuł, opis, kodowanie, podgląd linku" />
   <AgendaItem title="Semantyka" note="Znaczniki, które mówią, czym jest treść" />
   <AgendaItem title="Dostępność" note="Strona dla każdego, także bez myszy i bez wzroku" />
-  <AgendaItem title="Porządny kod" note="Przeglądarka wybacza, ale zgaduje" />
+  <AgendaItem title="HTML, XHTML i porządny kod" note="Wersje HTML, ścisłe zasady XHTML, przeglądarka, która zgaduje" />
 </Agenda>
 
 <Notes>
 
 **O czym mówisz:** Pięć części wykładu.
 
-**Co znaczą punkty:** Dokument jako drzewo: przeglądarka nie widzi kodu jako tekstu, tylko jako strukturę elementów ułożonych jeden w drugim. Głowa dokumentu: część head, czyli informacje o stronie, których nie widać na samej stronie, ale widać w Google i w komunikatorach. Semantyka: dobieranie znaczników według tego, czym treść jest. Dostępność: strona dla każdego, także dla kogoś, kto nie widzi ekranu albo nie używa myszy. Porządny kod: przeglądarka wybacza błędy, ale zgaduje, co autor miał na myśli, i czasem zgaduje źle.
+**Co znaczą punkty:** Dokument jako drzewo: przeglądarka nie widzi kodu jako tekstu, tylko jako strukturę elementów ułożonych jeden w drugim. Głowa dokumentu: część head, czyli informacje o stronie, których nie widać na samej stronie, ale widać w Google i w komunikatorach. Semantyka: dobieranie znaczników według tego, czym treść jest. Dostępność: strona dla każdego, także dla kogoś, kto nie widzi ekranu albo nie używa myszy. HTML, XHTML i porządny kod: jak zmieniał się HTML, czym jest jego surowsza odmiana XHTML z karty przedmiotu i dlaczego przeglądarka, która wybacza błędy, czasem zgaduje źle.
 
 </Notes>
 
@@ -145,7 +145,7 @@ html
 
 **Powiąż z ćwiczeniami:** to drzewo widać po kliknięciu „Zbadaj”. Zmiany robione tam na ćwiczeniach 1 zmieniały drzewo w pamięci przeglądarki, a nie plik. Dlatego znikały po odświeżeniu.
 
-**Dlaczego to ważne:** selektory CSS opisują miejsca w drzewie. Zapis `nav a` z ćwiczeń 3 znaczy „link, który jest gdzieś w gałęzi nav”.
+**Dlaczego to ważne:** selektory CSS opisują miejsca w drzewie. Zapis `nav a` z wykładu 1 i z ćwiczeń 5 znaczy „link, który jest gdzieś w gałęzi nav”.
 
 </Notes>
 
@@ -168,7 +168,7 @@ html
 
 **Po angielsku, bo tak piszą dokumentacje:** parent to rodzic, child to dziecko, sibling to rodzeństwo, ancestor to przodek, descendant to potomek.
 
-**Dwa praktyczne skutki:** Dziedziczenie: kolor i krój pisma ustawione dla body przechodzą na wszystkich potomków. Układ: flexbox z ćwiczeń 5 ustawia dzieci elementu, a nie wnuki.
+**Dwa praktyczne skutki:** Dziedziczenie: kolor i krój pisma ustawione dla body przechodzą na wszystkich potomków. Układ: flexbox z ćwiczeń 6 ustawia dzieci elementu, a nie wnuki.
 
 </Notes>
 
@@ -249,7 +249,7 @@ html
 
 **O czym mówisz:** Sześć linijek, które powinna mieć część head każdej podstrony. Każda ma inne zadanie i żadna nie wyświetla niczego na samej stronie.
 
-**Co widać, linijka po linijce:** `<meta charset="utf-8">` ustawia kodowanie znaków, czyli sposób zapisu liter. Dzięki niej działają polskie znaki. `<meta name="viewport" …>` sprawia, że strona poprawnie wyświetla się na telefonie. Wrócimy do niej na ćwiczeniach 6. `<title>` to tytuł strony: widać go na karcie przeglądarki i w wynikach wyszukiwania. `<meta name="description" …>` to opis strony, który wyszukiwarka może pokazać pod tytułem. `<link rel="icon" …>` wskazuje małą ikonę widoczną na karcie przeglądarki. `<link rel="stylesheet" …>` podpina arkusz stylów CSS.
+**Co widać, linijka po linijce:** `<meta charset="utf-8">` ustawia kodowanie znaków, czyli sposób zapisu liter. Dzięki niej działają polskie znaki. `<meta name="viewport" …>` sprawia, że strona poprawnie wyświetla się na telefonie. Była na ćwiczeniach 6. `<title>` to tytuł strony: widać go na karcie przeglądarki i w wynikach wyszukiwania. `<meta name="description" …>` to opis strony, który wyszukiwarka może pokazać pod tytułem. `<link rel="icon" …>` wskazuje małą ikonę widoczną na karcie przeglądarki. `<link rel="stylesheet" …>` podpina arkusz stylów CSS.
 
 **Pojęcia:** meta to znacznik z informacją o stronie, od greckiego „meta”, czyli „o czymś”. Metadane to dane o danych. viewport to obszar okna, w którym wyświetla się strona. Favicon to ikona strony, od „favorite icon”, czyli ikona ulubionych.
 
@@ -389,7 +389,7 @@ Kawa, herbata i ciasta. Aktualne ceny.
 
 **Co będzie w tej części:** pytanie do sali, porównanie strony z samych pudełek div ze stroną ze znaczników z nazwą, tabela znaczników struktury, hierarchia nagłówków, tekst linków, obrazy oraz tabele i formularze.
 
-**Czas:** około 35. minuty. Ta część trwa 20 minut. Slajd o tabelach i formularzach można pominąć, gdy brakuje czasu.
+**Czas:** około 35. minuty. Ta część trwa 17 minut. Slajd o tabelach i formularzach jest w „Zapasie”.
 
 </Notes>
 
@@ -601,45 +601,6 @@ h1 Menu
 
 ---
 
-<Head kicker="Semantyka">Tabele i formularze też mają znaczenie</Head>
-
-<TwoCol>
-<Col label="Tabela">
-
-- Tylko do danych, nie do układu strony
-- `th` dla nagłówków kolumn i wierszy
-- `caption` jako podpis tabeli
-- Czytnik ekranu mówi wtedy: „Cena, 16 złotych”
-
-</Col>
-<Col label="Formularz" panel>
-
-- Każde pole ma etykietę `label`
-- Etykieta i pole są połączone w kodzie
-- Kliknięcie w etykietę ustawia kursor w polu
-- Bez etykiety czytnik mówi tylko „pole tekstowe”
-
-</Col>
-</TwoCol>
-
-<Notes>
-
-**O czym mówisz:** Tabele i formularze też mają swoją semantykę. Dobrze opisane są zrozumiałe dla czytnika ekranu, źle opisane są dla niego chaosem.
-
-**Co widać:** Po lewej tabela: służy tylko do danych, nie do układu strony. Nagłówki kolumn i wierszy oznacza się znacznikiem th. Podpis tabeli to znacznik caption. Czytnik ekranu czyta wtedy komórkę razem z nagłówkiem kolumny, np. „Cena, 16 złotych”. Po prawej formularz: każde pole ma etykietę, czyli znacznik label. Etykieta i pole są połączone w kodzie. Kliknięcie w etykietę ustawia kursor w polu. Bez etykiety czytnik mówi tylko „pole tekstowe” i użytkownik nie wie, co wpisać.
-
-**Pojęcia:** label to etykieta, czyli podpis pola formularza. caption to podpis tabeli.
-
-**Liczba do podania:** brak etykiet pól formularza to trzeci najczęstszy błąd dostępności. Dotyczy mniej więcej połowy stron głównych w internecie.
-
-**Zapowiedź:** formularze będą na ćwiczeniach 6.
-
-**Czas:** slajd do pominięcia, gdy brakuje czasu.
-
-</Notes>
-
----
-
 <Section number="04" title="Dostępność" note="Strona dla każdego, także bez myszy i bez wzroku" />
 
 <Notes>
@@ -648,7 +609,7 @@ h1 Menu
 
 **Co będzie w tej części:** skala zjawiska, kto korzysta z ułatwień, pokaz czytnika ekranu, kontrast, obsługa klawiaturą, stan internetu w liczbach, przepisy i narzędzie do automatycznego sprawdzania.
 
-**Czas:** około 55. minuty. Ta część trwa 20 minut, w tym dwa pokazy: czytnik ekranu (5 minut) i Lighthouse (3 minuty).
+**Czas:** około 52. minuty. Ta część trwa 17 minut, w tym pokaz czytnika ekranu (5 minut). Pokaz Lighthouse jest w „Zapasie”: studenci znają to narzędzie z ćwiczeń 3.
 
 </Notes>
 
@@ -854,42 +815,121 @@ h1 Menu
 
 ---
 
-<Head kicker="Pokaz na żywo">Lighthouse: audyt jednym kliknięciem</Head>
-
-1. Otwórzcie stronę w Chrome i naciśnijcie **F12**.
-2. Wybierzcie zakładkę **Lighthouse**.
-3. Zaznaczcie kategorię **Accessibility** i uruchomcie analizę.
-4. Wynik to liczba od 0 do 100 i lista problemów z miejscem w kodzie.
+<Section number="05" title="HTML, XHTML i porządny kod" note="Przeglądarka wybacza, ale zgaduje" />
 
 <Notes>
 
-**O czym mówisz:** Przeglądarka Chrome ma wbudowane narzędzie, które jednym kliknięciem sprawdza stronę i wypisuje problemy z dostępnością.
+**O czym mówisz:** Piąta część. Temat wprost z karty przedmiotu: znaczniki HTML i XHTML. HTML jest językiem, który wybacza błędy. To wygodne, ale ma cenę: przeglądarka zgaduje, co autor miał na myśli, i nie zawsze zgaduje dobrze.
 
-**Co widać:** Cztery kroki. Otwarcie strony w Chrome i F12. Zakładka Lighthouse. Zaznaczenie kategorii Accessibility, czyli dostępność, i uruchomienie analizy. Wynik: liczba od 0 do 100 oraz lista problemów ze wskazaniem miejsca w kodzie.
+**Co będzie w tej części:** krótka historia wersji HTML, XHTML i porównanie z HTML, przykład kodu bez zamknięć, który mimo to działa, cztery powody, żeby pisać porządnie, i cztery typowe błędy początkujących.
 
-**Pojęcia:** Lighthouse, dosłownie „latarnia morska”, to narzędzie Google do automatycznej oceny stron. Sprawdza też szybkość i podstawy SEO. Audyt to systematyczne sprawdzenie strony według listy kryteriów.
+**Skąd materiał:** pierwsze trzy slajdy pochodzą z dawnego wykładu „Jak działa WWW”, który jest w archiwum.
 
-**Pokaz, 3 minuty:** najpierw strona przykładowa kawiarni, która dostanie wysoki wynik. Potem dowolna duża strona komercyjna. Kliknij jeden problem z listy: Lighthouse pokazuje konkretny element i wyjaśnia, co poprawić.
-
-**Ważne zastrzeżenie:** automat wykrywa tylko część problemów. Nie oceni, czy opis obrazu ma sens ani czy kolejność treści jest logiczna. Wynik 100 nie oznacza, że strona jest dostępna. Wynik 60 na pewno oznacza, że ma problemy.
-
-**Zapowiedź:** Lighthouse wróci na ćwiczeniach 7 i 8 jako narzędzie do sprawdzania projektów.
+**Czas:** około 69. minuty. Ta część trwa 16 minut.
 
 </Notes>
 
 ---
 
-<Section number="05" title="Porządny kod" note="Przeglądarka wybacza, ale zgaduje" />
+<Head kicker="HTML i XHTML">HTML ma ponad trzydzieści lat</Head>
+
+<Timeline>
+  <TimelineItem year="1991" title="HTML Tags" note="Pierwszy opis języka: 18 znaczników" who="Tim Berners-Lee" />
+  <TimelineItem year="1995" title="HTML 2.0" note="Pierwszy oficjalny standard" />
+  <TimelineItem year="1999" title="HTML 4.01" note="Wersja, na której wyrosła większość sieci" />
+  <TimelineItem year="2000" title="XHTML 1.0" note="Ten sam język, ścisłe reguły zapisu" />
+  <TimelineItem year="2014" title="HTML5" note="Wideo, znaczniki struktury, strony na telefony" />
+  <TimelineItem year="2019" title="Living Standard" note="Jedna wersja, aktualizowana na bieżąco" />
+</Timeline>
 
 <Notes>
 
-**O czym mówisz:** Piąta część, krótka. HTML jest językiem, który wybacza błędy. To wygodne, ale ma cenę: przeglądarka zgaduje, co autor miał na myśli, i nie zawsze zgaduje dobrze.
+**O czym mówisz:** HTML ma ponad trzydzieści lat i przez ten czas kilka razy się zmieniał. Oś czasu pokazuje najważniejsze wersje.
 
-**Co będzie w tej części:** przykład kodu bez zamknięć, który mimo to działa, cztery powody, żeby pisać porządnie, i cztery typowe błędy początkujących.
+**Co widać, data po dacie:** 1991: „HTML Tags”, pierwszy opis języka autorstwa Tima Bernersa-Lee, 18 znaczników. 1995: HTML 2.0, pierwszy oficjalny standard. 1999: HTML 4.01, wersja, na której wyrosła większość ówczesnej sieci. 2000: XHTML 1.0, ten sam język ze ścisłymi regułami zapisu. 2014: HTML5, który dodał wideo bez dodatkowych wtyczek, znaczniki struktury i lepszą obsługę telefonów. 2019: Living Standard, czyli „żywy standard”: jedna wersja, aktualizowana na bieżąco.
 
-**Powiązanie:** to praktyczna strona tematu z wykładu 1, czyli różnicy między HTML a XHTML.
+**Co warto dopowiedzieć:** Większość z 18 pierwszych znaczników działa do dziś: nagłówki, akapit, listy, link. Lata dziewięćdziesiąte to tak zwane wojny przeglądarek: Netscape i Internet Explorer dodawały własne znaczniki, a na stronach były napisy „najlepiej oglądać w…”. Standardy powstały, żeby to zakończyć. HTML5 przyniósł znaczniki, których studenci używają na ćwiczeniach 2: header, nav, main, footer.
 
-**Czas:** około 75. minuty. Ta część trwa 10 minut.
+**Ważne dla testu:** od 2019 roku nie ma już numerów wersji. Gdy ktoś mówi „HTML5”, ma na myśli po prostu współczesny HTML.
+
+**Źródła:** W3C (daty rekomendacji HTML 4.01, XHTML 1.0, HTML5), wspólny komunikat W3C i WHATWG z 28 maja 2019.
+
+</Notes>
+
+---
+
+<Head kicker="HTML i XHTML">XHTML: te same znaczniki, ścisłe zasady</Head>
+
+<TwoCol>
+<Col label="HTML wybacza">
+
+```html
+<P>Pierwszy akapit
+<P>Drugi akapit
+<IMG SRC=kot.jpg>
+<BR>
+```
+
+</Col>
+<Col label="XHTML wymaga" panel>
+
+```html
+<p>Pierwszy akapit</p>
+<p>Drugi akapit</p>
+<img src="kot.jpg" alt="Kot" />
+<br />
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="XHTML (Extensible HyperText Markup Language)">HTML zapisany według surowych reguł języka XML: wszystko zamknięte, małymi literami, w cudzysłowach.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** XHTML to nie inny język. To te same znaczniki co w HTML, tylko zapisywane według surowych zasad.
+
+**Co widać:** Ten sam fragment strony zapisany na dwa sposoby. Po lewej dopuszczalny, ale niechlujny HTML: znaczniki wielkimi literami, akapity bez zamknięcia, wartość atrybutu bez cudzysłowu. Po prawej zapis wymagany przez XHTML: małe litery, każdy akapit zamknięty, wartości w cudzysłowach, a znaczniki bez treści (img, br) zakończone ukośnikiem. Przeglądarka wyświetli oba fragmenty tak samo.
+
+**Pojęcia:** XHTML to Extensible HyperText Markup Language, czyli rozszerzalny hipertekstowy język znaczników. XML to Extensible Markup Language: ogólny, bardzo ścisły format zapisu danych w znacznikach. XHTML to HTML zapisany według reguł XML.
+
+**Cztery zasady XHTML:** Każdy znacznik zamknięty, także br i img, przez ukośnik na końcu. Nazwy znaczników i atrybutów małymi literami. Wartości atrybutów w cudzysłowach. Poprawne zagnieżdżenie.
+
+**Po co powstał:** niechlujny kod był trudny do przetwarzania przez programy. W lewym przykładzie przeglądarka musi sama zgadywać, gdzie kończy się akapit.
+
+**Co z tego zostało:** ukośnik w znacznikach bez zamknięcia (`<br />`) to pamiątka po XHTML. We współczesnym HTML jest dozwolony, ale niepotrzebny. Studenci zobaczą oba zapisy w cudzych kodach.
+
+</Notes>
+
+---
+
+<Head kicker="HTML i XHTML">HTML a XHTML</Head>
+
+| | HTML | XHTML |
+| --- | --- | --- |
+| Zamykanie znaczników | Część można pominąć | Każdy trzeba zamknąć |
+| Wielkość liter | Dowolna | Tylko małe |
+| Cudzysłowy w atrybutach | Można pominąć | Obowiązkowe |
+| Błąd w kodzie | Przeglądarka zgaduje, co autor miał na myśli | Strona może się w ogóle nie wyświetlić |
+| Dziś | Obowiązujący standard | Dobry nawyk, nie obowiązek |
+
+<Caption>Piszemy w HTML, ale z dyscypliną XHTML: małe litery, cudzysłowy, zamknięte znaczniki.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Porównanie HTML i XHTML w tabeli. To pytanie prawie na pewno pojawi się na teście.
+
+**Co widać, wiersz po wierszu:** Zamykanie znaczników: w HTML część można pominąć, w XHTML każdy trzeba zamknąć. Wielkość liter: w HTML dowolna, w XHTML tylko małe. Cudzysłowy przy wartościach atrybutów: w HTML można je pominąć, w XHTML są obowiązkowe. Błąd w kodzie: w HTML przeglądarka zgaduje, co autor miał na myśli, w XHTML strona może się w ogóle nie wyświetlić. Dziś: HTML jest obowiązującym standardem, XHTML to dobry nawyk, nie obowiązek.
+
+**Zasada z podpisu pod tabelą:** piszemy w HTML, ale z dyscypliną XHTML. Małe litery, cudzysłowy, zamknięte znaczniki.
+
+**Dlaczego XHTML nie wygrał:** był bezlitosny. Jeden niezamknięty znacznik i zamiast strony pojawiał się komunikat o błędzie. Twórcy stron woleli język, który wybacza. Następca, XHTML 2, został porzucony, a rozwój wrócił do HTML.
+
+**Co po nim zostało:** nawyki. Walidator, edytory i zespoły programistów oczekują dziś kodu pisanego „po XHTML-owemu”, bo jest czytelny i przewidywalny.
+
+**Jeśli ktoś dopyta:** ostra reakcja na błędy dotyczyła stron wysyłanych przez serwer jako prawdziwy XML. Większość stron XHTML wysyłano jak zwykły HTML i przeglądarki im wybaczały.
 
 </Notes>
 
@@ -922,7 +962,7 @@ h1 Menu
 
 **Pokaz, 2 minuty:** otwórz przykład w piaskownicy i usuń zamknięcie nagłówka h1. Teraz cała reszta strony jest wielka i pogrubiona. Przeglądarka też „zgadła”, tylko inaczej, niż chcieliśmy: nagłówka nie wolno jej domknąć samodzielnie, więc uznała, że wszystko poniżej do niego należy.
 
-**Powiąż z wykładem 1:** to jest różnica między HTML a XHTML w praktyce. XHTML odrzuciłby ten kod w całości.
+**Powiąż z poprzednimi slajdami:** to jest różnica między HTML a XHTML w praktyce. XHTML odrzuciłby ten kod w całości.
 
 </Notes>
 
@@ -983,13 +1023,14 @@ h1 Menu
   <AgendaItem title="Dlaczego na stronie jest jeden h1?" />
   <AgendaItem title="Do czego służy atrybut alt?" />
   <AgendaItem title="Podaj trzy rzeczy, które poprawiają dostępność strony" />
+  <AgendaItem title="Wymień trzy różnice między XHTML a HTML" />
 </Agenda>
 
 <Notes>
 
 **O czym mówisz:** Sześć pytań kontrolnych. Z nich powstanie część testu.
 
-**Odpowiedzi:** Pierwsze: DOM to drzewo elementów zbudowane przez przeglądarkę z kodu HTML. Drugie: title nadaje tytuł dokumentowi. Widać go na karcie przeglądarki, w zakładkach i w wynikach wyszukiwania. Trzecie: head to niewidoczna część dokumentu z informacjami o stronie. header to widoczny nagłówek strony, leżący w body. Czwarte: bo h1 to tytuł całej strony, a nagłówki tworzą jej spis treści. Piąte: alt opisuje obraz dla czytnika ekranu, dla wyszukiwarki i na wypadek, gdy obraz się nie wczyta. Szóste, do wyboru: opisy obrazów, wystarczający kontrast, poprawna hierarchia nagłówków, etykiety pól formularza, sensowny tekst linków, atrybut lang, obsługa klawiaturą.
+**Odpowiedzi:** Pierwsze: DOM to drzewo elementów zbudowane przez przeglądarkę z kodu HTML. Drugie: title nadaje tytuł dokumentowi. Widać go na karcie przeglądarki, w zakładkach i w wynikach wyszukiwania. Trzecie: head to niewidoczna część dokumentu z informacjami o stronie. header to widoczny nagłówek strony, leżący w body. Czwarte: bo h1 to tytuł całej strony, a nagłówki tworzą jej spis treści. Piąte: alt opisuje obraz dla czytnika ekranu, dla wyszukiwarki i na wypadek, gdy obraz się nie wczyta. Szóste, do wyboru: opisy obrazów, wystarczający kontrast, poprawna hierarchia nagłówków, etykiety pól formularza, sensowny tekst linków, atrybut lang, obsługa klawiaturą. Siódme: w XHTML każdy znacznik musi być zamknięty, nazwy pisze się małymi literami, a wartości atrybutów zawsze w cudzysłowach.
 
 **Czas:** około 85. minuty.
 
@@ -1021,14 +1062,18 @@ h1 Menu
 ---
 
 <Ask
-  kicker="Następny wykład"
-  title="CSS: kto wygrywa, gdy dwie reguły się kłócą"
-  lead="Kaskada, pudełka i układ. I dlaczego ta sama strona wygląda inaczej na telefonie."
+  kicker="Ostatni wykład"
+  title="Jak dziś powstają strony. Powtórka i test"
+  lead="Kreatory, CMS-y, frameworki i AI w zawodzie. Potem powtórka z trzech wykładów i test."
 />
 
 <Notes>
 
-**O czym mówisz:** Zapowiedź wykładu 3, o CSS. Trzy tematy. Kaskada: zasady, według których przeglądarka wybiera zwycięzcę, gdy dwie reguły ustawiają to samo. Pudełka: model, według którego liczone są rozmiary i odstępy. Układ: jak ustawiać elementy obok siebie i dlaczego ta sama strona wygląda inaczej na telefonie.
+**O czym mówisz:** Zapowiedź wykładu 4, ostatniego, na zjeździe 4. Pierwsza część: czym robi się strony w praktyce, od kreatorów i WordPressa po frameworki, i jak zmienia to AI. Druga część: powtórka z trzech wykładów i test.
+
+**Przypomnij o teście:** pytania zamknięte, około 20 minut. Pytania powstają ze slajdów „Pytania kontrolne”, które kończą każdy wykład. Warto je przejrzeć w slajdach na stronie grupy.
+
+**Pojęcia:** CMS (Content Management System) to system zarządzania treścią, np. WordPress. Framework to gotowy zestaw kodu, na którym programiści budują aplikacje.
 
 **Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
 
@@ -1040,7 +1085,7 @@ h1 Menu
 
 <Notes>
 
-**O czym mówisz:** Część dodatkowa, razem około 15 minut. Pokaz audytu prawdziwej strony i jedno pytanie quizowe o opisy obrazów.
+**O czym mówisz:** Część dodatkowa, razem około 25 minut. Pokaz audytu prawdziwej strony, pytanie quizowe o opisy obrazów oraz dwa slajdy przeniesione z części głównej: tabele i formularze, pokaz Lighthouse.
 
 </Notes>
 
@@ -1090,5 +1135,69 @@ h1 Menu
 **Pojęcia:** Upychanie słów kluczowych, po angielsku keyword stuffing, to stara praktyka wpisywania w opis wielu wyszukiwanych słów zamiast normalnego zdania. Wyszukiwarki ją rozpoznają i traktują jako próbę manipulacji. Szkodzi i ludziom, i pozycji strony.
 
 **Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Semantyka">Tabele i formularze też mają znaczenie</Head>
+
+<TwoCol>
+<Col label="Tabela">
+
+- Tylko do danych, nie do układu strony
+- `th` dla nagłówków kolumn i wierszy
+- `caption` jako podpis tabeli
+- Czytnik ekranu mówi wtedy: „Cena, 16 złotych”
+
+</Col>
+<Col label="Formularz" panel>
+
+- Każde pole ma etykietę `label`
+- Etykieta i pole są połączone w kodzie
+- Kliknięcie w etykietę ustawia kursor w polu
+- Bez etykiety czytnik mówi tylko „pole tekstowe”
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Tabele i formularze też mają swoją semantykę. Dobrze opisane są zrozumiałe dla czytnika ekranu, źle opisane są dla niego chaosem.
+
+**Co widać:** Po lewej tabela: służy tylko do danych, nie do układu strony. Nagłówki kolumn i wierszy oznacza się znacznikiem th. Podpis tabeli to znacznik caption. Czytnik ekranu czyta wtedy komórkę razem z nagłówkiem kolumny, np. „Cena, 16 złotych”. Po prawej formularz: każde pole ma etykietę, czyli znacznik label. Etykieta i pole są połączone w kodzie. Kliknięcie w etykietę ustawia kursor w polu. Bez etykiety czytnik mówi tylko „pole tekstowe” i użytkownik nie wie, co wpisać.
+
+**Pojęcia:** label to etykieta, czyli podpis pola formularza. caption to podpis tabeli.
+
+**Liczba do podania:** brak etykiet pól formularza to trzeci najczęstszy błąd dostępności. Dotyczy mniej więcej połowy stron głównych w internecie.
+
+**Powiąż z ćwiczeniami 4:** formularz kontaktowy z etykietami studenci zbudowali na ćwiczeniach 4.
+
+**Czas:** slajd do pominięcia, gdy brakuje czasu.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo">Lighthouse: audyt jednym kliknięciem</Head>
+
+1. Otwórzcie stronę w Chrome i naciśnijcie **F12**.
+2. Wybierzcie zakładkę **Lighthouse**.
+3. Zaznaczcie kategorię **Accessibility** i uruchomcie analizę.
+4. Wynik to liczba od 0 do 100 i lista problemów z miejscem w kodzie.
+
+<Notes>
+
+**O czym mówisz:** Przeglądarka Chrome ma wbudowane narzędzie, które jednym kliknięciem sprawdza stronę i wypisuje problemy z dostępnością.
+
+**Co widać:** Cztery kroki. Otwarcie strony w Chrome i F12. Zakładka Lighthouse. Zaznaczenie kategorii Accessibility, czyli dostępność, i uruchomienie analizy. Wynik: liczba od 0 do 100 oraz lista problemów ze wskazaniem miejsca w kodzie.
+
+**Pojęcia:** Lighthouse, dosłownie „latarnia morska”, to narzędzie Google do automatycznej oceny stron. Sprawdza też szybkość i podstawy SEO. Audyt to systematyczne sprawdzenie strony według listy kryteriów.
+
+**Pokaz, 3 minuty:** najpierw strona przykładowa kawiarni, która dostanie wysoki wynik. Potem dowolna duża strona komercyjna. Kliknij jeden problem z listy: Lighthouse pokazuje konkretny element i wyjaśnia, co poprawić.
+
+**Ważne zastrzeżenie:** automat wykrywa tylko część problemów. Nie oceni, czy opis obrazu ma sens ani czy kolejność treści jest logiczna. Wynik 100 nie oznacza, że strona jest dostępna. Wynik 60 na pewno oznacza, że ma problemy.
+
+**Zapowiedź:** Lighthouse wróci na ćwiczeniach 7 przy audycie projektów.
 
 </Notes>

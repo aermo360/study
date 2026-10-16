@@ -1,101 +1,89 @@
-# Ćwiczenia 5: rozwiązania
+# Ćwiczenia 4: rozwiązania
 
 ## Rozgrzewka
 
-1. `padding`. 2. 200px. 3. `margin: 0 auto`.
+1. `.cena`. 2. `color`. 3. Linki wewnątrz `nav`.
 
-## Flexbox Froggy, poziomy 1–13
-
-1. `justify-content: flex-end;`
-2. `justify-content: center;`
-3. `justify-content: space-around;`
-4. `justify-content: space-between;`
-5. `align-items: flex-end;`
-6. `justify-content: center; align-items: center;`
-7. `justify-content: space-around; align-items: flex-end;`
-8. `flex-direction: row-reverse;`
-9. `flex-direction: column;`
-10. `flex-direction: row-reverse; justify-content: flex-end;`
-11. `flex-direction: column; justify-content: flex-end;`
-12. `flex-direction: column-reverse; justify-content: space-between;`
-13. `flex-direction: row-reverse; justify-content: center; align-items: flex-end;`
-
-Gra bywa aktualizowana. Przejdź poziomy przed zajęciami i popraw listę, jeśli się zmieniła.
-
-## Wzorce w projekcie
+## „Odwzoruj pudełko”
 
 ```css
-.naglowek {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 0;
-  border-bottom: 1px solid #e6dfd6;
+* {
+  box-sizing: border-box;
 }
 
-.naglowek h1 {
+.pudelko {
+  width: 300px;
+  padding: 24px;
+  border: 4px solid #1f6f5c;
+  margin: 40px;
+}
+```
+
+## „Karta”
+
+```css
+.karta {
+  width: 280px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+}
+
+.karta img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.karta h3 {
+  margin: 16px 0 8px;
+}
+
+.karta p {
+  margin: 0 0 16px;
+}
+```
+
+## „Przycisk, który reaguje”
+
+```css
+.przycisk {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #1f6f5c;
+  color: white;
+  border-radius: 99px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.przycisk:hover {
+  background: #17544a;
+}
+
+.przycisk-obrys {
+  background: transparent;
+  border: 2px solid #1f6f5c;
+  color: #1f6f5c;
+}
+```
+
+## „Kontener w projekcie”
+
+```css
+body {
   margin: 0;
 }
 
-nav {
-  display: flex;
-  gap: 24px;
-}
-
-.karty {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-
-.karta {
-  flex: 1 1 220px;
-}
-
-.hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 320px;
-  text-align: center;
+.kontener {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 ```
 
-## Zapas
+## „Odwzoruj obrazek”
 
-```css
-.galeria {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.galeria img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-.galeria img:first-child {
-  grid-column: span 2;
-}
-
-.stopka-kolumny {
-  display: flex;
-  gap: 32px;
-}
-
-.stopka-kolumny > div {
-  flex: 1;
-}
-```
-
-## Kamień milowy 4: lista do odhaczenia
-
-- Nagłówek: nazwa strony i `nav` w jednym rzędzie, na każdej podstronie.
-- Hero z wyśrodkowaną treścią.
-- Co najmniej trzy karty w rzędzie, równej szerokości (bez stałego `width`).
-- Odstępy przez `gap`.
-- Treść nadal w kontenerze o maksymalnej szerokości.
+Pełne rozwiązania trzech poziomów: `cele/poziom-1.html`, `cele/poziom-2.html`, `cele/poziom-3.html`.
+Obrazki celów w `public/materialy/html-css/cele/` powstały ze zrzutów tych plików (600 × 400 px).
+Po zmianie rozwiązania trzeba zrobić zrzut od nowa.
