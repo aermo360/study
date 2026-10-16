@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.18.0] - 2026-10-16
+
+### Added
+- Prezentacja „Google Analytics · Wykład i warsztat GA4” (`/s/google-analytics`, folder „Google Analytics”, bez przypisanego przedmiotu), przebudowana z prezentacji „Google Analytics” 2024/2025 i poprawiona do stanu GA4 z 2026: kluczowe zdarzenia zamiast konwersji, dwa modele atrybucji (oparty na danych i ostatnie kliknięcie), ciasteczka `_ga` i `_ga_<id>` zamiast `_gid`/`_gat`, Consent Mode v2, aktualna definicja sesji z zaangażowaniem i ścieżki raportów. Wykład 45 minut, plan pokazu interfejsu na koncie demo Google Merchandise Store, cztery zadania dla studentów i „Zapas” z lejkiem w eksploracjach. 41 slajdów, notatki z etykietami na każdym.
+
 ## [0.17.0] - 2026-10-16
 
 ### Added
