@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.21.0] - 2026-10-17
+
+### Added
+- Prezentacja „Testy A/B · Wykład” (`/s/testy-ab`, folder i przedmiot „Optymalizacja konwersji”): wykład na 90 minut rozbudowany z 16-slajdowej prezentacji Keynote. Cztery obrazki z przykładami testów z oryginału (OptiMonk: opinie na karcie produktu, nagłówek i korzyści, licznik czasu, okienko z pytaniem) w `public/decks/testy-ab/`. Doszły: współczynnik konwersji i CRO, hipoteza, priorytety ICE, metryka główna i ochronne, podział ruchu, SRM i test A/A, statystyka bez wzorów (wartość p, istotność, przedział ufności, moc, MDE, tabela wielkości próby, czas trwania, podglądanie), trzy możliwe wyniki, pułapki (efekt nowości, sezon, mieszanie grup), ciemne wzorce, A/B/n, MVT, split URL i bandyci, narzędzia po Google Optimize, testy w Meta, Google Ads i e-mailach. Case study z oryginału jest pytaniem kontrolnym. 43 slajdy, notatki z etykietami na każdym.
+
 ## [0.20.0] - 2026-10-17
 
 ### Added

@@ -1,0 +1,1089 @@
+---
+title: "Testy A/B · Wykład"
+footer: "Optymalizacja konwersji · testy A/B"
+course: Optymalizacja konwersji
+folder: Optymalizacja konwersji
+order: 1
+description: "Wykład (90 min) — czym jest test A/B i optymalizacja konwersji, prawdziwe przykłady testów, co testować, hipoteza i priorytety, metryka główna i ochronne, statystyka bez wzorów (istotność, moc, MDE, wielkość próby, podglądanie), typowe błędy, ciemne wzorce, A/B a MVT i bandyci, narzędzia po Google Optimize, testy w reklamach i e-mailach."
+---
+
+<TitleSlide
+  title="Testy A/B"
+  badge="Wykład"
+  subtitle="Jak sprawdzić, co naprawdę działa, zamiast się spierać"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Wykład o testach A/B, najważniejszym narzędziu optymalizacji konwersji. Test A/B pozwala sprawdzić, czy zmiana na stronie, w reklamie albo w e-mailu naprawdę poprawia wynik, zamiast zgadywać albo słuchać najgłośniejszej osoby w zespole.
+
+**Pojęcia:** Test A/B to eksperyment, w którym użytkownicy są losowo dzieleni na dwie grupy: jedna widzi obecną wersję (A), druga zmienioną (B). Optymalizacja konwersji, po angielsku CRO (Conversion Rate Optimization), to systematyczne zwiększanie odsetka użytkowników, którzy wykonują pożądane działanie, np. kupują.
+
+**Czas:** 90 minut. Start 5 · czym jest test A/B 12 · co testować, na przykładach 13 · jak zaplanować test 15 · statystyka bez strachu 20 · błędy i pułapki 12 · rodzaje testów i narzędzia 10 · zamknięcie 3. „Zapas”: zadanie z liczeniem na kartce i dodatkowe pytanie.
+
+**Skąd materiał:** prezentacja „Testy A/B” (16 slajdów, plik w Prezki/). Zostały z niej: definicja, korzyści, kroki testu, lista rzeczy do testowania, case study, A/B a MVT, najczęstsze błędy, narzędzia i cztery obrazki z przykładami. Doszły: hipoteza i priorytety, statystyka (istotność, moc, wielkość próby, podglądanie wyników), interpretacja wyników, pułapki, etyka, rodzaje testów i aktualne narzędzia.
+
+**Poprawki względem oryginału:** Google Optimize nie istnieje od września 2023, a Facebook Ads Manager to dziś Meta i narzędzie Eksperymenty. Case study z oryginału zmieniało dwie rzeczy naraz, co jest dobrym materiałem na pytanie kontrolne. Liczby w przykładach z oryginału bez źródła są oznaczone jako przykładowe.
+
+**Bez komputerów:** to wykład. Jedno zadanie w „Zapasie” wymaga tylko kartki i kalkulatora w telefonie.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan wykładu</Head>
+
+<Agenda>
+  <AgendaItem title="Czym jest test A/B" note="Definicja, konwersja, po co to robić" />
+  <AgendaItem title="Co testować" note="Strony, reklamy, e-maile. Cztery prawdziwe przykłady" />
+  <AgendaItem title="Jak zaplanować test" note="Hipoteza, priorytety, metryki, podział ruchu" />
+  <AgendaItem title="Statystyka bez strachu" note="Istotność, moc, wielkość próby, podglądanie" />
+  <AgendaItem title="Błędy i pułapki" note="Za krótko, za mało, za dużo naraz, ciemne wzorce" />
+  <AgendaItem title="Rodzaje testów i narzędzia" note="A/B, MVT, bandyci, narzędzia w 2026" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć części. Dwie pierwsze odpowiadają na pytanie „co i po co”, trzecia i czwarta „jak to zrobić porządnie”, piąta „co może pójść źle”, a szósta „czym to robić”.
+
+**Co znaczą punkty:** Czym jest test A/B: definicja, czym jest konwersja i dlaczego firmy testują. Co testować: lista elementów stron, reklam i e-maili oraz cztery prawdziwe przykłady testów. Jak zaplanować test: hipoteza, wybór, co testować najpierw, metryki i podział ruchu. Statystyka bez strachu: kiedy różnica jest prawdziwa, a kiedy przypadkowa, i ilu użytkowników potrzeba. Błędy i pułapki: najczęstsze błędy z oryginalnej prezentacji, rozbudowane, i granica między optymalizacją a manipulacją. Rodzaje testów i narzędzia: test A/B, test wielowymiarowy i inne odmiany oraz narzędzia dostępne dziś.
+
+**Pytanie na otwarcie:** kto widział dwie różne wersje tej samej strony, np. u siebie i u znajomego na telefonie? Bardzo możliwe, że to był test A/B. Duże serwisy prowadzą ich setki równocześnie.
+
+</Notes>
+
+---
+
+<Section number="01" title="Czym jest test A/B" note="Dwie wersje, losowy podział, jedna miara" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Test A/B to najprostszy eksperyment w marketingu internetowym. Zasada jest stara jak medycyna: grupa kontrolna i grupa testowa, losowo dobrane.
+
+**Co będzie w tej części:** definicja i schemat testu, czym jest konwersja i jej współczynnik, korzyści z testów i miejsce testów w optymalizacji konwersji.
+
+**Czas:** około 5. minuty. Ta część trwa 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Definicja">Test A/B</Head>
+
+<NodeFlow nodes="Ruch:użytkownicy wchodzą na stronę|Losowanie:każdy trafia do A albo B|Wersja A:obecna, kontrolna|Wersja B:ze zmianą|Wynik:która ma wyższą konwersję" />
+
+<Explain>
+  <Term word="Test A/B">Metoda porównania dwóch wersji elementu, np. strony albo reklamy, na losowo podzielonych użytkownikach, żeby sprawdzić, która przynosi lepszy wynik.</Term>
+  <Term word="Grupa kontrolna">Użytkownicy, którzy widzą obecną wersję (A). Bez niej nie wiadomo, czy zmiana cokolwiek dała.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Definicja z oryginalnej prezentacji, narysowana jako schemat. Najważniejsze słowo to „losowo”: dzięki losowaniu obie grupy są podobne i jedyną różnicą jest testowana zmiana.
+
+**Co widać, krok po kroku:** Użytkownicy wchodzą na stronę. Narzędzie losuje, czy dana osoba zobaczy wersję A, czy B, i zapamiętuje to, żeby przy kolejnej wizycie widziała to samo. Wersja A to obecna strona, czyli kontrolna. Wersja B ma jedną zmianę, np. inny nagłówek. Na koniec porównuje się, która wersja ma wyższy odsetek konwersji. Pod schematem dwie definicje.
+
+**Pojęcia:** Wariant to jedna z testowanych wersji. Wersja kontrolna, po angielsku control, to obecna wersja. Wersja testowa, po angielsku challenger albo variant, to nowa wersja. Losowy podział, po angielsku randomizacja, to przypisanie użytkowników do grup przez los, a nie według jakiejś cechy.
+
+**Dlaczego nie wystarczy „przed i po”:** jeśli zmieni się stronę w poniedziałek i porówna z poprzednim tygodniem, różnicę mogła spowodować pogoda, kampania konkurencji, wypłaty albo święta. W teście A/B obie wersje działają w tym samym czasie, więc te czynniki działają na obie grupy tak samo.
+
+**Przykład z oryginalnej prezentacji:** wersja A z zielonym przyciskiem „Kup teraz”, wersja B z niebieskim przyciskiem „Dodaj do koszyka”. Do tego przykładu wrócimy, bo zmienia dwie rzeczy naraz.
+
+</Notes>
+
+---
+
+<Head kicker="Język testów">Konwersja i jej współczynnik</Head>
+
+<Anatomy
+  lang="Współczynnik konwersji"
+  parts="120 zakupów:konwersje|÷ 4000 sesji:wszyscy w grupie|= 3%:współczynnik konwersji"
+/>
+
+<Explain>
+  <Term word="Konwersja">Wykonanie przez użytkownika działania, na którym zależy firmie: zakup, zapis, wysłany formularz, kliknięcie.</Term>
+  <Term word="CRO (Conversion Rate Optimization)">Systematyczne zwiększanie współczynnika konwersji przez badania, hipotezy i testy.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Każdy test A/B porównuje jakąś liczbę, najczęściej współczynnik konwersji. Warto od razu wiedzieć, jak się go liczy, bo w części czwartej będziemy na nim pracować.
+
+**Co widać:** Współczynnik konwersji rozłożony na części. 120 zakupów to liczba konwersji. 4000 sesji to liczba wszystkich sesji w grupie. Wynik dzielenia, 3%, to współczynnik konwersji. Pod spodem definicje konwersji i CRO.
+
+**Pojęcia:** Konwersja to pożądane działanie. Współczynnik konwersji, po angielsku conversion rate, w skrócie CR, to konwersje podzielone przez liczbę sesji albo użytkowników, razy sto. Mikrokonwersja to mniejszy krok po drodze, np. dodanie do koszyka, zapis do newslettera. Makrokonwersja to główny cel, np. zakup. CTR (Click-Through Rate) to odsetek kliknięć, np. w przycisk albo reklamę.
+
+Zmiana względna a bezwzględna, najczęstsza pomyłka: wzrost z 3% do 3,6% to 0,6 punktu procentowego, czyli zmiana bezwzględna, ale aż 20% wzrostu względnego. Przykłady w internecie prawie zawsze podają zmianę względną, bo brzmi lepiej. Warto zawsze pytać „z ilu do ilu”.
+
+**Związek z GA4:** w GA4 konwersje to dziś kluczowe zdarzenia, a odpowiednik współczynnika konwersji to współczynnik kluczowych zdarzeń.
+
+</Notes>
+
+---
+
+<Head kicker="Po co">Korzyści z testów A/B</Head>
+
+<Agenda>
+  <AgendaItem title="Decyzje na podstawie danych" note="Zamiast intuicji i opinii najważniejszej osoby w pokoju" />
+  <AgendaItem title="Wyższa konwersja" note="Więcej zakupów i zapisów z tego samego ruchu" />
+  <AgendaItem title="Mniejsze ryzyko" note="Nowe rozwiązanie widzi najpierw połowa ruchu, nie wszyscy" />
+  <AgendaItem title="Wiedza o klientach" note="Każdy test, także przegrany, mówi, na co reagują" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Cztery korzyści z oryginalnej prezentacji. Najważniejsza jest druga połowa trzeciego punktu: test chroni przed wdrożeniem zmiany, która szkodzi.
+
+**Co widać, punkt po punkcie:** Decyzje na podstawie danych: zamiast domysłów i opinii, test pokazuje, co działa. Wyższa konwersja: z tego samego ruchu, za który firma już zapłaciła, jest więcej zakupów i zapisów. Mniejsze ryzyko: nowe rozwiązanie widzi tylko część użytkowników, a jeśli jest gorsze, wraca się do starego, zanim straci się dużo pieniędzy. Wiedza o klientach: każdy test, także przegrany, mówi coś o tym, na co reagują klienci, i można z tego wyciągać wnioski dla innych stron.
+
+**Pojęcia:** HiPPO (Highest Paid Person's Opinion) to żartobliwy skrót opisujący decyzje podejmowane według opinii najlepiej opłacanej osoby. Testy A/B są na to lekarstwem. Koszt pozyskania ruchu to pieniądze wydane na reklamy i SEO. Poprawa konwersji obniża koszt jednego klienta.
+
+**Prosty rachunek do pokazania na tablicy:** sklep ma 100 000 sesji miesięcznie i konwersję 2%, czyli 2000 zamówień. Podniesienie konwersji do 2,2% to 200 zamówień więcej miesięcznie bez wydania złotówki więcej na reklamę.
+
+**Przykład z oryginału:** „sklep przetestował kolory przycisku i odnotował 15% wzrostu kliknięć”. Ten przykład nie ma źródła, więc traktuj go jako ilustrację, a nie fakt.
+
+</Notes>
+
+---
+
+<Head kicker="Kontekst">Test to ostatni krok, nie pierwszy</Head>
+
+<NodeFlow nodes="Dane:gdzie odpadają użytkownicy|Badania:dlaczego, np. nagrania i ankiety|Hipoteza:co zmienić i czego się spodziewać|Test A/B:sprawdzenie|Wdrożenie:i następna hipoteza" />
+
+<Notes>
+
+**O czym mówisz:** Test A/B jest częścią większego procesu optymalizacji konwersji. Najczęstszy błąd początkujących to testowanie przypadkowych pomysłów, np. kolorów przycisków, bez sprawdzenia, gdzie naprawdę jest problem.
+
+**Co widać, krok po kroku:** Dane z analityki pokazują, gdzie użytkownicy rezygnują, np. na karcie produktu albo w koszyku. Badania jakościowe mówią dlaczego: nagrania sesji, mapy cieplne, ankiety, testy z użytkownikami. Z tego powstaje hipoteza: co zmienić i jakiego wyniku się spodziewać. Test A/B ją sprawdza. Zwycięską wersję się wdraża, a wnioski prowadzą do następnej hipotezy.
+
+**Pojęcia:** Badania ilościowe odpowiadają na pytania „ile” i „gdzie”, np. dane z GA4. Badania jakościowe odpowiadają „dlaczego”, np. nagrania sesji w Hotjar albo Microsoft Clarity, wywiady, testy użyteczności. Test użyteczności to obserwowanie kilku osób, które wykonują zadanie na stronie i mówią na głos, co myślą.
+
+**Związek z innymi zajęciami:** lejek i raporty zdarzeń z zajęć o Google Analytics to właśnie pierwszy krok tego procesu.
+
+**Czas:** około 17. minuty.
+
+</Notes>
+
+---
+
+<Section number="02" title="Co testować" note="Wszystko, co widzi użytkownik. Najpierw to, co blisko pieniędzy" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Testować można prawie wszystko, co widzi użytkownik: od tekstu na przycisku po cały proces zamówienia. Najpierw lista z oryginalnej prezentacji, potem cztery prawdziwe przykłady.
+
+**Co będzie w tej części:** elementy stron, reklam i e-maili do testowania oraz cztery przykłady testów z opisanymi wynikami, a na koniec uwaga, jak czytać takie przykłady.
+
+**Czas:** około 17. minuty. Ta część trwa 13 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Co testować">Strony, reklamy, e-maile</Head>
+
+| Gdzie | Co | Przykład testu |
+| --- | --- | --- |
+| Strona | Wezwanie do działania | „Kup teraz” a „Dodaj do koszyka” |
+| Strona | Nagłówek | Krótki a długi, korzyść a cecha |
+| Strona | Układ | Jeden długi landing a strona w sekcjach |
+| Strona | Zdjęcia | Produkt na białym tle a w użyciu |
+| Reklama | Kreacja i tekst | „Darmowa dostawa” a „−10%” |
+| E-mail | Temat i struktura | Jeden przycisk a kilka linków |
+| Telefon | Przyciski | Wielkość i miejsce przycisku zakupu |
+
+<Notes>
+
+**O czym mówisz:** Lista elementów do testowania z dwóch slajdów oryginalnej prezentacji, w jednej tabeli.
+
+**Co widać, wiersz po wierszu:** Na stronie: wezwanie do działania, czyli tekst i kolor przycisku, np. „Kup teraz” albo „Dodaj do koszyka”. Nagłówek: krótki albo długi, mówiący o korzyści albo o cesze produktu. Układ: jedna długa strona albo podział na sekcje. Zdjęcia: produkt na białym tle albo w sytuacji użycia. W reklamach: kreacja graficzna i tekst, np. „Darmowa dostawa” albo „Promocja −10%”. W e-mailach: temat wiadomości, np. „Poznaj naszą nową kolekcję” albo „Twoja specjalna oferta czeka”, i struktura, np. jeden przycisk albo wiele linków. Na telefonach: wielkość i położenie przycisków.
+
+**Pojęcia:** CTA (Call to Action), po polsku wezwanie do działania, to element zachęcający do kliknięcia, zwykle przycisk. Landing page to strona docelowa kampanii. Korzyść to to, co klient zyskuje, np. „wyśpisz się”. Cecha to właściwość produktu, np. „materac 25 cm”.
+
+**Co daje największe efekty:** zmiany blisko decyzji zakupowej i treści, a nie kosmetyka. Oferta, cena i jej prezentacja, koszty dostawy, opinie klientów, liczba pól w formularzu zwykle zmieniają więcej niż kolor przycisku.
+
+**Uwaga do oryginału:** „kanały docelowe, reklamy w social media a w wyszukiwarce” to nie jest test A/B, bo w różnych kanałach są różni ludzie. To porównanie kanałów, a nie eksperyment.
+
+</Notes>
+
+---
+
+<Head kicker="Przykład 1">Opinie klientów wyżej na stronie produktu</Head>
+
+<FullImage src="/decks/testy-ab/vegetology-opinie.webp" alt="Strona produktu Vegetology: wersja oryginalna i wersja z opinią klientki na górze strony" fit />
+
+<Caption>Źródło: OptiMonk, „6 A/B Testing Examples From Real Businesses”</Caption>
+
+<Notes>
+
+**O czym mówisz:** Pierwszy przykład z oryginalnej prezentacji. Sklep Vegetology z wegańskimi suplementami przetestował stronę produktu z opinią klientki umieszczoną na samej górze, obok nazwy produktu.
+
+**Co widać:** Po lewej oryginalna strona produktu Omega-3: nazwa, opis i znaczki certyfikatów. Po prawej wersja testowa, oznaczona jako zwycięska. Na górze, obok nazwy produktu, pojawia się cytat klientki „Great to have access to high quality vegan omegas”, czyli „Świetnie, że mam dostęp do wysokiej jakości wegańskich omega”, i zdanie o korzyści: produkt dla zdrowia serca, mózgu i oczu. Nad nią plakietka +6% CR.
+
+**Wynik według źródła:** współczynnik konwersji wzrósł o 6%, a liczba unikalnych zakupów o 10,3%.
+
+**Pojęcia:** CR (Conversion Rate) to współczynnik konwersji. Dowód społeczny, po angielsku social proof, to pokazanie, że inni klienci są zadowoleni. Tu opinia trafiła tam, gdzie klient podejmuje decyzję, a nie na dół strony.
+
+**Dlaczego mogło zadziałać:** w suplementach klient nie może sprawdzić jakości przed zakupem, więc zaufanie jest kluczowe. Opinia innej osoby zmniejsza niepewność.
+
+**Ostrożnie:** przykład pochodzi od firmy OptiMonk, która sprzedaje narzędzie do takich testów. Dostawcy narzędzi publikują zwycięskie testy, a nie przegrane. To nie znaczy, że wynik jest fałszywy, tylko że nie jest to obraz typowego testu.
+
+</Notes>
+
+---
+
+<Head kicker="Przykład 2">Nagłówek i korzyści na karcie produktu</Head>
+
+<FullImage src="/decks/testy-ab/karta-produktu.webp" alt="Karta produktu kaktusa w sklepie z roślinami przed zmianą i po dodaniu nagłówka i listy cech" fit />
+
+<Caption>Źródło: OptiMonk, „6 A/B Testing Examples From Real Businesses”</Caption>
+
+<Notes>
+
+**O czym mówisz:** Drugi przykład z oryginalnej prezentacji. Sklep z roślinami dodał na karcie produktu chwytliwy nagłówek, krótki opis i listę cech, zanim klient dojdzie do przycisku zakupu.
+
+**Co widać:** Po lewej, oznaczonej „Before”, standardowa karta produktu: zdjęcie kaktusa, nazwa, cena, warianty rozmiaru i przycisk „Add to cart”, czyli dodaj do koszyka. Po prawej, „After”, nad całą kartą pojawił się nagłówek, w tłumaczeniu „Zachwycający kaktus: rzadka piękność!”, i podtytuł „wyjątkowy, łatwy w pielęgnacji, dodaje wnętrzu odrobiny fantazji”. Pod nazwą produktu doszła lista trzech cech, np. „roślina kolekcjonerska”. Zmienione miejsca są obwiedzione przerywaną linią.
+
+**Pojęcia:** Karta produktu, po angielsku product page albo PDP (Product Detail Page), to strona jednego produktu. Propozycja wartości, po angielsku value proposition, to krótka odpowiedź na pytanie klienta: dlaczego mam to kupić. Lista korzyści w punktach jest łatwiejsza do przeskanowania wzrokiem niż akapit tekstu.
+
+**Dlaczego mogło zadziałać:** użytkownicy nie czytają, tylko skanują stronę. Nagłówek i punkty od razu mówią, co jest wyjątkowego w produkcie, zanim ktoś zdecyduje się wyjść.
+
+**Zwróć uwagę:** wersja B zmienia kilka rzeczy naraz: nagłówek, podtytuł i listę cech. Jeśli wygra, wiadomo, że zestaw zmian działa, ale nie wiadomo, która z nich. To świadomy wybór, gdy zależy nam na wyniku, a nie na wiedzy, i wraca w części piątej.
+
+Wynik liczbowy tego testu jest w artykule źródłowym. Sprawdź go przed zajęciami, jeśli chcesz go podać.
+
+</Notes>
+
+---
+
+<Head kicker="Przykład 3">Licznik czasu w okienku z ofertą</Head>
+
+<FullImage src="/decks/testy-ab/obvi-licznik.webp" alt="Okienko z ofertą Obvi bez licznika czasu i z licznikiem 15 minut" fit />
+
+<Caption>Źródło: OptiMonk, „6 A/B Testing Examples From Real Businesses”</Caption>
+
+<Notes>
+
+**O czym mówisz:** Trzeci przykład. Marka suplementów Obvi przetestowała okienko z ofertą w dwóch wersjach: ze zdaniem „spiesz się, zapasy są ograniczone” i z licznikiem odliczającym 15 minut.
+
+**Co widać:** Dwa laptopy z tym samym okienkiem, czyli popupem: zdjęcie kobiety z paczką, hasło „Get better, feel younger with Obvi”, darmowa dostawa w USA i dodatkowe 10% zniżki. Po lewej, podpisanej „Without countdown timer”, jest zdanie „Hurry, stocks are limited”. Po prawej, „With countdown timer”, w tym miejscu jest licznik 15:00. Nad laptopami wynik: +7,97% współczynnika konwersji.
+
+**Wynik według źródła:** wersja z licznikiem miała o 7,97% wyższą konwersję okienka.
+
+**Pojęcia:** Popup to okienko wyświetlane nad treścią strony. Licznik czasu, po angielsku countdown timer, to odliczanie do końca oferty. Pilność, po angielsku urgency, to technika perswazji, która skłania do szybkiej decyzji. Konwersja okienka to odsetek osób, które kliknęły albo zostawiły e-mail, a nie odsetek zakupów.
+
+**Pytanie do sali:** czy licznik, który po odświeżeniu strony znowu pokazuje 15:00, jest w porządku? To jest dobry wstęp do slajdu o ciemnych wzorcach w części piątej. Jeśli oferta naprawdę kończy się za 15 minut, licznik informuje. Jeśli nie, wprowadza w błąd.
+
+**Ostrożnie z miarą:** wyższa konwersja okienka to nie to samo co więcej sprzedaży. Warto sprawdzić, czy zapisani przez licznik klienci kupują tak samo często.
+
+</Notes>
+
+---
+
+<Head kicker="Przykład 4">Pytanie zamiast formularza</Head>
+
+<FullImage src="/decks/testy-ab/cloos-popup.webp" alt="Klasyczne okienko powitalne Christopher Cloos z polem e-mail i okienko z pytaniem o rodzaj okularów" fit />
+
+<Caption>Źródło: OptiMonk, „6 A/B Testing Examples From Real Businesses”</Caption>
+
+<Notes>
+
+**O czym mówisz:** Czwarty przykład. Marka okularów Christopher Cloos zamieniła klasyczne okienko powitalne na takie, które najpierw zadaje pytanie.
+
+**Co widać:** Po lewej klasyczne okienko powitalne: „Get 15% OFF your first order”, czyli 15% zniżki na pierwsze zamówienie, pole na e-mail i przycisk odblokowania kodu. Po prawej okienko „konwersacyjne”: „What are you looking for?”, czyli „Czego szukasz?”, i cztery przyciski: okulary przeciwsłoneczne, okulary z filtrem światła niebieskiego, okulary korekcyjne, nakładki. E-mail pojawia się dopiero w kolejnym kroku. Nad laptopami wynik: +15,38% konwersji.
+
+**Wynik według źródła:** wzrost konwersji o 15,38%.
+
+**Pojęcia:** Okienko powitalne, po angielsku welcome popup, to oferta dla nowego odwiedzającego. Okienko konwersacyjne to takie, które prowadzi krótką rozmowę zamiast od razu prosić o dane. Efekt małego kroku, po angielsku foot-in-the-door, to zjawisko, w którym ludzie chętniej robią coś większego, jeśli wcześniej zrobili coś małego, np. kliknęli odpowiedź.
+
+**Dlaczego mogło zadziałać:** kliknięcie w kategorię to mały, przyjemny krok, a nie oddanie danych. Do tego sklep od razu wie, czym klient się interesuje, i może dopasować kolejne wiadomości.
+
+**Związek z marketing automation:** odpowiedź z okienka to dana deklaratywna, którą można wykorzystać w segmentacji i personalizacji e-maili.
+
+</Notes>
+
+---
+
+<Head kicker="Jak czytać przykłady">Opublikowany sukces to nie typowy wynik</Head>
+
+<TwoCol>
+<Col label="Co widzimy w artykułach">
+
+- Zwycięskie testy z dużymi wzrostami
+- Wzrost względny, bez liczb bezwzględnych
+- Rzadko: ile było użytkowników i jak długo
+
+</Col>
+<Col label="Jak jest naprawdę" panel>
+
+- Większość testów nie daje wyraźnego zwycięzcy
+- Część zmian pogarsza wynik
+- Dobry program testów uczy się też z porażek
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Cztery przykłady to prawdziwe testy, ale opublikowane przez firmę sprzedającą narzędzie do testów. To ważna lekcja krytycznego czytania danych.
+
+**Co widać:** Po lewej, jak wyglądają opisane w internecie testy: same sukcesy, duże procenty, zwykle wzrost względny, a rzadko informacja, ilu użytkowników brało udział i jak długo trwał test. Po prawej, jak jest naprawdę: w firmach, które testują dużo, większość testów nie daje wyraźnego zwycięzcy, a część zmian pogarsza wynik. Dlatego dobry program testów zapisuje także porażki.
+
+**Pojęcia:** Efekt publikacji, po angielsku publication bias, to zjawisko, w którym publikuje się głównie udane eksperymenty, więc obraz jest zbyt optymistyczny. Wynik niejednoznaczny, po angielsku inconclusive, to test, który nie pokazał istotnej różnicy.
+
+**Skąd to wiadomo:** firmy prowadzące tysiące testów, np. Microsoft (Bing) i Booking.com, opisywały publicznie, że tylko niewielka część pomysłów daje istotną poprawę. Szczegółowe liczby różnią się między firmami.
+
+**Wniosek do zapamiętania:** przykład z internetu to inspiracja do hipotezy, a nie gotowe rozwiązanie. To, co zadziałało w sklepie z suplementami w USA, trzeba sprawdzić we własnym sklepie.
+
+**Czas:** około 30. minuty.
+
+</Notes>
+
+---
+
+<Section number="03" title="Jak zaplanować test" note="Dobry test zaczyna się przed uruchomieniem narzędzia" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część. Większość błędów w testach A/B popełnia się przed ich uruchomieniem: brak hipotezy, zła miara, przypadkowy wybór, co testować.
+
+**Co będzie w tej części:** kroki testu, hipoteza, wybór, od czego zacząć, metryka główna i ochronne oraz podział ruchu i test A/A.
+
+**Czas:** około 30. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Proces">Test krok po kroku</Head>
+
+<Timeline>
+  <TimelineItem year="1" title="Cel i miara" note="Np. więcej kliknięć w przycisk zakupu o 10%" />
+  <TimelineItem year="2" title="Hipoteza" note="Co zmieniamy, dlaczego i czego się spodziewamy" />
+  <TimelineItem year="3" title="Próba i czas" note="Ilu użytkowników i ile tygodni, ustalone z góry" />
+  <TimelineItem year="4" title="Losowy podział" note="Wersja A i B, grupy równej wielkości" />
+  <TimelineItem year="5" title="Test bez podglądania" note="Do końca zaplanowanego czasu" />
+  <TimelineItem year="6" title="Analiza i decyzja" note="Wdrożenie, odrzucenie albo nowy test" />
+</Timeline>
+
+<Notes>
+
+**O czym mówisz:** Sześć kroków testu. Pięć z oryginalnej prezentacji, uzupełnione o krok trzeci, czyli ustalenie wielkości próby z góry, bez którego test łatwo zinterpretować źle.
+
+**Co widać, krok po kroku:** Pierwszy: cel i miara, np. zwiększenie liczby kliknięć w przycisk zakupu o 10%. Drugi: hipoteza, czyli co zmieniamy, dlaczego i czego się spodziewamy. Trzeci: ilu użytkowników potrzeba i ile tygodni potrwa test. To liczy się przed startem. Czwarty: losowy podział na wersje A i B, zwykle po połowie. Piąty: test trwa do końca zaplanowanego czasu, bez kończenia go wcześniej, gdy wynik „już widać”. Szósty: analiza i decyzja: wdrażamy B, zostajemy przy A albo planujemy kolejny test.
+
+**Pojęcia:** Wielkość próby, po angielsku sample size, to liczba użytkowników potrzebna, żeby wykryć różnicę. Podglądanie, po angielsku peeking, to zaglądanie do wyników w trakcie testu i kończenie go przy pierwszym dobrym wyniku. Oba pojęcia wyjaśniamy w części czwartej.
+
+**Uwaga do oryginału:** w oryginalnej prezentacji narzędziem do uruchomienia testu był Google Optimize. Google wyłączył je 30 września 2023 roku. Aktualne narzędzia są w części szóstej.
+
+</Notes>
+
+---
+
+<Head kicker="Hipoteza">Zdanie, od którego zależy cały test</Head>
+
+<Anatomy
+  lang="Hipoteza testu"
+  parts="Ponieważ 40% osób wychodzi z koszyka przy kosztach dostawy,:obserwacja z danych|pokazanie kosztu już na karcie produktu:zmiana|zwiększy liczbę zamówień:oczekiwany efekt|mierzoną współczynnikiem zakupu:miara"
+/>
+
+<Notes>
+
+**O czym mówisz:** Hipoteza to zdanie, które zapisuje się przed testem. Wymusza myślenie: skąd pomysł, co dokładnie zmieniamy, czego się spodziewamy i jak to zmierzymy.
+
+**Co widać:** Hipoteza rozłożona na cztery części. Obserwacja z danych: 40% osób wychodzi z koszyka, gdy widzi koszty dostawy. Zmiana: pokazanie kosztu dostawy już na karcie produktu. Oczekiwany efekt: więcej zamówień, bo nikt nie będzie zaskoczony w koszyku. Miara: współczynnik zakupu. Liczby są przykładowe.
+
+**Pojęcia:** Hipoteza to przypuszczenie, które da się sprawdzić. Obserwacja to fakt z danych albo badań, a nie opinia. Zmiana testowana to to, czym różnią się wersje A i B.
+
+**Dlaczego obserwacja jest najważniejsza:** hipoteza „zmieńmy kolor przycisku na czerwony, bo czerwony przyciąga uwagę” nie wynika z żadnych danych o tej stronie. Hipoteza oparta na tym, gdzie ludzie odpadają, ma dużo większą szansę na wygraną.
+
+**Dodatkowa korzyść:** zapisana hipoteza pozwala nauczyć się czegoś nawet z przegranego testu. Jeśli pokazanie kosztów wcześniej nie pomogło, wiemy, że problemem nie jest zaskoczenie, tylko sama wysokość kosztów.
+
+</Notes>
+
+---
+
+<Head kicker="Priorytety">Od czego zacząć: ICE</Head>
+
+| Pomysł | Wpływ | Pewność | Łatwość | Średnia |
+| --- | --- | --- | --- | --- |
+| Koszt dostawy na karcie produktu | 8 | 7 | 6 | 7,0 |
+| Opinie klientów przy przycisku | 6 | 6 | 9 | 7,0 |
+| Nowy koszyk w jednym kroku | 9 | 6 | 2 | 5,7 |
+| Inny kolor przycisku | 2 | 3 | 10 | 5,0 |
+
+<Caption>Każdy pomysł ocenia się w skali 1–10. Liczby są przykładowe.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Pomysłów na testy jest zawsze więcej niż ruchu i czasu na nie. Metoda ICE pomaga wybrać, od czego zacząć.
+
+**Co widać, wiersz po wierszu:** Cztery pomysły, każdy oceniony w trzech kategoriach w skali od 1 do 10. Wpływ: jak bardzo zmiana może poprawić wynik. Pewność: na ile hipoteza opiera się na danych. Łatwość: ile pracy wymaga przygotowanie wersji B. Koszt dostawy na karcie produktu i opinie przy przycisku mają najwyższą średnią, więc idą pierwsze. Nowy koszyk ma największy potencjał, ale jest bardzo pracochłonny. Inny kolor przycisku jest łatwy, ale prawie nic nie da, więc trafia na koniec listy.
+
+**Pojęcia:** ICE to skrót od Impact (wpływ), Confidence (pewność) i Ease (łatwość). Podobna metoda PIE to Potential (potencjał), Importance (ważność strony, np. ile ma ruchu) i Ease. Backlog testów to lista pomysłów czekających na test.
+
+**Ostrożnie:** oceny są subiektywne. Metoda nie daje prawdy, tylko porządkuje dyskusję i wymusza uzasadnienie, dlaczego jeden pomysł ma dostać ruch przed innym.
+
+</Notes>
+
+---
+
+<Head kicker="Metryki">Jedna główna, kilka ochronnych</Head>
+
+<TwoCol>
+<Col label="Metryka główna">
+
+- Ustalona przed testem, tylko jedna
+- Na jej podstawie zapada decyzja
+- Np. współczynnik zakupu
+
+</Col>
+<Col label="Metryki ochronne" panel>
+
+- Pilnują, żeby nie zepsuć czegoś innego
+- Wartość zamówienia, zwroty, wypisania
+- Szybkość strony, liczba błędów
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Każdy test ma jedną miarę, po której ocenia się wynik, i kilka miar, które sprawdzają, czy zmiana nie szkodzi gdzie indziej.
+
+**Co widać:** Po lewej metryka główna: jedna, ustalona przed testem, i to ona decyduje o wyniku, np. współczynnik zakupu. Po prawej metryki ochronne: wartość zamówienia, zwroty, wypisania z newslettera, szybkość strony, błędy. Jeśli główna rośnie, a ochronna wyraźnie spada, zmiana może być szkodliwa.
+
+**Pojęcia:** Metryka główna, po angielsku primary metric albo OEC (Overall Evaluation Criterion). Metryki ochronne, po angielsku guardrail metrics. Średnia wartość zamówienia, po angielsku AOV (Average Order Value).
+
+**Przykład do opowiedzenia:** rabat 20% w okienku zwiększa liczbę zakupów, ale obniża wartość zamówienia i marżę. Jeśli patrzy się tylko na konwersję, test wygrywa, a firma zarabia mniej.
+
+**Dlaczego jedna główna:** jeśli mierzy się dziesięć rzeczy i ogłasza zwycięstwo, gdy którakolwiek wzrośnie, prędzej czy później któraś wzrośnie przypadkiem. To pułapka wielu porównań z części czwartej.
+
+**Uwaga do oryginału:** case study z oryginału mierzyło kliknięcia w przycisk, a na końcu mówiło o wzroście całkowitej konwersji. Kliknięcie to nie zakup. Główna metryka powinna być jak najbliżej celu biznesowego.
+
+</Notes>
+
+---
+
+<Head kicker="Podział ruchu">Losowo, równo, na stałe</Head>
+
+<Agenda>
+  <AgendaItem title="Losowo" note="O grupie decyduje los, a nie dzień, kanał ani urządzenie" />
+  <AgendaItem title="Równo" note="Zwykle 50 na 50. Sprawdzamy, czy narzędzie naprawdę tak dzieli" />
+  <AgendaItem title="Na stałe" note="Ta sama osoba widzi tę samą wersję przy każdej wizycie" />
+  <AgendaItem title="Test A/A" note="Dwie identyczne wersje: sprawdza, czy narzędzie działa uczciwie" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Cztery zasady podziału ruchu. Od nich zależy, czy test w ogóle porównuje to, co miał porównać.
+
+**Co widać, punkt po punkcie:** Losowo: o tym, kto widzi wersję B, decyduje los, a nie np. to, że ktoś przyszedł we wtorek albo z Facebooka. Równo: zwykle po 50%, a jeśli narzędzie podzieliło ruch wyraźnie inaczej, to sygnał błędu. Na stałe: ta sama osoba przy kolejnej wizycie widzi tę samą wersję, inaczej mieszają się efekty. Test A/A: obie grupy widzą tę samą wersję. Jeśli narzędzie pokazuje istotną różnicę, coś jest nie tak z pomiarem.
+
+**Pojęcia:** SRM (Sample Ratio Mismatch), czyli niezgodność proporcji próby, to sytuacja, w której grupy różnią się liczebnością bardziej, niż pozwala przypadek, np. 50 000 i 47 000 przy planie 50 na 50. To prawie zawsze błąd techniczny i wyniku takiego testu nie należy ufać. Test A/A to test dwóch identycznych wersji. Migotanie, po angielsku flicker, to chwila, w której użytkownik widzi wersję A, zanim narzędzie podmieni ją na B.
+
+**Uwaga do oryginału:** oryginalna prezentacja mówiła, że grupy powinny być równej wielkości i losowe. To prawda, a SRM to sposób, żeby sprawdzić, czy naprawdę takie są.
+
+**Czas:** około 45. minuty.
+
+</Notes>
+
+---
+
+<Section number="04" title="Statystyka bez strachu" note="Kiedy różnica jest prawdziwa, a kiedy przypadkowa" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część i najważniejsza dla jakości testów. Bez wzorów, na przykładach. Chodzi o zrozumienie trzech rzeczy: kiedy różnica może być przypadkiem, ilu ludzi potrzeba i dlaczego nie wolno kończyć testu, gdy wynik się podoba.
+
+**Co będzie w tej części:** przypadek i istotność, moc testu i najmniejszy wykrywalny efekt, wielkość próby, czas trwania testu, podglądanie, czytanie wyniku i pytanie kontrolne.
+
+**Czas:** około 45. minuty. Ta część trwa 20 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Przypadek">Rzut monetą też daje różnice</Head>
+
+<TwoCol>
+<Col label="Mała próba">
+
+- A: 30 zakupów na 1000 osób, czyli 3,0%
+- B: 36 zakupów na 1000 osób, czyli 3,6%
+- B lepsze o 20%?
+- Taka różnica łatwo zdarza się przypadkiem
+
+</Col>
+<Col label="Duża próba" panel>
+
+- A: 300 zakupów na 10 000 osób, czyli 3,0%
+- B: 360 zakupów na 10 000 osób, czyli 3,6%
+- Ta sama różnica 20%
+- Teraz przypadek jest mało prawdopodobny
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Ta sama różnica w procentach może być przypadkowa albo prawdziwa. Decyduje o tym, ilu ludzi brało udział w teście.
+
+**Co widać:** Po lewej mała próba. Wersja A: 30 zakupów na 1000 osób, czyli 3%. Wersja B: 36 na 1000, czyli 3,6%. Wygląda na 20% wzrostu, ale przy tylu osobach różnica sześciu zakupów łatwo zdarza się przez przypadek. Po prawej te same procenty, ale dziesięć razy więcej osób: 300 i 360 zakupów na 10 000. Tu tak duża różnica przez przypadek jest mało prawdopodobna.
+
+**Porównanie z monetą:** rzucając monetą 10 razy, łatwo dostać 7 orłów, ale nikt nie powie, że moneta jest oszukana. Przy 1000 rzutów 700 orłów to już mocny dowód.
+
+Liczby do Twojej wiadomości, z testu dla dwóch proporcji: dla małej próby p wynosi około 0,45, czyli prawie połowa szans, że taka albo większa różnica wyjdzie przy braku prawdziwego efektu. Dla dużej próby p wynosi około 0,02.
+
+**Pojęcia:** Zmienność losowa to naturalne wahania wyników, nawet gdy nic się nie zmienia. Próba to grupa użytkowników w teście. Wartość p wyjaśnia następny slajd.
+
+</Notes>
+
+---
+
+<Head kicker="Istotność">Istotność statystyczna i wartość p</Head>
+
+<Tools>
+  <Tool name="Wartość p" by="Czy to przypadek?" tag="im mniej, tym lepiej">
+    Jak prawdopodobna byłaby taka albo większa różnica, gdyby zmiana tak naprawdę nic nie dawała.
+  </Tool>
+  <Tool name="Istotność 95%" by="Umowa" tag="p poniżej 0,05">
+    Wynik uznajemy za istotny przy p poniżej 0,05. Na 20 testów bez efektu średnio jeden da fałszywego zwycięzcę.
+  </Tool>
+  <Tool name="Przedział ufności" by="Ile?" tag="zakres">
+    Zakres, w którym prawdopodobnie leży prawdziwa różnica, np. od +0,1 do +1,1 punktu procentowego.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Trzy pojęcia, które pokazuje każde narzędzie do testów. Nie trzeba umieć ich liczyć, ale trzeba umieć je czytać.
+
+**Co widać, pojęcie po pojęciu:** Wartość p mówi, jak łatwo taki wynik wyszedłby przypadkiem, gdyby zmiana nie miała żadnego wpływu. Poziom istotności 95% to przyjęta umowa, że wynik uznajemy za istotny, gdy p jest mniejsze niż 0,05. Oznacza to, że godzimy się na to, iż mniej więcej jeden na dwadzieścia testów bez prawdziwego efektu pokaże fałszywego zwycięzcę. Przedział ufności to zakres, w którym prawdopodobnie leży prawdziwy efekt. Dla dużej próby z poprzedniego slajdu to od około 0,1 do 1,1 punktu procentowego.
+
+**Pojęcia:** Błąd pierwszego rodzaju, po angielsku false positive, to uznanie, że zmiana działa, gdy nie działa. Błąd drugiego rodzaju, po angielsku false negative, to przeoczenie zmiany, która działa. Hipoteza zerowa to założenie, że między wersjami nie ma różnicy.
+
+**Najczęstsze nieporozumienie:** p = 0,03 nie znaczy „97% szans, że B jest lepsze”. Znaczy tylko, że taki wynik byłby rzadki, gdyby B nie różniło się od A. Narzędzia z podejściem bayesowskim pokazują „prawdopodobieństwo, że B jest lepsze”, i to jest inna liczba.
+
+**Dlaczego przedział ufności jest przydatny:** mówi nie tylko „czy”, ale też „ile”. Przedział od +0,1 do +1,1 punktu procentowego znaczy: B jest prawdopodobnie lepsze, ale może być lepsze tylko odrobinę.
+
+</Notes>
+
+---
+
+<Head kicker="Wielkość próby">Ilu użytkowników potrzeba na jedną wersję</Head>
+
+| Obecna konwersja | Wykrycie +10% | Wykrycie +20% | Wykrycie +30% |
+| --- | --- | --- | --- |
+| 1% | 163 000 | 43 000 | 20 000 |
+| 3% | 53 000 | 14 000 | 6 500 |
+| 5% | 31 000 | 8 200 | 3 800 |
+| 10% | 15 000 | 3 800 | 1 800 |
+
+<Caption>Istotność 95%, moc 80%, wartości zaokrąglone. Tyle osób na każdą wersję, czyli w teście A/B dwa razy więcej.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Najważniejsza tabela wykładu. Pokazuje, dlaczego małe strony nie mogą testować drobnych zmian: potrzeba na to zbyt wielu użytkowników.
+
+**Co widać:** Wiersze to obecny współczynnik konwersji, od 1% do 10%. Kolumny to najmniejsza poprawa, którą chcemy wykryć: 10%, 20% albo 30% względnie. W komórkach liczba użytkowników potrzebna na jedną wersję. Na przykład przy konwersji 3% wykrycie poprawy o 20%, czyli do 3,6%, wymaga około 14 000 osób na wersję, razem 28 000. Wykrycie poprawy o 10% wymaga już 53 000 na wersję. Pod tabelą założenia.
+
+**Dwie zasady, które z tego wynikają:** im niższa konwersja, tym więcej ludzi potrzeba. Im mniejszą zmianę chcemy wykryć, tym więcej ludzi potrzeba, i to bardzo szybko: połowa efektu wymaga mniej więcej czterech razy większej próby.
+
+**Pojęcia:** Moc testu, po angielsku power, to szansa, że test wykryje efekt, jeśli on naprawdę istnieje. Standardowo 80%. MDE (Minimum Detectable Effect), czyli najmniejszy wykrywalny efekt, to najmniejsza poprawa, jaką test ma szansę wykryć. Kalkulator wielkości próby to narzędzie, które liczy te wartości, np. w VWO, Optimizely albo Evan Miller's sample size calculator.
+
+**Skąd liczby:** standardowy wzór dla porównania dwóch proporcji, policzony dla tego wykładu. Kalkulatory w narzędziach mogą dawać trochę inne wartości, zależnie od metody.
+
+**Wniosek dla małych firm:** przy kilku tysiącach odwiedzin miesięcznie testuje się duże zmiany, np. nową ofertę albo inny układ strony, a nie kolor przycisku.
+
+</Notes>
+
+---
+
+<Head kicker="Czas trwania">Ile potrwa test</Head>
+
+<Anatomy
+  lang="Przykład"
+  parts="28 000 osób potrzebnych:próba dla obu wersji|÷ 1000 osób dziennie na stronie:ruch|= 28 dni:czyli 4 pełne tygodnie"
+/>
+
+<Agenda>
+  <AgendaItem title="Pełne tygodnie" note="Poniedziałek kupuje inaczej niż sobota" />
+  <AgendaItem title="Nie w nietypowym okresie" note="Black Friday, święta, wielka kampania zmieniają zachowanie" />
+  <AgendaItem title="Nie za długo" note="Po kilku tygodniach ciasteczka znikają i grupy się mieszają" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Z wielkości próby wynika czas trwania testu. Liczy się go przed startem, a nie w trakcie.
+
+**Co widać:** Na górze rachunek: test potrzebuje 28 000 osób, czyli po 14 000 na wersję, z poprzedniej tabeli dla konwersji 3% i poprawy o 20%. Strona ma 1000 odwiedzających dziennie. Test potrwa więc 28 dni, czyli cztery pełne tygodnie. Pod spodem trzy zasady. Pełne tygodnie, bo zachowanie różni się w dni robocze i w weekend. Nie w nietypowym okresie, bo wynik z Black Friday nie przenosi się na zwykły tydzień. Nie za długo, bo po kilku tygodniach część osób kasuje ciasteczka i może trafić do drugiej grupy.
+
+**Pojęcia:** Cykl tygodniowy to powtarzający się co tydzień wzór zachowań. Sezonowość to wahania w roku. Zanieczyszczenie próby to sytuacja, w której ta sama osoba widzi obie wersje.
+
+**Z oryginalnej prezentacji:** „co najmniej 1–2 tygodnie”. To dobra dolna granica, ale o długości decyduje wielkość próby. Przy małym ruchu może to być kilka miesięcy i wtedy lepiej testować większe zmiany.
+
+Case study z oryginału trwało 14 dni, czyli dwa pełne tygodnie, i to akurat jest w porządku.
+
+</Notes>
+
+---
+
+<Head kicker="Podglądanie">Nie kończ testu, gdy wynik się podoba</Head>
+
+<TwoCol>
+<Col label="Co się dzieje">
+
+- Na początku wyniki skaczą w górę i w dół
+- Kto sprawdza codziennie, w końcu trafi na „istotny” moment
+- Fałszywych zwycięzców jest wtedy kilka razy więcej
+
+</Col>
+<Col label="Co robić" panel>
+
+- Ustalić próbę i czas przed startem
+- Wynik czytać po zakończeniu
+- Albo narzędzie z testem sekwencyjnym
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Najczęstszy błąd nawet w doświadczonych zespołach. Ktoś zagląda do testu po trzech dniach, widzi „B wygrywa z istotnością 95%” i wdraża. Bardzo często to fałszywy alarm.
+
+**Co widać:** Po lewej, co się dzieje. Na początku testu, przy małej liczbie osób, wyniki mocno się wahają. Kto sprawdza je codziennie i kończy test przy pierwszym istotnym wyniku, daje sobie wiele szans na trafienie przypadkowego skoku. Liczba fałszywych zwycięzców rośnie wtedy z około 5% do kilkunastu, a nawet ponad 20%. Po prawej, co robić: ustalić wielkość próby i czas przed startem, czytać wynik po zakończeniu albo używać narzędzia, które liczy wynik metodą sekwencyjną.
+
+**Pojęcia:** Podglądanie, po angielsku peeking, to wielokrotne sprawdzanie wyniku i kończenie testu przy pierwszym dobrym. Test sekwencyjny to metoda statystyczna, która pozwala zaglądać do wyników w trakcie, bo uwzględnia to w obliczeniach. Klątwa zwycięzcy, po angielsku winner's curse, to zjawisko, w którym wcześnie zakończone testy pokazują zawyżony efekt. Po wdrożeniu poprawa okazuje się mniejsza.
+
+Wolno zaglądać, żeby sprawdzić, czy test technicznie działa: czy obie wersje się wyświetlają, czy nie ma błędów i czy podział ruchu jest równy. Nie wolno na tej podstawie ogłaszać zwycięzcy.
+
+**Źródła:** omówienia problemu podglądania w VWO, Statsig i literaturze o testach online (Johari i inni, „always valid p-values”).
+
+</Notes>
+
+---
+
+<Head kicker="Wynik">Trzy możliwe zakończenia</Head>
+
+<Tools>
+  <Tool name="B wygrywa" by="Istotnie lepsze" tag="wdrożenie">
+    Wdrażamy B, zapisujemy wniosek i sprawdzamy metryki ochronne po wdrożeniu.
+  </Tool>
+  <Tool name="B przegrywa" by="Istotnie gorsze" tag="lekcja">
+    Zostajemy przy A. Zaoszczędziliśmy pieniądze, które straciłoby wdrożenie bez testu.
+  </Tool>
+  <Tool name="Remis" by="Bez istotnej różnicy" tag="najczęstszy">
+    Zmiana nie ma dużego wpływu. Wybieramy tańszą wersję albo testujemy odważniej.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Każdy test kończy się jednym z trzech wyników i każdy z nich jest wartościowy, jeśli test był dobrze zaplanowany.
+
+**Co widać, karta po karcie:** B wygrywa: wersja B jest istotnie lepsza, więc ją wdrażamy, zapisujemy wniosek i obserwujemy po wdrożeniu, czy efekt się utrzymuje. B przegrywa: wersja B jest istotnie gorsza, więc zostajemy przy A. Test właśnie uchronił firmę przed stratą. Remis: brak istotnej różnicy. To najczęstszy wynik. Znaczy, że zmiana nie ma dużego wpływu albo test był za mały, żeby go wykryć. Wybiera się wtedy wersję tańszą w utrzymaniu albo testuje odważniejszą zmianę.
+
+**Pojęcia:** Wynik niejednoznaczny, po angielsku inconclusive. Dokumentacja testu to zapis hipotezy, wersji, czasu, liczby osób, wyniku i wniosku. Repozytorium testów to zbiór takich zapisów w firmie, dzięki któremu nikt nie testuje tego samego dwa razy.
+
+**Pułapka:** „remis” to nie dowód, że wersje są takie same. To tylko brak dowodu na różnicę przy tej wielkości próby.
+
+**Dobra praktyka:** przy każdym teście zapisz z góry, co zrobisz w każdym z trzech przypadków. To chroni przed szukaniem w danych argumentów za wersją, którą się lubi.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Czy wdrożyć wersję B?</Head>
+
+<Quiz
+  question="Test trwał 3 dni. Wersja B ma konwersję 3,45% (345 na 10 000), wersja A 3,0% (300 na 10 000). Narzędzie pokazuje p = 0,07. Co robisz?"
+  answers="Wdrażam B, bo jest lepsza o 15%|Uznaję, że wersje są identyczne|Kontynuuję test do zaplanowanej próby i pełnych tygodni|Kończę test i wybieram A, bo jest pewniejsza"
+  correct="3"
+  why="p = 0,07 to brak istotności przy 95%, a 3 dni to nawet nie pełny tydzień. Wynik może być przypadkiem. Test trwa, dopóki nie osiągnie zaplanowanej próby."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie kontrolne do części czwartej. Poprawna odpowiedź to trzecia: kontynuować test.
+
+**Wyjaśnienie:** różnica 15% względnie wygląda dobrze, ale p = 0,07 jest większe niż przyjęte 0,05, więc wynik nie jest istotny. Do tego test trwał trzy dni, czyli nie objął nawet jednego pełnego tygodnia. Trzeba poczekać do zaplanowanej wielkości próby. Dla konwersji 3% i wykrycia poprawy o 15% potrzeba około 24 000 osób na wersję.
+
+**Dlaczego pozostałe są złe:** pierwsza to klasyczne podglądanie i ogłaszanie zwycięzcy na podstawie nieistotnego wyniku. Druga myli brak dowodu z dowodem braku różnicy. Czwarta nie ma uzasadnienia, bo dane nie pokazują, że A jest lepsze.
+
+**Liczby do Twojej wiadomości:** p około 0,07, przedział ufności różnicy od około −0,04 do +0,94 punktu procentowego, czyli obejmuje zero.
+
+**Czas:** około 65. minuty.
+
+</Notes>
+
+---
+
+<Section number="05" title="Błędy i pułapki" note="Jak test może kłamać, i kiedy testować nie wypada" />
+
+<Notes>
+
+**O czym mówisz:** Piąta część. Najczęstsze błędy z oryginalnej prezentacji, uzupełnione o pułapki, których nie widać od razu, oraz granica między optymalizacją a manipulacją.
+
+**Co będzie w tej części:** siedem błędów, case study z oryginału jako pytanie kontrolne, efekty, które fałszują wynik, i ciemne wzorce.
+
+**Czas:** około 65. minuty. Ta część trwa 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Błędy">Najczęstsze błędy w testach A/B</Head>
+
+<Agenda>
+  <AgendaItem title="Za mała próba" note="Wynik na kilkuset osobach to rzut monetą" />
+  <AgendaItem title="Za krótko" note="Dzień albo dwa nie obejmują weekendu ani wypłat" />
+  <AgendaItem title="Za dużo naraz" note="Nowy nagłówek, kolor i zdjęcie: nie wiadomo, co zadziałało" />
+  <AgendaItem title="Brak celu" note="Miara wybrana po teście, bo ta akurat wyszła" />
+  <AgendaItem title="Zły podział" note="Grupy różnej wielkości albo nielosowe" />
+  <AgendaItem title="Podglądanie" note="Koniec testu, gdy wynik się spodobał" />
+  <AgendaItem title="Wiele porównań" note="Dziesięć segmentów: któryś „wygra” przypadkiem" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Siedem błędów. Pięć pierwszych było w oryginalnej prezentacji, dwa ostatnie doszły po części o statystyce.
+
+**Co widać, punkt po punkcie:** Za mała próba: test na kilkuset osobach nie wykryje realnych różnic, a pokazane różnice bywają przypadkowe. Za krótko: test trwający dzień czy dwa nie obejmuje różnic między dniami tygodnia. Za dużo naraz: przy wielu zmianach w jednej wersji nie wiadomo, która zadziałała. Brak celu: jeśli miarę wybiera się po teście, zawsze znajdzie się jakaś, która wyszła dobrze. Zły podział: nierówne albo nielosowe grupy fałszują wynik. Podglądanie: kończenie testu przy pierwszym dobrym wyniku. Wiele porównań: jeśli po teście dzieli się wyniki na dziesięć segmentów, np. kraje i urządzenia, to w którymś różnica wyjdzie przypadkiem.
+
+**Pojęcia:** Problem wielu porównań, po angielsku multiple comparisons, to wzrost szansy na fałszywy wynik, gdy sprawdza się wiele rzeczy naraz. Grzebanie w danych, po angielsku p-hacking, to szukanie takiego podziału danych, w którym wynik wychodzi istotny.
+
+**Uściślenie do trzeciego punktu:** kilka zmian naraz w jednej wersji nie jest zabronione. Wolno to zrobić, gdy chcemy sprawdzić całą nową stronę, ale wtedy wiemy tylko, że całość działa, a nie dlaczego.
+
+**Z oryginału:** „poczekaj, aż test obejmie kilka tysięcy użytkowników”. Tabela wielkości próby pokazuje, że często potrzeba kilkudziesięciu tysięcy.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Co jest nie tak z tym case study?</Head>
+
+<Quiz
+  question="Sklep testował: A – zielony przycisk „Kup teraz”, B – czerwony przycisk „Dodaj do koszyka”. B miało 8% kliknięć zamiast 5%. Wniosek: „czerwony kolor działa lepiej”. Co jest nie tak?"
+  answers="Nic, test był poprawny|Zmieniono kolor i tekst naraz, więc nie wiadomo, co zadziałało|Test powinien trwać jeden dzień|Kolor przycisku nigdy nie ma znaczenia"
+  correct="2"
+  why="Wersje różniły się kolorem i tekstem. Wzrost mógł dać sam tekst. Do tego mierzono kliknięcia, a nie zakupy, więc wniosek o konwersji idzie za daleko."
+/>
+
+<Notes>
+
+**O czym mówisz:** Case study z oryginalnej prezentacji jako pytanie kontrolne. Poprawna odpowiedź to druga.
+
+**Wyjaśnienie:** wersja B różniła się od A dwiema rzeczami naraz, kolorem i tekstem przycisku. Wzrost kliknięć mógł spowodować sam tekst „Dodaj do koszyka”, który brzmi mniej zobowiązująco niż „Kup teraz”. Wniosek „czerwony kolor działa lepiej” nie wynika z tego testu. Drugi problem: mierzono kliknięcia w przycisk, a oryginalna prezentacja kończyła się wnioskiem o wzroście całkowitej konwersji. Kliknięcie w „Dodaj do koszyka” to nie zakup.
+
+**Dlaczego pozostałe są złe:** test nie był poprawny z powodów powyżej. Jeden dzień to za krótko, a w case study test trwał 14 dni, co było w porządku. Kolor może mieć znaczenie, np. gdy przycisk ginie na tle strony, ale zwykle znaczy mniej niż tekst i oferta.
+
+**Co jest w tym teście dobrze:** równy podział 50 na 50 i dwa pełne tygodnie.
+
+**Jak to naprawić:** albo dwa osobne testy, kolor i tekst, albo test wielowymiarowy z czterema kombinacjami, o którym w części szóstej.
+
+**Uwaga:** liczby 5% i 8% w oryginale nie mają źródła, więc traktuj case study jako przykład dydaktyczny, a nie prawdziwy test.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki">Efekty, które udają wynik</Head>
+
+<Tools>
+  <Tool name="Efekt nowości" by="Nowe przyciąga" tag="mija">
+    Stali użytkownicy klikają, bo coś się zmieniło. Po kilku tygodniach efekt znika.
+  </Tool>
+  <Tool name="Sezon i kampanie" by="Nietypowy ruch" tag="kontekst">
+    Wynik z Black Friday albo dużej kampanii nie przenosi się na zwykły tydzień.
+  </Tool>
+  <Tool name="Mieszanie grup" by="Ta sama osoba" tag="ciasteczka">
+    Telefon i laptop to dwie grupy. Wyczyszczone ciasteczka to nowe losowanie.
+  </Tool>
+  <Tool name="Błąd techniczny" by="Wersja B nie działa" tag="sprawdź">
+    Wolniejsza strona, migotanie albo błąd w jednej przeglądarce.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Cztery zjawiska, przez które test pokazuje wynik, który nie wynika z testowanej zmiany.
+
+**Co widać, karta po karcie:** Efekt nowości: stali użytkownicy klikają w nowy element, bo jest nowy. Po kilku tygodniach efekt słabnie, dlatego wynik krótkiego testu bywa zawyżony. Sezon i kampanie: w okresie świątecznym albo podczas dużej kampanii przychodzą inni ludzie, a wynik nie przenosi się na zwykły czas. Mieszanie grup: GA i narzędzia testowe rozpoznają przeglądarki, a nie ludzi, więc ta sama osoba na dwóch urządzeniach może zobaczyć obie wersje. Błąd techniczny: wersja B ładuje się wolniej, miga albo nie działa w jednej przeglądarce i przegrywa nie przez pomysł, tylko przez wykonanie.
+
+**Pojęcia:** Efekt nowości, po angielsku novelty effect. Efekt oporu przed zmianą, po angielsku change aversion, to odwrotność: stali użytkownicy na początku reagują źle na każdą zmianę. Migotanie, po angielsku flicker, to chwilowe wyświetlenie wersji A przed podmianą na B.
+
+**Jak się bronić:** analizować osobno nowych i powracających użytkowników, unikać nietypowych okresów, sprawdzić wersję B na kilku przeglądarkach i telefonach przed startem.
+
+**Związek z zajęciami o analityce:** to te same ograniczenia ciasteczek i wielu urządzeń, które były przy GA4.
+
+</Notes>
+
+---
+
+<Head kicker="Etyka">Optymalizacja czy manipulacja?</Head>
+
+<TwoCol>
+<Col label="W porządku">
+
+- Prawdziwy termin końca promocji z licznikiem
+- Opinie prawdziwych klientów
+- Jasna cena z kosztami dostawy
+- Łatwa rezygnacja z subskrypcji
+
+</Col>
+<Col label="Ciemne wzorce" alt>
+
+- Licznik, który po odświeżeniu startuje od nowa
+- „Zostały 2 sztuki”, gdy jest ich 200
+- Koszty dodawane dopiero w ostatnim kroku
+- Rezygnacja ukryta w pięciu krokach
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Test A/B pokaże, co zwiększa konwersję, ale nie powie, czy to jest uczciwe. Część skutecznych technik to manipulacja, a w Unii Europejskiej coraz częściej także naruszenie prawa.
+
+**Co widać:** Po lewej techniki uczciwe: licznik do prawdziwego końca promocji, prawdziwe opinie, jasna cena od początku, łatwa rezygnacja. Po prawej ciemne wzorce: licznik, który po odświeżeniu znowu pokazuje 15 minut, fałszywa informacja o kończących się sztukach, ukryte koszty dodawane na końcu i rezygnacja schowana w wielu krokach.
+
+**Pojęcia:** Ciemny wzorzec, po angielsku dark pattern, to projekt interfejsu, który skłania użytkownika do decyzji wbrew jego interesowi. Fałszywa pilność to sztuczne poczucie, że trzeba się spieszyć. Ukryte koszty, po angielsku drip pricing, to dokładanie opłat w trakcie zamówienia.
+
+**Prawo, w skrócie:** wprowadzanie w błąd co do dostępności produktu albo czasu trwania oferty jest nieuczciwą praktyką rynkową według przepisów o nieuczciwych praktykach rynkowych, które w Polsce egzekwuje UOKiK. Akt o usługach cyfrowych (DSA) zakazuje platformom internetowym projektowania interfejsów manipulujących użytkownikami. To wykład z marketingu, a nie z prawa, więc przy wdrożeniu decyduje prawnik.
+
+**Powrót do przykładu z licznikiem:** test Obvi pokazał wzrost z licznikiem. Czy był uczciwy, zależy od tego, czy oferta naprawdę kończyła się po 15 minutach.
+
+**Pytanie do sali:** czy wolno testować coś, czego nie wdrożylibyśmy, bo jest nieuczciwe? Odpowiedź: nie, bo w trakcie testu połowa prawdziwych klientów to naprawdę widzi.
+
+**Czas:** około 77. minuty.
+
+</Notes>
+
+---
+
+<Section number="06" title="Rodzaje testów i narzędzia" note="A/B to tylko najprostsza odmiana eksperymentu" />
+
+<Notes>
+
+**O czym mówisz:** Szósta, ostatnia część merytoryczna. Test A/B ma kilka odmian i różne narzędzia, zależnie od tego, co się testuje: stronę, reklamę czy e-mail.
+
+**Co będzie w tej części:** odmiany testów, w tym test wielowymiarowy z oryginalnej prezentacji, narzędzia do testów na stronach w 2026 roku oraz testy w reklamach i e-mailach.
+
+**Czas:** około 77. minuty. Ta część trwa 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Odmiany">A/B, A/B/n, MVT, split URL, bandyta</Head>
+
+| Rodzaj | Co porównuje | Kiedy | Ruch |
+| --- | --- | --- | --- |
+| A/B | Dwie wersje, jedna różnica | Większość testów | Najmniejszy |
+| A/B/n | Kilka wersji jednego elementu | Kilka nagłówków naraz | Większy |
+| MVT | Wszystkie kombinacje kilku elementów | Szukanie najlepszego zestawu | Bardzo duży |
+| Split URL | Dwie różne strony pod różnymi adresami | Nowy projekt całej strony | Jak A/B |
+| Bandyta | Ruch przesuwa się do lepszej wersji w trakcie | Krótkie akcje, np. promocja | Mały, ale mniej wiedzy |
+
+<Notes>
+
+**O czym mówisz:** Pięć odmian eksperymentu. Oryginalna prezentacja porównywała A/B i MVT, tu są jeszcze trzy, z którymi studenci spotkają się w narzędziach.
+
+**Co widać, wiersz po wierszu:** A/B: dwie wersje, jedna różnica, najmniejsze wymagania co do ruchu. A/B/n: więcej niż dwie wersje jednego elementu, np. cztery nagłówki. Każda wersja potrzebuje własnej próby, więc test trwa dłużej. MVT, czyli test wielowymiarowy: wszystkie kombinacje kilku elementów. Przykład z oryginału: 3 nagłówki razy 2 kolory razy 2 obrazy to 12 kombinacji, każda z własną grupą, więc potrzeba bardzo dużego ruchu. Split URL: dwie zupełnie różne strony pod różnymi adresami, np. stara i nowa wersja całego sklepu. Bandyta: algorytm w trakcie testu przesuwa coraz więcej ruchu do wersji, która radzi sobie lepiej.
+
+**Pojęcia:** MVT (Multivariate Testing) to test wielowymiarowy. Split URL test to test przekierowania. Bandyta wieloręki, po angielsku multi-armed bandit, to algorytm, który łączy uczenie się z zarabianiem: mniej ludzi widzi słabą wersję, ale wynik daje mniej pewną wiedzę. Nazwa pochodzi od automatów do gier, tzw. jednorękich bandytów.
+
+**Kiedy co z oryginału:** A/B przy małych zmianach i szybkich decyzjach, MVT przy optymalizacji całego projektu, gdy jest dużo ruchu. Dodałbym: bandyta, gdy liczy się zarobek w krótkiej akcji, a nie wiedza na przyszłość.
+
+**Związek z reklamami:** Meta i Google Ads, wyświetlając różne wersje reklam, zwykle działają jak bandyta, czyli same pokazują częściej lepszą reklamę. Dlatego to nie jest czysty test A/B, o czym na następnym slajdzie.
+
+</Notes>
+
+---
+
+<Head kicker="Narzędzia">Testy na stronach w 2026</Head>
+
+| Narzędzie | Dla kogo | Uwagi |
+| --- | --- | --- |
+| VWO | Marketerzy, średnie firmy | Edytor wizualny, mapy cieplne, nagrania sesji |
+| Optimizely | Duże firmy | Testy, personalizacja, testy po stronie serwera |
+| AB Tasty, Convert, Kameleoon | Średnie i duże firmy | Europejskie lub z naciskiem na prywatność |
+| Unbounce, platformy sklepów | Landing page i e-commerce | Testy wbudowane w kreator strony |
+| PostHog, Statsig, GrowthBook | Zespoły produktowe | Testy w kodzie przez przełączniki funkcji |
+
+<Caption>Google Optimize, darmowe narzędzie z oryginalnej prezentacji, Google wyłączył 30 września 2023.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Narzędzia z oryginalnej prezentacji, zaktualizowane. Google Optimize już nie istnieje, więc nie ma darmowego narzędzia „od Google” do testów na stronach. GA4 służy do mierzenia wyników, a testy uruchamia się w osobnym narzędziu.
+
+**Co widać, wiersz po wierszu:** VWO (Visual Website Optimizer): przyjazne dla marketerów, z edytorem wizualnym, mapami cieplnymi i nagraniami sesji. Optimizely: dla dużych firm, testy A/B, MVT, personalizacja i testy po stronie serwera. AB Tasty, Convert i Kameleoon: kolejne popularne narzędzia, część z nich europejska albo mocno nastawiona na prywatność i RODO. Unbounce i platformy sklepów: testy wbudowane w kreator stron docelowych albo w sklep. PostHog, Statsig, GrowthBook: narzędzia dla zespołów produktowych, w których test uruchamia się w kodzie aplikacji.
+
+**Pojęcia:** Edytor wizualny to sposób tworzenia wersji B przez klikanie na stronie, bez programowania. Testy po stronie serwera, po angielsku server-side, to testy, w których wersję wybiera serwer, a nie skrypt w przeglądarce. Nie ma wtedy migotania. Przełącznik funkcji, po angielsku feature flag, to ustawienie w kodzie, które włącza nową funkcję tylko dla części użytkowników.
+
+**Ceny:** większość narzędzi jest płatna, a ceny zależą od ruchu. Część ma darmowe plany albo okresy próbne. Sprawdzaj na stronach producentów.
+
+**Uwaga do oryginału:** Facebook Ads Manager i testy reklam są na następnym slajdzie, bo to inny rodzaj testu.
+
+</Notes>
+
+---
+
+<Head kicker="Poza stroną">Testy w reklamach i e-mailach</Head>
+
+<Tools>
+  <Tool name="Meta" by="Eksperymenty" tag="reklamy">
+    Test A/B kampanii, grup reklam albo kreacji. Każda osoba widzi tylko jedną wersję.
+  </Tool>
+  <Tool name="Google Ads" by="Eksperymenty" tag="reklamy">
+    Podział budżetu między dwie wersje kampanii, np. inną stronę docelową albo strategię stawek.
+  </Tool>
+  <Tool name="E-mail" by="Platformy MA" tag="tematy">
+    Dwa tematy na części bazy, zwycięzca idzie do reszty. Miarą kliknięcia, nie otwarcia.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Testy A/B robi się nie tylko na stronach. Systemy reklamowe i platformy e-mail marketingu mają własne, wbudowane narzędzia.
+
+**Co widać, karta po karcie:** Meta, dawniej Facebook Ads Manager: narzędzie Eksperymenty pozwala porównać kampanie, grupy reklam albo kreacje, a każda osoba widzi tylko jedną wersję. Google Ads: eksperymenty dzielą budżet i ruch między dwie wersje kampanii, np. z inną stroną docelową albo inną strategią stawek. E-mail: platformy marketing automation wysyłają dwa tematy do części bazy, np. po 10%, a zwycięską wersję do pozostałych.
+
+**Pojęcia:** Eksperyment w systemie reklamowym to test z podziałem odbiorców, w przeciwieństwie do zwykłego wyświetlania kilku reklam w jednej grupie, gdzie system sam wybiera, którą pokazywać częściej. Strategia stawek to sposób, w jaki system ustala, ile zapłacić za kliknięcie albo wyświetlenie.
+
+**Pułapka w reklamach:** kilka kreacji w jednej grupie reklam to nie test A/B. Algorytm szybko zaczyna pokazywać jedną z nich częściej, więc druga nie dostaje uczciwej szansy. Do porównania służy osobne narzędzie Eksperymenty.
+
+**Pułapka w e-mailach:** zwycięzca po otwarciach to często fałszywy zwycięzca, bo Apple Mail sam otwiera wiadomości. Lepiej wybierać po kliknięciach.
+
+**Uwaga do oryginału:** „reklamy w social media a reklamy w wyszukiwarce” to porównanie kanałów, a nie test A/B, bo w kanałach są różni ludzie.
+
+**Czas:** około 87. minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Test A/B" note="Dwie wersje, losowy podział, jedna miara ustalona z góry" />
+  <AgendaItem title="Najpierw dane i hipoteza" note="Gdzie odpadają, dlaczego, co zmienić, czego się spodziewamy" />
+  <AgendaItem title="Próba i czas z góry" note="Im niższa konwersja i mniejsza zmiana, tym więcej ludzi" />
+  <AgendaItem title="Bez podglądania" note="Istotność 95% tylko dla testu doprowadzonego do końca" />
+  <AgendaItem title="Uczciwie" note="Testujemy tylko to, co bylibyśmy gotowi wdrożyć" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie wykładu w pięciu hasłach. Zastępuje podsumowanie z oryginalnej prezentacji.
+
+**Co powtarzasz:** Test A/B porównuje dwie wersje na losowo podzielonych użytkownikach, według jednej miary ustalonej przed testem. Dobry test zaczyna się od danych i hipotezy, a nie od pomysłu na kolor. Wielkość próby i czas liczy się przed startem, a im niższa konwersja i mniejsza zmiana, tym więcej ludzi potrzeba. Wyniku nie odczytuje się w trakcie, bo to mnoży fałszywych zwycięzców. Testuje się tylko to, co byłoby się gotowym wdrożyć, czyli bez ciemnych wzorców.
+
+**Pytanie na koniec:** co w Waszej firmie albo na stronie, którą znacie, warto byłoby przetestować w pierwszej kolejności? Dobre odpowiedzi są blisko pieniędzy: oferta, koszty dostawy, formularz.
+
+</Notes>
+
+---
+
+<Head kicker="Na koniec">Pytania kontrolne</Head>
+
+<Agenda>
+  <AgendaItem title="Dlaczego w teście A/B użytkowników dzieli się losowo?" />
+  <AgendaItem title="Z jakich części składa się dobra hipoteza?" />
+  <AgendaItem title="Czym różni się metryka główna od ochronnej?" />
+  <AgendaItem title="Co oznacza istotność statystyczna 95%?" />
+  <AgendaItem title="Od czego zależy potrzebna wielkość próby?" />
+  <AgendaItem title="Dlaczego nie wolno kończyć testu, gdy wynik się podoba?" />
+  <AgendaItem title="Czym test wielowymiarowy różni się od A/B?" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Siedem pytań kontrolnych, odpowiedzi z sali. Nadają się na pytania zaliczeniowe.
+
+**Odpowiedzi:** Pierwsze: żeby grupy różniły się tylko testowaną zmianą, a pozostałe czynniki, np. dzień czy kanał, działały na obie tak samo. Drugie: obserwacja z danych, zmiana, oczekiwany efekt i miara. Trzecie: główna decyduje o wyniku testu, ochronne pilnują, żeby zmiana nie zaszkodziła gdzie indziej, np. wartości zamówienia. Czwarte: wynik uznajemy za istotny, gdy taka różnica przy braku prawdziwego efektu zdarzałaby się rzadziej niż w 5% przypadków. Piąte: od obecnej konwersji i od najmniejszej zmiany, którą chcemy wykryć, a także od przyjętej istotności i mocy. Szóste: bo przy wielokrotnym sprawdzaniu łatwo trafić na przypadkowy skok i liczba fałszywych zwycięzców kilkukrotnie rośnie. Siódme: MVT testuje wszystkie kombinacje kilku elementów naraz i potrzebuje dużo więcej ruchu.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Nie pytaj, co ładniejsze. Sprawdź, co działa"
+  lead="Dane pokazują problem, hipoteza mówi, co zmienić, a test, czy miałeś rację."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie. Testy A/B zmieniają rozmowy w zespole: zamiast „mnie się bardziej podoba” pada pytanie „jak to sprawdzimy?”.
+
+**Jak to podsumować:** każda zmiana na stronie to hipoteza, którą da się sprawdzić. Dane z analityki pokazują, gdzie jest problem, hipoteza mówi, co zmienić i dlaczego, a dobrze zaplanowany test, czy to działa.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”, czyli zadania z liczeniem.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Policz i zdecyduj" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa, gdy zostanie czas. Zadanie na kartce z kalkulatorem w telefonie, około 10 minut, i jedno dodatkowe pytanie.
+
+**Co jest w środku:** zaplanowanie testu z wyliczeniem czasu trwania oraz pytanie o test wielowymiarowy.
+
+</Notes>
+
+---
+
+<Exercise title="Zaplanuj test" time="10 min" result="Hipoteza, metryka główna i ochronna oraz czas trwania testu w tygodniach.">
+
+1. Sklep z kawą: 800 sesji dziennie, konwersja 3%, koszyk porzuca 70% osób.
+2. Zapiszcie hipotezę w czterech częściach: obserwacja, zmiana, efekt, miara.
+3. Wybierzcie metrykę główną i jedną ochronną.
+4. Z tabeli: ilu osób potrzeba, żeby wykryć poprawę o 20%? Ile dni potrwa test?
+5. **Dla szybszych:** jak zmieni się czas, jeśli chcecie wykryć poprawę o 10%?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie w parach na kartce. Studenci planują test od hipotezy po czas trwania, korzystając z tabeli wielkości próby. Wróć do niej na ekranie, jeśli trzeba.
+
+**Co robią studenci:** Zapisują hipotezę, np. „ponieważ 70% osób porzuca koszyk, pokazanie kosztu dostawy na karcie produktu zwiększy liczbę zamówień, mierzoną współczynnikiem zakupu”. Wybierają metrykę główną, np. współczynnik zakupu, i ochronną, np. średnią wartość zamówienia. Odczytują z tabeli wielkość próby i liczą czas.
+
+**Odpowiedzi:** przy konwersji 3% i poprawie o 20% potrzeba około 14 000 osób na wersję, czyli 28 000 razem. Przy 800 sesjach dziennie to 35 dni, czyli zaokrąglając do pełnych tygodni, 5 tygodni. Dla szybszych: poprawa o 10% wymaga około 53 000 na wersję, czyli 106 000 razem, a to około 133 dni, ponad 4 miesiące. Wniosek: taki sklep powinien testować zmiany, które mogą dać duży efekt.
+
+**Uproszczenie:** w zadaniu sesje traktujemy jak użytkowników. W prawdziwym teście liczy się zwykle użytkowników, których jest mniej niż sesji, więc test trwałby dłużej.
+
+**Na co zwrócić uwagę przy omawianiu:** czy obserwacja w hipotezie wynika z podanych danych, czy metryka ochronna ma sens dla tej zmiany i czy czas jest zaokrąglony do pełnych tygodni.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Dodatkowe pytanie">Ile grup?</Head>
+
+<Quiz
+  question="Chcesz przetestować 2 nagłówki, 2 zdjęcia i 3 teksty przycisku naraz, we wszystkich kombinacjach. Ile wersji ma taki test wielowymiarowy?"
+  answers="7|12|6|3"
+  correct="2"
+  why="Liczba kombinacji to iloczyn: 2 × 2 × 3 = 12. Każda wersja potrzebuje własnej próby, dlatego MVT wymaga bardzo dużego ruchu."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie dodatkowe do części szóstej. Poprawna odpowiedź to druga: 12 wersji.
+
+**Wyjaśnienie:** w teście wielowymiarowym testuje się każdą kombinację elementów, więc liczbę wersji liczy się, mnożąc liczbę wariantów każdego elementu: dwa nagłówki razy dwa zdjęcia razy trzy teksty to 12.
+
+**Dlaczego pozostałe są złe:** 7 to suma wariantów, a nie liczba kombinacji. 6 i 3 to iloczyny tylko części elementów.
+
+**Konsekwencja:** jeśli test A/B potrzebuje 14 000 osób na wersję, to taki MVT potrzebuje podobnej liczby na każdą z 12 wersji, czyli około 168 000 osób. Dlatego testy wielowymiarowe robią głównie duże serwisy.
+
+</Notes>
