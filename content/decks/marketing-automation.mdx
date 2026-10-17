@@ -1,0 +1,1074 @@
+---
+title: "Marketing automation · Wykład"
+footer: "Marketing automation · wykład"
+course: Marketing automation
+folder: Marketing automation
+order: 1
+description: "Wykład (90 min) — czym jest automatyzacja marketingu, cykl życia klienta, reguła wyzwalacz-warunek-akcja, dane, segmenty i scoring, pięć scenariuszy, które działają, platformy MA a iPaaS (Make, Zapier, n8n), AI w automatyzacjach, zgody i prawo, dostarczalność, metryki i pułapki."
+---
+
+<TitleSlide
+  title="Marketing automation"
+  badge="Wykład"
+  subtitle="Jak sprawić, żeby właściwa wiadomość sama trafiała do właściwej osoby"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Wykład o automatyzacji marketingu. Nie o jednym narzędziu, tylko o sposobie myślenia: jakie działania marketingowe da się powierzyć programowi, na podstawie jakich danych i z jakimi granicami. Narzędzia, w tym Make, pojawią się w czwartej części jako sposób realizacji.
+
+**Pojęcia:** Marketing automation, w skrócie MA, po polsku automatyzacja marketingu, to wykonywanie powtarzalnych działań marketingowych przez oprogramowanie według ustalonych reguł, np. wysłanie e-maila po zapisie do newslettera.
+
+**Czas:** 90 minut. Start 5 · czym jest automatyzacja 15 · jak działa automat 20 · scenariusze, które działają 20 · narzędzia 15 · granice 10 · zamknięcie 5. „Zapas”: projekt automatyzacji w parach na kartce i dodatkowe pytanie.
+
+**Skąd materiał:** prezentacja „Marketing automation” (15 slajdów, plik w Prezki/), rozbudowana. Z oryginału zostały: definicja, obszary automatyzacji, porównanie Make, Zapier, n8n i HubSpot, funkcje Make, dwa przykładowe scenariusze, „kiedy automatyzować” i źródła wiedzy. Doszły: cykl życia klienta, reguła wyzwalacz-warunek-akcja, dane i scoring, gotowe scenariusze z metrykami, platformy MA, AI, prawo i dostarczalność.
+
+**Bez komputerów:** to wykład, studenci nie muszą mieć kont. Jeśli masz rzutnik i konto Make, w czwartej części możesz pokazać jeden scenariusz na żywo. Notatka przy slajdzie z przykładem mówi, co kliknąć.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan wykładu</Head>
+
+<Agenda>
+  <AgendaItem title="Czym jest automatyzacja marketingu" note="Definicja, obszary i cykl życia klienta" />
+  <AgendaItem title="Jak działa automat" note="Wyzwalacz, warunek, akcja. Dane, segmenty, scoring" />
+  <AgendaItem title="Scenariusze, które działają" note="Powitanie, porzucony koszyk, reaktywacja, nurturing" />
+  <AgendaItem title="Narzędzia" note="Platformy MA, Make, Zapier, n8n i AI" />
+  <AgendaItem title="Granice" note="Zgody, dostarczalność, metryki i pułapki" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć części. Najpierw co to jest i po co, potem jak zbudowany jest każdy automat, potem gotowe scenariusze z prawdziwych firm, narzędzia do ich budowania i na koniec granice: prawo, technika i zdrowy rozsądek.
+
+**Co znaczą punkty:** Czym jest automatyzacja marketingu: definicja, obszary, w których się ją stosuje, i droga klienta od anonimowego odwiedzającego do stałego klienta. Jak działa automat: każda automatyzacja składa się z wyzwalacza, warunku i akcji, a działa na danych o kliencie. Scenariusze: pięć automatyzacji, od których zaczyna większość firm. Narzędzia: dwie rodziny programów, czyli platformy marketing automation i platformy integracyjne, takie jak Make. Granice: zgody marketingowe, dostarczalność e-maili, mierzenie wyników i typowe błędy.
+
+**Pytanie na otwarcie, jeśli chcesz rozruszać salę:** kto dostał w tym tygodniu e-mail „zostawiłeś coś w koszyku”? To była automatyzacja.
+
+</Notes>
+
+---
+
+<Section number="01" title="Czym jest automatyzacja marketingu" note="Program wykonuje powtarzalną pracę, człowiek projektuje reguły" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Automatyzacja marketingu to nie robot, który sam wymyśla kampanie. To zestaw reguł zaprojektowanych przez marketera, które program wykonuje tysiące razy bez zmęczenia.
+
+**Co będzie w tej części:** definicja, siedem obszarów automatyzacji, dlaczego firmy to robią, czym automatyzacja nie jest i droga klienta, na której automaty pracują.
+
+**Czas:** około 5. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Definicja">Automatyzacja marketingu</Head>
+
+<Explain>
+  <Term word="Marketing automation">Wykorzystanie oprogramowania do planowania, uruchamiania i mierzenia działań marketingowych, które wykonują się same według ustalonych reguł, bez ręcznej obsługi każdego kontaktu.</Term>
+</Explain>
+
+<NodeFlow nodes="Formularz:ktoś zostawia e-mail|E-mail:powitanie wysyła się samo|CRM:kontakt zapisuje się w bazie|Analiza:widać, kto otworzył i kliknął" />
+
+<Caption>Cel: oszczędność czasu, mniej błędów i komunikacja dopasowana do odbiorcy.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Definicja w jednym zdaniu i najprostszy przykład. Automatyzacja zastępuje ręczną, powtarzalną pracę: marketer raz projektuje regułę, a program stosuje ją do każdego nowego kontaktu.
+
+**Co widać:** Na górze definicja. Pod nią schemat, który w oryginalnej prezentacji był tylko zapowiedziany: ktoś wypełnia formularz na stronie, program od razu wysyła mu e-mail powitalny, zapisuje kontakt w bazie klientów, a potem zbiera dane o tym, czy e-mail został otwarty i kliknięty. Na dole cel: oszczędność czasu, mniej pomyłek i komunikacja dopasowana do odbiorcy.
+
+**Pojęcia:** CRM (Customer Relationship Management) to system do zarządzania relacjami z klientami, czyli baza kontaktów z historią rozmów, zakupów i wiadomości. Formularz to pole na stronie, w którym użytkownik zostawia dane, np. adres e-mail. Reguła to zapis „jeśli stanie się X, zrób Y”.
+
+**Porównanie, które pomaga:** automatyzacja marketingu jest jak ekspres do kawy z programatorem. Ktoś musi raz ustawić, jaką kawę i o której, ale potem nie trzeba przy nim stać.
+
+**Pułapka do powiedzenia:** automatyzacja niczego nie poprawi, jeśli komunikat jest zły. Zły e-mail wysłany automatycznie do 10 000 osób to po prostu szybciej popełniony błąd.
+
+</Notes>
+
+---
+
+<Head kicker="Obszary">Gdzie automatyzuje się marketing</Head>
+
+| Obszar | Co robi automat | Przykład |
+| --- | --- | --- |
+| E-mail i SMS | Wysyła serie wiadomości po zdarzeniu | Powitanie, przypomnienie, podziękowanie |
+| Zbieranie leadów | Przyjmuje zgłoszenia i rozdziela je | Formularz, zapis w CRM, odpowiedź |
+| E-commerce | Reaguje na zachowanie w sklepie | Porzucony koszyk, produkt znów dostępny |
+| Social media | Planuje i pilnuje | Publikacja o 9:00, alert o komentarzu |
+| Segmentacja | Dzieli odbiorców na grupy | Kupili w ostatnim miesiącu |
+| Obsługa klienta | Odpowiada i przekierowuje | Chatbot, autoresponder |
+| Raportowanie | Zbiera wyniki w jedno miejsce | Cotygodniowy raport z kampanii |
+
+<Notes>
+
+**O czym mówisz:** Siedem obszarów, w których firmy najczęściej automatyzują marketing. Ten sam podział był w oryginalnej prezentacji, tu uzupełniony o przykłady.
+
+**Co widać, wiersz po wierszu:** E-mail i SMS: serie wiadomości uruchamiane zdarzeniem, np. powitanie po zapisie albo przypomnienie o wizycie. Zbieranie leadów: zgłoszenie z formularza trafia do bazy, handlowiec dostaje powiadomienie, a klient odpowiedź. E-commerce: sklep reaguje na zachowanie, np. przypomina o porzuconym koszyku albo informuje, że produkt znów jest dostępny. Social media: zaplanowane publikacje i powiadomienia o komentarzach czy wzmiankach. Segmentacja: program sam dopisuje klientów do grup według zachowania. Obsługa klienta: chatbot odpowiada na proste pytania, autoresponder potwierdza przyjęcie zgłoszenia. Raportowanie: wyniki kampanii same zbierają się w arkuszu albo w raporcie.
+
+**Pojęcia:** Lead to kontakt do potencjalnego klienta, który wyraził zainteresowanie, np. zostawił e-mail. Autoresponder to automatyczna odpowiedź na wiadomość. Chatbot to program prowadzący rozmowę na stronie albo w komunikatorze. Segment to grupa odbiorców o wspólnej cesze.
+
+**Pytanie do sali:** który z tych obszarów widzieliście ostatnio jako klienci? Najczęstsze odpowiedzi to porzucony koszyk i e-mail powitalny z kodem rabatowym.
+
+</Notes>
+
+---
+
+<Head kicker="Po co">Dlaczego firmy to robią</Head>
+
+<Agenda>
+  <AgendaItem title="Reakcja w chwili zdarzenia" note="Przypomnienie o koszyku po godzinie, a nie po tygodniu" />
+  <AgendaItem title="Personalizacja" note="Inna wiadomość dla nowego klienta, inna dla stałego" />
+  <AgendaItem title="Skala" note="Jedna osoba obsługuje tysiące kontaktów" />
+  <AgendaItem title="Mniej błędów" note="Nikt nie zapomni wysłać faktury ani podziękowania" />
+  <AgendaItem title="Dane" note="Każda wiadomość zostawia ślad: otwarcia, kliknięcia, zakupy" />
+  <AgendaItem title="Praca 24/7" note="Automat działa w nocy, w weekend i w Black Friday" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć powodów, dla których firmy inwestują w automatyzację. Rozwinięcie slajdu „Dlaczego to jest ważne” z oryginalnej prezentacji.
+
+**Co widać, punkt po punkcie:** Reakcja w chwili zdarzenia: wiadomość wysłana zaraz po działaniu klienta trafia, gdy klient jeszcze pamięta, czego szukał. Personalizacja: treść zależy od tego, kim jest odbiorca i co zrobił. Skala: jedna osoba może prowadzić komunikację z tysiącami klientów, bez zatrudniania kolejnych. Mniej błędów: automat nie zapomni, nie pomyli adresu i nie wyśle wiadomości dwa razy. Dane: każda wysłana wiadomość daje informację zwrotną. Praca 24/7: automat działa przez całą dobę, także w okresach szczytu.
+
+**Pojęcia:** Personalizacja to dopasowanie treści do konkretnej osoby albo grupy, np. imię w tytule, polecane produkty z kategorii, którą oglądała. 24/7 to skrót od „24 godziny, 7 dni w tygodniu”.
+
+**Przykład do opowiedzenia:** sklep, który wysyła ręcznie e-mail z podziękowaniem po zakupie, przestaje to robić w grudniu, bo nie ma czasu. Automat wyśle go w grudniu tak samo jak w lipcu.
+
+</Notes>
+
+---
+
+<Head kicker="Uwaga">Czym automatyzacja nie jest</Head>
+
+<TwoCol>
+<Col label="To nie jest">
+
+- Masowa wysyłka tego samego do wszystkich
+- Spam do kupionej bazy adresów
+- Robot, który sam wymyśla strategię
+- Coś, co ustawia się raz na zawsze
+
+</Col>
+<Col label="To jest" panel>
+
+- Wiadomość uruchamiana zachowaniem klienta
+- Komunikacja z osobami, które się zgodziły
+- Reguły zaprojektowane przez marketera
+- Proces, który się mierzy i poprawia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Najczęstsze nieporozumienia. Automatyzacja marketingu kojarzy się z zasypywaniem ludzi e-mailami. Dobrze zrobiona działa odwrotnie: wysyła mniej, ale trafniej.
+
+**Co widać:** Po lewej, czym automatyzacja nie jest. Masowa wysyłka tego samego newslettera do całej bazy to zwykły mailing, nie automatyzacja. Wysyłka do kupionej bazy adresów jest w Polsce niezgodna z prawem, o czym w części piątej. Program nie wymyśli strategii, tylko ją wykona. Automatyzacji nie ustawia się raz na zawsze, bo zmieniają się oferta, klienci i przepisy. Po prawej, czym jest: wiadomością uruchamianą tym, co zrobił klient, wysyłaną do osób, które wyraziły zgodę, według reguł zaprojektowanych przez człowieka, i procesem, który się mierzy i poprawia.
+
+**Pojęcia:** Mailing to jednorazowa wysyłka tej samej wiadomości do wielu odbiorców. Spam to niechciana wiadomość handlowa. Kupiona baza to lista adresów pozyskana od kogoś innego, bez zgody odbiorców na kontakt od naszej firmy.
+
+**Wniosek:** dobra automatyzacja to wiadomość, której odbiorca się spodziewa, bo sam ją uruchomił.
+
+</Notes>
+
+---
+
+<Head kicker="Droga klienta">Na której drodze pracują automaty</Head>
+
+<NodeFlow nodes="Nieznajomy:ogląda stronę, czyta bloga|Lead:zostawia e-mail|Gorący lead:wraca, ogląda cennik|Klient:kupuje|Stały klient:kupuje znowu, poleca" />
+
+<Explain>
+  <Term word="Customer journey (ścieżka klienta)">Kolejne etapy relacji z marką, od pierwszego kontaktu do ponownych zakupów. Na każdym etapie inna wiadomość ma sens.</Term>
+  <Term word="Lead nurturing">„Pielęgnowanie” leada: seria wiadomości, które prowadzą go od zainteresowania do decyzji o zakupie.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Automatyzacje projektuje się wzdłuż drogi klienta. Inna wiadomość ma sens dla kogoś, kto dopiero zostawił e-mail, a inna dla kogoś, kto kupuje od trzech lat.
+
+**Co widać, etap po etapie:** Nieznajomy ogląda stronę albo czyta artykuł na blogu, ale nie wiemy, kim jest. Lead zostawił adres e-mail, np. w zamian za poradnik. Gorący lead wraca na stronę, ogląda cennik albo konkretne produkty, czyli jest bliżej decyzji. Klient kupił. Stały klient kupuje ponownie i poleca markę innym. Pod schematem dwa pojęcia: ścieżka klienta i lead nurturing.
+
+**Pojęcia:** Customer journey to ścieżka klienta. Lead nurturing to seria wiadomości edukujących i budujących zaufanie, zanim lead będzie gotowy kupić. W firmach B2B używa się też skrótów MQL (Marketing Qualified Lead, lead zakwalifikowany przez marketing jako warty uwagi) i SQL (Sales Qualified Lead, lead przekazany handlowcom). B2B (business to business) to sprzedaż firmom, B2C (business to consumer) to sprzedaż klientom indywidualnym.
+
+**Do czego to się przyda:** w części trzeciej każdy scenariusz przypiszemy do jednego etapu tej drogi. Powitanie pracuje przy leadzie, porzucony koszyk przy gorącym leadzie, reaktywacja przy stałym kliencie, który przestał kupować.
+
+</Notes>
+
+---
+
+<Section number="02" title="Jak działa automat" note="Wyzwalacz, warunek, akcja. I dane, na których to wszystko stoi" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Każda automatyzacja, od najprostszego autorespondera po rozbudowany scenariusz w sklepie, ma tę samą budowę: coś ją uruchamia, coś sprawdza warunki, coś wykonuje działanie. Działa na danych o kliencie, więc jakość danych decyduje o jakości automatyzacji.
+
+**Co będzie w tej części:** anatomia reguły, rodzaje wyzwalaczy, dane o kliencie, segmentacja, lead scoring, personalizacja i jedno pytanie kontrolne.
+
+**Czas:** około 20. minuty. Ta część trwa 20 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Anatomia">Każda automatyzacja to trzy części</Head>
+
+<Anatomy
+  lang="Jedna reguła"
+  parts="GDY klient porzuci koszyk:wyzwalacz|JEŚLI wartość ponad 100 zł i ma zgodę:warunek|TO po godzinie wyślij przypomnienie:akcja"
+/>
+
+<Explain>
+  <Term word="Wyzwalacz (trigger)">Zdarzenie, które uruchamia automatyzację: zapis do newslettera, porzucony koszyk, data, nowy wiersz w arkuszu.</Term>
+  <Term word="Warunek i akcja">Warunek, czyli filtr, sprawdza, czy reguła dotyczy tej osoby. Akcja to to, co program robi: wysyła, zapisuje, dopisuje do segmentu.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Najważniejszy slajd tej części. Każda automatyzacja to zdanie „gdy... jeśli... to...”. Kto umie zapisać automatyzację w takim zdaniu, umie ją zaprojektować w każdym narzędziu.
+
+**Co widać:** Jedna reguła rozłożona na trzy części. Wyzwalacz: klient porzucił koszyk, czyli dodał produkty, ale nie dokończył zamówienia. Warunek: wartość koszyka przekracza 100 zł i klient zgodził się na wiadomości marketingowe. Akcja: po godzinie program wysyła przypomnienie. Pod spodem definicje.
+
+**Pojęcia:** Wyzwalacz, po angielsku trigger, to zdarzenie uruchamiające regułę. Warunek, inaczej filtr, to sprawdzenie, czy reguła ma zadziałać dla tej konkretnej osoby. Akcja, po angielsku action, to wykonywane działanie. Opóźnienie, po angielsku delay, to czas oczekiwania między krokami, tu jedna godzina.
+
+**Dlaczego opóźnienie:** przypomnienie wysłane po sekundzie jest natrętne, bo klient może właśnie szukać karty płatniczej. Po tygodniu jest za późno, bo klient już kupił gdzie indziej.
+
+**To samo w Make:** wyzwalacz to pierwszy moduł scenariusza, warunek to filtr między modułami, a akcje to kolejne moduły. W platformach MA tę samą budowę rysuje się jako schemat ze strzałkami. Nazwy się różnią, budowa jest ta sama.
+
+</Notes>
+
+---
+
+<Head kicker="Wyzwalacze">Co może uruchomić automatyzację</Head>
+
+<Tools>
+  <Tool name="Działanie klienta" by="Zrobił coś" tag="najczęstsze">
+    Zapis, zakup, porzucony koszyk, kliknięcie w link, odwiedziny cennika.
+  </Tool>
+  <Tool name="Brak działania" by="Czegoś nie zrobił" tag="niedoceniane">
+    Nie otworzył trzech e-maili, nie kupił od 90 dni, nie dokończył rejestracji.
+  </Tool>
+  <Tool name="Data" by="Nadszedł dzień" tag="kalendarz">
+    Urodziny, rocznica zakupu, koniec okresu próbnego, harmonogram co poniedziałek.
+  </Tool>
+  <Tool name="Zmiana danych" by="Coś się zmieniło" tag="system">
+    Nowy wiersz w arkuszu, zmiana statusu w CRM, produkt wrócił na magazyn.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Cztery rodzaje wyzwalaczy. Większość ludzi myśli tylko o pierwszym, a drugi bywa najcenniejszy.
+
+**Co widać, karta po karcie:** Działanie klienta: klient coś zrobił, np. zapisał się, kupił, porzucił koszyk, kliknął w link albo odwiedził stronę cennika. Brak działania: klient czegoś nie zrobił, np. nie otworzył trzech kolejnych e-maili, nie kupił od 90 dni, nie dokończył rejestracji. Data: nadszedł określony dzień, np. urodziny klienta, rocznica pierwszego zakupu, koniec darmowego okresu próbnego albo stały harmonogram. Zmiana danych: zmieniło się coś w systemie, np. pojawił się nowy wiersz w arkuszu, handlowiec zmienił status klienta w CRM albo produkt wrócił na magazyn.
+
+**Pojęcia:** Okres próbny, po angielsku trial, to darmowy czas korzystania z usługi przed zakupem. Harmonogram, po angielsku schedule, to uruchamianie automatyzacji o stałej porze, np. codziennie o 9:00. Status w CRM to etykieta opisująca etap relacji, np. „nowy”, „w rozmowach”, „klient”.
+
+**Dlaczego brak działania jest niedoceniany:** klient, który przestał kupować, jest tańszy do odzyskania niż nowy klient do pozyskania. Bez automatu nikt w firmie tego nie zauważy.
+
+</Notes>
+
+---
+
+<Head kicker="Dane">Na jakich danych pracuje automat</Head>
+
+| Rodzaj danych | Przykłady | Skąd się biorą |
+| --- | --- | --- |
+| Deklaratywne | Imię, miasto, zainteresowania, firma | Klient sam je podał w formularzu |
+| Behawioralne | Oglądane strony, kliknięcia, otwarcia | Kod śledzący na stronie i w e-mailach |
+| Transakcyjne | Zakupy, wartość koszyka, częstotliwość | System sklepu albo kasa |
+| Zgody | Na e-mail, SMS, telefon, z datą i źródłem | Formularz z zaznaczonym polem zgody |
+
+<Caption>Bez danych nie ma personalizacji. Bez zgód nie ma wysyłki.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Automat jest tak dobry, jak dane, na których pracuje. Cztery rodzaje danych, które zbiera każda platforma marketing automation.
+
+**Co widać, wiersz po wierszu:** Dane deklaratywne: to, co klient sam o sobie powiedział, np. imię, miasto, zainteresowania, nazwa firmy. Dane behawioralne: to, co klient robi, np. jakie strony ogląda, w co klika, które e-maile otwiera. Zbiera je kod śledzący na stronie i w wiadomościach. Dane transakcyjne: zakupy, ich wartość i częstotliwość, z systemu sklepu. Zgody: na jaki kanał klient zgodził się na kontakt marketingowy, kiedy i w jakim formularzu.
+
+**Pojęcia:** Dane deklaratywne to dane podane przez klienta. Behawioralne, od angielskiego behavior, czyli zachowanie, to dane o zachowaniu. Transakcyjne to dane o zakupach. Dane first-party, czyli własne, to dane, które firma zbiera sama od swoich klientów, w przeciwieństwie do danych kupionych od innych. Zero-party data to dane, które klient świadomie i chętnie przekazuje, np. w quizie „jaki typ skóry masz?”.
+
+**Dlaczego to ważne teraz:** przeglądarki ograniczają ciasteczka firm trzecich, a reklamy tracą precyzję. Dane własne, zebrane za zgodą, stają się najcenniejszym zasobem marketingu.
+
+**Pułapka:** brudne dane, np. ta sama osoba trzy razy w bazie albo imię „Test Testowy”, psują personalizację. „Cześć, Test!” w tytule e-maila to klasyczny przykład.
+
+</Notes>
+
+---
+
+<Head kicker="Segmentacja">Nie wszyscy dostają to samo</Head>
+
+<TwoCol>
+<Col label="Segment statyczny">
+
+- Lista ustalona raz, np. uczestnicy targów 2026
+- Nie zmienia się sama
+- Dobra do jednorazowych akcji
+
+</Col>
+<Col label="Segment dynamiczny" panel>
+
+- Reguła, np. „kupili w ostatnich 30 dniach”
+- Ludzie same wchodzą i wychodzą
+- Podstawa automatyzacji
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="RFM">Segmentacja klientów według trzech liczb: kiedy ostatnio kupił (Recency), jak często kupuje (Frequency) i ile wydaje (Monetary).</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Segmentacja to podział odbiorców na grupy, którym wysyła się różne wiadomości. W automatyzacji liczą się segmenty, które aktualizują się same.
+
+**Co widać:** Po lewej segment statyczny: lista osób ustalona raz, np. uczestnicy konkretnych targów. Nikt do niej nie dochodzi, nikt nie wychodzi. Nadaje się do jednorazowych akcji. Po prawej segment dynamiczny: zdefiniowany regułą, np. „kupili w ostatnich 30 dniach”. Klient, który kupi dziś, sam do niego wejdzie, a za 31 dni sam z niego wyjdzie. Na dole RFM, najpopularniejszy sposób segmentacji klientów sklepu.
+
+**Pojęcia:** RFM to skrót od Recency, Frequency, Monetary, czyli świeżość, częstotliwość i wartość zakupów. Klient, który kupił wczoraj, kupuje co miesiąc i wydaje dużo, to klient VIP. Klient, który kupował często, ale nie był od pół roku, to klient zagrożony odejściem.
+
+**Przykład do opowiedzenia:** sklep z kosmetykami dzieli bazę na trzy segmenty: nowi klienci dostają poradniki, stali klienci wcześniejszy dostęp do nowości, a klienci zagrożeni odejściem kod rabatowy. Ten sam budżet, trzy różne wiadomości.
+
+</Notes>
+
+---
+
+<Head kicker="Lead scoring">Punkty za zainteresowanie</Head>
+
+| Działanie | Punkty |
+| --- | --- |
+| Otworzył e-mail | +1 |
+| Pobrał e-book | +10 |
+| Obejrzał stronę z cennikiem | +15 |
+| Zapisał się na webinar | +20 |
+| Stanowisko: dyrektor marketingu | +10 |
+| Brak aktywności przez 30 dni | −10 |
+| **Próg: 50 punktów** | **Lead trafia do handlowca** |
+
+<Notes>
+
+**O czym mówisz:** Lead scoring to przyznawanie punktów za działania i cechy leada. Pozwala odróżnić osobę, która przypadkiem pobrała poradnik, od osoby gotowej rozmawiać o zakupie. Najczęściej stosuje się go w B2B.
+
+**Co widać, wiersz po wierszu:** Otwarcie e-maila to mały sygnał, jeden punkt. Pobranie e-booka to wyraźne zainteresowanie tematem, dziesięć. Wizyta na stronie z cennikiem to silny sygnał zakupowy, piętnaście. Zapis na webinar oznacza poświęcenie czasu, dwadzieścia. Stanowisko dyrektora marketingu to cecha, a nie działanie: taka osoba decyduje o zakupie, więc dostaje punkty. Brak aktywności odejmuje punkty, bo zainteresowanie wygasa. Po przekroczeniu progu 50 punktów lead trafia do handlowca.
+
+**Pojęcia:** Lead scoring to ocenianie leadów punktami. Próg, po angielsku threshold, to liczba punktów, po której automat wykonuje akcję, np. powiadamia handlowca. Webinar to seminarium internetowe na żywo. E-book to poradnik w formie pliku, często dawany w zamian za adres e-mail. Punkty ujemne za brak aktywności nazywa się czasem wygaszaniem, po angielsku decay.
+
+**Uwaga:** liczby w tabeli są przykładowe. Każda firma ustala własne, a potem poprawia je, sprawdzając, którzy leady naprawdę kupili.
+
+**Pułapka:** punkty za otwarcia e-maili są dziś mało wiarygodne, bo część programów pocztowych otwiera wiadomości automatycznie. Więcej w części piątej, przy metrykach.
+
+</Notes>
+
+---
+
+<Head kicker="Personalizacja">Trzy poziomy dopasowania</Head>
+
+<Agenda>
+  <AgendaItem title="Pola w treści" note="Imię w tytule, nazwa miasta, data ostatniego zakupu" />
+  <AgendaItem title="Treść warunkowa" note="Inny baner dla kobiet i mężczyzn, inna oferta dla stałych klientów" />
+  <AgendaItem title="Rekomendacje" note="Produkty dobrane na podstawie oglądanych i kupionych" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Personalizacja ma trzy poziomy. Imię w tytule to najprostszy i najmniej skuteczny. Prawdziwą różnicę robią treść warunkowa i rekomendacje.
+
+**Co widać, punkt po punkcie:** Pola w treści: program wstawia do szablonu dane z bazy, np. imię, miasto albo datę ostatniego zakupu. Treść warunkowa: ten sam e-mail ma różne fragmenty dla różnych segmentów, np. stały klient widzi ofertę lojalnościową, a nowy rabat powitalny. Rekomendacje: program dobiera produkty na podstawie tego, co klient oglądał i kupował, albo co kupowały podobne osoby.
+
+**Pojęcia:** Pole, po angielsku merge tag albo placeholder, to miejsce w szablonie, w które program wstawia daną z bazy. Treść warunkowa, po angielsku dynamic content, to fragmenty wiadomości widoczne tylko dla wybranych odbiorców. Silnik rekomendacji to algorytm, który przewiduje, co klienta zainteresuje.
+
+**Pułapka:** personalizacja może przestraszyć. Wiadomość „widzieliśmy, że oglądałeś ten produkt o 2:13 w nocy” jest dokładna, ale niepokojąca. Dobra personalizacja jest pomocna, a nie natarczywa.
+
+**Pułapka techniczna:** puste pole. Jeśli w bazie nie ma imienia, wiadomość zaczyna się od „Cześć, !”. Każde narzędzie pozwala ustawić wartość zastępczą, np. „Cześć!”.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Wyzwalacz, warunek czy akcja?</Head>
+
+<Quiz
+  question="Reguła: „Gdy klient nie kupił od 90 dni, jeśli wcześniej kupił co najmniej 3 razy, wyślij kod rabatowy”. Czym jest „wcześniej kupił co najmniej 3 razy”?"
+  answers="Wyzwalaczem|Warunkiem|Akcją|Segmentem statycznym"
+  correct="2"
+  why="Wyzwalaczem jest brak zakupu od 90 dni, akcją wysłanie kodu. Liczba wcześniejszych zakupów decyduje tylko, czy reguła dotyczy tej osoby, więc jest warunkiem."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie kontrolne do części drugiej. Poprawna odpowiedź to druga: warunek.
+
+**Wyjaśnienie:** wyzwalaczem jest zdarzenie, które uruchamia regułę, czyli upłynięcie 90 dni bez zakupu. To wyzwalacz typu „brak działania”. Akcją jest wysłanie kodu rabatowego. Liczba wcześniejszych zakupów niczego nie uruchamia ani nie wykonuje, tylko zawęża grupę osób, których reguła dotyczy.
+
+**Dlaczego taki warunek ma sens:** kod rabatowy dla kogoś, kto kupił raz, rok temu, jest mniej opłacalny niż dla stałego klienta, który właśnie przestał kupować. To przykład scenariusza reaktywacji z części trzeciej.
+
+**Dlaczego nie segment statyczny:** warunek jest sprawdzany za każdym razem od nowa, więc to raczej reguła segmentu dynamicznego.
+
+</Notes>
+
+---
+
+<Section number="03" title="Scenariusze, które działają" note="Pięć automatyzacji, od których zaczyna większość firm" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część. Nie trzeba wymyślać automatyzacji od zera. Większość firm zaczyna od tych samych pięciu scenariuszy, bo przynoszą najwięcej przy najmniejszym wysiłku.
+
+**Co będzie w tej części:** seria powitalna, porzucony koszyk, wiadomości po zakupie, reaktywacja i lead nurturing w B2B, a na koniec zestawienie z celami i metrykami.
+
+**Czas:** około 40. minuty. Ta część trwa 20 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Scenariusz 1">Seria powitalna</Head>
+
+<Timeline>
+  <TimelineItem year="Dzień 0" title="Witaj" note="Od razu po zapisie: obiecany prezent, np. kod albo poradnik" />
+  <TimelineItem year="Dzień 2" title="Kim jesteśmy" note="Historia marki, co nas wyróżnia" />
+  <TimelineItem year="Dzień 4" title="Najlepsze produkty" note="Bestsellery albo najczęściej czytane artykuły" />
+  <TimelineItem year="Dzień 7" title="Dowód" note="Opinie klientów, przykłady, liczby" />
+  <TimelineItem year="Dzień 10" title="Przypomnienie" note="Kod wygasa jutro. Tylko jeśli jeszcze nie kupił" />
+</Timeline>
+
+<Notes>
+
+**O czym mówisz:** Pierwszy i najważniejszy scenariusz. Osoba, która właśnie się zapisała, jest najbardziej zainteresowana marką w całej relacji. Seria powitalna wykorzystuje ten moment.
+
+**Co widać, krok po kroku:** Dzień zero, czyli od razu po zapisie: wiadomość z obiecanym prezentem, np. kodem rabatowym albo poradnikiem. Dzień drugi: kim jest firma i czym się wyróżnia. Dzień czwarty: bestsellery albo najlepsze treści. Dzień siódmy: dowód społeczny, czyli opinie klientów i przykłady. Dzień dziesiąty: przypomnienie, że kod wygasa, wysyłane tylko do osób, które jeszcze nie kupiły.
+
+**Pojęcia:** Seria powitalna, po angielsku welcome series albo onboarding, to kilka wiadomości wysyłanych po zapisie. Lead magnet to prezent w zamian za adres e-mail, np. kod, e-book, lista kontrolna. Dowód społeczny, po angielsku social proof, to pokazanie, że inni już kupili i są zadowoleni.
+
+**Najważniejszy szczegół:** warunek w ostatnim kroku. Bez niego klient, który kupił w dniu zero, dostaje w dniu dziesiątym „kod wygasa, kup teraz”. To typowy błąd i wygląda na brak szacunku dla klienta.
+
+Liczba kroków i odstępy są przykładowe. Każda branża testuje własne.
+
+</Notes>
+
+---
+
+<Head kicker="Scenariusz 2">Porzucony koszyk</Head>
+
+<NodeFlow nodes="Koszyk:produkty dodane, brak zamówienia|1 godzina:przypomnienie ze zdjęciem produktu|24 godziny:opinie i odpowiedzi na wątpliwości|48 godzin:ewentualnie darmowa dostawa|Stop:gdy kupi, seria się przerywa" />
+
+<Caption>Warunek, o którym się zapomina: rozpoznać klienta można tylko wtedy, gdy wcześniej zostawił e-mail i zgodę.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Najbardziej znany scenariusz w e-commerce. Klient dodał produkty do koszyka, ale nie zapłacił. Często wystarczy mu przypomnieć.
+
+**Co widać, krok po kroku:** Wyzwalacz: produkty są w koszyku, a zamówienie nie zostało złożone. Po godzinie: przypomnienie ze zdjęciem produktu i przyciskiem powrotu do koszyka. Po dobie: druga wiadomość z opiniami innych klientów i odpowiedziami na typowe wątpliwości, np. o dostawie i zwrotach. Po dwóch dobach: ewentualnie zachęta, np. darmowa dostawa. Każdy krok sprawdza, czy klient już kupił, i jeśli tak, seria się kończy. Pod schematem warunek: e-mail można wysłać tylko komuś, kogo sklep rozpoznaje, czyli kto jest zalogowany albo wcześniej zostawił adres, i kto ma zgodę na wiadomości marketingowe.
+
+**Pojęcia:** Porzucony koszyk, po angielsku abandoned cart, to koszyk z produktami bez złożonego zamówienia. Porzucone przeglądanie, po angielsku browse abandonment, to łagodniejsza wersja: klient oglądał produkt, ale nie dodał go do koszyka. Wyjście z serii, po angielsku exit condition, to warunek kończący automatyzację.
+
+**Pułapka:** rabat w pierwszej wiadomości uczy klientów, że warto porzucać koszyki, bo przyjdzie zniżka. Lepiej zacząć od przypomnienia, a zachętę dać dopiero w ostatnim kroku.
+
+**Uwaga prawna:** przypomnienie o koszyku jest uznawane za informację handlową, więc wymaga zgody. Więcej w części piątej.
+
+</Notes>
+
+---
+
+<Head kicker="Scenariusze 3 i 4">Po zakupie i reaktywacja</Head>
+
+<TwoCol>
+<Col label="Po zakupie">
+
+- Potwierdzenie i status przesyłki
+- Po dostawie: jak używać produktu
+- Po 14 dniach: prośba o opinię
+- Po 30 dniach: produkty uzupełniające
+
+</Col>
+<Col label="Reaktywacja (win-back)" panel>
+
+- Brak zakupu od 90 dni
+- „Tęsknimy”: nowości od ostatniej wizyty
+- Kod tylko dla dawnych stałych klientów
+- Brak reakcji: zapytaj, czy dalej wysyłać
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Dwa scenariusze dla klientów, którzy już kupili. Pozyskanie nowego klienta zwykle kosztuje więcej niż utrzymanie obecnego, więc te automatyzacje są bardzo opłacalne.
+
+**Co widać:** Po lewej seria po zakupie. Potwierdzenie zamówienia i informacja o przesyłce. Po dostawie: instrukcja albo porady, jak korzystać z produktu. Po dwóch tygodniach: prośba o opinię. Po miesiącu: produkty uzupełniające, np. do aparatu karta pamięci, do kremu serum. Po prawej reaktywacja. Wyzwalacz: brak zakupu od 90 dni. Pierwsza wiadomość pokazuje nowości. Kod rabatowy dostają tylko klienci, którzy wcześniej kupowali często. Jeśli klient nadal nie reaguje, ostatnia wiadomość pyta, czy chce dalej dostawać e-maile.
+
+**Pojęcia:** Win-back, po polsku reaktywacja albo odzyskiwanie, to próba przywrócenia klienta, który przestał kupować. Cross-selling to sprzedaż produktów uzupełniających. Up-selling to namawianie na droższą wersję. Wiadomość transakcyjna to wiadomość niezbędna do realizacji umowy, np. potwierdzenie zamówienia. Nie wymaga zgody marketingowej, ale nie wolno w niej przemycać reklamy.
+
+**Dlaczego pytać „czy dalej wysyłać”:** osoby, które nigdy nie otwierają wiadomości, psują reputację nadawcy u dostawców poczty. Lepiej usunąć je z listy samemu. To nazywa się higieną bazy, a wrócimy do tego przy dostarczalności.
+
+**Pułapka:** 90 dni to przykład. Dla sklepu z karmą dla psa właściwy próg to kilka tygodni, dla sklepu z meblami nawet dwa lata.
+
+</Notes>
+
+---
+
+<Head kicker="Scenariusz 5">Lead nurturing w B2B</Head>
+
+<NodeFlow nodes="E-book:firma pobiera poradnik|Seria:3 e-maile z wiedzą|Scoring:punkty za otwarcia i cennik|Próg:50 punktów|Handlowiec:zadanie w CRM i telefon" />
+
+<Notes>
+
+**O czym mówisz:** W sprzedaży firmom decyzja trwa tygodnie albo miesiące i podejmuje ją kilka osób. Lead nurturing utrzymuje kontakt, dopóki lead nie będzie gotowy, a scoring mówi, kiedy zadzwonić.
+
+**Co widać, krok po kroku:** Firma pobiera poradnik ze strony, np. „Jak wybrać system księgowy”, i zostawia e-mail. Dostaje serię trzech e-maili z wiedzą, a nie z ofertą. Za otwarcia, kliknięcia i wizyty na stronie cennika zbiera punkty. Po przekroczeniu progu 50 punktów automat tworzy w CRM zadanie dla handlowca, a ten dzwoni z informacją, że lead już interesuje się ofertą.
+
+**Pojęcia:** Nurturing to pielęgnowanie leada. Zadanie w CRM to przypomnienie dla handlowca z danymi kontaktu i historią jego aktywności. Content marketing to przyciąganie klientów przydatnymi treściami, np. poradnikami. Cykl sprzedaży to czas od pierwszego kontaktu do podpisania umowy.
+
+**Najważniejsza zasada:** handlowiec dzwoni do ciepłego leada, który zna już markę, a nie do każdego, kto pobrał poradnik. To oszczędza czas handlowców i nie zraża ludzi, którzy chcieli tylko poczytać.
+
+**Związek z poprzednią częścią:** to ten sam scoring, który był na slajdzie z punktami.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie scenariuszy">Pięć scenariuszy i ich miary</Head>
+
+| Scenariusz | Etap drogi klienta | Cel | Główna miara |
+| --- | --- | --- | --- |
+| Seria powitalna | Lead | Pierwszy zakup | Procent osób, które kupiły w 14 dni |
+| Porzucony koszyk | Gorący lead | Dokończenie zamówienia | Odzyskane zamówienia i przychód |
+| Po zakupie | Klient | Opinie i kolejny zakup | Liczba opinii, drugi zakup |
+| Reaktywacja | Stały klient | Powrót | Procent klientów, którzy wrócili |
+| Lead nurturing | Lead w B2B | Rozmowa z handlowcem | Leady przekazane do sprzedaży |
+
+<Notes>
+
+**O czym mówisz:** Pięć scenariuszy w jednej tabeli: na którym etapie drogi klienta pracują, jaki mają cel i po czym poznać, że działają.
+
+**Co widać, wiersz po wierszu:** Seria powitalna pracuje przy nowym leadzie i ma doprowadzić do pierwszego zakupu. Miarą jest procent osób, które kupiły w ciągu np. 14 dni od zapisu. Porzucony koszyk pracuje przy gorącym leadzie i ma doprowadzić do dokończenia zamówienia. Miarą jest liczba odzyskanych zamówień i ich wartość. Seria po zakupie zbiera opinie i prowadzi do kolejnego zakupu. Reaktywacja ma przywrócić klienta, a miarą jest procent klientów, którzy wrócili. Lead nurturing ma doprowadzić do rozmowy z handlowcem, a miarą jest liczba leadów przekazanych do sprzedaży.
+
+**Pojęcia:** Miara, po angielsku KPI (Key Performance Indicator), to kluczowy wskaźnik efektywności, czyli liczba, po której ocenia się działanie. Przychód z automatyzacji to wartość zamówień złożonych po kliknięciu w wiadomość z danego scenariusza.
+
+**Najważniejsza myśl:** żadna z miar nie brzmi „procent otwarć”. Automatyzację ocenia się po tym, co zrobił klient, a nie po tym, czy spojrzał na e-mail.
+
+**Czas:** około 60. minuty.
+
+</Notes>
+
+---
+
+<Section number="04" title="Narzędzia" note="Platformy marketing automation i platformy integracyjne" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część. Scenariusze można zbudować w dwóch rodzajach narzędzi. Platformy marketing automation mają bazę kontaktów, e-maile i scenariusze w jednym miejscu. Platformy integracyjne, takie jak Make, łączą różne aplikacje, w tym te, których firma już używa.
+
+**Co będzie w tej części:** dwie rodziny narzędzi, przegląd platform MA, Make i jego alternatywy, przykładowy scenariusz w Make i AI w automatyzacjach.
+
+**Czas:** około 60. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Dwie rodziny">Platforma MA czy platforma integracyjna?</Head>
+
+<TwoCol>
+<Col label="Platforma marketing automation">
+
+- Baza kontaktów, e-maile, formularze, scenariusze
+- Wszystko w jednym narzędziu
+- Gotowe raporty marketingowe
+- HubSpot, SALESmanago, GetResponse, Klaviyo
+
+</Col>
+<Col label="Platforma integracyjna (iPaaS)" panel>
+
+- Łączy aplikacje, których już używasz
+- Przenosi dane między nimi według reguł
+- Nie wysyła sama newsletterów
+- Make, Zapier, n8n
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Najważniejsze rozróżnienie w tej części, którego brakowało w pierwotnej prezentacji. Make nie jest platformą marketing automation, tylko narzędziem do łączenia aplikacji. W praktyce firmy często używają obu rodzajów naraz.
+
+**Co widać:** Po lewej platforma marketing automation: ma własną bazę kontaktów, edytor e-maili, formularze i scenariusze, czyli wszystko w jednym miejscu, wraz z raportami. Przykłady: HubSpot, SALESmanago, GetResponse, Klaviyo. Po prawej platforma integracyjna: łączy aplikacje, które firma już ma, np. formularz, arkusz, CRM, komunikator, i przenosi między nimi dane według reguł. Sama nie jest narzędziem do newsletterów, tylko może kazać takiemu narzędziu wysłać wiadomość. Przykłady: Make, Zapier, n8n.
+
+**Pojęcia:** iPaaS (Integration Platform as a Service) to platforma integracyjna działająca jako usługa w chmurze. Integracja to połączenie dwóch programów tak, żeby wymieniały dane. Chmura to oprogramowanie działające na serwerach dostawcy, dostępne przez przeglądarkę, bez instalacji.
+
+**Jak to łączy się w praktyce:** sklep wysyła newslettery z GetResponse, a Make dopisuje do GetResponse każdego klienta, który kupił na Allegro, i wysyła handlowcowi powiadomienie na Slacku. Platforma MA robi marketing, a iPaaS spina ją z resztą firmy.
+
+</Notes>
+
+---
+
+<Head kicker="Platformy MA">Przegląd platform marketing automation</Head>
+
+| Narzędzie | Dla kogo | Wyróżnik |
+| --- | --- | --- |
+| HubSpot | Firmy B2B i usługowe | CRM, sprzedaż i marketing w jednym. Darmowy CRM, drogie wyższe plany |
+| SALESmanago | Średnie i duże sklepy | Polska platforma, dane klientów i rekomendacje |
+| GetResponse | Małe firmy, twórcy, e-commerce | Polski newsletter z automatyzacjami, webinary, landing page |
+| Klaviyo | Sklepy internetowe | E-mail i SMS oparte na danych ze sklepu, np. Shopify |
+| Brevo, MailerLite | Małe firmy na start | Proste automatyzacje i darmowe plany |
+| edrone | Sklepy internetowe | Polski CRM dla e-commerce |
+
+<Caption>Ceny i limity darmowych planów zmieniają się często. Sprawdzajcie na stronach producentów.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Przegląd najpopularniejszych platform. Nie chodzi o to, żeby zapamiętać nazwy, tylko żeby zobaczyć, że wybór zależy od tego, kim jest firma.
+
+**Co widać, wiersz po wierszu:** HubSpot: amerykańska platforma łącząca CRM, sprzedaż, marketing i obsługę klienta. Ma darmowy CRM, ale wyższe plany z automatyzacjami są drogie. Najczęściej w firmach B2B i usługowych. SALESmanago: polska platforma dla średnich i dużych sklepów, mocna w danych o klientach i rekomendacjach produktów. GetResponse: polskie narzędzie do e-mail marketingu z automatyzacjami, webinarami i stronami docelowymi, popularne w małych firmach. Klaviyo: platforma dla sklepów internetowych, która czerpie dane prosto ze sklepu, np. z Shopify, i wysyła e-maile i SMS-y. Brevo, dawniej Sendinblue, i MailerLite: proste narzędzia z darmowymi planami, dobre na początek. edrone: polski CRM i marketing automation dla e-commerce.
+
+**Pojęcia:** Landing page, po polsku strona docelowa, to strona, na którą prowadzi kampania. Shopify to popularna platforma do zakładania sklepów internetowych. Plan darmowy, po angielsku freemium, to bezpłatna wersja z ograniczeniami, która ma zachęcić do płatnej.
+
+**Skąd ten wybór:** według serwisów badających technologie stron (BuiltWith, WMTips) w Polsce najczęściej spotyka się SALESmanago, GetResponse i MailerLite, a rankingi różnią się w zależności od metody liczenia. Traktuj to jako orientację, a nie dokładny ranking.
+
+**Z oryginalnej prezentacji:** HubSpot był w tabeli alternatyw dla Make. Tu trafia do właściwej rodziny, czyli platform MA.
+
+</Notes>
+
+---
+
+<Head kicker="Make">Make: scenariusz z klocków</Head>
+
+<Tools>
+  <Tool name="Moduł" by="Jeden krok" tag="klocek">
+    Akcja w jednej aplikacji: odczytaj formularz, dodaj wiersz, wyślij e-mail.
+  </Tool>
+  <Tool name="Wyzwalacz" by="Start scenariusza" tag="trigger">
+    Pierwszy moduł: nowe zgłoszenie, webhook albo harmonogram, np. codziennie o 9:00.
+  </Tool>
+  <Tool name="Filtr" by="Warunek" tag="jeśli">
+    Przepuszcza dane dalej tylko wtedy, gdy warunek jest spełniony.
+  </Tool>
+  <Tool name="Router" by="Rozgałęzienie" tag="ścieżki">
+    Dzieli scenariusz na kilka ścieżek, np. inna dla zapytań o ofertę, inna dla reklamacji.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="Scenariusz (scenario)">W Make: automatyzacja zbudowana z modułów połączonych liniami. Działa w chmurze, bez własnego serwera.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Make to najpopularniejsze w Polsce narzędzie do łączenia aplikacji bez programowania. Scenariusz buduje się, przeciągając klocki i łącząc je liniami. Cztery pojęcia wystarczą, żeby czytać każdy scenariusz.
+
+**Co widać, karta po karcie:** Moduł: jeden krok w jednej aplikacji, np. odczytanie zgłoszenia z formularza, dodanie wiersza w Arkuszu Google, wysłanie e-maila przez Gmail. Wyzwalacz: pierwszy moduł, który uruchamia scenariusz. Może to być nowe zgłoszenie, webhook albo harmonogram. Filtr: warunek na linii między modułami, który przepuszcza dane tylko wtedy, gdy są spełnione wymagania. Router: rozgałęzienie, które kieruje dane na kilka ścieżek. Pod spodem definicja scenariusza.
+
+**Pojęcia:** Webhook to adres internetowy, na który inna aplikacja wysyła dane w chwili zdarzenia, np. formularz po wysłaniu zgłoszenia. API (Application Programming Interface) to umówiony sposób, w jaki programy wymieniają dane. Make ma gotowe moduły do kilku tysięcy aplikacji, a do pozostałych można użyć modułu HTTP i API. No-code to tworzenie programów bez pisania kodu.
+
+**Z oryginalnej prezentacji:** łączenie aplikacji, scenariusze, harmonogramy, wyzwalacze, filtry i routery oraz webhooki i API. Wszystko to jest na tym slajdzie, w czterech kartach.
+
+**Łącznik z częścią drugą:** wyzwalacz, filtr i moduł akcji to dokładnie wyzwalacz, warunek i akcja z anatomii reguły.
+
+**Dawna nazwa:** do 2022 roku Make nazywał się Integromat. Część poradników i grup w internecie używa jeszcze starej nazwy.
+
+</Notes>
+
+---
+
+<Head kicker="Make · przykład">Formularz, e-mail, arkusz i powiadomienie</Head>
+
+<NodeFlow nodes="Formularz:zgłoszenie z Tally albo Typeform|E-mail:podziękowanie do klienta|Arkusz:wiersz w Google Sheets|Router:temat oferta|Slack:powiadomienie dla handlowca" />
+
+<Notes>
+
+**O czym mówisz:** Pierwszy przykład z oryginalnej prezentacji, narysowany jako scenariusz. To najczęstsza automatyzacja w małej firmie: obsługa zgłoszeń z formularza kontaktowego.
+
+**Co widać, krok po kroku:** Użytkownik wypełnia formularz na stronie, zrobiony np. w Tally albo Typeform. Make odbiera zgłoszenie i od razu wysyła klientowi e-mail z podziękowaniem. Dane trafiają do wiersza w Arkuszu Google albo w Airtable. Router sprawdza temat zgłoszenia, i jeśli to „oferta”, wysyła powiadomienie handlowcowi na Slacku albo zakłada kontakt w CRM.
+
+**Pojęcia:** Tally i Typeform to narzędzia do tworzenia formularzy online. Airtable to arkusz połączony z bazą danych. Slack to komunikator dla zespołów. Google Sheets to Arkusze Google.
+
+**Ile to kosztuje w Make:** każde wykonanie modułu zużywa limit z planu. Ten scenariusz zużywa około pięciu jednostek na każde zgłoszenie. Darmowy plan Make daje według serwisów porównawczych około 1000 jednostek miesięcznie (kredytów), czyli około 200 zgłoszeń. Sprawdź aktualne liczby na make.com/en/pricing przed zajęciami.
+
+**Pokaz na żywo, jeśli masz konto Make i rzutnik:** Create a new scenario, pierwszy moduł Webhooks, Custom webhook, potem Google Sheets, Add a Row, potem Gmail albo Email, Send an email. Kliknij Run once, wyślij zgłoszenie i pokaż, że wiersz pojawił się w arkuszu. Interfejs Make jest po angielsku.
+
+**Pułapka:** dane osobowe z formularza przechodzą przez kilka firm: dostawcę formularza, Make, Google i Slacka. Każda z nich musi być wpisana w politykę prywatności strony.
+
+</Notes>
+
+---
+
+<Head kicker="Make · przykład">Artykuł z bazy treści na bloga</Head>
+
+<NodeFlow nodes="Airtable:copywriter dodaje tekst|Harmonogram:Make sprawdza raz dziennie|Filtr:status gotowe|WordPress:wpis z tytułem i tagami|Powiadomienie:e-mail albo Slack do zespołu" />
+
+<Notes>
+
+**O czym mówisz:** Drugi przykład z oryginalnej prezentacji: automatyczna publikacja artykułów. Pokazuje inny rodzaj wyzwalacza, czyli harmonogram zamiast zdarzenia.
+
+**Co widać, krok po kroku:** Copywriter dodaje treść artykułu do bazy w Airtable albo NocoDB. Make sprawdza raz dziennie, czy pojawił się nowy wpis. Filtr przepuszcza tylko artykuły ze statusem „gotowe”, żeby nie opublikować szkicu. Make wysyła tytuł, treść i tagi do WordPressa jako nowy wpis. Na koniec powiadamia zespół e-mailem albo na Slacku.
+
+**Pojęcia:** NocoDB to otwarta alternatywa dla Airtable, którą można zainstalować na własnym serwerze. WordPress to najpopularniejszy system do prowadzenia stron i blogów. Tag to etykieta tematyczna wpisu. Odpytywanie, po angielsku polling, to sprawdzanie co jakiś czas, czy są nowe dane, w przeciwieństwie do webhooka, który dostaje dane od razu.
+
+**Poprawka względem oryginału:** dodany filtr na status. Bez niego Make opublikuje każdy wpis z bazy, także niedokończony. Warto ustawić publikację jako szkic do akceptacji, a nie od razu jako opublikowany wpis.
+
+**Pytanie do sali:** co jeszcze można dopisać do tego scenariusza? Dobre odpowiedzi: post w mediach społecznościowych z linkiem do artykułu, wpis w newsletterze, zapis daty publikacji z powrotem w Airtable.
+
+</Notes>
+
+---
+
+<Head kicker="Make i alternatywy">Make, Zapier, n8n</Head>
+
+| | Make | Zapier | n8n |
+| --- | --- | --- | --- |
+| Łatwość | Średnia, schemat z klocków | Najłatwiejszy, lista kroków | Trudniejszy, techniczny |
+| Logika | Routery, filtry, pętle | Prostsza, rozgałęzienia w wyższych planach | Najbardziej elastyczny, także kod |
+| Darmowy plan | Ok. 1000 kredytów miesięcznie | Ok. 100 zadań miesięcznie | Na własnym serwerze bez limitu |
+| Rozliczanie | Za każdy wykonany moduł | Za każdy krok akcji | Za całe uruchomienie |
+| Gdzie działa | Chmura | Chmura | Chmura albo własny serwer |
+
+<Caption>Liczby z serwisów porównawczych, stan na jesień 2026. Sprawdzajcie na stronach producentów.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Trzy najpopularniejsze platformy integracyjne. Oryginalna tabela była zbudowana z ikon „tak” i „uwaga”, tu są konkretne różnice.
+
+**Co widać, wiersz po wierszu:** Łatwość: Zapier jest najprostszy, bo automatyzacja to lista kroków od góry do dołu. Make rysuje schemat z klocków, co wymaga chwili nauki. n8n jest najbardziej techniczny. Logika: Make ma routery, filtry i pętle w każdym planie. Zapier jest prostszy. n8n pozwala dopisać własny kod w JavaScript albo Pythonie. Darmowy plan: Make około 1000 kredytów miesięcznie, Zapier około 100 zadań, n8n zainstalowane na własnym serwerze nie ma limitu uruchomień, ale trzeba utrzymać serwer. Rozliczanie: Make liczy każdy wykonany moduł, Zapier każdy krok akcji, n8n całe uruchomienie niezależnie od liczby kroków, więc przy długich scenariuszach bywa najtańszy. Gdzie działa: Make i Zapier tylko w chmurze, n8n także na własnym serwerze.
+
+**Pojęcia:** Kredyt w Make, dawniej operacja, to jednostka rozliczenia. Zadanie, po angielsku task, w Zapierze to wykonany krok akcji. Uruchomienie, po angielsku execution, w n8n to jedno pełne przejście automatyzacji. Self-hosting to instalacja programu na własnym serwerze. Kod otwarty z ograniczeniami: n8n można za darmo zainstalować u siebie, ale licencja nie pozwala odsprzedawać go jako usługi.
+
+**Plusy i minusy Make z oryginalnej prezentacji:** zalety to ogromna liczba integracji, brak kodowania, czytelny edytor, testowanie krok po kroku i gotowe szablony. Ograniczenia to brak polskiego interfejsu, czas na naukę logiki, nieczytelność dużych scenariuszy i limity w darmowym planie.
+
+**Jak wybrać, w jednym zdaniu:** Zapier, gdy ma być szybko i prosto, Make, gdy potrzebna jest logika za rozsądne pieniądze, n8n, gdy jest ktoś techniczny albo dane nie mogą opuszczać firmy.
+
+**Źródła:** serwisy porównawcze cen (zapier.com/blog, latenode.com, jetadmin.io, toolradar.com), wrzesień–październik 2026. Liczby różnią się między źródłami.
+
+</Notes>
+
+---
+
+<Head kicker="AI">Sztuczna inteligencja w automatyzacjach</Head>
+
+<TwoCol>
+<Col label="Co AI robi dobrze">
+
+- Pisze warianty tematów i treści do testów
+- Streszcza i klasyfikuje zgłoszenia
+- Wyciąga dane z e-maila do arkusza
+- Przewiduje, kto odejdzie albo kupi
+
+</Col>
+<Col label="Na co uważać" alt>
+
+- Zmyśla fakty, ceny i obietnice
+- Dane klientów trafiają do kolejnej firmy
+- Koszt rośnie z każdym wywołaniem
+- Człowiek zatwierdza, zanim wiadomość wyjdzie
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** AI weszło do każdego narzędzia z tej części. Platformy MA mają asystentów do pisania e-maili, a Make, Zapier i n8n mają moduły do modeli językowych i budowania agentów AI. Warto wiedzieć, w czym pomaga, a gdzie szkodzi.
+
+**Co widać:** Po lewej, co AI robi dobrze. Pisze kilka wersji tematu albo treści, które potem się testuje. Streszcza i klasyfikuje zgłoszenia, np. rozpoznaje, czy wiadomość to reklamacja, czy zapytanie o ofertę, i kieruje ją do właściwej osoby. Wyciąga dane z nieuporządkowanego tekstu, np. numer zamówienia z e-maila, do arkusza. Przewiduje zachowania, np. kto prawdopodobnie odejdzie albo kupi. Po prawej, na co uważać. Model potrafi zmyślić fakty, ceny i obietnice, których firma nie składała. Dane klientów trafiają do kolejnego dostawcy, czyli firmy od modelu AI. Każde wywołanie modelu kosztuje, więc przy tysiącach kontaktów koszt rośnie. Dlatego człowiek powinien zatwierdzać treść, zanim trafi do klientów.
+
+**Pojęcia:** Model językowy, po angielsku LLM (Large Language Model), to program, który generuje tekst, np. ChatGPT, Claude, Gemini. Agent AI to model, który sam wybiera kolejne kroki i używa narzędzi, np. wyszukuje dane w CRM i pisze odpowiedź. Klasyfikacja to przypisanie tekstu do jednej z kategorii. Człowiek w pętli, po angielsku human in the loop, to krok zatwierdzenia przez człowieka.
+
+**Przykład do opowiedzenia:** scenariusz w Make odbiera zgłoszenie z formularza, model AI ocenia, czy to reklamacja, czy zapytanie handlowe, i przygotowuje szkic odpowiedzi, ale wysyła ją dopiero konsultant po przeczytaniu.
+
+**Pułapka:** odpowiedź AI wysłana bez kontroli staje się oświadczeniem firmy. Zdarzały się przypadki, gdy chatbot obiecał klientowi zwrot, którego regulamin nie przewidywał, a firma musiała się z obietnicy wywiązać.
+
+</Notes>
+
+---
+
+<Section number="05" title="Granice" note="Prawo, dostarczalność, metryki i zdrowy rozsądek" />
+
+<Notes>
+
+**O czym mówisz:** Piąta część. Automatyzacja działa na danych osobowych i wysyła wiadomości w imieniu firmy, więc ma granice prawne i techniczne. Trzeba też wiedzieć, jak mierzyć, czy działa, i jakie błędy popełniają firmy.
+
+**Co będzie w tej części:** zgody marketingowe, dostarczalność e-maili, metryki i pięć pułapek.
+
+**Czas:** około 75. minuty. Ta część trwa 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Prawo">Zgoda przed wiadomością</Head>
+
+<Agenda>
+  <AgendaItem title="Zgoda przed wysyłką" note="Informacja handlowa e-mailem, SMS-em i telefonem tylko za uprzednią zgodą" />
+  <AgendaItem title="Osobno dla kanału" note="Zgoda na e-mail to nie zgoda na SMS. Pole niezaznaczone domyślnie" />
+  <AgendaItem title="Łatwe wycofanie" note="Wypisanie jednym kliknięciem, tak samo proste jak zapis" />
+  <AgendaItem title="Dowód zgody" note="Data, formularz, treść zgody, najlepiej podwójne potwierdzenie" />
+  <AgendaItem title="Także w B2B" note="Firmowy adres e-mail też wymaga zgody" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** W Polsce wysyłanie informacji handlowych bez zgody jest niezgodne z prawem. Od listopada 2024 roku zasady opisuje Prawo komunikacji elektronicznej, a dane osobowe chroni RODO.
+
+**Co widać, punkt po punkcie:** Zgoda przed wysyłką: informację handlową można wysłać e-mailem, SMS-em albo zadzwonić z ofertą tylko do osoby, która wcześniej wyraziła zgodę. Osobno dla kanału: zgoda musi wskazywać kanał kontaktu, a pole zgody nie może być zaznaczone domyślnie. Łatwe wycofanie: wypisanie się ma być równie proste jak zapis. Dowód zgody: firma musi umieć wykazać, kiedy, gdzie i na co ktoś się zgodził. Najlepiej służy temu podwójne potwierdzenie zapisu. Także w B2B: przepisy chronią również firmy, więc wysyłka oferty na firmowy adres bez zgody też jest naruszeniem.
+
+**Pojęcia:** PKE, czyli Prawo komunikacji elektronicznej, to ustawa z 12 lipca 2024 roku, obowiązująca od 10 listopada 2024. Zasady zgody na marketing są w art. 398. Zastąpiła wcześniejsze przepisy Prawa telekomunikacyjnego i ustawy o świadczeniu usług drogą elektroniczną. RODO to unijne rozporządzenie o ochronie danych osobowych. Double opt-in, po polsku podwójne potwierdzenie, to zapis, który trzeba potwierdzić kliknięciem w link wysłany na podany adres. UKE to Urząd Komunikacji Elektronicznej, który może nakładać kary za wysyłkę bez zgody. Wysyłka bez zgody może być też czynem nieuczciwej konkurencji.
+
+**Związek ze scenariuszami:** porzucony koszyk i reaktywacja to informacje handlowe, więc wymagają zgody. Potwierdzenie zamówienia i status przesyłki to wiadomości transakcyjne, potrzebne do realizacji umowy.
+
+**Uwaga:** to wykład z marketingu, a nie z prawa. Przy wdrożeniu w firmie zasady zgód sprawdza prawnik.
+
+**Źródła:** ustawa Prawo komunikacji elektronicznej (Dz.U. 2024 poz. 1221), omówienia na ifirma.pl i itwiz.pl, odpowiedź Ministerstwa Cyfryzacji na interpelację poselską.
+
+</Notes>
+
+---
+
+<Head kicker="Dostarczalność">Żeby e-mail nie trafił do spamu</Head>
+
+<TwoCol>
+<Col label="Technika">
+
+- Domena uwierzytelniona: SPF, DKIM, DMARC
+- Wypisanie jednym kliknięciem w nagłówku
+- Wypisanie zrealizowane w 2 dni
+
+</Col>
+<Col label="Reputacja" panel>
+
+- Skargi na spam poniżej 0,3%, cel 0,1%
+- Wysyłka tylko do osób, które czytają
+- Regularne czyszczenie bazy
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Dostarczalność (deliverability)">Odsetek wiadomości, które trafiają do skrzynki odbiorczej, a nie do spamu albo nigdzie nie dociera.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Najlepsza automatyzacja nie zadziała, jeśli e-maile trafiają do spamu. Od 2024 roku Gmail i Yahoo, a od 2025 także Outlook, stawiają twarde wymagania nadawcom, którzy wysyłają dużo wiadomości.
+
+**Co widać:** Po lewej wymagania techniczne. Domena nadawcy musi być uwierzytelniona trzema zapisami w ustawieniach domeny: SPF, DKIM i DMARC. Wiadomości marketingowe muszą mieć w nagłówku możliwość wypisania jednym kliknięciem, a wypisanie trzeba zrealizować w ciągu dwóch dni. Po prawej reputacja nadawcy. Odsetek oznaczeń jako spam musi być poniżej 0,3%, a Google zaleca poniżej 0,1%. Najlepiej wysyłać tylko do osób, które czytają wiadomości, i regularnie usuwać z bazy nieaktywnych.
+
+**Pojęcia:** SPF (Sender Policy Framework) to lista serwerów, które mogą wysyłać pocztę w imieniu domeny. DKIM (DomainKeys Identified Mail) to cyfrowy podpis wiadomości. DMARC (Domain-based Message Authentication, Reporting and Conformance) mówi skrzynkom, co zrobić z wiadomością, która nie przeszła sprawdzenia. Domena to adres firmy w internecie, np. firma.pl. Nagłówek wiadomości to ukryta część e-maila z informacjami technicznymi. Twarde odbicie, po angielsku hard bounce, to wiadomość odrzucona, bo adres nie istnieje.
+
+**Dlaczego to marketing, a nie informatyka:** ustawienie SPF, DKIM i DMARC robi zwykle informatyk albo platforma MA prowadzi przez to krok po kroku, ale decyzja o czyszczeniu bazy i częstotliwości wysyłek należy do marketera.
+
+Wymagania dotyczą nadawców wysyłających ponad 5000 wiadomości dziennie do skrzynek Gmail, ale dobre praktyki opłacają się każdemu.
+
+**Źródła:** wytyczne Google i Yahoo dla nadawców masowych (2024), przewodniki dostawców poczty (bird.com, dmarcian.com).
+
+</Notes>
+
+---
+
+<Head kicker="Metryki">Jak mierzyć automatyzację</Head>
+
+| Metryka | Co mówi | Uwaga |
+| --- | --- | --- |
+| Otwarcia (open rate) | Ile osób otworzyło e-mail | Zawyżone: Apple Mail otwiera wiadomości sam |
+| Kliknięcia (CTR) | Ile osób kliknęło w link | Lepsza miara zainteresowania |
+| Konwersja | Ile osób zrobiło to, o co chodziło | Najważniejsza, mierzona np. w GA4 |
+| Przychód na odbiorcę | Ile zarabia jedna wysłana wiadomość | Pozwala porównać scenariusze |
+| Wypisania i skargi | Ile osób ma dość | Sygnał ostrzegawczy |
+
+<Notes>
+
+**O czym mówisz:** Pięć liczb do oceny automatyzacji. Najważniejsza zmiana ostatnich lat: wskaźnik otwarć przestał być wiarygodny.
+
+**Co widać, wiersz po wierszu:** Otwarcia: odsetek osób, które otworzyły wiadomość. Od 2021 roku Apple Mail w ramach ochrony prywatności pobiera wiadomości automatycznie, więc liczy się to jako otwarcie, nawet gdy człowiek nie zajrzał. Kliknięcia: odsetek osób, które kliknęły w link, czyli lepszy sygnał zainteresowania. Konwersja: odsetek osób, które zrobiły to, o co chodziło, np. kupiły. Mierzy się ją w platformie MA albo w Google Analytics, dzięki linkom z oznaczeniami UTM. Przychód na odbiorcę: wartość zamówień podzielona przez liczbę odbiorców, pozwala porównać, który scenariusz zarabia więcej. Wypisania i skargi: ile osób zrezygnowało albo oznaczyło wiadomość jako spam.
+
+**Pojęcia:** Open rate to wskaźnik otwarć. CTR (Click-Through Rate) to wskaźnik kliknięć. Konwersja to wykonanie pożądanego działania. MPP (Mail Privacy Protection) to funkcja ochrony prywatności w Apple Mail, która zawyża otwarcia. UTM to oznaczenia dopisywane do linków, dzięki którym narzędzia analityczne wiedzą, z jakiej kampanii przyszedł użytkownik. Test A/B to wysłanie dwóch wersji wiadomości do dwóch grup i porównanie wyników.
+
+**Najważniejsza zasada:** automatyzację ocenia się po konwersji i przychodzie, a nie po otwarciach. To samo mówiła tabela pięciu scenariuszy.
+
+**Związek z innymi zajęciami:** na zajęciach z Google Analytics były linki z UTM i kluczowe zdarzenia. To ten sam mechanizm.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki">Pięć błędów w automatyzacji</Head>
+
+<Agenda>
+  <AgendaItem title="Za dużo naraz" note="Klient jest w trzech seriach i dostaje pięć e-maili dziennie" />
+  <AgendaItem title="Brak warunku wyjścia" note="„Kup teraz” do kogoś, kto kupił wczoraj" />
+  <AgendaItem title="Brudne dane" note="„Cześć, Test!”, duplikaty, nieaktualne adresy" />
+  <AgendaItem title="Cicha awaria" note="Scenariusz przestał działać miesiąc temu i nikt nie zauważył" />
+  <AgendaItem title="Ustaw i zapomnij" note="Kod rabatowy z 2023 roku wciąż w serii powitalnej" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć błędów, które zdarzają się w prawdziwych firmach. Każdy kosztuje zaufanie klientów.
+
+**Co widać, punkt po punkcie:** Za dużo naraz: ta sama osoba trafia do serii powitalnej, porzuconego koszyka i newslettera jednocześnie i dostaje kilka wiadomości dziennie. Rozwiązanie: limit częstotliwości i priorytety między scenariuszami. Brak warunku wyjścia: seria nie sprawdza, czy klient już kupił, więc dostaje zachęty do zakupu, który już zrobił. Brudne dane: testowe kontakty, duplikaty i nieaktualne adresy psują personalizację i dostarczalność. Cicha awaria: scenariusz przestał działać, np. bo wygasło połączenie z aplikacją, a nikt nie dostał powiadomienia. Ustaw i zapomnij: automatyzacja działa latami bez przeglądu, z nieaktualnymi cenami, kodami i linkami.
+
+**Pojęcia:** Limit częstotliwości, po angielsku frequency cap, to maksymalna liczba wiadomości do jednej osoby w danym czasie. Warunek wyjścia to reguła kończąca serię. Duplikat to ten sam kontakt zapisany kilka razy. Powiadomienie o błędzie to e-mail albo wiadomość, którą narzędzie wysyła, gdy scenariusz się nie wykona. Make i Zapier mają taką opcję, ale trzeba ją ustawić.
+
+**Dobra praktyka do powiedzenia:** raz na kwartał przegląd wszystkich automatyzacji. Kto ją wymyślił, czy działa, czy treść jest aktualna, ile przynosi.
+
+**Czas:** około 85. minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Na co dzień">Kiedy automatyzować</Head>
+
+<Tools>
+  <Tool name="Powtarzalność" by="To samo co tydzień" tag="tak">
+    Raporty, posty, przypomnienia, przepisywanie leadów z formularza.
+  </Tool>
+  <Tool name="Wiele narzędzi" by="Dane w kilku miejscach" tag="tak">
+    Formularz, arkusz, CRM i komunikator, które trzeba spiąć.
+  </Tool>
+  <Tool name="Szybkość" by="Liczy się czas reakcji" tag="tak">
+    Odpowiedź na zgłoszenie, wzmianka o marce, kampania na Black Friday.
+  </Tool>
+  <Tool name="Jednorazowo" by="Zdarza się raz w roku" tag="raczej nie">
+    Szybciej zrobić ręcznie niż projektować i testować automat.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Proste kryteria, kiedy automatyzacja się opłaca, a kiedy nie. Rozwinięcie slajdu „Na co dzień” z oryginalnej prezentacji.
+
+**Co widać, karta po karcie:** Powtarzalność: zadania wykonywane co tydzień albo przy każdym kliencie, np. raporty, posty, przypomnienia o płatnościach, przepisywanie leadów. Wiele narzędzi: gdy dane leżą w kilku programach i ktoś je ręcznie przenosi. Szybkość: gdy liczy się czas reakcji, np. odpowiedź na zgłoszenie, reakcja na wzmiankę o marce, kampania sezonowa przygotowana z wyprzedzeniem. Jednorazowo: zadanie, które zdarza się raz w roku, zwykle szybciej zrobić ręcznie.
+
+**Prosta reguła do zapamiętania:** jeśli zadanie zajmuje 10 minut i powtarza się codziennie, to ponad 40 godzin rocznie. Scenariusz w Make, który je zastąpi, buduje się w godzinę.
+
+**Pojęcia:** Wzmianka to wspomnienie marki w internecie, np. w komentarzu albo artykule. Monitoring wzmianek to narzędzia, które je wyszukują, np. Brand24.
+
+</Notes>
+
+---
+
+<Head kicker="Na koniec">Pytania kontrolne</Head>
+
+<Agenda>
+  <AgendaItem title="Z jakich trzech części składa się każda automatyzacja?" />
+  <AgendaItem title="Czym różni się segment statyczny od dynamicznego?" />
+  <AgendaItem title="Do czego służy lead scoring?" />
+  <AgendaItem title="Czym różni się platforma MA od iPaaS, np. Make?" />
+  <AgendaItem title="Czego wymaga prawo przed wysłaniem e-maila z ofertą?" />
+  <AgendaItem title="Dlaczego wskaźnik otwarć jest dziś mało wiarygodny?" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć pytań kontrolnych, odpowiedzi z sali. Nadają się też na pytania zaliczeniowe.
+
+**Odpowiedzi:** Pierwsze: z wyzwalacza, warunku i akcji. Drugie: segment statyczny to lista ustalona raz, a dynamiczny to reguła, do której klienci sami wchodzą i z której wychodzą. Trzecie: do oceniania leadów punktami za działania i cechy, żeby przekazać handlowcom tylko tych gotowych do rozmowy. Czwarte: platforma MA ma bazę kontaktów, e-maile i scenariusze w jednym miejscu, a iPaaS łączy różne aplikacje i przenosi między nimi dane. Piąte: uprzedniej zgody odbiorcy na informację handlową w tym kanale, niezaznaczonej domyślnie i łatwej do wycofania. Szóste: bo Apple Mail i niektóre programy pocztowe otwierają wiadomości automatycznie, więc otwarcie nie znaczy, że człowiek przeczytał.
+
+</Notes>
+
+---
+
+<Head kicker="Gdzie szukać wiedzy">Na własną rękę</Head>
+
+<Agenda>
+  <AgendaItem title="Dokumentacja i szablony" note="make.com/help i make.com/templates, zapier.com/blog" />
+  <AgendaItem title="Akademie platform" note="HubSpot Academy, kursy GetResponse i Klaviyo, często z certyfikatem" />
+  <AgendaItem title="Społeczności" note="Grupy „Make Polska” i dawne „Integromat Polska”, r/nocode" />
+  <AgendaItem title="Praktyka" note="Wybierz jeden proces z życia i zautomatyzuj go" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Gdzie uczyć się dalej. Lista z oryginalnej prezentacji, uzupełniona o akademie platform.
+
+**Co widać, punkt po punkcie:** Dokumentacja i szablony Make oraz blog Zapiera, który jest dobrym źródłem pomysłów na automatyzacje, nawet jeśli używa się innego narzędzia. Akademie platform: HubSpot Academy ma darmowe kursy z certyfikatem z inbound marketingu i e-mail marketingu, podobne kursy mają GetResponse i Klaviyo. Społeczności: polskie grupy o Make, również pod dawną nazwą Integromat, i forum r/nocode na Reddicie. Praktyka: najlepszy sposób nauki to zautomatyzowanie jednej rzeczy z własnego życia, np. przypomnienia o płatnościach albo zapisywania wydatków w arkuszu.
+
+**Pojęcia:** Inbound marketing to przyciąganie klientów treściami, zamiast szukania ich reklamą. Certyfikat to potwierdzenie ukończenia kursu, które można dodać do profilu na LinkedIn.
+
+**Uwaga:** nazwy grup w mediach społecznościowych się zmieniają. Sprawdź je przed zajęciami albo podaj studentom tylko hasło do wyszukania.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Automatyzacja to nie przyszłość, tylko teraźniejszość"
+  lead="Zacznijcie od jednego prostego scenariusza: zgoda, powitanie, warunek wyjścia, pomiar. Potem następny."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie, z ostatniego slajdu oryginalnej prezentacji. Automatyzacja nie jest zarezerwowana dla wielkich firm: darmowe plany narzędzi wystarczą, żeby zacząć.
+
+**Jak to podsumować:** najważniejsze to zacząć od jednego prostego scenariusza i zrobić go dobrze. Zebrać zgodę, wysłać powitanie, pamiętać o warunku wyjścia i mierzyć wynik po konwersji. Dopiero potem dokładać kolejne automatyzacje.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”, czyli zadania w parach na kartce.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Zaprojektuj automatyzację na kartce" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa, gdy zostanie czas. Zadanie bez komputerów, w parach, około 15 minut, i jedno dodatkowe pytanie.
+
+**Co jest w środku:** projekt automatyzacji dla wymyślonej firmy w formie zdań „gdy, jeśli, to” oraz quiz o zgodach.
+
+</Notes>
+
+---
+
+<Exercise title="Automatyzacja na kartce" time="12 min" result="Scenariusz z wyzwalaczem, warunkami, akcjami, warunkiem wyjścia i miarą sukcesu.">
+
+1. Wybierzcie firmę: kawiarnia z programem lojalnościowym, szkoła językowa albo sklep z karmą dla zwierząt.
+2. Wybierzcie jeden scenariusz z wykładu.
+3. Zapiszcie go jako 3–5 zdań „gdy... jeśli... to...”, z opóźnieniami.
+4. Dopiszcie warunek wyjścia i potrzebną zgodę.
+5. **Dla szybszych:** jaka jedna liczba powie, że scenariusz działa?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie w parach, bez komputerów. Studenci projektują automatyzację w formie zdań, czyli tak, jak robi się to przed budowaniem w jakimkolwiek narzędziu.
+
+**Co robią studenci:** Wybierają jedną z trzech firm. Wybierają scenariusz z części trzeciej, np. powitanie, porzucony koszyk albo reaktywację. Zapisują kolejne kroki jako zdania „gdy... jeśli... to...”, z odstępami czasu. Dopisują, kiedy seria się kończy i jakiej zgody potrzebują.
+
+Przykładowa odpowiedź dla sklepu z karmą, reaktywacja: Gdy klient nie kupił od 5 tygodni, jeśli kupował co najmniej 3 razy i ma zgodę na e-mail, to wyślij przypomnienie „kończy się karma?” z linkiem do ostatniego zamówienia. Gdy minie 7 dni, jeśli nadal nie kupił, to wyślij kod na darmową dostawę. Wyjście: zakup albo wypisanie. Miara: procent klientów, którzy wrócili w 30 dni.
+
+**Na co zwrócić uwagę przy omawianiu:** czy wyzwalacz jest zdarzeniem, a nie stanem. Czy jest warunek wyjścia. Czy odstęp czasu pasuje do branży, bo karma kończy się co kilka tygodni, a kurs językowy trwa semestr.
+
+**Omówienie:** dwie albo trzy pary czytają swoje zdania, sala wskazuje wyzwalacz, warunek i akcję.
+
+**Czas:** 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Dodatkowe pytanie">Czy wolno wysłać?</Head>
+
+<Quiz
+  question="Klient kupił w sklepie i zaznaczył tylko zgodę na regulamin. Które wiadomości sklep może mu wysłać?"
+  answers="Wszystkie, bo jest klientem|Potwierdzenie zamówienia i status przesyłki|Przypomnienie o porzuconym koszyku|Newsletter z promocjami raz w miesiącu"
+  correct="2"
+  why="Potwierdzenie i status przesyłki są potrzebne do realizacji umowy. Przypomnienie o koszyku i newsletter to informacje handlowe, które wymagają osobnej zgody."
+/>
+
+<Notes>
+
+**O czym mówisz:** Dodatkowe pytanie kontrolne o zgody. Poprawna odpowiedź to druga.
+
+**Wyjaśnienie:** potwierdzenie zamówienia i informacja o przesyłce to wiadomości transakcyjne. Są potrzebne do wykonania umowy, więc nie wymagają zgody marketingowej. Nie wolno jednak dokładać do nich reklamy innych produktów.
+
+**Dlaczego pozostałe są złe:** bycie klientem nie daje zgody na marketing. Akceptacja regulaminu to nie zgoda na informacje handlowe, a zgoda nie może być warunkiem zawarcia umowy. Przypomnienie o koszyku i newsletter z promocjami zachęcają do zakupu, więc są informacjami handlowymi.
+
+**Związek z wykładem:** to dlatego w scenariuszu porzuconego koszyka warunkiem jest zgoda na wiadomości marketingowe.
+
+</Notes>

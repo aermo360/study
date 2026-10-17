@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.19.0] - 2026-10-17
+
+### Added
+- Prezentacja „Marketing automation · Wykład” (`/s/marketing-automation`, folder „Marketing automation”): wykład na 90 minut rozbudowany z 15-slajdowej prezentacji. Zawiera definicję i obszary automatyzacji, ścieżkę klienta, regułę wyzwalacz-warunek-akcja, dane, segmenty, lead scoring i personalizację, pięć scenariuszy z miarami (powitanie, porzucony koszyk, po zakupie, reaktywacja, lead nurturing), platformy MA a iPaaS, Make z dwoma przykładami, porównanie Make, Zapier i n8n, AI, zgody według Prawa komunikacji elektronicznej, dostarczalność (SPF, DKIM, DMARC, wypisanie jednym kliknięciem), metryki i pułapki. „Zapas”: projekt automatyzacji na kartce i pytanie o zgody. 42 slajdy, notatki z etykietami na każdym.
+
 ## [0.18.0] - 2026-10-16
 
 ### Added
