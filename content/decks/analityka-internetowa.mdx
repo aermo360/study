@@ -1,0 +1,1586 @@
+---
+title: "Analityka internetowa i GA4 · Wykład"
+footer: "Analityka internetowa i Google Analytics 4"
+folder: Google Analytics
+order: 2
+description: "Wykład (ok. 100 min), wersja rozszerzona: analityka internetowa od pytania do decyzji, metryki i KPI, plan pomiaru, skąd biorą się dane i dlaczego są niepełne, jak działa GA4, zdarzenia i warstwa danych, zaangażowanie, kanały, UTM i atrybucja, analiza (porównania, lejki, kohorty, testy A/B, korelacja a przyczynowość), Search Console, Looker Studio, BigQuery i AI."
+---
+
+<TitleSlide
+  title="Analityka internetowa"
+  badge="Wykład"
+  subtitle="Od pytania biznesowego do decyzji, na przykładzie Google Analytics 4"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Wykład o analityce internetowej w ogóle, a Google Analytics 4 jest na nim głównym przykładem narzędzia. Celem nie jest nauczenie klikania w raporty, tylko myślenia jak analityk: od jakiego pytania zacząć, skąd biorą się liczby, dlaczego nigdy nie są pełne i jak z nich wyciągać wnioski.
+
+**Pojęcia:** Analityka internetowa, po angielsku web analytics, to zbieranie, mierzenie i interpretowanie danych o ruchu i zachowaniu użytkowników na stronach i w aplikacjach. Google Analytics 4, w skrócie GA4, to najpopularniejsze darmowe narzędzie do takiej analityki.
+
+**Czas:** około 100 minut. Start 5 · analityka internetowa 12 · skąd biorą się dane 15 · jak działa GA4 12 · zdarzenia i zaangażowanie 14 · ruch i atrybucja 12 · od liczb do wniosków 15 · ekosystem narzędzi 8 · zamknięcie 5. „Zapas”: plan pomiaru na kartce i dwa pytania.
+
+Czym różni się od prezentacji „Google Analytics 4 · Wykład i warsztat”: tamta ma 45 minut wykładu, pokaz interfejsu i zadania na koncie demo. Ta jest samym wykładem, bez komputerów, rozbudowanym o ogólne zagadnienia analityki: plan pomiaru, metryki i KPI, metody zbierania danych, jakość danych, analizę (lejki, kohorty, testy A/B) i ekosystem narzędzi. Slajdy o samym GA4 są wspólne dla obu wersji.
+
+**Stan wiedzy:** październik 2026. Poprawki względem starej prezentacji z 2024/2025 (kluczowe zdarzenia zamiast konwersji, dwa modele atrybucji, ciasteczka GA4, Consent Mode v2) są opisane przy odpowiednich slajdach.
+
+**Prezentacja jest ogólna:** nie ma przypisanego przedmiotu. Skórkę uczelni zmienia klawisz T.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan wykładu</Head>
+
+<Agenda>
+  <AgendaItem title="Analityka internetowa" note="Od pytania do decyzji, metryki, KPI, plan pomiaru" />
+  <AgendaItem title="Skąd biorą się dane" note="Metody pomiaru, ciasteczka, zgody, jakość danych" />
+  <AgendaItem title="Jak działa GA4" note="Historia, model danych, tag, Tag Manager" />
+  <AgendaItem title="Zdarzenia i zaangażowanie" note="Warstwa danych, e-commerce, kluczowe zdarzenia, sesje" />
+  <AgendaItem title="Ruch i atrybucja" note="Kanały, źródło i medium, UTM, kto dostaje zasługę" />
+  <AgendaItem title="Od liczb do wniosków" note="Porównania, lejki, kohorty, testy A/B, pułapki" />
+  <AgendaItem title="Ekosystem narzędzi" note="Search Console, Looker Studio, BigQuery, AI" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Siedem części. Dwie pierwsze są o analityce w ogóle, niezależnie od narzędzia. Trzy kolejne pokazują, jak to wszystko działa w GA4. Szósta uczy wyciągania wniosków, a siódma pokazuje, z jakimi narzędziami GA4 współpracuje.
+
+**Co znaczą punkty:** Analityka internetowa: po co mierzyć, jak pytanie biznesowe zamienia się w liczbę i jak zaplanować pomiar. Skąd biorą się dane: jakimi metodami zbiera się dane o użytkownikach i dlaczego zawsze czegoś brakuje. Jak działa GA4: historia, model danych, kod na stronie i Google Tag Manager. Zdarzenia i zaangażowanie: co GA4 rejestruje, jak sklep przekazuje dane o zakupach i jak liczy sesje. Ruch i atrybucja: skąd przychodzą użytkownicy i któremu kanałowi przypisać sprzedaż. Od liczb do wniosków: techniki analizy i typowe błędy w interpretacji. Ekosystem: narzędzia wokół GA4.
+
+**Pytanie na otwarcie, jeśli chcesz rozruszać salę:** ile procent odwiedzających stronę Waszej uczelni to Waszym zdaniem kandydaci, a ile obecni studenci? Jak można by to sprawdzić? Do tego pytania wrócisz przy planie pomiaru.
+
+</Notes>
+
+---
+
+<Section number="01" title="Analityka internetowa" note="Liczby są odpowiedzią. Najpierw trzeba zadać pytanie" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Analityka zaczyna się od pytania biznesowego, a nie od narzędzia. Bez pytania nawet najlepsze dane to tylko tabelki.
+
+**Co będzie w tej części:** definicja, cykl analityczny od pytania do decyzji, cztery rodzaje analityki, powody, żeby mierzyć, metryka i wymiar, KPI a metryki próżności i plan pomiaru.
+
+**Czas:** około 5. minuty. Ta część trwa 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Analityka internetowa">Czym jest analityka internetowa</Head>
+
+<Tools>
+  <Tool name="Ruch" by="Ilu i skąd" tag="kto przychodzi">
+    Użytkownicy, sesje, źródła ruchu: wyszukiwarka, reklamy, media społecznościowe, newsletter.
+  </Tool>
+  <Tool name="Zachowania" by="Co robią" tag="na stronie">
+    Oglądane strony, czas zaangażowania, kliknięcia, przewijanie, ścieżki przez stronę.
+  </Tool>
+  <Tool name="Kluczowe zdarzenia" by="Co osiągają" tag="dla biznesu">
+    Zakupy, wysłane formularze, zapisy do newslettera, telefony.
+  </Tool>
+  <Tool name="Kampanie" by="Co działa" tag="dla budżetu">
+    Które reklamy i kanały przyprowadzają ludzi, którzy kupują.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="Analityka internetowa">Zbieranie, mierzenie i interpretowanie danych o ruchu i zachowaniu użytkowników na stronie, po to żeby podejmować lepsze decyzje.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Analityka internetowa to zbieranie danych o tym, co ludzie robią na stronie, i wyciąganie z nich wniosków. Celem nie są ładne wykresy, tylko decyzje: co poprawić na stronie, na którą kampanię dać więcej pieniędzy, którą wyłączyć.
+
+**Co widać:** Cztery obszary pomiaru. Ruch: ilu jest użytkowników i skąd przychodzą. Zachowania: co oglądają, jak długo, gdzie klikają. Kluczowe zdarzenia: działania, które coś dają firmie, np. zakup albo wysłany formularz. Kampanie: które kanały marketingowe przyprowadzają ludzi, którzy potem kupują.
+
+**Pojęcia:** Decyzje oparte na danych, po angielsku data-driven decisions, to decyzje podejmowane na podstawie pomiarów, a nie przeczucia. Kluczowe zdarzenie to w GA4 działanie użytkownika ważne dla firmy. Dawniej nazywało się konwersją. Kanał to rodzaj drogi, którą przychodzi użytkownik, np. wyszukiwarka albo e-mail.
+
+**Przykład do opowiedzenia:** sklep internetowy widzi, które produkty ludzie oglądają najczęściej, skąd przychodzą klienci i na którym kroku koszyka rezygnują. Jeśli połowa osób porzuca koszyk na stronie z kosztami dostawy, wiadomo, co poprawić.
+
+</Notes>
+
+---
+
+<Head kicker="Analityka internetowa">Od pytania do decyzji</Head>
+
+<NodeFlow nodes="Pytanie:dlaczego spada sprzedaż?|Pomiar:co i jak trzeba zmierzyć|Analiza:porównania, segmenty, lejki|Wniosek:koszyk gubi klientów na telefonach|Decyzja i test:nowy koszyk, potem znów pomiar" />
+
+<Caption>Cykl się nie kończy: każda decyzja to nowe pytanie, czy zadziałała.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Analityka to cykl, a nie jednorazowy raport. Zaczyna się od pytania, kończy decyzją, a decyzję znowu się mierzy.
+
+**Co widać, krok po kroku:** Pytanie biznesowe, np. dlaczego spada sprzedaż. Pomiar: co trzeba zmierzyć, żeby odpowiedzieć, i czy już to mierzymy. Analiza: porównanie okresów, podział na grupy użytkowników, kroki zakupu. Wniosek, np. że sprzedaż spada, bo na telefonach ludzie rezygnują w koszyku. Decyzja i test: nowy koszyk dla telefonów, a potem pomiar, czy pomógł. Pod schematem zasada, że cykl się nie kończy.
+
+**Pojęcia:** Pytanie biznesowe to pytanie, którego odpowiedź zmienia decyzję w firmie. Hipoteza to przypuszczenie do sprawdzenia, np. „koszyk na telefonach jest za długi”. Wniosek to interpretacja danych, a nie same dane.
+
+**Przykład złego i dobrego pytania:** złe pytanie to „ile mamy użytkowników?”, bo odpowiedź niczego nie zmienia. Dobre to „który kanał przyprowadza użytkowników, którzy kupują?”, bo od odpowiedzi zależy budżet.
+
+**Pułapka:** firmy często zaczynają od drugiego kroku, czyli wdrażają GA4 i czekają, aż dane same coś powiedzą. Nie powiedzą.
+
+</Notes>
+
+---
+
+<Head kicker="Analityka internetowa">Cztery pytania, cztery rodzaje analityki</Head>
+
+| Rodzaj | Pytanie | Przykład |
+| --- | --- | --- |
+| Opisowa | Co się stało? | W październiku sprzedaż spadła o 12% |
+| Diagnostyczna | Dlaczego? | Spadek tylko na telefonach, od zmiany koszyka |
+| Predykcyjna | Co się stanie? | Ci klienci prawdopodobnie odejdą w 30 dni |
+| Preskryptywna | Co zrobić? | Wyślij im kod rabatowy, przesuń budżet na wyszukiwarkę |
+
+<Caption>Większość raportów w firmach kończy się na pierwszym wierszu. Wartość zaczyna się od drugiego.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Klasyczny podział analityki według pytania, na które odpowiada. Każdy kolejny poziom jest trudniejszy i cenniejszy.
+
+**Co widać, wiersz po wierszu:** Analityka opisowa odpowiada, co się stało, np. sprzedaż spadła o 12%. Diagnostyczna szuka przyczyny, np. spadek dotyczy tylko telefonów i zaczął się po zmianie koszyka. Predykcyjna przewiduje, co się stanie, np. którzy klienci prawdopodobnie odejdą. Preskryptywna podpowiada, co zrobić, np. komu wysłać kod rabatowy albo dokąd przesunąć budżet. Pod tabelą uwaga, że większość firmowych raportów zatrzymuje się na pierwszym poziomie.
+
+**Pojęcia:** Analityka opisowa, po angielsku descriptive. Diagnostyczna, po angielsku diagnostic. Predykcyjna, po angielsku predictive, korzysta zwykle z modeli statystycznych albo uczenia maszynowego. Preskryptywna, po angielsku prescriptive, to rekomendacje działań. Uczenie maszynowe to metody, w których program sam znajduje wzorce w danych.
+
+**Związek z GA4:** raporty standardowe to analityka opisowa. Eksploracje i porównania segmentów służą do diagnozy. Metryki predykcyjne GA4, np. prawdopodobieństwo zakupu, to analityka predykcyjna. Będą w ostatniej części.
+
+</Notes>
+
+---
+
+<Head kicker="Analityka internetowa">Sześć powodów, żeby mierzyć wszystko</Head>
+
+<Agenda>
+  <AgendaItem title="Zrozumienie użytkowników" note="Skąd przychodzą i jaką drogą idą przez stronę" />
+  <AgendaItem title="Więcej konwersji" note="Gdzie rezygnują, np. porzucony koszyk. Testy stron docelowych" />
+  <AgendaItem title="Lepsza strategia" note="Skuteczność kampanii i SEO, zwrot z inwestycji w każdy kanał" />
+  <AgendaItem title="Problemy techniczne" note="Wolne strony, błędy, kłopoty na konkretnych urządzeniach" />
+  <AgendaItem title="Segmenty i personalizacja" note="Różne treści i oferty dla różnych grup odbiorców" />
+  <AgendaItem title="Niższe koszty reklam" note="Pieniądze z kanałów, które nie działają, do tych, które działają" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć konkretnych korzyści z pomiaru. Zamiast czytać listę, zapytaj salę, która z nich jest najważniejsza dla sklepu internetowego, a która dla bloga.
+
+**Co widać, punkt po punkcie:** Zrozumienie użytkowników: skąd przychodzą i jakie strony oglądają po kolei. Więcej konwersji: dane pokazują, w którym momencie ludzie rezygnują, np. porzucają koszyk, a strony docelowe można testować w dwóch wersjach. Lepsza strategia: widać, które kampanie reklamowe i działania SEO przynoszą wyniki i jaki jest zwrot z inwestycji w każdy kanał. Problemy techniczne: wolno ładujące się strony, błędy, kłopoty tylko na jednej przeglądarce albo tylko na telefonach. Segmenty i personalizacja: podział użytkowników na grupy według zachowania i różne oferty dla każdej. Niższe koszty reklam: przesunięcie budżetu z kanałów, które nie działają, do tych, które działają.
+
+**Pojęcia:** Konwersja to wykonanie przez użytkownika pożądanego działania, np. zakupu. ROI (Return on Investment) to zwrot z inwestycji: ile zarobiliśmy na każdej wydanej złotówce. Strona docelowa, po angielsku landing page, to strona, na którą prowadzi reklama. SEO (Search Engine Optimization) to działania, dzięki którym strona jest wyżej w wynikach wyszukiwania. Segment to grupa użytkowników o wspólnej cesze, np. „kupili w ostatnim miesiącu”.
+
+**Pułapka do powiedzenia:** mierzyć wszystko nie znaczy patrzeć na wszystko. Dobra analityka zaczyna się od pytania biznesowego, a dopiero potem szuka danych.
+
+</Notes>
+
+---
+
+<Head kicker="Język analityki">Metryka i wymiar</Head>
+
+<TwoCol>
+<Col label="Metryka: ile?">
+
+- Liczba, którą się liczy albo sumuje
+- Użytkownicy, sesje, przychód
+- Współczynnik zaangażowania
+
+</Col>
+<Col label="Wymiar: według czego?" panel>
+
+- Cecha, według której dzieli się dane
+- Kanał, kraj, urządzenie, strona
+- Wiersze w tabeli raportu
+
+</Col>
+</TwoCol>
+
+<Caption>Każdy raport to metryki podzielone według wymiarów: „sesje (metryka) według kanału (wymiar)”.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Dwa słowa, bez których nie da się czytać żadnego narzędzia analitycznego. Raport zawsze odpowiada na pytanie „ile czegoś według czego”.
+
+**Co widać:** Po lewej metryka, czyli liczba: użytkownicy, sesje, przychód, współczynnik zaangażowania. Po prawej wymiar, czyli cecha, według której dzieli się dane: kanał, kraj, urządzenie, strona. W tabeli raportu wymiar to wiersze, a metryki to kolumny. Na dole przykład: sesje według kanału.
+
+**Pojęcia:** Metryka, po angielsku metric, to wartość liczbowa. Wymiar, po angielsku dimension, to atrybut opisowy. Wymiar drugorzędny to dodatkowy podział, np. kanał i urządzenie naraz. Kardynalność to liczba różnych wartości wymiaru: kraj ma ich około dwustu, a adres strony w dużym sklepie dziesiątki tysięcy.
+
+**Ćwiczenie na sali, 30 sekund:** czym jest „miasto”, a czym „czas zaangażowania”? Miasto to wymiar, czas to metryka.
+
+**Pułapka:** wymiar z bardzo dużą liczbą wartości GA4 częściowo skleja w wiersz „(other)”, czyli „inne”. To nie błąd wdrożenia, tylko limit narzędzia.
+
+</Notes>
+
+---
+
+<Head kicker="Język analityki">KPI a metryki próżności</Head>
+
+| Metryka próżności | Dlaczego zwodzi | Lepszy KPI |
+| --- | --- | --- |
+| Liczba odsłon | Rośnie też przy chaosie w nawigacji | Odsetek sesji z kluczowym zdarzeniem |
+| Liczba polubień | Nie mówi, kto kupił | Ruch i sprzedaż z social media |
+| Liczba użytkowników | Kupione kliknięcia też się liczą | Przychód na użytkownika |
+| Czas na stronie | Długo może znaczyć „nie mogę znaleźć” | Ukończone zadania, np. formularze |
+
+<Explain>
+  <Term word="KPI (Key Performance Indicator)">Kluczowy wskaźnik efektywności: liczba bezpośrednio związana z celem firmy, po której ocenia się działania.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Nie każda liczba, która rośnie, jest dobrą wiadomością. Metryki próżności dobrze wyglądają na prezentacji, ale nie mówią, czy firma zarabia.
+
+**Co widać, wiersz po wierszu:** Liczba odsłon rośnie także wtedy, gdy ludzie błądzą po stronie, bo nie mogą czegoś znaleźć. Lepszy wskaźnik to odsetek sesji, w których stało się coś ważnego. Polubienia nie mówią, czy ktoś kupił, lepiej mierzyć ruch i sprzedaż z mediów społecznościowych. Liczba użytkowników rośnie też od taniego, kupionego ruchu, lepszy jest przychód na użytkownika. Długi czas na stronie może znaczyć zainteresowanie, ale też zagubienie, lepiej liczyć ukończone zadania. Na dole definicja KPI.
+
+**Pojęcia:** Metryka próżności, po angielsku vanity metric, to liczba, która dobrze wygląda, ale nie pomaga w decyzjach. KPI to kluczowy wskaźnik efektywności. Przychód na użytkownika, po angielsku ARPU (Average Revenue Per User), to przychód podzielony przez liczbę użytkowników.
+
+**Zasada SMART przy celach:** cel ma być konkretny, mierzalny, osiągalny, istotny i określony w czasie, np. „zwiększyć liczbę zapisów na dni otwarte o 20% do marca”.
+
+**Pułapka:** ta sama metryka bywa próżna albo kluczowa zależnie od firmy. Dla portalu żyjącego z reklam odsłony to przychód, więc są KPI.
+
+</Notes>
+
+---
+
+<Head kicker="Plan pomiaru">Zanim cokolwiek wdrożysz</Head>
+
+<Agenda>
+  <AgendaItem title="Cel biznesowy" note="Więcej zapisów na studia" />
+  <AgendaItem title="Strategia" note="Kandydaci znajdują ofertę i zostawiają kontakt" />
+  <AgendaItem title="KPI" note="Liczba formularzy rekrutacyjnych, koszt jednego zgłoszenia" />
+  <AgendaItem title="Zdarzenia" note="Obejrzenie kierunku, pobranie broszury, wysłanie formularza" />
+  <AgendaItem title="Wymiary" note="Kierunek, kanał, urządzenie, miasto" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Plan pomiaru to dokument, który powstaje przed wdrożeniem analityki. Zapisuje się w nim, co firma chce osiągnąć i co trzeba mierzyć, żeby wiedzieć, czy się udaje. Przykład dla uczelni, bo studenci go znają.
+
+**Co widać, poziom po poziomie:** Cel biznesowy: więcej zapisów na studia. Strategia: jak go osiągnąć, czyli kandydaci mają łatwo znaleźć ofertę i zostawić kontakt. KPI: liczba wysłanych formularzy rekrutacyjnych i koszt pozyskania jednego zgłoszenia. Zdarzenia: konkretne działania do mierzenia, np. obejrzenie strony kierunku, pobranie broszury, wysłanie formularza. Wymiary: według czego będziemy dzielić dane, np. kierunek, kanał, urządzenie, miasto.
+
+**Pojęcia:** Plan pomiaru, po angielsku measurement plan, to dokument łączący cele firmy z tym, co technicznie się mierzy. Koszt pozyskania, po angielsku CPA (Cost Per Acquisition) albo CPL (Cost Per Lead), to wydatki na kampanię podzielone przez liczbę zgłoszeń. Specyfikacja wdrożenia to tabela dla programisty: nazwa zdarzenia, parametry, kiedy ma się wysłać.
+
+**Powrót do pytania z początku:** jak sprawdzić, ilu odwiedzających to kandydaci? Trzeba zaplanować zdarzenia i wymiary, które ich odróżnią, np. odwiedziny stron rekrutacji i pobranie broszury.
+
+**Pułapka:** mierzenie wszystkiego, co się da, bez planu. Po roku firma ma setki zdarzeń, których nikt nie rozumie, a brakuje tego jednego, które było potrzebne.
+
+**Czas:** około 17. minuty.
+
+</Notes>
+
+---
+
+<Section number="02" title="Skąd biorą się dane" note="Każda metoda pomiaru coś widzi i czegoś nie widzi" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Zanim zaufa się liczbom, trzeba wiedzieć, jak powstały. Każda metoda zbierania danych ma ślepe plamy, a dane z internetu są zawsze niepełne.
+
+**Co będzie w tej części:** metody zbierania danych, ciasteczka własne i zewnętrzne, przyczyny braków w danych, zgody użytkowników i jakość danych.
+
+**Czas:** około 17. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Metody pomiaru">Jak zbiera się dane o użytkownikach</Head>
+
+| Metoda | Jak działa | Mocne strony | Słabe strony |
+| --- | --- | --- | --- |
+| Tag w przeglądarce | Kod JavaScript wysyła zdarzenia | Bogate dane o zachowaniu | Blokery, brak zgody |
+| Logi serwera | Serwer zapisuje każde żądanie | Widzi wszystkie wizyty | Mało o zachowaniu, dużo botów |
+| Tagowanie po stronie serwera | Przeglądarka wysyła do serwera firmy, ten dalej | Kontrola nad danymi | Koszt i wiedza techniczna |
+| SDK w aplikacji | Biblioteka w aplikacji mobilnej | Dokładne dane z aplikacji | Wymaga programisty |
+| Ankiety i badania | Pytamy ludzi wprost | Mówią „dlaczego” | Mało odpowiedzi, deklaracje |
+
+<Notes>
+
+**O czym mówisz:** Pięć sposobów zbierania danych. GA4 korzysta głównie z pierwszego i czwartego, ale analityk powinien znać wszystkie, bo każdy daje inny obraz.
+
+**Co widać, wiersz po wierszu:** Tag w przeglądarce: kod JavaScript na stronie wysyła informacje o każdym kliknięciu i wyświetleniu. Daje najwięcej danych o zachowaniu, ale nie działa, gdy użytkownik blokuje skrypty albo nie wyraził zgody. Logi serwera: serwer zapisuje każde żądanie o plik. Widzi wszystkie wizyty, także bez zgody na ciasteczka, ale mało wie o zachowaniu i zapisuje też roboty. Tagowanie po stronie serwera: przeglądarka wysyła dane do serwera firmy, a ten przekazuje je dalej, np. do GA4. Firma kontroluje, co wychodzi, ale to kosztuje. SDK w aplikacji: biblioteka wbudowana w aplikację mobilną, np. Firebase dla GA4. Ankiety i badania: pytamy ludzi wprost, dzięki czemu poznajemy powody, ale odpowiada niewielu, a deklaracje nie zawsze zgadzają się z zachowaniem.
+
+**Pojęcia:** Tag to fragment kodu śledzącego. Log serwera to plik, w którym serwer zapisuje każde żądanie: adres IP, czas, adres pliku, przeglądarkę. Tagowanie po stronie serwera, po angielsku server-side tagging, to np. kontener serwerowy Google Tag Manager. SDK (Software Development Kit) to zestaw narzędzi i bibliotek dla programistów. Firebase to platforma Google dla aplikacji mobilnych, połączona z GA4. Bot to program automatycznie odwiedzający strony.
+
+**Wniosek:** dwie metody dają różne liczby i obie mogą być „prawdziwe”. Logi serwera zwykle pokazują więcej wizyt niż GA4, bo liczą też roboty i osoby bez zgody.
+
+</Notes>
+
+---
+
+<Head kicker="Ciasteczka">Własne i zewnętrzne</Head>
+
+<TwoCol>
+<Col label="Ciasteczka własne (first-party)">
+
+- Zapisuje je odwiedzana strona
+- Działają tylko w jej domenie
+- Z nich korzysta GA4
+- Logowanie, koszyk, analityka
+
+</Col>
+<Col label="Ciasteczka zewnętrzne (third-party)" alt>
+
+- Zapisuje je inna firma, np. sieć reklamowa
+- Śledzą użytkownika między stronami
+- Safari i Firefox blokują je domyślnie
+- Chrome je zostawił, ale użytkownik może wyłączyć
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Dwa rodzaje ciasteczek, które często się myli. Ograniczenia dotyczą głównie ciasteczek zewnętrznych, czyli reklamowych, a nie analityki własnej strony.
+
+**Co widać:** Po lewej ciasteczka własne: zapisuje je strona, którą użytkownik odwiedza, i działają tylko w jej domenie. Służą do logowania, pamiętania koszyka i analityki. GA4 używa właśnie ich. Po prawej ciasteczka zewnętrzne: zapisuje je inna firma, której kod jest na stronie, np. sieć reklamowa. Pozwalają śledzić tę samą osobę na wielu stronach. Safari i Firefox blokują je domyślnie od kilku lat. Google przez lata zapowiadał wyłączenie ich w Chrome, ale w 2025 roku zrezygnował z tego planu i wygasił większość technologii Privacy Sandbox, które miały je zastąpić.
+
+**Pojęcia:** First-party to strona pierwsza, czyli ta odwiedzana. Third-party to strona trzecia, czyli ktoś inny. ITP (Intelligent Tracking Prevention) to mechanizm Safari ograniczający śledzenie, który skraca także życie niektórych ciasteczek własnych, nawet do 7 dni. ETP (Enhanced Tracking Protection) to podobny mechanizm w Firefoksie. Privacy Sandbox to projekt Google, który miał zastąpić ciasteczka zewnętrzne nowymi interfejsami przeglądarki.
+
+**Dlaczego to ważne dla analityka:** nawet ciasteczka własne nie gwarantują rozpoznania użytkownika. Ktoś, kto wraca w Safari po dwóch tygodniach, może zostać policzony jako nowy.
+
+**Źródła:** zapowiedzi Google z kwietnia i października 2025 o ciasteczkach w Chrome i wycofaniu Privacy Sandbox (omówienia: engadget.com, cookieyes.com, stape.io).
+
+</Notes>
+
+---
+
+<Head kicker="Ślepe plamy">Dlaczego dane są zawsze niepełne</Head>
+
+<Agenda>
+  <AgendaItem title="Brak zgody" note="Część osób klika „odrzuć” w banerze ciasteczek" />
+  <AgendaItem title="Blokery reklam" note="Wiele blokerów zatrzymuje też skrypty analityczne" />
+  <AgendaItem title="Ochrona prywatności w przeglądarkach" note="Safari i Firefox skracają życie ciasteczek" />
+  <AgendaItem title="Wiele urządzeń" note="Telefon i laptop to dwóch „użytkowników”" />
+  <AgendaItem title="Roboty" note="Część ruchu to programy, nie ludzie" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć powodów, dla których żadne narzędzie analityczne nie widzi wszystkich ludzi. To nie błąd GA4, tylko cecha analityki internetowej.
+
+**Co widać, punkt po punkcie:** Brak zgody: w Europie część osób odrzuca ciasteczka analityczne, a jaki to odsetek, zależy od strony i projektu banera. Blokery reklam: wiele z nich blokuje też kody analityczne. Ochrona prywatności w przeglądarkach: Safari i Firefox skracają życie ciasteczek, więc powracający użytkownik bywa liczony jako nowy. Wiele urządzeń: ta sama osoba na telefonie i laptopie to dwie przeglądarki, czyli dwóch użytkowników. Roboty: część ruchu to programy, które GA4 częściowo odfiltrowuje, ale nie wszystkie.
+
+**Pojęcia:** Bloker reklam, po angielsku adblock, to rozszerzenie przeglądarki usuwające reklamy i często skrypty śledzące. Ruch botów to wizyty programów, np. wyszukiwarek, narzędzi SEO, skryptów. Modelowanie to szacowanie brakujących danych przez uczenie maszynowe, które GA4 stosuje m.in. dla osób bez zgody.
+
+**Najważniejszy wniosek:** liczby w analityce mówią o trendach i proporcjach, a nie o dokładnej liczbie ludzi. Jeśli w tym miesiącu jest o 20% więcej sesji z wyszukiwarki niż w poprzednim, ten trend jest wiarygodny, nawet jeśli obie liczby są zaniżone.
+
+**Pułapka:** porównywanie liczby użytkowników z GA4 z liczbą klientów w systemie sklepu i wniosek, że „GA4 źle liczy”. To dwa różne pomiary i nigdy się nie zgodzą.
+
+</Notes>
+
+---
+
+<Head kicker="Zgody">Zgoda użytkownika: Consent Mode v2</Head>
+
+<TwoCol>
+<Col label="Tryb podstawowy">
+
+- Tag GA czeka na decyzję użytkownika
+- Brak zgody: do Google nie trafia nic
+- Prostszy, ale dziura w danych
+
+</Col>
+<Col label="Tryb zaawansowany" panel>
+
+- Tag ładuje się od razu, ze zgodą „odmowa”
+- Brak zgody: anonimowe sygnały bez ciasteczek
+- Google szacuje brakujące dane modelowaniem
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Consent Mode v2">Sposób, w jaki strona przekazuje tagom Google decyzję użytkownika z banera zgody. Od marca 2024 wymagany przez Google dla ruchu z Europejskiego Obszaru Gospodarczego.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** W Europie GA4 może zapisywać ciasteczka tylko za zgodą użytkownika. Część osób klika „odrzuć”. Consent Mode to mechanizm, który przekazuje tę decyzję do tagów Google.
+
+**Co widać:** Po lewej tryb podstawowy: tag GA nie uruchamia się, dopóki użytkownik nie wybierze. Przy odmowie do Google nie trafia żadna informacja. To prostsze, ale w danych jest dziura. Po prawej tryb zaawansowany: tag ładuje się od razu z ustawieniem „brak zgody”. Przy odmowie wysyła anonimowe sygnały bez ciasteczek, a Google szacuje brakujące dane modelowaniem.
+
+**Pojęcia:** Baner zgody, po angielsku cookie banner, to okienko z pytaniem o zgodę na ciasteczka. Obsługuje go CMP (Consent Management Platform), czyli platforma do zarządzania zgodami, np. Cookiebot. Consent Mode sam niczego nie pyta, tylko przekazuje decyzję. EOG, czyli Europejski Obszar Gospodarczy, to kraje Unii oraz Islandia, Liechtenstein i Norwegia. RODO i dyrektywa ePrivacy to przepisy, które wymagają zgody na takie ciasteczka.
+
+**Najważniejsza konsekwencja dla marketera:** liczby w GA4 nigdy nie są pełne. Część osób odmawia zgody, część blokuje skrypty. Raport pokazuje trend i proporcje, a nie dokładną liczbę ludzi.
+
+**Uwaga:** wymogi prawne to temat dla prawnika, a nie dla analityka. Na zajęciach wystarczy wiedzieć, że zgoda wpływa na dane.
+
+**Źródła:** dokumentacja Google o Consent Mode, przewodniki dostawców CMP (Cookiebot, iubenda), stan na 2026.
+
+</Notes>
+
+---
+
+<Head kicker="Jakość danych">Dane do wyczyszczenia</Head>
+
+<Tools>
+  <Tool name="Ruch wewnętrzny" by="Pracownicy firmy" tag="filtr IP">
+    Zespół codziennie odwiedza własną stronę. Wyklucza się go filtrem adresów IP.
+  </Tool>
+  <Tool name="Roboty i spam" by="Programy" tag="filtr">
+    Dziwne źródła, sesje 0 sekund z jednego miasta, nagłe skoki ruchu.
+  </Tool>
+  <Tool name="Własne domeny" by="Fałszywe odesłania" tag="wykluczenie">
+    Płatność w zewnętrznym serwisie wraca jako „ruch z odesłania”.
+  </Tool>
+  <Tool name="Środowisko testowe" by="Wersje robocze" tag="osobna usługa">
+    Testy programistów zliczane jako prawdziwe zakupy.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Cztery najczęstsze źródła zanieczyszczeń w danych. Każde z nich można ograniczyć w ustawieniach narzędzia, ale ktoś musi o tym pomyśleć.
+
+**Co widać, karta po karcie:** Ruch wewnętrzny: pracownicy firmy odwiedzają własną stronę codziennie i zawyżają liczby. W GA4 definiuje się adresy IP biura i włącza filtr danych. Roboty i spam: programy udające użytkowników. Objawy to dziwne źródła ruchu, sesje trwające zero sekund z jednego miasta i nagłe skoki. Własne domeny: gdy klient płaci w zewnętrznym serwisie płatności i wraca na stronę, GA4 może zapisać to jako nową sesję z odesłania z serwisu płatności. Takie domeny dodaje się do listy wykluczeń. Środowisko testowe: programiści testujący sklep zamawiają produkty i, jeśli testowa wersja wysyła dane do tej samej usługi, zakupy wyglądają na prawdziwe.
+
+**Pojęcia:** Ruch wewnętrzny, po angielsku internal traffic. Filtr danych to w GA4 reguła, która wyklucza albo oznacza określony ruch. Lista wykluczeń odesłań, po angielsku unwanted referrals, to domeny, z których powrót nie ma być nowym źródłem. Środowisko testowe, po angielsku staging, to kopia strony do testów.
+
+**Ważne:** w GA4 filtry działają tylko od chwili włączenia i nie zmieniają danych wstecz. Dlatego ustawia się je na samym początku.
+
+**Z oryginalnej prezentacji:** slajd o odesłaniach wspominał wykluczenia. Tu są w szerszym kontekście jakości danych.
+
+**Czas:** około 32. minuty.
+
+</Notes>
+
+---
+
+<Section number="03" title="Jak działa GA4" note="Od kodu na stronie do raportu" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część. Teraz ogólne zasady z dwóch pierwszych części zobaczymy w konkretnym narzędziu. GA4 to najczęściej używane narzędzie analityczne na świecie i dobrze pokazuje, jak działa współczesna analityka.
+
+**Co będzie w tej części:** historia, porównanie Universal Analytics i GA4, struktura konta, droga danych, ciasteczka GA4, User ID i Google Signals, Google Tag Manager i typowe błędy wdrożenia.
+
+**Czas:** około 32. minuty. Ta część trwa 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa GA4">Dwadzieścia lat Google Analytics</Head>
+
+<Timeline>
+  <TimelineItem year="2005" title="Urchin staje się GA" note="Google kupuje firmę Urchin, stąd skrót UTM" />
+  <TimelineItem year="2007" title="Nowy interfejs" note="Cele i śledzenie konwersji" />
+  <TimelineItem year="2012" title="Universal Analytics" note="Model oparty na sesjach i odsłonach, wymiary niestandardowe" />
+  <TimelineItem year="2016" title="Analytics 360" note="Płatna wersja dla dużych firm, połączenie z BigQuery" />
+  <TimelineItem year="2020" title="Google Analytics 4" note="Model oparty na zdarzeniach, strona i aplikacja razem" />
+  <TimelineItem year="2023" title="Koniec Universal Analytics" note="1 lipca 2023 przestaje zbierać dane" />
+</Timeline>
+
+<Notes>
+
+**O czym mówisz:** Historia w sześciu datach. Ważna jest jedna myśl: obecne GA4 to nie poprawiona stara wersja, tylko zupełnie nowe narzędzie z innym sposobem liczenia.
+
+**Co widać, data po dacie:** 2005: Google kupuje firmę Urchin Software i na bazie jej narzędzia uruchamia darmowe Google Analytics. Na początku trzeba było czekać na zaproszenie. 2007: nowy interfejs, cele i śledzenie konwersji. 2012: Universal Analytics, przez studentów i branżę nazywane GA3. Liczy przede wszystkim sesje i odsłony stron. 2016: Analytics 360, płatna wersja dla dużych firm z połączeniem z BigQuery. 2020: Google Analytics 4. Wszystko jest zdarzeniem, a w jednej usłudze można mierzyć stronę i aplikację. 2023: 1 lipca Universal Analytics przestaje zbierać dane. Wersja płatna 360 działała rok dłużej.
+
+**Pojęcia:** Urchin to dawna firma i jej narzędzie analityczne. Od niego pochodzi skrót UTM (Urchin Tracking Module), czyli oznaczenia kampanii w linkach, które będą w części piątej. BigQuery to hurtownia danych Google, czyli baza do analizy bardzo dużych zbiorów danych. Odsłona to jedno wyświetlenie strony.
+
+**Uzupełnienie względem starej wersji prezentacji:** dane historyczne z Universal Analytics Google usunął w 2024 roku i nie da się ich przenieść do GA4. Kto ich nie wyeksportował, stracił je.
+
+**Źródła:** blog i pomoc Google Analytics (ogłoszenie o wygaszeniu Universal Analytics), historia produktu.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa GA4">GA3 a GA4</Head>
+
+| | Universal Analytics (GA3) | Google Analytics 4 |
+| --- | --- | --- |
+| Model danych | Sesje i odsłony | Zdarzenia z parametrami |
+| Rozpoznawanie użytkownika | Głównie ciasteczko | Ciasteczko, User ID, Google Signals, modelowanie |
+| Śledzenie działań | Trzeba ustawić osobno | Część zdarzeń zbiera się automatycznie |
+| Najważniejsze działania | Cele (goals) | Kluczowe zdarzenia |
+| Atrybucja domyślna | Ostatnie kliknięcie | Oparta na danych |
+| Prywatność | Adres IP zapisywany, potem anonimizowany | Adres IP nie jest zapisywany |
+
+<Notes>
+
+**O czym mówisz:** Porównanie starej i nowej wersji. Studenci znajdą w internecie mnóstwo poradników do Universal Analytics. Ta tabela pomaga rozpoznać, że poradnik jest przestarzały.
+
+**Co widać, wiersz po wierszu:** Model danych: stara wersja liczyła sesje i odsłony, nowa liczy zdarzenia, które mają dodatkowe informacje, czyli parametry. Rozpoznawanie użytkownika: stara wersja polegała głównie na ciasteczku, nowa łączy ciasteczko, identyfikator zalogowanego użytkownika, dane Google Signals i modelowanie. Śledzenie działań: w starej każdą rzecz trzeba było ustawiać osobno, nowa sama zbiera przewijanie, kliknięcia w linki zewnętrzne czy pobrania plików. Najważniejsze działania: w starej nazywały się cele, w nowej kluczowe zdarzenia. Atrybucja domyślna: stara przypisywała sukces ostatniemu kliknięciu, nowa domyślnie używa modelu opartego na danych. Prywatność: GA4 nie zapisuje adresów IP użytkowników.
+
+**Pojęcia:** Parametr zdarzenia to dodatkowa informacja, np. wartość zamówienia przy zakupie. User ID to identyfikator zalogowanego użytkownika nadawany przez stronę. Google Signals to dane z kont Google użytkowników, którzy na to pozwolili. Modelowanie to szacowanie brakujących danych przez uczenie maszynowe. Atrybucja to przypisywanie zasług za konwersję kanałom marketingowym. Adres IP to numer urządzenia w sieci.
+
+**Pułapka:** poradniki z nazwami „Bounce Rate na 60%”, „cele” i „kategoria, akcja, etykieta” dotyczą starej wersji.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa GA4">Konto, usługa, strumień</Head>
+
+<NodeFlow nodes="Konto:firma albo organizacja|Usługa:jedna marka albo serwis, raporty|Strumień danych:strona albo aplikacja|Tag:kod z identyfikatorem G-" />
+
+<Explain>
+  <Term word="Usługa (property)">Pojemnik na dane, w którym powstają raporty. Może zbierać dane ze strony i z aplikacji naraz.</Term>
+  <Term word="Retencja danych">Jak długo GA4 przechowuje szczegółowe dane do eksploracji: w wersji darmowej 2 albo 14 miesięcy.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Struktura GA4 w czterech poziomach. Przydaje się, gdy firma ma kilka stron albo stronę i aplikację, i gdy ktoś pyta, „gdzie jest nasz GA”.
+
+**Co widać, poziom po poziomie:** Konto to najwyższy poziom, zwykle jedna firma. Usługa to jedna marka albo serwis, w niej powstają raporty i ustawienia. Strumień danych to jedno źródło: strona internetowa albo aplikacja na Androida lub iOS. Tag to kod na stronie z identyfikatorem pomiaru zaczynającym się od litery G. Pod schematem definicja usługi i retencji danych.
+
+**Pojęcia:** Konto, po angielsku account. Usługa, po angielsku property. Strumień danych, po angielsku data stream. Identyfikator pomiaru, po angielsku measurement ID, np. G-ABC1234567. Retencja danych to czas przechowywania szczegółowych danych o zdarzeniach. W darmowym GA4 domyślnie 2 miesiące, można zmienić na 14, i trzeba to zrobić od razu po założeniu usługi. Raporty standardowe nie są tym ograniczone, dotyczy to eksploracji.
+
+**Pułapka:** domyślne 2 miesiące retencji. Ktoś chce w listopadzie porównać w eksploracji wakacje z jesienią i okazuje się, że danych z lipca już nie ma.
+
+**Dostęp:** uprawnienia nadaje się na poziomie konta albo usługi. Agencja dostaje dostęp do usługi klienta, a nie hasło do jego konta Google.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa GA4">Droga danych: od kliknięcia do raportu</Head>
+
+<NodeFlow nodes="Użytkownik:otwiera stronę, klika, przewija|Tag GA4:kod w przeglądarce zbiera zdarzenia|Wysyłka:zdarzenia lecą do serwerów Google|Przetwarzanie:sesje, źródła, modelowanie|Raport:dane po kilku godzinach w panelu" />
+
+<Explain>
+  <Term word="Tag (kod śledzący)">Fragment JavaScriptu na stronie, który rejestruje działania użytkownika i wysyła je do Google. W GA4 nazywa się tagiem Google.</Term>
+  <Term word="Strumień danych">Źródło danych w usłudze GA4: strona albo aplikacja. Strona ma identyfikator pomiaru w postaci G-XXXXXXXXXX.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Pięć kroków, które dzieją się przy każdym kliknięciu na stronie z GA4. Tę samą drogę studenci mogą zobaczyć w zakładce Network narzędzi przeglądarki.
+
+**Co widać, bloczek po bloczku:** Użytkownik otwiera stronę, klika i przewija. Tag GA4, czyli kod JavaScript wklejony na stronę, zapisuje te działania jako zdarzenia. Zdarzenia są wysyłane do serwerów Google, zwykle w paczkach. Google je przetwarza: składa w sesje, przypisuje źródło ruchu, uzupełnia modelowaniem brakujące dane. Dane trafiają do raportów. Raport „Czas rzeczywisty” pokazuje je od razu, standardowe raporty zwykle po kilku godzinach, do doby.
+
+**Pojęcia:** Tag Google (gtag.js) to kod, który wkleja się na stronę bezpośrednio albo przez Google Tag Manager. Strumień danych to w GA4 jedno źródło danych: strona albo aplikacja. Identyfikator pomiaru to kod strumienia zaczynający się od litery G, np. G-ABC1234567. Usługa, po angielsku property, to w GA4 „pojemnik” na dane jednej firmy albo marki, w którym mogą być strumienie ze strony i z aplikacji.
+
+**Pułapka:** raporty standardowe nie pokazują danych z ostatnich godzin. Studenci, którzy właśnie wdrożyli GA4, myślą, że nie działa. Do sprawdzenia służy raport „Czas rzeczywisty” i podgląd DebugView.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa GA4">Ciasteczka GA4</Head>
+
+<TwoCol>
+<Col label="Ciasteczka GA4">
+
+- `_ga`: identyfikator przeglądarki (Client ID)
+- `_ga_` z numerem strumienia: stan sesji
+- Ważne domyślnie 2 lata
+- Safari skraca je nawet do 7 dni
+
+</Col>
+<Col label="Co to znaczy" alt>
+
+- GA rozpoznaje przeglądarkę, nie człowieka
+- Inny telefon, inna przeglądarka, tryb prywatny: nowy „użytkownik”
+- Wyczyszczone ciasteczka: też nowy
+- `_gid` i `_gat` należały do starej wersji
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Ciasteczko (cookie)">Mały plik tekstowy zapisywany przez stronę w przeglądarce. GA4 trzyma w nim losowy identyfikator, po którym rozpoznaje powracającą przeglądarkę.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** GA4 rozpoznaje powracających użytkowników dzięki ciasteczkom. Najważniejszy wniosek: to rozpoznawanie przeglądarki, a nie człowieka.
+
+**Co widać:** Po lewej dwa ciasteczka GA4. `_ga` przechowuje identyfikator przeglądarki, czyli Client ID: losowy numer nadany przy pierwszej wizycie. Drugie ciasteczko ma nazwę `_ga_` z dopisanym numerem strumienia i przechowuje stan sesji. Oba są domyślnie ważne dwa lata. Przeglądarki skracają ten czas: Chrome do około 400 dni, Safari nawet do 7 dni bez powrotu na stronę. Po prawej, co z tego wynika. Ta sama osoba na telefonie i na laptopie to dla GA dwóch użytkowników. Tak samo po wyczyszczeniu ciasteczek albo w trybie prywatnym.
+
+**Pojęcia:** Ciasteczko, po angielsku cookie, to mały plik zapisany w przeglądarce przez stronę. Client ID to identyfikator przeglądarki zapisany w ciasteczku. Ciasteczko własne, po angielsku first-party, to takie, które zapisuje odwiedzana strona, a nie inna firma.
+
+**Poprawka względem starej wersji prezentacji:** ciasteczka `_gid` i `_gat` należały do Universal Analytics. GA4 ich nie używa. Według pomocy Google GA4 korzysta tylko z `_ga` i `_ga_` z identyfikatorem.
+
+**Pokaz, jeśli jest czas:** dowolna strona z GA4, F12, zakładka Application (Chrome), Cookies. Widać `_ga`.
+
+**Źródło:** Google Analytics Help, „[GA4] Cookie usage on websites”.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa GA4">User ID i Google Signals</Head>
+
+<TwoCol>
+<Col label="User ID">
+
+- Identyfikator nadawany przez stronę po zalogowaniu
+- Ta sama osoba na telefonie i laptopie to jeden użytkownik
+- Wymaga wdrożenia przez programistę
+
+</Col>
+<Col label="Google Signals" panel>
+
+- Dane z kont Google osób, które na to pozwoliły
+- Wiek, płeć, zainteresowania, łączenie urządzeń
+- Przy małym ruchu GA ukrywa część danych
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Dwa sposoby, w jakie GA4 próbuje rozpoznać tę samą osobę na różnych urządzeniach, bo samo ciasteczko tego nie potrafi.
+
+**Co widać:** Po lewej User ID: strona, na której użytkownik się loguje, przekazuje do GA jego identyfikator, np. numer konta klienta. Wtedy wizyty z telefonu i z laptopa łączą się w jednego użytkownika. Wymaga to pracy programisty. Po prawej Google Signals: GA korzysta z danych kont Google osób, które pozwoliły na personalizację reklam. Daje to dane o wieku, płci i zainteresowaniach i pomaga łączyć urządzenia.
+
+**Pojęcia:** User ID to identyfikator zalogowanego użytkownika. W GA nie wolno wysyłać pod nim danych osobowych, takich jak e-mail, tylko numer. Google Signals to funkcja GA4 korzystająca z danych zalogowanych użytkowników Google. Progi danych, po angielsku thresholding, to ukrywanie części danych przez GA, gdy grupa jest tak mała, że dałoby się rozpoznać konkretne osoby.
+
+**Pułapka:** studenci dziwią się, że w raporcie demograficznym brakuje danych albo pojawia się ikona ostrzeżenia. To właśnie progi danych przy włączonym Google Signals.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa GA4">Google Tag Manager: kody śledzące w jednym miejscu</Head>
+
+<Tools>
+  <Tool name="Tag" by="Co uruchomić" tag="kod">
+    Kod GA4, piksel Meta, tag Google Ads, Hotjar. Wklejany raz, w jednym miejscu.
+  </Tool>
+  <Tool name="Reguła" by="Kiedy uruchomić" tag="wyzwalacz">
+    Na każdej stronie, po kliknięciu przycisku, po wysłaniu formularza.
+  </Tool>
+  <Tool name="Zmienna" by="Co przekazać" tag="dane">
+    Adres strony, tekst klikniętego linku, wartość zamówienia.
+  </Tool>
+</Tools>
+
+<Explain>
+  <Term word="Google Tag Manager (GTM)">Darmowe narzędzie Google do zarządzania kodami śledzącymi bez zmieniania kodu strony. Na stronę wkleja się raz kod kontenera GTM.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Na stronie firmy często działa kilka kodów śledzących: GA4, piksel Meta, tagi Google Ads, Hotjar. Wklejanie każdego z nich przez programistę jest powolne. Google Tag Manager pozwala marketerowi zarządzać nimi samemu, w przeglądarce.
+
+**Co widać:** Trzy klocki GTM. Tag: kod, który ma się uruchomić, np. tag GA4 albo piksel Meta. Reguła, w GTM nazywana wyzwalaczem: kiedy tag ma się uruchomić, np. na każdej stronie albo po kliknięciu przycisku „Kup”. Zmienna: dane, które tag ma przekazać, np. adres strony albo wartość zamówienia.
+
+**Pojęcia:** Kontener to w GTM zestaw tagów, reguł i zmiennych dla jednej strony. Na stronę wkleja się tylko kod kontenera, a resztę ustawia się w panelu GTM. Wyzwalacz, po angielsku trigger, to reguła uruchamiania tagu. Piksel to kod systemu reklamowego, np. Meta, który mierzy działania po kliknięciu reklamy.
+
+**Zalety z poprzedniej wersji prezentacji:** łatwiejsze wdrożenie bez edycji kodu, wszystkie kody w jednym miejscu, uruchamianie według reguł, wersje zmian i tryb podglądu przed publikacją, obsługa wielu narzędzi.
+
+**Uczciwie:** GTM nie jest obowiązkowy. Na małej stronie wystarczy wkleić tag Google bezpośrednio. GTM opłaca się, gdy kodów jest kilka albo gdy marketing chce działać bez programisty.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa GA4">Najczęstsze błędy wdrożenia</Head>
+
+<Agenda>
+  <AgendaItem title="Brak kodu" note="Kod GTM nie jest wklejony w head i body każdej podstrony" />
+  <AgendaItem title="Zły identyfikator" note="Identyfikator pomiaru w tagu nie pasuje do strumienia w GA4" />
+  <AgendaItem title="Tag się nie uruchamia" note="Zła reguła. Sprawdzamy w trybie podglądu GTM" />
+  <AgendaItem title="Podwójne liczenie" note="GA wklejone w kod strony i jednocześnie w GTM" />
+  <AgendaItem title="Brak zgody" note="Baner zgody źle połączony z Consent Mode: dane znikają" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć błędów, przez które dane w GA4 są puste albo podwojone. Każdy z nich zdarza się w prawdziwych firmach.
+
+**Co widać, punkt po punkcie:** Brak kodu: kod GTM trzeba wkleić w część head i zaraz po otwarciu body na każdej podstronie. Jeśli brakuje go na stronie z podziękowaniem, nie policzą się zakupy. Zły identyfikator: w tagu GA4 jest identyfikator pomiaru z innej usługi, np. testowej. Tag się nie uruchamia: reguła jest ustawiona źle, np. na kliknięcie w element, którego nie ma. Sprawdza się to w trybie podglądu GTM. Podwójne liczenie: GA4 jest wklejone bezpośrednio w kod strony i dodatkowo przez GTM, więc każde zdarzenie liczy się dwa razy. Brak zgody: baner zgody jest źle połączony z Consent Mode i GA nie dostaje danych nawet od osób, które się zgodziły.
+
+**Pojęcia:** Tryb podglądu, po angielsku Preview, to tryb GTM, w którym otwiera się stronę i widzi, które tagi się uruchomiły i dlaczego. Tag Assistant to narzędzie Google, które pokazuje ten podgląd. DebugView to raport w GA4, który pokazuje zdarzenia z urządzenia w trybie debugowania.
+
+**Objaw, po którym rozpoznać podwójne liczenie:** współczynnik zaangażowania bliski 100% i dokładnie dwa razy więcej odsłon niż zwykle.
+
+</Notes>
+
+---
+
+<Section number="04" title="Zdarzenia i zaangażowanie" note="W GA4 wszystko jest zdarzeniem" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część i serce GA4. Każde działanie użytkownika, od wyświetlenia strony po zakup, to zdarzenie. Kto rozumie zdarzenia, rozumie całe narzędzie.
+
+**Co będzie w tej części:** budowa zdarzenia, cztery rodzaje zdarzeń, warstwa danych, lejek e-commerce, kluczowe zdarzenia, sesje i zaangażowanie oraz pytanie kontrolne.
+
+**Czas:** około 44. minuty. Ta część trwa 14 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Zdarzenia">Zdarzenie: nazwa i parametry</Head>
+
+<Anatomy
+  lang="Jedno zdarzenie zakupu"
+  parts="purchase:nazwa zdarzenia|value = 389.90:wartość zamówienia|currency = PLN:waluta|transaction_id = T-1001:numer zamówienia"
+/>
+
+<Explain>
+  <Term word="Zdarzenie (event)">Jedno działanie użytkownika albo systemu zarejestrowane przez GA4, np. wyświetlenie strony, kliknięcie, zakup.</Term>
+  <Term word="Parametr">Dodatkowa informacja przy zdarzeniu. GA4 dodaje część parametrów sam, np. adres i tytuł strony.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Każde zdarzenie w GA4 ma nazwę i dowolną liczbę parametrów. Nazwa mówi, co się stało, parametry dodają szczegóły.
+
+**Co widać:** Jedno zdarzenie zakupu rozłożone na części. purchase to nazwa zdarzenia: „zakup”. value = 389.90 to parametr z wartością zamówienia. currency = PLN to parametr z walutą. transaction_id = T-1001 to parametr z numerem zamówienia, dzięki któremu GA nie policzy tego samego zakupu dwa razy.
+
+**Pojęcia:** Zdarzenie, po angielsku event, to zarejestrowane działanie. Parametr to informacja dołączona do zdarzenia. PLN to kod waluty polski złoty. transaction_id to identyfikator transakcji.
+
+**Porównanie ze starą wersją:** w Universal Analytics zdarzenie miało sztywną strukturę: kategoria, akcja, etykieta. W GA4 jest nazwa i dowolne parametry, co daje więcej swobody.
+
+**Związek z kodem:** na stronie takie zdarzenie wysyła kod JavaScript, zwykle przez warstwę danych (dataLayer) i GTM. Programista wpisuje w kod sklepu wartość i numer zamówienia, a marketing ustala w GTM, dokąd je wysłać.
+
+</Notes>
+
+---
+
+<Head kicker="Zdarzenia">Cztery rodzaje zdarzeń</Head>
+
+| Rodzaj | Kto je ustawia | Przykłady |
+| --- | --- | --- |
+| Automatyczne | Nikt, zawsze działają | `page_view`, `session_start`, `first_visit`, `user_engagement` |
+| Pomiar zaawansowany | Włącza się przełącznikiem | `scroll` (90% strony), `click` (link na zewnątrz), `file_download`, `form_submit` |
+| Rekomendowane | Programista, według listy Google | `add_to_cart`, `begin_checkout`, `purchase`, `generate_lead`, `sign_up` |
+| Niestandardowe | Ktokolwiek, dowolna nazwa | `video_play`, `pobranie_cennika` |
+
+<Caption>Pomiar zaawansowany włącza się w ustawieniach strumienia danych. Zdarzenia rekomendowane mają ustalone nazwy, dzięki którym działają raporty e-commerce.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Zdarzenia dzielą się na cztery rodzaje według tego, kto i jak je ustawia.
+
+**Co widać, wiersz po wierszu:** Automatyczne: GA4 zbiera je zawsze, bez żadnej konfiguracji. page_view to wyświetlenie strony, session_start to początek sesji, first_visit to pierwsza wizyta, user_engagement to aktywność użytkownika na stronie. Pomiar zaawansowany, po angielsku Enhanced Measurement: zdarzenia, które GA4 zbiera po włączeniu jednego przełącznika w ustawieniach strumienia. scroll to przewinięcie 90% strony, click to kliknięcie w link prowadzący na inną stronę, file_download to pobranie pliku, form_submit to wysłanie formularza. Rekomendowane: zdarzenia o nazwach ustalonych przez Google, wdrażane przez programistę. add_to_cart to dodanie do koszyka, begin_checkout to rozpoczęcie zamówienia, purchase to zakup, generate_lead to pozyskanie kontaktu, sign_up to rejestracja. Niestandardowe: dowolne zdarzenia z własną nazwą.
+
+**Pojęcia:** E-commerce to handel internetowy. Lead to kontakt do potencjalnego klienta, np. z formularza.
+
+**Dlaczego warto trzymać się nazw rekomendowanych:** raporty e-commerce i integracja z Google Ads działają tylko wtedy, gdy zdarzenie zakupu nazywa się dokładnie purchase. Zdarzenie nazwane „zakup” GA4 policzy, ale raport sprzedaży zostanie pusty.
+
+**Pułapka:** zdarzenie form_submit z pomiaru zaawansowanego bywa zawodne, bo liczy też próby wysłania z błędem. Ważne formularze lepiej mierzyć własnym zdarzeniem po stronie z podziękowaniem.
+
+</Notes>
+
+---
+
+<Head kicker="Zdarzenia">Warstwa danych: jak sklep mówi, co się stało</Head>
+
+```js title="Strona z podziękowaniem po zakupie"
+dataLayer.push({
+  event: "purchase",
+  ecommerce: {
+    transaction_id: "T-1001",
+    value: 389.90,
+    currency: "PLN",
+    items: [{ item_name: "Bluza z kapturem", price: 389.90, quantity: 1 }]
+  }
+});
+```
+
+<Explain>
+  <Term word="Warstwa danych (dataLayer)">Tablica w JavaScripcie, do której strona wkłada informacje o zdarzeniach. Google Tag Manager je odczytuje i wysyła do GA4.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Skąd GA4 wie, ile kosztował zakup? Sama przeglądarka tego nie wie. Wartość zamówienia zna system sklepu, a programista przekazuje ją przez warstwę danych.
+
+**Co widać, linijka po linijce:** dataLayer.push to dopisanie nowej informacji do warstwy danych. event: "purchase" to nazwa zdarzenia, czyli zakup. W części ecommerce: transaction_id to numer zamówienia, value to wartość, currency to waluta. Lista items zawiera kupione produkty: nazwę, cenę i liczbę sztuk. Taki kod uruchamia się na stronie z podziękowaniem po zakupie. Pod spodem definicja warstwy danych.
+
+**Pojęcia:** Warstwa danych, po angielsku data layer, to miejsce w kodzie strony, w którym system sklepu zostawia informacje dla narzędzi analitycznych. Tablica to w programowaniu lista elementów. Parametr items to standardowa lista produktów w zdarzeniach e-commerce GA4. Specyfikacja wdrożenia to dokument, w którym analityk opisuje programiście, jakie dane i kiedy mają trafić do warstwy danych.
+
+**Podział pracy:** programista wkłada dane do warstwy danych, a marketer w Google Tag Manager decyduje, które narzędzia mają je dostać: GA4, Google Ads, piksel Meta. Dzięki temu jedna informacja o zakupie trafia do wielu narzędzi.
+
+**Pułapka:** zdarzenie zakupu wysyłane przy każdym odświeżeniu strony z podziękowaniem. Klient odświeży stronę trzy razy i GA4 pokaże trzy zakupy, chyba że numer zamówienia się powtarza, bo wtedy GA4 może usunąć duplikaty.
+
+</Notes>
+
+---
+
+<Head kicker="Zdarzenia">Lejek sklepu w zdarzeniach</Head>
+
+<NodeFlow nodes="view_item_list:lista produktów|view_item:karta produktu|add_to_cart:dodanie do koszyka|begin_checkout:rozpoczęcie zamówienia|purchase:zakup" />
+
+<Caption>Te same nazwy w każdym sklepie z GA4. Dzięki temu działają raporty e-commerce i porównania między sklepami.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Pięć zdarzeń rekomendowanych przez Google, które opisują drogę klienta w sklepie. Z liczb przy każdym z nich powstaje lejek zakupowy.
+
+**Co widać, krok po kroku:** view_item_list to obejrzenie listy produktów, np. kategorii. view_item to obejrzenie karty produktu. add_to_cart to dodanie do koszyka. begin_checkout to rozpoczęcie zamówienia. purchase to zakup. Pod schematem uwaga, że nazwy są wspólne dla wszystkich sklepów.
+
+**Pojęcia:** Lejek, po angielsku funnel, to kolejne kroki do celu, przez które przechodzi coraz mniej osób. Karta produktu to strona jednego produktu. Checkout to proces składania zamówienia: dane, dostawa, płatność. Istnieją też zdarzenia pośrednie, np. add_shipping_info (wybór dostawy) i add_payment_info (wybór płatności).
+
+**Jak się to czyta:** jeśli 10 000 osób obejrzało produkty, 1 500 dodało coś do koszyka, a 300 kupiło, to od obejrzenia do koszyka przechodzi 15%, a od koszyka do zakupu 20%. Największy spadek pokazuje, gdzie szukać problemu. To przykładowe liczby.
+
+**Związek z poprzednim slajdem:** każde z tych zdarzeń wysyła się przez warstwę danych w taki sam sposób jak zakup.
+
+</Notes>
+
+---
+
+<Head kicker="Zdarzenia">Kluczowe zdarzenia, dawniej konwersje</Head>
+
+<TwoCol>
+<Col label="Co to jest">
+
+- Zdarzenie najważniejsze dla firmy
+- Zakup, formularz, telefon, rejestracja
+- Oznacza się je gwiazdką na liście zdarzeń
+- Od 2024 roku nazwa „kluczowe zdarzenie”
+
+</Col>
+<Col label="A co z konwersją?" panel>
+
+- „Konwersja” to dziś zdarzenie wysyłane do Google Ads
+- Stąd różne liczby w GA4 i w Google Ads
+- Nazwy metryk: „współczynnik kluczowych zdarzeń”
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Kluczowe zdarzenie (key event)">Zdarzenie oznaczone jako ważne dla biznesu. GA4 liczy je osobno i pokazuje w raportach jako cel.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Spośród dziesiątek zdarzeń kilka jest naprawdę ważnych dla firmy. Te oznacza się jako kluczowe. W starszych materiałach nazywają się konwersjami.
+
+**Co widać:** Po lewej, czym jest kluczowe zdarzenie: zdarzenie najważniejsze dla biznesu, np. zakup, wysłany formularz, kliknięcie w numer telefonu, rejestracja konta. Oznacza się je gwiazdką na liście zdarzeń w GA4. W marcu 2024 Google zmienił nazwę z „konwersja” na „kluczowe zdarzenie”. Po prawej, co z konwersją: słowo „konwersja” oznacza dziś kluczowe zdarzenie przekazywane do Google Ads, gdzie służy do optymalizacji reklam. Dlatego liczby w GA4 i w Google Ads mogą się różnić. Zmieniły się też nazwy metryk, np. współczynnik konwersji sesji to dziś współczynnik kluczowych zdarzeń sesji.
+
+Jak oznaczyć zdarzenie jako kluczowe, krok po kroku: Administracja, Wyświetlanie danych, Zdarzenia, a przy wybranym zdarzeniu gwiazdka albo przełącznik „Oznacz jako kluczowe zdarzenie”. Można też utworzyć kluczowe zdarzenie dla nazwy, która jeszcze się nie pojawiła. Nazwy w polskim interfejsie sprawdź przed zajęciami, bo Google je zmienia.
+
+**Pojęcia:** Cel, po angielsku goal, to nazwa z Universal Analytics. Współczynnik kluczowych zdarzeń to procent sesji albo użytkowników, w których wystąpiło kluczowe zdarzenie.
+
+Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purchase, wysłanie formularza to form_submit albo generate_lead, kliknięcie w numer telefonu to własne zdarzenie, np. click_to_call, rejestracja to sign_up.
+
+**Źródła:** pomoc Google Analytics (zmiana nazwy na key events, 2024), zestawienia branżowe.
+
+</Notes>
+
+---
+
+<Head kicker="Zdarzenia">Sesja, użytkownik, zaangażowanie</Head>
+
+| Pojęcie | Jak liczy GA4 |
+| --- | --- |
+| Sesja | Zaczyna się zdarzeniem `session_start`, kończy po 30 minutach bezczynności |
+| Sesja z zaangażowaniem | Trwa ponad 10 sekund **albo** ma kluczowe zdarzenie **albo** co najmniej 2 odsłony |
+| Współczynnik zaangażowania | Procent sesji z zaangażowaniem |
+| Współczynnik odrzuceń | Procent sesji bez zaangażowania, czyli 100% minus zaangażowanie |
+| Aktywni użytkownicy | Użytkownicy z sesją z zaangażowaniem. To oni są „Użytkownikami” w raportach |
+| Nowi użytkownicy | Przeglądarki, które odwiedziły stronę pierwszy raz (`first_visit`) |
+
+<Notes>
+
+**O czym mówisz:** Sześć liczb, które pojawiają się w każdym raporcie GA4. Najważniejsza zmiana względem starej wersji: współczynnik odrzuceń znaczy dziś coś innego.
+
+**Co widać, wiersz po wierszu:** Sesja: okres aktywności użytkownika na stronie. Zaczyna się zdarzeniem session_start, kończy po 30 minutach bez żadnej aktywności. W GA4 sesja nie urywa się o północy ani po zmianie źródła ruchu, jak w starej wersji. Sesja z zaangażowaniem: spełnia jeden z trzech warunków. Trwa ponad 10 sekund, zawiera kluczowe zdarzenie albo ma co najmniej dwie odsłony stron. Współczynnik zaangażowania: procent sesji z zaangażowaniem. Współczynnik odrzuceń: procent sesji bez zaangażowania, czyli dokładne przeciwieństwo poprzedniej liczby. Aktywni użytkownicy: użytkownicy, którzy mieli sesję z zaangażowaniem. W raportach GA4 kolumna „Użytkownicy” pokazuje właśnie aktywnych. Nowi użytkownicy: przeglądarki z pierwszą wizytą na stronie.
+
+**Pojęcia:** Bezczynność to brak zdarzeń. Odsłona to jedno wyświetlenie strony. Współczynnik odrzuceń, po angielsku bounce rate.
+
+**Poprawka względem starej wersji prezentacji:** przewinięcie ekranu nie jest warunkiem zaangażowania. Liczą się czas ponad 10 sekund, kluczowe zdarzenie albo dwie odsłony.
+
+**Pułapka:** w Universal Analytics odrzucenie oznaczało wizytę na jednej stronie. Ktoś, kto czytał artykuł 5 minut i wyszedł, był odrzuceniem. W GA4 to sesja z zaangażowaniem. Dlatego współczynniki odrzuceń ze starych i nowych raportów są nieporównywalne.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Czy to odrzucenie?</Head>
+
+<Quiz
+  question="Użytkownik wszedł z Google na artykuł, czytał go 2 minuty i zamknął kartę. Nic nie kliknął. Jak policzy to GA4?"
+  answers="Jako odrzucenie, bo była jedna strona|Jako sesję z zaangażowaniem, bo trwała ponad 10 sekund|Wcale, bo nie było kliknięcia|Jako kluczowe zdarzenie"
+  correct="2"
+  why="W GA4 sesja z zaangażowaniem to ponad 10 sekund, kluczowe zdarzenie albo dwie odsłony. Jeden warunek wystarczy."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie kontrolne. Niech sala zagłosuje, zanim klikniesz. Poprawna odpowiedź to druga: sesja z zaangażowaniem.
+
+**Wyjaśnienie:** sesja trwała ponad 10 sekund, więc spełnia pierwszy z trzech warunków. Nie liczy się, że była tylko jedna strona.
+
+**Dlaczego pozostałe są złe:** pierwsza odpowiedź to definicja odrzucenia ze starej wersji, Universal Analytics. GA4 policzy tę sesję, bo zdarzenia page_view i session_start wysłały się automatycznie, bez kliknięcia. Kluczowe zdarzenie trzeba wcześniej oznaczyć, a samo czytanie nim nie jest.
+
+**Czego się spodziewać:** część sali wybierze pierwszą odpowiedź, bo tak opisuje to wiele starszych poradników. Dobry moment, żeby powtórzyć, że stare definicje nie pasują do GA4.
+
+</Notes>
+
+---
+
+<Section number="05" title="Ruch i atrybucja" note="Skąd przychodzą użytkownicy i kto dostaje zasługę" />
+
+<Notes>
+
+**O czym mówisz:** Piąta część. Dla marketera to najważniejsze pytanie: który kanał przyprowadza ludzi, a który ludzi, którzy kupują. Odpowiadają na nie źródło, medium, kanały i atrybucja.
+
+**Co będzie w tej części:** źródło i medium, domyślne grupy kanałów, linki z UTM, ruch bezpośredni, modele atrybucji i pytanie kontrolne.
+
+**Czas:** około 58. minuty. Ta część trwa 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Skąd przychodzą">Źródło i medium</Head>
+
+| Źródło / medium | Co to znaczy |
+| --- | --- |
+| google / organic | Bezpłatny wynik wyszukiwania w Google |
+| google / cpc | Reklama w wyszukiwarce Google |
+| facebook.com / referral | Link z Facebooka bez oznaczeń kampanii |
+| newsletter / email | Link z newslettera z oznaczeniami UTM |
+| (direct) / (none) | Brak informacji, skąd przyszedł użytkownik |
+
+<Explain>
+  <Term word="Źródło (source)">Konkretne miejsce, z którego przyszedł użytkownik: google, facebook.com, newsletter.</Term>
+  <Term word="Medium">Rodzaj ruchu: organic (bezpłatny), cpc (płatne kliknięcie), referral (odesłanie z innej strony), email, social.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Każda sesja w GA4 ma dwie etykiety: źródło, czyli skąd, i medium, czyli jakim rodzajem ruchu. Zapisuje się je razem, oddzielone ukośnikiem.
+
+**Co widać, wiersz po wierszu:** google / organic to ktoś, kto kliknął bezpłatny wynik w Google. google / cpc to kliknięcie w reklamę w wyszukiwarce Google. facebook.com / referral to kliknięcie w link na Facebooku, który nie miał oznaczeń kampanii, więc GA widzi tylko stronę, z której przyszedł użytkownik. newsletter / email to link z newslettera, któremu marketer nadał oznaczenia UTM. (direct) / (none) to ruch bezpośredni, czyli brak jakiejkolwiek informacji o źródle.
+
+**Pojęcia:** Organic to ruch bezpłatny z wyszukiwarki. CPC (cost per click, koszt za kliknięcie) to oznaczenie płatnych reklam. Referral to odesłanie, czyli wejście z linku na innej stronie. Grupa kanałów domyślnych, po angielsku default channel group, to podział ruchu, który GA4 robi sam na podstawie źródła i medium: Organic Search, Paid Search, Organic Social, Paid Social, Email, Referral, Direct i kilka innych.
+
+**Pułapka:** Facebook i Instagram bez oznaczeń UTM często wpadają do referral zamiast do social, a reklamy z Meta bez UTM wyglądają jak ruch bezpłatny. Dlatego każdy link w kampanii powinien mieć UTM.
+
+</Notes>
+
+---
+
+<Head kicker="Skąd przychodzą">Domyślne grupy kanałów</Head>
+
+| Kanał | Kiedy GA4 go przypisuje |
+| --- | --- |
+| Organic Search | Bezpłatny wynik wyszukiwarki |
+| Paid Search | Reklama w wyszukiwarce, np. Google Ads |
+| Organic Social | Bezpłatny post w mediach społecznościowych |
+| Paid Social | Reklama w mediach społecznościowych, rozpoznana po UTM |
+| Email | Medium email w UTM |
+| Referral | Link z innej strony |
+| Direct | Brak informacji o źródle |
+| Unassigned | Nie pasuje do żadnej reguły, zwykle przez złe UTM |
+
+<Notes>
+
+**O czym mówisz:** GA4 sam przypisuje każdą sesję do jednego z kilkunastu kanałów na podstawie źródła i medium. To pierwszy widok w raporcie Pozyskiwanie ruchu.
+
+**Co widać, wiersz po wierszu:** Organic Search to bezpłatne wyniki wyszukiwarek. Paid Search to reklamy w wyszukiwarce. Organic Social to bezpłatne posty i profile w mediach społecznościowych. Paid Social to reklamy w mediach społecznościowych, które GA4 rozpoznaje po oznaczeniach UTM, np. medium paid_social albo cpc. Email to linki z medium email. Referral to linki z innych stron. Direct to ruch bez informacji o źródle. Unassigned to sesje, które nie pasują do żadnej reguły.
+
+**Pojęcia:** Grupa kanałów domyślnych, po angielsku Default Channel Group, to wbudowany podział ruchu. Własna grupa kanałów to podział zdefiniowany przez firmę, np. osobny kanał „Influencerzy”. W tabeli są najważniejsze kanały, GA4 ma ich więcej, np. Display, Video, Affiliates, Organic Shopping.
+
+**Pułapka:** duży udział Unassigned to prawie zawsze błąd w nazewnictwie UTM, np. utm_medium=Facebook zamiast social albo paid_social. GA4 nie wie, do którego kanału to przypisać.
+
+**Źródło:** pomoc Google Analytics, „[GA4] Default channel group”.
+
+</Notes>
+
+---
+
+<Head kicker="Skąd przychodzą">Link z oznaczeniami UTM</Head>
+
+<Anatomy
+  lang="Link do kampanii"
+  parts="twojastrona.pl/?:adres strony|utm_source=facebook:źródło|&utm_medium=cpc:medium|&utm_campaign=wiosenna_promocja:nazwa kampanii"
+/>
+
+<Explain>
+  <Term word="UTM (Urchin Tracking Module)">Parametry dopisywane do linku, które mówią GA4, z jakiego źródła, medium i kampanii przyszedł użytkownik. Dodatkowe: utm_content (wersja reklamy) i utm_term (słowo kluczowe).</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** UTM to dopiski na końcu linku, które same nic nie zmieniają na stronie, ale mówią GA4 dokładnie, skąd przyszedł użytkownik. Bez nich kampania w newsletterze czy na Instagramie wpada do złego kanału.
+
+**Co widać:** Link rozłożony na części. Najpierw adres strony i znak zapytania, po którym zaczynają się parametry. utm_source=facebook to źródło. utm_medium=cpc to medium, tu płatne kliknięcie. utm_campaign=wiosenna_promocja to nazwa kampanii. Kolejne parametry łączy znak &.
+
+**Pojęcia:** Parametr w adresie to para nazwa=wartość po znaku zapytania. UTM to skrót od Urchin Tracking Module, od nazwy firmy Urchin, z której wyrosło Google Analytics. utm_content odróżnia wersje tej samej reklamy, np. baner niebieski i czerwony. utm_term to słowo kluczowe. Reklamy Google Ads nie potrzebują UTM, bo GA4 i Google Ads łączą się automatycznie (auto-tagging z parametrem gclid).
+
+**Zasady nazywania:** małe litery, bez spacji i polskich znaków, zawsze te same nazwy. GA4 traktuje „Facebook” i „facebook” jako dwa różne źródła.
+
+**Narzędzie:** Campaign URL Builder od Google (ga-dev-tools.google, sekcja Campaign URL Builder) składa taki link z pól formularza. Działa bez konta GA4.
+
+**Pułapka:** UTM w linkach wewnętrznych, np. na banerze na własnej stronie, nadpisuje prawdziwe źródło wizyty i psuje dane. UTM-y stosuje się tylko w linkach prowadzących z zewnątrz.
+
+</Notes>
+
+---
+
+<Head kicker="Skąd przychodzą">Ruch bezpośredni to worek na wszystko</Head>
+
+<Agenda>
+  <AgendaItem title="Wpisany adres" note="Ktoś zna stronę i wpisuje ją ręcznie" />
+  <AgendaItem title="Zakładki i dokumenty" note="Link z zakładki przeglądarki, z PDF albo z dokumentu Word" />
+  <AgendaItem title="Komunikatory i aplikacje" note="WhatsApp, Messenger, aplikacje pocztowe często nie przekazują źródła" />
+  <AgendaItem title="Brak UTM w kampanii" note="SMS, kod QR, newsletter bez oznaczeń" />
+  <AgendaItem title="Problemy z pomiarem" note="Przekierowania gubiące informację, błędy wdrożenia" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Ruch bezpośredni, w raportach (direct) / (none), to nie ludzie, którzy „znają markę”. To wszystkie wizyty, przy których GA nie dostał informacji o źródle.
+
+**Co widać, punkt po punkcie:** Wpisany adres: ktoś zna stronę i wpisuje ją w pasek. Zakładki i dokumenty: link zapisany w przeglądarce, w pliku PDF albo w dokumencie. Komunikatory i aplikacje: WhatsApp, Messenger czy aplikacje pocztowe często nie przekazują, skąd jest link. Brak UTM w kampanii: SMS, kod QR na plakacie, newsletter bez oznaczeń. Problemy z pomiarem: przekierowania, które gubią informację o źródle, albo błędy wdrożenia.
+
+**Pojęcia:** Referrer to informacja, którą przeglądarka przesyła stronie: z jakiego adresu przyszedł użytkownik. Gdy jej brak i nie ma UTM, GA4 zapisuje ruch bezpośredni.
+
+**Wniosek praktyczny:** duży udział ruchu bezpośredniego to sygnał, żeby sprawdzić oznaczenia kampanii. Kod QR na ulotce z UTM-ami zamieni część „direct” w policzalną kampanię offline.
+
+</Notes>
+
+---
+
+<Head kicker="Skąd przychodzą">Atrybucja: kto dostaje zasługę za zakup</Head>
+
+<NodeFlow nodes="Instagram:pierwszy kontakt z reklamą|Google:wyszukanie nazwy marki|Newsletter:przypomnienie o promocji|Zakup:kluczowe zdarzenie" />
+
+<TwoCol>
+<Col label="Modele w GA4">
+
+- **Oparty na danych** (domyślny): zasługę dzieli algorytm
+- **Ostatnie kliknięcie** (płatne i bezpłatne): 100% dla ostatniego kanału
+
+</Col>
+<Col label="Wycofane w 2023" alt>
+
+- Pierwsze kliknięcie, liniowy
+- Spadek w czasie, uwzględnienie pozycji
+- Spotkacie je w starych poradnikach
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Klient rzadko kupuje po pierwszym kontakcie. Zobaczył reklamę na Instagramie, potem wyszukał markę w Google, a kupił po kliknięciu w newsletter. Któremu kanałowi przypisać zakup? Na to odpowiada model atrybucji.
+
+**Co widać:** Na górze przykładowa ścieżka klienta: Instagram, wyszukiwarka Google, newsletter i zakup. Po lewej modele dostępne dziś w GA4. Oparty na danych, domyślny: algorytm Google porównuje ścieżki osób, które kupiły i nie kupiły, i dzieli zasługę między kanały według tego, jak każdy zwiększa szansę zakupu. Ostatnie kliknięcie: cała zasługa dla ostatniego kanału przed zakupem, tu newslettera. Ruch bezpośredni jest pomijany. Jest też wariant „ostatnie kliknięcie w płatne kanały Google”. Po prawej modele wycofane przez Google w listopadzie 2023: pierwsze kliknięcie, liniowy (po równo), spadek w czasie i uwzględnienie pozycji.
+
+**Pojęcia:** Atrybucja to przypisywanie zasługi za kluczowe zdarzenie kanałom marketingowym. Punkt styku, po angielsku touchpoint, to każdy kontakt klienta z marką. Ścieżka konwersji to kolejne punkty styku przed zakupem.
+
+**Poprawka względem starej wersji prezentacji:** modele First Click, Linear i Time Decay nie są już dostępne w GA4. Google Ads wycofał je do września 2026.
+
+**Wniosek dla marketera:** ten sam zakup może wyglądać na sukces Instagrama albo newslettera, zależnie od modelu. Przy ocenie kanałów warto patrzeć na ścieżki konwersji, a nie tylko na ostatnie kliknięcie. Raport: Reklamy, Atrybucja.
+
+**Ciekawostka do raportów:** raport „Pozyskiwanie użytkowników” pokazuje kanał pierwszej wizyty, a „Pozyskiwanie ruchu” kanał każdej sesji. Stąd różne liczby w obu raportach.
+
+**Źródła:** Search Engine Land (wycofanie modeli atrybucji w GA4 i Google Ads), pomoc Google Analytics.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Skąd przyszedł ten klient?</Head>
+
+<Quiz
+  question="Firma wysłała newsletter z linkiem bez oznaczeń UTM. Część osób otworzyła go w aplikacji pocztowej na telefonie. Gdzie najpewniej trafią te wizyty w GA4?"
+  answers="newsletter / email|(direct) / (none)|google / organic|facebook.com / referral"
+  correct="2"
+  why="Bez UTM GA4 nie wie, że to newsletter. Aplikacje pocztowe zwykle nie przekazują źródła, więc wizyta wpada do ruchu bezpośredniego."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie kontrolne. Poprawna odpowiedź to druga: ruch bezpośredni.
+
+**Wyjaśnienie:** nazwę newsletter / email GA4 dostaje tylko z parametrów UTM. Bez nich musi polegać na informacji z przeglądarki, a aplikacje pocztowe zwykle jej nie przekazują. Część wizyt z poczty w przeglądarce może trafić do referral, np. z adresu webmaila.
+
+**Dlaczego pozostałe są złe:** pierwsza odpowiedź wymagałaby UTM-ów. google / organic to wyszukiwarka, a facebook.com / referral to link z Facebooka.
+
+**Wniosek:** każdy link w kampanii dostaje UTM. To najtańsza poprawa jakości danych w marketingu.
+
+</Notes>
+
+---
+
+<Section number="06" title="Od liczb do wniosków" note="Liczba sama nic nie znaczy. Znaczy porównanie" />
+
+<Notes>
+
+**O czym mówisz:** Szósta część. Wiemy już, skąd biorą się dane i co oznaczają. Teraz, jak je czytać, żeby wyciągnąć wnioski, i jak nie dać się oszukać własnym danym.
+
+**Co będzie w tej części:** zasada porównania, lejki, kohorty i retencja, testy A/B, korelacja a przyczynowość, pułapki interpretacji, mapa raportów GA4 i pytanie kontrolne.
+
+**Czas:** około 70. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Analiza">Liczba bez porównania nic nie znaczy</Head>
+
+<Tools>
+  <Tool name="Z czasem" by="Teraz a wcześniej" tag="okres">
+    Ten miesiąc a poprzedni, a ten sam miesiąc rok temu, bo sezonowość.
+  </Tool>
+  <Tool name="Z segmentem" by="Grupa a grupa" tag="podział">
+    Telefony a komputery, nowi a powracający, kanał a kanał.
+  </Tool>
+  <Tool name="Z celem" by="Wynik a plan" tag="KPI">
+    Czy 300 zapisów to dużo? Zależy, czy plan zakładał 200, czy 500.
+  </Tool>
+  <Tool name="Z rynkiem" by="My a inni" tag="benchmark">
+    Raporty branżowe i porównania, ostrożnie, bo każdy mierzy inaczej.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Najważniejsza zasada analizy. Zdanie „mieliśmy 12 000 sesji” nie niesie żadnej informacji. Dopiero porównanie mówi, czy to dobrze, czy źle.
+
+**Co widać, karta po karcie:** Porównanie z czasem: ten miesiąc z poprzednim, ale też z tym samym miesiącem rok wcześniej, bo w wielu branżach jest sezonowość. Porównanie segmentów: telefony z komputerami, nowi użytkownicy z powracającymi, kanały między sobą. Porównanie z celem: wynik ocenia się względem planu. Porównanie z rynkiem: raporty branżowe, ale ostrożnie, bo każda firma mierzy inaczej.
+
+**Pojęcia:** Sezonowość to regularne wahania w roku, np. więcej ruchu w sklepie z zabawkami w grudniu, na stronie rekrutacji w lipcu. Rok do roku, po angielsku YoY (Year over Year), to porównanie z tym samym okresem rok wcześniej. Segment to wybrana grupa użytkowników albo sesji. Benchmark to wartość odniesienia, np. średnia w branży.
+
+**W GA4:** zakres dat w prawym górnym rogu ma opcję porównania z poprzednim okresem albo z rokiem wcześniej. Porównania segmentów dodaje się przyciskiem „Dodaj porównanie” nad raportem.
+
+**Przykład do opowiedzenia:** sklep ze strojami kąpielowymi widzi w październiku spadek ruchu o 40% w porównaniu z sierpniem. To nie kryzys, to jesień. W porównaniu z październikiem rok wcześniej ruch wzrósł o 10%.
+
+</Notes>
+
+---
+
+<Head kicker="Analiza">Kohorty: czy klienci wracają</Head>
+
+| Kohorta (pierwszy zakup) | Po 1 miesiącu | Po 2 miesiącach | Po 3 miesiącach |
+| --- | --- | --- | --- |
+| Lipiec | 18% | 11% | 8% |
+| Sierpień | 21% | 13% | 10% |
+| Wrzesień, po zmianie programu lojalnościowego | 29% | 20% | — |
+
+<Caption>Przykładowe liczby. Procent klientów z danej kohorty, którzy kupili ponownie w kolejnych miesiącach.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Analiza kohort odpowiada na pytanie, czy pozyskani klienci zostają. Zamiast patrzeć na wszystkich naraz, dzieli się ich według momentu, w którym przyszli, i śledzi każdą grupę osobno.
+
+**Co widać:** Trzy kohorty klientów według miesiąca pierwszego zakupu: lipiec, sierpień i wrzesień. Kolumny pokazują, jaki procent każdej grupy kupił ponownie po miesiącu, dwóch i trzech. Lipcowa kohorta wraca w 18% po miesiącu, sierpniowa w 21%, a wrześniowa, która przyszła po zmianie programu lojalnościowego, w 29%. Dla września nie ma jeszcze danych po trzech miesiącach. Liczby są przykładowe.
+
+**Pojęcia:** Kohorta to grupa użytkowników, którzy coś zrobili w tym samym czasie, np. pierwszy raz kupili w lipcu. Retencja to utrzymanie, czyli odsetek osób, które wracają. Churn to odsetek klientów, którzy odchodzą. Wartość klienta w czasie, po angielsku LTV albo CLV (Customer Lifetime Value), to suma, jaką klient wyda przez całą relację z firmą.
+
+**Jak to czytać:** porównujemy wiersze w tej samej kolumnie. Wrześniowi klienci wracają częściej niż lipcowi, więc zmiana programu lojalnościowego prawdopodobnie zadziałała. Ostrożnie, bo mogło się też zmienić coś innego, np. kampania przyprowadziła innych klientów.
+
+**W GA4:** eksploracja „Analiza kohortowa” w sekcji Eksploracje. Dla aplikacji jest też raport Utrzymanie.
+
+</Notes>
+
+---
+
+<Head kicker="Analiza">Test A/B: zamiast się kłócić, sprawdź</Head>
+
+<TwoCol>
+<Col label="Jak to działa">
+
+- Połowa użytkowników widzi wersję A, połowa B
+- Różni się jedna rzecz, np. przycisk
+- Mierzy się jeden KPI ustalony z góry
+- Test trwa pełne tygodnie, nie dwa dni
+
+</Col>
+<Col label="Na co uważać" alt>
+
+- Za mało danych: różnica może być przypadkiem
+- Przerwanie testu, gdy „już widać”
+- Wiele zmian naraz: nie wiadomo, co zadziałało
+- Wynik dla jednej strony to nie prawo natury
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Istotność statystyczna">Miara tego, jak mało prawdopodobne jest, że różnica wynika z przypadku. Zwykle wymaga się 95% pewności.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Test A/B to najprostszy sposób, żeby sprawdzić przyczynę, a nie tylko związek. Zamiast spierać się, który przycisk jest lepszy, pokazuje się obie wersje różnym użytkownikom i mierzy wynik.
+
+**Co widać:** Po lewej, jak przeprowadza się test. Użytkownicy są losowo dzieleni na dwie grupy. Wersje różnią się jedną rzeczą, np. kolorem albo tekstem przycisku. Przed testem ustala się jeden wskaźnik, po którym oceni się wynik. Test trwa pełne tygodnie, bo zachowanie w poniedziałek różni się od weekendowego. Po prawej typowe błędy. Przy małej liczbie użytkowników różnica może być przypadkowa. Kończenie testu w chwili, gdy wynik wygląda dobrze, prowadzi do fałszywych wniosków. Przy wielu zmianach naraz nie wiadomo, co zadziałało. Wynik z jednej strony nie przenosi się automatycznie na inne. Na dole definicja istotności statystycznej.
+
+**Pojęcia:** Test A/B, inaczej test podzielony, po angielsku split test. Wariant kontrolny, czyli A, to obecna wersja. Istotność statystyczna mówi, czy różnica jest realna, czy przypadkowa. Próba to liczba użytkowników w teście. Test wielowymiarowy, po angielsku multivariate, to test kilku zmian jednocześnie, wymagający dużo większego ruchu.
+
+**Narzędzia:** Google Optimize, darmowe narzędzie do testów połączone z GA, Google wyłączył we wrześniu 2023. Dziś testy robi się w płatnych narzędziach, np. VWO, Optimizely, AB Tasty, albo w platformach sklepów i e-mail marketingu, a wyniki mierzy w GA4.
+
+**Przykład do opowiedzenia:** zmiana napisu na przycisku z „Wyślij” na „Odbierz bezpłatną broszurę” to klasyczny test. Wynik bywa różny, i właśnie dlatego się testuje.
+
+</Notes>
+
+---
+
+<Head kicker="Analiza">Korelacja to nie przyczyna</Head>
+
+<Quiz
+  question="Użytkownicy, którzy oglądali film na stronie produktu, kupują 3 razy częściej. Co wynika z tego najpewniej?"
+  answers="Film powoduje zakupy, trzeba go dodać wszędzie|Osoby już zdecydowane chętniej oglądają film. Trzeba to sprawdzić testem|Film nie ma żadnego wpływu|Trzeba usunąć film, bo spowalnia stronę"
+  correct="2"
+  why="Dane pokazują związek, a nie przyczynę. Film mogą oglądać osoby, które i tak kupią. Tylko test A/B z filmem i bez filmu odpowie, czy film zwiększa sprzedaż."
+/>
+
+<Notes>
+
+**O czym mówisz:** Najczęstszy błąd w analityce: mylenie związku z przyczyną. Pytanie do sali, zanim klikniesz. Poprawna odpowiedź to druga.
+
+**Wyjaśnienie:** to, że dwie rzeczy występują razem, nie znaczy, że jedna powoduje drugą. Osoby, które są już zdecydowane na zakup, chętniej oglądają film, bo chcą się upewnić. Wtedy film tylko towarzyszy zakupom, a nie je powoduje. Żeby to rozstrzygnąć, trzeba przeprowadzić test: połowa użytkowników widzi stronę z filmem, połowa bez.
+
+**Dlaczego pozostałe są złe:** pierwsza odpowiedź to właśnie pomylenie korelacji z przyczyną. Trzecia jest równie nieuzasadniona, bo dane nie wykluczają wpływu. Czwarta nie wynika z danych w ogóle.
+
+**Pojęcia:** Korelacja to współwystępowanie dwóch zjawisk. Przyczynowość, po angielsku causation, to sytuacja, w której jedno zjawisko wywołuje drugie. Zmienna ukryta to trzeci czynnik, który wpływa na oba zjawiska, tu gotowość do zakupu. Efekt selekcji to sytuacja, w której grupa wybrała się sama, więc różni się od pozostałych.
+
+Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w których sprzedaje się więcej lodów, jest więcej utonięć. Lody nie topią ludzi, przyczyną obu jest upał.
+
+</Notes>
+
+---
+
+<Head kicker="Analiza">Pułapki w raportach GA4</Head>
+
+<Agenda>
+  <AgendaItem title="Próbkowanie" note="Eksploracja ponad 10 mln zdarzeń liczy część danych i ją przelicza" />
+  <AgendaItem title="Progi danych" note="Małe grupy ukryte, żeby nie rozpoznać konkretnych osób" />
+  <AgendaItem title="Retencja" note="Eksploracje sięgają tylko 2 albo 14 miesięcy wstecz" />
+  <AgendaItem title="Opóźnienie" note="Dane z ostatnich 24–48 godzin mogą się jeszcze zmienić" />
+  <AgendaItem title="Średnie" note="Średni czas zaangażowania ukrywa, że większość wychodzi po chwili" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć technicznych powodów, dla których dwie osoby mogą zobaczyć w GA4 różne liczby albo wyciągnąć zły wniosek.
+
+**Co widać, punkt po punkcie:** Próbkowanie: gdy eksploracja dotyczy ponad 10 milionów zdarzeń, darmowe GA4 analizuje część danych i przelicza wynik na całość. Ikona jakości danych nad raportem pokazuje, jaki procent danych użyto. Progi danych: przy włączonym Google Signals GA4 ukrywa wiersze z małą liczbą użytkowników. Retencja: eksploracje sięgają tylko tak daleko wstecz, jak ustawiono retencję. Opóźnienie: dane z ostatnich godzin są jeszcze przetwarzane, więc wczorajsze liczby mogą się zmienić. Średnie: średnia potrafi ukryć rozkład. Średni czas 2 minuty może znaczyć, że większość wychodzi po kilku sekundach, a kilka osób zostaje na pół godziny.
+
+**Pojęcia:** Próbkowanie, po angielsku sampling, to analiza części danych. Progi danych, po angielsku thresholding. Retencja danych, czyli czas przechowywania. Mediana to wartość środkowa, mniej wrażliwa na skrajne przypadki niż średnia. Rozkład to informacja, ile obserwacji ma jakie wartości.
+
+**Jak sobie radzić:** krótszy zakres dat w eksploracji, eksport danych do BigQuery, który nie ma próbkowania, i patrzenie na rozkłady, a nie tylko na średnie.
+
+**Źródło limitu próbkowania:** pomoc Google Analytics, porównanie GA4 standard i Analytics 360 (10 mln zdarzeń na zapytanie w wersji darmowej, miliard w 360).
+
+</Notes>
+
+---
+
+<Head kicker="Raporty">Gdzie czego szukać w GA4</Head>
+
+| Pytanie | Raport |
+| --- | --- |
+| Skąd przychodzą sesje? | Raporty → Pozyskiwanie → Pozyskiwanie ruchu |
+| Skąd przyszli nowi użytkownicy? | Raporty → Pozyskiwanie → Pozyskiwanie użytkowników |
+| Co robią na stronie? | Raporty → Zaangażowanie → Zdarzenia, Strony i ekrany |
+| Czy kupują? | Raporty → Zaangażowanie → Kluczowe zdarzenia, Generowanie przychodu |
+| Kim są i na czym oglądają? | Raporty → Atrybuty użytkownika, Technologia |
+| Co dzieje się teraz? | Raporty → Czas rzeczywisty |
+| Własna analiza, np. lejek | Eksploracje |
+
+<Caption>Nazwy w polskim interfejsie mogą się trochę różnić: Google zmienia menu co kilka miesięcy.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Mapa raportów GA4: każde pytanie biznesowe ma swój raport. Przyda się każdemu, kto pierwszy raz otwiera GA4 po tym wykładzie.
+
+**Co widać, wiersz po wierszu:** Skąd przychodzą sesje: raport Pozyskiwanie ruchu, w którym każda sesja ma swoje źródło. Skąd przyszli nowi użytkownicy: Pozyskiwanie użytkowników, które pokazuje kanał pierwszej wizyty. Co robią na stronie: raport Zdarzenia oraz Strony i ekrany, czyli najczęściej oglądane podstrony. Czy kupują: Kluczowe zdarzenia i Generowanie przychodu, czyli raporty sprzedaży e-commerce. Kim są i na czym oglądają: Atrybuty użytkownika (wiek, płeć, kraj, miasto, język) i Technologia (urządzenie, przeglądarka, system). Co dzieje się teraz: Czas rzeczywisty, dane z ostatnich 30 minut. Własna analiza: Eksploracje, w których buduje się np. lejek zakupu.
+
+**Pojęcia:** Eksploracja to w GA4 narzędzie do budowania własnych analiz, np. lejka czy ścieżki. Lejek, po angielsku funnel, to kolejne kroki do celu i to, ile osób odpada na każdym. Generowanie przychodu, po angielsku Monetization, to raporty sprzedaży.
+
+**W menu GA4 raporty są pogrupowane w kolekcje:** Cykl życia (Pozyskiwanie, Zaangażowanie, Generowanie przychodu, Utrzymanie) i Użytkownik (Atrybuty użytkownika, Technologia).
+
+**Czas:** około 85. minuty.
+
+</Notes>
+
+---
+
+<Section number="07" title="Ekosystem narzędzi" note="GA4 nie działa sam" />
+
+<Notes>
+
+**O czym mówisz:** Siódma, ostatnia część merytoryczna. GA4 odpowiada na pytanie, co ludzie robią na stronie. Inne narzędzia mówią, czego szukali w wyszukiwarce, jak wygląda to z ich perspektywy i jak połączyć dane z wielu źródeł.
+
+**Co będzie w tej części:** przegląd narzędzi analitycznych, Search Console, Looker Studio i BigQuery oraz AI w analityce.
+
+**Czas:** około 85. minuty. Ta część trwa 8 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Ekosystem">Analytics to nie wszystko</Head>
+
+| Narzędzie | Do czego | Uwagi |
+| --- | --- | --- |
+| Google Analytics 4 | Ruch, zachowania, kampanie | Darmowe, połączone z Google Ads i Search Console |
+| Adobe Analytics | To samo w dużych firmach | Płatne, klasa enterprise |
+| Matomo | Analityka pod własną kontrolą | Otwarte oprogramowanie, może działać na własnym serwerze |
+| Plausible | Prosta analityka bez ciasteczek | Płatne, mało funkcji, przyjazne prywatności |
+| Hotjar, Microsoft Clarity | Mapy cieplne i nagrania sesji | Uzupełniają GA, nie zastępują. Clarity jest darmowe |
+
+<Caption>GA4 mówi, co i ile się dzieje. Mapy cieplne i nagrania pokazują, jak to wygląda z perspektywy użytkownika.</Caption>
+
+<Notes>
+
+**O czym mówisz:** GA4 jest najpopularniejsze, ale nie jedyne. Warto znać alternatywy i narzędzia, które GA uzupełniają.
+
+**Co widać, wiersz po wierszu:** Google Analytics 4: darmowe, najczęściej używane, połączone z systemem reklamowym Google Ads i z Search Console, czyli narzędziem Google do danych z wyszukiwarki. Adobe Analytics: płatne narzędzie dla dużych firm, bardziej rozbudowane, droższe. Matomo, dawniej Piwik: otwarte oprogramowanie, które można zainstalować na własnym serwerze, więc dane nie trafiają do Google. Plausible: lekka, płatna analityka, która nie używa ciasteczek, ma mało funkcji, ale czytelne raporty. Hotjar i Microsoft Clarity: mapy cieplne i nagrania sesji. Nie liczą ruchu tak jak GA, ale pokazują, gdzie ludzie klikają i gdzie się gubią. Clarity od Microsoftu jest darmowe.
+
+**Pojęcia:** Mapa cieplna, po angielsku heatmap, to obraz strony, na którym kolorami zaznaczono, gdzie użytkownicy klikają albo jak daleko przewijają. Nagranie sesji to odtworzenie ruchów myszy i kliknięć jednej osoby na stronie. Enterprise to rozwiązania dla dużych firm. Otwarte oprogramowanie, po angielsku open source, to program z publicznym kodem, który można samemu zainstalować.
+
+**Zmiana względem starej wersji prezentacji:** zamiast Clicky jest Microsoft Clarity, bo jest dziś znacznie popularniejsze. Hotjar należy od 2021 roku do firmy Contentsquare.
+
+</Notes>
+
+---
+
+<Head kicker="Ekosystem">Search Console: co działo się przed wejściem</Head>
+
+<TwoCol>
+<Col label="Google Search Console">
+
+- Zapytania wpisane w Google
+- Wyświetlenia, kliknięcia, CTR, pozycja
+- Błędy indeksowania i strony w Google
+- Dane z 16 miesięcy
+
+</Col>
+<Col label="Google Analytics 4" panel>
+
+- Co użytkownik robi po wejściu
+- Zdarzenia, zaangażowanie, zakupy
+- Wszystkie kanały, nie tylko Google
+- Połączenie obu: raport Search Console w GA4
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Search Console i GA4 to dwa narzędzia Google, które się uzupełniają. Search Console widzi to, co działo się w wyszukiwarce przed kliknięciem, a GA4 to, co działo się na stronie po kliknięciu.
+
+**Co widać:** Po lewej Search Console. Pokazuje zapytania, które ludzie wpisywali w Google, ile razy strona się wyświetliła, ile razy ją kliknięto, jaki był odsetek kliknięć i średnia pozycja w wynikach. Informuje też o błędach w indeksowaniu, czyli o stronach, których Google nie dodał do wyników. Przechowuje dane z 16 miesięcy. Po prawej GA4: zachowanie po wejściu, ze wszystkich kanałów. Oba narzędzia można połączyć, a wtedy w GA4 pojawia się raport z danymi z Search Console.
+
+**Pojęcia:** Wyświetlenie, po angielsku impression, to pokazanie strony w wynikach wyszukiwania. CTR (Click-Through Rate) to odsetek wyświetleń zakończonych kliknięciem. Pozycja to średnie miejsce strony w wynikach. Indeksowanie to dodawanie strony przez Google do bazy, z której powstają wyniki wyszukiwania.
+
+**Dlaczego to ważne:** GA4 nie pokazuje słów kluczowych z bezpłatnych wyników Google, bo od lat są ukryte ze względu na prywatność. Jedynym źródłem tej informacji od Google jest Search Console.
+
+**Pułapka:** liczba kliknięć w Search Console nie zgadza się z liczbą sesji z Organic Search w GA4. To normalne, bo jedno narzędzie liczy kliknięcia w Google, a drugie sesje na stronie, z ciasteczkami i zgodami.
+
+</Notes>
+
+---
+
+<Head kicker="Ekosystem">Raporty, dane i własne analizy</Head>
+
+<Tools>
+  <Tool name="Looker Studio" by="Dashboardy" tag="darmowe">
+    Raporty z wykresami z GA4, Search Console, Google Ads i arkuszy na jednym ekranie.
+  </Tool>
+  <Tool name="BigQuery" by="Surowe dane" tag="eksport">
+    Każde zdarzenie GA4 w bazie danych, bez próbkowania. Analizy w SQL.
+  </Tool>
+  <Tool name="Arkusz" by="Szybka analiza" tag="na start">
+    Eksport tabeli z GA4 do Arkuszy Google albo Excela i własne obliczenia.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Trzy sposoby, w jakie dane z GA4 trafiają dalej. Interfejs GA4 jest dobry do szybkich odpowiedzi, ale firmowe raporty i głębsze analizy robi się zwykle gdzie indziej.
+
+**Co widać, karta po karcie:** Looker Studio, dawniej Google Data Studio: darmowe narzędzie do dashboardów. Łączy na jednym ekranie dane z GA4, Search Console, Google Ads i arkuszy. BigQuery: hurtownia danych Google. GA4 może codziennie eksportować tam każde pojedyncze zdarzenie, bez próbkowania, a analizuje się je językiem SQL. Arkusz: najprostsza droga, czyli eksport tabeli z GA4 do Arkuszy Google albo Excela.
+
+**Pojęcia:** Dashboard, po polsku pulpit, to raport z najważniejszymi wskaźnikami na jednym ekranie. Hurtownia danych to baza do analiz bardzo dużych zbiorów danych. SQL (Structured Query Language) to język zapytań do baz danych. Surowe dane to dane na poziomie pojedynczych zdarzeń, a nie zsumowane.
+
+**Limit eksportu:** w darmowym GA4 dzienny eksport do BigQuery obejmuje do miliona zdarzeń dziennie. Przy większych serwisach eksport może zostać wstrzymany. Samo przechowywanie i zapytania w BigQuery są płatne powyżej darmowego limitu Google Cloud. Źródło: pomoc Google Analytics, „[GA4] BigQuery Export”.
+
+**Dobry dashboard, trzy zasady:** odpowiada na konkretne pytania, ma kilka wskaźników, a nie kilkadziesiąt, i każda liczba ma porównanie, np. z poprzednim okresem albo z celem.
+
+</Notes>
+
+---
+
+<Head kicker="Ekosystem">AI w analityce</Head>
+
+<TwoCol>
+<Col label="Co już działa">
+
+- Metryki predykcyjne: szansa zakupu i odejścia
+- Wykrywanie nietypowych zmian w danych
+- Pytania do danych zwykłym językiem
+- Modelowanie danych bez zgody
+
+</Col>
+<Col label="Na co uważać" alt>
+
+- AI odpowiada pewnie, także gdy się myli
+- Nie zna kontekstu firmy ani kampanii
+- Pytanie musi zadać człowiek
+- Wnioski trzeba sprawdzić w danych
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Sztuczna inteligencja jest w GA4 od początku, choć mało kto o tym wie. W ostatnich miesiącach doszły asystenci, którym zadaje się pytania o dane zwykłym językiem.
+
+**Co widać:** Po lewej, co działa. Metryki predykcyjne: GA4 szacuje prawdopodobieństwo zakupu i odejścia w ciągu najbliższych 7 dni oraz przewidywany przychód, gdy usługa ma wystarczająco dużo danych. Wykrywanie anomalii: GA4 sam pokazuje nietypowe zmiany, np. nagły spadek ruchu. Pytania zwykłym językiem: Google wprowadza do GA4 asystenta opartego na modelu Gemini, któremu można zadać pytanie typu „który kanał przyniósł najwięcej zakupów w październiku”. Modelowanie danych osób bez zgody to też uczenie maszynowe. Po prawej, na co uważać: AI odpowiada pewnym tonem także wtedy, gdy się myli, nie zna kontekstu, np. że w październiku była awaria strony, nie zada właściwego pytania za człowieka, a każdy wniosek trzeba sprawdzić w danych.
+
+**Pojęcia:** Metryki predykcyjne, po angielsku predictive metrics, to przewidywania oparte na uczeniu maszynowym. Wymagają co najmniej około tysiąca użytkowników, którzy wykonali dane działanie i którzy go nie wykonali, w ciągu 28 dni. Anomalia to wartość wyraźnie odbiegająca od oczekiwanej. Gemini to model językowy Google.
+
+**Uwaga:** funkcje asystentów AI w GA4 Google wprowadza stopniowo i część z nich jest w wersji testowej. Sprawdź przed zajęciami, co widać w Twoim GA4.
+
+**Wniosek z całego wykładu:** AI przyspiesza odpowiedzi, ale nie zastępuje dwóch pierwszych części tego wykładu. Bez dobrego pytania i bez wiedzy, skąd biorą się dane, szybka odpowiedź jest po prostu szybko złą odpowiedzią.
+
+**Źródła:** pomoc Google Analytics (metryki predykcyjne, ogłoszenia o asystencie Gemini), omówienia branżowe z 2026 roku.
+
+**Czas:** około 93. minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Najpierw pytanie" note="Cel, KPI i plan pomiaru, dopiero potem narzędzie" />
+  <AgendaItem title="Dane są niepełne" note="Zgody, blokery, przeglądarki, urządzenia. Patrz na trendy" />
+  <AgendaItem title="GA4 liczy zdarzenia" note="Nazwa i parametry. Kluczowe zdarzenia to dawne konwersje" />
+  <AgendaItem title="Zaangażowanie" note="Ponad 10 s, kluczowe zdarzenie albo 2 odsłony" />
+  <AgendaItem title="Źródło, medium, UTM" note="Każdy link kampanii oznaczony tak samo" />
+  <AgendaItem title="Porównuj i testuj" note="Liczba bez porównania nic nie znaczy. Korelacja to nie przyczyna" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie wykładu w sześciu hasłach.
+
+**Co powtarzasz:** Analityka zaczyna się od pytania biznesowego, celu, KPI i planu pomiaru, a nie od wdrożenia narzędzia. Dane z internetu są zawsze niepełne, więc wiarygodne są trendy i proporcje, a nie dokładne liczby. GA4 rejestruje zdarzenia z parametrami, a te najważniejsze dla firmy oznacza się jako kluczowe. Sesja z zaangażowaniem trwa ponad 10 sekund, zawiera kluczowe zdarzenie albo ma co najmniej dwie odsłony. Źródło i medium mówią, skąd przyszedł użytkownik, a każdy link kampanii powinien mieć UTM według jednej konwencji. Wnioski wyciąga się z porównań, a przyczyny sprawdza testami.
+
+**Pytanie na koniec:** która z tych zasad najbardziej zmienia sposób, w jaki patrzycie na liczby, które pokazują Wam firmy, w których pracujecie albo będziecie pracować?
+
+</Notes>
+
+---
+
+<Head kicker="Na koniec">Pytania kontrolne</Head>
+
+<Agenda>
+  <AgendaItem title="Czym różni się metryka od wymiaru?" />
+  <AgendaItem title="Co to jest metryka próżności? Podaj przykład" />
+  <AgendaItem title="Dlaczego dane w analityce są zawsze niepełne?" />
+  <AgendaItem title="Co to jest kluczowe zdarzenie w GA4?" />
+  <AgendaItem title="Kiedy sesja jest sesją z zaangażowaniem?" />
+  <AgendaItem title="Po co dopisuje się UTM do linków?" />
+  <AgendaItem title="Czym jest kohorta?" />
+  <AgendaItem title="Dlaczego korelacja nie dowodzi przyczyny?" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Osiem pytań kontrolnych na zamknięcie, odpowiedzi z sali. Nadają się też na pytania testowe.
+
+**Odpowiedzi:** Pierwsze: metryka to liczba, np. sesje, a wymiar to cecha, według której dzieli się dane, np. kanał. Drugie: liczba, która dobrze wygląda, ale nie pomaga w decyzjach, np. odsłony albo polubienia. Trzecie: z powodu braku zgód, blokerów, ochrony prywatności w przeglądarkach, wielu urządzeń i robotów. Czwarte: zdarzenie oznaczone jako ważne dla firmy, np. zakup, dawniej nazywane konwersją. Piąte: gdy trwa ponad 10 sekund, zawiera kluczowe zdarzenie albo ma co najmniej dwie odsłony. Szóste: żeby narzędzie analityczne wiedziało, z jakiego źródła, medium i kampanii przyszedł użytkownik. Siódme: grupa użytkowników, którzy coś zrobili w tym samym czasie, np. pierwszy raz kupili w lipcu. Ósme: bo dwa zjawiska mogą występować razem z powodu trzeciego czynnika albo przypadkiem. Przyczynę sprawdza się testem.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Liczby w GA4 nie są całą prawdą, ale bez nich zostaje zgadywanie"
+  lead="Patrzcie na trendy, proporcje i jakość ruchu, a nie na pojedyncze liczby."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie. GA4 nie widzi wszystkich, bo część osób odmawia zgody, blokuje skrypty albo zmienia urządzenia. Mimo to porównanie kanałów, okresów i stron daje wiedzę, której bez narzędzia nie ma.
+
+**Jak to podsumować:** decyzje podejmuje się na podstawie zmian i proporcji: „ten kanał przynosi dwa razy więcej zakupów na sesję niż tamten”, a nie „mieliśmy dokładnie 1 247 użytkowników”.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”: plan pomiaru w parach i dwa pytania.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Plan pomiaru na kartce i dwa pytania" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa, gdy zostanie czas. Zadanie w parach bez komputerów, około 10 minut, i dwa pytania kontrolne.
+
+**Co jest w środku:** plan pomiaru dla wybranej firmy i dwa quizy: o metryce próżności i o ciasteczkach.
+
+</Notes>
+
+---
+
+<Exercise title="Plan pomiaru na kartce" time="10 min" result="Cel, KPI, trzy zdarzenia z parametrami i dwa wymiary dla wybranej firmy.">
+
+1. Wybierzcie firmę: siłownia, kawiarnia z zamówieniami online albo biuro podróży.
+2. Zapiszcie jeden cel biznesowy i jeden KPI.
+3. Wymyślcie trzy zdarzenia, które trzeba mierzyć, z nazwą i parametrami.
+4. Które z nich będzie kluczowym zdarzeniem?
+5. **Dla szybszych:** jakie dwa wymiary pomogą znaleźć przyczynę, gdy KPI spadnie?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie w parach, bez komputerów. Studenci przechodzą przez plan pomiaru, czyli to, co analityk robi przed wdrożeniem narzędzia.
+
+**Co robią studenci:** Wybierają firmę. Zapisują cel biznesowy, np. więcej karnetów, i KPI, np. liczba kupionych karnetów online. Wymyślają trzy zdarzenia z nazwami w stylu GA4 i parametrami, np. view_pricing (obejrzenie cennika), begin_checkout z parametrem rodzaj_karnetu, purchase z wartością. Wskazują, które jest kluczowym zdarzeniem.
+
+**Przykładowa odpowiedź dla biura podróży:** cel to więcej rezerwacji online. KPI to liczba rezerwacji i średnia wartość. Zdarzenia: search z parametrami kierunek i termin, view_item z parametrem hotel, purchase z wartością i liczbą osób. Kluczowe zdarzenie to purchase, a drugie, mniejsze, może być generate_lead dla zapytań o ofertę grupową. Wymiary do diagnozy: urządzenie i kanał.
+
+**Na co zwrócić uwagę przy omawianiu:** czy KPI wynika z celu, a nie jest metryką próżności. Czy nazwy zdarzeń są małymi literami z podkreśleniami. Czy kluczowe zdarzenie to rzeczywiście działanie ważne dla firmy, a nie np. przewinięcie strony.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Dodatkowe pytanie">Która liczba jest KPI?</Head>
+
+<Quiz
+  question="Szkoła językowa chce więcej zapisów na kursy. Która liczba najlepiej nadaje się na KPI?"
+  answers="Liczba odsłon strony głównej|Liczba obserwujących na Instagramie|Liczba wysłanych formularzy zapisu na kurs|Średni czas na stronie"
+  correct="3"
+  why="Formularz zapisu jest bezpośrednio związany z celem. Odsłony, obserwujący i czas na stronie mogą rosnąć bez jednego nowego zapisu."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie dodatkowe z pierwszej części. Poprawna odpowiedź to trzecia: liczba wysłanych formularzy zapisu.
+
+**Wyjaśnienie:** KPI ma być bezpośrednio powiązany z celem biznesowym, a celem są zapisy. Formularz zapisu to działanie, które bezpośrednio go realizuje, więc w GA4 byłby kluczowym zdarzeniem.
+
+**Dlaczego pozostałe są złe:** odsłony, obserwujący i średni czas na stronie to metryki pomocnicze albo metryki próżności. Mogą rosnąć, gdy zapisów nie przybywa, np. po wiralowym poście, który przyciągnął ludzi spoza grupy docelowej.
+
+</Notes>
+
+---
+
+<Head kicker="Dodatkowe pytanie">Ciasteczka</Head>
+
+<Quiz
+  question="Którego rodzaju ciasteczek używa GA4 do rozpoznawania powracających użytkowników?"
+  answers="Zewnętrznych, zapisywanych przez Google na wszystkich stronach|Własnych, zapisywanych w domenie odwiedzanej strony|Żadnych, GA4 działa wyłącznie na adresach IP|Ciasteczek z Privacy Sandbox"
+  correct="2"
+  why="GA4 zapisuje ciasteczko _ga w domenie odwiedzanej strony, czyli ciasteczko własne. Nie zapisuje adresów IP, a Privacy Sandbox Google wygasił w 2025 roku."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie dodatkowe z drugiej i trzeciej części. Poprawna odpowiedź to druga: własnych.
+
+**Wyjaśnienie:** GA4 zapisuje ciasteczko _ga w domenie strony, którą odwiedza użytkownik. Dlatego blokowanie ciasteczek zewnętrznych w Safari i Firefoksie nie wyłącza GA4, choć ich ochrona prywatności skraca życie także ciasteczek własnych.
+
+**Dlaczego pozostałe są złe:** GA4 nie śledzi użytkownika między stronami różnych firm. Adresów IP nie zapisuje, używa ich tylko chwilowo do określenia lokalizacji. Privacy Sandbox to wygaszony projekt zastępujący ciasteczka zewnętrzne, niezwiązany z liczeniem użytkowników w GA4.
+
+</Notes>

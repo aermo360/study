@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.20.0] - 2026-10-17
+
+### Added
+- Prezentacja „Analityka internetowa i GA4 · Wykład” (`/s/analityka-internetowa`, folder „Google Analytics”): alternatywna, rozszerzona wersja wykładu o Google Analytics, sam wykład na około 100 minut. Dochodzą: cykl od pytania do decyzji, cztery rodzaje analityki, metryka i wymiar, KPI a metryki próżności, plan pomiaru, metody zbierania danych, ciasteczka własne i zewnętrzne (stan Chrome po 2025), przyczyny braków w danych, jakość danych, struktura konta GA4 i retencja, warstwa danych i lejek e-commerce, domyślne grupy kanałów, porównania, kohorty, testy A/B, korelacja a przyczynowość, pułapki raportów (próbkowanie, progi, retencja), Search Console, Looker Studio, BigQuery i AI w analityce. Slajdy o samym GA4 są wspólne z wersją „Wykład i warsztat”. 59 slajdów, notatki z etykietami na każdym.
+
 ## [0.19.0] - 2026-10-17
 
 ### Added
