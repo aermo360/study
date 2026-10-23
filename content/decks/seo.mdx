@@ -1,0 +1,1359 @@
+---
+title: "SEO · Wykład i ćwiczenia"
+footer: "Marketing internetowy · SEO"
+folder: Marketing internetowy
+order: 1
+description: "Wykład (90 min) i ćwiczenia (ok. 45 min): jak działa wyszukiwarka, strona wyników i AI Overviews, intencja i słowa kluczowe, SEO na stronie, dane strukturalne, SEO techniczne i Core Web Vitals, linki i E-E-A-T, SEO lokalne, SEO w czasach AI, Search Console i KPI. Ćwiczenia: anatomia wyników, audyt strony, słowa kluczowe, własny wynik w Google."
+---
+
+<TitleSlide
+  title="SEO"
+  badge="Wykład i ćwiczenia"
+  subtitle="Jak trafić do wyników wyszukiwania i dostać kliknięcie"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Zajęcia o SEO, czyli o tym, jak sprawić, żeby strona pojawiała się wysoko w bezpłatnych wynikach wyszukiwania i żeby ludzie w nią klikali. Najpierw 90 minut wykładu, potem blok ćwiczeń na komputerach.
+
+**Pojęcia:** SEO (Search Engine Optimization), po polsku optymalizacja pod wyszukiwarki, to działania, które zwiększają widoczność strony w bezpłatnych wynikach wyszukiwania. Wyniki bezpłatne, po angielsku organic, to te, za których kliknięcie nikt nie płaci wyszukiwarce, w przeciwieństwie do reklam.
+
+**Czas:** wykład 90 minut. Start 5 · jak działa wyszukiwarka 15 · intencja i słowa kluczowe 15 · SEO na stronie 15 · SEO techniczne 15 · autorytet i linki 10 · SEO w czasach AI 10 · pomiar i zamknięcie 5. Ćwiczenia około 45 minut: anatomia wyników 8, audyt strony 12, słowa kluczowe 10, własny wynik w Google 10, plus omówienie. „Zapas”: dane strukturalne i wizytówka w Mapach.
+
+**Prezentacja jest ogólna:** nie ma przypisanego przedmiotu. Kolejne zajęcia w tym samym folderze to reklamy płatne, a oba tematy łączy strona wyników Google.
+
+**Stan wiedzy:** październik 2026. Część slajdów o title, nagłówkach, obrazach i szybkości pochodzi z wykładów „Podstaw HTML i CSS” i została dopasowana.
+
+**Do ćwiczeń:** studenci nie potrzebują kont. Wystarczy przeglądarka. Wyniki wyszukiwania różnią się między osobami i miejscami, więc część odpowiedzi będzie się różnić, i to jest w porządku.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Jak działa wyszukiwarka" note="Roboty, indeks, ranking i strona wyników" />
+  <AgendaItem title="Intencja i słowa kluczowe" note="Czego ludzie szukają i jak to sprawdzić" />
+  <AgendaItem title="SEO na stronie" note="Tytuł, opis, nagłówki, treść, linki, dane strukturalne" />
+  <AgendaItem title="SEO techniczne" note="Szybkość, telefon, indeksowanie, duplikaty" />
+  <AgendaItem title="Autorytet i linki" note="Linki zwrotne, E-E-A-T, SEO lokalne" />
+  <AgendaItem title="SEO w czasach AI" note="AI Overviews, tryb AI, czaty jako wyszukiwarki" />
+  <AgendaItem title="Pomiar i ćwiczenia" note="Search Console, KPI i praca w narzędziach" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Siedem części. Pierwsza wyjaśnia, jak wyszukiwarka w ogóle znajduje i ocenia strony. Kolejne cztery to cztery filary SEO: słowa kluczowe, treść na stronie, technika i autorytet. Szósta mówi, co zmienia sztuczna inteligencja, a siódma, jak mierzyć efekty. Na koniec ćwiczenia.
+
+**Co znaczą punkty:** Jak działa wyszukiwarka: roboty, indeks, ustalanie kolejności i z czego składa się strona wyników. Intencja i słowa kluczowe: czego naprawdę szukają ludzie i jak to sprawdzić. SEO na stronie: elementy, które kontroluje autor strony. SEO techniczne: czy wyszukiwarka może stronę znaleźć, odczytać i szybko pokazać. Autorytet i linki: co inni mówią o stronie. SEO w czasach AI: odpowiedzi generowane przez AI w Google i czaty jako nowa wyszukiwarka. Pomiar: Search Console i wskaźniki.
+
+**Pytanie na otwarcie:** kto w tym tygodniu kliknął coś poza pierwszą stroną wyników Google? Zwykle nikt. To najprostsze wyjaśnienie, dlaczego firmy płacą za SEO.
+
+</Notes>
+
+---
+
+<Section number="01" title="Jak działa wyszukiwarka" note="Najpierw znaleźć, potem zrozumieć, na końcu ułożyć" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Wyszukiwarka nie przeszukuje internetu w chwili, gdy wpisujemy pytanie. Przeszukuje własną kopię internetu, zebraną wcześniej przez roboty. SEO polega na tym, żeby strona trafiła do tej kopii i wypadła w niej dobrze.
+
+**Co będzie w tej części:** trzy etapy pracy wyszukiwarki, z czego składa się strona wyników, wyszukiwania bez kliknięcia oraz SEO a SEM.
+
+**Czas:** około 5. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa wyszukiwarka">Trzy etapy: znaleźć, zapisać, ułożyć</Head>
+
+<NodeFlow nodes="Crawling:robot odwiedza strony i idzie po linkach|Renderowanie:robot składa stronę jak przeglądarka|Indeksowanie:treść trafia do bazy wyszukiwarki|Ranking:przy każdym pytaniu kolejność wyników|Wyniki:strona wyników dla tej osoby" />
+
+<Explain>
+  <Term word="Robot wyszukiwarki (crawler)">Program, który automatycznie odwiedza strony i przechodzi po linkach. Robot Google nazywa się Googlebot.</Term>
+  <Term word="Indeks">Ogromna baza stron, które wyszukiwarka odwiedziła i uznała za warte pokazywania. Strona spoza indeksu nie pojawi się w wynikach.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Każda strona przechodzi tę samą drogę, zanim pojawi się w wynikach. Na każdym etapie może odpaść, i każdy etap ma swoją część SEO.
+
+**Co widać, krok po kroku:** Crawling: robot odwiedza znane mu strony i przechodzi po linkach do nowych. Renderowanie: robot uruchamia stronę podobnie jak przeglądarka, z CSS i JavaScriptem, żeby zobaczyć, co widzi użytkownik. Indeksowanie: treść strony trafia do bazy wyszukiwarki, jeśli wyszukiwarka uzna ją za wartościową. Ranking: gdy ktoś wpisze pytanie, wyszukiwarka wybiera z indeksu najlepsze strony i ustala kolejność. Wyniki: strona wyników dopasowana do pytania, miejsca i urządzenia tej osoby.
+
+**Pojęcia:** Crawling, po polsku indeksowanie robotem albo pełzanie, to odwiedzanie stron przez robota. Googlebot to robot Google. Indeks to baza zapisanych stron. Ranking to ustalanie kolejności wyników. Budżet indeksowania, po angielsku crawl budget, to liczba stron, jaką robot jest gotów odwiedzić w danym serwisie. Ma znaczenie dla bardzo dużych serwisów.
+
+**Gdzie odpada najwięcej stron:** na indeksowaniu. Google nie zapisuje wszystkiego, co odwiedzi. Strony puste, powielone albo słabej jakości mogą zostać odwiedzone i pominięte.
+
+**Związek z dalszą częścią:** SEO techniczne pomaga przejść przez dwa pierwsze etapy, a treść i autorytet decydują o rankingu.
+
+**Źródło:** Google Search Central, „In-depth guide to how Google Search works”.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa wyszukiwarka">Z czego składa się strona wyników</Head>
+
+| Element | Co to jest | Czy da się na to wpłynąć |
+| --- | --- | --- |
+| AI Overviews | Odpowiedź wygenerowana przez AI z linkami do źródeł | Tak, będąc dobrym źródłem |
+| Reklamy | Oznaczone „Sponsorowane”, nad i pod wynikami | Tak, płacąc (następne zajęcia) |
+| Wyniki bezpłatne | Tytuł, adres i opis strony | Tak, to główny cel SEO |
+| Wyniki rozszerzone | Gwiazdki, ceny, zdjęcia, daty | Tak, przez dane strukturalne |
+| Mapa i firmy | Trzy firmy na mapie przy zapytaniach lokalnych | Tak, przez Profil Firmy w Google |
+| Podobne pytania | Rozwijane pytania z odpowiedziami | Tak, odpowiadając na pytania w treści |
+
+<Notes>
+
+**O czym mówisz:** Dawniej strona wyników to było dziesięć niebieskich linków. Dziś to kilkanaście rodzajów elementów, a bezpłatne wyniki często zaczynają się dopiero w połowie ekranu.
+
+**Co widać, wiersz po wierszu:** AI Overviews to odpowiedź wygenerowana przez sztuczną inteligencję na górze strony, z linkami do stron, z których skorzystała. Reklamy są oznaczone napisem „Sponsorowane” i stoją nad i pod wynikami bezpłatnymi. Wyniki bezpłatne to klasyczne wyniki: tytuł, adres i opis. Wyniki rozszerzone mają dodatkowe elementy, np. gwiazdki z ocenami, ceny, zdjęcia. Mapa z firmami, czyli tzw. pakiet lokalny, pojawia się przy zapytaniach typu „fryzjer Wrocław”. Podobne pytania to rozwijane pytania z krótkimi odpowiedziami.
+
+**Pojęcia:** SERP (Search Engine Results Page) to strona wyników wyszukiwania. Wynik rozszerzony, po angielsku rich result, to wynik z dodatkowymi elementami. Pakiet lokalny, po angielsku local pack, to mapa z kilkoma firmami. AI Overviews, po polsku przegląd od AI, to odpowiedź generowana przez model Gemini.
+
+**Pokaz, 2 minuty:** wyszukaj trzy rzeczy: „jak usunąć plamę z wina”, „buty do biegania damskie” i „pizzeria” z nazwą miasta. Pokaż, jak różnie wygląda strona wyników.
+
+**Pułapka:** wyniki są spersonalizowane, czyli zależą od miejsca, języka, urządzenia i historii. Dwie osoby w sali mogą zobaczyć coś innego. Do sprawdzania pozycji używa się okna prywatnego albo narzędzi.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa wyszukiwarka">Coraz więcej wyszukiwań bez kliknięcia</Head>
+
+<TwoCol>
+<Col label="Odpowiedź na stronie wyników">
+
+- Pogoda, kurs walut, godziny otwarcia
+- Wynik meczu, definicja słowa
+- AI Overviews streszcza kilka stron
+- Użytkownik nie musi nigdzie klikać
+
+</Col>
+<Col label="Co z tego wynika dla SEO" panel>
+
+- Mniej kliknięć z prostych pytań
+- Wartość przesuwa się w stronę pytań złożonych i zakupowych
+- Liczy się bycie cytowanym źródłem
+- Marka widoczna nawet bez kliknięcia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Coraz więcej wyszukiwań kończy się bez kliknięcia w jakąkolwiek stronę, bo odpowiedź jest od razu na stronie wyników. To zmienia, na które zapytania warto pracować.
+
+**Co widać:** Po lewej przykłady: pogoda, kurs walut, godziny otwarcia sklepu, wynik meczu, definicja. Do tego AI Overviews, które streszcza kilka stron w jednej odpowiedzi. Po prawej konsekwencje: proste pytania dają mniej ruchu, więc wartość przesuwa się w stronę pytań złożonych i zakupowych. Liczy się też bycie cytowanym źródłem i to, że marka jest widoczna, nawet jeśli nikt nie kliknie.
+
+**Pojęcia:** Wyszukiwanie bez kliknięcia, po angielsku zero-click search, to wyszukiwanie zakończone bez wejścia na żadną stronę. Wyróżniony fragment, po angielsku featured snippet, to fragment strony pokazany jako odpowiedź na górze wyników.
+
+**Ile to jest:** badania firm analitycznych podają, że ponad połowa wyszukiwań w Google kończy się bez kliknięcia, a przy zapytaniach z AI Overviews odsetek kliknięć w wyniki spada. Dokładne liczby różnią się między badaniami i krajami, więc lepiej mówić o trendzie niż o konkretnym procencie.
+
+**Wniosek:** strona o kursie euro nie wygra z odpowiedzią Google. Strona, która porównuje kantory i pomaga wybrać, ma szansę.
+
+</Notes>
+
+---
+
+<Head kicker="Jak działa wyszukiwarka">SEO a SEM</Head>
+
+<TwoCol>
+<Col label="SEO: wyniki bezpłatne">
+
+- Nie płaci się za kliknięcie
+- Efekty po tygodniach albo miesiącach
+- Działa długo po zakończeniu pracy
+- Koszt to praca: treści, technika, linki
+
+</Col>
+<Col label="Reklamy w wyszukiwarce" alt>
+
+- Płaci się za każde kliknięcie
+- Efekt od pierwszego dnia
+- Ruch znika, gdy kończy się budżet
+- Pełna kontrola nad tekstem i stroną docelową
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="SEM (Search Engine Marketing)">Marketing w wyszukiwarkach. Zwykle oznacza reklamy płatne w wyszukiwarce, czasem razem z SEO.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Dwa sposoby, żeby być widocznym w Google. Nie konkurują ze sobą, tylko się uzupełniają, a temat reklam płatnych to następne zajęcia.
+
+**Co widać:** Po lewej SEO. Nie płaci się za kliknięcia, ale efekty przychodzą po tygodniach albo miesiącach. Za to działają długo, nawet gdy praca się skończy. Kosztem jest praca: treści, technika, linki. Po prawej reklamy w wyszukiwarce. Płaci się za każde kliknięcie, efekt jest od pierwszego dnia, ale ruch znika razem z budżetem. Reklamodawca ma pełną kontrolę nad tekstem i stroną, na którą trafia klient. Na dole definicja SEM.
+
+**Pojęcia:** SEM to marketing w wyszukiwarkach. W Polsce częściej mówi się po prostu „kampanie Google Ads” albo PPC (pay per click, płatność za kliknięcie).
+
+**Jak firmy łączą oba:** reklamy na start i przy sezonowych promocjach, SEO na długi termin. Dane z reklam, np. które frazy dają sprzedaż, podpowiadają, nad czym pracować w SEO.
+
+**Pułapka:** przekonanie, że płacenie za reklamy w Google poprawia pozycję w wynikach bezpłatnych. Nie poprawia: to dwa osobne systemy.
+
+**Czas:** około 20. minuty.
+
+</Notes>
+
+---
+
+<Section number="02" title="Intencja i słowa kluczowe" note="Za każdym zapytaniem stoi człowiek, który czegoś chce" />
+
+<Notes>
+
+**O czym mówisz:** Druga część. Słowo kluczowe to tylko zapis. Ważniejsze jest to, czego człowiek chce, wpisując je. Google ocenia strony przede wszystkim po tym, czy odpowiadają na tę potrzebę.
+
+**Co będzie w tej części:** cztery intencje wyszukiwania, długi ogon, skąd brać słowa kluczowe, jak przypisać je do podstron i pytanie kontrolne.
+
+**Czas:** około 20. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Intencja">Cztery powody, dla których ludzie szukają</Head>
+
+| Intencja | Człowiek chce | Przykład | Jaka strona wygrywa |
+| --- | --- | --- | --- |
+| Informacyjna | Dowiedzieć się | jak odkamienić czajnik | Poradnik, artykuł |
+| Nawigacyjna | Trafić w konkretne miejsce | allegro logowanie | Strona marki |
+| Porównawcza | Wybrać | najlepszy czajnik elektryczny 2026 | Ranking, porównanie, recenzje |
+| Zakupowa | Kupić albo zamówić | czajnik Bosch cena | Karta produktu, kategoria sklepu |
+
+<Notes>
+
+**O czym mówisz:** Każde zapytanie ma intencję, czyli cel. Strona, która nie pasuje do intencji, nie wypadnie wysoko, nawet jeśli zawiera dokładnie to słowo.
+
+**Co widać, wiersz po wierszu:** Intencja informacyjna: ktoś chce się czegoś dowiedzieć, np. jak odkamienić czajnik. Wygrywa poradnik. Nawigacyjna: ktoś chce trafić w konkretne miejsce, np. na stronę logowania Allegro. Wygrywa strona marki. Porównawcza: ktoś wybiera, np. szuka najlepszego czajnika. Wygrywają rankingi i recenzje. Zakupowa: ktoś chce kupić, np. wpisuje model i słowo „cena”. Wygrywa karta produktu w sklepie.
+
+**Pojęcia:** Intencja wyszukiwania, po angielsku search intent. Po angielsku cztery intencje to informational, navigational, commercial (investigation) i transactional. Fraza zakupowa to zapytanie, po którym ktoś jest blisko zakupu, np. zawiera słowa „cena”, „kup”, „sklep”.
+
+**Jak rozpoznać intencję w praktyce:** wpisać frazę w Google i zobaczyć, co jest w wynikach. Jeśli są same poradniki, Google uznał intencję za informacyjną i karta produktu tam nie wejdzie. To będzie pierwsze ćwiczenie.
+
+**Pułapka:** sklep, który próbuje wypozycjonować kartę produktu na frazę „jak wybrać czajnik”. Lepiej napisać poradnik i z niego linkować do produktów.
+
+</Notes>
+
+---
+
+<Head kicker="Słowa kluczowe">Długi ogon</Head>
+
+<TwoCol>
+<Col label="Krótkie frazy">
+
+- „buty”, „czajnik”, „hotel”
+- Ogromna liczba wyszukiwań
+- Ogromna konkurencja
+- Niejasna intencja
+
+</Col>
+<Col label="Długi ogon" panel>
+
+- „buty do biegania po asfalcie dla początkujących”
+- Mało wyszukiwań każdej frazy
+- Razem większość ruchu
+- Jasna intencja, wyższa konwersja
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Krótkie frazy kuszą liczbą wyszukiwań, ale dla mniejszej strony są prawie nieosiągalne. Ruch przynoszą tysiące dłuższych, konkretnych zapytań.
+
+**Co widać:** Po lewej krótkie frazy, np. „buty”. Szuka ich bardzo wielu ludzi, ale konkurencja jest ogromna, a intencja niejasna: ktoś chce kupić, zobaczyć zdjęcia, czy sprawdzić rozmiar? Po prawej długi ogon, np. „buty do biegania po asfalcie dla początkujących”. Każdej takiej frazy szuka niewiele osób, ale razem stanowią większość wyszukiwań, mają jasną intencję i lepiej konwertują.
+
+**Pojęcia:** Długi ogon, po angielsku long tail, to długie, konkretne zapytania o małej liczbie wyszukiwań. Nazwa pochodzi od kształtu wykresu: kilka popularnych fraz i bardzo długi „ogon” rzadkich. Fraza ogólna, po angielsku head term, to krótka, popularna fraza. Wolumen to liczba wyszukiwań frazy miesięcznie.
+
+**Związek z AI:** zapytania stają się coraz dłuższe i bardziej przypominają pytania zadawane w czacie. To wzmacnia znaczenie długiego ogona.
+
+**Przykład do opowiedzenia:** mała szkoła językowa nie wygra z frazą „angielski”. Może wygrać z frazą „angielski dla dzieci 6 lat” z nazwą dzielnicy.
+
+</Notes>
+
+---
+
+<Head kicker="Słowa kluczowe">Skąd brać słowa kluczowe</Head>
+
+<Tools>
+  <Tool name="Podpowiedzi Google" by="Autouzupełnianie" tag="darmowe">
+    To, co ludzie naprawdę wpisują. Dopiszcie literę alfabetu po frazie.
+  </Tool>
+  <Tool name="Podobne pytania" by="Na stronie wyników" tag="darmowe">
+    Pytania, które Google kojarzy z tematem. Gotowe śródtytuły do artykułu.
+  </Tool>
+  <Tool name="Google Trends" by="Popularność w czasie" tag="darmowe">
+    Sezonowość i porównanie fraz, także według regionów Polski.
+  </Tool>
+  <Tool name="Planer słów kluczowych" by="Google Ads" tag="konto">
+    Szacunkowa liczba wyszukiwań. Wymaga konta Google Ads.
+  </Tool>
+</Tools>
+
+<Caption>Płatne narzędzia, np. Senuto, Semrush, Ahrefs, pokazują dodatkowo, na jakie frazy jest widoczna konkurencja.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Cztery darmowe albo prawie darmowe źródła słów kluczowych. Trzy z nich będą w ćwiczeniach.
+
+**Co widać, karta po karcie:** Podpowiedzi Google: lista, która pojawia się pod polem wyszukiwania. Pokazuje to, co ludzie naprawdę wpisują. Trik: dopisać po frazie spację i kolejne litery alfabetu. Podobne pytania: rozwijane pytania na stronie wyników, gotowe śródtytuły do artykułu. Google Trends: pokazuje, jak popularność frazy zmienia się w czasie i w regionach, np. kiedy w Polsce szuka się „opony zimowe”. Planer słów kluczowych: narzędzie w Google Ads, które podaje szacunkową liczbę wyszukiwań. Wymaga konta Google Ads, ale nie wymaga płacenia za reklamy. Na dole płatne narzędzia, w tym polskie Senuto.
+
+**Pojęcia:** Autouzupełnianie, po angielsku autocomplete. Wolumen wyszukiwań to szacunkowa liczba wyszukiwań miesięcznie. Trudność frazy, po angielsku keyword difficulty, to ocena narzędzia, jak trudno wejść na pierwszą stronę. Search Console pokazuje też frazy, na które strona już się wyświetla, ale to dane z własnej strony, o których w części siódmej.
+
+**Pułapka:** Planer słów kluczowych bez aktywnej kampanii pokazuje przedziały, np. 1 tys. – 10 tys., a nie dokładne liczby. To wystarcza do porównania fraz.
+
+</Notes>
+
+---
+
+<Head kicker="Słowa kluczowe">Jedna intencja, jedna podstrona</Head>
+
+| Podstrona | Fraza główna | Frazy dodatkowe |
+| --- | --- | --- |
+| /kursy/angielski-dla-dzieci | angielski dla dzieci | kurs angielskiego dla dzieci, angielski 6 lat |
+| /kursy/angielski-matura | kurs maturalny angielski | przygotowanie do matury z angielskiego |
+| /blog/jak-uczyc-dziecko-angielskiego | jak uczyć dziecko angielskiego | nauka angielskiego w domu |
+
+<Explain>
+  <Term word="Kanibalizacja słów kluczowych">Sytuacja, w której kilka podstron tego samego serwisu walczy o tę samą frazę. Google nie wie, którą pokazać, i często żadna nie jest wysoko.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Po zebraniu słów kluczowych trzeba je rozdzielić między podstrony. Zasada: jedna intencja, jedna podstrona.
+
+**Co widać:** Mapa słów kluczowych dla szkoły językowej. Każda podstrona ma jedną frazę główną i kilka dodatkowych o tej samej intencji. Strona kursu dla dzieci celuje w „angielski dla dzieci”, strona kursu maturalnego w „kurs maturalny angielski”, a artykuł na blogu w pytanie informacyjne „jak uczyć dziecko angielskiego”. Na dole definicja kanibalizacji.
+
+**Pojęcia:** Mapa słów kluczowych, po angielsku keyword map, to tabela przypisująca frazy do podstron. Kanibalizacja to konkurencja własnych podstron o tę samą frazę. Klaster tematyczny, po angielsku topic cluster, to grupa artykułów wokół jednego tematu, połączonych linkami ze stroną główną tematu.
+
+**Związek z HTML:** fraza główna podstrony trafia do jej znacznika title, nagłówka h1 i adresu. Za chwilę, w części trzeciej.
+
+**Pułapka:** osobna podstrona dla każdej odmiany frazy, np. „angielski dla dzieci”, „angielski dzieci”, „kurs angielskiego dziecko”. Google rozumie, że to ta sama intencja, i taki serwis tylko się kanibalizuje.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Jaka to intencja?</Head>
+
+<Quiz
+  question="Ktoś wpisuje „opinie o Samsung Galaxy S26 czy warto”. Jaka strona ma największe szanse na wysoką pozycję?"
+  answers="Karta produktu w sklepie z przyciskiem „Kup”|Recenzja albo porównanie z opiniami|Strona główna Samsunga|Strona logowania do konta Samsung"
+  correct="2"
+  why="To intencja porównawcza: człowiek jeszcze wybiera. Wygrywają recenzje i porównania, a sklep zwykle dopiero przy frazie z „cena” albo „kup”."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie kontrolne do części drugiej. Poprawna odpowiedź to druga: recenzja albo porównanie.
+
+**Wyjaśnienie:** słowa „opinie” i „czy warto” pokazują, że człowiek jeszcze nie zdecydował. To intencja porównawcza, więc Google pokazuje recenzje, testy i porównania. Karta produktu odpowiada na intencję zakupową.
+
+**Dlaczego pozostałe są złe:** karta produktu pasuje do fraz typu „Galaxy S26 cena”. Strona główna producenta wygrywa przy zapytaniach nawigacyjnych, np. „samsung”. Strona logowania to czysta intencja nawigacyjna.
+
+**Jak to sprawdzić w praktyce:** wpisać zapytanie i zobaczyć, co jest w wynikach. Model telefonu w pytaniu jest przykładowy.
+
+**Czas:** około 35. minuty.
+
+</Notes>
+
+---
+
+<Section number="03" title="SEO na stronie" note="Wszystko, co autor strony ma w swoich rękach" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część: SEO na stronie, czyli elementy, nad którymi autor ma pełną kontrolę. Dobra wiadomość: to w dużej mierze porządny HTML i dobra treść.
+
+**Co będzie w tej części:** tytuł i opis, nagłówki, treść odpowiadająca na intencję, adres strony, linkowanie wewnętrzne, obrazy i dane strukturalne.
+
+**Czas:** około 35. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="SEO na stronie">Tytuł i opis: Wasza reklama w wyszukiwarce</Head>
+
+<TwoCol>
+<Col label="W kodzie">
+
+```html
+<title>Menu — Kawiarnia BREW</title>
+<meta name="description"
+  content="Kawa, herbata i ciasta.
+  Aktualne ceny.">
+```
+
+</Col>
+<Col label="W wynikach wyszukiwania" panel>
+
+kawiarnia-brew.pl › menu
+
+**Menu — Kawiarnia BREW**
+
+Kawa, herbata i ciasta. Aktualne ceny.
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="title">Najważniejszy pojedynczy znacznik dla wyszukiwarki. Każda podstrona ma własny, konkretny tytuł, najlepiej do około 60 znaków.</Term>
+  <Term word="Opis (meta description)">Jedno, dwa zdania zachęty, do około 150 znaków. Wyszukiwarka może go pokazać pod tytułem.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Tytuł i opis to reklama strony w wynikach wyszukiwania. Od nich zależy, czy ktoś kliknie.
+
+**Co widać:** Po lewej dwa znaczniki w kodzie: title z tekstem „Menu — Kawiarnia BREW” i meta description z dwoma zdaniami. Po prawej to, co z nich powstaje w wynikach wyszukiwania: adres strony, pod nim niebieski tytuł, a pod tytułem opis.
+
+**Pojęcia:** title to tytuł dokumentu. To najważniejszy pojedynczy znacznik dla wyszukiwarki. Meta description to opis strony w jednym, dwóch zdaniach.
+
+**Zasady:** Każda podstrona ma własny, konkretny tytuł, najlepiej do około 60 znaków. Opis ma do około 150 znaków. Długości są orientacyjne: dłuższy tekst wyszukiwarka utnie wielokropkiem.
+
+**Pokaz, 2 minuty:** wyszukaj w Google nazwę uczelni i pokaż, że niebieski nagłówek wyniku to treść znacznika title strony głównej.
+
+**Trzy częste błędy:** Ten sam tytuł na każdej podstronie. Tytuł „Strona główna” albo „Home”. Brak opisu.
+
+**Uczciwe zastrzeżenie:** wyszukiwarka nie musi użyć Waszego tytułu i opisu. Jeśli uzna, że inny fragment strony lepiej pasuje do pytania użytkownika, pokaże go zamiast nich. Dobry tytuł i opis zwiększają szansę, że pokaże to, co chcecie.
+
+</Notes>
+
+---
+
+<Head kicker="SEO na stronie">Nagłówki to spis treści strony</Head>
+
+<TwoCol>
+<Col label="Dobrze">
+
+```text
+h1 Kawiarnia BREW
+  h2 Menu
+    h3 Kawa
+    h3 Ciasta
+  h2 Kontakt
+```
+
+</Col>
+<Col label="Źle" alt>
+
+```text
+h1 Kawiarnia BREW
+h1 Menu
+      h4 Kawa
+  h2 Ciasta
+    h3 Kontakt
+```
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Hierarchia nagłówków">Jeden h1 jako tytuł strony, pod nim h2 jako rozdziały, pod nimi h3. Bez przeskakiwania poziomów.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Nagłówki od h1 do h6 tworzą spis treści strony. Wybiera się je według struktury, a nie według wielkości liter.
+
+**Co widać:** Po lewej dobry układ: jeden h1 „Kawiarnia BREW” jako tytuł strony. Pod nim dwa h2: „Menu” i „Kontakt”. Pod „Menu” dwa h3: „Kawa” i „Ciasta”. Po prawej zły układ z tymi samymi tekstami.
+
+**Błędy po prawej:** Dwa nagłówki h1. Przeskok z h1 od razu do h4. „Ciasta” jako h2, choć to podrozdział menu. „Kontakt” jako h3, czyli podrozdział ciast.
+
+**Skąd się biorą:** z wybierania nagłówka według wielkości liter. Ktoś chciał mniejszy napis, więc wziął h4. Wielkość ustawia się w CSS, a poziom nagłówka wybiera według struktury.
+
+**Pojęcia:** Hierarchia nagłówków to układ poziomów: jeden h1 jako tytuł strony, pod nim h2 jako rozdziały, pod nimi h3 jako podrozdziały. Bez przeskakiwania poziomów.
+
+**Dlaczego to ważne:** użytkownicy czytników ekranu najczęściej poruszają się po stronie właśnie po nagłówkach. Jeden klawisz przenosi do następnego. Wyszukiwarka używa nagłówków podobnie: jako konspektu strony.
+
+**Pokaz, jeśli jest czas:** rozszerzenie przeglądarki HeadingsMap albo zakładka Accessibility w narzędziach deweloperskich pokazuje konspekt dowolnej strony.
+
+</Notes>
+
+---
+
+<Head kicker="SEO na stronie">Treść, która odpowiada na pytanie</Head>
+
+<Agenda>
+  <AgendaItem title="Odpowiedź na początku" note="Pierwszy akapit odpowiada wprost. Szczegóły niżej" />
+  <AgendaItem title="Pełny temat" note="Podobne pytania jako śródtytuły, przykłady, liczby" />
+  <AgendaItem title="Coś własnego" note="Zdjęcia, doświadczenie, dane, których nie ma u konkurencji" />
+  <AgendaItem title="Łatwe do przeskanowania" note="Krótkie akapity, listy, tabele, pogrubienia" />
+  <AgendaItem title="Aktualna" note="Data aktualizacji i poprawione informacje, a nie nowy rok w tytule" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć cech treści, która wygrywa w wynikach. Google od lat powtarza to samo: pisz dla ludzi, a nie dla wyszukiwarki.
+
+**Co widać, punkt po punkcie:** Odpowiedź na początku: pierwszy akapit odpowiada na pytanie wprost, a szczegóły są niżej. Pełny temat: artykuł odpowiada też na pytania pokrewne, np. te z sekcji „Podobne pytania”, ma przykłady i liczby. Coś własnego: własne zdjęcia, doświadczenie, dane, czyli coś, czego nie ma w dziesięciu innych artykułach. Łatwe do przeskanowania: krótkie akapity, listy, tabele. Aktualna: treść jest naprawdę zaktualizowana, a nie tylko ma nowy rok w tytule.
+
+**Pojęcia:** Pomocna treść, po angielsku helpful content, to określenie z wytycznych Google na treść tworzoną przede wszystkim dla ludzi. Treść cienka, po angielsku thin content, to strona z niewielką ilością wartościowych informacji. Upychanie słów kluczowych, po angielsku keyword stuffing, to sztuczne powtarzanie frazy w tekście. To narusza zasady Google i szkodzi.
+
+Pytanie kontrolne Google dla autorów, warto je przeczytać: „Czy po przeczytaniu Twojej strony człowiek będzie miał poczucie, że dowiedział się wystarczająco dużo, żeby osiągnąć swój cel?”.
+
+**Źródło:** Google Search Central, „Creating helpful, reliable, people-first content”.
+
+</Notes>
+
+---
+
+<Head kicker="SEO na stronie">Adres i linki wewnętrzne</Head>
+
+<TwoCol>
+<Col label="Adres strony">
+
+- Krótki, czytelny, z frazą
+- `/kursy/angielski-dla-dzieci`
+- Nie `/index.php?id=4738&cat=2`
+- Małe litery, myślniki, bez polskich znaków
+
+</Col>
+<Col label="Linki wewnętrzne" panel>
+
+- Prowadzą robota i człowieka do ważnych stron
+- Tekst linku mówi, dokąd prowadzi
+- „Kurs angielskiego dla dzieci”, nie „kliknij tutaj”
+- Ważne strony mają najwięcej linków
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Dwie rzeczy, o których łatwo zapomnieć: adres strony i linki między podstronami tego samego serwisu.
+
+**Co widać:** Po lewej adres. Krótki, czytelny, z frazą główną, np. „/kursy/angielski-dla-dzieci”, a nie ciąg parametrów z numerami. Małe litery, słowa oddzielone myślnikami, bez polskich znaków, bo te w adresie zamieniają się w nieczytelne kody. Po prawej linki wewnętrzne. Prowadzą robota i użytkownika do ważnych podstron. Tekst linku mówi, dokąd prowadzi, a najważniejsze strony mają najwięcej linków z innych podstron.
+
+**Pojęcia:** URL (Uniform Resource Locator) to adres strony. Slug to końcowa, opisowa część adresu. Link wewnętrzny prowadzi do innej podstrony tego samego serwisu. Anchor, po polsku tekst kotwicy, to klikalny tekst linku. Strona osierocona, po angielsku orphan page, to podstrona, do której nie prowadzi żaden link wewnętrzny, więc robot może jej nie znaleźć.
+
+**Związek z HTML:** zasada „tekst linku mówi, dokąd prowadzi” była przy semantyce i dostępności. Jest dobra jednocześnie dla czytników ekranu i dla wyszukiwarki.
+
+**Pułapka:** zmiana adresów podstron przy nowej wersji serwisu bez przekierowań. Strona traci pozycje, bo stare adresy zwracają błąd 404. O przekierowaniach w części czwartej.
+
+</Notes>
+
+---
+
+<Head kicker="SEO na stronie">Obraz: nie tylko alt</Head>
+
+<Agenda>
+  <AgendaItem title="alt" note="Opisuje, co widać. Dla ozdobników pusty" />
+  <AgendaItem title="width i height" note="Przeglądarka rezerwuje miejsce, strona nie skacze przy wczytywaniu" />
+  <AgendaItem title='loading="lazy"' note="Obraz pobiera się dopiero, gdy użytkownik do niego przewinie" />
+  <AgendaItem title="Waga pliku" note="Zdjęcie na stronę to 100–300 kB, nie 5 MB" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Przy obrazie liczy się nie tylko opis alt. Są jeszcze trzy rzeczy, które wpływają na wygodę i szybkość strony.
+
+**Co widać, punkt po punkcie:** alt opisuje, co widać na obrazie. Dla ozdobników jest pusty. width i height, czyli szerokość i wysokość podane w kodzie: przeglądarka z góry rezerwuje miejsce na obraz i strona nie „skacze” przy wczytywaniu. `loading="lazy"` to leniwe wczytywanie: obraz pobiera się dopiero wtedy, gdy użytkownik do niego przewinie. Waga pliku: zdjęcie na stronę powinno ważyć 100 do 300 kB, a nie 5 MB.
+
+**Przykład skaczącej strony, który zna każdy:** chcemy kliknąć link, w tym momencie nad nim wczytuje się obraz, wszystko zjeżdża w dół i klikamy w reklamę.
+
+**O leniwym wczytywaniu:** to jeden atrybut, który potrafi skrócić ładowanie długiej strony o połowę. Nie dajemy go obrazom widocznym od razu po wejściu na stronę, bo te mają się wczytać natychmiast.
+
+**Po co to marketerowi:** szybkość strony wpływa i na zachowanie użytkowników, i na pozycję w wyszukiwarce. Do szybkości wrócimy w części o SEO technicznym. Opis alt pomaga też trafić do wyszukiwarki grafik.
+
+</Notes>
+
+---
+
+<Head kicker="SEO na stronie">Dane strukturalne i wyniki rozszerzone</Head>
+
+```html title="Dane strukturalne produktu (JSON-LD)"
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Czajnik elektryczny Aqua 1,7 l",
+  "offers": { "@type": "Offer", "price": "149.00", "priceCurrency": "PLN" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "128" }
+}
+</script>
+```
+
+<Explain>
+  <Term word="Dane strukturalne (schema.org)">Opis treści strony w formacie, który maszyna rozumie bez zgadywania: to jest produkt, to jego cena, to ocena.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Dane strukturalne mówią wyszukiwarce wprost, czym jest treść strony. Dzięki nim strona może dostać wynik rozszerzony, np. z gwiazdkami i ceną.
+
+**Co widać, linijka po linijce:** Znacznik script z typem application/ld+json zawiera opis w formacie JSON. @context wskazuje słownik schema.org. @type mówi, że to produkt. name to nazwa. offers to oferta z ceną 149 zł. aggregateRating to średnia ocena 4,6 z 128 opinii. Pod kodem definicja.
+
+**Pojęcia:** Schema.org to wspólny słownik typów danych, uzgodniony przez Google, Microsoft i inne wyszukiwarki. JSON-LD to format zapisu danych strukturalnych, zalecany przez Google. Wynik rozszerzony to wynik z dodatkowymi elementami. Popularne typy: Product (produkt), Recipe (przepis), Event (wydarzenie), LocalBusiness (firma lokalna), Article (artykuł), BreadcrumbList (ścieżka nawigacji).
+
+**Ważne zastrzeżenia:** dane strukturalne nie poprawiają bezpośrednio pozycji, tylko wygląd wyniku, a przez to szansę na kliknięcie. Google nie gwarantuje wyniku rozszerzonego. Od 2023 roku Google mocno ograniczył wyniki z pytaniami FAQ i wycofał wyniki typu HowTo, więc stare poradniki, które je polecają, są nieaktualne.
+
+**W praktyce:** sklepy na popularnych platformach, np. Shopify, WooCommerce czy Shoper, dodają dane produktów automatycznie. Sprawdza się je narzędziem Rich Results Test, które jest w „Zapasie” ćwiczeń.
+
+**Związek z JSON:** format JSON studenci znają z zajęć o API, jeśli byli na „Podstawach HTML i CSS”.
+
+**Czas:** około 50. minuty.
+
+</Notes>
+
+---
+
+<Section number="04" title="SEO techniczne" note="Czy wyszukiwarka może stronę znaleźć, odczytać i szybko pokazać" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część. Najlepsza treść nic nie da, jeśli robot nie może do niej dotrzeć albo strona ładuje się tak wolno, że ludzie wychodzą. SEO techniczne usuwa przeszkody.
+
+**Co będzie w tej części:** szybkość i Core Web Vitals, wersja na telefon, robots.txt i mapa witryny, duplikaty i canonical, przekierowania i błędy oraz strony oparte na JavaScripcie.
+
+**Czas:** około 50. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="SEO techniczne">Szybkość: trzy pomiary, które liczy Google</Head>
+
+| Wskaźnik | Co mierzy | Dobry wynik |
+| --- | --- | --- |
+| LCP | Kiedy widać główną treść strony | Do 2,5 sekundy |
+| INP | Jak szybko strona reaguje na kliknięcie | Do 200 milisekund |
+| CLS | Czy elementy skaczą podczas wczytywania | Do 0,1 |
+
+<Caption>Te trzy wskaźniki to Core Web Vitals. Zakładka Lighthouse w narzędziach deweloperskich mierzy je jednym kliknięciem.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Szybkość strony da się zmierzyć. Google używa trzech pomiarów i bierze je pod uwagę przy ustalaniu kolejności wyników wyszukiwania.
+
+**Co widać, wiersz po wierszu:** LCP mierzy, kiedy widać główną treść strony. Dobry wynik to do 2,5 sekundy. INP mierzy, jak szybko strona reaguje na kliknięcie. Dobry wynik to do 200 milisekund, czyli jednej piątej sekundy. CLS mierzy, czy elementy przesuwają się podczas wczytywania. Dobry wynik to do 0,1.
+
+**Pojęcia:** LCP to Largest Contentful Paint, czyli moment narysowania największego elementu treści, zwykle głównego zdjęcia albo nagłówka. INP to Interaction to Next Paint, czyli czas od kliknięcia do reakcji na ekranie. CLS to Cumulative Layout Shift, czyli łączne przesunięcie układu: liczba bez jednostki, im mniejsza, tym stabilniejsza strona. Core Web Vitals, czyli „podstawowe wskaźniki internetowe”, to wspólna nazwa tych trzech pomiarów.
+
+**Po ludzku:** jak szybko coś widać, jak szybko strona reaguje i czy nic nie ucieka spod palca.
+
+**Co psuje każdy z nich:** LCP: ciężkie zdjęcia. INP: nadmiar skryptów, zwłaszcza reklamowych i śledzących. CLS: obrazy bez podanych wymiarów. Dlatego obrazy mają w kodzie atrybuty width i height.
+
+**Po co to marketerowi:** wolna strona traci klientów, zanim zobaczą ofertę. A szybkość jest jednym z sygnałów branych pod uwagę przez wyszukiwarkę.
+
+**Pokaz, 2 minuty:** PageSpeed Insights (pagespeed.web.dev) dla dużego portalu informacyjnego. To samo narzędzie będzie w ćwiczeniach.
+
+**Źródło progów:** dokumentacja Google na web.dev, stan na 2026.
+
+</Notes>
+
+---
+
+<Head kicker="SEO techniczne">Telefon jest pierwszy</Head>
+
+<TwoCol>
+<Col label="Indeksowanie mobilne">
+
+- Google ocenia stronę w wersji na telefon
+- Treść ukryta na telefonie praktycznie nie istnieje
+- Od 2024 dotyczy wszystkich stron
+
+</Col>
+<Col label="Co sprawdzić" panel>
+
+- Meta viewport i układ responsywny
+- Tekst czytelny bez powiększania
+- Przyciski nie za blisko siebie
+- Brak okienek zasłaniających treść
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Większość wyszukiwań odbywa się na telefonach, więc Google ocenia strony przede wszystkim w wersji na telefon. Wersja na komputer ma znaczenie drugorzędne.
+
+**Co widać:** Po lewej zasada indeksowania mobilnego. Robot Google odwiedza stronę jak smartfon. Jeśli część treści jest widoczna tylko na komputerze, dla Google prawie jej nie ma. Od 2024 roku zasada obejmuje wszystkie strony. Po prawej, co sprawdzić: znacznik meta viewport i układ responsywny, czytelny tekst bez powiększania, przyciski nie za blisko siebie i brak natrętnych okienek zasłaniających treść.
+
+**Pojęcia:** Indeksowanie mobilne, po angielsku mobile-first indexing, to ocenianie strony na podstawie wersji na telefon. Meta viewport to znacznik w head, który mówi telefonowi, żeby nie udawał szerokiego ekranu. Strona responsywna dopasowuje układ do szerokości ekranu. Natrętna reklama pełnoekranowa, po angielsku intrusive interstitial, to okienko zasłaniające treść zaraz po wejściu, które Google traktuje jako sygnał złego doświadczenia.
+
+**Jak sprawdzić:** narzędzia deweloperskie w Chrome mają tryb urządzenia, a najlepszym testem jest prawdziwy telefon.
+
+**Źródło:** Google Search Central, ogłoszenie o zakończeniu przejścia na indeksowanie mobilne (2023–2024).
+
+</Notes>
+
+---
+
+<Head kicker="SEO techniczne">Robots.txt i mapa witryny</Head>
+
+<TwoCol>
+<Col label="robots.txt">
+
+```text
+User-agent: *
+Disallow: /koszyk/
+Disallow: /panel/
+Sitemap: https://sklep.pl/sitemap.xml
+```
+
+</Col>
+<Col label="sitemap.xml" panel>
+
+```xml
+<urlset xmlns="…">
+  <url>
+    <loc>sklep.pl/kawa</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+</urlset>
+```
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Dwa pliki, które pomagają robotom. robots.txt mówi, gdzie robot nie powinien chodzić, a mapa witryny podaje listę stron, które warto odwiedzić.
+
+**Co widać:** Po lewej plik robots.txt, który zawsze leży pod adresem domeny z dopiskiem /robots.txt. User-agent z gwiazdką znaczy „wszystkie roboty”. Disallow zabrania wchodzenia do koszyka i panelu, bo to strony bez wartości dla wyszukiwarki. Ostatnia linijka wskazuje mapę witryny. Po prawej fragment mapy witryny w XML: lista adresów, każdy z datą ostatniej zmiany. W prawdziwym pliku w miejscu wielokropka jest adres schematu http://www.sitemaps.org/schemas/sitemap/0.9. Na slajdzie zapis jest skrócony: w prawdziwej mapie adres w loc jest pełny, z https://.
+
+**Pojęcia:** robots.txt to plik z instrukcjami dla robotów. Disallow to zakaz odwiedzania ścieżki. Mapa witryny, po angielsku sitemap, to lista adresów stron w formacie XML. lastmod to data ostatniej modyfikacji. Meta robots noindex to znacznik w head strony, który mówi „nie dodawaj mnie do wyników”.
+
+**Najważniejsza pułapka:** robots.txt to nie sposób na ukrycie strony. Zakazuje odwiedzania, ale strona, do której prowadzą linki, może pojawić się w wynikach bez opisu. Żeby strona nie była w wynikach, używa się noindex, a żeby nikt jej nie zobaczył, hasła.
+
+Druga pułapka, która zdarza się w prawdziwych firmach: po wdrożeniu nowej wersji serwisu zostaje w robots.txt linijka „Disallow: /” z wersji testowej. Cała strona znika z Google w ciągu kilku tygodni.
+
+W ćwiczeniach studenci otworzą robots.txt prawdziwej strony.
+
+</Notes>
+
+---
+
+<Head kicker="SEO techniczne">Duplikaty, przekierowania, błędy</Head>
+
+<Tools>
+  <Tool name="Canonical" by="Która wersja jest główna" tag="duplikaty">
+    Ten sam produkt pod trzema adresami? Znacznik link rel canonical wskazuje jeden.
+  </Tool>
+  <Tool name="Przekierowanie 301" by="Strona się przeniosła" tag="na stałe">
+    Stary adres prowadzi do nowego i przekazuje mu wartość z wyszukiwarki.
+  </Tool>
+  <Tool name="Błąd 404" by="Strony nie ma" tag="do naprawy">
+    Własna strona błędu z wyszukiwarką i linkami, a ważne adresy przekierowane.
+  </Tool>
+  <Tool name="HTTPS" by="Szyfrowane połączenie" tag="standard">
+    Kłódka w pasku adresu. Wersja z http przekierowana na https.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Cztery techniczne tematy, które pojawiają się w każdym audycie SEO.
+
+**Co widać, karta po karcie:** Canonical: ta sama treść pod kilkoma adresami, np. z parametrami sortowania albo z kodem kampanii, to dla Google duplikaty. Znacznik link z rel="canonical" w head wskazuje, który adres jest główny. Przekierowanie 301: strona przeniosła się na stałe pod nowy adres. Stary adres odsyła do nowego, a wartość zebrana w wyszukiwarce przechodzi na nową stronę. Błąd 404: strona nie istnieje. Ważne stare adresy przekierowuje się, a strona błędu pomaga użytkownikowi znaleźć coś innego. HTTPS: szyfrowane połączenie jest dziś standardem i drobnym sygnałem dla Google.
+
+**Pojęcia:** Duplikat to ta sama albo prawie ta sama treść pod różnymi adresami. Canonical, po polsku adres kanoniczny, to wskazanie wersji głównej. Kod 301 to „przeniesiono na stałe”, 302 to „przeniesiono tymczasowo”, 404 to „nie znaleziono”. HTTPS (HyperText Transfer Protocol Secure) to szyfrowana wersja protokołu HTTP. Łańcuch przekierowań to kilka przekierowań po kolei, który spowalnia stronę.
+
+**Związek z innymi zajęciami:** kody odpowiedzi HTTP 200, 301 i 404 były na wykładzie o tym, jak programy rozmawiają ze sobą. Tu widać, po co marketerowi ta wiedza.
+
+**Pułapka:** przekierowanie wszystkich starych adresów na stronę główną. Google traktuje to jak błąd 404, bo strona główna nie odpowiada na to, czego szukał użytkownik. Każdy stary adres przekierowuje się do najbardziej podobnej nowej strony.
+
+</Notes>
+
+---
+
+<Head kicker="SEO techniczne">JavaScript i SEO</Head>
+
+<TwoCol>
+<Col label="Ryzyko">
+
+- Treść pojawia się dopiero po uruchomieniu skryptu
+- Robot renderuje później, czasem z błędami
+- Linki jako przyciski bez adresu
+- Inne roboty i czaty AI często nie uruchamiają JavaScriptu
+
+</Col>
+<Col label="Bezpieczne podejście" panel>
+
+- Najważniejsza treść w HTML od serwera
+- Linki jako zwykłe a href
+- Title, opis i nagłówki w źródle strony
+- Sprawdzenie: „Wyświetl źródło strony”
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Wiele nowoczesnych stron buduje treść JavaScriptem już w przeglądarce. Google potrafi to odczytać, ale z opóźnieniem i nie zawsze bezbłędnie. Inne roboty, w tym roboty narzędzi AI, często w ogóle tego nie robią.
+
+**Co widać:** Po lewej ryzyka. Treść pojawia się dopiero po uruchomieniu skryptu, a robot Google renderuje strony później niż je odwiedza i czasem z błędami. Linki zrobione jako przyciski bez adresu nie prowadzą robota dalej. Roboty wielu narzędzi AI i innych wyszukiwarek często nie uruchamiają JavaScriptu i widzą pustą stronę. Po prawej bezpieczne podejście: najważniejsza treść jest w HTML wysyłanym przez serwer, linki to zwykłe znaczniki a z atrybutem href, a title, opis i nagłówki są w źródle strony.
+
+**Pojęcia:** Renderowanie po stronie klienta, po angielsku client-side rendering, to budowanie treści przez JavaScript w przeglądarce. Renderowanie po stronie serwera, po angielsku server-side rendering, to wysyłanie gotowego HTML. Aplikacja jednostronicowa, po angielsku SPA (Single Page Application), to strona, która podmienia treść bez przeładowania. Frameworki takie jak Next.js potrafią generować gotowy HTML na serwerze.
+
+**Prosty test, który zrobi każdy marketer:** prawy przycisk myszy, „Wyświetl źródło strony” i wyszukanie w nim kluczowego zdania. Jeśli go nie ma, treść tworzy JavaScript. To będzie częścią audytu w ćwiczeniach.
+
+**Czas:** około 65. minuty.
+
+</Notes>
+
+---
+
+<Section number="05" title="Autorytet i linki" note="Co mówią o stronie inni" />
+
+<Notes>
+
+**O czym mówisz:** Piąta część. Treść i technika to to, co strona mówi o sobie. Autorytet to to, co mówią o niej inni: linki z innych stron, wzmianki, opinie. Dla Google to sygnał zaufania.
+
+**Co będzie w tej części:** linki zwrotne i ich jakość, E-E-A-T i SEO lokalne z Profilem Firmy w Google.
+
+**Czas:** około 65. minuty. Ta część trwa 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Linki">Linki zwrotne: głosy zaufania</Head>
+
+<TwoCol>
+<Col label="Wartościowe linki">
+
+- Z tematycznie powiązanych, znanych stron
+- Artykuł w mediach branżowych, raport, badanie
+- Partnerzy, organizacje, uczelnie
+- Zdobyte, bo treść warto polecić
+
+</Col>
+<Col label="Ryzykowne linki" alt>
+
+- Kupione pakiety „1000 linków”
+- Fałszywe katalogi i farmy stron
+- Wymiana linków na masową skalę
+- Spam w komentarzach
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Link z innej strony to dla Google jak polecenie. Liczy się nie liczba, tylko jakość: jeden link z ważnego portalu branżowego jest wart więcej niż tysiąc z przypadkowych stron.
+
+**Co widać:** Po lewej wartościowe linki: z powiązanych tematycznie i znanych stron, z artykułów w mediach, z partnerów i organizacji, zdobyte dlatego, że treść warto polecić. Po prawej ryzykowne: kupione pakiety, fałszywe katalogi i sieci stron stworzonych tylko dla linków, masowa wymiana linków i spam w komentarzach.
+
+**Pojęcia:** Link zwrotny, po angielsku backlink, to link z innej strony do naszej. Domena odsyłająca, po angielsku referring domain, to serwis, z którego prowadzi link. Atrybut rel="nofollow" i nowsze rel="sponsored" oznaczają link, który nie ma przekazywać zaufania, np. reklamowy albo sponsorowany. Link building to zdobywanie linków. Digital PR to zdobywanie wzmianek i linków przez działania prasowe, np. ciekawe badanie albo raport.
+
+**Zasada Google:** kupowanie i sprzedawanie linków przekazujących zaufanie narusza zasady dotyczące spamu. Linki sponsorowane trzeba oznaczać atrybutem sponsored.
+
+**Przykład dobrego digital PR:** sklep z rowerami publikuje raport o bezpieczeństwie ścieżek rowerowych w dużych miastach. Media lokalne cytują go i linkują. To zdobycie linków treścią, a nie kupowanie.
+
+**Źródło:** Google Search Central, zasady dotyczące spamu (link spam).
+
+</Notes>
+
+---
+
+<Head kicker="Zaufanie">E-E-A-T: kto to napisał i dlaczego wierzyć</Head>
+
+| Litera | Znaczenie | Jak to pokazać |
+| --- | --- | --- |
+| E | Doświadczenie (Experience) | Własne zdjęcia, „testowaliśmy przez miesiąc” |
+| E | Wiedza (Expertise) | Autor z kwalifikacjami, nota o autorze |
+| A | Autorytet (Authoritativeness) | Wzmianki i linki z uznanych miejsc |
+| T | Wiarygodność (Trust) | Dane firmy, kontakt, opinie, bezpieczna płatność |
+
+<Notes>
+
+**O czym mówisz:** E-E-A-T to skrót z wytycznych, według których ludzie oceniający jakość wyników pracują dla Google. Nie jest jednym czynnikiem rankingu, ale dobrze opisuje, czego Google szuka w stronach.
+
+**Co widać, wiersz po wierszu:** Doświadczenie: autor naprawdę używał produktu albo był w miejscu, o którym pisze, i to widać, np. własne zdjęcia. Wiedza: autor ma kwalifikacje, a strona to pokazuje, np. w nocie o autorze. Autorytet: inne uznane miejsca wspominają stronę i do niej linkują. Wiarygodność: dane firmy, kontakt, regulamin, prawdziwe opinie, bezpieczne płatności. Wiarygodność jest według wytycznych najważniejsza.
+
+**Pojęcia:** E-E-A-T to Experience, Expertise, Authoritativeness, Trust. YMYL (Your Money or Your Life) to tematy, które mogą wpłynąć na zdrowie, finanse albo bezpieczeństwo, np. leki, kredyty, prawo. Dla nich Google ma szczególnie wysokie wymagania. Wytyczne dla oceniających jakość, po angielsku Search Quality Rater Guidelines, to dokument dla osób, które ręcznie oceniają wyniki. Ich oceny pomagają Google sprawdzać algorytmy, ale nie zmieniają pozycji konkretnych stron.
+
+**Przykład:** artykuł o dawkowaniu leków napisany przez anonimowego autora bez źródeł przegra z artykułem podpisanym przez farmaceutę, z datą aktualizacji i źródłami.
+
+**Źródło:** Google Search Quality Rater Guidelines, aktualizacja ze stycznia 2025.
+
+</Notes>
+
+---
+
+<Head kicker="SEO lokalne">Firma na mapie</Head>
+
+<Tools>
+  <Tool name="Profil Firmy w Google" by="Wizytówka" tag="darmowy">
+    Nazwa, adres, telefon, godziny, kategoria, zdjęcia. Założenie i weryfikacja są bezpłatne.
+  </Tool>
+  <Tool name="Opinie" by="Głos klientów" tag="odpowiadać">
+    Liczba, ocena i odpowiedzi właściciela. Wpływają na kliknięcia i zaufanie.
+  </Tool>
+  <Tool name="Spójne dane" by="Wszędzie tak samo" tag="NAP">
+    Ta sama nazwa, adres i telefon na stronie, w katalogach i w mediach społecznościowych.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Dla kawiarni, fryzjera czy dentysty najważniejsze wyniki to mapa z trzema firmami. O wejściu do niej decyduje głównie Profil Firmy w Google, a nie strona internetowa.
+
+**Co widać, karta po karcie:** Profil Firmy w Google, dawniej Google Moja Firma: darmowa wizytówka z nazwą, adresem, telefonem, godzinami otwarcia, kategorią i zdjęciami. Opinie: liczba i średnia ocen oraz to, czy właściciel odpowiada, wpływają i na pozycję, i na decyzję klienta. Spójne dane: nazwa, adres i telefon wszędzie zapisane tak samo.
+
+**Pojęcia:** SEO lokalne, po angielsku local SEO, to widoczność w wynikach związanych z miejscem. NAP (Name, Address, Phone) to nazwa, adres i telefon firmy. Trzy czynniki pozycji w mapach według Google to trafność (czy firma pasuje do zapytania), odległość od szukającego i rozpoznawalność.
+
+**Pułapki:** kupowanie fałszywych opinii albo nagradzanie tylko za pozytywne opinie narusza zasady Google, a w Polsce także przepisy o nieuczciwych praktykach rynkowych, które egzekwuje UOKiK. Dopisywanie słów kluczowych do nazwy firmy w wizytówce, np. „Pizzeria Roma najlepsza pizza Wrocław”, też narusza zasady i może skończyć się zawieszeniem profilu.
+
+**Źródło:** pomoc Google, „Tips to improve your local ranking on Google”.
+
+**Czas:** około 75. minuty.
+
+</Notes>
+
+---
+
+<Section number="06" title="SEO w czasach AI" note="Odpowiedź zamiast listy linków" />
+
+<Notes>
+
+**O czym mówisz:** Szósta część. Wyszukiwanie zmienia się najszybciej od dwudziestu lat. Google odpowiada na pytania sam, a część ludzi szuka w czatach AI. SEO nie znika, ale zmienia się to, co znaczy „być widocznym”.
+
+**Co będzie w tej części:** AI Overviews i tryb AI w Google, widoczność w czatach AI, treści pisane przez AI i pytanie kontrolne.
+
+**Czas:** około 75. minuty. Ta część trwa 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="SEO w czasach AI">AI Overviews i tryb AI</Head>
+
+<TwoCol>
+<Col label="AI Overviews">
+
+- Odpowiedź AI nad wynikami
+- Linki do kilku źródeł
+- W Polsce od 2025 roku
+- Pojawia się przy części zapytań
+
+</Col>
+<Col label="Tryb AI (AI Mode)" panel>
+
+- Osobna karta, rozmowa jak w czacie
+- Pytania uzupełniające
+- Wyszukuje wiele zapytań naraz
+- Dostępny także po polsku
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Google ma dwa sposoby odpowiadania przez AI. AI Overviews pojawia się nad zwykłymi wynikami, a tryb AI to osobna karta wyszukiwarki, w której rozmawia się jak w czacie.
+
+**Co widać:** Po lewej AI Overviews: krótka odpowiedź wygenerowana przez model Gemini, z linkami do stron, z których korzysta. W Polsce dostępna od 2025 roku i pokazywana tylko przy części zapytań, głównie informacyjnych. Po prawej tryb AI: osobna karta z rozmową, w której można zadawać pytania uzupełniające. Google rozbija pytanie na wiele wyszukiwań naraz i składa odpowiedź. Tryb AI jest dostępny także w Polsce i po polsku, ale nie jest domyślnym widokiem wyszukiwarki.
+
+**Pojęcia:** AI Overviews, po polsku przegląd od AI. AI Mode, po polsku tryb AI. Rozgałęzianie zapytań, po angielsku query fan-out, to technika, w której system zadaje wiele pomocniczych wyszukiwań, żeby odpowiedzieć na jedno pytanie. Cytowanie to link do źródła w odpowiedzi AI.
+
+**Co to znaczy dla stron:** odpowiedzi AI zmniejszają liczbę kliknięć przy prostych pytaniach. Wydawcy i serwisy poradnikowe raportują spadki ruchu. Jednocześnie bycie cytowanym źródłem buduje rozpoznawalność, a kliknięcia z odpowiedzi AI bywają bardziej świadome.
+
+Według Google do odpowiedzi AI nie trzeba robić nic specjalnego: obowiązują te same zasady co w zwykłym SEO, czyli dostępność dla robota, dobra treść i dane strukturalne zgodne z treścią.
+
+**Uwaga:** dostępność funkcji w krajach i językach zmienia się szybko. Sprawdź przed zajęciami, jak wyglądają wyniki w Polsce.
+
+**Źródła:** ogłoszenia Google o rozszerzeniu AI Overviews i AI Mode (2025), polskie omówienia (benchmark.pl, antyweb.pl), Google Search Central, „AI features and your website”.
+
+</Notes>
+
+---
+
+<Head kicker="SEO w czasach AI">Widoczność w czatach AI</Head>
+
+<Agenda>
+  <AgendaItem title="Czaty szukają w internecie" note="ChatGPT, Perplexity, Gemini i Copilot podają źródła" />
+  <AgendaItem title="Czytają tekst, nie skrypty" note="Treść w HTML, jasna struktura, konkretne odpowiedzi" />
+  <AgendaItem title="Ufają wzmiankom" note="Marka opisywana w wielu miejscach jest częściej polecana" />
+  <AgendaItem title="Ruch trudniej zmierzyć" note="Część wizyt z czatów wygląda w analityce jak ruch bezpośredni" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Coraz więcej osób zadaje pytania czatom AI zamiast wyszukiwarce. Czaty z dostępem do internetu też korzystają ze stron i podają źródła, więc pojawia się nowa dziedzina: widoczność w odpowiedziach AI.
+
+**Co widać, punkt po punkcie:** Czaty szukają w internecie: ChatGPT, Perplexity, Gemini i Copilot przy wielu pytaniach wyszukują strony i pokazują linki do źródeł. Czytają tekst, a nie skrypty: roboty narzędzi AI często nie uruchamiają JavaScriptu, więc liczy się treść w HTML, jasna struktura i konkretne odpowiedzi. Ufają wzmiankom: marka opisywana w wielu wiarygodnych miejscach, np. w recenzjach, rankingach i mediach, częściej pojawia się w odpowiedziach. Ruch trudniej zmierzyć: część wizyt z czatów nie przekazuje źródła i w GA4 wygląda jak ruch bezpośredni.
+
+**Pojęcia:** GEO (Generative Engine Optimization) albo AIO to nazwy na optymalizację pod odpowiedzi generowane przez AI. LLM (Large Language Model) to duży model językowy, np. GPT, Claude, Gemini. Robot AI to program, który pobiera strony dla narzędzi AI, np. GPTBot. Plik llms.txt to proponowany standard opisu strony dla modeli AI, na razie bez potwierdzonego znaczenia dla wyszukiwarek.
+
+**Uczciwie:** to nowa dziedzina i wiele porad w internecie to przypuszczenia. Pewne jest jedno: dobre SEO, czyli dostępna, konkretna i wiarygodna treść, pomaga także w czatach.
+
+**Pułapka:** blokowanie wszystkich robotów AI w robots.txt bez namysłu. To decyzja biznesowa: wydawca może chcieć chronić treść, a sklep zwykle chce, żeby czaty polecały jego produkty.
+
+</Notes>
+
+---
+
+<Head kicker="SEO w czasach AI">Treści pisane przez AI</Head>
+
+<TwoCol>
+<Col label="Google pozwala">
+
+- AI jako narzędzie do pisania jest dozwolone
+- Liczy się jakość i wartość dla czytelnika
+- Człowiek sprawdza fakty i dodaje własną wiedzę
+
+</Col>
+<Col label="Google karze" alt>
+
+- Masowe strony bez wartości, np. 1000 artykułów w tydzień
+- Przepisane cudze treści
+- Teksty bez sprawdzonych faktów
+- To spam skalowany, niezależnie od narzędzia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Najczęstsze pytanie studentów: czy Google karze za teksty pisane przez AI? Nie za samo użycie AI, ale za masową produkcję treści bez wartości, czym AI bardzo to ułatwia.
+
+**Co widać:** Po lewej, na co Google pozwala. Użycie AI jako narzędzia jest dozwolone, bo liczy się jakość i wartość dla czytelnika, a nie sposób powstania tekstu. Człowiek powinien sprawdzić fakty i dodać własną wiedzę. Po prawej, za co Google karze: masowe tworzenie stron bez wartości, przepisywanie cudzych treści i publikowanie tekstów bez sprawdzonych faktów. Google nazywa to nadużyciem treści na dużą skalę i traktuje jak spam niezależnie od tego, czy tekst pisał człowiek, czy AI.
+
+**Pojęcia:** Spam skalowany, po angielsku scaled content abuse, to tworzenie wielu stron głównie po to, żeby manipulować wynikami. Działanie ręczne, po angielsku manual action, to kara nałożona przez pracownika Google, widoczna w Search Console. Aktualizacja główna, po angielsku core update, to duża zmiana algorytmu, po której pozycje wielu stron się przesuwają.
+
+**Co mówią wytyczne z 2025 roku:** oceniający jakość mają dawać najniższą ocenę stronom, których główna treść jest skopiowana, przerobiona albo wygenerowana automatycznie z niewielką wartością dla odwiedzających.
+
+**Dobra praktyka do powiedzenia:** AI dobrze nadaje się do konspektu, wersji roboczej, pomysłów na nagłówki i poprawek językowych. Fakty, przykłady i doświadczenie musi dodać człowiek, inaczej tekst niczym nie różni się od tysiąca innych.
+
+**Źródła:** Google Search Central, „Google Search's guidance about AI-generated content” i zasady dotyczące spamu, Search Quality Rater Guidelines (styczeń 2025).
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Co pomaga stronie w Google?</Head>
+
+<Quiz
+  question="Sklep chce szybko zwiększyć ruch z Google. Który pomysł jest najlepszy?"
+  answers="Wygenerować AI 500 artykułów na różne frazy w miesiąc|Kupić pakiet 1000 linków z katalogów|Napisać 10 porządnych poradników na pytania klientów, z własnymi zdjęciami i linkami do produktów|Wpisać frazę „tanie buty” 30 razy w stopce strony"
+  correct="3"
+  why="Pomocna treść na prawdziwe pytania klientów to jedyny pomysł zgodny z zasadami Google. Masowe teksty bez wartości, kupione linki i upychanie słów kluczowych to spam."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie kontrolne do części piątej i szóstej. Poprawna odpowiedź to trzecia.
+
+**Wyjaśnienie:** kilka porządnych poradników odpowiadających na prawdziwe pytania klientów, z własnymi zdjęciami i linkami do produktów, łączy wszystko z wykładu: intencję, treść, linkowanie wewnętrzne i E-E-A-T.
+
+**Dlaczego pozostałe są złe:** 500 artykułów z AI bez sprawdzenia to spam skalowany. Pakiet tysiąca linków z katalogów to spam linkowy. Wpisanie frazy 30 razy w stopce to upychanie słów kluczowych. Każde z nich może skończyć się spadkiem pozycji albo karą.
+
+**Uczciwe uzupełnienie:** „szybko” w SEO nie istnieje. Nawet najlepsze poradniki potrzebują zwykle kilku tygodni albo miesięcy, żeby zacząć przynosić ruch. Jeśli ruch jest potrzebny od jutra, służą do tego reklamy, czyli temat następnych zajęć.
+
+**Czas:** około 85. minuty.
+
+</Notes>
+
+---
+
+<Section number="07" title="Pomiar" note="Bez pomiaru SEO to wiara" />
+
+<Notes>
+
+**O czym mówisz:** Siódma, krótka część. Jak sprawdzić, czy SEO działa, i jakie liczby pokazywać szefowi albo klientowi.
+
+**Co będzie w tej części:** Search Console, wskaźniki SEO i podsumowanie.
+
+**Czas:** około 85. minuty. Ta część trwa 5 minut, potem ćwiczenia.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Search Console i wskaźniki SEO</Head>
+
+<TwoCol>
+<Col label="Google Search Console">
+
+- Wyświetlenia, kliknięcia, CTR, średnia pozycja
+- Zapytania, na które strona się pokazuje
+- Błędy indeksowania i Core Web Vitals
+- Dane z 16 miesięcy, darmowe
+
+</Col>
+<Col label="Co raportować" panel>
+
+- Kliknięcia z wyników bezpłatnych
+- Konwersje z Organic Search w GA4
+- Widoczność na frazy z mapy słów kluczowych
+- Zmiana rok do roku, nie dzień do dnia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Search Console to darmowe narzędzie Google dla właścicieli stron i podstawowe źródło danych SEO. Pokazuje to, czego nie widać w GA4: co działo się w wyszukiwarce przed kliknięciem.
+
+**Co widać:** Po lewej Search Console. Liczba wyświetleń strony w wynikach, kliknięć, odsetek kliknięć i średnia pozycja. Lista zapytań, na które strona się pokazuje. Informacje o błędach indeksowania i o Core Web Vitals. Dane z ostatnich 16 miesięcy. Po prawej, co raportować: kliknięcia z wyników bezpłatnych, konwersje z kanału Organic Search w GA4, widoczność na frazy z mapy słów kluczowych i zmianę rok do roku, bo SEO ma sezonowość, a pozycje wahają się z dnia na dzień.
+
+**Pojęcia:** Wyświetlenie, po angielsku impression, to pokazanie strony w wynikach. CTR (Click-Through Rate) to odsetek wyświetleń zakończonych kliknięciem. Średnia pozycja to średnie miejsce strony w wynikach dla danych zapytań. Organic Search to w GA4 kanał bezpłatnych wyników wyszukiwania.
+
+**Dlaczego oba narzędzia:** GA4 nie pokazuje słów kluczowych z bezpłatnych wyników Google, bo są ukryte ze względu na prywatność. Search Console nie pokazuje, co ludzie robią po wejściu. Razem dają pełny obraz.
+
+**Ile trwa SEO:** pierwsze efekty zwykle po kilku tygodniach, wyraźne po kilku miesiącach. Kto obiecuje pierwsze miejsce w Google w tydzień, nie mówi prawdy.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Wyszukiwarka" note="Znaleźć, zapisać, ułożyć. Strona spoza indeksu nie istnieje" />
+  <AgendaItem title="Intencja" note="Strona musi pasować do tego, czego człowiek chce" />
+  <AgendaItem title="Na stronie" note="Title, opis, nagłówki, treść, linki, dane strukturalne" />
+  <AgendaItem title="Technika" note="Szybkość, telefon, robots.txt, canonical, przekierowania" />
+  <AgendaItem title="Autorytet" note="Wartościowe linki, E-E-A-T, wizytówka w Mapach" />
+  <AgendaItem title="AI" note="Te same zasady, mniej kliknięć z prostych pytań" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie wykładu w sześciu hasłach, przed ćwiczeniami.
+
+**Co powtarzasz:** Wyszukiwarka znajduje strony, zapisuje je w indeksie i układa wyniki, a strona spoza indeksu nie pojawi się nigdzie. Strona musi pasować do intencji, czyli tego, czego człowiek chce. Na stronie liczą się title, opis, nagłówki, pomocna treść, linki wewnętrzne i dane strukturalne. Technika usuwa przeszkody: szybkość, wersja na telefon, robots.txt, canonical, przekierowania. Autorytet budują wartościowe linki, wiarygodność i wizytówka w Mapach. AI zmienia stronę wyników, ale nie zasady: dobra, dostępna treść pomaga i w Google, i w czatach.
+
+**Przejście do ćwiczeń:** teraz sprawdzimy to wszystko na prawdziwych stronach i w prawdziwych wynikach.
+
+</Notes>
+
+---
+
+<Section number="08" title="Ćwiczenia" note="Prawdziwe wyniki, prawdziwe strony" />
+
+<Notes>
+
+**O czym mówisz:** Blok ćwiczeń, około 45 minut, na komputerach. Studenci pracują w parach, w przeglądarce, bez zakładania kont.
+
+**Co będzie w tej części:** cztery zadania: anatomia strony wyników, szybki audyt strony, słowa kluczowe i napisanie własnego wyniku w Google. Po każdym krótkie omówienie, 1–2 minuty.
+
+**Czas:** zadania 8, 12, 10 i 10 minut, czyli 40 minut, plus omówienie. Gdy zostanie czas, „Zapas”.
+
+**Przygotowanie:** niech każda para wybierze na początku jedną stronę do audytu, np. stronę lokalnej firmy, sklepu albo uczelni. Do zadania 4 przyda się narzędzie podglądu wyniku, np. dowolny „SERP snippet preview” w wyszukiwarce, albo po prostu liczenie znaków w edytorze.
+
+</Notes>
+
+---
+
+<Exercise title="Anatomia wyników" time="8 min" result="Dla każdego zapytania: intencja i elementy strony wyników, które się pojawiły.">
+
+1. Otwórzcie okno prywatne i wyszukajcie: „jak usunąć plamę z wina”.
+2. Potem: „buty do biegania damskie”, a na koniec „pizzeria” z nazwą Waszego miasta.
+3. Dla każdego zapytania zapiszcie intencję: informacyjna, nawigacyjna, porównawcza, zakupowa.
+4. Zapiszcie, jakie elementy widzicie: AI Overviews, reklamy, mapa, podobne pytania, wyniki rozszerzone.
+5. **Dla szybszych:** na którym miejscu, licząc od góry ekranu, jest pierwszy wynik bezpłatny?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Pierwsze zadanie. Studenci rozpoznają intencję i elementy strony wyników na trzech bardzo różnych zapytaniach.
+
+**Co robią studenci:** Wyszukują trzy frazy w oknie prywatnym, żeby ograniczyć personalizację. Dla każdej zapisują intencję i elementy strony wyników.
+
+**Czego się spodziewać:** „jak usunąć plamę z wina” to intencja informacyjna, często z AI Overviews, podobnymi pytaniami i filmami. „buty do biegania damskie” to intencja zakupowa albo porównawcza, z reklamami, wynikami produktowymi i sklepami. „pizzeria” z miastem to zapytanie lokalne z mapą i pakietem trzech firm.
+
+**Po co krok dla szybszych:** pokazuje, jak nisko na ekranie bywa pierwszy wynik bezpłatny. To argument za tym, że pierwsza pozycja w SEO to dziś często połowa ekranu niżej niż kiedyś.
+
+**Pułapka:** wyniki różnią się między osobami, nawet w oknie prywatnym, bo zależą od lokalizacji. Przy omawianiu porównajcie dwie pary.
+
+**Czas:** 8 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Szybki audyt strony" time="12 min" result="Krótka lista: wyniki PageSpeed, title, opis i H1, robots.txt i mapa witryny, trzy rzeczy do poprawy.">
+
+1. Wybierzcie stronę: lokalna firma, sklep albo strona uczelni.
+2. Sprawdźcie ją w **PageSpeed Insights** (pagespeed.web.dev) w wersji na telefon. Zapiszcie LCP, INP i CLS.
+3. „Wyświetl źródło strony”: znajdźcie title, meta description i nagłówek h1.
+4. Dopiszcie do domeny `/robots.txt`. Czy jest tam mapa witryny?
+5. **Dla szybszych:** czy najważniejsze zdanie ze strony jest w źródle, czy dopisuje je JavaScript?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Drugie zadanie, najdłuższe. Studenci robią szybki audyt prawdziwej strony z części trzeciej i czwartej wykładu.
+
+**Co robią studenci:** Wklejają adres strony do PageSpeed Insights i zapisują trzy wskaźniki Core Web Vitals dla telefonu. Otwierają źródło strony skrótem Ctrl+U albo Cmd+Option+U i wyszukują w nim title, meta name="description" i h1. Dopisują do adresu domeny /robots.txt i sprawdzają, czy jest tam linijka Sitemap. Na koniec zapisują trzy rzeczy do poprawy.
+
+**Czego się spodziewać:** wiele stron lokalnych firm ma tytuł „Strona główna”, brak opisu, kilka h1 albo żadnego i słabe wyniki szybkości na telefonie przez ciężkie zdjęcia. To dobry materiał do omówienia.
+
+**Pojęcia przypomnienie:** dane terenowe w PageSpeed Insights to wyniki prawdziwych użytkowników Chrome, a dane laboratoryjne to symulacja. Dla małych stron danych terenowych może nie być, wtedy patrzy się na laboratoryjne.
+
+**Pułapka:** brak robots.txt nie jest błędem. Strona bez tego pliku jest w całości dostępna dla robotów.
+
+**Czas:** 12 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Słowa kluczowe dla firmy" time="10 min" result="Tabela: 10 fraz, intencja każdej i propozycja podstrony.">
+
+1. Wymyślcie firmę: szkoła tańca, sklep z kawą albo warsztat rowerowy w Waszym mieście.
+2. Zbierzcie frazy z **podpowiedzi Google**: wpiszcie główną frazę i dopisujcie kolejne litery.
+3. Dodajcie pytania z sekcji **Podobne pytania**.
+4. Sprawdźcie w **Google Trends**, kiedy w roku fraza jest najpopularniejsza.
+5. **Dla szybszych:** przypiszcie każdą frazę do podstrony, tak jak w mapie słów kluczowych.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Trzecie zadanie. Studenci zbierają frazy z darmowych źródeł i określają intencję każdej z nich.
+
+**Co robią studenci:** Wybierają firmę. Wpisują w Google główną frazę, np. „szkoła tańca” z miastem, i zapisują podpowiedzi, dopisując kolejne litery alfabetu. Dodają pytania z sekcji „Podobne pytania”. W Google Trends (trends.google.com) ustawiają kraj Polska i okres 5 lat, żeby zobaczyć sezonowość. Zapisują dziesięć fraz z intencją.
+
+**Przykładowe odpowiedzi dla warsztatu rowerowego:** „serwis rowerowy” z miastem (zakupowa, lokalna), „ile kosztuje przegląd roweru” (informacyjna z zamiarem zakupu), „jak wymienić dętkę” (informacyjna, dobra na poradnik), „przegląd roweru przed sezonem” (sezonowa, szczyt wiosną w Google Trends).
+
+**Na co zwrócić uwagę przy omawianiu:** czy frazy informacyjne trafiają do poradników, a zakupowe na strony oferty. Czy studenci zauważyli sezonowość.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Napisz wynik w Google" time="10 min" result="Title do ok. 60 znaków, meta description do ok. 155 znaków i h1 dla jednej frazy.">
+
+1. Wybierzcie jedną frazę z poprzedniego zadania.
+2. Napiszcie **title**: fraza na początku, nazwa firmy na końcu, do ok. 60 znaków.
+3. Napiszcie **meta description**: korzyść i zachęta do kliknięcia, do ok. 155 znaków.
+4. Napiszcie **h1** strony: może różnić się od title, ale o tym samym.
+5. **Dla szybszych:** porównajcie swój wynik z trzema konkurentami w Google. Czym się wyróżnia?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Czwarte zadanie. Studenci piszą „reklamę” swojej strony w bezpłatnych wynikach.
+
+**Co robią studenci:** Piszą title, meta description i h1 dla jednej frazy. Liczą znaki w edytorze albo w narzędziu podglądu wyniku.
+
+Przykładowa odpowiedź dla frazy „serwis rowerowy Wrocław Krzyki”: title „Serwis rowerowy Wrocław Krzyki – przegląd od 89 zł | Szprycha” (około 60 znaków). Meta description: „Przegląd i naprawa roweru w 48 godzin. Odbiór z domu na Krzykach, gwarancja na usługę. Sprawdź cennik i zarezerwuj termin online.” h1: „Serwis rowerowy na Krzykach”. Ceny i nazwa są wymyślone.
+
+**Na co zwrócić uwagę przy sprawdzaniu:** czy fraza jest na początku tytułu, czy opis ma konkretną korzyść i wezwanie do działania, czy długości mieszczą się w limitach. Długość tytułu Google liczy w pikselach, więc 60 znaków to orientacja.
+
+**Związek z reklamami:** tekst reklamy w Google Ads ma bardzo podobne zasady, tylko ostrzejsze limity znaków. Następne zajęcia.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Na koniec">Pytania kontrolne</Head>
+
+<Agenda>
+  <AgendaItem title="Jakie są trzy etapy pracy wyszukiwarki?" />
+  <AgendaItem title="Wymień cztery intencje wyszukiwania i podaj przykłady" />
+  <AgendaItem title="Czym jest długi ogon i dlaczego jest ważny?" />
+  <AgendaItem title="Do czego służą robots.txt, a do czego noindex?" />
+  <AgendaItem title="Co oznacza skrót E-E-A-T?" />
+  <AgendaItem title="Czy Google karze za treści pisane przez AI?" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć pytań kontrolnych na zamknięcie, odpowiedzi z sali. Nadają się na pytania zaliczeniowe.
+
+**Odpowiedzi:** Pierwsze: crawling, czyli odwiedzanie stron przez robota, indeksowanie, czyli zapisanie w bazie, i ranking, czyli ustalanie kolejności. Drugie: informacyjna (jak odkamienić czajnik), nawigacyjna (allegro logowanie), porównawcza (najlepszy czajnik), zakupowa (czajnik Bosch cena). Trzecie: długie, konkretne zapytania o małej liczbie wyszukiwań, które razem dają większość ruchu i lepiej konwertują. Czwarte: robots.txt zakazuje robotom odwiedzania ścieżek, a noindex mówi, żeby nie pokazywać strony w wynikach. Piąte: doświadczenie, wiedza, autorytet i wiarygodność. Szóste: nie za samo użycie AI, ale za masowe tworzenie treści bez wartości, czyli spam skalowany.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="SEO to odpowiadanie na pytania lepiej niż inni"
+  lead="Technika otwiera drzwi, treść odpowiada na pytanie, a autorytet sprawia, że Google Wam wierzy."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie. Zmieniają się algorytmy, przychodzi AI, ale zasada zostaje ta sama: wygrywa strona, która najlepiej odpowiada na pytanie człowieka.
+
+**Jak to podsumować:** technika sprawia, że wyszukiwarka może stronę znaleźć i szybko pokazać. Treść odpowiada na pytanie lepiej niż konkurencja. Autorytet, czyli linki, opinie i wiarygodność, sprawia, że Google ufa tej odpowiedzi.
+
+**Zapowiedź:** następne zajęcia o reklamach płatnych, czyli o drugiej połowie strony wyników.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Dane strukturalne i firma w Mapach" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa, gdy zostanie czas. Dwa zadania w przeglądarce, razem około 15 minut.
+
+**Co jest w środku:** test danych strukturalnych na stronie sklepu i ocena wizytówki lokalnej firmy w Mapach Google.
+
+</Notes>
+
+---
+
+<Exercise title="Wyniki rozszerzone" time="7 min" result="Lista typów danych strukturalnych na stronie produktu i przepisu.">
+
+1. Otwórzcie **Rich Results Test** (search.google.com/test/rich-results).
+2. Wklejcie adres karty produktu z dużego sklepu internetowego.
+3. Jakie typy danych wykrył test: Product, Offer, Review, BreadcrumbList?
+4. Zróbcie to samo dla strony z przepisem kulinarnym.
+5. **Dla szybszych:** wyszukajcie ten produkt i przepis w Google. Czy wynik ma gwiazdki albo cenę?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie dodatkowe do slajdu o danych strukturalnych. Studenci sprawdzają, jakie dane maszynowe mają prawdziwe strony.
+
+**Co robią studenci:** Wklejają adres karty produktu do Rich Results Test i odczytują wykryte typy, np. Product z ceną i oceną albo BreadcrumbList, czyli ścieżkę nawigacji. Powtarzają test dla strony z przepisem, gdzie zwykle jest typ Recipe z czasem przygotowania i oceną.
+
+**Czego się spodziewać:** duże sklepy i serwisy kulinarne prawie zawsze mają dane strukturalne. W wynikach Google przepisy często mają zdjęcie, ocenę i czas przygotowania.
+
+**Pojęcia:** Rich Results Test to narzędzie Google do sprawdzania, czy strona może dostać wynik rozszerzony. Schema Markup Validator (validator.schema.org) sprawdza wszystkie typy schema.org, także te, których Google nie wykorzystuje.
+
+**Czas:** 7 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Firma w Mapach" time="8 min" result="Ocena wizytówki lokalnej firmy: pięć rzeczy dobrze, trzy do poprawy.">
+
+1. Wyszukajcie w Google lub w Mapach usługę z miastem, np. „fryzjer” albo „warsztat”.
+2. Wybierzcie firmę z pakietu trzech i otwórzcie jej wizytówkę.
+3. Sprawdźcie: kategoria, godziny, zdjęcia, strona www, liczba i ocena opinii.
+4. Czy właściciel odpowiada na opinie, także negatywne?
+5. **Dla szybszych:** porównajcie z firmą z dalszej pozycji. Czym się różnią wizytówki?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie dodatkowe do slajdu o SEO lokalnym. Studenci oceniają prawdziwą wizytówkę firmy.
+
+**Co robią studenci:** Wyszukują usługę lokalną, otwierają wizytówkę jednej z trzech firm z mapy i sprawdzają kompletność danych: kategorię, godziny, zdjęcia, stronę, opinie i odpowiedzi właściciela. Porównują z firmą z dalszej pozycji.
+
+**Czego się spodziewać:** firmy z pakietu trzech zwykle mają dużo opinii, kompletne dane i aktualne zdjęcia. Firmy niżej często nie mają godzin, zdjęć albo odpowiedzi na opinie. Odległość od szukającego też ma znaczenie, więc nie każda różnica wynika z jakości wizytówki.
+
+**Na co zwrócić uwagę:** czy w nazwie firmy nie ma dopisanych słów kluczowych, co narusza zasady Google. Studenci zwykle znajdują przynajmniej jeden taki przykład.
+
+**Czas:** 8 minut.
+
+</Notes>

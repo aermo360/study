@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.22.0] - 2026-10-23
+
+### Added
+- Nowy folder „Marketing internetowy” (bez przypisanego przedmiotu) z dwiema prezentacjami, każda na 90 minut wykładu i około 45 minut ćwiczeń na komputerach:
+  - „SEO · Wykład i ćwiczenia” (`/s/seo`, 48 slajdów): jak działa wyszukiwarka i strona wyników z AI Overviews, wyszukiwania bez kliknięcia, intencja i długi ogon, źródła słów kluczowych i mapa słów kluczowych, title, opis, nagłówki, treść, adresy, linki wewnętrzne, obrazy, dane strukturalne, Core Web Vitals, indeksowanie mobilne, robots.txt i mapa witryny, canonical i przekierowania, JavaScript, linki zwrotne, E-E-A-T, SEO lokalne, AI Overviews i tryb AI, widoczność w czatach AI, treści z AI według zasad Google, Search Console. Ćwiczenia: anatomia wyników, audyt w PageSpeed Insights i źródle strony, słowa kluczowe z podpowiedzi i Google Trends, własny wynik w Google; „Zapas”: Rich Results Test i wizytówka w Mapach.
+  - „Reklamy płatne · Wykład i ćwiczenia” (`/s/paid-ads`, 49 slajdów): media płatne, własne i pozyskane, modele rozliczeń, platformy, aukcja i ranking reklamy w Google, wynik jakości z przykładem liczbowym, aukcja w Meta, rodzaje kampanii Google Ads, typy dopasowania i słowa wykluczające, RSA i zasoby, struktura konta i inteligentne stawki, Meta (struktura, cele, odbiorcy, kreacja), Advantage+, TikTok i LinkedIn, metryki, rachunek od budżetu do zysku, piksel, Conversions API i Consent Mode, UTM, atrybucja, przyrostowość, budżet i faza nauki, DSA i oznaczanie reklam. Ćwiczenia: Biblioteka reklam Meta, Centrum przejrzystości reklam Google, kampania w arkuszu, rachunek kampanii; „Zapas”: Planer słów kluczowych i pytanie o dwie kampanie.
+- Część slajdów pochodzi z „Podstaw HTML i CSS” (W3, W4), „Social media Ads · Ćw. 1” i prezentacji o GA4, z dopasowanymi notatkami.
+
 ## [0.21.0] - 2026-10-17
 
 ### Added

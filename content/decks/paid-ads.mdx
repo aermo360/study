@@ -1,0 +1,1330 @@
+---
+title: "Reklamy płatne · Wykład i ćwiczenia"
+footer: "Marketing internetowy · reklamy płatne"
+folder: Marketing internetowy
+order: 2
+description: "Wykład (90 min) i ćwiczenia (ok. 45 min): media płatne, modele rozliczeń i platformy, aukcja w Google i Meta, wynik jakości, rodzaje kampanii Google Ads, słowa kluczowe i dopasowania, reklamy RSA i zasoby, inteligentne stawki, Meta i Advantage+, metryki, piksel i Conversions API, UTM i atrybucja, przyrostowość, budżet, DSA i oznaczanie reklam. Ćwiczenia: Biblioteka reklam Meta, Centrum przejrzystości Google, kampania w arkuszu, rachunek kampanii."
+---
+
+<TitleSlide
+  title="Reklamy płatne"
+  badge="Wykład i ćwiczenia"
+  subtitle="Google Ads, Meta i pomiar: jak kupić uwagę i nie przepalić budżetu"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Zajęcia o reklamach płatnych w internecie, głównie w Google i w Meta, czyli na Facebooku i Instagramie. Najpierw 90 minut wykładu, potem blok ćwiczeń na komputerach.
+
+**Pojęcia:** Reklama płatna, po angielsku paid media albo paid ads, to każda forma promocji, za którą płaci się platformie: za wyświetlenie, kliknięcie albo efekt. PPC (pay per click) to model, w którym płaci się za kliknięcie, i często potoczna nazwa całej dziedziny.
+
+**Czas:** wykład 90 minut. Start 5 · czym są reklamy płatne 10 · aukcja 15 · Google Ads 20 · Meta i social 15 · pomiar 15 · budżet, prawo i zamknięcie 10. Ćwiczenia około 45 minut: Biblioteka reklam Meta 10, Centrum przejrzystości reklam Google 8, kampania w arkuszu 15, rachunek kampanii 10, plus omówienie. „Zapas”: Planer słów kluczowych i pytanie o dwie kampanie.
+
+Prezentacja jest ogólna, bez przypisanego przedmiotu. Poprzednie zajęcia w tym folderze to SEO, a te pokazują drugą połowę strony wyników Google i reklamy w mediach społecznościowych.
+
+**Stan wiedzy:** październik 2026. Część slajdów o Meta pochodzi z prezentacji „Social media Ads · Ćw. 1”, a slajdy o UTM i atrybucji z prezentacji o Google Analytics 4. Platformy reklamowe zmieniają nazwy i ustawienia co kilka miesięcy, dlatego w notatkach są źródła i daty.
+
+**Do ćwiczeń:** studenci nie potrzebują kont reklamowych. Biblioteka reklam Meta i Centrum przejrzystości reklam Google są publiczne. Planer słów kluczowych w „Zapasie” wymaga konta Google Ads.
+
+</Notes>
+
+---
+
+<Head kicker="Agenda">Plan zajęć</Head>
+
+<Agenda>
+  <AgendaItem title="Czym są reklamy płatne" note="Media płatne, modele rozliczeń, platformy" />
+  <AgendaItem title="Aukcja" note="Dlaczego wyższa stawka nie zawsze wygrywa" />
+  <AgendaItem title="Google Ads" note="Kampanie, słowa kluczowe, reklamy, stawki" />
+  <AgendaItem title="Meta i social" note="Struktura, cele, odbiorcy, kreacja, Advantage+" />
+  <AgendaItem title="Pomiar" note="Metryki, konwersje, UTM, atrybucja, przyrostowość" />
+  <AgendaItem title="Budżet i prawo" note="Ile wydać, kiedy wyłączyć, DSA i oznaczanie reklam" />
+  <AgendaItem title="Ćwiczenia" note="Reklamy konkurencji, kampania w arkuszu, rachunek" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Siedem części. Najpierw podstawy: czym są reklamy płatne i jak działa aukcja, która decyduje o każdej wyświetlonej reklamie. Potem dwie największe platformy, Google i Meta. Następnie pomiar, czyli jak sprawdzić, czy reklama zarabia, i budżet z prawem. Na koniec ćwiczenia.
+
+**Co znaczą punkty:** Czym są reklamy płatne: media płatne na tle własnych i pozyskanych, sposoby rozliczania i przegląd platform. Aukcja: jak platforma wybiera, czyją reklamę pokazać. Google Ads: rodzaje kampanii, słowa kluczowe, tekst reklamy i ustalanie stawek. Meta i social: Facebook, Instagram, TikTok, LinkedIn. Pomiar: metryki, śledzenie konwersji, UTM i atrybucja. Budżet i prawo: ile wydać, kiedy wyłączyć kampanię, zasady przejrzystości reklam w Unii.
+
+**Pytanie na otwarcie:** ile reklam widzieliście dzisiaj przed tymi zajęciami? Zwykle odpowiedzi to kilka, a w rzeczywistości są to dziesiątki, jeśli ktoś przeglądał Instagram albo szukał czegoś w Google.
+
+</Notes>
+
+---
+
+<Section number="01" title="Czym są reklamy płatne" note="Kupowanie uwagi: za wyświetlenie, za kliknięcie albo za efekt" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część. Reklama płatna to najszybszy sposób, żeby dotrzeć do ludzi, ale też najłatwiejszy, żeby stracić pieniądze. Zaczynamy od tego, gdzie leży na mapie marketingu i jak się za nią płaci.
+
+**Co będzie w tej części:** media płatne, własne i pozyskane, modele rozliczeń, przegląd platform i kiedy reklamy, a kiedy SEO.
+
+**Czas:** około 5. minuty. Ta część trwa 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Mapa mediów">Płatne, własne, pozyskane</Head>
+
+<Tools>
+  <Tool name="Własne (owned)" by="Masz je na stałe" tag="kontrola">
+    Strona, sklep, newsletter, profil firmy, aplikacja.
+  </Tool>
+  <Tool name="Pozyskane (earned)" by="Ktoś mówi o Tobie" tag="zaufanie">
+    Opinie, artykuły w mediach, polecenia, udostępnienia, wyniki bezpłatne w Google.
+  </Tool>
+  <Tool name="Płatne (paid)" by="Kupujesz zasięg" tag="szybkość">
+    Reklamy w wyszukiwarce, w social media, na YouTube, w sklepach, influencerzy.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Klasyczny podział mediów na trzy rodzaje. Reklama płatna działa najlepiej, gdy kieruje ludzi do dobrych mediów własnych i wzmacnia to, co już działa w pozyskanych.
+
+**Co widać, karta po karcie:** Media własne: kanały, które firma ma na stałe i kontroluje, np. strona, sklep, newsletter, profil w mediach społecznościowych. Media pozyskane: to, co inni mówią o firmie, np. opinie, artykuły, polecenia, a także bezpłatne wyniki w Google, czyli efekt SEO z poprzednich zajęć. Media płatne: zasięg kupowany od platform, np. reklamy w wyszukiwarce, w mediach społecznościowych, na YouTube, w sklepach internetowych, a także współprace z influencerami.
+
+**Pojęcia:** Owned, earned i paid media to angielskie nazwy trzech rodzajów mediów. Model PESO dodaje czwarty rodzaj, shared, czyli media udostępniane, np. posty, które ludzie przekazują dalej. Zasięg to liczba osób, które zobaczyły komunikat.
+
+**Wniosek:** reklama nie naprawi złej strony ani słabej oferty. Przyprowadzi ludzi szybciej, ale to strona i oferta zdecydują, czy kupią.
+
+</Notes>
+
+---
+
+<Head kicker="Rozliczenia">Za co się płaci</Head>
+
+| Model | Płacisz za | Kiedy ma sens | Przykład |
+| --- | --- | --- | --- |
+| CPM | 1000 wyświetleń | Zasięg i rozpoznawalność | Wideo na YouTube przed premierą |
+| CPC | Kliknięcie | Ruch na stronę | Reklama w wyszukiwarce Google |
+| CPA | Konwersję, np. zakup | Sprzedaż i leady | Kampania z celem „koszt na pozyskanie” |
+| CPV | Obejrzenie wideo | Zaangażowanie wideo | Reklama na YouTube obejrzana 30 s |
+
+<Caption>W praktyce platformy coraz częściej same ustalają stawki pod wybrany cel, a reklamodawca podaje budżet i oczekiwany koszt.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Cztery główne sposoby rozliczania reklam. Model mówi, za co płacisz, ale niekoniecznie, za co platforma optymalizuje kampanię.
+
+**Co widać, wiersz po wierszu:** CPM: płacisz za każde tysiąc wyświetleń, niezależnie od tego, czy ktoś kliknął. Ma sens przy budowaniu zasięgu i rozpoznawalności. CPC: płacisz za każde kliknięcie. To standard reklam w wyszukiwarce. CPA: płacisz, albo przynajmniej optymalizujesz kampanię, pod koszt konwersji, np. zakupu czy formularza. CPV: płacisz za obejrzenie wideo, np. przez 30 sekund albo do końca. Pod tabelą uwaga, że stawki coraz częściej ustala sam system.
+
+**Pojęcia:** CPM (cost per mille, koszt tysiąca), CPC (cost per click, koszt kliknięcia), CPA (cost per action albo acquisition, koszt pozyskania), CPV (cost per view, koszt obejrzenia). Lead to kontakt do potencjalnego klienta. Konwersja to pożądane działanie, np. zakup.
+
+**Ważne rozróżnienie:** można płacić za wyświetlenia, a optymalizować pod zakupy. W Meta większość kampanii rozlicza się za wyświetlenia, ale system pokazuje reklamę osobom, które najprawdopodobniej kupią. Liczy się więc koszt na wynik, a nie sam model rozliczenia.
+
+</Notes>
+
+---
+
+<Head kicker="Platformy">Gdzie kupuje się reklamy</Head>
+
+| Platforma | Gdzie wyświetla | Mocna strona |
+| --- | --- | --- |
+| Google Ads | Wyszukiwarka, YouTube, Gmail, Mapy, strony partnerów | Intencja: ludzie szukają właśnie tego |
+| Meta | Facebook, Instagram, Messenger, Threads | Ogromny zasięg i dane o zainteresowaniach |
+| TikTok | TikTok | Wideo, młodsi odbiorcy, kreacja jak treść |
+| LinkedIn | LinkedIn | B2B: stanowisko, branża, firma |
+| Allegro Ads i retail media | Allegro, sklepy, platformy dostaw | Reklama w chwili zakupu |
+| Microsoft Ads | Bing, Copilot | Tańsze kliknięcia, starsi odbiorcy |
+
+<Notes>
+
+**O czym mówisz:** Najważniejsze platformy reklamowe w Polsce. Dwie pierwsze, Google i Meta, mają zdecydowaną większość budżetów reklamowych, ale pozostałe rosną.
+
+**Co widać, wiersz po wierszu:** Google Ads wyświetla reklamy w wyszukiwarce, na YouTube, w Gmailu, w Mapach i na stronach partnerów. Jego siłą jest intencja: reklama pojawia się, gdy ktoś szuka produktu. Meta to Facebook, Instagram, Messenger i Threads: ogromny zasięg i dane o zainteresowaniach. TikTok to wideo, młodsi odbiorcy i reklamy, które wyglądają jak zwykłe filmy. LinkedIn służy do sprzedaży firmom, bo pozwala docierać według stanowiska i branży, ale kliknięcia są drogie. Allegro Ads i tzw. retail media to reklamy w sklepach i platformach zakupowych, widoczne w chwili, gdy ktoś już kupuje. Microsoft Ads wyświetla reklamy w Bing i w Copilocie.
+
+**Pojęcia:** Retail media to reklamy sprzedawane przez sklepy na ich własnych stronach i w aplikacjach, np. Allegro, Amazon, platformy dostaw jedzenia. B2B (business to business) to sprzedaż firmom. Popyt aktywny to sytuacja, w której człowiek już szuka produktu, popyt uśpiony to taka, w której jeszcze nie wie, że go potrzebuje.
+
+**Najważniejsza różnica:** w Google reklama odpowiada na popyt, bo ktoś już szuka. W mediach społecznościowych reklama tworzy popyt, bo pokazuje produkt komuś, kto go nie szukał. Stąd inny tekst, inna kreacja i inne oczekiwania co do wyników.
+
+</Notes>
+
+---
+
+<Head kicker="Reklamy czy SEO">Kiedy co wybrać</Head>
+
+<TwoCol>
+<Col label="Reklamy płatne, gdy">
+
+- Potrzebny jest ruch od jutra
+- Krótka akcja: promocja, wydarzenie, rekrutacja
+- Nowa strona bez pozycji w Google
+- Chcemy przetestować ofertę przed inwestycją
+
+</Col>
+<Col label="SEO, gdy" panel>
+
+- Myślimy w perspektywie miesięcy i lat
+- Temat ma stały popyt
+- Kliknięcia w reklamy są bardzo drogie
+- Chcemy budować zaufanie i markę
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Najczęstsze pytanie firm: SEO czy reklamy? Odpowiedź brzmi zwykle: oba, w różnych proporcjach i w różnym czasie.
+
+**Co widać:** Po lewej sytuacje, w których lepiej sprawdzają się reklamy: gdy ruch jest potrzebny od razu, przy krótkich akcjach, dla nowej strony, która jeszcze nie ma pozycji w Google, i przy testowaniu oferty. Po prawej sytuacje dla SEO: długi horyzont, stały popyt, bardzo drogie kliknięcia, np. w prawie albo finansach, i budowanie zaufania.
+
+**Pojęcia:** Horyzont czasowy to okres, w którym oczekujemy efektów. Koszt alternatywny to to, co tracimy, wybierając jedną opcję zamiast drugiej.
+
+**Przykład do opowiedzenia:** szkoła językowa we wrześniu, gdy zapisy trwają kilka tygodni, potrzebuje reklam. Ta sama szkoła przez cały rok pracuje nad SEO poradników i stron kursów, żeby w kolejnym wrześniu płacić za reklamy mniej.
+
+**Związek z poprzednimi zajęciami:** reklamy i SEO walczą o tę samą stronę wyników, ale to osobne systemy. Płacenie za reklamy nie poprawia pozycji bezpłatnych.
+
+**Czas:** około 15. minuty.
+
+</Notes>
+
+---
+
+<Section number="02" title="Aukcja" note="Każda wyświetlona reklama wygrała licytację" />
+
+<Notes>
+
+**O czym mówisz:** Druga część, najważniejsza do zrozumienia reklam. Każda wyświetlona reklama, w Google i w Meta, wygrała aukcję, która trwała ułamek sekundy. W tej aukcji pieniądze to tylko część wyniku.
+
+**Co będzie w tej części:** aukcja w Google i ranking reklamy, wynik jakości, przykład z liczbami, aukcja w Meta i pytanie kontrolne.
+
+**Czas:** około 15. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcja w Google">Ranking reklamy</Head>
+
+<NodeFlow nodes="Zapytanie:ktoś wpisuje „kurs angielskiego Wrocław”|Kandydaci:reklamy z pasującymi słowami kluczowymi|Ranking reklamy:stawka, jakość, kontekst, zasoby|Kolejność:kto wyżej, kto niżej, kto wcale|Kliknięcie:płacisz tylko tyle, ile trzeba" />
+
+<Explain>
+  <Term word="Ranking reklamy (Ad Rank)">Wynik każdej reklamy w aukcji. Decyduje o pozycji i o tym, czy reklama w ogóle się wyświetli. Liczy się stawka, jakość reklamy, kontekst wyszukiwania i zasoby.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Przy każdym wyszukiwaniu Google przeprowadza aukcję między reklamami, które pasują do zapytania. Wygrywa nie ten, kto zapłaci najwięcej, tylko ten, kto ma najwyższy ranking reklamy.
+
+**Co widać, krok po kroku:** Ktoś wpisuje zapytanie, np. „kurs angielskiego Wrocław”. Google zbiera reklamy, których słowa kluczowe pasują do zapytania. Każdej liczy ranking z kilku elementów: maksymalnej stawki, jakości reklamy, kontekstu, czyli np. urządzenia i lokalizacji, oraz zasobów, czyli dodatkowych linków i informacji. Ranking ustala kolejność, a reklamy poniżej progu się nie wyświetlają. Reklamodawca płaci za kliknięcie, zwykle mniej niż swoja maksymalna stawka, tylko tyle, ile trzeba, żeby utrzymać pozycję.
+
+**Pojęcia:** Ad Rank, po polsku ranking reklamy. Maksymalna stawka CPC to najwyższa kwota, jaką reklamodawca jest gotów zapłacić za kliknięcie. Próg rankingu reklamy to minimalny wynik, poniżej którego reklama się nie pokaże. Aukcja drugiej ceny to model, w którym zwycięzca płaci kwotę zależną od wyniku następnej reklamy, a nie swoją pełną stawkę. Google używa zmodyfikowanej wersji takiej aukcji.
+
+**Ważne:** aukcja odbywa się przy każdym wyszukiwaniu od nowa. Ta sama reklama raz jest pierwsza, raz trzecia, a raz wcale.
+
+**Źródło:** pomoc Google Ads, „About Ad Rank”.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcja w Google">Wynik jakości</Head>
+
+<Tools>
+  <Tool name="Przewidywany CTR" by="Czy ludzie klikną" tag="historia">
+    Szansa na kliknięcie, gdy reklama się wyświetli, na podstawie dotychczasowych wyników.
+  </Tool>
+  <Tool name="Trafność reklamy" by="Czy pasuje do zapytania" tag="tekst">
+    Jak dobrze tekst reklamy odpowiada na intencję szukającego.
+  </Tool>
+  <Tool name="Strona docelowa" by="Czy strona pomaga" tag="po kliknięciu">
+    Czy strona jest szybka, działa na telefonie i daje to, co obiecała reklama.
+  </Tool>
+</Tools>
+
+<Caption>Wynik jakości to ocena od 1 do 10 dla słowa kluczowego. Każdy z trzech elementów ma ocenę: poniżej średniej, średnia, powyżej średniej.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Wynik jakości to wskaźnik, który Google pokazuje przy każdym słowie kluczowym. Mówi, jak dobra jest reklama w porównaniu z konkurencją. Wyższa jakość to wyższa pozycja albo niższa cena za kliknięcie.
+
+**Co widać, karta po karcie:** Przewidywany CTR: szansa, że ktoś kliknie reklamę, gdy się wyświetli, oszacowana na podstawie wcześniejszych wyników. Trafność reklamy: jak dobrze tekst reklamy pasuje do intencji zapytania. Strona docelowa: czy strona po kliknięciu jest szybka, działa na telefonie i daje to, co obiecała reklama. Każdy element dostaje jedną z trzech ocen, porównanie z innymi reklamodawcami z ostatnich 90 dni. Łącznie dają wynik od 1 do 10.
+
+**Pojęcia:** Wynik jakości, po angielsku Quality Score. CTR (Click-Through Rate) to odsetek wyświetleń zakończonych kliknięciem. Strona docelowa, po angielsku landing page, to strona, na którą prowadzi reklama.
+
+**Ważne:** wynik jakości jest narzędziem diagnostycznym, a nie dokładną liczbą używaną w aukcji. Google w każdej aukcji liczy jakość od nowa, na bieżąco. Ale co pokazuje wynik jakości, to pokazuje dobrze: gdzie jest słabe ogniwo.
+
+**Związek z SEO:** trzeci element to w dużej mierze to samo, co SEO techniczne i treść z poprzednich zajęć: szybkość, wersja na telefon i odpowiedź na intencję.
+
+**Źródło:** pomoc Google Ads, „About Quality Score for search campaigns”.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcja w Google">Dlaczego wyższa stawka nie zawsze wygrywa</Head>
+
+| Reklamodawca | Maksymalna stawka | Wynik jakości | Uproszczony ranking | Pozycja |
+| --- | --- | --- | --- | --- |
+| Szkoła A | 5,00 zł | 4 | 5 × 4 = 20 | 2 |
+| Szkoła B | 3,00 zł | 9 | 3 × 9 = 27 | 1 |
+| Szkoła C | 4,00 zł | 3 | 4 × 3 = 12 | 3 |
+
+<Caption>Model uproszczony, do zrozumienia zasady. Prawdziwa aukcja uwzględnia więcej czynników i liczy jakość na bieżąco.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Przykład, który najlepiej tłumaczy aukcję. Szkoła B płaci najmniej, a wygrywa, bo ma najlepszą reklamę i stronę.
+
+**Co widać, wiersz po wierszu:** Szkoła A ma najwyższą stawkę, 5 zł, ale słaby wynik jakości 4, więc ranking 20 i druga pozycja. Szkoła B ma stawkę 3 zł i wynik jakości 9, ranking 27 i pierwszą pozycję. Szkoła C ma stawkę 4 zł i wynik jakości 3, więc jest trzecia. Pod tabelą zastrzeżenie, że to uproszczony model.
+
+**Ile zapłaci zwycięzca:** w klasycznym, uproszczonym modelu szkoła B płaci tyle, ile potrzeba, żeby pokonać szkołę A: ranking A podzielony przez własny wynik jakości, plus grosz. 20 podzielone przez 9 to około 2,22 zł, plus 0,01, czyli około 2,23 zł, mniej niż jej maksymalna stawka 3 zł. Szkoła A płaci więcej za gorszą pozycję.
+
+**Pojęcia:** Uproszczony ranking to stawka pomnożona przez wynik jakości. Taki wzór Google opisywał dawniej. Dziś ranking ma więcej elementów, ale zasada się nie zmieniła: jakość obniża koszt.
+
+**Wniosek do zapamiętania:** najtańszy sposób na tańsze kliknięcia to lepsza reklama i lepsza strona, a nie wyższa stawka.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcja w Meta">Aukcja, która trwa ułamek sekundy</Head>
+
+<NodeFlow nodes="Otwarcie aplikacji:ktoś wchodzi na Instagram|Wolne miejsce:system ma jedno miejsce na reklamę|Aukcja:kandydaci licytują o to miejsce|Zwycięzca:nie najwyższa stawka, tylko najwyższa wartość|Wyświetlenie:reklama pojawia się na ekranie" />
+
+<Explain>
+  <Term word="Wartość w aukcji">Stawka pomnożona przez szansę, że dana osoba zrobi to, na czym Ci zależy, plus jakość reklamy. Dlatego dobra reklama bywa tańsza od słabej przy tej samej stawce.</Term>
+  <Term word="Stawka">Maksymalna kwota, jaką jesteś gotów zapłacić. Zwykle ustala ją system na podstawie Twojego budżetu i celu.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** W Meta, czyli na Facebooku i Instagramie, aukcja działa podobnie jak w Google, choć nikt niczego nie wpisuje. Za każdym razem, gdy ktokolwiek otworzy aplikację, odbywa się licytacja o każde miejsce reklamowe na jego ekranie. Trwa ułamek sekundy i bierze w niej udział każda kampania, która danego odbiorcę obejmuje.
+
+**Co widać:** Pięć bloków od lewej. Pierwszy: użytkownik otwiera aplikację. Drugi: w jego tablicy jest miejsce na reklamę. Trzeci: wszystkie pasujące kampanie startują w aukcji. Czwarty: wygrywa nie ten, kto zaproponował najwyższą kwotę, tylko ten, czyja łączna wartość jest najwyższa. Piąty: reklama się wyświetla.
+
+**Pojęcia:** Aukcja to automatyczna licytacja o miejsce reklamowe. Łączna wartość to w uproszczeniu stawka razy przewidywane prawdopodobieństwo, że odbiorca wykona pożądaną akcję (kliknie, kupi), powiększona o ocenę jakości reklamy, czyli jak ludzie na nią reagują. Takiej logiki używają zarówno Meta, jak i TikTok czy LinkedIn, różnią się szczegółami.
+
+**Wniosek do podkreślenia:** reklama, której ludzie nie przewijają od razu, kosztuje mniej za ten sam efekt, bo system chętniej ją pokazuje. To najtańszy sposób na obniżenie kosztów kampanii — lepsza kreacja, nie wyższy budżet.
+
+**Pułapki:** studenci pytają, czy da się „przebić” konkurencję pieniędzmi. Odpowiedź: częściowo tak, ale słaba reklama przy wysokim budżecie wypala się szybciej, bo ci sami ludzie widzą ją wielokrotnie i przestają reagować.
+
+**Związek z Google:** w obu systemach wygrywa nie najwyższa stawka, tylko najwyższa wartość dla użytkownika i platformy. Różnica: w Google punktem wyjścia jest zapytanie, w Meta przewidywanie, kto zareaguje.
+
+**Czas:** 4 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Kto wygra aukcję?</Head>
+
+<Quiz
+  question="Dwie firmy licytują tę samą frazę. Firma X: stawka 6 zł, słaba reklama i wolna strona. Firma Y: stawka 3 zł, trafna reklama i szybka strona. Co najpewniej się stanie?"
+  answers="X zawsze wygra, bo płaci dwa razy więcej|Y może być wyżej i płacić mniej za kliknięcie|Obie reklamy wyświetlą się na zmianę po równo|Google pokaże tylko tę, która wydała więcej w tym miesiącu"
+  correct="2"
+  why="Ranking reklamy łączy stawkę z jakością. Trafna reklama i dobra strona dają wysoki wynik jakości, a ten pozwala wygrywać aukcje taniej."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie kontrolne do części drugiej. Poprawna odpowiedź to druga.
+
+**Wyjaśnienie:** ranking reklamy to nie sama stawka. Firma Y ma lepszą trafność reklamy i lepszą stronę docelową, więc jej wynik jakości jest wysoki. Może wygrać aukcję i płacić mniej za kliknięcie, tak jak szkoła B w przykładzie z tabelą.
+
+**Dlaczego pozostałe są złe:** pierwsza ignoruje jakość. Trzecia nie opisuje żadnego mechanizmu aukcji. Czwarta myli aukcję z budżetem: łączne wydatki w miesiącu nie dają przewagi w pojedynczej aukcji.
+
+**Uczciwe uzupełnienie:** stawka ma znaczenie. Jeśli firma X podniesie stawkę bardzo wysoko, może wygrać mimo słabej jakości, ale zapłaci za to dużo więcej.
+
+**Czas:** około 30. minuty.
+
+</Notes>
+
+---
+
+<Section number="03" title="Google Ads" note="Reklama w chwili, gdy ktoś szuka" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część: Google Ads, największa platforma reklamowa na świecie. Najwięcej czasu poświęcamy kampaniom w wyszukiwarce, bo na nich najłatwiej zrozumieć słowa kluczowe, tekst reklamy i stawki.
+
+**Co będzie w tej części:** rodzaje kampanii, słowa kluczowe i typy dopasowania, słowa wykluczające, budowa reklamy w wyszukiwarce, zasoby, struktura konta i inteligentne stawki.
+
+**Czas:** około 30. minuty. Ta część trwa 20 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Rodzaje kampanii</Head>
+
+| Kampania | Gdzie | Do czego |
+| --- | --- | --- |
+| W sieci wyszukiwania | Wyniki Google | Popyt aktywny: ktoś szuka produktu |
+| Performance Max | Wszędzie w Google naraz | Sprzedaż i leady, algorytm wybiera miejsca |
+| Produktowe (Shopping) | Wyniki ze zdjęciem i ceną | Sklepy z katalogiem produktów |
+| Demand Gen | YouTube, Discover, Gmail | Budzenie popytu obrazem i wideo |
+| Wideo | YouTube | Zasięg, rozpoznawalność, obejrzenia |
+| Display | Strony partnerów Google | Zasięg i przypominanie odwiedzającym |
+
+<Notes>
+
+**O czym mówisz:** Google Ads to nie tylko reklamy w wyszukiwarce. Sześć rodzajów kampanii, z których każdy służy do czego innego.
+
+**Co widać, wiersz po wierszu:** Kampania w sieci wyszukiwania: tekstowe reklamy w wynikach Google, dla ludzi, którzy już szukają. Performance Max: kampania, w której algorytm sam wybiera, gdzie pokazać reklamę: w wyszukiwarce, na YouTube, w Gmailu, w Mapach i na stronach partnerów. Kampania produktowa: wyniki ze zdjęciem produktu, ceną i nazwą sklepu, oparte na katalogu produktów. Demand Gen: reklamy obrazkowe i wideo w YouTube, Discover i Gmailu, do budzenia popytu. Wideo: reklamy na YouTube. Display: banery na stronach i w aplikacjach partnerów Google.
+
+**Pojęcia:** Performance Max, w skrócie PMax, to kampania oparta na celach, w której reklamodawca podaje zasoby, czyli teksty, obrazy, filmy, a algorytm składa reklamy i wybiera miejsca. Merchant Center to narzędzie, w którym sklep wgrywa katalog produktów do kampanii produktowych. Demand Gen to następca kampanii Discovery. Remarketing to pokazywanie reklam osobom, które już odwiedziły stronę.
+
+**Kierunek zmian:** Google coraz mocniej promuje kampanie, w których decyzje podejmuje algorytm. W kampaniach w wyszukiwarce pojawiła się funkcja AI Max, która sama rozszerza słowa kluczowe i tekst reklamy. Specjaliści dyskutują, ile kontroli warto oddać.
+
+**Źródła:** pomoc Google Ads, opisy typów kampanii, stan na październik 2026.
+
+</Notes>
+
+---
+
+<Head kicker="Słowa kluczowe">Typy dopasowania</Head>
+
+| Typ | Zapis | Reklama może się pokazać na | Zasięg |
+| --- | --- | --- | --- |
+| Przybliżone | kurs angielskiego | „nauka angielskiego online”, „lekcje języka” | Najszerszy |
+| Do wyrażenia | "kurs angielskiego" | „kurs angielskiego dla dzieci Wrocław” | Średni |
+| Ścisłe | [kurs angielskiego] | „kurs angielskiego”, „kursy angielskiego” | Najwęższy |
+
+<Caption>Wszystkie typy uwzględniają odmiany, literówki i zapytania o tym samym znaczeniu. Ścisłe nie znaczy „dokładnie te słowa”.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Słowo kluczowe w Google Ads to nie tylko słowo, ale też reguła, jak szeroko ma pasować do zapytań. Są trzy typy dopasowania.
+
+**Co widać, wiersz po wierszu:** Dopasowanie przybliżone, zapisane bez znaków: reklama może się pokazać na zapytania powiązane tematycznie, nawet bez tych słów, np. „nauka angielskiego online”. Dopasowanie do wyrażenia, zapisane w cudzysłowie: zapytanie musi zawierać znaczenie frazy, ale może mieć słowa przed i po, np. „kurs angielskiego dla dzieci Wrocław”. Dopasowanie ścisłe, w nawiasach kwadratowych: zapytanie musi mieć to samo znaczenie, np. „kurs angielskiego” albo liczba mnoga. Pod tabelą uwaga, że wszystkie typy obejmują odmiany i zapytania o tym samym znaczeniu.
+
+**Pojęcia:** Typ dopasowania, po angielsku match type: broad (przybliżone), phrase (do wyrażenia), exact (ścisłe). Wyszukiwane hasło, po angielsku search term, to to, co człowiek naprawdę wpisał, w przeciwieństwie do słowa kluczowego, które ustawił reklamodawca. Raport wyszukiwanych haseł pokazuje, na jakie zapytania reklamy się wyświetliły.
+
+**Jak to działa dziś:** Google od lat poszerza wszystkie typy dopasowania. Dopasowanie przybliżone działa najlepiej z inteligentnymi stawkami, które same oceniają, czy zapytanie jest wartościowe. Dlatego tak ważne są słowa wykluczające z następnego slajdu.
+
+**Pułapka dla polskiego rynku:** odmiana przez przypadki sprawia, że Google dopasowuje „kursu”, „kursem” i „kursów” automatycznie. Nie trzeba dodawać każdej formy osobno.
+
+**Źródło:** pomoc Google Ads, „About keyword matching options”.
+
+</Notes>
+
+---
+
+<Head kicker="Słowa kluczowe">Słowa wykluczające</Head>
+
+<TwoCol>
+<Col label="Szkoła językowa wyklucza">
+
+- darmowy, za darmo
+- praca, zarobki, lektor praca
+- pdf, chomikuj, tłumacz
+- online, jeśli uczy tylko stacjonarnie
+
+</Col>
+<Col label="Dlaczego" panel>
+
+- Reklama nie pokaże się na zapytania bez szans
+- Mniej przepalonych kliknięć
+- Lepszy CTR i wynik jakości
+- Lista rośnie z raportu wyszukiwanych haseł
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Słowa wykluczające mówią Google, na jakie zapytania reklama ma się nie pokazywać. To często najszybszy sposób na oszczędność w kampanii.
+
+**Co widać:** Po lewej przykład dla szkoły językowej, która uczy stacjonarnie: wyklucza zapytania o darmowe kursy, o pracę lektora, o pliki PDF i tłumacza, a także „online”. Po prawej powody: reklama nie wyświetla się ludziom, którzy i tak nie kupią, więc mniej pieniędzy idzie na bezwartościowe kliknięcia, rośnie CTR i wynik jakości. Listę uzupełnia się regularnie na podstawie raportu wyszukiwanych haseł.
+
+**Pojęcia:** Słowo wykluczające, po angielsku negative keyword. Lista wykluczeń to zestaw słów wykluczających wspólny dla kilku kampanii. Przepalony budżet to pieniądze wydane na kliknięcia bez szans na konwersję.
+
+**Pułapka:** słowa wykluczające mają mniejszy zasięg niż zwykłe. Wykluczenie „darmowy” nie musi obejmować wszystkich odmian, więc dodaje się też „darmowe” i „za darmo”. Za szerokie wykluczenia mogą z kolei zablokować wartościowe zapytania.
+
+**Przykład z życia:** sklep z telefonami bez wykluczeń płaci za kliknięcia na zapytania „jak naprawić ekran telefonu samemu” i „telefon zaufania”.
+
+</Notes>
+
+---
+
+<Head kicker="Reklama w wyszukiwarce">Elastyczna reklama (RSA)</Head>
+
+<Anatomy
+  lang="Reklama w wynikach Google"
+  parts="lingua.pl/kursy/dzieci:adres wyświetlany|Angielski dla dzieci Wrocław:nagłówek 1 (28 znaków)|Lekcja próbna gratis:nagłówek 2 (20 znaków)|Małe grupy, native speakerzy.:początek opisu do 90 znaków"
+/>
+
+<Explain>
+  <Term word="RSA (Responsive Search Ad)">Reklama, do której podaje się do 15 nagłówków i 4 opisów. Google sam składa z nich kombinacje i pokazuje najlepiej działające.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Reklama w wyszukiwarce to dziś zestaw klocków. Reklamodawca pisze kilkanaście nagłówków i kilka opisów, a Google sam składa z nich reklamę pod konkretne zapytanie.
+
+**Co widać:** Reklama rozłożona na części. Na górze adres wyświetlany, czyli domena i dwie opcjonalne ścieżki, np. „kursy/dzieci”. Nad nim w wynikach jest oznaczenie „Sponsorowane”. Dalej dwa nagłówki: „Angielski dla dzieci Wrocław” i „Lekcja próbna gratis”. Google pokazuje zwykle dwa albo trzy, każdy do 30 znaków. Na końcu początek opisu, który może mieć do 90 znaków, np. „Małe grupy, native speakerzy i lekcja próbna gratis. Sprawdź terminy.” Pod spodem definicja RSA.
+
+**Pojęcia:** RSA (Responsive Search Ad), po polsku elastyczna reklama w wyszukiwarce. Nagłówek ma do 30 znaków, opis do 90, a ścieżka w adresie do 15 znaków. Przypinanie, po angielsku pinning, to wymuszenie, żeby dany nagłówek był zawsze na pierwszym miejscu, np. z nazwą marki. Siła reklamy, po angielsku ad strength, to ocena Google, czy nagłówki są wystarczająco różne i trafne.
+
+**Jak pisać nagłówki:** różne rodzaje komunikatów, a nie dziesięć wersji tego samego zdania. Fraza z zapytania, korzyść, cena albo promocja, dowód (np. liczba opinii), wezwanie do działania.
+
+**Pułapka:** przypięcie wszystkich nagłówków. Wtedy Google nie ma czego testować i reklama traci elastyczność.
+
+**Związek z SEO:** zasady są podobne do title i meta description z poprzednich zajęć, tylko limity znaków są sztywne. To będzie w ćwiczeniu 3.
+
+**Źródło:** pomoc Google Ads, „About responsive search ads”. Nazwa szkoły i treść reklamy są wymyślone.
+
+</Notes>
+
+---
+
+<Head kicker="Reklama w wyszukiwarce">Zasoby: więcej miejsca w wynikach</Head>
+
+<Tools>
+  <Tool name="Linki do podstron" by="Sitelinks" tag="25 znaków">
+    Dodatkowe linki pod reklamą, np. „Cennik”, „Kursy dla dzieci”, „Kontakt”.
+  </Tool>
+  <Tool name="Objaśnienia" by="Callouts" tag="25 znaków">
+    Krótkie hasła: „Lekcja próbna gratis”, „Małe grupy”, „Od 2008 roku”.
+  </Tool>
+  <Tool name="Połączenie i lokalizacja" by="Call, location" tag="lokalnie">
+    Numer telefonu do kliknięcia i adres z mapą.
+  </Tool>
+  <Tool name="Obrazy i ceny" by="Image, price" tag="wizualnie">
+    Zdjęcie przy reklamie i lista usług z cenami.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Zasoby, dawniej rozszerzenia reklam, to dodatkowe elementy pod reklamą. Powiększają ją, dają więcej powodów do kliknięcia i wpływają na ranking reklamy.
+
+**Co widać, karta po karcie:** Linki do podstron: dodatkowe linki pod reklamą prowadzące do konkretnych stron, każdy do 25 znaków. Objaśnienia: krótkie hasła o zaletach, bez linku. Połączenie i lokalizacja: numer telefonu, który na telefonie można kliknąć, i adres z mapą, połączony z Profilem Firmy w Google. Obrazy i ceny: zdjęcie obok reklamy i lista usług z cenami.
+
+**Pojęcia:** Zasób, po angielsku asset, to w Google Ads każdy element reklamy, także nagłówki i obrazy. Dawne „rozszerzenia reklam”, po angielsku ad extensions, to dziś „zasoby”. Zasoby automatyczne to elementy, które Google tworzy sam, np. z treści strony.
+
+**Dlaczego to ważne:** zasoby są jednym z elementów rankingu reklamy. Większa reklama zajmuje więcej miejsca na ekranie i odsuwa konkurencję niżej. Nie płaci się za samo wyświetlenie zasobu, tylko jak zwykle za kliknięcie.
+
+**Pułapka:** Google nie gwarantuje wyświetlenia zasobów. Pokazuje je, gdy uzna, że poprawią wynik, i gdy reklama jest wystarczająco wysoko.
+
+**Źródło:** pomoc Google Ads, „About assets”.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Struktura konta i inteligentne stawki</Head>
+
+<TwoCol>
+<Col label="Struktura">
+
+- Konto, kampania, grupa reklam, reklama
+- Kampania: budżet, cel, lokalizacja, język
+- Grupa reklam: jeden temat, np. „angielski dla dzieci”
+- W grupie: słowa kluczowe i reklamy o tym temacie
+
+</Col>
+<Col label="Inteligentne stawki" panel>
+
+- Maksymalizacja konwersji
+- Docelowy koszt pozyskania (CPA)
+- Maksymalizacja wartości konwersji
+- Docelowy zwrot z wydatków (ROAS)
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Jak zbudowane jest konto Google Ads i jak dziś ustala się stawki. Większość kampanii używa inteligentnych stawek, czyli algorytmu, który dla każdej aukcji osobno ustala, ile zaoferować.
+
+**Co widać:** Po lewej struktura. Konto zawiera kampanie, kampania grupy reklam, a grupa reklam słowa kluczowe i reklamy. Na poziomie kampanii ustawia się budżet, cel, lokalizację i język. Grupa reklam dotyczy jednego tematu, a jej słowa kluczowe i reklamy pasują do tego tematu. Po prawej cztery strategie inteligentnych stawek: maksymalizacja liczby konwersji w budżecie, docelowy koszt pozyskania, maksymalizacja wartości konwersji, np. przychodu, i docelowy zwrot z wydatków na reklamę.
+
+**Pojęcia:** Inteligentne ustalanie stawek, po angielsku Smart Bidding, to strategie, w których stawkę dla każdej aukcji ustala uczenie maszynowe na podstawie sygnałów, np. urządzenia, pory dnia, lokalizacji, historii. Docelowy CPA, po angielsku target CPA, to oczekiwany średni koszt konwersji. Docelowy ROAS, po angielsku target ROAS, to oczekiwany przychód na złotówkę wydatków. Ręczne CPC to strategia, w której reklamodawca sam ustala stawki.
+
+**Warunek działania:** inteligentne stawki potrzebują poprawnie mierzonych konwersji. Bez pomiaru algorytm nie wie, czego szukać, i optymalizuje pod przypadek. Dlatego część piąta, o pomiarze, jest tak ważna.
+
+**Pułapka:** docelowy CPA ustawiony dużo niżej niż obecny koszt. Algorytm przestaje wtedy licytować i kampania prawie się nie wyświetla.
+
+**Czas:** około 50. minuty.
+
+</Notes>
+
+---
+
+<Section number="04" title="Meta i social" note="Reklama, której nikt nie szukał" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część. W mediach społecznościowych nikt nie wpisuje zapytania. Reklama musi zatrzymać człowieka, który przewija treści znajomych. To zmienia wszystko: od kierowania po kreację.
+
+**Co będzie w tej części:** struktura konta Meta, cel kampanii, odbiorcy i sygnały, kreacja, kampanie Advantage+ oraz TikTok i LinkedIn.
+
+**Czas:** około 50. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Struktura">Kampania, zestaw reklam, reklama</Head>
+
+<NodeFlow nodes="Kampania:po co to robimy – cel|Zestaw reklam:do kogo, za ile, gdzie|Reklama:co widzi odbiorca" />
+
+<Explain>
+  <Term word="Kampania">Najwyższy poziom. Tu wybierasz cel, a tym samym mówisz systemowi, co ma dla Ciebie optymalizować.</Term>
+  <Term word="Zestaw reklam">Środkowy poziom: budżet, harmonogram, odbiorcy i miejsca wyświetlania. W TikToku nazywa się grupa reklam.</Term>
+  <Term word="Reklama">To, co widzi człowiek: wideo albo grafika, tekst, przycisk i miejsce docelowe.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Każda platforma — Meta, TikTok, LinkedIn — ma tę samą trzypoziomową budowę, więc nauczywszy się jednej, resztę rozumie się od razu. Przejdź poziomy od lewej i podaj przykład tej samej kampanii na każdym z nich: kampania „sprzedaż”, zestaw reklam „kobiety i mężczyźni 25–45 z Wrocławia, budżet 50 zł dziennie”, trzy reklamy z różnymi wideo.
+
+**Co widać:** Trzy bloczki połączone strzałkami. W jednej kampanii może być wiele zestawów reklam, a w jednym zestawie wiele reklam.
+
+**Pojęcia:** Budżet dzienny to kwota na dobę; budżet całkowity to kwota na cały okres. Miejsca wyświetlania (placements) to konkretne miejsca w aplikacjach: tablica Facebooka, relacje na Instagramie, Reels, kolumna boczna. Domyślnie system sam rozdziela budżet między miejsca.
+
+**Dlaczego to ważne:** gdy kampania nie działa, diagnozę zaczyna się od pytania „na którym poziomie jest problem”. Zły cel to poziom kampanii, zbyt wąska grupa to poziom zestawu, nudne wideo to poziom reklamy. Mieszanie tych poziomów to najczęstszy błąd początkujących.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Struktura">Cel mówi systemowi, kogo szukać</Head>
+
+<Agenda>
+  <AgendaItem title="Świadomość" note="Żeby jak najwięcej osób zapamiętało markę" />
+  <AgendaItem title="Ruch" note="Żeby ludzie weszli na stronę — uwaga, wejście to jeszcze nie klient" />
+  <AgendaItem title="Zaangażowanie" note="Reakcje, komentarze, wiadomości, zapisy na wydarzenie" />
+  <AgendaItem title="Kontakty (leady)" note="Formularz, rozmowa, zapis na newsletter" />
+  <AgendaItem title="Sprzedaż" note="Zakup w sklepie — najczęstszy cel w e-commerce" />
+  <AgendaItem title="Aplikacja" note="Instalacje i działania w aplikacji mobilnej" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Cel kampanii to nie etykieta dla porządku, tylko instrukcja dla algorytmu. System szuka ludzi podobnych do tych, którzy wykonują wybraną akcję. Wybierzesz „ruch” — dostaniesz klikaczy. Wybierzesz „sprzedaż” — system będzie szukał kupujących, nawet jeśli kliknięć będzie mniej.
+
+**Co widać:** Sześć typowych celów, od najbardziej ogólnego do najbardziej konkretnego. Nazwy różnią się między platformami, logika jest ta sama.
+
+**Pojęcia:** Lead to kontakt do osoby zainteresowanej ofertą: imię, mail, telefon. Konwersja to wykonanie akcji, na której Ci zależy (zakup, formularz, telefon). Optymalizacja to automatyczne dobieranie odbiorców i momentu wyświetlenia pod wybrany cel.
+
+**Przykład do opowiedzenia:** sklep, który wybrał cel „ruch”, miał tanie kliknięcia i zero zamówień; ta sama kreacja z celem „sprzedaż” dała mniej wejść, ale realne zakupy. To klasyczny przypadek i dobrze działa jako puenta.
+
+**Pułapki:** cel „sprzedaż” wymaga, żeby system widział zakupy na stronie, czyli żeby było poprawnie podpięte mierzenie zdarzeń (o tym na kolejnym zjeździe). Bez tego kampania uczy się po omacku.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Odbiorcy">Mniej suwaków, więcej sygnałów</Head>
+
+<TwoCol>
+<Col label="Kiedyś">
+
+- Ręcznie składane zainteresowania i demografia
+- Dziesiątki wąskich grup odbiorców
+
+</Col>
+<Col label="Dziś" panel>
+
+- System sam szuka odbiorców, wskazania są tylko podpowiedzią
+- Decydują sygnały: co ludzie robią na stronie
+- Praca to **oferta, kreacja i mierzenie**
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Sygnał">Informacja o zachowaniu odbiorcy, np. wejście na stronę produktu albo zakup. Z sygnałów system uczy się, kogo szukać.</Term>
+  <Term word="DSA">Unijny akt o usługach cyfrowych. Zakazuje reklamy opartej na danych wrażliwych i profilowania nieletnich.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Największa zmiana ostatnich lat. Jeszcze kilka lat temu praca specjalisty polegała na ręcznym składaniu grup odbiorców z zainteresowań. Dziś platformy robią to same i robią to lepiej, bo widzą dane, których reklamodawca nie zobaczy. Rola człowieka przesunęła się na trzy rzeczy: co sprzedajemy i komu to się przyda, jak to pokazujemy i jak mierzymy efekt.
+
+**Pojęcia:** Automatyzacja odbiorców to funkcje typu Advantage+ u Mety, które same rozszerzają grupę poza Twoje wskazania. Piksel to fragment kodu na stronie, który raportuje platformie zachowania odwiedzających. Konwersje z serwera (Conversions API) to ten sam pomiar wysyłany z serwera sklepu, odporniejszy na blokady w przeglądarce. Zgody na pliki cookie decydują, czy wolno te dane w ogóle przesyłać.
+
+**Prawo w jednym zdaniu:** w Unii nie wolno targetować reklam danymi wrażliwymi ani profilować osób poniżej osiemnastego roku życia; duże platformy muszą też prowadzić jawne repozytoria reklam, z czego skorzystamy w ćwiczeniach.
+
+**Pułapki:** „system sam ustawi” nie znaczy „system sam zarobi”. Automatyzacja działa tylko wtedy, gdy ma czym się uczyć: poprawnie podpiętym pomiarem i sensowną ofertą.
+
+**Związek z Google:** to ta sama zmiana co w Google Ads: inteligentne stawki i dopasowanie przybliżone też oddają decyzje algorytmowi, który uczy się z konwersji.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Kreacja">Dziś to reklama wybiera odbiorcę</Head>
+
+<Agenda>
+  <AgendaItem title="Pierwsze sekundy" note="Jeśli nie zatrzymasz kciuka na starcie, reszty nikt nie zobaczy" />
+  <AgendaItem title="Pionowo i z napisami" note="Większość ogląda na telefonie, często bez dźwięku" />
+  <AgendaItem title="Jak treść, nie jak reklama" note="Szczególnie na TikToku: zwykłe nagranie bije studyjny spot" />
+  <AgendaItem title="Jedna myśl na reklamę" note="Jedna obietnica, jedno wezwanie do działania" />
+  <AgendaItem title="Wiele wariantów" note="System sam wybierze zwycięzcę, ale musi mieć z czego wybierać" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Skoro ustawienia robi automat, to kreacja jest tym, co naprawdę zostało po stronie człowieka — i to ona dziś decyduje, komu reklama się wyświetli. System pokazuje reklamę tym, którzy na nią reagują, więc to treść przyciąga publiczność, a nie suwak z zainteresowaniami.
+
+**Pojęcia:** Kreacja to materiał reklamowy: wideo albo grafika razem z tekstem. Hook to pierwsze sekundy wideo, które mają zatrzymać przewijanie. UGC (user generated content) to materiał nagrany „po domowemu”, jak zwykły post użytkownika. CTA (call to action, wezwanie do działania) to polecenie dla odbiorcy, np. „Sprawdź ofertę”.
+
+**Liczby do podania:** nie potrzeba budżetu na produkcję — telefon wystarczy. Dobrą praktyką jest kilka wariantów hooka do tego samego materiału: ta sama reklama z innym pierwszym zdaniem potrafi dać zupełnie inny wynik.
+
+**Pułapki:** najczęstszy błąd to reklama zaczynająca się od logo i nazwy firmy. Nikt nie przewija, żeby zobaczyć czyjeś logo. Zacznij od problemu odbiorcy albo od efektu.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Meta">Kampanie Advantage+</Head>
+
+<TwoCol>
+<Col label="Co automatyzuje Meta">
+
+- Odbiorców: system szuka sam, wskazania to podpowiedź
+- Miejsca: Facebook, Instagram, Messenger, Threads
+- Budżet: przesuwa pieniądze do lepszych zestawów
+- Kreację: kadrowanie, warianty tekstu, muzyka
+
+</Col>
+<Col label="Co zostaje człowiekowi" panel>
+
+- Oferta i strona docelowa
+- Kreacje: dużo różnych pomysłów
+- Poprawny pomiar: piksel i Conversions API
+- Ocena wyników w biznesie, nie tylko w panelu
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Advantage+ to nazwa automatyzacji w systemie reklamowym Meta. W kampaniach sprzedażowych jest dziś ustawieniem domyślnym: system sam dobiera odbiorców, miejsca wyświetlania, rozkład budżetu i warianty kreacji.
+
+**Co widać:** Po lewej, co automatyzuje Meta. Odbiorców: wskazane zainteresowania czy wiek są tylko podpowiedzią, a system szuka dalej. Miejsca: Facebook, Instagram, Messenger, Threads i sieć partnerów. Budżet: pieniądze przechodzą do zestawów, które dają lepsze wyniki. Kreację: system kadruje obrazy, testuje warianty tekstu, dodaje muzykę. Po prawej, co zostaje człowiekowi: oferta i strona, kreacje z wieloma różnymi pomysłami, poprawny pomiar i ocena, czy kampania naprawdę zarabia.
+
+**Pojęcia:** Advantage+ to zestaw funkcji automatyzacji w Meta. Kampania sprzedażowa Advantage+, dawniej Advantage+ Shopping, to kampania nastawiona na zakupy. Ulepszenia kreacji Advantage+, po angielsku creative enhancements, to automatyczne zmiany w reklamach, które warto przejrzeć, bo nie zawsze pasują do marki.
+
+**Uczciwie:** automatyzacja często obniża koszt wyniku w panelu, ale panel Meta liczy też konwersje, które nastąpiłyby bez reklamy, np. stałych klientów. Dlatego w części piątej jest przyrostowość.
+
+**Pułapka:** zgoda na wszystkie ulepszenia kreacji bez podglądu. Zdarzają się dziwne kadry, wygenerowane tła albo muzyka, która nie pasuje do marki.
+
+**Źródła:** pomoc Meta dla firm (Advantage+), omówienia zmian z 2025 roku (ppc.land, jonloomer.com).
+
+</Notes>
+
+---
+
+<Head kicker="Social">TikTok i LinkedIn</Head>
+
+<TwoCol>
+<Col label="TikTok">
+
+- Wideo pionowe, pierwsze sekundy decydują
+- Reklama wygląda jak zwykły film
+- Twórcy i materiały nagrywane telefonem
+- Dobry do zasięgu i sprzedaży produktów konsumenckich
+
+</Col>
+<Col label="LinkedIn" alt>
+
+- Kierowanie po stanowisku, branży, wielkości firmy
+- Kliknięcia wielokrotnie droższe niż w Meta
+- Formularze kontaktowe w reklamie
+- Dobry do B2B, rekrutacji i drogich usług
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Dwie platformy, które uzupełniają Google i Meta, każda w innej niszy.
+
+**Co widać:** Po lewej TikTok: pionowe wideo, w którym pierwsze sekundy decydują, czy ktoś obejrzy. Najlepiej działają reklamy, które wyglądają jak zwykłe filmy, często nagrane przez twórców telefonem. Dobry do zasięgu i sprzedaży produktów dla konsumentów. Po prawej LinkedIn: kierowanie według stanowiska, branży i wielkości firmy. Kliknięcia są wielokrotnie droższe niż w Meta, ale trafiają do decydentów. Ma formularze kontaktowe w reklamie, więc ktoś zostawia dane bez wychodzenia z aplikacji. Dobry do sprzedaży firmom, rekrutacji i drogich usług.
+
+**Pojęcia:** Spark Ads to w TikToku reklamy oparte na istniejących postach, np. twórcy. Lead Gen Forms to formularze kontaktowe w reklamie LinkedIn, podobne są w Meta. UGC (User Generated Content) to treść tworzona przez użytkowników albo w ich stylu.
+
+**Jak wybrać:** pytanie brzmi „gdzie są moi klienci i w jakim nastroju”. Na TikToku ludzie się bawią, na LinkedIn pracują. Ta sama reklama nie zadziała w obu miejscach.
+
+**Źródło wiedzy o reklamach konkurencji:** TikTok Creative Center (ads.tiktok.com/business/creativecenter) i Biblioteka reklam LinkedIn.
+
+**Czas:** około 65. minuty.
+
+</Notes>
+
+---
+
+<Section number="05" title="Pomiar" note="Czy reklama zarabia, czy tylko wydaje" />
+
+<Notes>
+
+**O czym mówisz:** Piąta część. Bez pomiaru reklama to wydatek. Z pomiarem to inwestycja, którą można ocenić. W dobie automatyzacji pomiar jest też paliwem dla algorytmów.
+
+**Co będzie w tej części:** metryki, rachunek kampanii, śledzenie konwersji, zgody, UTM i atrybucja, przyrostowość i pytanie kontrolne.
+
+**Czas:** około 65. minuty. Ta część trwa 15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Liczby">Metryki, które coś znaczą</Head>
+
+| Skrót | Co to jest | Po co patrzysz |
+|---|---|---|
+| CPM | Koszt tysiąca wyświetleń | Ile kosztuje dotarcie — porównanie platform |
+| CTR | Odsetek osób, które kliknęły | Czy reklama w ogóle zaciekawia |
+| CPC | Koszt jednego kliknięcia | Ile płacisz za wejście na stronę |
+| CPA | Koszt jednej konwersji | Ile kosztuje klient albo kontakt |
+| ROAS | Przychód na każdą wydaną złotówkę | Czy kampania zarabia |
+| Częstotliwość | Ile razy średnio ta sama osoba widziała reklamę | Kiedy reklama się wypala |
+
+<Notes>
+
+**O czym mówisz:** Tabela to słownik reklam płatnych, wspólny dla Google, Meta i innych platform. Przejdź wiersze po kolei i rozwiń skróty — one wszystkie są po angielsku i nikt ich nie tłumaczy na polski.
+
+**Co widać:** CPM (cost per mille) to koszt tysiąca wyświetleń. CTR (click-through rate) to odsetek osób, które kliknęły po zobaczeniu reklamy. CPC (cost per click) to koszt kliknięcia. CPA (cost per action) to koszt jednej konwersji, np. zakupu albo formularza. ROAS (return on ad spend) to zwrot z wydatków: przychód podzielony przez koszt reklamy — ROAS 4 znaczy cztery złote przychodu z każdej złotówki. Częstotliwość to średnia liczba kontaktów jednej osoby z reklamą.
+
+**Jak to łączyć:** te liczby tworzą łańcuch. Drogie dotarcie (wysoki CPM) plus słabe zainteresowanie (niski CTR) daje drogie kliknięcie, a drogie kliknięcie plus słaba strona daje drogiego klienta. Diagnozę zawsze zaczyna się od góry łańcucha.
+
+**Liczby do zapamiętania:** nie podawaj „dobrych wartości” z głowy — zależą od branży i kraju. Powiedz, że punktem odniesienia jest własna historia: porównujemy się z sobą sprzed miesiąca, a nie z anonimowym poradnikiem.
+
+**Pułapki:** ROAS liczy przychód, a nie zysk. Przy marży 20 procent ROAS 3 to strata. To pytanie bardzo dobrze sprawdza się na teście.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Rachunek">Od budżetu do zysku</Head>
+
+| Krok | Rachunek | Wynik |
+| --- | --- | --- |
+| Budżet | | 3000 zł |
+| Kliknięcia | 3000 zł ÷ 1,50 zł CPC | 2000 |
+| Zamówienia | 2000 × 2% konwersji | 40 |
+| Przychód | 40 × 250 zł średniej wartości | 10 000 zł |
+| CPA | 3000 zł ÷ 40 | 75 zł |
+| ROAS | 10 000 zł ÷ 3000 zł | 3,33 |
+| Zysk po reklamie | 10 000 zł × 40% marży − 3000 zł | 1000 zł |
+
+<Caption>Przykładowe liczby. ROAS liczy przychód, a nie zysk: bez marży nie wiadomo, czy kampania zarabia.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Najważniejszy rachunek w reklamach płatnych, krok po kroku. Ten sam schemat studenci wypełnią w ćwiczeniu 4.
+
+**Co widać, wiersz po wierszu:** Budżet 3000 zł. Przy koszcie kliknięcia 1,50 zł to 2000 kliknięć. Przy konwersji 2% to 40 zamówień. Przy średniej wartości zamówienia 250 zł to 10 000 zł przychodu. Koszt pozyskania jednego zamówienia to 3000 zł podzielone przez 40, czyli 75 zł. ROAS to przychód podzielony przez koszt reklamy, czyli 3,33. Zysk po reklamie: przy marży 40% z przychodu zostaje 4000 zł, a po odjęciu 3000 zł na reklamy 1000 zł.
+
+**Pojęcia:** Średnia wartość zamówienia, po angielsku AOV (Average Order Value). Marża to część ceny, która zostaje firmie po odjęciu kosztu produktu. ROAS (Return on Ad Spend) to zwrot z wydatków na reklamę. Próg rentowności ROAS to wartość, przy której kampania wychodzi na zero: 1 podzielone przez marżę. Przy marży 40% to 2,5.
+
+**Wnioski do pokazania:** kampania z ROAS 3,33 zarabia przy marży 40%, ale przy marży 25% próg wynosi 4 i ta sama kampania traci. Dlatego ROAS bez marży nic nie mówi. Druga lekcja: najwięcej zmienia nie CPC, tylko konwersja strony i wartość zamówienia. Podniesienie konwersji z 2% do 3% daje 60 zamówień zamiast 40 przy tym samym budżecie.
+
+**Uproszczenie:** w rachunku nie ma kosztów dostawy, zwrotów i obsługi. W prawdziwej firmie liczy się je razem z marżą.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar konwersji">Piksel, Conversions API i zgody</Head>
+
+<NodeFlow nodes="Klik w reklamę:identyfikator kliknięcia w adresie|Strona:tag Google albo piksel Meta w przeglądarce|Zakup:zdarzenie purchase z wartością|Serwer sklepu:Conversions API, konwersje rozszerzone|Platforma:przypisuje zakup reklamie i uczy algorytm" />
+
+<Explain>
+  <Term word="Conversions API (CAPI)">Wysyłanie informacji o konwersjach do Meta prosto z serwera sklepu, a nie tylko z przeglądarki. Odporniejsze na blokady skryptów.</Term>
+  <Term word="Consent Mode">Mechanizm Google, który przekazuje tagom decyzję użytkownika z banera zgody. W EOG wymagany do korzystania z danych o konwersjach.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Jak platforma reklamowa dowiaduje się, że ktoś kupił po kliknięciu w reklamę. Bez tej informacji nie ma ani raportu, ani działających inteligentnych stawek.
+
+**Co widać, krok po kroku:** Kliknięcie w reklamę dopisuje do adresu identyfikator kliknięcia, np. gclid w Google albo fbclid w Meta. Na stronie działa kod platformy: tag Google albo piksel Meta. Przy zakupie wysyła zdarzenie purchase z wartością zamówienia. Coraz częściej tę samą informację wysyła też serwer sklepu: w Meta przez Conversions API, w Google przez konwersje rozszerzone. Platforma łączy zakup z kliknięciem, pokazuje go w raporcie i uczy na nim algorytm. Pod spodem definicje CAPI i Consent Mode.
+
+**Pojęcia:** Piksel Meta to kod śledzący Meta na stronie. Tag Google to kod Google Ads i GA4. GCLID (Google Click Identifier) to identyfikator kliknięcia w reklamę Google, który dzięki autotagowaniu łączy Google Ads z GA4. Konwersje rozszerzone, po angielsku enhanced conversions, to przesyłanie zaszyfrowanego adresu e-mail klienta, żeby lepiej dopasować konwersję. Szyfrowanie jednokierunkowe, po angielsku hashing, zamienia e-mail w ciąg znaków, z którego nie da się odtworzyć adresu. EOG to Europejski Obszar Gospodarczy.
+
+**Dlaczego dwie drogi naraz:** część przeglądarek i blokerów zatrzymuje skrypty, a część osób nie zgadza się na ciasteczka. Dane z serwera uzupełniają luki, ale nadal wymagają podstawy prawnej i zgody tam, gdzie jest potrzebna.
+
+**Związek z innymi zajęciami:** zdarzenie purchase, warstwa danych i Consent Mode to te same mechanizmy, które były na zajęciach o Google Analytics.
+
+**Źródła:** pomoc Meta dla firm (Conversions API), pomoc Google Ads (konwersje rozszerzone, Consent Mode).
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Link z oznaczeniami UTM</Head>
+
+<Anatomy
+  lang="Link do kampanii"
+  parts="twojastrona.pl/?:adres strony|utm_source=facebook:źródło|&utm_medium=cpc:medium|&utm_campaign=wiosenna_promocja:nazwa kampanii"
+/>
+
+<Explain>
+  <Term word="UTM (Urchin Tracking Module)">Parametry dopisywane do linku, które mówią GA4, z jakiego źródła, medium i kampanii przyszedł użytkownik. Dodatkowe: utm_content (wersja reklamy) i utm_term (słowo kluczowe).</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** UTM to dopiski na końcu linku, które same nic nie zmieniają na stronie, ale mówią GA4 dokładnie, skąd przyszedł użytkownik. Bez nich kampania w newsletterze czy na Instagramie wpada do złego kanału.
+
+**Co widać:** Link rozłożony na części. Najpierw adres strony i znak zapytania, po którym zaczynają się parametry. utm_source=facebook to źródło. utm_medium=cpc to medium, tu płatne kliknięcie. utm_campaign=wiosenna_promocja to nazwa kampanii. Kolejne parametry łączy znak &.
+
+**Pojęcia:** Parametr w adresie to para nazwa=wartość po znaku zapytania. UTM to skrót od Urchin Tracking Module, od nazwy firmy Urchin, z której wyrosło Google Analytics. utm_content odróżnia wersje tej samej reklamy, np. baner niebieski i czerwony. utm_term to słowo kluczowe. Reklamy Google Ads nie potrzebują UTM, bo GA4 i Google Ads łączą się automatycznie (auto-tagging z parametrem gclid).
+
+**Zasady nazywania:** małe litery, bez spacji i polskich znaków, zawsze te same nazwy. GA4 traktuje „Facebook” i „facebook” jako dwa różne źródła.
+
+**Narzędzie:** Campaign URL Builder od Google (ga-dev-tools.google, sekcja Campaign URL Builder) składa taki link z pól formularza.
+
+**W reklamach:** Google Ads oznacza kliknięcia sam, przez autotagowanie. UTM-y dopisuje się w reklamach Meta, TikToka, LinkedIn i w newsletterach. Meta pozwala ustawić je w polu „Parametry adresu URL”.
+
+**Pułapka:** UTM w linkach wewnętrznych, np. na banerze na własnej stronie, nadpisuje prawdziwe źródło wizyty i psuje dane. UTM-y stosuje się tylko w linkach prowadzących z zewnątrz.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Atrybucja: kto dostaje zasługę za zakup</Head>
+
+<NodeFlow nodes="Instagram:pierwszy kontakt z reklamą|Google:wyszukanie nazwy marki|Newsletter:przypomnienie o promocji|Zakup:kluczowe zdarzenie" />
+
+<TwoCol>
+<Col label="Modele w GA4">
+
+- **Oparty na danych** (domyślny): zasługę dzieli algorytm
+- **Ostatnie kliknięcie** (płatne i bezpłatne): 100% dla ostatniego kanału
+
+</Col>
+<Col label="Wycofane w 2023" alt>
+
+- Pierwsze kliknięcie, liniowy
+- Spadek w czasie, uwzględnienie pozycji
+- Spotkacie je w starych poradnikach
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Klient rzadko kupuje po pierwszym kontakcie. Zobaczył reklamę na Instagramie, potem wyszukał markę w Google, a kupił po kliknięciu w newsletter. Któremu kanałowi przypisać zakup? Na to odpowiada model atrybucji.
+
+**Co widać:** Na górze przykładowa ścieżka klienta: Instagram, wyszukiwarka Google, newsletter i zakup. Po lewej modele dostępne dziś w GA4. Oparty na danych, domyślny: algorytm Google porównuje ścieżki osób, które kupiły i nie kupiły, i dzieli zasługę między kanały według tego, jak każdy zwiększa szansę zakupu. Ostatnie kliknięcie: cała zasługa dla ostatniego kanału przed zakupem, tu newslettera. Ruch bezpośredni jest pomijany. Jest też wariant „ostatnie kliknięcie w płatne kanały Google”. Po prawej modele wycofane przez Google w listopadzie 2023: pierwsze kliknięcie, liniowy (po równo), spadek w czasie i uwzględnienie pozycji.
+
+**Pojęcia:** Atrybucja to przypisywanie zasługi za kluczowe zdarzenie kanałom marketingowym. Punkt styku, po angielsku touchpoint, to każdy kontakt klienta z marką. Ścieżka konwersji to kolejne punkty styku przed zakupem.
+
+**Poprawka względem starej wersji prezentacji:** modele First Click, Linear i Time Decay nie są już dostępne w GA4. Google Ads wycofał je do września 2026.
+
+**Wniosek dla marketera:** ten sam zakup może wyglądać na sukces Instagrama albo newslettera, zależnie od modelu. Przy ocenie kanałów warto patrzeć na ścieżki konwersji, a nie tylko na ostatnie kliknięcie. Raport: Reklamy, Atrybucja.
+
+**Ciekawostka do raportów:** raport „Pozyskiwanie użytkowników” pokazuje kanał pierwszej wizyty, a „Pozyskiwanie ruchu” kanał każdej sesji. Stąd różne liczby w obu raportach.
+
+**Źródła:** Search Engine Land (wycofanie modeli atrybucji w GA4 i Google Ads), pomoc Google Analytics.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Czy reklama coś dodała?</Head>
+
+<TwoCol>
+<Col label="Panel reklamowy mówi">
+
+- „Kampania przyniosła 120 zakupów”
+- Liczy każdego, kto kliknął albo zobaczył reklamę i kupił
+- Także stałych klientów, którzy i tak by kupili
+
+</Col>
+<Col label="Test przyrostowości sprawdza" panel>
+
+- Grupa widzi reklamy, grupa kontrolna nie
+- Różnica w sprzedaży to prawdziwy efekt reklamy
+- Testy w Meta i Google albo testy regionalne
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Przyrostowość (inkrementalność)">Ta część sprzedaży, której nie byłoby bez reklamy. Dopiero ona mówi, ile reklama naprawdę zarobiła.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Najtrudniejsze, ale najważniejsze pytanie w reklamach: czy ci ludzie kupiliby i tak? Każda platforma chętnie przypisuje sobie zasługę, więc suma konwersji z Google, Meta i GA4 jest zwykle większa niż prawdziwa sprzedaż.
+
+**Co widać:** Po lewej, co mówi panel reklamowy: przypisuje kampanii każdy zakup osoby, która kliknęła albo zobaczyła reklamę, także stałych klientów, którzy kupiliby bez niej. Po prawej test przyrostowości: jedna grupa widzi reklamy, druga, kontrolna, nie widzi. Różnica w sprzedaży między grupami to prawdziwy efekt reklamy. Meta i Google mają takie testy w swoich narzędziach, a duże firmy robią też testy regionalne, wyłączając reklamy w części województw.
+
+**Pojęcia:** Przyrostowość, po angielsku incrementality. Grupa kontrolna to osoby, które nie widzą reklamy. Test wzrostu konwersji, po angielsku conversion lift, to test przyrostowości w Meta. Test regionalny, po angielsku geo test, to porównanie regionów z reklamą i bez. MMM (Marketing Mix Modeling) to statystyczny model wpływu wszystkich kanałów na sprzedaż, wracający do łask w czasach ograniczonych ciasteczek.
+
+**Przykład do opowiedzenia:** kampania na frazę z nazwą własnej marki, np. „Zalando”, ma w panelu świetny ROAS, bo szukają jej ludzie, którzy już chcą kupić. Część z nich kliknęłaby bezpłatny wynik tuż pod reklamą. To typowy przykład niskiej przyrostowości.
+
+**Związek z testami A/B:** test przyrostowości to test A/B, w którym wersja B to „bez reklamy”.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Czy kampania zarabia?</Head>
+
+<Quiz
+  question="Kampania ma ROAS 3. Sklep ma marżę 25% (bez kosztów reklamy). Co to znaczy?"
+  answers="Kampania zarabia, bo przychód jest trzy razy większy niż koszt|Kampania traci: przy marży 25% próg rentowności to ROAS 4|Kampania wychodzi dokładnie na zero|Nie da się nic powiedzieć bez CTR"
+  correct="2"
+  why="Z każdych 3 zł przychodu zostaje 0,75 zł marży, a reklama kosztowała 1 zł. Próg rentowności to 1 ÷ 0,25 = 4."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie kontrolne do części piątej, ze slajdu z rachunkiem. Poprawna odpowiedź to druga: kampania traci.
+
+**Wyjaśnienie:** ROAS 3 znaczy, że za każdą złotówkę wydaną na reklamę jest 3 zł przychodu. Przy marży 25% z tych 3 zł zostaje 75 groszy, a reklama kosztowała złotówkę. Na każdej złotówce kampania traci 25 groszy. Próg rentowności to 1 podzielone przez marżę, czyli 4.
+
+**Dlaczego pozostałe są złe:** pierwsza myli przychód z zyskiem. Trzecia byłaby prawdziwa przy marży około 33%. Czwarta jest błędna, bo CTR mówi o zainteresowaniu reklamą, a nie o opłacalności.
+
+**Uzupełnienie:** kampania poniżej progu rentowności czasem ma sens, np. gdy pozyskuje nowych klientów, którzy wrócą i kupią ponownie. Wtedy liczy się wartość klienta w czasie, a nie pierwsze zamówienie. Ale to trzeba policzyć, a nie założyć.
+
+**Czas:** około 80. minuty.
+
+</Notes>
+
+---
+
+<Section number="06" title="Budżet i prawo" note="Ile wydać, kiedy przestać i czego nie wolno" />
+
+<Notes>
+
+**O czym mówisz:** Szósta, krótka część: praktyczne zasady budżetu i najważniejsze przepisy o reklamie w internecie.
+
+**Co będzie w tej części:** jak ustalić budżet i ile czekać na wyniki, przejrzystość reklam według DSA i oznaczanie reklam, a na koniec podsumowanie.
+
+**Czas:** około 80. minuty. Ta część trwa 8 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Budżet">Ile wydać i kiedy przestać</Head>
+
+<Agenda>
+  <AgendaItem title="Od celu do budżetu" note="Oczekiwane konwersje × akceptowalny CPA = budżet" />
+  <AgendaItem title="Faza nauki" note="Pierwsze dni i tygodnie algorytm się uczy. Bez nerwowych zmian" />
+  <AgendaItem title="Wystarczająco danych" note="Kilkadziesiąt konwersji, zanim ocenisz zestaw albo kampanię" />
+  <AgendaItem title="Zmiany po trochu" note="Budżet w górę o 20–30%, nie dwa razy naraz" />
+  <AgendaItem title="Kiedy wyłączyć" note="Koszt wyraźnie powyżej progu rentowności po zebraniu danych" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć zasad pracy z budżetem. Najwięcej pieniędzy firmy tracą nie na złych kampaniach, tylko na zbyt szybkich decyzjach.
+
+**Co widać, punkt po punkcie:** Od celu do budżetu: jeśli chcemy 50 zamówień miesięcznie, a akceptowalny koszt pozyskania to 60 zł, budżet to około 3000 zł. Faza nauki: po starcie albo większej zmianie algorytm przez kilka dni, czasem tygodni, uczy się, komu pokazywać reklamy, a wyniki są niestabilne. Wystarczająco danych: o kampanii decyduje się po zebraniu kilkudziesięciu konwersji, a nie po dwóch dniach. Zmiany po trochu: duży skok budżetu albo zmiana celu może cofnąć kampanię do fazy nauki. Kiedy wyłączyć: gdy po zebraniu danych koszt jest wyraźnie powyżej progu rentowności i poprawki nie pomogły.
+
+**Pojęcia:** Faza nauki, po angielsku learning phase, to okres, w którym system zbiera dane po starcie albo zmianie. Meta podaje, że do wyjścia z fazy nauki zestaw reklam potrzebuje około 50 zdarzeń optymalizacji w tygodniu. Skalowanie to zwiększanie budżetu kampanii, która działa. Budżet dzienny i budżet całkowity to dwa sposoby ustalania wydatków.
+
+**Dla małego budżetu:** lepiej jedna kampania z sensownym budżetem niż pięć kampanii po 10 zł dziennie, bo żadna nie zbierze danych, żeby się nauczyć.
+
+**Źródła:** pomoc Meta dla firm (faza nauki), pomoc Google Ads (okres uczenia się strategii stawek).
+
+</Notes>
+
+---
+
+<Head kicker="Prawo">Przejrzystość i oznaczanie reklam</Head>
+
+<TwoCol>
+<Col label="DSA i platformy">
+
+- Reklama oznaczona jako reklama
+- Widać, kto zapłacił i dlaczego Ty ją widzisz
+- Zakaz kierowania po danych wrażliwych
+- Zakaz reklam profilowanych do nieletnich
+- Publiczne biblioteki reklam dużych platform
+
+</Col>
+<Col label="Reklamodawca" panel>
+
+- Influencer oznacza współpracę wprost
+- Bez fałszywych obietnic i ukrytych kosztów
+- Zgody na ciasteczka i dane do pomiaru
+- Reklamy polityczne w UE: od października 2025 Meta i Google ich nie przyjmują
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Najważniejsze zasady prawne dla reklam w internecie w Unii Europejskiej. Część dotyczy platform, część reklamodawców.
+
+**Co widać:** Po lewej obowiązki platform według aktu o usługach cyfrowych. Reklama musi być wyraźnie oznaczona. Użytkownik musi wiedzieć, kto zapłacił i dlaczego widzi tę reklamę. Nie wolno kierować reklam na podstawie danych wrażliwych, np. zdrowia czy poglądów, ani pokazywać reklam profilowanych osobom niepełnoletnim. Duże platformy muszą prowadzić publiczne biblioteki reklam: z nich korzystamy w ćwiczeniach. Po prawej obowiązki reklamodawcy: influencer oznacza współpracę wprost, reklama nie wprowadza w błąd, zgody na ciasteczka są potrzebne do pomiaru, a reklamy polityczne i społeczne w Unii od października 2025 praktycznie zniknęły z Meta i Google.
+
+**Pojęcia:** DSA (Digital Services Act), po polsku akt o usługach cyfrowych, to unijne rozporządzenie o obowiązkach platform internetowych. Dane wrażliwe, czyli szczególne kategorie danych z RODO, to m.in. zdrowie, orientacja seksualna, poglądy polityczne, religia. UOKiK to Urząd Ochrony Konkurencji i Konsumentów, który w Polsce pilnuje oznaczania współprac z influencerami i nieuczciwych praktyk. Rozporządzenie o reklamie politycznej (TTPA) to unijne przepisy o przejrzystości reklam politycznych, stosowane od października 2025, z powodu których Meta i Google wycofały takie reklamy w UE.
+
+**Pułapka:** współpraca z influencerem opisana tylko jako „#współpraca” na końcu długiego opisu. UOKiK zaleca jasne oznaczenie, widoczne od razu, np. „reklama” albo „materiał reklamowy marki X”.
+
+**Uwaga:** to wykład z marketingu, a nie z prawa. Przy wdrożeniu kampanii w firmie zasady sprawdza prawnik.
+
+**Źródła:** DSA, art. 26, 28 i 39; rekomendacje UOKiK dotyczące oznaczania treści reklamowych przez influencerów; komunikaty Meta i Google z 2025 roku o reklamach politycznych w UE.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">O czym dziś mówiliśmy</Head>
+
+<Agenda>
+  <AgendaItem title="Media płatne" note="Kupują zasięg, ale sprzedaje oferta i strona" />
+  <AgendaItem title="Aukcja" note="Stawka razy jakość: lepsza reklama jest tańsza" />
+  <AgendaItem title="Google Ads" note="Intencja, słowa kluczowe, wykluczenia, RSA, inteligentne stawki" />
+  <AgendaItem title="Meta i social" note="Kreacja wybiera odbiorcę, Advantage+ automatyzuje resztę" />
+  <AgendaItem title="Pomiar" note="ROAS z marżą, CAPI, UTM, przyrostowość" />
+  <AgendaItem title="Budżet i prawo" note="Cierpliwość w fazie nauki, oznaczanie i przejrzystość" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie wykładu w sześciu hasłach, przed ćwiczeniami.
+
+**Co powtarzasz:** Reklama kupuje zasięg, ale sprzedaje oferta i strona. W aukcji liczy się stawka razy jakość, więc lepsza reklama jest tańsza. Google Ads odpowiada na intencję: słowa kluczowe z dopasowaniem, słowa wykluczające, elastyczne reklamy i inteligentne stawki. W Meta i social kreacja wybiera odbiorcę, a Advantage+ automatyzuje resztę. Pomiar to ROAS liczony razem z marżą, konwersje z przeglądarki i z serwera, UTM i pytanie o przyrostowość. Budżet wymaga cierpliwości w fazie nauki, a prawo wymaga oznaczania reklam i przejrzystości.
+
+**Przejście do ćwiczeń:** teraz zobaczymy prawdziwe reklamy konkurencji i zbudujemy własną kampanię na papierze, a właściwie w arkuszu.
+
+**Czas:** około 88. minuty.
+
+</Notes>
+
+---
+
+<Section number="07" title="Ćwiczenia" note="Prawdziwe reklamy i własna kampania" />
+
+<Notes>
+
+**O czym mówisz:** Blok ćwiczeń, około 45 minut, na komputerach. Studenci pracują w parach, bez kont reklamowych: dwa zadania w publicznych bibliotekach reklam, jedno w arkuszu i jeden rachunek.
+
+**Co będzie w tej części:** Biblioteka reklam Meta, Centrum przejrzystości reklam Google, kampania w wyszukiwarce w arkuszu i rachunek kampanii z decyzją o budżecie.
+
+**Czas:** zadania 10, 8, 15 i 10 minut, czyli 43 minuty, plus krótkie omówienia. Gdy zostanie czas, „Zapas”.
+
+**Przygotowanie:** niech każda para wybierze na początku jedną markę, najlepiej taką, która reklamuje się i w Google, i w Meta, np. sieć szkół językowych, sklep z butami, bank albo marka kosmetyków. Do zadania 3 wystarczy Arkusz Google albo Excel, a do liczenia znaków funkcja DŁ albo LEN.
+
+</Notes>
+
+---
+
+<Exercise title="Podejrzyj konkurencję" time="10 min" result="Trzy wnioski na parę: ile reklam, jaki hook, co kopiowalibyście.">
+
+1. Wejdźcie na facebook.com/ads/library i wybierzcie kraj Polska.
+2. Wpiszcie markę, którą wybraliście na te ćwiczenia.
+3. Policzcie, ile reklam ma w tej chwili i ile z nich to warianty tego samego pomysłu.
+4. Obejrzyjcie trzy i zapiszcie, czym zaczyna się każda z nich w pierwszych sekundach.
+5. **Dla szybszych:** kliknijcie „Szczegóły reklamy”. Na jakich platformach i od kiedy działa?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Pierwsze ćwiczenie. Biblioteka Reklam to jawna baza wszystkich reklam działających na Facebooku i Instagramie — każdy może zobaczyć, co robi konkurencja, i jest to całkowicie legalne, bo platformy muszą ją prowadzić z mocy unijnych przepisów.
+
+**Co widać:** Cztery kroki. Adres podaj też ustnie i zapisz na tablicy: facebook.com/ads/library. Odpowiednik TikToka to Creative Center (ads.tiktok.com/business/creativecenter).
+
+**Jak prowadzić:** pracują w parach, na komputerach. Po pięciu minutach przerwij i poproś dwie, trzy pary o pokazanie znaleziska na rzutniku. Dobrze działa porównanie dużej marki (dziesiątki wariantów) z lokalną firmą (jedna reklama od pół roku).
+
+**Co podkreślić w podsumowaniu:** liczba wariantów pokazuje, że duzi testują bez przerwy. To jest argument, który studenci zapamiętają lepiej niż każda teoria o optymalizacji.
+
+**Pułapki:** w Bibliotece widać reklamy aktywne, ale nie widać ich wyników ani budżetów (poza reklamami politycznymi i społecznymi). Jeśli ktoś zapyta o wyniki — tego nie ujawnia żadna platforma.
+
+**Czas:** 10 minut razem z omówieniem.
+
+</Notes>
+
+---
+
+<Exercise title="Reklamy w Google" time="8 min" result="Ile reklam marki jest w Google, jakie formaty i jeden tekst reklamy w wyszukiwarce.">
+
+1. Otwórzcie **Centrum przejrzystości reklam Google** (adstransparency.google.com).
+2. Wybierzcie region Polska i wpiszcie tę samą markę co w Meta.
+3. Odfiltrujcie format **Tekst** i zapiszcie jeden nagłówek i opis reklamy w wyszukiwarce.
+4. Jakie inne formaty ma marka: obrazy, wideo?
+5. **Dla szybszych:** czym reklamy w Google różnią się od reklam tej marki w Meta?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Drugie zadanie. To samo co w Meta, ale w Google. Centrum przejrzystości reklam Google pokazuje reklamy zweryfikowanych reklamodawców w wyszukiwarce, na YouTube, w sieci reklamowej i w Sklepie Google Play.
+
+**Co robią studenci:** Otwierają adstransparency.google.com, ustawiają region Polska i wyszukują markę. Filtrują reklamy tekstowe i zapisują jeden nagłówek i opis. Sprawdzają, jakie inne formaty ma marka.
+
+**Czego się spodziewać:** w Google reklamy w wyszukiwarce są krótkie i konkretne: fraza, korzyść, cena. W Meta dominuje obraz i wideo z emocją. To dobrze pokazuje różnicę między popytem aktywnym a budzeniem popytu z części pierwszej.
+
+**Pojęcia:** Weryfikacja reklamodawcy to proces, w którym Google sprawdza tożsamość firmy, i dlatego w Centrum widać nazwę firmy płacącej za reklamy. Format reklamy to jej rodzaj: tekst, obraz, wideo.
+
+**Pułapka:** w Centrum nie widać wyników, stawek ani budżetów, a reklamy tekstowe są pokazywane w przykładowej kombinacji nagłówków, a nie we wszystkich wersjach RSA.
+
+**Czas:** 8 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Kampania w arkuszu" time="15 min" result="Arkusz: 10 słów kluczowych z dopasowaniem, 5 wykluczeń, 3 nagłówki i 2 opisy w limitach znaków.">
+
+1. Firma: szkoła tańca, warsztat rowerowy albo sklep z kawą w Waszym mieście.
+2. Wypiszcie **10 słów kluczowych** i przy każdym typ dopasowania: przybliżone, "do wyrażenia", [ścisłe].
+3. Dopiszcie **5 słów wykluczających**: na jakie zapytania reklama ma się nie pokazać?
+4. Napiszcie **3 nagłówki** (do 30 znaków) i **2 opisy** (do 90 znaków). Sprawdźcie długość funkcją DŁ.
+5. **Dla szybszych:** dodajcie 4 linki do podstron i 4 objaśnienia, każde do 25 znaków.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Trzecie zadanie, najdłuższe. Studenci budują kampanię w wyszukiwarce w arkuszu, tak jak przygotowuje się ją przed wpisaniem do Google Ads.
+
+**Co robią studenci:** Wybierają firmę. W arkuszu robią kolumny: słowo kluczowe, typ dopasowania, a obok słowa wykluczające. Piszą nagłówki i opisy, a w kolumnie obok funkcja =DŁ(A2) w polskiej wersji Arkuszy, albo =LEN(A2) w angielskiej, liczy znaki.
+
+**Przykładowa odpowiedź dla warsztatu rowerowego:** słowa kluczowe: [serwis rowerowy Wrocław], "przegląd roweru", "naprawa roweru", wymiana łańcucha rower. Wykluczenia: praca, sklep, używane, jak samemu, darmowy. Nagłówki: „Serwis rowerowy Wrocław” (23 znaki), „Przegląd roweru od 89 zł” (24), „Rower gotowy w 48 godzin” (24). Opis: „Przegląd, naprawa i regulacja. Odbiór roweru z domu. Zarezerwuj termin online w minutę.” Ceny i nazwy są przykładowe.
+
+**Na co zwrócić uwagę przy sprawdzaniu:** czy nagłówki są różne, a nie są wersjami tego samego zdania. Czy jest korzyść, cena albo dowód i wezwanie do działania. Czy słowa wykluczające nie blokują wartościowych zapytań. Czy typy dopasowania mają sens: ścisłe dla najważniejszej frazy, do wyrażenia dla fraz z dopiskami.
+
+**Związek z SEO:** w poprzednich zajęciach pisali title i meta description. Tu zasady są podobne, ale limity są sztywne: tekst dłuższy niż 30 znaków po prostu nie przejdzie.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Policz kampanię" time="10 min" result="Kliknięcia, zamówienia, przychód, CPA, ROAS, zysk po reklamie i decyzja o budżecie.">
+
+1. Dane: budżet 2000 zł, CPC 2 zł, konwersja strony 3%, średnie zamówienie 180 zł, marża 35%.
+2. Policzcie: kliknięcia, zamówienia i przychód.
+3. Policzcie: CPA, ROAS i zysk po reklamie.
+4. Decyzja: zwiększyć budżet, zostawić, czy coś zmienić? Co dokładnie?
+5. **Dla szybszych:** jaka konwersja strony da zysk 500 zł przy tym samym budżecie?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Czwarte zadanie, z kalkulatorem w telefonie albo w arkuszu. Studenci powtarzają rachunek ze slajdu „Od budżetu do zysku” na nowych liczbach i podejmują decyzję.
+
+**Odpowiedzi:** Kliknięcia: 2000 zł ÷ 2 zł = 1000. Zamówienia: 1000 × 3% = 30. Przychód: 30 × 180 zł = 5400 zł. CPA: 2000 zł ÷ 30 ≈ 66,67 zł. ROAS: 5400 ÷ 2000 = 2,7. Zysk po reklamie: 5400 zł × 35% = 1890 zł marży, minus 2000 zł reklamy, czyli około −110 zł. Próg rentowności ROAS przy marży 35% to około 2,86, więc kampania jest tuż pod progiem.
+
+**Dobra decyzja:** nie zwiększać budżetu, bo większy budżet przy tych wynikach to większa strata, zwykle z rosnącym CPC. Poprawić to, co najwięcej daje: konwersję strony, wartość zamówienia, np. zestawy albo darmowa dostawa od określonej kwoty, i słowa wykluczające, żeby obniżyć koszt kliknięć bez szans.
+
+**Dla szybszych:** zysk 500 zł wymaga marży 2500 zł, czyli przychodu 2500 ÷ 0,35 ≈ 7143 zł. To około 40 zamówień, bo 7143 ÷ 180 ≈ 39,7, czyli konwersja około 4% przy 1000 kliknięć.
+
+**Na co zwrócić uwagę przy omawianiu:** kto policzył zysk, a nie tylko ROAS. To najważniejsza lekcja zadania.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Na koniec">Pytania kontrolne</Head>
+
+<Agenda>
+  <AgendaItem title="Czym różnią się media płatne, własne i pozyskane?" />
+  <AgendaItem title="Od czego zależy ranking reklamy w Google?" />
+  <AgendaItem title="Jakie są trzy typy dopasowania słów kluczowych?" />
+  <AgendaItem title="Po co są słowa wykluczające?" />
+  <AgendaItem title="Dlaczego ROAS bez marży nie mówi, czy kampania zarabia?" />
+  <AgendaItem title="Czym jest przyrostowość reklamy?" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć pytań kontrolnych na zamknięcie, odpowiedzi z sali. Nadają się na pytania zaliczeniowe.
+
+**Odpowiedzi:** Pierwsze: media płatne to kupiony zasięg, własne to kanały firmy, np. strona i newsletter, a pozyskane to to, co mówią inni, np. opinie, artykuły, wyniki bezpłatne. Drugie: od stawki, jakości reklamy, czyli przewidywanego CTR, trafności i strony docelowej, od kontekstu wyszukiwania i od zasobów. Trzecie: przybliżone, do wyrażenia i ścisłe. Czwarte: żeby reklama nie pokazywała się na zapytania bez szans na konwersję i nie marnowała budżetu. Piąte: bo ROAS liczy przychód, a nie zysk. Kampania zarabia dopiero wtedy, gdy ROAS przekracza 1 podzielone przez marżę. Szóste: część sprzedaży, której nie byłoby bez reklamy, sprawdzana testem z grupą kontrolną.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Reklama przyprowadza ludzi. Sprzedaje oferta"
+  lead="Najtańsze kliknięcie to trafna reklama, a najlepszy budżet to taki, który umiecie policzyć."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie. Platformy coraz więcej robią same, ale żaden algorytm nie naprawi słabej oferty ani strony, i żaden nie policzy za firmę, czy kampania zarabia.
+
+**Jak to podsumować:** reklama przyprowadza ludzi. O tym, czy kupią, decydują oferta i strona. Najtańsze kliknięcie daje trafna reklama, bo jakość obniża koszt w aukcji. A dobry budżet to taki, przy którym wiadomo, ile kosztuje klient i ile na nim zostaje.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Planer słów kluczowych i dwie kampanie" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa, gdy zostanie czas. Jedno zadanie wymagające konta Google Ads i jedno pytanie do dyskusji.
+
+**Co jest w środku:** Planer słów kluczowych i pytanie, która z dwóch kampanii jest lepsza.
+
+</Notes>
+
+---
+
+<Exercise title="Planer słów kluczowych" time="10 min" result="Szacunkowa liczba wyszukiwań i zakres stawek dla 5 słów kluczowych z zadania 3.">
+
+1. Zalogujcie się do **Google Ads** i otwórzcie Narzędzia → **Planer słów kluczowych**.
+2. Wybierzcie „Sprawdź liczbę wyszukiwań i prognozy”, lokalizacja Polska albo Wasze miasto.
+3. Wklejcie 5 słów kluczowych z kampanii w arkuszu.
+4. Zapiszcie średnią liczbę wyszukiwań i zakres stawek za kliknięcie.
+5. **Dla szybszych:** w „Odkryj nowe słowa kluczowe” znajdźcie 3 frazy, o których nie pomyśleliście.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie dodatkowe dla osób, które mają konto Google Ads albo chcą je założyć. Założenie konta nie wymaga uruchamiania kampanii, ale Google zachęca do jej utworzenia przy rejestracji. Kreator pozwala to pominąć, choć nazwa przycisku się zmienia.
+
+**Co robią studenci:** Otwierają Planer słów kluczowych, wklejają swoje frazy i odczytują średnią liczbę wyszukiwań miesięcznie oraz szacowane stawki za kliknięcie, czyli dolny i górny zakres stawki za wyświetlenie u góry strony.
+
+**Czego się spodziewać:** bez aktywnych kampanii planer pokazuje przedziały, np. 100–1 tys., a nie dokładne liczby. Do porównania fraz to wystarczy. Frazy lokalne mają małą liczbę wyszukiwań, co jest normalne.
+
+**Uwaga:** jeśli ktoś nie chce zakładać konta, to zadanie można pominąć bez straty. Zamiast niego wystarczy Google Trends z poprzednich zajęć.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Dodatkowe pytanie">Która kampania jest lepsza?</Head>
+
+<Quiz
+  question="Kampania A: CPC 1 zł, CTR 6%, 10 zamówień. Kampania B: CPC 3 zł, CTR 2%, 40 zamówień. Obie kosztowały 2000 zł, średnie zamówienie 200 zł. Która lepsza?"
+  answers="A, bo ma tańsze kliknięcia|A, bo ma wyższy CTR|B, bo przy tym samym koszcie daje 4 razy więcej zamówień|Obie są tak samo dobre"
+  correct="3"
+  why="Liczy się koszt i wartość wyniku, a nie kliknięcia. B: 40 zamówień, CPA 50 zł, ROAS 4. A: 10 zamówień, CPA 200 zł, ROAS 1."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie dodatkowe o metryki. Poprawna odpowiedź to trzecia: kampania B.
+
+**Wyjaśnienie:** kampania A ma tanie kliknięcia i wysoki CTR, ale przyprowadza ludzi, którzy nie kupują. 10 zamówień za 2000 zł to CPA 200 zł i ROAS 1, czyli przychód równy kosztowi reklamy. Kampania B ma drogie kliknięcia i niski CTR, ale 40 zamówień, CPA 50 zł i ROAS 4.
+
+**Dlaczego pozostałe są złe:** CPC i CTR to metryki pośrednie. Mówią o reklamie, ale nie o biznesie. Kampania z tanimi kliknięciami często kupuje tani, przypadkowy ruch.
+
+**Wniosek:** metryki ocenia się od dołu łańcucha, czyli od kosztu i wartości wyniku, a CPC i CTR służą do diagnozy, gdzie poprawiać.
+
+</Notes>
