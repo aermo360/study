@@ -5,11 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie:
 ## [0.23.0] - 2026-10-24
 
 ### Added
-- Przedmiot „Reklama w erze cyfrowej”: cztery prezentacje na pozostałe zajęcia (laboratoria po 90 minut, około 20 minut wprowadzenia i 65–70 minut zadań), zbudowane wokół jednej kampanii na grupę, której stroną docelową jest landing z zajęć 1:
+- Przedmiot „Reklama w erze cyfrowej”: cztery prezentacje na pozostałe zajęcia (laboratoria po 90 minut, około 20 minut wprowadzenia i 60–65 minut pracy studentów), zbudowane wokół jednej kampanii na grupę, której stroną docelową jest landing z zajęć 1:
   - „Zaj. 2 · Jak działa reklama w internecie” (`/s/rec-2`): rynek reklamy online w Polsce według IAB/PwC AdEx 2025, formaty i modele rozliczeń, aukcja, programmatic, lejek, brief. Zadania: odczyt raportu, polowanie na reklamy, policz aukcję, reklamy konkurencji w bibliotekach Meta i Google, brief kampanii.
   - „Zaj. 3 · Social media i twórcy” (`/s/rec-3`): struktura i cele w Meta, sygnały, Advantage+, kreacja i hook, AI w kreacji i jej oznaczanie, scenariusz wideo 15 s, oznaczanie współprac według UOKiK. Zadania: dopasuj cel, odbiorcy i budżet, trzy kreacje z AI, scenariusz wideo, ocena postów twórców.
   - „Zaj. 4 · Wyszukiwarka i e-commerce” (`/s/rec-4`): typy dopasowania i wykluczenia, RSA i zasoby, wynik jakości, zgodność reklamy i strony docelowej, Google Zakupy, Allegro Ads i retail media. Zadania: słowa kluczowe, reklama w arkuszu, audyt landingu w PageSpeed z poprawkami w Antigravity, Google Zakupy a Allegro, konkurencja w Centrum przejrzystości.
   - „Zaj. 5 · Pomiar, prywatność, AI i pitch” (`/s/rec-5`): rachunek od budżetu do zysku, piksel, Conversions API, UTM, przyrostowość, testy kreacji, DSA, Advantage+, Performance Max i AI Max, remarketing. Zadania: policz kampanię, plan pomiaru i UTM, test kreacji, algorytm czy człowiek, pitch kampanii.
+- Każde z czterech zajęć ma quiz w części głównej, slajd „Pytania kontrolne” przed egzaminem z odpowiedziami w notatkach i punkty kontrolne czasu w notatkach każdego zadania. Zajęcia 3 mają slajd o platformach (Meta, TikTok, YouTube, LinkedIn) przed podziałem budżetu i zadanie „Który twórca?” w „Zapasie”. Zajęcia 5 mają w „Zapasie” zadanie z GA4 na koncie demo (analityka z karty przedmiotu).
 - Rubryka zadań grupowych i indywidualnych według karty przedmiotu oraz wzorcowe odpowiedzi w `rozwiazania/reklama-cyfrowa/` (tylko lokalnie).
 
 ## [0.22.0] - 2026-10-23
