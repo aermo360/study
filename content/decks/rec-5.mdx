@@ -1,0 +1,554 @@
+---
+title: "Reklama w erze cyfrowej · Zaj. 5 · Pomiar, prywatność, AI i pitch"
+footer: "Reklama w erze cyfrowej · zajęcia 5"
+course: Reklama w erze cyfrowej
+folder: Reklama w erze cyfrowej
+order: 5
+description: "Zajęcia 5 (90 min, laboratorium): metryki i rachunek od budżetu do zysku, piksel, Conversions API, Consent Mode i UTM, przyrostowość i testy A/B kreacji, prywatność i DSA, AI w zakupie reklam (Advantage+, Performance Max), remarketing i automatyzacja, pitch kampanii grup."
+---
+
+<TitleSlide
+  title="Reklama w erze cyfrowej"
+  badge="Zajęcia 5"
+  subtitle="Pomiar, prywatność, AI w reklamie i pitch Waszych kampanii"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Ostatnie zajęcia. Kampanie grup są prawie gotowe. Dziś odpowiadamy na pytanie, po którym poznaje się dobrego reklamodawcę: czy kampania zarabia i jak to zmierzyć. Potem krótko o prywatności i o tym, co w reklamie robi dziś AI. Na koniec każda grupa przedstawia swoją kampanię.
+
+**Pojęcia:** Pomiar w reklamie to śledzenie, co ludzie robią po zobaczeniu albo kliknięciu reklamy, np. czy kupili. Pitch to krótka prezentacja pomysłu przed klientem.
+
+**Czas:** 90 minut, laboratorium. Start 3 · rachunek kampanii 18 · pomiar i UTM 15 · która reklama lepsza 11 · prywatność i AI 11 · pitch kampanii 25 · zamknięcie przedmiotu 5. Mówisz łącznie około 20 minut. „Zapas”: dwa pytania o opłacalność kampanii.
+
+**Organizacja pitchu:** ustal kolejność grup na początku zajęć. Przy sześciu grupach to 3 minuty na pitch i około minuty na pytanie z sali. Przy większej liczbie grup skróć pitch do 2 minut albo przenieś część zadań do „Zapasu”.
+
+**Ocena:** pitch i cała kampania w folderze to główna część oceny za zadania grupowe (30%). Rubryka jest w rozwiazania/reklama-cyfrowa/README.md.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Dziś: czy to działa i czy zarabia</Head>
+
+<Agenda>
+  <AgendaItem title="Rachunek kampanii" note="Od budżetu do zysku. ROAS z marżą" />
+  <AgendaItem title="Pomiar" note="Piksel, Conversions API, zgody, linki z UTM" />
+  <AgendaItem title="Która reklama lepsza" note="Atrybucja, przyrostowość, test A/B kreacji" />
+  <AgendaItem title="Prywatność i AI" note="DSA, ciasteczka, algorytmy kupujące reklamy" />
+  <AgendaItem title="Pitch kampanii" note="3 minuty na grupę" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Cztery krótkie bloki z zadaniami i na koniec pitch, czyli najważniejsza część zajęć dla grup.
+
+**Co znaczą punkty:** Rachunek kampanii: jak policzyć, czy reklama zarabia. Pomiar: skąd platforma wie, że ktoś kupił, i jak oznaczać linki. Która reklama lepsza: komu przypisać sprzedaż i jak porównać dwie kreacje. Prywatność i AI: co wolno, a co robią dziś za nas algorytmy. Pitch: każda grupa pokazuje całą kampanię.
+
+**Powiedz na początku:** kolejność pitchów i czas. Grupy, które pitchują na końcu, niech w trakcie zajęć dopną slajdy.
+
+</Notes>
+
+---
+
+<Head kicker="Rachunek">Metryki, które coś znaczą</Head>
+
+| Skrót | Co to jest | Po co patrzysz |
+|---|---|---|
+| CPM | Koszt tysiąca wyświetleń | Ile kosztuje dotarcie — porównanie platform |
+| CTR | Odsetek osób, które kliknęły | Czy reklama w ogóle zaciekawia |
+| CPC | Koszt jednego kliknięcia | Ile płacisz za wejście na stronę |
+| CPA | Koszt jednej konwersji | Ile kosztuje klient albo kontakt |
+| ROAS | Przychód na każdą wydaną złotówkę | Czy kampania zarabia |
+| Częstotliwość | Ile razy średnio ta sama osoba widziała reklamę | Kiedy reklama się wypala |
+
+<Notes>
+
+**O czym mówisz:** Tabela to słownik reklam płatnych, wspólny dla Google, Meta i innych platform. Przejdź wiersze po kolei i rozwiń skróty — one wszystkie są po angielsku i nikt ich nie tłumaczy na polski.
+
+**Co widać:** CPM (cost per mille) to koszt tysiąca wyświetleń. CTR (click-through rate) to odsetek osób, które kliknęły po zobaczeniu reklamy. CPC (cost per click) to koszt kliknięcia. CPA (cost per action) to koszt jednej konwersji, np. zakupu albo formularza. ROAS (return on ad spend) to zwrot z wydatków: przychód podzielony przez koszt reklamy — ROAS 4 znaczy cztery złote przychodu z każdej złotówki. Częstotliwość to średnia liczba kontaktów jednej osoby z reklamą.
+
+**Jak to łączyć:** te liczby tworzą łańcuch. Drogie dotarcie (wysoki CPM) plus słabe zainteresowanie (niski CTR) daje drogie kliknięcie, a drogie kliknięcie plus słaba strona daje drogiego klienta. Diagnozę zawsze zaczyna się od góry łańcucha.
+
+**Liczby do zapamiętania:** nie podawaj „dobrych wartości” z głowy — zależą od branży i kraju. Powiedz, że punktem odniesienia jest własna historia: porównujemy się z sobą sprzed miesiąca, a nie z anonimowym poradnikiem.
+
+**Pułapki:** ROAS liczy przychód, a nie zysk. Przy marży 20 procent ROAS 3 to strata. To pytanie bardzo dobrze sprawdza się na teście.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Rachunek">Od budżetu do zysku</Head>
+
+| Krok | Rachunek | Wynik |
+| --- | --- | --- |
+| Budżet | | 3000 zł |
+| Kliknięcia | 3000 zł ÷ 1,50 zł CPC | 2000 |
+| Zamówienia | 2000 × 2% konwersji | 40 |
+| Przychód | 40 × 250 zł średniej wartości | 10 000 zł |
+| CPA | 3000 zł ÷ 40 | 75 zł |
+| ROAS | 10 000 zł ÷ 3000 zł | 3,33 |
+| Zysk po reklamie | 10 000 zł × 40% marży − 3000 zł | 1000 zł |
+
+<Caption>Przykładowe liczby. ROAS liczy przychód, a nie zysk: bez marży nie wiadomo, czy kampania zarabia.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Najważniejszy rachunek w reklamach płatnych, krok po kroku. Ten sam schemat studenci wypełnią w zadaniu za chwilę.
+
+**Co widać, wiersz po wierszu:** Budżet 3000 zł. Przy koszcie kliknięcia 1,50 zł to 2000 kliknięć. Przy konwersji 2% to 40 zamówień. Przy średniej wartości zamówienia 250 zł to 10 000 zł przychodu. Koszt pozyskania jednego zamówienia to 3000 zł podzielone przez 40, czyli 75 zł. ROAS to przychód podzielony przez koszt reklamy, czyli 3,33. Zysk po reklamie: przy marży 40% z przychodu zostaje 4000 zł, a po odjęciu 3000 zł na reklamy 1000 zł.
+
+**Pojęcia:** Średnia wartość zamówienia, po angielsku AOV (Average Order Value). Marża to część ceny, która zostaje firmie po odjęciu kosztu produktu. ROAS (Return on Ad Spend) to zwrot z wydatków na reklamę. Próg rentowności ROAS to wartość, przy której kampania wychodzi na zero: 1 podzielone przez marżę. Przy marży 40% to 2,5.
+
+**Wnioski do pokazania:** kampania z ROAS 3,33 zarabia przy marży 40%, ale przy marży 25% próg wynosi 4 i ta sama kampania traci. Dlatego ROAS bez marży nic nie mówi. Druga lekcja: najwięcej zmienia nie CPC, tylko konwersja strony i wartość zamówienia. Podniesienie konwersji z 2% do 3% daje 60 zamówień zamiast 40 przy tym samym budżecie.
+
+**Uproszczenie:** w rachunku nie ma kosztów dostawy, zwrotów i obsługi. W prawdziwej firmie liczy się je razem z marżą.
+
+</Notes>
+
+---
+
+<Exercise title="Policz kampanię (I)" time="12 min" result="Kliknięcia, zamówienia, przychód, CPA, ROAS, zysk po reklamie i decyzja o budżecie.">
+
+1. Dane: budżet 2000 zł, CPC 2 zł, konwersja strony 3%, średnie zamówienie 180 zł, marża 35%.
+2. Policzcie: kliknięcia, zamówienia i przychód.
+3. Policzcie: CPA, ROAS i zysk po reklamie.
+4. Decyzja: zwiększyć budżet, zostawić, czy coś zmienić? Co dokładnie?
+5. **Dla szybszych:** jaka konwersja strony da zysk 500 zł przy tym samym budżecie?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie indywidualne, z kalkulatorem w telefonie albo w arkuszu. Studenci powtarzają rachunek ze slajdu „Od budżetu do zysku” na nowych liczbach i podejmują decyzję.
+
+**Odpowiedzi:** Kliknięcia: 2000 zł ÷ 2 zł = 1000. Zamówienia: 1000 × 3% = 30. Przychód: 30 × 180 zł = 5400 zł. CPA: 2000 zł ÷ 30 ≈ 66,67 zł. ROAS: 5400 ÷ 2000 = 2,7. Zysk po reklamie: 5400 zł × 35% = 1890 zł marży, minus 2000 zł reklamy, czyli około −110 zł. Próg rentowności ROAS przy marży 35% to około 2,86, więc kampania jest tuż pod progiem.
+
+**Dobra decyzja:** nie zwiększać budżetu, bo większy budżet przy tych wynikach to większa strata, zwykle z rosnącym CPC. Poprawić to, co najwięcej daje: konwersję strony, wartość zamówienia, np. zestawy albo darmowa dostawa od określonej kwoty, i słowa wykluczające, żeby obniżyć koszt kliknięć bez szans.
+
+**Dla szybszych:** zysk 500 zł wymaga marży 2500 zł, czyli przychodu 2500 ÷ 0,35 ≈ 7143 zł. To około 40 zamówień, bo 7143 ÷ 180 ≈ 39,7, czyli konwersja około 4% przy 1000 kliknięć.
+
+**Na co zwrócić uwagę przy omawianiu:** kto policzył zysk, a nie tylko ROAS. To najważniejsza lekcja zadania.
+
+**Czas:** 12 minut z omówieniem.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Piksel, Conversions API i zgody</Head>
+
+<NodeFlow nodes="Klik w reklamę:identyfikator kliknięcia w adresie|Strona:tag Google albo piksel Meta w przeglądarce|Zakup:zdarzenie purchase z wartością|Serwer sklepu:Conversions API, konwersje rozszerzone|Platforma:przypisuje zakup reklamie i uczy algorytm" />
+
+<Explain>
+  <Term word="Conversions API (CAPI)">Wysyłanie informacji o konwersjach do Meta prosto z serwera sklepu, a nie tylko z przeglądarki. Odporniejsze na blokady skryptów.</Term>
+  <Term word="Consent Mode">Mechanizm Google, który przekazuje tagom decyzję użytkownika z banera zgody. W EOG wymagany do korzystania z danych o konwersjach.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Jak platforma reklamowa dowiaduje się, że ktoś kupił po kliknięciu w reklamę. Bez tej informacji nie ma ani raportu, ani działających inteligentnych stawek.
+
+**Co widać, krok po kroku:** Kliknięcie w reklamę dopisuje do adresu identyfikator kliknięcia, np. gclid w Google albo fbclid w Meta. Na stronie działa kod platformy: tag Google albo piksel Meta. Przy zakupie wysyła zdarzenie purchase z wartością zamówienia. Coraz częściej tę samą informację wysyła też serwer sklepu: w Meta przez Conversions API, w Google przez konwersje rozszerzone. Platforma łączy zakup z kliknięciem, pokazuje go w raporcie i uczy na nim algorytm. Pod spodem definicje CAPI i Consent Mode.
+
+**Pojęcia:** Piksel Meta to kod śledzący Meta na stronie. Tag Google to kod Google Ads i GA4. GCLID (Google Click Identifier) to identyfikator kliknięcia w reklamę Google, który dzięki autotagowaniu łączy Google Ads z GA4. Konwersje rozszerzone, po angielsku enhanced conversions, to przesyłanie zaszyfrowanego adresu e-mail klienta, żeby lepiej dopasować konwersję. Szyfrowanie jednokierunkowe, po angielsku hashing, zamienia e-mail w ciąg znaków, z którego nie da się odtworzyć adresu. EOG to Europejski Obszar Gospodarczy.
+
+**Dlaczego dwie drogi naraz:** część przeglądarek i blokerów zatrzymuje skrypty, a część osób nie zgadza się na ciasteczka. Dane z serwera uzupełniają luki, ale nadal wymagają podstawy prawnej i zgody tam, gdzie jest potrzebna.
+
+**Związek z Google Analytics:** zdarzenie purchase, warstwa danych i Consent Mode to te same mechanizmy, których używa Google Analytics 4.
+
+**Źródła:** pomoc Meta dla firm (Conversions API), pomoc Google Ads (konwersje rozszerzone, Consent Mode).
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Link z oznaczeniami UTM</Head>
+
+<Anatomy
+  lang="Link do kampanii"
+  parts="twojastrona.pl/?:adres strony|utm_source=facebook:źródło|&utm_medium=cpc:medium|&utm_campaign=wiosenna_promocja:nazwa kampanii"
+/>
+
+<Explain>
+  <Term word="UTM (Urchin Tracking Module)">Parametry dopisywane do linku, które mówią GA4, z jakiego źródła, medium i kampanii przyszedł użytkownik. Dodatkowe: utm_content (wersja reklamy) i utm_term (słowo kluczowe).</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** UTM to dopiski na końcu linku, które same nic nie zmieniają na stronie, ale mówią GA4 dokładnie, skąd przyszedł użytkownik. Bez nich kampania w newsletterze czy na Instagramie wpada do złego kanału.
+
+**Co widać:** Link rozłożony na części. Najpierw adres strony i znak zapytania, po którym zaczynają się parametry. utm_source=facebook to źródło. utm_medium=cpc to medium, tu płatne kliknięcie. utm_campaign=wiosenna_promocja to nazwa kampanii. Kolejne parametry łączy znak &.
+
+**Pojęcia:** Parametr w adresie to para nazwa=wartość po znaku zapytania. UTM to skrót od Urchin Tracking Module, od nazwy firmy Urchin, z której wyrosło Google Analytics. utm_content odróżnia wersje tej samej reklamy, np. baner niebieski i czerwony. utm_term to słowo kluczowe. Reklamy Google Ads nie potrzebują UTM, bo GA4 i Google Ads łączą się automatycznie (auto-tagging z parametrem gclid).
+
+**Zasady nazywania:** małe litery, bez spacji i polskich znaków, zawsze te same nazwy. GA4 traktuje „Facebook” i „facebook” jako dwa różne źródła.
+
+**Narzędzie:** Campaign URL Builder od Google (ga-dev-tools.google, sekcja Campaign URL Builder) składa taki link z pól formularza.
+
+**W reklamach:** Google Ads oznacza kliknięcia sam, przez autotagowanie. UTM-y dopisuje się w reklamach Meta, TikToka, LinkedIn i w newsletterach. Meta pozwala ustawić je w polu „Parametry adresu URL”.
+
+**Pułapka:** UTM w linkach wewnętrznych, np. na banerze na własnej stronie, nadpisuje prawdziwe źródło wizyty i psuje dane. UTM-y stosuje się tylko w linkach prowadzących z zewnątrz.
+
+</Notes>
+
+---
+
+<Exercise title="Plan pomiaru i UTM (G)" time="10 min" result="Plan pomiaru kampanii: główne zdarzenie, metryka sukcesu i linki z UTM dla trzech kanałów.">
+
+1. Jakie jedno zdarzenie na landingu jest sukcesem kampanii: zapis, zakup, kontakt?
+2. Jaka liczba z briefu powie, że kampania się udała? Jaki CPA albo ROAS jest dla Was opłacalny?
+3. Zbudujcie w **Campaign URL Builder** (ga-dev-tools.google) linki z UTM dla Meta, TikToka i newslettera.
+4. Nazwy w UTM: małe litery, bez spacji i polskich znaków, ta sama nazwa kampanii.
+5. **Dla szybszych:** czy na landingu jest baner zgody? Co się stanie z pomiarem, gdy ktoś odmówi?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie grupowe do kampanii. Grupy ustalają, co mierzą, i przygotowują oznaczone linki do reklam.
+
+**Co robią studenci:** Wybierają jedno zdarzenie sukcesu na landingu. Ustalają liczbę z briefu i opłacalny koszt pozyskania. Budują trzy linki z UTM w narzędziu Google.
+
+**Przykład dla szkoły tańca:** zdarzenie sukcesu: wysłany formularz zapisu na lekcję próbną. Sukces: 60 zapisów przy budżecie 10 000 zł, czyli koszt zapisu do około 165 zł. Jeśli co trzecia osoba z lekcji próbnej kupuje kurs za 390 zł, opłacalny koszt zapisu to mniej niż 130 zł, więc cel trzeba urealnić. Linki: utm_source=facebook, utm_medium=paid_social, utm_campaign=pierwszy_taniec_2026, i analogicznie tiktok i newsletter z medium email.
+
+**Na co zwrócić uwagę przy ocenie:** czy zdarzenie sukcesu jest jedno i mierzalne, czy grupa policzyła opłacalny koszt, a nie wpisała dowolną liczbę, czy UTM-y są spójne.
+
+**Dla szybszych:** bez zgody tagi nie zapisują ciasteczek, a w trybie zaawansowanym Consent Mode wysyłają anonimowe sygnały, z których Google modeluje brakujące dane. Część konwersji zawsze będzie niewidoczna.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Czy reklama coś dodała?</Head>
+
+<TwoCol>
+<Col label="Panel reklamowy mówi">
+
+- „Kampania przyniosła 120 zakupów”
+- Liczy każdego, kto kliknął albo zobaczył reklamę i kupił
+- Także stałych klientów, którzy i tak by kupili
+
+</Col>
+<Col label="Test przyrostowości sprawdza" panel>
+
+- Grupa widzi reklamy, grupa kontrolna nie
+- Różnica w sprzedaży to prawdziwy efekt reklamy
+- Testy w Meta i Google albo testy regionalne
+
+</Col>
+</TwoCol>
+
+<Explain>
+  <Term word="Przyrostowość (inkrementalność)">Ta część sprzedaży, której nie byłoby bez reklamy. Dopiero ona mówi, ile reklama naprawdę zarobiła.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Najtrudniejsze, ale najważniejsze pytanie w reklamach: czy ci ludzie kupiliby i tak? Każda platforma chętnie przypisuje sobie zasługę, więc suma konwersji z Google, Meta i GA4 jest zwykle większa niż prawdziwa sprzedaż.
+
+**Co widać:** Po lewej, co mówi panel reklamowy: przypisuje kampanii każdy zakup osoby, która kliknęła albo zobaczyła reklamę, także stałych klientów, którzy kupiliby bez niej. Po prawej test przyrostowości: jedna grupa widzi reklamy, druga, kontrolna, nie widzi. Różnica w sprzedaży między grupami to prawdziwy efekt reklamy. Meta i Google mają takie testy w swoich narzędziach, a duże firmy robią też testy regionalne, wyłączając reklamy w części województw.
+
+**Pojęcia:** Przyrostowość, po angielsku incrementality. Grupa kontrolna to osoby, które nie widzą reklamy. Test wzrostu konwersji, po angielsku conversion lift, to test przyrostowości w Meta. Test regionalny, po angielsku geo test, to porównanie regionów z reklamą i bez. MMM (Marketing Mix Modeling) to statystyczny model wpływu wszystkich kanałów na sprzedaż, wracający do łask w czasach ograniczonych ciasteczek.
+
+**Przykład do opowiedzenia:** kampania na frazę z nazwą własnej marki, np. „Zalando”, ma w panelu świetny ROAS, bo szukają jej ludzie, którzy już chcą kupić. Część z nich kliknęłaby bezpłatny wynik tuż pod reklamą. To typowy przykład niskiej przyrostowości.
+
+**Związek z testami A/B:** test przyrostowości to test A/B, w którym wersja B to „bez reklamy”.
+
+</Notes>
+
+---
+
+<Head kicker="Która reklama lepsza">Testy w reklamach i e-mailach</Head>
+
+<Tools>
+  <Tool name="Meta" by="Eksperymenty" tag="reklamy">
+    Test A/B kampanii, grup reklam albo kreacji. Każda osoba widzi tylko jedną wersję.
+  </Tool>
+  <Tool name="Google Ads" by="Eksperymenty" tag="reklamy">
+    Podział budżetu między dwie wersje kampanii, np. inną stronę docelową albo strategię stawek.
+  </Tool>
+  <Tool name="E-mail" by="Platformy MA" tag="tematy">
+    Dwa tematy na części bazy, zwycięzca idzie do reszty. Miarą kliknięcia, nie otwarcia.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Testy A/B robi się nie tylko na stronach. Systemy reklamowe i platformy e-mail marketingu mają własne, wbudowane narzędzia.
+
+**Co widać, karta po karcie:** Meta, dawniej Facebook Ads Manager: narzędzie Eksperymenty pozwala porównać kampanie, grupy reklam albo kreacje, a każda osoba widzi tylko jedną wersję. Google Ads: eksperymenty dzielą budżet i ruch między dwie wersje kampanii, np. z inną stroną docelową albo inną strategią stawek. E-mail: platformy marketing automation wysyłają dwa tematy do części bazy, np. po 10%, a zwycięską wersję do pozostałych.
+
+**Pojęcia:** Eksperyment w systemie reklamowym to test z podziałem odbiorców, w przeciwieństwie do zwykłego wyświetlania kilku reklam w jednej grupie, gdzie system sam wybiera, którą pokazywać częściej. Strategia stawek to sposób, w jaki system ustala, ile zapłacić za kliknięcie albo wyświetlenie.
+
+**Pułapka w reklamach:** kilka kreacji w jednej grupie reklam to nie test A/B. Algorytm szybko zaczyna pokazywać jedną z nich częściej, więc druga nie dostaje uczciwej szansy. Do porównania służy osobne narzędzie Eksperymenty.
+
+**Pułapka w e-mailach:** zwycięzca po otwarciach to często fałszywy zwycięzca, bo Apple Mail sam otwiera wiadomości. Lepiej wybierać po kliknięciach.
+
+**Uwaga:** „reklamy w social media a reklamy w wyszukiwarce” to porównanie kanałów, a nie test A/B, bo w kanałach są różni ludzie.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Exercise title="Zaplanuj test kreacji (G)" time="8 min" result="Plan testu A/B dwóch kreacji z zajęć 3: hipoteza, co się różni, metryka, budżet i czas.">
+
+1. Wybierzcie dwie kreacje z zajęć 3, które różnią się **tylko hookiem**.
+2. Zapiszcie hipotezę: dlaczego jedna może wygrać?
+3. Metryka główna: koszt wyniku z briefu, a nie CTR. Metryka pomocnicza: CTR.
+4. Budżet i czas: ile dni i ile pieniędzy na każdą wersję? Pełne tygodnie.
+5. **Dla szybszych:** w jakim narzędziu Meta uruchomicie taki test, żeby każda osoba widziała tylko jedną wersję?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zadanie grupowe. Grupy planują test A/B dwóch swoich kreacji tak, jak zrobiłyby to w prawdziwej kampanii.
+
+**Co robią studenci:** Wybierają dwie kreacje różniące się tylko pierwszym zdaniem albo pierwszymi sekundami. Piszą hipotezę, metrykę, budżet i czas.
+
+**Przykład:** wersja A z hookiem „Boisz się pierwszego tańca?”, wersja B „Po 6 lekcjach zatańczycie bez stresu”. Hipoteza: obietnica efektu zadziała lepiej niż straszenie problemem, bo pary są przed ślubem w pozytywnym nastroju. Metryka: koszt zapisu na lekcję próbną. Budżet: po 1000 zł na wersję, 14 dni.
+
+**Na co zwrócić uwagę:** czy wersje różnią się jedną rzeczą, czy metryka główna to wynik biznesowy, a nie kliknięcia, czy test trwa pełne tygodnie. Przy małych budżetach różnica może wyjść nieistotna, i to też jest wynik.
+
+**Dla szybszych:** narzędzie Eksperymenty w Menedżerze reklam Meta, test A/B, w którym odbiorcy są dzieleni losowo.
+
+**Czas:** 8 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Prywatność">Przejrzystość i oznaczanie reklam</Head>
+
+<TwoCol>
+<Col label="DSA i platformy">
+
+- Reklama oznaczona jako reklama
+- Widać, kto zapłacił i dlaczego Ty ją widzisz
+- Zakaz kierowania po danych wrażliwych
+- Zakaz reklam profilowanych do nieletnich
+- Publiczne biblioteki reklam dużych platform
+
+</Col>
+<Col label="Reklamodawca" panel>
+
+- Influencer oznacza współpracę wprost
+- Bez fałszywych obietnic i ukrytych kosztów
+- Zgody na ciasteczka i dane do pomiaru
+- Reklamy polityczne w UE: od października 2025 Meta i Google ich nie przyjmują
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Najważniejsze zasady prawne dla reklam w internecie w Unii Europejskiej. Część dotyczy platform, część reklamodawców.
+
+**Co widać:** Po lewej obowiązki platform według aktu o usługach cyfrowych. Reklama musi być wyraźnie oznaczona. Użytkownik musi wiedzieć, kto zapłacił i dlaczego widzi tę reklamę. Nie wolno kierować reklam na podstawie danych wrażliwych, np. zdrowia czy poglądów, ani pokazywać reklam profilowanych osobom niepełnoletnim. Duże platformy muszą prowadzić publiczne biblioteki reklam: z nich korzystamy w ćwiczeniach. Po prawej obowiązki reklamodawcy: influencer oznacza współpracę wprost, reklama nie wprowadza w błąd, zgody na ciasteczka są potrzebne do pomiaru, a reklamy polityczne i społeczne w Unii od października 2025 praktycznie zniknęły z Meta i Google.
+
+**Pojęcia:** DSA (Digital Services Act), po polsku akt o usługach cyfrowych, to unijne rozporządzenie o obowiązkach platform internetowych. Dane wrażliwe, czyli szczególne kategorie danych z RODO, to m.in. zdrowie, orientacja seksualna, poglądy polityczne, religia. UOKiK to Urząd Ochrony Konkurencji i Konsumentów, który w Polsce pilnuje oznaczania współprac z influencerami i nieuczciwych praktyk. Rozporządzenie o reklamie politycznej (TTPA) to unijne przepisy o przejrzystości reklam politycznych, stosowane od października 2025, z powodu których Meta i Google wycofały takie reklamy w UE.
+
+**Pułapka:** współpraca z influencerem opisana tylko jako „#współpraca” na końcu długiego opisu. UOKiK zaleca jasne oznaczenie, widoczne od razu, np. „reklama” albo „materiał reklamowy marki X”.
+
+**Uwaga:** to zajęcia z marketingu, a nie z prawa. Przy wdrożeniu kampanii w firmie zasady sprawdza prawnik.
+
+**Źródła:** DSA, art. 26, 28 i 39; rekomendacje UOKiK dotyczące oznaczania treści reklamowych przez influencerów; komunikaty Meta i Google z 2025 roku o reklamach politycznych w UE.
+
+</Notes>
+
+---
+
+<Head kicker="AI w reklamie">Co robi algorytm, a co człowiek</Head>
+
+<TwoCol>
+<Col label="Algorytm robi już sam">
+
+- Advantage+ w Meta: odbiorcy, miejsca, budżet, warianty
+- Performance Max w Google: wszystkie kanały naraz
+- AI Max: rozszerza słowa kluczowe i tekst reklamy
+- Remarketing i automatyczne serie wiadomości
+
+</Col>
+<Col label="Zostaje człowiekowi" panel>
+
+- Oferta, obietnica i strona docelowa
+- Pomysły na kreacje i ich różnorodność
+- Poprawny pomiar i ocena, czy kampania zarabia
+- Granice: prawo, marka, uczciwość
+
+</Col>
+</TwoCol>
+
+<Caption>Reklamy w odpowiedziach AI Google testuje od 2025 roku w części krajów. W Polsce, według stanu z jesieni 2026, ich jeszcze nie ma.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Platformy reklamowe coraz więcej decyzji podejmują same. Rola specjalisty zmienia się z „ustawiacza suwaków” w kogoś, kto daje algorytmowi dobrą ofertę, dobre kreacje i dobry pomiar, i pilnuje granic.
+
+**Co widać:** Po lewej, co algorytm robi już sam. Advantage+ w Meta dobiera odbiorców, miejsca, budżet i warianty kreacji. Performance Max w Google prowadzi kampanię we wszystkich miejscach Google naraz. AI Max w kampaniach w wyszukiwarce rozszerza słowa kluczowe i tekst reklamy. Remarketing, czyli reklamy dla osób, które odwiedziły stronę, i automatyczne serie wiadomości działają według reguł, bez ręcznego wysyłania. Po prawej, co zostaje człowiekowi: oferta i strona docelowa, pomysły na kreacje, pomiar i ocena opłacalności oraz granice prawne i etyczne. Pod spodem informacja o reklamach w odpowiedziach AI.
+
+**Pojęcia:** Remarketing, inaczej retargeting, to pokazywanie reklam osobom, które już miały kontakt z marką, np. odwiedziły stronę albo porzuciły koszyk. Automatyzacja marketingu, po angielsku marketing automation, to wykonywanie powtarzalnych działań według reguł, np. e-mail po porzuceniu koszyka. AI Overviews to odpowiedzi generowane przez AI na górze wyników Google. W Polsce są dostępne od marca 2025 roku, ale reklamy w nich Google uruchomił na razie w kilkunastu krajach, głównie anglojęzycznych.
+
+**Związek z kartą przedmiotu:** ten slajd zamyka punkty karty o automation marketing. Remarketing i automatyczne wiadomości to miejsce, w którym reklama spotyka się z automatyzacją.
+
+**Źródła:** pomoc Meta dla firm (Advantage+), pomoc Google Ads (Performance Max, AI Max), komunikaty Google o reklamach w AI Overviews (2025), omówienia na techcrunch.com i ppc.land.
+
+</Notes>
+
+---
+
+<Exercise title="Algorytm czy człowiek?" time="6 min" result="Lista: trzy decyzje w Waszej kampanii, które oddalibyście algorytmowi, i trzy, których nie.">
+
+1. Weźcie swoją kampanię: brief, kreacje, wyszukiwarkę, pomiar.
+2. Wypiszcie trzy decyzje, które oddalibyście algorytmowi.
+3. Wypiszcie trzy, których nie oddalibyście nigdy.
+4. Uzasadnijcie jednym zdaniem każdą z „nigdy”.
+5. **Dla szybszych:** co algorytm musi dostać od Was, żeby dobrze działał?
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Krótka dyskusja w grupach, przed pitchem. Odpowiedzi przydadzą się w pitchu jako część „jak będziemy prowadzić kampanię”.
+
+**Co robią studenci:** Wypisują decyzje, które oddaliby algorytmowi, np. wybór miejsc wyświetlania, stawki w każdej aukcji, podział budżetu między zestawy reklam. I takie, których by nie oddali, np. obietnica i cena, wygląd marki w kreacjach, odbiorcy, których wykluczają ze względów etycznych, np. osoby niepełnoletnie przy alkoholu.
+
+**Dobra odpowiedź na krok dla szybszych:** algorytm potrzebuje poprawnego pomiaru konwersji, czyli sygnału, czego szukać, wielu różnych kreacji do testowania i rozsądnego budżetu, żeby wyjść z fazy nauki.
+
+**Czas:** 6 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Pitch kampanii (G)" time="25 min" result="3 minuty na grupę: cała kampania od briefu do pomiaru i jedna odpowiedź na pytanie z sali.">
+
+1. **Marka i cel:** landing i jedna liczba z briefu (30 s).
+2. **Odbiorca i obietnica:** kto i co mu obiecujecie (30 s).
+3. **Kreacje:** najlepsza kreacja i hook wideo (45 s).
+4. **Wyszukiwarka:** trzy słowa kluczowe i najlepszy nagłówek reklamy (30 s).
+5. **Pomiar i budżet:** co mierzycie, ile wydajecie i kiedy uznacie sukces (45 s).
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Najważniejszy punkt zajęć: każda grupa przedstawia swoją kampanię w trzy minuty. To podsumowanie wszystkich zajęć w jednym miejscu.
+
+**Jak prowadzić:** pilnuj czasu stoperem. Po każdym pitchu jedno pytanie z sali albo od Ciebie. Dobre pytania: „Dlaczego ten kanał, a nie inny?”, „Jaki koszt zapisu jest dla Was opłacalny?”, „Co zrobicie, jeśli po dwóch tygodniach nikt się nie zapisze?”.
+
+**Na co zwrócić uwagę przy ocenie:** spójność kampanii, czyli czy obietnica z briefu jest w kreacjach, w reklamie w wyszukiwarce i na landingu. Konkret, czyli liczby, budżet, metryka sukcesu. Jakość kreacji i hooka. Uczciwość, czyli oznaczenia i brak wprowadzania w błąd. Rubryka z punktacją jest w rozwiazania/reklama-cyfrowa/README.md.
+
+**Pojęcia:** Pitch to krótka prezentacja dla klienta albo przełożonego. Spójność kampanii, po angielsku consistency, to ta sama obietnica i wygląd we wszystkich kanałach.
+
+**Plan B przy braku czasu:** pitch po 2 minuty bez pytań albo część grup pokazuje pitch, a pozostałe oddają nagranie wideo z pitchem w folderze.
+
+**Czas:** 25 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie przedmiotu">Pięć zajęć, jedna kampania</Head>
+
+<Agenda>
+  <AgendaItem title="Landing" note="Strona docelowa zrobiona z AI i poprawiona pod reklamę" />
+  <AgendaItem title="Brief" note="Cel, odbiorca, obietnica, kanały i budżet" />
+  <AgendaItem title="Social media" note="Kreacje z hookiem, wideo 15 sekund, uczciwe oznaczenia" />
+  <AgendaItem title="Wyszukiwarka i e-commerce" note="Słowa kluczowe, reklama, strona, która dotrzymuje obietnicy" />
+  <AgendaItem title="Pomiar" note="Jedna liczba sukcesu, UTM, rachunek z marżą, test kreacji" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie całego przedmiotu w pięciu punktach, czyli w kolejnych elementach kampanii, którą zbudowały grupy.
+
+**Co powtarzasz:** Landing to strona docelowa, którą trzeba ocenić oczami reklamodawcy, a nie tylko projektanta. Brief to fundament: cel, odbiorca i obietnica. W social media reklama musi zatrzymać przewijanie w pierwszych sekundach i być uczciwie oznaczona. W wyszukiwarce słowo kluczowe, reklama i strona mówią to samo. Pomiar mówi, czy kampania zarabia, a nie tylko czy ktoś kliknął.
+
+**Organizacja:** przypomnij termin i formę egzaminu oraz to, że wszystkie elementy kampanii mają być w folderach grup. Według karty egzamin to 50% oceny.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Reklama przyprowadza ludzi. Sprzedaje oferta"
+  lead="A dobry reklamodawca wie, ile kosztuje klient i ile na nim zostaje."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie przedmiotu. Platformy coraz więcej robią same, ale żaden algorytm nie naprawi słabej oferty i nie policzy za firmę, czy kampania zarabia.
+
+**Jak to podsumować:** reklama przyprowadza ludzi, oferta i strona sprawiają, że kupują, a pomiar mówi, czy było warto.
+
+**Jeśli zostało ponad 10 minut:** przejdź do sekcji „Zapas”.
+
+</Notes>
+
+---
+
+<Section title="Zapas" note="Czy kampania zarabia: dwa pytania" />
+
+<Notes>
+
+**O czym mówisz:** Część dodatkowa: dwa pytania o opłacalność kampanii, dobre jako powtórka przed egzaminem.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Czy kampania zarabia?</Head>
+
+<Quiz
+  question="Kampania ma ROAS 3. Sklep ma marżę 25% (bez kosztów reklamy). Co to znaczy?"
+  answers="Kampania zarabia, bo przychód jest trzy razy większy niż koszt|Kampania traci: przy marży 25% próg rentowności to ROAS 4|Kampania wychodzi dokładnie na zero|Nie da się nic powiedzieć bez CTR"
+  correct="2"
+  why="Z każdych 3 zł przychodu zostaje 0,75 zł marży, a reklama kosztowała 1 zł. Próg rentowności to 1 ÷ 0,25 = 4."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie powtórkowe, ze slajdu z rachunkiem. Poprawna odpowiedź to druga: kampania traci.
+
+**Wyjaśnienie:** ROAS 3 znaczy, że za każdą złotówkę wydaną na reklamę jest 3 zł przychodu. Przy marży 25% z tych 3 zł zostaje 75 groszy, a reklama kosztowała złotówkę. Na każdej złotówce kampania traci 25 groszy. Próg rentowności to 1 podzielone przez marżę, czyli 4.
+
+**Dlaczego pozostałe są złe:** pierwsza myli przychód z zyskiem. Trzecia byłaby prawdziwa przy marży około 33%. Czwarta jest błędna, bo CTR mówi o zainteresowaniu reklamą, a nie o opłacalności.
+
+**Uzupełnienie:** kampania poniżej progu rentowności czasem ma sens, np. gdy pozyskuje nowych klientów, którzy wrócą i kupią ponownie. Wtedy liczy się wartość klienta w czasie, a nie pierwsze zamówienie. Ale to trzeba policzyć, a nie założyć.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Dodatkowe pytanie">Która kampania jest lepsza?</Head>
+
+<Quiz
+  question="Kampania A: CPC 1 zł, CTR 6%, 10 zamówień. Kampania B: CPC 3 zł, CTR 2%, 40 zamówień. Obie kosztowały 2000 zł, średnie zamówienie 200 zł. Która lepsza?"
+  answers="A, bo ma tańsze kliknięcia|A, bo ma wyższy CTR|B, bo przy tym samym koszcie daje 4 razy więcej zamówień|Obie są tak samo dobre"
+  correct="3"
+  why="Liczy się koszt i wartość wyniku, a nie kliknięcia. B: 40 zamówień, CPA 50 zł, ROAS 4. A: 10 zamówień, CPA 200 zł, ROAS 1."
+/>
+
+<Notes>
+
+**O czym mówisz:** Pytanie dodatkowe o metryki. Poprawna odpowiedź to trzecia: kampania B.
+
+**Wyjaśnienie:** kampania A ma tanie kliknięcia i wysoki CTR, ale przyprowadza ludzi, którzy nie kupują. 10 zamówień za 2000 zł to CPA 200 zł i ROAS 1, czyli przychód równy kosztowi reklamy. Kampania B ma drogie kliknięcia i niski CTR, ale 40 zamówień, CPA 50 zł i ROAS 4.
+
+**Dlaczego pozostałe są złe:** CPC i CTR to metryki pośrednie. Mówią o reklamie, ale nie o biznesie. Kampania z tanimi kliknięciami często kupuje tani, przypadkowy ruch.
+
+**Wniosek:** metryki ocenia się od dołu łańcucha, czyli od kosztu i wartości wyniku, a CPC i CTR służą do diagnozy, gdzie poprawiać.
+
+</Notes>
