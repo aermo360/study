@@ -2,6 +2,20 @@
 
 Materiał tylko dla prowadzącego, nie trafia na serwer. Decki: `rec-2` … `rec-5` (folder „Reklama w erze cyfrowej”).
 
+## Zmiana 2026-10-25
+
+Zaj. 2 (`rec-2`) przebudowane od nowa na prośbę prowadzącego. To teraz wykład z pokazem panelu:
+- reklama w sieci, aukcje i programmatic;
+- pełne Google Ads ze szczegółowym wynikiem jakości.
+
+Bez zadań, brief, pytań kontrolnych i „Zapasu”. Ćwiczenia (ok. 30 min) prowadzi prowadzący.
+
+Dotychczasowe zaj. 4 (`rec-4`, wyszukiwarka i e-commerce) połączone z zaj. 2 i przeniesione do folderu „Reklama w erze cyfrowej · archiwum”.
+
+Punktacja poniżej dotyczy wersji sprzed zmiany:
+- elementy z zaj. 2 (brief, AdEx, aukcja) i z zaj. 4 (słowa kluczowe i reklama, Google Zakupy a Allegro) są nieaktualne;
+- zaj. 3 i 5 wciąż odwołują się do briefu i kampanii w wyszukiwarce.
+
 ## Uwaga o karcie przedmiotu
 
 Karta ma kod **EMAM** (e-marketing i automation marketing). Efekty W03 i U3, literatura (Błażewicz, „Rewolucja z Marketing Automation”) i praca własna „na platformie automation marketing” pochodzą z innego przedmiotu. Podmieniono tylko tytuł.

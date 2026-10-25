@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.24.0] - 2026-10-25
+
+### Changed
+- „Reklama w erze cyfrowej · Zaj. 2” (`/s/rec-2`) napisane od nowa jako „Reklama w sieci i Google Ads” (42 slajdy): rynek i formaty, trzy rodzaje aukcji, programmatic (RTB, DSP, SSP, PMP i umowy, kierowanie bez ciasteczek zewnętrznych, bezpieczeństwo marki i fałszywy ruch), Google Ads od środka (sieci, rodzaje kampanii, struktura konta, ustawienia kampanii i budżet), ranking reklamy i pięć jego elementów, wynik jakości szczegółowo (składniki, przykład, kolumny w panelu, jak poprawić, mity, wynik optymalizacji), kampania w wyszukiwarce (dopasowania, wykluczenia, raport wyszukiwanych haseł, RSA, siła reklamy, zasoby, strategie stawek, faza nauki), Performance Max, Zakupy, YouTube, AI Max, konwersje. Dwa slajdy „Pokaz na żywo” z trasą po panelu Google Ads w notatkach. Około 60 minut treści, bez zadań, briefu, pytań kontrolnych i „Zapasu”.
+- Dotychczasowe zajęcia 4 (wyszukiwarka i e-commerce) połączone z zajęciami 2 i przeniesione do folderu „Reklama w erze cyfrowej · archiwum”.
+
 ## [0.23.0] - 2026-10-24
 
 ### Added
