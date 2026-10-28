@@ -4,7 +4,7 @@ footer: "AI w marketingu · zajęcia 3"
 course: AI w marketingu
 folder: AI w marketingu
 order: 3
-description: "Zajęcia 3 (3 h): Google AI Studio jako warsztat na modelach Google. Aplikacja Gemini a AI Studio a API, modele i do czego służą, parametry (temperatura, poziom myślenia, długość), instrukcja systemowa, wyniki w JSON, odpowiedzi oparte na wyszukiwarce, multimodalność, generowanie obrazów, tryb Build, klucz API, limity i dane. Trzy zadania: asystent kampanii w JSON, analiza i nowa grafika z reklamy konkurencji, mini aplikacja dla marketera w trybie Build."
+description: "Zajęcia 3 (3 h): Google AI Studio jako warsztat na modelach Google. Aplikacja Gemini a AI Studio a API, modele i do czego służą, parametry (temperatura, poziom myślenia, długość), instrukcja systemowa, wyniki w JSON, odpowiedzi oparte na wyszukiwarce, multimodalność, długi kontekst, narzędzia modelu (wykonywanie kodu, kontekst z URL, wywoływanie funkcji), generowanie obrazów, tryb Build, kod z polecenia, klucz API, limity i dane. Część praktyczna: zadania marketera w AI Studio, ocena wyniku, typowe błędy. Trzy zadania: asystent kampanii w JSON, analiza i nowa grafika z reklamy konkurencji, mini aplikacja dla marketera w trybie Build."
 ---
 
 <TitleSlide
@@ -35,7 +35,8 @@ description: "Zajęcia 3 (3 h): Google AI Studio jako warsztat na modelach Googl
 <Head kicker="Plan">Dzisiaj</Head>
 
 <Agenda>
-  <AgendaItem title="Wykład" note="Czym jest AI Studio, modele, parametry, instrukcje, JSON, wyszukiwarka, multimodalność, Build, dane" />
+  <AgendaItem title="Wykład" note="Czym jest AI Studio, modele, sterowanie modelem, narzędzia, multimodalność, Build, dane" />
+  <AgendaItem title="AI Studio w pracy" note="Do jakich zadań, jak ocenić wynik, typowe błędy" />
   <AgendaItem title="Pokaz" note="Jedno polecenie od pierwszej wersji do gotowej aplikacji" />
   <AgendaItem title="Zadanie 1 · 40 min" note="Asystent kampanii, który zwraca reklamy w JSON" />
   <AgendaItem title="Zadanie 2 · 40 min" note="Analiza reklamy konkurencji i nowa grafika" />
@@ -60,7 +61,7 @@ description: "Zajęcia 3 (3 h): Google AI Studio jako warsztat na modelach Googl
 
 **O czym mówisz:** Pierwsza część wykładu. Studenci znają aplikację Gemini, czyli czat. AI Studio to warsztat: te same modele, ale z ustawieniami, które w czacie są ukryte, z dostępem do modeli obrazu, mowy i wideo oraz z możliwością budowania aplikacji.
 
-**Czas:** wykład trwa około 30 minut. Ta część około 6 minut.
+**Czas:** wykład trwa około 40 minut. Ta część około 6 minut. Jeśli chcesz zmieścić się w 30 minutach, część trzecią (AI Studio w pracy marketera) omów po zadaniu 1, kiedy studenci mają już własne wyniki do oceny.
 
 </Notes>
 
@@ -161,7 +162,7 @@ description: "Zajęcia 3 (3 h): Google AI Studio jako warsztat na modelach Googl
 
 **O czym mówisz:** Druga część wykładu. W czacie Gemini model sam decyduje, jak odpowiada. W AI Studio można nim sterować: jak bardzo ma być kreatywny, jak długo myśleć, jaką ma rolę, w jakim formacie odpowiadać i z jakich źródeł korzystać.
 
-**Czas:** około 6. minuty wykładu. Ta część trwa około 12 minut.
+**Czas:** około 6. minuty wykładu. Ta część trwa około 20 minut.
 
 </Notes>
 
@@ -264,6 +265,48 @@ Nazwa Szprycha i dane są wymyślone na potrzeby przykładu.
 
 ---
 
+<Head kicker="Przykłady">Pokaż, zamiast opisywać</Head>
+
+<TwoCol>
+<Col label="Sam opis">
+
+- „Pisz krótko i z humorem”
+- Model zgaduje, co to znaczy
+- Wynik poprawny, ale nijaki
+
+</Col>
+<Col label="Opis i 2–3 przykłady" panel>
+
+- Prawdziwe teksty marki w instrukcji
+- Model naśladuje długość, rytm i słowa
+- Przykłady różne, żeby nie kopiował jednego
+- Wzór odpowiedzi: pytanie i gotowa odpowiedź
+
+</Col>
+</TwoCol>
+
+<Caption>Uczenie na przykładach w poleceniu (few-shot): model nie zmienia się na stałe, tylko naśladuje wzór w tej rozmowie.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Najprostszy sposób na lepsze teksty w głosie marki. Opis typu „pisz z humorem” każdy model rozumie inaczej. Dwa, trzy prawdziwe teksty marki działają lepiej niż akapit przymiotników.
+
+**Co widać:** Po lewej polecenie z samym opisem stylu. Model musi zgadywać, co znaczy „z humorem”, więc pisze bezpiecznie i nijako. Po prawej opis plus przykłady. Model naśladuje długość zdań, rytm, ulubione słowa i sposób zwracania się do klienta. Przykłady powinny się od siebie różnić, np. post, reklama i odpowiedź na komentarz, inaczej model skopiuje jeden schemat. Najmocniejsza forma to wzór pary: przykładowa prośba i wzorcowa odpowiedź.
+
+**Pojęcia:** Few-shot, po polsku uczenie na kilku przykładach, to podanie w poleceniu kilku wzorcowych par wejście i wyjście. Zero-shot to polecenie bez przykładów. One-shot to jeden przykład. Model nie uczy się trwale: przykłady działają tylko w tej rozmowie albo w tej instrukcji systemowej. Trwała zmiana modelu to dostrajanie, po angielsku fine-tuning, i marketer prawie nigdy go nie potrzebuje.
+
+**Przykład do powiedzenia:** „Przykład 1. Prośba: post o promocji na przegląd. Odpowiedź: Twój rower też zasłużył na spa. Przegląd za 149 zł do końca miesiąca”. Po dwóch takich parach model trzyma ton dużo lepiej niż po opisie.
+
+**Pułapka:** jeśli wszystkie przykłady zaczynają się od pytania, wszystkie wygenerowane teksty też będą zaczynać się od pytania. Model kopiuje także to, czego nie chcieliśmy.
+
+**W AI Studio:** przykłady wkleja się do instrukcji systemowej albo jako kolejne wiadomości w rozmowie, z rolami użytkownik i model.
+
+**Źródła:** dokumentacja Gemini API, strategie pisania poleceń (prompt design strategies), stan na 2026.
+
+</Notes>
+
+---
+
 <Head kicker="Format">Odpowiedź w JSON zamiast tekstu</Head>
 
 ```json title="Warianty reklam od modelu"
@@ -337,6 +380,42 @@ Nazwa Szprycha i dane są wymyślone na potrzeby przykładu.
 
 ---
 
+<Head kicker="Narzędzia">Model, który coś robi, a nie tylko pisze</Head>
+
+<Tools>
+  <Tool name="Wykonywanie kodu" by="Code execution" tag="liczby i wykresy">
+    Model pisze i uruchamia kod w Pythonie, np. liczy CTR i koszt konwersji z tabeli.
+  </Tool>
+  <Tool name="Kontekst z URL" by="URL context" tag="konkretna strona">
+    Model czyta podane strony, np. landing konkurenta i jego cennik.
+  </Tool>
+  <Tool name="Wywoływanie funkcji" by="Function calling" tag="podstawa agentów">
+    Model prosi Twój system o dane albo akcję, np. sprawdź stan magazynu.
+  </Tool>
+</Tools>
+
+<Caption>Narzędzia włącza się w panelu ustawień, w sekcji Tools. Wyszukiwarka Google to też narzędzie.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Model językowy sam z siebie tylko generuje tekst. Narzędzia pozwalają mu coś zrobić: policzyć, przeczytać stronę, poprosić inny system o dane. To krok od czatu w stronę agentów z zajęć 7.
+
+**Co widać, karta po karcie:** Wykonywanie kodu: model pisze program w Pythonie i go uruchamia. Wynik jest policzony, a nie zgadnięty, np. CTR, koszt konwersji i wykres z wgranej tabeli kampanii. Kontekst z URL: model pobiera i czyta wskazane adresy, np. landing konkurenta, cennik albo regulamin promocji. Wywoływanie funkcji: model nie wykonuje akcji sam, tylko zwraca prośbę w stylu „wywołaj funkcję sprawdz_magazyn z parametrem rower-01”. Program, który go używa, wykonuje ją i oddaje wynik modelowi. Tak działają agenci i asystenci w sklepach.
+
+**Pojęcia:** Code execution to narzędzie, w którym model uruchamia kod w bezpiecznym środowisku Google. CTR (Click-Through Rate) to odsetek wyświetleń zakończonych kliknięciem. URL context to narzędzie do czytania podanych stron. Function calling to mechanizm, w którym model wybiera funkcję i jej parametry, a wykonuje ją aplikacja. Agent to model, który w pętli wybiera narzędzia, aż wykona zadanie.
+
+**Dlaczego to ważne dla marketera:** model bez wykonywania kodu bardzo często myli się w rachunkach. Każda liczba w raporcie z kampanii powinna pochodzić z kodu albo z arkusza, a nie z „pamięci” modelu.
+
+**Pułapka:** funkcje w AI Studio są tylko opisem. Żeby model naprawdę sprawdził magazyn, ktoś musi napisać program albo scenariusz w Make, który tę funkcję wykona. W AI Studio odpowiedź funkcji wpisuje się ręcznie, do testów.
+
+**Związek z innymi zajęciami:** na zajęciach 7 agent w Antigravity sam liczy wyniki kampanii z pliku CSV, a Make wysyła dane do Gemini i odbiera odpowiedź.
+
+**Źródła:** dokumentacja Gemini API (code execution, URL context, function calling), stan na 2026.
+
+</Notes>
+
+---
+
 <Head kicker="Multimodalność">Model czyta obraz, PDF, wideo i dźwięk</Head>
 
 <Tools>
@@ -367,6 +446,45 @@ Nazwa Szprycha i dane są wymyślone na potrzeby przykładu.
 **Prawo i etyka:** wgrywanie nagrań rozmów z klientami i ich danych wymaga podstawy prawnej według RODO. Do ćwiczeń używamy materiałów publicznych albo wymyślonych.
 
 To jest temat zadania 2.
+
+</Notes>
+
+---
+
+<Head kicker="Długi kontekst">Cały materiał w jednym poleceniu</Head>
+
+<TwoCol>
+<Col label="Co mieści się w milionie tokenów">
+
+- Kilka tysięcy opinii klientów naraz
+- Raport roczny i brand book razem
+- Około godziny wideo albo kilka godzin nagrań
+- Wszystkie posty marki z całego roku
+
+</Col>
+<Col label="O czym pamiętać" panel>
+
+- Licznik tokenów w AI Studio pokazuje zużycie
+- Dłuższy kontekst: wolniej i drożej w API
+- Szczegół ze środka może umknąć
+- Proś o cytaty i numery stron
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Gemini ma jedno z najdłuższych okien kontekstu na rynku, rzędu miliona tokenów. Dla marketera to znaczy: zamiast streszczać materiał kawałkami, można wgrać wszystko naraz i zadawać pytania o całość.
+
+**Co widać:** Po lewej, co mieści się w takim oknie. Kilka tysięcy krótkich opinii klientów, np. z eksportu ze sklepu. Raport roczny razem z brand bookiem. Według dokumentacji Google około godziny wideo albo kilka godzin samego dźwięku. Wszystkie posty marki z roku, żeby znaleźć, co działało. Po prawej ograniczenia. AI Studio pokazuje licznik tokenów, więc widać, ile zajmuje materiał. W płatnym API płaci się za każdy token wejścia, więc długi kontekst przy każdym pytaniu kosztuje. Modele najlepiej pamiętają początek i koniec materiału, a szczegół ze środka może umknąć. Dlatego prosi się o cytaty i numery stron, żeby dało się sprawdzić odpowiedź.
+
+**Pojęcia:** Okno kontekstu, po angielsku context window, to cała ilość tekstu i innych danych, którą model widzi naraz: polecenie, pliki i historia rozmowy. Licznik tokenów, po angielsku token count, to liczba pokazywana w AI Studio przy poleceniu. Zjawisko gubienia informacji ze środka długiego tekstu nazywa się po angielsku lost in the middle. Buforowanie kontekstu, po angielsku context caching, to płatna funkcja API, która obniża koszt wielokrotnych pytań o ten sam materiał.
+
+**Przykład z pracy:** wgraj 2000 opinii z eksportu sklepu i poproś o 10 najczęstszych powodów niezadowolenia, z liczbą wystąpień i trzema cytatami do każdego. Ręcznie to praca na dzień.
+
+**Pułapka:** w tekście polskim jedno słowo to średnio więcej tokenów niż w angielskim, więc limity w praktyce są mniejsze, niż sugerują przeliczenia z dokumentacji.
+
+**Źródła:** dokumentacja Gemini API (long context, tokeny dla wideo i audio), stan na 2026.
 
 </Notes>
 
@@ -440,6 +558,41 @@ To jest temat zadania 3.
 
 ---
 
+<Head kicker="Get code">Od polecenia do automatyzacji</Head>
+
+```python title="To samo polecenie w Pythonie"
+from google import genai
+
+client = genai.Client()  # klucz z GEMINI_API_KEY
+odp = client.models.generate_content(
+    model="gemini-flash-latest",
+    contents="5 nagłówków: przegląd roweru",
+    config={
+        "system_instruction": "Copywriter Szprychy",
+        "temperature": 1.0,
+    },
+)
+print(odp.text)
+```
+
+<Notes>
+
+**O czym mówisz:** Wszystko, co ustawiłeś w AI Studio, czyli model, instrukcję systemową, temperaturę i format, przycisk Get code zamienia w kod. To most między zabawą w przeglądarce a narzędziem, które działa samo.
+
+**Co widać, linijka po linijce:** Import biblioteki Google do Gemini. Utworzenie klienta, który bierze klucz API ze zmiennej środowiskowej GEMINI_API_KEY, a nie z kodu. Wywołanie modelu: nazwa modelu, treść polecenia i konfiguracja z instrukcją systemową i temperaturą, czyli dokładnie te pola, które widać w panelu AI Studio. Na końcu wypisanie tekstu odpowiedzi. Studenci nie muszą tego pisać ani rozumieć każdej linijki. Mają zobaczyć, że ustawienia z panelu przechodzą jeden do jednego do kodu.
+
+**Pojęcia:** Biblioteka, po angielsku SDK (Software Development Kit), to gotowy zestaw funkcji do korzystania z usługi. Zmienna środowiskowa to ustawienie zapisane w systemie, a nie w pliku z kodem, dzięki czemu klucz nie trafia do repozytorium. Zapytanie HTTP to sposób, w jaki program wysyła dane do serwera, i ten sam kod można dostać w wersji curl, czyli jako zapytanie z terminala.
+
+**Gdzie to trafia:** w Make moduł Google Gemini AI ma te same pola: model, polecenie, instrukcję, temperaturę i format odpowiedzi. Na zajęciach 7 przeniesiecie tam polecenie z dzisiejszego zadania 1.
+
+**Pułapki:** nazwa modelu w kodzie musi istnieć na liście modeli. Aliasy z końcówką latest zawsze wskazują na najnowszą wersję, więc wyniki mogą się zmienić po aktualizacji. Klucza API nigdy nie wkleja się do kodu strony ani do publicznego repozytorium.
+
+**Źródła:** dokumentacja Gemini API (quickstart, biblioteka google-genai), stan na 2026.
+
+</Notes>
+
+---
+
 <Head kicker="Dane i koszty">Limity, klucz API i Wasze dane</Head>
 
 <TwoCol>
@@ -475,7 +628,90 @@ To jest temat zadania 3.
 
 **Źródła:** warunki Gemini API (Unpaid Services, zasady dla EOG), cennik Gemini API, stan na 2026.
 
-**Czas:** około 30. minuty. Teraz pokaz.
+**Czas:** około 32. minuty. Teraz część trzecia.
+
+</Notes>
+
+---
+
+<Section number="03" title="AI Studio w pracy marketera" note="Do jakich zadań, jak ocenić wynik, czego unikać" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia, krótka część wykładu. Znamy już funkcje AI Studio, teraz łączymy je z prawdziwymi zadaniami marketera i uczymy się oceniać wynik, zanim trafi do klienta.
+
+**Czas:** około 32. minuty wykładu. Ta część trwa około 8 minut. Jeśli brakuje czasu, wróć do niej po zadaniu 1.
+
+</Notes>
+
+---
+
+<Head kicker="W praktyce">Zadanie, funkcja, ustawienie</Head>
+
+| Zadanie | Co w AI Studio | Ustawienie |
+| --- | --- | --- |
+| Warianty reklam do testów | Instrukcja systemowa i przykłady | Flash, wyższa temperatura, JSON |
+| Analiza opinii klientów | Plik z opiniami, długi kontekst | Flash, niższa temperatura, JSON z kategoriami |
+| Research konkurencji | Wyszukiwarka i kontekst z URL | Pro, źródła do sprawdzenia |
+| Rozbiór spotu konkurencji | Link do YouTube | Flash albo Pro, ujęcia z czasem |
+| Raport z danych kampanii | Plik CSV, wykonywanie kodu | Pro, wykres i wnioski |
+| Narzędzie dla zespołu | Build | Aplikacja z instrukcją marki |
+
+<Notes>
+
+**O czym mówisz:** Ściągawka, która łączy wszystko z wykładu. Dla sześciu typowych zadań marketera: której części AI Studio użyć i jak ją ustawić.
+
+**Co widać, wiersz po wierszu:** Warianty reklam do testów: instrukcja systemowa z przykładami tekstów marki, model Flash, wyższa temperatura dla różnorodności, wynik w JSON, żeby od razu trafił do arkusza. Analiza opinii klientów: wgrany plik z opiniami, długi kontekst, niższa temperatura dla powtarzalności i JSON z kategoriami, np. dostawa, cena, jakość. Research konkurencji: wyszukiwarka Google i kontekst z adresów stron konkurentów, model Pro, a każde źródło do sprawdzenia. Rozbiór spotu konkurencji: link do YouTube, model rozpisuje film na ujęcia z czasem i tekstem. Raport z danych kampanii: plik CSV i wykonywanie kodu, żeby liczby były policzone, a nie zgadnięte, model Pro do wniosków. Narzędzie dla zespołu: Build, aplikacja z wklejoną instrukcją marki.
+
+**Pojęcia:** CSV (Comma-Separated Values) to plik tabeli zapisany jako tekst, eksportowany z większości systemów reklamowych i sklepów. Research, po polsku rozpoznanie, to zbieranie informacji o rynku i konkurencji.
+
+**Jak tego użyć:** studenci w zadaniach wybierają z tej tabeli. Zadanie 1 to pierwszy wiersz, zadanie 2 to wiersz czwarty i grafika, zadanie 3 to ostatni wiersz.
+
+</Notes>
+
+---
+
+<Head kicker="Ocena wyniku">Pięć pytań przed publikacją</Head>
+
+1. **Brief**: czy odpowiedź robi to, o co prosiliśmy, dla tej grupy i tego kanału?
+2. **Fakty**: czy ceny, daty, liczby i nazwy są prawdziwe i sprawdzone?
+3. **Głos marki**: czy brzmi jak nasza marka, a nie jak każda inna?
+4. **Platforma**: czy mieści się w limitach, np. nagłówek Google ma 30 znaków?
+5. **Prawo**: czy nie obiecuje za dużo i czy treść z AI nie wymaga oznaczenia?
+
+<Notes>
+
+**O czym mówisz:** Model zawsze odpowie pewnie i gładko. To nie znaczy, że dobrze. Pięć pytań, które marketer zadaje każdemu wynikowi, zanim trafi do klienta albo do kampanii. Z tej listy oceniamy też dzisiejsze zadania.
+
+**Co widać, punkt po punkcie:** Brief: czy odpowiedź realizuje zadanie, dla właściwej grupy docelowej i kanału. Fakty: każda cena, data, liczba i nazwa musi być sprawdzona, bo model potrafi je wymyślić. Głos marki: czy tekst brzmi jak ta marka. Jeśli po zakryciu logo mógłby pochodzić od konkurenta, jest za ogólny. Platforma: każdy kanał ma limity, np. nagłówek w reklamie elastycznej w wyszukiwarce Google ma do 30 znaków, a opis do 90. Prawo: obietnice muszą być prawdziwe, a realistyczne treści z AI w niektórych przypadkach trzeba oznaczać.
+
+**Pojęcia:** Brief to krótki opis zadania: cel, grupa docelowa, kanał, przekaz, ograniczenia. Reklama elastyczna w wyszukiwarce, po angielsku RSA (Responsive Search Ad), to reklama Google złożona z wielu nagłówków i opisów, które system sam łączy. Nieuczciwa praktyka rynkowa to wprowadzanie klientów w błąd, np. obietnicą, której firma nie spełnia.
+
+**Rada:** te pytania można wpisać do instrukcji systemowej jako zasady, a potem poprosić model, żeby sam sprawdził swoją odpowiedź według nich. To pomaga, ale nie zastępuje sprawdzenia przez człowieka.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki">Typowe błędy w AI Studio</Head>
+
+| Błąd | Skutek | Jak naprawić |
+| --- | --- | --- |
+| Polecenie bez kontekstu | Nijakie teksty | Instrukcja systemowa i przykłady |
+| Za niski limit odpowiedzi | Ucięty tekst albo JSON | Podnieś maksymalną długość |
+| Wiara w liczby modelu | Błędne ceny i wyniki | Wyszukiwarka, kod, sprawdzenie |
+| Jedna rozmowa o wszystkim | Model miesza wątki | Jedno zadanie, jedno zapisane polecenie |
+| Dane klientów w darmowym planie | Naruszenie RODO | Dane fikcyjne albo zanonimizowane |
+
+<Notes>
+
+**O czym mówisz:** Pięć błędów, które studenci zrobią dziś w zadaniach, jeśli ich nie uprzedzisz. Każdy ma prostą naprawę.
+
+**Co widać, wiersz po wierszu:** Polecenie bez kontekstu daje teksty poprawne i nijakie. Naprawa: instrukcja systemowa z marką i przykładami. Za niski limit długości odpowiedzi ucina tekst w połowie, a ucięty JSON nie da się wczytać. Naprawa: podnieść limit w ustawieniach. Wiara w liczby modelu kończy się błędną ceną w reklamie albo złym wnioskiem z kampanii. Naprawa: wyszukiwarka do faktów, wykonywanie kodu do rachunków i zawsze sprawdzenie przez człowieka. Jedna długa rozmowa o wszystkim: model miesza ustalenia z różnych zadań i gubi wcześniejsze. Naprawa: osobne, zapisane polecenie na każde zadanie. Dane klientów w darmowym narzędziu: naruszenie RODO i zasad firmy. Naprawa: dane wymyślone albo zanonimizowane.
+
+**Pojęcia:** Anonimizacja to usunięcie z danych wszystkiego, co pozwala rozpoznać osobę, tak żeby nie dało się tego odwrócić. Pseudonimizacja to zastąpienie danych identyfikatorem, który da się powiązać z osobą, więc według RODO to nadal dane osobowe.
+
+**Czas:** około 40. minuty. Teraz pokaz.
 
 </Notes>
 

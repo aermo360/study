@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.26.0] - 2026-10-28
+
+### Added
+- „AI w marketingu” zaj. 3 (`/s/ai-3`) rozbudowane z 21 do 29 slajdów:
+  - przykłady w poleceniu (few-shot);
+  - narzędzia modelu: wykonywanie kodu, kontekst z URL, wywoływanie funkcji;
+  - długi kontekst;
+  - „Get code”, czyli polecenie jako kod w Pythonie;
+  - nowa część „AI Studio w pracy marketera”: zadania i ustawienia, pięć pytań przed publikacją, typowe błędy.
+  - Wykład trwa teraz około 40 minut. Notatki podpowiadają, jak skrócić go do 30.
+- 4 nowe pytania do puli egzaminacyjnej (razem 68).
+
 ## [0.25.0] - 2026-10-28
 
 ### Added
