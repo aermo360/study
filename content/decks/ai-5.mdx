@@ -1,0 +1,447 @@
+---
+title: "AI w marketingu · Zaj. 5 · Wideo z AI"
+footer: "AI w marketingu · zajęcia 5"
+course: AI w marketingu
+folder: AI w marketingu
+order: 5
+description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele wideo, tekst do wideo a obraz do wideo, polecenie wideo (ujęcie, ruch kamery, akcja, dźwięk), ograniczenia, narzędzia (Google Flow i Veo, Gemini, CapCut, ComfyUI z Wan), koszty i kredyty, scenariusz i storyboard, montaż, napisy, oznaczanie. Zadania: scenariusz i storyboard, ujęcia w Google Flow z obrazów, montaż spotu 15 s w CapCut."
+---
+
+<TitleSlide
+  title="AI w marketingu"
+  badge="Zajęcia 5"
+  subtitle="Wideo z AI: spot reklamowy od scenariusza do montażu"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Piąte zajęcia. Na zajęciach 4 powstały spójne kreacje produktu. Dziś z tych obrazów robimy krótki spot reklamowy: scenariusz, ujęcia wygenerowane przez AI i montaż z napisami. Wideo z AI rozwija się najszybciej ze wszystkich tematów tego przedmiotu, a jednocześnie ma najwięcej ograniczeń.
+
+**Pojęcia:** Spot to krótka reklama wideo, tu 15 sekund. Ujęcie to fragment filmu nagrany bez przerwy, z jednej kamery. Storyboard to scenariusz rozrysowany kadr po kadrze. Model wideo to AI, które generuje film z opisu albo z obrazu.
+
+**Czas:** 3 godziny. Wykład około 30 minut, pokaz około 10 minut, potem zadania: scenariusz i storyboard 25 minut, ujęcia 55 minut, montaż 40 minut, i na koniec około 15 minut na pokazanie spotów.
+
+**Narzędzia:** Google Flow (labs.google/flow) z modelami Veo do ujęć, Gemini do scenariusza, CapCut do montażu. Dla szybszych i jako plan B: ComfyUI z otwartym modelem wideo, jeśli komputery w sali mają odpowiednią kartę graficzną.
+
+**Przygotowanie:** Flow wymaga konta Google osoby pełnoletniej. W darmowym planie daje dzienną pulę kredytów, według opisów z jesieni 2026 około 50 dziennie, a najtańszy klip zużywa około 10, czyli kilka ujęć na osobę dziennie. Sprawdź limity przed zajęciami i niech studenci pracują w parach, łącząc limity dwóch kont. CapCut w wersji przeglądarkowej albo na komputerach w sali.
+
+**Stan wiedzy:** październik 2026. Modele wideo zmieniają się co kilka miesięcy, podobnie ich ceny. W notatkach są funkcje i źródła z datami.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Dzisiaj</Head>
+
+<Agenda>
+  <AgendaItem title="Wykład" note="Jak działa wideo z AI, polecenie wideo, ograniczenia, narzędzia, koszty, montaż" />
+  <AgendaItem title="Pokaz" note="Jedno ujęcie z obrazu produktu i jego poprawki" />
+  <AgendaItem title="Zadanie 1 · 25 min" note="Scenariusz i storyboard spotu 15 s" />
+  <AgendaItem title="Zadanie 2 · 55 min" note="Ujęcia z obrazów w Google Flow" />
+  <AgendaItem title="Zadanie 3 · 40 min" note="Montaż z napisami w CapCut" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Plan trzech godzin. Trzy zadania tworzą jeden spot: scenariusz, ujęcia, montaż. Na koniec każda para pokazuje gotowy film.
+
+**Co znaczą punkty:** Wykład: jak powstaje wideo z AI, jak je opisać, czego jeszcze nie umie i ile kosztuje. Pokaz: jedno ujęcie z obrazu produktu, z poprawkami. Zadania: od scenariusza do gotowego pliku MP4.
+
+**Ocena pracy na zajęciach:** storyboard, wygenerowane ujęcia i gotowy spot w pliku.
+
+**Praca w parach:** generowanie wideo zużywa dużo kredytów, więc pary dzielą się pracą: jedna osoba generuje ujęcia, druga pisze napisy i przygotowuje montaż.
+
+</Notes>
+
+---
+
+<Section number="01" title="Jak działa wideo z AI" note="Obraz, który się porusza, i wszystkie jego ograniczenia" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część wykładu: jak powstaje wideo z AI i jak opisać ujęcie, żeby dostać to, czego się chce.
+
+**Czas:** wykład trwa około 30 minut. Ta część około 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Wideo z AI">Skąd się bierze film z AI</Head>
+
+<NodeFlow nodes="Polecenie:opis ujęcia albo obraz startowy|Szum:model zaczyna od losowych klatek|Odszumianie:krok po kroku wszystkie klatki naraz|Spójność w czasie:obiekty mają się nie zmieniać|Klip:kilka sekund, często z dźwiękiem" />
+
+<Explain>
+  <Term word="Model wideo">Model dyfuzyjny, który generuje wszystkie klatki naraz, pilnując, żeby obiekty i ruch były spójne w czasie. Najnowsze tworzą też dźwięk.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Model wideo działa jak model obrazu z zajęć 2 i 4, tylko na wielu klatkach naraz. Najtrudniejsze jest nie to, żeby klatka wyglądała dobrze, ale żeby kolejne klatki do siebie pasowały.
+
+**Co widać, krok po kroku:** Polecenie: opis ujęcia albo obraz, od którego film ma się zacząć. Szum: model zaczyna od losowego szumu dla wszystkich klatek, tak jak przy obrazie. Odszumianie: krok po kroku zamienia szum w obraz, ale wszystkie klatki jednocześnie. Spójność w czasie: model pilnuje, żeby postać, produkt i tło nie zmieniały się między klatkami. Klip: kilka sekund wideo, w najnowszych modelach razem z dźwiękiem, dialogiem i efektami.
+
+**Pojęcia:** Klatka to pojedynczy obraz filmu, zwykle 24 albo 30 na sekundę. Spójność czasowa, po angielsku temporal consistency, to zachowanie wyglądu obiektów w kolejnych klatkach. Dyfuzja to sposób generowania przez stopniowe usuwanie szumu, znany studentom z ComfyUI. Długość klipu w modelach z 2026 roku to zwykle od kilku do kilkunastu sekund, a dłuższe filmy skleja się z wielu klipów.
+
+**Związek z zajęciami 2:** ComfyUI ma węzły także do otwartych modeli wideo, np. rodziny Wan, które działają na własnym komputerze z mocną kartą graficzną.
+
+**Dlaczego to ważne:** wideo z AI jest drogie w obliczeniach. Jedno ujęcie zużywa tyle mocy co dziesiątki obrazów, stąd limity i kredyty.
+
+</Notes>
+
+---
+
+<Head kicker="Wideo z AI">Tekst do wideo a obraz do wideo</Head>
+
+<TwoCol>
+<Col label="Tekst do wideo">
+
+- Klip powstaje tylko z opisu
+- Duża swoboda, mała kontrola
+- Produkt i postać za każdym razem inne
+- Dobre do tła, nastroju, przebitek
+
+</Col>
+<Col label="Obraz do wideo" panel>
+
+- Start od gotowej kreacji z zajęć 4
+- Pierwsza klatka to Wasz obraz
+- Produkt zostaje ten sam
+- Podstawa spotu z prawdziwym produktem
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** To samo rozróżnienie co przy obrazie na zajęciach 4. Do reklam z produktem prawie zawsze używa się obrazu jako punktu startu.
+
+**Co widać:** Po lewej tekst do wideo: klip powstaje z samego opisu. Dużo swobody, ale produkt i postać wyglądają za każdym razem inaczej. Dobre do ujęć tła, nastroju i przebitek. Po prawej obraz do wideo: pierwszą klatką jest gotowa kreacja, np. scena z zajęć 4. Model ją ożywia, więc produkt zostaje ten sam.
+
+**Pojęcia:** Tekst do wideo, po angielsku text-to-video. Obraz do wideo, po angielsku image-to-video. Przebitka to krótkie ujęcie wstawione między główne sceny, np. detal, krajobraz. Klatka początkowa i końcowa, po angielsku first frame i last frame: niektóre narzędzia, w tym Flow, pozwalają podać obie, a model wypełnia ruch pomiędzy.
+
+**Dobra praktyka:** najpierw dopracować obraz, potem go animować. Poprawianie obrazu jest wielokrotnie tańsze niż poprawianie wideo.
+
+**Związek z zadaniami:** w zadaniu 2 studenci animują kreacje z zajęć 4.
+
+</Notes>
+
+---
+
+<Head kicker="Polecenie">Jak opisać ujęcie</Head>
+
+<Anatomy
+  lang="Polecenie wideo"
+  parts="Zbliżenie, kamera powoli najeżdża:plan i ruch kamery|kubek z obrazu na stole:obiekt|para z kawy unosi się, ręka sięga po kubek:akcja|poranne światło, ciepłe kolory:nastrój|ciche tło kawiarni, stuk filiżanki:dźwięk"
+/>
+
+<Caption>Jedna akcja na ujęcie. Model źle radzi sobie z kilkoma zdarzeniami w jednym klipie.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Polecenie do wideo to mini scenariusz jednego ujęcia. Pięć elementów, które warto podać.
+
+**Co widać:** Polecenie rozłożone na pięć części. Plan i ruch kamery: zbliżenie, kamera powoli najeżdża. Obiekt: kubek z obrazu na stole. Akcja: co się dzieje, tu para unosi się z kawy i ręka sięga po kubek. Nastrój: światło i kolory. Dźwięk: tło i efekty, bo nowe modele generują dźwięk razem z obrazem. Pod spodem zasada: jedna akcja na ujęcie.
+
+**Pojęcia:** Ruchy kamery: najazd, po angielsku dolly in, to zbliżanie się kamery. Odjazd, dolly out, to oddalanie. Panorama, pan, to obrót kamery w poziomie. Jazda boczna, truck, to przesuwanie kamery w bok. Ujęcie z drona to widok z góry. Statyczne ujęcie to kamera bez ruchu. Plan: ogólny, średni, zbliżenie, detal.
+
+**Pułapka:** polecenie z wieloma zdarzeniami, np. „kobieta wchodzi, siada, pije kawę i się uśmiecha”. Model zrobi z tego chaos. Lepiej rozpisać to na trzy ujęcia i skleić w montażu.
+
+**Dźwięk:** jeśli spot ma lektora i muzykę, które dodamy na zajęciach 6, lepiej poprosić o ciche tło albo potem wyciszyć dźwięk z ujęć.
+
+</Notes>
+
+---
+
+<Head kicker="Ograniczenia">Czego wideo z AI jeszcze nie umie</Head>
+
+<Agenda>
+  <AgendaItem title="Długość" note="Klipy po kilka sekund. Dłuższy film to montaż wielu ujęć" />
+  <AgendaItem title="Ręce i fizyka" note="Palce, chwytanie przedmiotów, płyny, odbicia bywają dziwne" />
+  <AgendaItem title="Tekst w ruchu" note="Napisy i etykiety rozmazują się między klatkami" />
+  <AgendaItem title="Spójność między ujęciami" note="Postać w ujęciu 2 może mieć inną twarz niż w ujęciu 1" />
+  <AgendaItem title="Losowość" note="To samo polecenie daje różne klipy. Planuj kilka prób na ujęcie" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć ograniczeń, o których trzeba pamiętać, planując spot z AI. Dobry scenariusz omija je, zamiast z nimi walczyć.
+
+**Co widać, punkt po punkcie:** Długość: modele generują klipy po kilka sekund, a dłuższy film składa się z wielu ujęć w montażu. Ręce i fizyka: palce, chwytanie przedmiotów, wylewanie płynów i odbicia w lustrach często wychodzą nienaturalnie. Tekst w ruchu: napisy i etykiety rozmazują się albo zmieniają między klatkami. Spójność między ujęciami: ta sama postać w kolejnych klipach może mieć inną twarz. Losowość: to samo polecenie daje za każdym razem inny klip, więc na jedno ujęcie trzeba zaplanować kilka prób.
+
+**Pojęcia:** Artefakt to błąd w obrazie powstały przy generowaniu, np. szósty palec. Dolina niesamowitości, po angielsku uncanny valley, to niepokój, który budzą postaci prawie, ale nie całkiem ludzkie.
+
+**Jak to obejść w scenariuszu:** krótkie ujęcia po 2–4 sekundy, produkt zamiast twarzy w roli głównej, ujęcia bez rąk albo z rękami w prostym ruchu, napisy dodane w montażu, a nie generowane. Postać w kilku ujęciach: zawsze z tego samego obrazu startowego.
+
+**Ciekawostka do powiedzenia:** wiele firm używa dziś AI w reklamie wideo głównie do przebitek, tła i produktów, a ludzi nagrywa tradycyjnie. To działa lepiej niż spot w całości z AI.
+
+</Notes>
+
+---
+
+<Section number="02" title="Narzędzia, koszty, montaż" note="Gdzie generować, ile to kosztuje i jak złożyć spot" />
+
+<Notes>
+
+**O czym mówisz:** Druga część wykładu: przegląd narzędzi, koszty, rola montażu i zasady oznaczania.
+
+**Czas:** około 12. minuty wykładu. Ta część około 18 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Narzędzia">Gdzie powstaje wideo z AI</Head>
+
+| Narzędzie | Co robi | Dostęp |
+| --- | --- | --- |
+| Google Flow (Veo) | Ujęcia z tekstu i obrazów, sceny, klatka początkowa i końcowa | Darmowe dzienne kredyty, więcej w Google AI |
+| Aplikacja Gemini | Krótkie wideo z polecenia | Zwykle w płatnej subskrypcji Google AI |
+| Runway, Kling, Luma, Sora | Modele wideo innych firm | Kredyty na start, potem płatne |
+| ComfyUI z Wan | Otwarte modele na własnym komputerze | Darmowe, wymaga mocnej karty graficznej |
+| CapCut | Montaż, napisy, efekty, część funkcji AI | Darmowy plan z ograniczeniami |
+
+<Notes>
+
+**O czym mówisz:** Pięć narzędzi, z których dziś korzysta się w marketingu wideo z AI. Na zajęciach używamy Flow i CapCut, bo są dostępne za darmo.
+
+**Co widać, wiersz po wierszu:** Google Flow: narzędzie Google do filmów z AI, oparte na modelach Veo. Robi ujęcia z tekstu i obrazów, pozwala ustawić klatkę początkową i końcową oraz składać sceny. Ma darmową dzienną pulę kredytów. Aplikacja Gemini: generuje krótkie wideo z polecenia, ale zwykle w płatnej subskrypcji. Runway, Kling, Luma, Sora: modele wideo innych firm, z kredytami na start. ComfyUI z modelami Wan: otwarte modele działające na własnym komputerze, darmowe, ale wymagają mocnej karty graficznej i czasu. CapCut: montaż, napisy, efekty i część funkcji AI w darmowym planie.
+
+**Pojęcia:** Veo to rodzina modeli wideo Google. Kredyt to jednostka rozliczenia w narzędziu, każdy klip zużywa ich określoną liczbę. Otwarty model, po angielsku open-weight, to model, którego pliki można pobrać i uruchomić u siebie. Wan to rodzina otwartych modeli wideo, popularna w ComfyUI.
+
+**Darmowe limity według opisów z jesieni 2026:** Flow daje użytkownikom bez subskrypcji około 50 kredytów dziennie, a najtańszy klip Veo kosztuje około 10, więc to kilka ujęć dziennie. Najwyższa jakość Veo wymaga wielokrotnie więcej kredytów niż dzienna darmowa pula. Kredyty nie przechodzą na kolejny dzień. Wszystkie klipy mają niewidoczny znak wodny SynthID.
+
+**Uwaga:** ceny i limity zmieniają się co kilka miesięcy. Sprawdź przed zajęciami na labs.google/flow.
+
+**Źródła:** opisy cennika Google Flow i Veo z 2026 roku (diyai.io, costbench.com), dokumentacja Google Labs.
+
+</Notes>
+
+---
+
+<Head kicker="Koszty">Ile kosztuje 15 sekund</Head>
+
+<TwoCol>
+<Col label="Przykładowy rachunek">
+
+- 15 s = 4–5 ujęć po 3–4 s
+- Na każde ujęcie 2–3 próby
+- Razem 10–15 generacji
+- To kilka dni darmowej puli jednego konta
+
+</Col>
+<Col label="Jak oszczędzać" panel>
+
+- Dopracować obraz, zanim go animujesz
+- Najtańszy model do prób, lepszy do finału
+- Krótkie ujęcia, przebitki i statyczne kadry
+- Część spotu z grafik i zdjęć w montażu
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Wideo z AI jest tanie w porównaniu z ekipą filmową, ale nie jest darmowe. Prosty rachunek pomaga zaplanować pracę i budżet.
+
+**Co widać:** Po lewej rachunek dla spotu 15 sekund: cztery, pięć ujęć po trzy, cztery sekundy, na każde dwie, trzy próby, razem 10 do 15 generacji. W darmowym planie Flow to kilka dni puli jednego konta, dlatego na zajęciach pracujemy w parach i łączymy kreacje z obrazami. Po prawej, jak oszczędzać: dopracować obraz przed animacją, używać najtańszego modelu do prób, a lepszego tylko do ujęć finalnych, robić krótkie ujęcia, a część spotu zbudować z grafik i zdjęć z efektem ruchu w montażu.
+
+**Pojęcia:** Generacja to jedno uruchomienie modelu. Efekt Kena Burnsa to powolne przybliżanie i przesuwanie nieruchomego zdjęcia w montażu, który daje wrażenie ruchu bez AI. Wersja robocza to tańszy podgląd przed finalną jakością.
+
+**Porównanie do powiedzenia:** tradycyjny spot 15 sekund z ekipą, aktorami i montażem to w Polsce zwykle od kilku do kilkudziesięciu tysięcy złotych. Spot z AI może kosztować ułamek tego, ale wymaga czasu na próby i dobrego oka do wyboru ujęć.
+
+**Uwaga:** kwoty to rząd wielkości dla orientacji, a nie cennik.
+
+</Notes>
+
+---
+
+<Head kicker="Montaż">AI generuje ujęcia, montaż robi spot</Head>
+
+<Agenda>
+  <AgendaItem title="Kolejność i rytm" note="Krótkie cięcia, hook w pierwszych 2 sekundach" />
+  <AgendaItem title="Napisy" note="Większość ogląda bez dźwięku. Napisy w strefie bezpiecznej" />
+  <AgendaItem title="Tekst i logo" note="Dodane w montażu, nie generowane: ostre i bez literówek" />
+  <AgendaItem title="Format" note="9:16 do social media, 16:9 do YouTube, eksport MP4" />
+  <AgendaItem title="Dźwięk" note="Muzyka i lektor na zajęciach 6. Na razie ciche tło" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Nawet najlepsze ujęcia z AI nie są reklamą, dopóki ktoś ich nie zmontuje. Pięć rzeczy, które dzieją się w montażu.
+
+**Co widać, punkt po punkcie:** Kolejność i rytm: krótkie cięcia, a w pierwszych dwóch sekundach hook, czyli coś, co zatrzymuje przewijanie. Napisy: większość osób ogląda reklamy w social media bez dźwięku, więc napisy są obowiązkowe, w strefie bezpiecznej ekranu. Tekst i logo: dodane w montażu, a nie wygenerowane, bo wtedy są ostre i bez błędów. Format: pionowy 9:16 do social media, poziomy 16:9 do YouTube, eksport do pliku MP4. Dźwięk: muzyka i lektor będą na zajęciach 6, dziś wystarczy ciche tło.
+
+**Pojęcia:** Cięcie to przejście między ujęciami. Rytm montażu to długość i tempo kolejnych ujęć. Napisy automatyczne, po angielsku auto captions, to funkcja CapCut, która zamienia mowę na tekst. MP4 to najpopularniejszy format plików wideo. Strefa bezpieczna to część ekranu, której nie zasłania interfejs aplikacji.
+
+**Związek z poprzednimi zajęciami:** hook, napisy i strefa bezpieczna to te same zasady co przy grafikach na zajęciach 4.
+
+**Struktura spotu 15 sekund, która działa:** 0–2 s hook, 2–6 s problem, 6–11 s produkt w użyciu, 11–13 s dowód, 13–15 s wezwanie do działania i logo.
+
+</Notes>
+
+---
+
+<Head kicker="Zasady">Oznaczanie i granice wideo z AI</Head>
+
+<TwoCol>
+<Col label="Obowiązki">
+
+- Realistyczne wideo z AI oznaczamy w reklamie
+- Meta i TikTok mają etykiety treści z AI
+- AI Act: deepfake musi być oznaczony
+- SynthID w każdym klipie Veo
+
+</Col>
+<Col label="Czego nie robić" alt>
+
+- Prawdziwe osoby bez zgody
+- Fałszywe opinie i „klienci” z AI
+- Produkt, który działa lepiej niż naprawdę
+- Głos i twarz celebryty
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Wideo z AI najłatwiej wprowadza w błąd, bo ludzie ufają temu, co widzą w ruchu. Dlatego zasady oznaczania są tu najostrzejsze.
+
+**Co widać:** Po lewej obowiązki. Realistyczne wideo z AI w reklamie się oznacza. Meta i TikTok mają własne etykiety treści z AI, część z nich dodają automatycznie. Unijny AI Act od 2 sierpnia 2026 wymaga oznaczania treści typu deepfake. Klipy z modeli Veo mają niewidoczny znak wodny SynthID. Po prawej, czego nie robić: wideo z prawdziwymi osobami bez ich zgody, fałszywe opinie i wygenerowani „klienci”, pokazywanie produktu, który działa lepiej niż w rzeczywistości, i podrabianie wizerunku albo głosu znanych osób.
+
+**Pojęcia:** Deepfake to realistyczne wideo albo nagranie, które przedstawia osobę mówiącą lub robiącą coś, czego nie zrobiła. Etykieta treści z AI to oznaczenie platformy, że materiał powstał albo został zmieniony przez AI. Wizerunek to rozpoznawalna podobizna osoby, chroniona prawem.
+
+**Przykład do opowiedzenia:** reklamy z fałszywymi wideo znanych osób polecającymi „inwestycje” to dziś jedno z najczęstszych oszustw w internecie. Platformy usuwają je masowo, a markom, które choćby przypadkiem używają podobnych metod, grozi utrata konta reklamowego.
+
+**Źródła:** AI Act art. 50, zasady reklamowe Meta i TikTok dotyczące treści z AI, Google DeepMind (SynthID).
+
+**Czas:** około 30. minuty. Teraz pokaz.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 10 min">Jedno ujęcie z obrazu produktu</Head>
+
+1. **Flow**: nowy projekt, wgrany obraz z zajęć 4 jako klatka początkowa.
+2. **Polecenie** z pięciu części: plan, obiekt, akcja, nastrój, dźwięk.
+3. **Dwie próby** tego samego ujęcia: co się różni, co się zepsuło.
+4. **Poprawka**: krótsza akcja, prostszy ruch kamery, druga generacja.
+5. **Eksport** klipu i wstawienie do osi czasu w CapCut.
+
+<Notes>
+
+**O czym mówisz:** Pokaz na rzutniku: jedno ujęcie od obrazu do pliku w montażu. Pokazujesz też porażki, bo to najważniejsza lekcja przy wideo z AI.
+
+**Co pokazujesz, krok po kroku:** Pierwszy: labs.google/flow, nowy projekt, wgranie obrazu produktu jako pierwszej klatki, czyli tryb obraz do wideo. Drugi: polecenie z pięciu części, najtańszy model. Trzeci: dwie generacje tego samego polecenia. Porównaj je i wskaż artefakty, np. ręce albo zmienioną etykietę. Czwarty: uprość polecenie, np. jedna akcja i statyczna kamera, i wygeneruj ponownie. Piąty: pobierz klip i przeciągnij go do CapCut, pokaż oś czasu i automatyczne napisy.
+
+**Pojęcia:** Oś czasu, po angielsku timeline, to w programie do montażu pasek, na którym układa się ujęcia, dźwięk i napisy.
+
+**Rada:** generowanie klipu trwa od kilkudziesięciu sekund do kilku minut. Przygotuj wcześniej dwa gotowe klipy, a na żywo uruchom jedną generację i w tym czasie omawiaj polecenie.
+
+**Plan B:** jeśli Flow nie działa albo limit się skończył, pokaż gotowe klipy i od razu montaż.
+
+**Czas:** około 10 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Scenariusz i storyboard" time="25 min" result="Scenariusz spotu 15 s w tabeli: 4–5 ujęć z czasem, obrazem startowym, poleceniem wideo i tekstem na ekranie.">
+
+1. Weźcie produkt i kreacje z zajęć 4.
+2. Poproście **Gemini** o 3 pomysły na spot 15 s według schematu: hook, problem, produkt, dowód, wezwanie.
+3. Wybierzcie jeden i rozpiszcie go w tabeli na **4–5 ujęć** po 2–4 sekundy.
+4. Do każdego ujęcia: obraz startowy, polecenie wideo z pięciu części, tekst na ekranie.
+5. **Dla szybszych:** dorysujcie brakujące obrazy startowe modelem obrazu z zajęć 4.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Pierwsze zadanie, krótkie, ale najważniejsze: dobry scenariusz oszczędza kredyty i czas w zadaniu 2.
+
+**Co robią studenci:** Biorą produkt i kreacje z zajęć 4. Proszą Gemini o trzy pomysły na spot. Wybierają jeden i rozpisują go w tabeli: czas, obraz startowy, polecenie wideo, tekst na ekranie. Pilnują, żeby każde ujęcie miało jedną akcję.
+
+**Przykład wiersza tabeli:** „0–3 s · obraz: butelka na plecaku w Tatrach · polecenie: zbliżenie, kamera powoli odjeżdża, słońce wychodzi zza grani, poranne światło, szum wiatru · tekst: »Gdzie Ty, tam ona«”.
+
+**Na co zwrócić uwagę:** czy ujęcia omijają ograniczenia z wykładu, czyli krótko, jedna akcja, mało rąk i twarzy. Czy hook jest w pierwszych dwóch sekundach. Czy tekst na ekranie jest krótki.
+
+**Czas:** 25 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Ujęcia w Google Flow" time="55 min" result="4–5 klipów wideo zgodnych ze storyboardem, wybranych z kilku prób, zapisanych jako pliki.">
+
+1. Otwórzcie **Google Flow** (labs.google/flow) i załóżcie projekt spotu.
+2. Dla każdego ujęcia wgrajcie **obraz startowy** i wpiszcie polecenie ze storyboardu.
+3. Na próby używajcie najtańszego modelu. Zapisujcie, które polecenia działały.
+4. Wybierzcie najlepszą wersję każdego ujęcia i pobierzcie pliki.
+5. **Dla szybszych:** użyjcie klatki początkowej i końcowej, żeby połączyć dwa ujęcia płynnym przejściem.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Drugie zadanie, najdłuższe: generowanie ujęć. Pary dzielą się pracą i kredytami.
+
+**Co robią studenci:** Zakładają projekt w Flow. Dla każdego ujęcia wgrywają obraz startowy i wpisują polecenie. Na próby używają najtańszego modelu, notują, co działało. Wybierają najlepsze wersje i pobierają pliki.
+
+**Typowe problemy:** skończone kredyty, wtedy druga osoba w parze generuje na swoim koncie, a brakujące ujęcia zastępuje się w montażu grafiką z efektem ruchu. Model zmienia produkt: krótsze ujęcie i polecenie „bez zmian produktu i etykiety”. Konto bez dostępu: osoby poniżej 18 lat albo konto uczelniane z blokadą, wtedy prywatne konto.
+
+**Plan B, jeśli Flow nie działa w sali:** ComfyUI z otwartym modelem wideo na komputerach z odpowiednią kartą graficzną, albo darmowe kredyty startowe w innym narzędziu. Sprawdź przed zajęciami.
+
+**Na co zwrócić uwagę przy ocenie:** czy ujęcia trzymają się storyboardu, czy produkt jest rozpoznawalny, czy student zapisał wnioski z prób.
+
+**Czas:** 55 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Montaż spotu w CapCut" time="40 min" result="Gotowy spot 15 s w formacie 9:16, z napisami, tekstem i logo, wyeksportowany do MP4.">
+
+1. Otwórzcie **CapCut** i ustawcie projekt w formacie **9:16**.
+2. Ułóżcie ujęcia według storyboardu, przytnijcie do 15 sekund.
+3. Dodajcie **tekst na ekranie** i logo w strefie bezpiecznej.
+4. Wyciszcie albo przyciszcie dźwięk z ujęć. Muzykę i lektora dodamy na zajęciach 6.
+5. **Dla szybszych:** zróbcie drugą wersję w 16:9 na YouTube i porównajcie, co trzeba zmienić.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Trzecie zadanie: z ujęć powstaje spot. Montaż w CapCut, bo jest darmowy i działa w przeglądarce.
+
+**Co robią studenci:** Ustawiają projekt pionowy. Układają ujęcia, przycinają, pilnują hooka w pierwszych dwóch sekundach. Dodają tekst i logo z oryginalnego pliku, w strefie bezpiecznej. Wyciszają dźwięk z ujęć. Eksportują MP4 i zachowują projekt, bo na zajęciach 6 dodadzą muzykę i lektora.
+
+**Pojęcia przypomnienie:** eksport to zapis gotowego filmu do pliku. Rozdzielczość 1080 na 1920 pikseli to standard dla 9:16.
+
+**Na co zwrócić uwagę przy ocenie:** czy spot ma 15 sekund i czytelny przekaz bez dźwięku, czy tekst jest w strefie bezpiecznej, czy jest wezwanie do działania.
+
+**Uwaga do CapCut:** część funkcji AI i efektów jest płatna albo dodaje znak wodny. Podstawowy montaż, tekst i eksport działają w darmowym planie. Sprawdź przed zajęciami, czy eksport w darmowym planie nie dodaje znaku wodnego.
+
+**Czas:** 40 minut. Potem około 15 minut na pokazanie spotów na rzutniku.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="AI robi ujęcia. Spot robi scenariusz i montaż"
+  lead="Krótkie ujęcia z jedną akcją, obraz jako punkt startu i napisy w montażu to dziś najpewniejsza droga do reklamy wideo z AI."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie. Najczęstszy błąd to oczekiwanie, że AI wygeneruje gotową reklamę. W praktyce AI daje ujęcia, a reklamę tworzy człowiek: scenariuszem, wyborem i montażem.
+
+**Jak to podsumować:** trzy zasady z dzisiaj. Zacznij od dopracowanego obrazu, a dopiero potem animuj. Jedno ujęcie, jedna akcja, kilka prób. Tekst, logo i rytm dodawaj w montażu.
+
+**Zapowiedź:** zajęcia 6 to muzyka i dźwięk. Spoty z dzisiaj dostaną jingle z Google Flow Music i lektora AI. Niech studenci zachowają projekt w CapCut.
+
+</Notes>

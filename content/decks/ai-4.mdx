@@ -1,0 +1,516 @@
+---
+title: "AI w marketingu · Zaj. 4 · Obraz w marketingu"
+footer: "AI w marketingu · zajęcia 4"
+course: AI w marketingu
+folder: AI w marketingu
+order: 4
+description: "Zajęcia 4 (3 h): obraz z AI w pracy marketera. Generowanie a edycja, budowa polecenia obrazowego, spójność postaci i produktu (obrazy referencyjne), edycja poleceniem, packshot i zdjęcie produktu, formaty reklamowe, tekst na grafice, Gemini (Nano Banana) a ComfyUI, prawa i oznaczanie, SynthID. Dwa zadania po 60 minut: seria spójnych kreacji i adaptacja zdjęcia produktu do formatów reklamowych."
+---
+
+<TitleSlide
+  title="AI w marketingu"
+  badge="Zajęcia 4"
+  subtitle="Obraz w marketingu: spójne kreacje i zdjęcia produktów"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Czwarte zajęcia. Na zajęciach 2 studenci poznali ComfyUI, czyli budowanie obrazu z węzłów, a na zajęciach 3 pierwszy raz użyli modelu obrazu Google w AI Studio. Dziś obraz od strony pracy marketera: jak zrobić serię kreacji, w której produkt i postać wyglądają tak samo, jak ze zdjęcia z telefonu zrobić packshot i jak jedną kreację przerobić na wszystkie formaty reklamowe.
+
+**Pojęcia:** Kreacja to materiał reklamowy, tu grafika z tekstem. Packshot to zdjęcie produktu na czystym tle, takie jak w sklepie internetowym. Model obrazu to AI, które tworzy albo edytuje obrazy na podstawie polecenia.
+
+**Czas:** 3 godziny. Wykład około 30 minut, pokaz około 10 minut, dwa zadania po 60 minut, na koniec około 15 minut na pokazanie prac.
+
+**Narzędzie główne:** model obrazu Google, nazywany Nano Banana, dostępny w aplikacji Gemini (gemini.google.com) i w AI Studio. ComfyUI tylko dla szybszych, bo większość była na zajęciach 2.
+
+**Przygotowanie:** niech każdy przyniesie na zajęcia albo zrobi na miejscu telefonem zdjęcie jakiegoś przedmiotu: kubka, butelki, słuchawek, kosmetyku. To będzie „produkt” do zadania 2. Sprawdź dzienne limity obrazów w darmowym planie Gemini i AI Studio, bo przy całej grupie mogą się skończyć. Plan B: druga usługa z tym samym modelem, czyli jeśli limit skończy się w AI Studio, przejść do aplikacji Gemini, i odwrotnie.
+
+**Stan wiedzy:** październik 2026. Nazwy modeli obrazu zmieniają się często. W notatkach podaję funkcje, a nie numery wersji.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Dzisiaj</Head>
+
+<Agenda>
+  <AgendaItem title="Wykład" note="Generowanie a edycja, polecenie obrazowe, spójność, produkt, formaty, prawa" />
+  <AgendaItem title="Pokaz" note="Jeden produkt w czterech scenach i trzech formatach" />
+  <AgendaItem title="Zadanie 1 · 60 min" note="Seria 4 spójnych kreacji jednego produktu" />
+  <AgendaItem title="Zadanie 2 · 60 min" note="Zdjęcie z telefonu → packshot → kreacje w formatach reklamowych" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Plan trzech godzin. Krótki wykład i pokaz, a potem dwa długie zadania, w których studenci pracują sami.
+
+**Co znaczą punkty:** Wykład: czym różni się tworzenie obrazu od jego edycji, jak pisać polecenie do modelu obrazu, jak utrzymać spójność, jak pracować ze zdjęciem produktu, jakie formaty potrzebuje reklama i co wolno. Pokaz: na rzutniku jeden produkt w kilku scenach i formatach. Zadanie 1: seria kreacji do kampanii. Zadanie 2: zdjęcie produktu z telefonu zamienione w materiały do sklepu i reklam.
+
+**Ocena pracy na zajęciach:** z obu zadań studenci oddają pliki z grafikami i krótki opis poleceń, których użyli.
+
+</Notes>
+
+---
+
+<Section number="01" title="Obraz z AI w pracy marketera" note="Mniej „ładnego obrazka”, więcej powtarzalnej produkcji" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część wykładu. W marketingu rzadko potrzebny jest jeden piękny obraz. Potrzebna jest seria: ten sam produkt, ta sama postać, ten sam styl, w wielu scenach i formatach. Tego dotyczą dzisiejsze zajęcia.
+
+**Czas:** wykład trwa około 30 minut. Ta część około 8 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Obraz z AI">Do czego marketer używa obrazu z AI</Head>
+
+| Zadanie | Dawniej | Z AI |
+| --- | --- | --- |
+| Packshot produktu | Sesja zdjęciowa, studio | Zdjęcie z telefonu i edycja poleceniem |
+| Zdjęcie produktu w scenie | Sesja w plenerze lub aranżacji | Produkt wklejony w wygenerowaną scenę |
+| Warianty do testów A/B | Grafik robi kilka wersji | Kilkanaście wersji tła, koloru, kadru w minuty |
+| Adaptacja do formatów | Ręczne kadrowanie i dorysowywanie | Rozszerzanie kadru i przeróbka poleceniem |
+| Makieta, moodboard | Szkic, zdjęcia z internetu | Wizualizacja pomysłu przed sesją |
+
+<Notes>
+
+**O czym mówisz:** Pięć zadań, w których AI zmienia pracę z obrazem w marketingu. Wspólny mianownik: szybciej i taniej, ale nie bez człowieka.
+
+**Co widać, wiersz po wierszu:** Packshot: dawniej sesja w studio, dziś zdjęcie z telefonu i edycja poleceniem. Produkt w scenie, tzw. lifestyle: dawniej sesja w plenerze, dziś produkt wklejony w scenę wygenerowaną przez AI. Warianty do testów: dawniej kilka wersji od grafika, dziś kilkanaście wariantów tła, koloru i kadru w kilka minut. Adaptacja do formatów: dawniej ręczne kadrowanie, dziś rozszerzanie kadru i przeróbka poleceniem. Makieta i moodboard: wizualizacja pomysłu przed prawdziwą sesją.
+
+**Pojęcia:** Zdjęcie lifestyle to zdjęcie produktu w sytuacji użycia, np. kubek na stole przy śniadaniu. Moodboard to tablica z obrazami pokazującymi nastrój i styl kampanii. Test A/B to porównanie dwóch wersji reklamy na różnych odbiorcach.
+
+**Uczciwie:** AI nie zastępuje fotografa przy produktach, w których liczy się dokładny wygląd, np. biżuteria, ubrania, kosmetyki z drobnym tekstem na opakowaniu. Model potrafi zmienić detale produktu, np. napis na etykiecie, i to jest największe ryzyko w e-commerce.
+
+**Pytanie do sali:** kto widział w sklepie internetowym zdjęcie produktu, które wyglądało na wygenerowane? Po czym to poznali?
+
+</Notes>
+
+---
+
+<Head kicker="Obraz z AI">Generowanie a edycja</Head>
+
+<TwoCol>
+<Col label="Generowanie od zera">
+
+- Obraz powstaje tylko z opisu
+- Duża swoboda, mała kontrola
+- Produkt zawsze trochę „inny”
+- Dobre do tła, nastroju, pomysłów
+
+</Col>
+<Col label="Edycja i referencje" panel>
+
+- Start od zdjęcia albo kilku obrazów
+- Model zmienia tylko to, o co prosimy
+- Produkt i postać zostają te same
+- Podstawa pracy z prawdziwym produktem
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Najważniejsze rozróżnienie dzisiejszych zajęć. Do pracy z prawdziwym produktem prawie zawsze używa się edycji i obrazów referencyjnych, a nie generowania od zera.
+
+**Co widać:** Po lewej generowanie od zera: obraz powstaje tylko z opisu słownego. Dużo swobody, mało kontroli. Produkt za każdym razem wygląda trochę inaczej, więc nadaje się to do teł, nastrojów i pomysłów, a nie do zdjęć sprzedażowych. Po prawej edycja i referencje: start od prawdziwego zdjęcia albo kilku obrazów, a model zmienia tylko to, o co poprosimy. Produkt i postać zostają te same.
+
+**Pojęcia:** Generowanie z tekstu, po angielsku text-to-image. Edycja obrazu, po angielsku image editing albo image-to-image. Obraz referencyjny to zdjęcie, które model dostaje jako wzór, np. produktu albo twarzy. Inpainting to zmiana wybranego fragmentu obrazu, a outpainting to dorysowanie tego, co jest poza kadrem.
+
+**Związek z zajęciami 2:** w ComfyUI to samo robi się węzłami: img2img, inpainting, ControlNet. W modelu Google wystarczy polecenie, bo model rozumie, co ma zostać, a co się zmienia.
+
+</Notes>
+
+---
+
+<Head kicker="Polecenie">Jak pisać polecenie do modelu obrazu</Head>
+
+<Anatomy
+  lang="Polecenie obrazowe"
+  parts="Kubek z załączonego zdjęcia:produkt|na drewnianym stole przy oknie:scena|poranne światło z boku:światło|zbliżenie, płytka głębia ostrości:kadr|ciepłe barwy, styl lifestyle:styl|format 4:5:format"
+/>
+
+<Caption>Opisuj zdaniami jak fotografowi, a nie listą słów kluczowych. Model rozumie język naturalny.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Dobre polecenie do modelu obrazu przypomina brief dla fotografa. Sześć elementów, które warto zawsze podać.
+
+**Co widać:** Polecenie rozłożone na sześć części. Produkt: co ma być na obrazie, najlepiej z załączonego zdjęcia. Scena: gdzie się znajduje. Światło: skąd pada i jakie jest, np. poranne, z boku. Kadr: plan i obiektyw, np. zbliżenie z rozmytym tłem. Styl: nastrój, kolory, rodzaj zdjęcia. Format: proporcje obrazu. Pod spodem zasada: pisać zdaniami.
+
+**Pojęcia:** Plan to wielkość obiektu w kadrze: ogólny, średni, zbliżenie, detal. Głębia ostrości to obszar, który jest ostry. Płytka głębia ostrości znaczy, że ostry jest tylko produkt, a tło jest rozmyte. Proporcje, po angielsku aspect ratio, to stosunek szerokości do wysokości, np. 4:5. Styl lifestyle to zdjęcie z życia codziennego.
+
+**Różnica względem ComfyUI z zajęć 2:** Stable Diffusion i pochodne modele lubiły listy słów kluczowych i „negative prompt”. Nowe modele obrazu, w tym Google, lepiej rozumieją zwykłe zdania i opis sytuacji. Zamiast „no blur, no text” lepiej opisać, co ma być.
+
+**Pułapka:** zbyt dużo naraz. Jeśli obraz wychodzi chaotyczny, skraca się polecenie do produktu, sceny i światła, a resztę dodaje w kolejnych krokach edycji.
+
+</Notes>
+
+---
+
+<Section number="02" title="Spójność i produkt" note="Ta sama postać, ten sam produkt, w każdej scenie" />
+
+<Notes>
+
+**O czym mówisz:** Druga część wykładu. Największy problem obrazów z AI w marketingu to brak spójności: w każdej kreacji produkt wygląda trochę inaczej, a postać ma inną twarz. Nowe modele rozwiązują to obrazami referencyjnymi i edycją krok po kroku.
+
+**Czas:** około 8. minuty wykładu. Ta część około 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Spójność">Jak utrzymać ten sam produkt i postać</Head>
+
+<Agenda>
+  <AgendaItem title="Obrazy referencyjne" note="Załącz zdjęcie produktu i postaci przy każdym obrazie, nie tylko pierwszym" />
+  <AgendaItem title="Kilka ujęć" note="2–3 zdjęcia z różnych stron dają modelowi pełniejszy obraz produktu" />
+  <AgendaItem title="Jedna rozmowa" note="Kolejne sceny w tym samym wątku: model pamięta poprzednie obrazy" />
+  <AgendaItem title="Stałe słowa" note="Te same określenia stylu, światła i koloru w każdym poleceniu" />
+  <AgendaItem title="Kontrola detali" note="Logo, napisy, kolor etykiety: sprawdzasz zawsze, bo model je zmienia" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć zasad, dzięki którym seria kreacji wygląda jak z jednej kampanii, a nie z pięciu różnych.
+
+**Co widać, punkt po punkcie:** Obrazy referencyjne: zdjęcie produktu, a jeśli jest postać, także jej zdjęcie, załącza się przy każdym kolejnym obrazie. Kilka ujęć: dwa, trzy zdjęcia produktu z różnych stron dają modelowi pełniejszą informację, jak wygląda z boku i z tyłu. Jedna rozmowa: kolejne sceny tworzy się w tym samym wątku, bo model pamięta poprzednie obrazy. Stałe słowa: te same określenia stylu, światła i koloru w każdym poleceniu. Kontrola detali: logo, napisy i kolor etykiety trzeba sprawdzić zawsze, bo model potrafi je zmienić.
+
+**Pojęcia:** Spójność postaci, po angielsku character consistency. Spójność produktu, po angielsku product consistency. Wątek to jedna rozmowa w aplikacji Gemini albo jeden czat w AI Studio. Model obrazu Google przyjmuje kilka obrazów referencyjnych naraz: według dokumentacji kilka postaci i kilkanaście obiektów w jednym poleceniu, choć dokładne limity zależą od wersji modelu.
+
+**Dlaczego to ważne:** kampania to kilka do kilkunastu kreacji. Jeśli w każdej butelka ma inny kształt, a modelka inną twarz, odbiorca nie poznaje marki, a w przypadku produktu reklama wprowadza w błąd.
+
+**Przykład do pokazu:** kubek marki z logo w czterech scenach: biuro, kuchnia, park, prezent. Z referencją kubek jest ten sam, bez referencji za każdym razem jest inny.
+
+**Źródła:** dokumentacja Gemini API (generowanie obrazów, obrazy referencyjne), opisy modelu obrazu Google z 2026 roku.
+
+</Notes>
+
+---
+
+<Head kicker="Edycja">Edycja poleceniem: krok po kroku</Head>
+
+<NodeFlow nodes="Zdjęcie:produkt z telefonu|Wycięcie:czyste białe tło|Poprawki:światło, cień, odbicie|Scena:produkt w otoczeniu|Warianty:kolor tła, pora roku, format" />
+
+<Caption>Jedna zmiana na krok. Duże zmiany w jednym poleceniu częściej psują produkt.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Edycja obrazu z AI działa najlepiej małymi krokami. Każde polecenie zmienia jedną rzecz, a obraz z poprzedniego kroku jest wejściem do następnego.
+
+**Co widać, krok po kroku:** Zdjęcie produktu z telefonu, zrobione byle jak, na biurku. Wycięcie: „usuń tło, produkt na czystym białym tle”. Poprawki: „dodaj miękki cień pod produktem i lekkie odbicie”. Scena: „umieść ten produkt na marmurowym blacie w jasnej łazience”. Warianty: „zmień tło na pastelowe różowe”, „wersja zimowa”, „przerób na format 9:16”. Pod schematem zasada: jedna zmiana na krok.
+
+**Pojęcia:** Edycja konwersacyjna, po angielsku conversational editing, to poprawianie obrazu kolejnymi wiadomościami w rozmowie. Usuwanie tła, po angielsku background removal. Cień kontaktowy to cień w miejscu, gdzie produkt dotyka powierzchni, bez niego produkt wygląda na wklejony.
+
+**Pułapki:** model przy każdej edycji może delikatnie zmienić produkt, np. kształt zakrętki albo napis. Po kilku krokach warto wrócić do oryginalnego zdjęcia jako referencji. Napisy na opakowaniu sprawdza się po każdej zmianie.
+
+**Dobra praktyka:** zapisywać każdy krok jako osobny plik. Jeśli kolejna edycja coś zepsuje, wraca się do poprzedniej wersji, a nie generuje od nowa.
+
+</Notes>
+
+---
+
+<Head kicker="Produkt">Packshot, który można wstawić do sklepu</Head>
+
+<TwoCol>
+<Col label="Wymagania sklepów i platform">
+
+- Białe albo jednolite tło
+- Produkt zajmuje większość kadru
+- Bez tekstów, znaków wodnych, ramek
+- Dobra rozdzielczość, np. od 1000 px
+- Zgodność z prawdziwym produktem
+
+</Col>
+<Col label="Ryzyko z AI" alt>
+
+- Zmieniona etykieta albo logo
+- Zmyślone detale: przyciski, szwy, kolory
+- Nienaturalne odbicia i cienie
+- Klient dostaje inny produkt niż na zdjęciu
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Packshot to najbardziej praktyczne zastosowanie obrazu z AI w e-commerce. Ale tu błąd modelu kosztuje najwięcej, bo zdjęcie jest obietnicą, jak wygląda produkt.
+
+**Co widać:** Po lewej typowe wymagania sklepów internetowych i platform, np. Allegro albo Google Merchant Center: białe albo jednolite tło, produkt zajmuje większość kadru, bez tekstów, znaków wodnych i ramek, odpowiednia rozdzielczość i zgodność z prawdziwym produktem. Po prawej ryzyka obrazów z AI: zmieniona etykieta albo logo, zmyślone detale, nienaturalne cienie i odbicia, a w efekcie klient dostaje inny produkt niż na zdjęciu.
+
+**Pojęcia:** Packshot to zdjęcie produktu na neutralnym tle. Merchant Center to narzędzie Google do katalogu produktów w reklamach Zakupy. Rozdzielczość to liczba pikseli obrazu. Rękojmia to odpowiedzialność sprzedawcy za niezgodność towaru z umową, a zdjęcie jest częścią opisu.
+
+**Prawo i zaufanie:** zdjęcie, które pokazuje produkt lepiej, niż wygląda naprawdę, może być wprowadzaniem w błąd według przepisów o nieuczciwych praktykach rynkowych. W praktyce najczęściej kończy się zwrotami i złymi opiniami.
+
+**Zasada do zapamiętania:** AI może zmieniać tło, światło i otoczenie. Sam produkt musi zostać taki, jaki jest.
+
+**Źródła:** wytyczne zdjęć Google Merchant Center i Allegro, stan na 2026.
+
+</Notes>
+
+---
+
+<Head kicker="Formaty">Jedna kreacja, wiele formatów</Head>
+
+| Format | Proporcje | Gdzie |
+| --- | --- | --- |
+| Kwadrat | 1:1 | Post w feedzie, karuzela, Google Display |
+| Pionowy post | 4:5 | Feed Instagrama i Facebooka, najwięcej miejsca na ekranie |
+| Pełny ekran | 9:16 | Stories, Reels, TikTok, Shorts |
+| Poziomy | 16:9 i 1,91:1 | YouTube, banery, link w poście, Google |
+
+<Caption>Ważne elementy trzymaj w środku kadru: przy zmianie formatu brzegi są obcinane albo dorysowywane.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Jedna kampania to zwykle cztery formaty obrazu. AI bardzo przyspiesza adaptację, bo potrafi dorysować brakujące tło przy zmianie proporcji.
+
+**Co widać, wiersz po wierszu:** Kwadrat 1:1: posty w feedzie, karuzele, część reklam displayowych. Pionowy 4:5: feed Instagrama i Facebooka, zajmuje najwięcej miejsca na ekranie telefonu. Pełny ekran 9:16: Stories, Reels, TikTok i Shorts. Poziomy 16:9 i 1,91:1: YouTube, banery, podgląd linku w poście i reklamy Google. Pod tabelą zasada: najważniejsze elementy w środku kadru.
+
+**Pojęcia:** Feed to główny strumień postów. Karuzela to post albo reklama z kilkoma przesuwanymi obrazami. Strefa bezpieczna, po angielsku safe zone, to część kadru, której nie zasłaniają przyciski i podpisy aplikacji. W formacie 9:16 górne i dolne kilkanaście procent zasłania interfejs, więc tam nie umieszcza się tekstu ani logo.
+
+**Jak robić adaptację z AI:** poprosić model o rozszerzenie kadru do nowych proporcji, np. „rozszerz ten obraz do formatu 9:16, dorysuj tło u góry i na dole, nie zmieniaj produktu”. To outpainting, który w ComfyUI wymagał osobnego węzła.
+
+**Pułapka:** tekst i logo na grafice. Przy zmianie formatu model często je przesuwa albo zniekształca. Bezpieczniej dodać tekst na końcu, w programie graficznym, np. Canvie.
+
+</Notes>
+
+---
+
+<Head kicker="Tekst">Tekst na grafice</Head>
+
+<TwoCol>
+<Col label="Co już działa">
+
+- Krótkie hasła i nazwy, także po polsku
+- Napis na szyldzie, kubku, plakacie
+- Styl liter dopasowany do sceny
+
+</Col>
+<Col label="Na co uważać" panel>
+
+- Długie zdania: literówki i dziwne znaki
+- Polskie litery: zawsze sprawdzić
+- Ceny, daty, regulamin: dodawać ręcznie
+- Logo marki: wstawiać z pliku, nie generować
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Jeszcze dwa lata temu AI nie umiało pisać na obrazach. Dziś krótkie napisy wychodzą dobrze, ale w reklamie każdy błąd w tekście jest widoczny.
+
+**Co widać:** Po lewej, co działa: krótkie hasła i nazwy, także po polsku, napisy na przedmiotach w scenie, np. na szyldzie albo kubku, i styl liter dopasowany do sceny. Po prawej, na co uważać: dłuższe zdania często mają literówki, polskie litery trzeba zawsze sprawdzić, a ceny, daty i informacje prawne dodaje się ręcznie. Logo marki wstawia się z oryginalnego pliku, bo model generuje jego przybliżenie.
+
+**Pojęcia:** Typografia to dobór i układ pisma. Wektorowe logo to plik logo, który można powiększać bez utraty jakości, np. SVG. Nakładka tekstowa to tekst dodany na obraz w programie graficznym, a nie wygenerowany przez model.
+
+**Zasada do zapamiętania:** model obrazu robi scenę, człowiek dodaje tekst, cenę i logo. To szybsze niż poprawianie literówek w kolejnych generacjach.
+
+</Notes>
+
+---
+
+<Section number="03" title="Narzędzia i zasady" note="Gemini czy ComfyUI, prawa i oznaczanie" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia, krótka część wykładu: kiedy które narzędzie i co wolno.
+
+**Czas:** około 20. minuty wykładu. Ta część około 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Narzędzia">Gemini czy ComfyUI?</Head>
+
+| | Gemini i AI Studio (Nano Banana) | ComfyUI |
+| --- | --- | --- |
+| Jak się pracuje | Rozmowa i polecenia | Węzły i parametry |
+| Próg wejścia | Bardzo niski | Wysoki |
+| Kontrola | Średnia, przez język | Pełna: model, seed, maski, ControlNet |
+| Spójność produktu | Obrazy referencyjne w poleceniu | LoRA, IP-Adapter, maski |
+| Koszt | Darmowe z limitami, płatne w API | Darmowe, ale potrzebna mocna karta graficzna |
+| Gdzie dane | Serwery Google | Na własnym komputerze |
+
+<Notes>
+
+**O czym mówisz:** Dwa zupełnie różne podejścia do obrazu z AI. Studenci znają oba: ComfyUI z zajęć 2 i model Google z zajęć 3.
+
+**Co widać, wiersz po wierszu:** Jak się pracuje: w Gemini rozmową i poleceniami, w ComfyUI węzłami i parametrami. Próg wejścia: w Gemini bardzo niski, w ComfyUI wysoki. Kontrola: w Gemini przez język, w ComfyUI pełna, czyli wybór modelu, ziarna, masek i ControlNet. Spójność produktu: w Gemini obrazy referencyjne w poleceniu, w ComfyUI LoRA, IP-Adapter i maski. Koszt: Gemini darmowe z limitami, w API płatne za obraz, ComfyUI darmowe, ale wymaga mocnej karty graficznej. Dane: w Gemini trafiają na serwery Google, w ComfyUI zostają na komputerze.
+
+**Pojęcia:** Seed, czyli ziarno, to liczba startowa losowania. Ten sam seed i te same ustawienia dają ten sam obraz. LoRA to mały dodatek do modelu, wytrenowany np. na zdjęciach jednego produktu albo osoby. IP-Adapter to sposób przekazania modelowi obrazu jako wzoru stylu albo twarzy. ControlNet steruje kompozycją, np. pozą albo krawędziami.
+
+**Kiedy co:** większość zadań marketera, czyli szybkie kreacje, edycje i adaptacje, wygodniej robi się w Gemini. ComfyUI ma sens, gdy firma potrzebuje powtarzalnej produkcji setek obrazów w jednym stylu, pełnej kontroli albo pracy bez wysyłania danych na zewnątrz, np. przy niepublikowanym produkcie.
+
+</Notes>
+
+---
+
+<Head kicker="Zasady">Co wolno, a co trzeba oznaczyć</Head>
+
+<TwoCol>
+<Col label="AI pomaga">
+
+- Warianty tekstu i hooka do testów
+- Tła, kadrowanie, formaty 9:16, 4:5, 1:1
+- Szkice i makiety przed sesją zdjęciową
+- Narzędzia wbudowane w Meta i TikTok
+
+</Col>
+<Col label="Uwaga" alt>
+
+- Realistyczni ludzie i sceny z AI: oznaczenie „AI info”
+- Bez fałszywych opinii i „klientów” z AI
+- Bez cudzych wizerunków, logo i głosów
+- Produkt na obrazie ma wyglądać jak naprawdę
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** AI weszło do produkcji reklam na dobre. Platformy same oferują narzędzia do generowania wariantów, ale mają też zasady oznaczania i granice, których nie wolno przekraczać.
+
+**Co widać:** Po lewej, w czym AI pomaga. Generuje warianty tekstu i pierwszego zdania do testów, zmienia tła, kadruje do różnych formatów, robi szkice przed sesją zdjęciową. Meta i TikTok mają takie narzędzia wbudowane w panele reklamowe. Po prawej, na co uważać. Realistyczne obrazy ludzi i scen stworzone przez AI trzeba oznaczać: Meta dodaje etykietę „AI info” automatycznie przy swoich narzędziach albo wymaga zaznaczenia przez reklamodawcę, a TikTok ma podobną etykietę treści AIGC. Nie wolno tworzyć fałszywych opinii ani „klientów”, używać cudzego wizerunku, logo czy głosu. Produkt na obrazie musi wyglądać tak, jak naprawdę wygląda.
+
+**Pojęcia:** Generatywna AI to narzędzia tworzące obrazy, tekst i wideo. AIGC (AI-generated content) to treść wygenerowana przez AI. C2PA, czyli Content Credentials, to standard metadanych, który zapisuje w pliku informację, że powstał z pomocą AI. Formaty 9:16, 4:5 i 1:1 to proporcje obrazu: pionowy pełny ekran, pionowy post, kwadrat. Deepfake to realistyczna podróbka wizerunku albo głosu prawdziwej osoby.
+
+**Prawo:** unijny Akt o sztucznej inteligencji (AI Act) od 2 sierpnia 2026 wymaga oznaczania treści typu deepfake, a dostawcy narzędzi muszą oznaczać treści z AI w sposób odczytywalny maszynowo. Komisja Europejska wydała w 2026 roku kodeks praktyk i wytyczne do oznaczania treści z AI. Reklama z wygenerowanym produktem, który wygląda lepiej niż prawdziwy, może być też nieuczciwą praktyką rynkową.
+
+**Uwaga:** zasady platform zmieniają się często. Sprawdź przed zajęciami aktualne zasady Meta i TikToka o treściach z AI.
+
+**Źródła:** zasady reklamowe Meta (AI info, oznaczanie treści generowanych przez AI), zasady TikTok dotyczące AIGC, AI Act (art. 50), omówienia z 2025–2026.
+
+</Notes>
+
+---
+
+<Head kicker="Zasady">Prawa do obrazów z AI</Head>
+
+<Agenda>
+  <AgendaItem title="Prawo autorskie" note="Obraz wygenerowany bez twórczego wkładu człowieka zwykle nie jest utworem" />
+  <AgendaItem title="Wkład człowieka" note="Własne zdjęcie, wybór, kompozycja, obróbka zwiększają ochronę" />
+  <AgendaItem title="Cudze prawa" note="Znaki towarowe, wizerunek osób, styl żyjących twórców: ryzyko" />
+  <AgendaItem title="Regulamin narzędzia" note="Kto może używać komercyjnie i na jakich warunkach" />
+  <AgendaItem title="SynthID" note="Niewidoczny znak wodny Google w każdym obrazie z ich modeli" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć punktów prawnych, które powinien znać marketer, zanim użyje obrazu z AI w kampanii. To nie porada prawna, tylko mapa ryzyk.
+
+**Co widać, punkt po punkcie:** Prawo autorskie: według przeważającego stanowiska w Polsce i Unii utwór musi być wynikiem twórczej pracy człowieka, więc obraz wygenerowany wyłącznie przez AI zwykle nie jest chroniony. Wkład człowieka: własne zdjęcie produktu, wybór i kompozycja, dalsza obróbka zwiększają szansę na ochronę. Cudze prawa: używanie cudzych znaków towarowych, wizerunku prawdziwych osób albo naśladowanie stylu żyjących twórców to ryzyko naruszenia. Regulamin narzędzia: każde narzędzie określa, czy i jak można używać wyników komercyjnie. SynthID: Google dodaje niewidoczny znak wodny do obrazów ze swoich modeli, co pozwala je rozpoznać.
+
+**Pojęcia:** Utwór to w prawie autorskim przejaw działalności twórczej człowieka o indywidualnym charakterze. Wizerunek to rozpoznawalna podobizna osoby, a jego rozpowszechnianie wymaga zgody. Znak towarowy to chronione oznaczenie firmy, np. logo. Licencja to zgoda na korzystanie z czegoś na określonych warunkach.
+
+**Konsekwencja dla marketera:** jeśli obraz wygenerowany przez AI nie jest chroniony, konkurencja może go legalnie wykorzystać. Kluczowe materiały marki warto opierać na własnych zdjęciach i pracy grafika.
+
+**Uwaga:** to zajęcia z marketingu, a nie z prawa. Przy kampanii dla klienta wątpliwości wyjaśnia prawnik.
+
+**Źródła:** ustawa o prawie autorskim i prawach pokrewnych (art. 1), stanowiska urzędów patentowych i orzecznictwo dotyczące twórczości AI, Google DeepMind (SynthID).
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 10 min">Jeden produkt, cztery sceny, trzy formaty</Head>
+
+1. **Zdjęcie z telefonu** wgrane do Gemini: „usuń tło, packshot na białym tle”.
+2. **Referencja** i pierwsza scena lifestyle, z pełnym poleceniem z sześciu części.
+3. **Seria**: ta sama scena zimą, w biurze, w prezencie. Sprawdzamy etykietę.
+4. **Formaty**: rozszerzenie kadru do 9:16 i 1:1 bez zmiany produktu.
+
+<Notes>
+
+**O czym mówisz:** Pokaz na rzutniku. Przechodzisz drogę, którą studenci zrobią w obu zadaniach, i pokazujesz, gdzie model się myli.
+
+**Co pokazujesz, krok po kroku:** Pierwszy: zrób telefonem zdjęcie dowolnego przedmiotu z sali, np. kubka, i wgraj je do aplikacji Gemini albo AI Studio z modelem obrazu. Poproś o packshot na białym tle. Drugi: w tym samym wątku poproś o scenę lifestyle według sześciu elementów polecenia. Trzeci: trzy kolejne sceny, za każdym razem z dopiskiem „ten sam kubek z pierwszego zdjęcia”. Pokaż na powiększeniu, czy napis albo kształt się zmienił. Czwarty: rozszerz jedną scenę do 9:16 i 1:1.
+
+**Na co zwrócić uwagę studentów:** gdzie model zmienił detale produktu i jak to naprawić, np. ponownie załączając oryginalne zdjęcie.
+
+**Rada:** przygotuj zdjęcie produktu wcześniej, a na żywo pokaż tylko edycje. Generowanie obrazu trwa kilkanaście sekund, w tym czasie omawiaj polecenie.
+
+**Plan B przy wyczerpanym limicie:** gotowe obrazy z wcześniejszej sesji w osobnej karcie.
+
+**Czas:** około 10 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Seria 4 spójnych kreacji" time="60 min" result="4 kreacje jednego produktu w różnych scenach, z tą samą postacią albo produktem, plus lista użytych poleceń.">
+
+1. Wybierzcie produkt marki z zajęć 3 albo wymyślcie nowy. Wygenerujcie albo wgrajcie **zdjęcie referencyjne** produktu.
+2. Zaplanujcie 4 sceny jednej kampanii, np. poranek, praca, weekend, prezent.
+3. Wygenerujcie sceny w **jednym wątku**, z referencją i poleceniem z sześciu części.
+4. Sprawdźcie spójność: kształt, kolor, logo, napisy. Poprawcie edycją to, co się zmieniło.
+5. **Dla szybszych:** dodajcie postać i utrzymajcie tę samą twarz we wszystkich 4 scenach.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Pierwsze zadanie: seria kreacji, w której produkt wygląda tak samo w każdej scenie. To najczęstsze zlecenie w pracy z obrazem z AI.
+
+**Co robią studenci:** Wybierają produkt, najlepiej marki z zajęć 3. Jeśli nie mają zdjęcia, najpierw generują packshot, który od tej pory jest referencją. Planują cztery sceny jednej kampanii. Generują je w jednym wątku, zawsze z referencją. Porównują wyniki i poprawiają różnice edycją. Zapisują cztery pliki i listę poleceń.
+
+**Przykład dobrego polecenia:** „Butelka wody z załączonego zdjęcia, ta sama etykieta i kształt, stoi na plecaku na szlaku w Tatrach, wczesny poranek, słońce zza gór, zbliżenie z rozmytym tłem, naturalne kolory, styl zdjęcia outdoorowego, format 4:5”.
+
+**Na co zwrócić uwagę przy ocenie:** czy produkt jest rozpoznawalnie ten sam, czy sceny tworzą jedną kampanię, a nie przypadkowy zestaw, czy student zauważył i poprawił zmienione detale.
+
+**Typowe problemy:** wyczerpany limit obrazów, wtedy przejście do drugiej usługi Google z tym samym modelem. Model ignoruje referencję, wtedy pomaga powtórzenie „ten sam produkt co na zdjęciu, bez zmian kształtu i etykiety”.
+
+**Czas:** 60 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Zdjęcie z telefonu do reklamy" time="60 min" result="Packshot na białym tle i jedna kreacja w trzech formatach: 1:1, 4:5 i 9:16, z tekstem dodanym w Canvie.">
+
+1. Zróbcie telefonem zdjęcie prawdziwego przedmiotu: kubka, butelki, słuchawek, kosmetyku.
+2. Zamieńcie je krok po kroku w **packshot**: białe tło, cień, wyprostowanie.
+3. Zróbcie z packshotu **scenę reklamową** dopasowaną do produktu.
+4. Rozszerzcie kreację do formatów **1:1, 4:5 i 9:16**. Dodajcie hasło i logo w Canvie, w strefie bezpiecznej.
+5. **Dla szybszych:** zróbcie tę samą scenę w **ComfyUI** z zajęć 2 i porównajcie wynik i czas pracy.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Drugie zadanie, najbardziej praktyczne: z byle jakiego zdjęcia telefonem do kompletu materiałów do sklepu i reklam.
+
+**Co robią studenci:** Robią zdjęcie przedmiotu w sali. Edytują je małymi krokami do packshotu. Tworzą scenę reklamową. Rozszerzają ją do trzech formatów. Hasło i logo dodają w Canvie, nie generując ich modelem, i pilnują strefy bezpiecznej w formacie 9:16.
+
+**Pojęcia przypomnienie:** strefa bezpieczna to część kadru, której nie zasłania interfejs aplikacji. W 9:16 zostawia się wolne mniej więcej 250 pikseli u góry i na dole przy wysokości 1920.
+
+**Na co zwrócić uwagę przy ocenie:** czy packshot spełnia wymagania sklepów (tło, kadr, brak tekstu), czy produkt wygląda jak prawdziwy przedmiot ze zdjęcia, czy formaty nie obcinają produktu i tekstu.
+
+**Dla szybszych:** porównanie z ComfyUI zwykle pokazuje, że Gemini jest szybsze do pojedynczych edycji, a ComfyUI daje więcej kontroli, ale wymaga czasu i mocnego komputera. To dobry wniosek do omówienia na koniec.
+
+**Czas:** 60 minut. Potem około 15 minut na pokazanie 2–3 serii na rzutniku.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="AI robi scenę. Produkt musi zostać prawdziwy"
+  lead="Referencje, małe kroki edycji i kontrola detali zamieniają ładne obrazki w materiały, których można użyć w kampanii."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie. Obraz z AI w marketingu ma sens wtedy, gdy produkt pozostaje taki, jaki jest naprawdę, a AI zmienia tylko otoczenie, światło i format.
+
+**Jak to podsumować:** trzy zasady z dzisiaj. Zawsze pracuj z obrazem referencyjnym produktu. Edytuj małymi krokami i zapisuj każdy etap. Tekst, cenę i logo dodawaj ręcznie i sprawdzaj detale przed publikacją.
+
+**Zapowiedź:** zajęcia 5 to wideo z AI. Kreacje z dzisiaj mogą być pierwszymi kadrami spotu.
+
+</Notes>

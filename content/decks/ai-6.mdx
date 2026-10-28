@@ -1,0 +1,439 @@
+---
+title: "AI w marketingu · Zaj. 6 · Muzyka i dźwięk"
+footer: "AI w marketingu · zajęcia 6"
+course: AI w marketingu
+folder: AI w marketingu
+order: 6
+description: "Zajęcia 6 (3 h): dźwięk w marketingu i AI. Sonic branding, rola muzyki w reklamie, jak działają modele muzyczne, Google Flow Music (Lyria), polecenie muzyczne (gatunek, tempo, instrumenty, nastrój, struktura), stemy, lektor AI (Gemini TTS, ElevenLabs), klonowanie głosu i jego granice, prawa do muzyki i głosu, miks spotu. Zadania: jingle marki w trzech nastrojach, lektor do spotu, udźwiękowiony spot."
+---
+
+<TitleSlide
+  title="AI w marketingu"
+  badge="Zajęcia 6"
+  subtitle="Muzyka i dźwięk: jingle, lektor i udźwiękowiony spot"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Szóste zajęcia. Na zajęciach 5 powstał spot 15 sekund bez dźwięku. Dziś dostaje muzykę i głos: studenci tworzą jingle marki w Google Flow Music, nagrywają lektora AI i miksują wszystko w CapCut. Do tego wiedza, której marketer potrzebuje, żeby używać muzyki i głosu z AI legalnie.
+
+**Pojęcia:** Jingle to krótki, charakterystyczny motyw muzyczny marki. Lektor to głos, który czyta tekst w reklamie. Sonic branding, czyli dźwiękowa identyfikacja marki, to wszystkie dźwięki, po których rozpoznaje się markę: jingle, logo dźwiękowe, głos.
+
+**Czas:** 3 godziny. Wykład około 30 minut, pokaz około 10 minut, zadania: jingle 50 minut, lektor 30 minut, miks spotu 40 minut, i na koniec około 15 minut na odsłuch.
+
+**Narzędzia:** Google Flow Music (flowmusic.app) z modelem Lyria do muzyki. Lektor: model mowy w Google AI Studio (darmowy, znany z zajęć 3) albo ElevenLabs w darmowym planie. Montaż: CapCut z projektem z zajęć 5.
+
+**Przygotowanie:** Flow Music wymaga konta Google osoby pełnoletniej i w darmowym planie ma dzienne kredyty. Studenci potrzebują słuchawek, inaczej w sali będzie hałas. Jeśli ktoś nie ma spotu z zajęć 5, może pracować na dowolnym krótkim wideo albo na pokazie slajdów z kreacji z zajęć 4.
+
+**Stan wiedzy:** październik 2026. Google przejął i przemianował narzędzie, z którego powstało Flow Music, w kwietniu 2026, a model Lyria 3.5 trafił do niego w lipcu 2026. Cenniki i limity zmieniają się często.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Dzisiaj</Head>
+
+<Agenda>
+  <AgendaItem title="Wykład" note="Dźwięk w marketingu, modele muzyczne, polecenie muzyczne, lektor AI, prawa" />
+  <AgendaItem title="Pokaz" note="Jingle marki od polecenia do trzech wersji" />
+  <AgendaItem title="Zadanie 1 · 50 min" note="Jingle marki w trzech nastrojach w Flow Music" />
+  <AgendaItem title="Zadanie 2 · 30 min" note="Lektor AI do spotu z zajęć 5" />
+  <AgendaItem title="Zadanie 3 · 40 min" note="Udźwiękowiony spot: muzyka, głos, miks" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Plan trzech godzin. Trzy zadania prowadzą do jednego efektu: spotu z zajęć 5 z muzyką i głosem.
+
+**Co znaczą punkty:** Wykład: po co marce dźwięk, jak powstaje muzyka z AI i jak ją opisać, jak działa lektor AI i co wolno. Pokaz: jingle od polecenia do wersji. Zadania: jingle, lektor, miks.
+
+**Ocena pracy na zajęciach:** trzy wersje jingla w plikach, nagranie lektora i gotowy spot z dźwiękiem.
+
+</Notes>
+
+---
+
+<Section number="01" title="Dźwięk w marketingu" note="Marka, którą rozpoznaje się z zamkniętymi oczami" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część wykładu: dlaczego dźwięk jest częścią marki i co AI zmienia w jego tworzeniu.
+
+**Czas:** wykład trwa około 30 minut. Ta część około 8 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Sonic branding">Dźwiękowa identyfikacja marki</Head>
+
+<Tools>
+  <Tool name="Logo dźwiękowe" by="1–3 sekundy" tag="sonic logo">
+    Krótki motyw na koniec reklamy i przy uruchomieniu aplikacji.
+  </Tool>
+  <Tool name="Jingle" by="Kilka do kilkunastu sekund" tag="melodia marki">
+    Motyw, który da się zanucić. Często w wielu wersjach.
+  </Tool>
+  <Tool name="Głos marki" by="Lektor, asystent" tag="barwa i ton">
+    Ten sam głos w reklamach, wideo i obsłudze klienta.
+  </Tool>
+  <Tool name="Muzyka w tle" by="Spoty, social, sklep" tag="nastrój">
+    Dobrana do grupy docelowej i pory, spójna stylem.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Marka to nie tylko logo i kolory. Coraz więcej kontaktów z marką odbywa się dźwiękiem: wideo, podcasty, asystenci głosowi, sklepy. Cztery elementy dźwiękowej identyfikacji.
+
+**Co widać, karta po karcie:** Logo dźwiękowe: jedna do trzech sekund, np. na końcu reklamy albo przy uruchomieniu aplikacji. Jingle: kilkusekundowy motyw, który da się zanucić, często w wielu wersjach. Głos marki: ten sam lektor albo głos asystenta w reklamach, filmach i obsłudze klienta. Muzyka w tle: dobrana do grupy docelowej, spójna stylem we wszystkich materiałach.
+
+**Pojęcia:** Sonic branding, inaczej audio branding, to projektowanie dźwiękowej tożsamości marki. Logo dźwiękowe, po angielsku sonic logo albo mnemonic. Jingle to krótki utwór reklamowy z melodią, czasem ze słowami.
+
+**Przykłady do opowiedzenia:** rozpoznawalne logo dźwiękowe mają m.in. Netflix, Intel, McDonald's i Mastercard. Studenci zwykle rozpoznają je po dwóch sekundach, bez obrazu.
+
+**Dlaczego to ważne w social media:** wiele osób ogląda bez dźwięku, ale ci, którzy dźwięk włączą, zapamiętują markę mocniej. A dźwięk działa też tam, gdzie nie ma obrazu: w podcastach, radiu, na Spotify.
+
+</Notes>
+
+---
+
+<Head kicker="Muzyka z AI">Jak powstaje muzyka z AI</Head>
+
+<NodeFlow nodes="Polecenie:gatunek, nastrój, tempo, instrumenty|Model muzyczny:np. Lyria w Google Flow Music|Utwór:muzyka, czasem wokal i tekst|Edycja:przedłużenie, zmiana fragmentu, remiks|Eksport:MP3 lub WAV, także osobne ścieżki" />
+
+<Explain>
+  <Term word="Model muzyczny">Model AI wytrenowany na nagraniach, który z opisu tworzy utwór: melodię, aranżację, a coraz częściej także wokal z tekstem.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Muzyka z AI powstaje podobnie jak obraz i wideo: z opisu słownego, a potem poprawia się ją kolejnymi poleceniami.
+
+**Co widać, krok po kroku:** Polecenie: gatunek, nastrój, tempo i instrumenty. Model muzyczny, np. Lyria w Google Flow Music, generuje utwór. Utwór może zawierać sam podkład albo także wokal z tekstem. Edycja: przedłużenie utworu, zmiana fragmentu, remiks w innym stylu. Eksport: plik MP3 albo WAV, a w niektórych planach także osobne ścieżki instrumentów.
+
+**Pojęcia:** Lyria to rodzina modeli muzycznych Google. Google Flow Music to narzędzie Google do tworzenia muzyki, powstałe z przejętej aplikacji, przemianowane w kwietniu 2026, z modelem Lyria 3.5 od lipca 2026. Lyria jest dostępna także w aplikacji Gemini i w AI Studio. Inne znane narzędzia to Suno i Udio. Stem to osobna ścieżka jednego elementu utworu, np. sam bas, same bębny, sam wokal. WAV to plik bez kompresji, MP3 to plik skompresowany, mniejszy.
+
+**Według opisów z 2026 roku:** Flow Music tworzy utwory do kilku minut, pozwala kontrolować tempo i długość, a w płatnych planach pobierać stemy. Darmowy plan daje dzienne kredyty.
+
+**Uwaga:** cenniki i limity sprawdź na flowmusic.app przed zajęciami. Źródła o cenach w 2026 roku różnią się między sobą.
+
+**Źródła:** opisy Google Flow Music i Lyria 3.5 z 2026 roku (m.in. pexo.ai, aiproplaybook.com), komunikaty Google o Lyria.
+
+</Notes>
+
+---
+
+<Head kicker="Polecenie">Jak opisać muzykę</Head>
+
+<Anatomy
+  lang="Polecenie muzyczne"
+  parts="Akustyczny indie pop:gatunek|radosny, lekki, poranny:nastrój|ok. 110 BPM:tempo|ukulele, klaskanie, gwizdanie:instrumenty|bez wokalu, 15 s, wyraźny koniec:struktura"
+/>
+
+<Caption>Nie podawaj nazwisk artystów do naśladowania. Opisz cechy muzyki, a nie to, kto ją gra.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Polecenie muzyczne to opis dla kompozytora. Pięć elementów, które warto podać zawsze.
+
+**Co widać:** Polecenie rozłożone na pięć części. Gatunek: np. akustyczny indie pop. Nastrój: radosny, lekki, poranny. Tempo: około 110 uderzeń na minutę. Instrumenty: ukulele, klaskanie, gwizdanie. Struktura: bez wokalu, 15 sekund, z wyraźnym zakończeniem, żeby pasowało do spotu. Pod spodem zasada: bez nazwisk artystów.
+
+**Pojęcia:** BPM (beats per minute), czyli uderzenia na minutę, to miara tempa. Około 60–80 BPM to spokojnie, 100–120 to umiarkowanie żywo, powyżej 130 energicznie. Gatunek to rodzaj muzyki, np. pop, hip-hop, elektronika, jazz. Aranżacja to dobór instrumentów i ich rola. Struktura utworu to kolejność części: wstęp, zwrotka, refren, zakończenie.
+
+**Dlaczego bez nazwisk:** narzędzia zwykle blokują polecenia z nazwiskami znanych artystów, a naśladowanie konkretnego wykonawcy to ryzyko prawne. Lepiej opisać cechy: tempo, instrumenty, nastrój.
+
+**Dopasowanie do marki:** nastrój muzyki powinien wynikać z głosu marki z zajęć 3. Marka ekologiczna i spokojna potrzebuje innego tempa niż napój energetyczny.
+
+**Pułapka:** polecenie bez długości i zakończenia daje utwór, który w 15-sekundowym spocie urywa się w połowie frazy.
+
+</Notes>
+
+---
+
+<Section number="02" title="Głos z AI" note="Lektor, klonowanie i granice" />
+
+<Notes>
+
+**O czym mówisz:** Druga część wykładu: syntetyczny głos. Lektor z AI jest dziś tak dobry, że wielu odbiorców nie odróżnia go od człowieka, i to rodzi zarówno możliwości, jak i ryzyka.
+
+**Czas:** około 8. minuty wykładu. Ta część około 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Lektor AI">Tekst na mowę w praktyce</Head>
+
+| Narzędzie | Mocna strona | Darmowo |
+| --- | --- | --- |
+| Gemini w AI Studio (TTS) | Sterowanie tonem poleceniem, kilka głosów, dialogi | Tak, z limitami |
+| ElevenLabs | Bardzo naturalne głosy, wiele języków | Ok. 10 minut mowy miesięcznie, bez licencji komercyjnej |
+| CapCut | Głosy wbudowane w montaż | Część głosów w darmowym planie |
+| Nagranie człowieka | Pełna naturalność i emocje | Koszt lektora i studia |
+
+<Notes>
+
+**O czym mówisz:** Cztery drogi do głosu w spocie. Na zajęciach używamy modelu mowy Google w AI Studio, bo jest darmowy i studenci znają AI Studio z zajęć 3.
+
+**Co widać, wiersz po wierszu:** Gemini w AI Studio, czyli model zamiany tekstu na mowę: ton i tempo ustawia się poleceniem, np. „ciepło i z uśmiechem”, jest kilka głosów i można tworzyć dialogi dwóch osób. Darmowy z limitami. ElevenLabs: bardzo naturalne głosy w wielu językach, w darmowym planie około 10 minut mowy miesięcznie, ale bez prawa do użytku komercyjnego. CapCut: głosy wbudowane w program do montażu, część dostępna za darmo. Nagranie prawdziwego lektora: pełna naturalność i emocje, ale koszt.
+
+**Pojęcia:** TTS (Text-to-Speech) to zamiana tekstu na mowę. Licencja komercyjna to prawo do użycia w materiałach, które zarabiają, np. w reklamie. Prozodia to melodia i rytm mowy: akcenty, pauzy, intonacja.
+
+**Ważne o licencji:** darmowe plany wielu narzędzi głosowych zabraniają użytku komercyjnego. Na zajęciach to nie problem, ale w kampanii dla klienta trzeba mieć płatny plan albo narzędzie, którego regulamin pozwala na reklamę. W ElevenLabs licencja komercyjna zaczyna się od najtańszego płatnego planu.
+
+**Wymowa po polsku:** modele czasem źle akcentują nazwy własne, liczby i skróty. Pomaga zapis fonetyczny w tekście, np. „Szprycha” zamiast skrótu, i liczby słownie.
+
+**Źródła:** dokumentacja Gemini API (generowanie mowy), cennik ElevenLabs (2026).
+
+</Notes>
+
+---
+
+<Head kicker="Lektor AI">Jak napisać tekst dla lektora</Head>
+
+<Agenda>
+  <AgendaItem title="Krótko" note="15 sekund to około 30–40 słów. Mniej znaczy lepiej" />
+  <AgendaItem title="Do ucha, nie do oka" note="Krótkie zdania, bez nawiasów, skrótów i list" />
+  <AgendaItem title="Liczby słownie" note="„Od osiemdziesięciu dziewięciu złotych”, nie „od 89 zł”" />
+  <AgendaItem title="Ton w poleceniu" note="„Ciepło, spokojnie, z lekkim uśmiechem” przed tekstem" />
+  <AgendaItem title="Pauzy" note="Kropki i myślniki tam, gdzie lektor ma odetchnąć" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Tekst dla lektora pisze się inaczej niż tekst do czytania. Pięć zasad, które poprawiają każde nagranie z AI.
+
+**Co widać, punkt po punkcie:** Krótko: w 15 sekund mieści się około 30–40 słów w spokojnym tempie. Do ucha: krótkie zdania, bez nawiasów, skrótów i wyliczeń, których nie da się przeczytać na głos. Liczby słownie: ceny, daty i numery zapisane słowami, bo model może je źle odczytać. Ton w poleceniu: przed tekstem opis, jak ma brzmieć głos. Pauzy: kropki i myślniki tam, gdzie lektor ma zrobić przerwę.
+
+**Pojęcia:** Tempo mowy to liczba słów na minutę, w reklamie zwykle 130–160. Kwestia to fragment tekstu mówiony jednym ciągiem. Didaskalia to wskazówki, jak mówić, które w poleceniu dla AI podaje się przed tekstem.
+
+**Przykład do pokazania:** wersja do czytania „Przegląd roweru od 89 zł (48 h!)” i wersja dla lektora „Przegląd roweru już od osiemdziesięciu dziewięciu złotych. Gotowy w dwa dni.”
+
+**Związek z zajęciami 5:** tekst lektora musi pasować do ujęć ze storyboardu. Najpierw dopasowuje się tekst do obrazu, potem nagrywa.
+
+</Notes>
+
+---
+
+<Head kicker="Głos">Klonowanie głosu: możliwości i granice</Head>
+
+<TwoCol>
+<Col label="Do czego się używa">
+
+- Ten sam głos marki w wielu językach
+- Poprawki w nagraniu bez ponownej sesji
+- Spersonalizowane wiadomości wideo
+- Głos własnego lektora za jego zgodą i za opłatą
+
+</Col>
+<Col label="Granice" alt>
+
+- Tylko za wyraźną, pisemną zgodą osoby
+- Nigdy głos celebryty ani polityka
+- Głos to dana osobowa i część wizerunku
+- Oszustwa głosowe: „wnuczek”, fałszywy prezes
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Klonowanie głosu to stworzenie modelu, który mówi głosem konkretnej osoby, z kilkudziesięciu sekund jej nagrania. To potężne narzędzie i jedno z najbardziej ryzykownych.
+
+**Co widać:** Po lewej zastosowania w marketingu: ten sam głos marki w wielu wersjach językowych, poprawki w nagraniu bez nowej sesji, spersonalizowane wiadomości wideo, a także głos własnego lektora, który się na to zgodził i dostaje wynagrodzenie. Po prawej granice: tylko za wyraźną, najlepiej pisemną zgodą osoby, nigdy głos znanych osób, a w prawie głos jest daną osobową i częścią wizerunku. Do tego klonowanie głosu jest dziś narzędziem oszustów, np. w metodzie „na wnuczka” albo „na prezesa”.
+
+**Pojęcia:** Klonowanie głosu, po angielsku voice cloning. Dane biometryczne to dane o cechach fizycznych pozwalające zidentyfikować osobę. Według RODO są szczególną kategorią danych, a próbka głosu może do nich należeć. Oszustwo „na prezesa”, po angielsku CEO fraud, to podszywanie się pod przełożonego, coraz częściej głosem z AI.
+
+**Na zajęciach:** nie klonujemy niczyjego głosu, także własnego. Używamy gotowych głosów syntetycznych z narzędzi.
+
+**Prawo:** wykorzystanie głosu innej osoby bez zgody narusza jej dobra osobiste, a w reklamie także przepisy o nieuczciwej konkurencji. AI Act wymaga oznaczania treści, które podszywają się pod prawdziwe osoby.
+
+</Notes>
+
+---
+
+<Section number="03" title="Prawa i miks" note="Czy wolno użyć tego w reklamie i jak to złożyć" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część wykładu: prawa do muzyki i głosu z AI oraz krótko o miksie.
+
+**Czas:** około 18. minuty wykładu. Ta część około 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Prawa">Muzyka z AI w reklamie: o czym pamiętać</Head>
+
+<Agenda>
+  <AgendaItem title="Regulamin narzędzia" note="Czy darmowy plan pozwala na użytek komercyjny i kto ma prawa do utworu" />
+  <AgendaItem title="Ochrona utworu" note="Utwór w całości z AI zwykle nie jest chroniony prawem autorskim" />
+  <AgendaItem title="Podobieństwo" note="Utwór łudząco podobny do istniejącego to ryzyko naruszenia" />
+  <AgendaItem title="Platformy" note="YouTube i Meta mogą zablokować muzykę z systemem rozpoznawania treści" />
+  <AgendaItem title="Oznaczanie" note="SynthID w muzyce Google. Etykiety AI na platformach" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Muzyka w reklamie to jedna z najczęstszych przyczyn sporów prawnych i blokad filmów. Muzyka z AI nie zwalnia z myślenia o prawach.
+
+**Co widać, punkt po punkcie:** Regulamin narzędzia: trzeba sprawdzić, czy plan pozwala na użytek komercyjny i kto ma prawa do wygenerowanego utworu. Ochrona utworu: muzyka w całości z AI zwykle nie jest utworem w rozumieniu prawa autorskiego, więc konkurencja może ją też wykorzystać. Podobieństwo: jeśli wygenerowany utwór jest łudząco podobny do istniejącej piosenki, właściciel praw może zgłosić naruszenie. Platformy: YouTube i Meta mają systemy rozpoznawania muzyki, które mogą zablokować film albo przekazać przychody komuś innemu. Oznaczanie: muzyka z modeli Google ma znak wodny SynthID, a platformy mają etykiety treści z AI.
+
+**Pojęcia:** Licencja to zgoda na korzystanie z utworu na określonych warunkach. Content ID to system YouTube, który rozpoznaje utwory chronione prawem autorskim. Muzyka stockowa to utwory z bibliotek z gotową licencją do reklam. ZAiKS to polska organizacja zbiorowego zarządzania prawami autorów muzyki.
+
+**Praktyczna rada:** do kampanii klienta zapisz, z jakiego narzędzia i planu pochodzi utwór, datę i polecenie, a także zrzut regulaminu. Przy sporze to jedyny dowód.
+
+**Uwaga:** to zajęcia z marketingu, a nie z prawa. Regulaminy narzędzi muzycznych zmieniają się często.
+
+**Źródła:** regulamin i cennik Google Flow Music, zasady YouTube Content ID, ustawa o prawie autorskim.
+
+</Notes>
+
+---
+
+<Head kicker="Miks">Jak złożyć dźwięk spotu</Head>
+
+<NodeFlow nodes="Lektor:najważniejszy, zawsze słyszalny|Muzyka:cicho pod głosem, głośniej bez głosu|Efekty:delikatnie, podkreślają akcję|Logo dźwiękowe:na końcu, z logo w obrazie|Głośność:sprawdzona na telefonie i w słuchawkach" />
+
+<Notes>
+
+**O czym mówisz:** Miks to ustawienie poziomów wszystkich dźwięków w spocie. Pięć zasad, które wystarczą do dobrego efektu w CapCut.
+
+**Co widać, krok po kroku:** Lektor jest najważniejszy i zawsze musi być słyszalny. Muzyka gra cicho pod głosem i głośniej tam, gdzie nikt nie mówi. Efekty dźwiękowe są delikatne i podkreślają akcję na ekranie. Logo dźwiękowe jest na końcu, razem z logo w obrazie. Głośność trzeba sprawdzić na telefonie i w słuchawkach, bo tam ludzie oglądają reklamy.
+
+**Pojęcia:** Miks to połączenie i wyważenie wszystkich ścieżek dźwięku. Ducking, czyli ściszanie, to automatyczne przyciszanie muzyki, gdy mówi lektor. CapCut ma tę funkcję. Wyciszenie na końcu, po angielsku fade out, to stopniowe ściszanie utworu. Normalizacja to wyrównanie głośności do standardu platformy.
+
+**Typowy błąd studentów:** muzyka zagłusza lektora. Prosta zasada: muzyka pod głosem około połowę ciszej niż sama.
+
+**Związek z zajęciami 5:** spot w pionie, 15 sekund, z napisami. Dźwięk ma wzmacniać to, co już jest, a napisy zostają dla osób oglądających bez dźwięku.
+
+**Czas:** około 30. minuty. Teraz pokaz.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 10 min">Jingle marki od polecenia do trzech wersji</Head>
+
+1. **Flow Music**: polecenie z pięciu części dla marki z zajęć 3.
+2. **Odsłuch** dwóch wersji: co pasuje do marki, a co nie.
+3. **Zmiana nastroju**: ta sama melodia spokojniej i energiczniej.
+4. **Lektor** w AI Studio: jedno zdanie spotu w dwóch tonach.
+5. **CapCut**: muzyka i głos na osi czasu, ściszanie muzyki pod głosem.
+
+<Notes>
+
+**O czym mówisz:** Pokaz na rzutniku: od polecenia muzycznego do pierwszego miksu. Głośniki w sali muszą działać, sprawdź przed zajęciami.
+
+**Co pokazujesz, krok po kroku:** Pierwszy: flowmusic.app, polecenie z pięciu części dla przykładowej marki, np. Szprycha: akustyczny indie pop, radosny, około 110 BPM, ukulele i klaskanie, bez wokalu, 15 sekund z wyraźnym końcem. Drugi: odsłuchaj dwie wersje i zapytaj salę, która lepiej pasuje do marki i dlaczego. Trzeci: poproś o tę samą melodię w wersji spokojniejszej i bardziej energicznej. Czwarty: w AI Studio otwórz model mowy, wpisz jedno zdanie spotu i nagraj je w dwóch tonach, np. „spokojnie i ciepło” i „energicznie, z uśmiechem”. Piąty: w CapCut połóż muzykę i głos na osi czasu i włącz ściszanie muzyki pod głosem.
+
+**Rada:** przygotuj wcześniej gotowy jingle na wypadek długiego generowania. Generowanie utworu trwa zwykle od kilkunastu sekund do minuty.
+
+**Plan B, jeśli Flow Music nie działa:** model Lyria w aplikacji Gemini albo w AI Studio.
+
+**Czas:** około 10 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Jingle marki w trzech nastrojach" time="50 min" result="3 wersje jingla marki (spokojna, energiczna, świąteczna albo sezonowa) i polecenia, z których powstały.">
+
+1. Opiszcie dźwięk marki: 3 przymiotniki z głosu marki z zajęć 3, grupa docelowa, kontekst.
+2. Napiszcie polecenie z pięciu części i wygenerujcie jingle w **Google Flow Music**.
+3. Wybierzcie najlepszy i zróbcie **dwie kolejne wersje**: inną energię i wersję sezonową.
+4. Każdą wersję przytnijcie do 10–15 sekund z wyraźnym końcem.
+5. **Dla szybszych:** zróbcie 2-sekundowe logo dźwiękowe z motywu jingla.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Pierwsze zadanie: dźwiękowa identyfikacja marki. Studenci tworzą jingle w trzech wersjach, tak jak robi się to dla prawdziwych marek.
+
+**Co robią studenci:** Opisują dźwięk marki trzema przymiotnikami i kontekstem. Piszą polecenie muzyczne i generują utwór w Flow Music. Wybierają najlepszy i robią dwie wersje: inna energia, np. spokojna i dynamiczna, oraz wersja sezonowa, np. świąteczna. Przycinają każdą do 10–15 sekund.
+
+**Przykład:** marka herbaty ziołowej, przymiotniki: spokojna, naturalna, ciepła. Polecenie: „akustyczna muzyka folkowa, spokojna i ciepła, około 80 BPM, gitara akustyczna, flet, delikatne dzwonki, bez wokalu, 15 sekund z łagodnym zakończeniem”. Wersja świąteczna: „ta sama melodia, z dzwoneczkami i smyczkami, zimowy nastrój”.
+
+**Na co zwrócić uwagę przy ocenie:** czy trzy wersje są rozpoznawalnie tą samą melodią, czy nastrój pasuje do marki, czy utwory mają wyraźny koniec.
+
+**Typowe problemy:** skończone kredyty, wtedy model Lyria w aplikacji Gemini albo w AI Studio. Utwór za długi, wtedy przycięcie w CapCut z wyciszeniem na końcu.
+
+**Czas:** 50 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Lektor AI do spotu" time="30 min" result="Nagranie lektora do spotu z zajęć 5 w dwóch tonach, z tekstem przygotowanym do czytania.">
+
+1. Napiszcie tekst lektora do spotu z zajęć 5: 30–40 słów, liczby słownie, pauzy.
+2. W **AI Studio** otwórzcie model mowy, wybierzcie głos i opiszcie ton.
+3. Nagrajcie dwie wersje w różnych tonach i wybierzcie lepszą do spotu.
+4. Sprawdźcie wymowę nazwy marki i liczb. Poprawcie zapis, jeśli trzeba.
+5. **Dla szybszych:** zróbcie wersję po angielsku albo dialog dwóch głosów.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Drugie zadanie: głos do spotu. Krótkie, bo większość czasu zajmuje dopracowanie tekstu.
+
+**Co robią studenci:** Piszą tekst według zasad z wykładu i dopasowują go do ujęć ze storyboardu z zajęć 5. W AI Studio wybierają model generowania mowy, głos i opis tonu. Nagrywają dwie wersje i wybierają lepszą. Sprawdzają wymowę i poprawiają zapis.
+
+**Gdzie w AI Studio:** w sekcji generowania mediów albo w czacie z modelem mowy, zależnie od aktualnego układu. Sprawdź przed zajęciami. Alternatywa: ElevenLabs w darmowym planie, z zastrzeżeniem, że darmowe nagrania nie mogą być użyte komercyjnie.
+
+**Na co zwrócić uwagę przy ocenie:** czy tekst mieści się w 15 sekundach, czy jest napisany do ucha, czy wymowa nazwy i liczb jest poprawna, czy ton pasuje do marki.
+
+**Czas:** 30 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Udźwiękowiony spot" time="40 min" result="Spot z zajęć 5 z jinglem, lektorem i logo dźwiękowym, wyeksportowany do MP4.">
+
+1. Otwórzcie projekt spotu z zajęć 5 w **CapCut**.
+2. Dodajcie jingle i lektora, dopasujcie je do ujęć.
+3. Ustawcie **ściszanie muzyki pod głosem** i wyciszenie na końcu.
+4. Sprawdźcie spot w słuchawkach i na telefonie. Wyeksportujcie MP4.
+5. **Dla szybszych:** zróbcie wersję 6 sekund (bumper) tylko z hookiem, logo i logo dźwiękowym.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Trzecie zadanie: wszystko razem. Spot z zajęć 5 dostaje muzykę i głos.
+
+**Co robią studenci:** Otwierają zapisany projekt w CapCut. Kładą jingle i lektora na osi czasu, dopasowują momenty do ujęć. Włączają automatyczne ściszanie muzyki pod głosem i wyciszenie na końcu. Odsłuchują w słuchawkach i na telefonie, eksportują plik.
+
+**Pojęcia przypomnienie:** bumper to sześciosekundowa reklama bez możliwości pominięcia, znana z YouTube.
+
+**Na co zwrócić uwagę przy ocenie:** czy głos jest zawsze słyszalny, czy muzyka kończy się razem ze spotem, czy logo dźwiękowe zgrywa się z logo w obrazie, czy spot nadal działa bez dźwięku dzięki napisom.
+
+**Jeśli ktoś nie ma spotu z zajęć 5:** zrobić 15-sekundowy pokaz slajdów z kreacji z zajęć 4 z efektem ruchu i do niego dodać dźwięk.
+
+**Czas:** 40 minut. Potem około 15 minut na odsłuch 2–3 spotów na rzutniku.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Dźwięk to połowa reklamy, którą wiele marek oddaje przypadkowi"
+  lead="Jingle w kilku wersjach, lektor napisany do ucha i miks, w którym słychać głos, dają marce rozpoznawalność bez patrzenia."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie. Wiele marek dba o każdy piksel obrazu, a muzykę bierze przypadkową z biblioteki. AI pozwala tanio zrobić dźwięk, który jest naprawdę ich.
+
+**Jak to podsumować:** trzy rzeczy z dzisiaj. Muzykę opisuje się cechami, a nie nazwiskami artystów. Tekst lektora pisze się do ucha. Przed publikacją sprawdza się licencję narzędzia i miks na telefonie.
+
+**Zapowiedź:** zajęcia 7 to automatyzacje i agenci: AI, które samo odpowiada na zgłoszenia i robi raporty.
+
+</Notes>

@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie:
 ## [0.25.0] - 2026-10-28
 
 ### Added
+- „AI w marketingu” zajęcia 4–8 (`/s/ai-4` … `/s/ai-8`), każde z około 30 minutami wykładu, pokazem narzędzia i zadaniami na około 120 minut:
+  - Zaj. 4 · Obraz w marketingu: generowanie a edycja, polecenie obrazowe, spójność produktu i postaci, packshot, formaty reklamowe, tekst na grafice, Gemini a ComfyUI, prawa i oznaczanie. Zadania: seria 4 spójnych kreacji, zdjęcie z telefonu do reklamy w trzech formatach.
+  - Zaj. 5 · Wideo z AI: modele wideo, tekst i obraz do wideo, polecenie wideo, ograniczenia, Google Flow i Veo, koszty, montaż, oznaczanie. Zadania: scenariusz i storyboard, ujęcia w Flow, montaż w CapCut.
+  - Zaj. 6 · Muzyka i dźwięk: sonic branding, Google Flow Music (Lyria), polecenie muzyczne, lektor AI, klonowanie głosu, prawa, miks. Zadania: jingle w trzech nastrojach, lektor, udźwiękowiony spot.
+  - Zaj. 7 · Automatyzacje i agenci: model jako usługa, AI w scenariuszach Make, n8n i Zapier, człowiek w pętli, agent, narzędzia i MCP, ryzyka (wstrzykiwanie poleceń). Zadania: obsługa zgłoszeń w Make z Gemini, agent w Antigravity robi raport z danych kampanii (`materialy/ai-w-marketingu/kampania.csv`).
+  - Zaj. 8 · Reklama, wyszukiwanie, prawo: AI w Advantage+, Performance Max i AI Max, AI Overviews i widoczność w czatach, AI Act (poziomy ryzyka, oznaczanie od sierpnia 2026), prawa autorskie, RODO, uprzedzenia, polityka AI w firmie. Zadanie: co AI mówi o marce. Próbny egzamin (8 pytań) i podsumowanie przedmiotu.
+- Pula 64 pytań egzaminacyjnych z kluczem w `rozwiazania/ai-w-marketingu/` (tylko lokalnie).
 - Przedmiot „AI w marketingu”: prezentacja „Zaj. 3 · Google AI Studio” (`/s/ai-3`, 21 slajdów, 3 h). Około 30 minut wykładu: aplikacja Gemini, AI Studio i API, części AI Studio, wybór modelu, parametry (temperatura, poziom myślenia, długość, Top-P), instrukcja systemowa, wynik w JSON, odpowiedzi oparte na wyszukiwarce, multimodalność, generowanie i edycja obrazów, tryb Build, limity, klucz API i dane. Pokaz „jedno polecenie od pierwszej wersji do aplikacji” i trzy zadania po 40 minut: asystent kampanii w JSON, analiza reklamy konkurencji z nową grafiką, mini aplikacja w trybie Build.
 
 ## [0.24.0] - 2026-10-25
