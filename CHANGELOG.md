@@ -12,6 +12,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie:
   - Zaj. 7 · Automatyzacje i agenci: model jako usługa, AI w scenariuszach Make, n8n i Zapier, człowiek w pętli, agent, narzędzia i MCP, ryzyka (wstrzykiwanie poleceń). Zadania: obsługa zgłoszeń w Make z Gemini, agent w Antigravity robi raport z danych kampanii (`materialy/ai-w-marketingu/kampania.csv`).
   - Zaj. 8 · Reklama, wyszukiwanie, prawo: AI w Advantage+, Performance Max i AI Max, AI Overviews i widoczność w czatach, AI Act (poziomy ryzyka, oznaczanie od sierpnia 2026), prawa autorskie, RODO, uprzedzenia, polityka AI w firmie. Zadanie: co AI mówi o marce. Próbny egzamin (8 pytań) i podsumowanie przedmiotu.
 - Pula 64 pytań egzaminacyjnych z kluczem w `rozwiazania/ai-w-marketingu/` (tylko lokalnie).
+
+### Security
+- Wdrożenie pomija pliki CSV bez względu na wielkość liter w rozszerzeniu (wcześniej prywatny `Plany.Csv` trafiał do `/opt/study`, poza kontener i bez dostępu z sieci). Wyjątek: publiczne materiały w `public/materialy/`.
 - Przedmiot „AI w marketingu”: prezentacja „Zaj. 3 · Google AI Studio” (`/s/ai-3`, 21 slajdów, 3 h). Około 30 minut wykładu: aplikacja Gemini, AI Studio i API, części AI Studio, wybór modelu, parametry (temperatura, poziom myślenia, długość, Top-P), instrukcja systemowa, wynik w JSON, odpowiedzi oparte na wyszukiwarce, multimodalność, generowanie i edycja obrazów, tryb Build, limity, klucz API i dane. Pokaz „jedno polecenie od pierwszej wersji do aplikacji” i trzy zadania po 40 minut: asystent kampanii w JSON, analiza reklamy konkurencji z nową grafiką, mini aplikacja w trybie Build.
 
 ## [0.24.0] - 2026-10-25
