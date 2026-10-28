@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.25.0] - 2026-10-28
+
+### Added
+- Przedmiot „AI w marketingu”: prezentacja „Zaj. 3 · Google AI Studio” (`/s/ai-3`, 21 slajdów, 3 h). Około 30 minut wykładu: aplikacja Gemini, AI Studio i API, części AI Studio, wybór modelu, parametry (temperatura, poziom myślenia, długość, Top-P), instrukcja systemowa, wynik w JSON, odpowiedzi oparte na wyszukiwarce, multimodalność, generowanie i edycja obrazów, tryb Build, limity, klucz API i dane. Pokaz „jedno polecenie od pierwszej wersji do aplikacji” i trzy zadania po 40 minut: asystent kampanii w JSON, analiza reklamy konkurencji z nową grafiką, mini aplikacja w trybie Build.
+
 ## [0.24.0] - 2026-10-25
 
 ### Changed

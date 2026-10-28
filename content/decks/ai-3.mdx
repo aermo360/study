@@ -1,0 +1,616 @@
+---
+title: "AI w marketingu · Zaj. 3 · Google AI Studio"
+footer: "AI w marketingu · zajęcia 3"
+course: AI w marketingu
+folder: AI w marketingu
+order: 3
+description: "Zajęcia 3 (3 h): Google AI Studio jako warsztat na modelach Google. Aplikacja Gemini a AI Studio a API, modele i do czego służą, parametry (temperatura, poziom myślenia, długość), instrukcja systemowa, wyniki w JSON, odpowiedzi oparte na wyszukiwarce, multimodalność, generowanie obrazów, tryb Build, klucz API, limity i dane. Trzy zadania: asystent kampanii w JSON, analiza i nowa grafika z reklamy konkurencji, mini aplikacja dla marketera w trybie Build."
+---
+
+<TitleSlide
+  title="AI w marketingu"
+  badge="Zajęcia 3"
+  subtitle="Google AI Studio: warsztat na modelach Google"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Trzecie zajęcia. Na pierwszych studenci poznali podstawy modeli językowych, Stitch i Antigravity, na drugich ComfyUI. Dziś Google AI Studio: miejsce, w którym ma się dostęp do wszystkich modeli Google naraz, z ustawieniami, których nie ma w zwykłej aplikacji Gemini, i z trybem Build, w którym z polecenia powstaje działająca aplikacja.
+
+**Pojęcia:** Google AI Studio (aistudio.google.com) to darmowe środowisko Google do testowania modeli Gemini, budowania poleceń i prototypów aplikacji oraz pobierania klucza API. Model to program AI, który generuje tekst, obraz, dźwięk albo wideo.
+
+**Czas:** 3 godziny. Wykład około 30 minut, pokaz narzędzia około 10 minut, trzy zadania po około 40 minut, czyli 120 minut, i na koniec około 15 minut na pokazanie prac.
+
+**Przygotowanie:** studenci logują się kontem Google na aistudio.google.com. Konto uczelniane Google Workspace może mieć AI Studio wyłączone przez administratora, wtedy prywatne konto Google. Osoby poniżej 18 lat nie mają dostępu, ale na studiach to rzadkość. Przygotuj na rzutniku swoją sesję AI Studio z kilkoma gotowymi przykładami z pokazu.
+
+**Stan wiedzy:** październik 2026. Google często zmienia nazwy modeli i układ AI Studio. Nazwy z prezentacji sprawdź przed zajęciami: w notatkach podaję funkcje, a nie dokładne numery wersji.
+
+**Wątek marki:** jeśli studenci mają wymyśloną markę z zajęć 1 (np. landing w Antigravity albo projekt w Stitch), niech używają jej we wszystkich zadaniach dzisiaj. Jeśli nie, niech wymyślą ją w pierwszym zadaniu.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Dzisiaj</Head>
+
+<Agenda>
+  <AgendaItem title="Wykład" note="Czym jest AI Studio, modele, parametry, instrukcje, JSON, wyszukiwarka, multimodalność, Build, dane" />
+  <AgendaItem title="Pokaz" note="Jedno polecenie od pierwszej wersji do gotowej aplikacji" />
+  <AgendaItem title="Zadanie 1 · 40 min" note="Asystent kampanii, który zwraca reklamy w JSON" />
+  <AgendaItem title="Zadanie 2 · 40 min" note="Analiza reklamy konkurencji i nowa grafika" />
+  <AgendaItem title="Zadanie 3 · 40 min" note="Mini aplikacja dla marketera w trybie Build" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Plan trzech godzin. Krótki wykład, pokaz, a potem trzy zadania, każde w innej części AI Studio i każde trudniejsze od poprzedniego.
+
+**Co znaczą punkty:** Wykład: co odróżnia AI Studio od aplikacji Gemini i jak z niego korzystać świadomie. Pokaz: na rzutniku jedno polecenie dopracowywane krok po kroku. Zadanie 1: tekst i ustawienia modelu. Zadanie 2: praca z obrazem, czyli analiza i generowanie. Zadanie 3: tryb Build, w którym powstaje aplikacja.
+
+**Ocena pracy na zajęciach:** z każdego zadania studenci zapisują efekt: link do zapisanego polecenia w AI Studio, plik z grafiką albo link do aplikacji. Ustal na początku, gdzie to oddają.
+
+</Notes>
+
+---
+
+<Section number="01" title="Czym jest AI Studio" note="Te same modele co w Gemini, ale z pełną kontrolą" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część wykładu. Studenci znają aplikację Gemini, czyli czat. AI Studio to warsztat: te same modele, ale z ustawieniami, które w czacie są ukryte, z dostępem do modeli obrazu, mowy i wideo oraz z możliwością budowania aplikacji.
+
+**Czas:** wykład trwa około 30 minut. Ta część około 6 minut.
+
+</Notes>
+
+---
+
+<Head kicker="AI Studio">Gemini, AI Studio i API</Head>
+
+| | Aplikacja Gemini | Google AI Studio | Gemini API |
+| --- | --- | --- | --- |
+| Dla kogo | Każdy użytkownik | Marketer, twórca, programista | Programista, aplikacje, automatyzacje |
+| Jak się używa | Czat w przeglądarce i telefonie | Polecenia z ustawieniami, tryb Build | Kod, Make, n8n, wtyczki |
+| Ustawienia modelu | Prawie żadnych | Model, temperatura, myślenie, format, narzędzia | Wszystkie |
+| Koszt | Darmowy plan i subskrypcja | Darmowy z limitami | Darmowy limit, potem płatność za tokeny |
+
+<Notes>
+
+**O czym mówisz:** Trzy drzwi do tych samych modeli Google. Różnią się tym, ile kontroli dają i dla kogo są.
+
+**Co widać, wiersz po wierszu:** Aplikacja Gemini to czat dla każdego, w przeglądarce i w telefonie, prawie bez ustawień, z darmowym planem i subskrypcją Google AI. Google AI Studio to warsztat: wybiera się model, ustawia temperaturę, poziom myślenia, format odpowiedzi i narzędzia, a w trybie Build buduje aplikacje. Jest darmowe, z limitami. Gemini API to dostęp z kodu i z narzędzi automatyzacji, takich jak Make i n8n. Ma darmowy limit, a potem płaci się za tokeny.
+
+**Pojęcia:** API (Application Programming Interface) to sposób, w jaki program rozmawia z innym programem, tu z modelem Gemini. Klucz API to hasło, które identyfikuje aplikację i decyduje, kto płaci. Token to kawałek tekstu, w którym model liczy wejście i wyjście, mniej więcej trzy czwarte słowa po angielsku i mniej po polsku. Subskrypcja Google AI to płatny plan aplikacji Gemini z wyższymi limitami.
+
+**Dlaczego to ważne dla marketera:** polecenie dopracowane w AI Studio można jednym kliknięciem zamienić w kod albo wkleić do Make, i działa tak samo. AI Studio to miejsce, w którym projektuje się to, co potem automatyzuje się na zajęciach 7.
+
+</Notes>
+
+---
+
+<Head kicker="AI Studio">Co jest w środku</Head>
+
+<Tools>
+  <Tool name="Czat" by="Polecenia z ustawieniami" tag="tekst i multimodalność">
+    Rozmowa z modelem, instrukcja systemowa, pliki, narzędzia, porównanie modeli obok siebie.
+  </Tool>
+  <Tool name="Build" by="Aplikacja z polecenia" tag="vibe coding">
+    Opisujesz aplikację, model pisze kod, widzisz podgląd i udostępniasz link.
+  </Tool>
+  <Tool name="Media" by="Obraz, wideo, mowa" tag="generowanie">
+    Modele obrazu, wideo i zamiany tekstu na mowę. Część płatna albo z małym limitem.
+  </Tool>
+  <Tool name="Na żywo" by="Rozmowa głosowa i kamera" tag="Live">
+    Model słyszy i widzi w czasie rzeczywistym, np. udostępniony ekran.
+  </Tool>
+</Tools>
+
+<Caption>Każde polecenie ma przycisk „Get code”: gotowy kod do wklejenia w aplikację albo automatyzację.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Cztery części AI Studio, które dziś zobaczymy albo wspomnimy.
+
+**Co widać, karta po karcie:** Czat: rozmowa z modelem, ale z instrukcją systemową, plikami, narzędziami takimi jak wyszukiwarka Google, i z możliwością porównania dwóch modeli obok siebie. Build: tryb, w którym opisuje się aplikację słowami, model pisze kod, a w podglądzie widać działającą aplikację, którą można udostępnić linkiem. Media: modele do generowania obrazów, wideo i mowy. Część z nich ma w darmowym planie mały limit albo wymaga płatnego klucza. Na żywo: rozmowa głosowa w czasie rzeczywistym, model może też widzieć obraz z kamery albo udostępniony ekran.
+
+**Pojęcia:** Vibe coding to tworzenie aplikacji przez opisywanie, czego się chce, bez samodzielnego pisania kodu. Studenci znają to z Antigravity. Get code to przycisk, który zamienia polecenie z ustawieniami na kod w Pythonie, JavaScripcie albo w postaci zapytania HTTP. Live API to tryb rozmowy w czasie rzeczywistym.
+
+**Związek z zajęciami 1:** tryb Build w AI Studio i Antigravity to dwa narzędzia tej samej firmy. Build jest prostszy i działa w przeglądarce, a projekt z Build można wyeksportować do Antigravity i rozwijać dalej.
+
+**Uwaga:** układ menu AI Studio zmienia się co kilka miesięcy. Przed zajęciami sprawdź, gdzie są te cztery części.
+
+</Notes>
+
+---
+
+<Head kicker="Modele">Który model do czego</Head>
+
+| Model | Mocna strona | Kiedy w marketingu |
+| --- | --- | --- |
+| Gemini Pro | Najlepsze rozumowanie, długie dokumenty | Strategia, analiza raportu, trudne teksty |
+| Gemini Flash | Szybki i tani, bardzo dobry na co dzień | Warianty reklam, posty, opisy, większość zadań |
+| Gemini Flash-Lite | Najtańszy, do dużej skali | Tysiące opisów produktów, klasyfikacja zgłoszeń |
+| Model obrazu (Nano Banana) | Generowanie i edycja obrazów poleceniem | Kreacje, warianty tła, adaptacje formatów |
+| Veo | Wideo z tekstu i obrazu | Krótkie ujęcia do reklam (zwykle płatne) |
+| Modele mowy (TTS) | Tekst na głos, kilka głosów i języków | Lektor do wideo, wersje językowe |
+
+<Caption>Numery wersji zmieniają się co kilka miesięcy. Liczy się rodzina: Pro, Flash, Flash-Lite.</Caption>
+
+<Notes>
+
+**O czym mówisz:** W AI Studio wybiera się model do zadania. Najmocniejszy nie zawsze jest najlepszy: bywa wolniejszy i droższy, a do większości zadań marketingowych wystarczy szybki model.
+
+**Co widać, wiersz po wierszu:** Gemini Pro: najlepsze rozumowanie i praca z długimi dokumentami, do strategii, analizy raportów i trudnych tekstów. Gemini Flash: szybki i tani, do codziennej pracy, czyli wariantów reklam, postów, opisów. Flash-Lite: najtańszy, do zadań w dużej skali, np. tysięcy opisów produktów albo klasyfikacji zgłoszeń z formularzy. Model obrazu, potocznie nazywany Nano Banana: generuje i edytuje obrazy poleceniem. Veo: generuje krótkie wideo z tekstu albo obrazu, zwykle wymaga płatnego klucza. Modele mowy, czyli TTS: zamieniają tekst na głos w wielu językach.
+
+**Pojęcia:** Rodzina modeli to grupa modeli o tym samym charakterze w kolejnych wersjach. Okno kontekstu, po angielsku context window, to ile tekstu model może przeczytać naraz. Gemini ma bardzo długie okno, rzędu miliona tokenów, czyli kilku książek. TTS (Text-to-Speech) to zamiana tekstu na mowę. Nano Banana to nazwa, pod którą Google promuje swój model obrazu w aplikacji Gemini i w AI Studio.
+
+**Zasada wyboru do powiedzenia na głos:** zacznij od Flash. Jeśli wynik jest za płytki, przejdź na Pro. Jeśli zadanie powtarzasz tysiąc razy, sprawdź Flash-Lite.
+
+**Uwaga:** dokładne nazwy i numery wersji, np. Gemini 3.1 Pro czy Flash, zmieniają się często. Przed zajęciami sprawdź listę modeli w AI Studio.
+
+**Źródła:** dokumentacja Gemini API (modele), opisy AI Studio z 2026 roku.
+
+</Notes>
+
+---
+
+<Section number="02" title="Jak sterować modelem" note="Parametry, instrukcja systemowa, format i źródła" />
+
+<Notes>
+
+**O czym mówisz:** Druga część wykładu. W czacie Gemini model sam decyduje, jak odpowiada. W AI Studio można nim sterować: jak bardzo ma być kreatywny, jak długo myśleć, jaką ma rolę, w jakim formacie odpowiadać i z jakich źródeł korzystać.
+
+**Czas:** około 6. minuty wykładu. Ta część trwa około 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Parametry">Cztery suwaki w panelu ustawień</Head>
+
+<Tools>
+  <Tool name="Temperatura" by="Losowość odpowiedzi" tag="0–2, domyślnie 1">
+    Niska: przewidywalne, podobne odpowiedzi. Wysoka: zaskakujące i różnorodne.
+  </Tool>
+  <Tool name="Poziom myślenia" by="Rozumowanie przed odpowiedzią" tag="niski–wysoki">
+    Więcej myślenia to lepsze rozumowanie, ale wolniej i drożej.
+  </Tool>
+  <Tool name="Długość odpowiedzi" by="Limit tokenów wyjścia" tag="ucina">
+    Odpowiedź po przekroczeniu limitu zostaje ucięta w połowie.
+  </Tool>
+  <Tool name="Top-P" by="Pula słów do losowania" tag="zostaw domyślne">
+    Drugi sposób ograniczania losowości. Zwykle się go nie rusza.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Panel ustawień po prawej stronie AI Studio. Cztery najważniejsze parametry, które zmieniają odpowiedzi.
+
+**Co widać, pojęcie po pojęciu:** Temperatura: steruje losowością. Model przy każdym słowie wybiera spośród kilku prawdopodobnych, a temperatura decyduje, jak chętnie wybierze mniej oczywiste. Poziom myślenia: nowsze modele Gemini najpierw „myślą”, czyli generują ukryte rozumowanie, a dopiero potem odpowiadają. Poziom albo budżet myślenia decyduje, jak długo. Maksymalna długość odpowiedzi: limit tokenów. Za niski ucina odpowiedź w połowie zdania. Top-P: drugi sposób ograniczania losowości, zwykle zostawia się domyślny.
+
+**Pojęcia:** Temperatura, po angielsku temperature. W Gemini zakres zwykle od 0 do 2, a domyślna wartość w nowych modelach to 1. Google zaleca dla najnowszych modeli zostawić 1, bo obniżanie może pogorszyć rozumowanie. Poziom myślenia, po angielsku thinking level, w starszych modelach budżet myślenia, po angielsku thinking budget, liczony w tokenach. Tokeny myślenia też się liczą do kosztu w płatnym planie. Top-P, inaczej próbkowanie jądrowe, po angielsku nucleus sampling.
+
+**Pułapka do powiedzenia:** temperatura 0 nie daje „prawdy”, tylko zawsze podobną odpowiedź. Model może z pełnym przekonaniem powtarzać ten sam błąd.
+
+**Źródła:** dokumentacja Gemini API (parametry generowania, thinking), stan na 2026.
+
+</Notes>
+
+---
+
+<Head kicker="Parametry">Temperatura w pracy marketera</Head>
+
+<TwoCol>
+<Col label="Niska: powtarzalnie">
+
+- Opisy produktów według szablonu
+- Klasyfikacja zgłoszeń i opinii
+- Wyciąganie danych do tabeli
+- Tłumaczenia i korekta
+
+</Col>
+<Col label="Wysoka: różnorodnie" panel>
+
+- Burza mózgów na hasła i nazwy
+- Warianty nagłówków do testów A/B
+- Pomysły na kreacje i scenariusze
+- Nietypowe skojarzenia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Prosta zasada wyboru temperatury dla zadań marketingowych.
+
+**Co widać:** Po lewej zadania, w których liczy się powtarzalność: opisy produktów według szablonu, klasyfikacja opinii klientów, wyciąganie danych do tabeli, tłumaczenia i korekta. Tu lepsza niższa temperatura. Po prawej zadania, w których liczy się różnorodność: burza mózgów, warianty nagłówków do testów, pomysły na kreacje, nietypowe skojarzenia. Tu wyższa temperatura.
+
+**Pojęcia:** Test A/B to porównanie dwóch wersji reklamy na losowo podzielonych odbiorcach. Warianty to kilka wersji tego samego komunikatu.
+
+**Ćwiczenie w głowie dla sali:** poproście model o 10 nazw kawiarni przy temperaturze 0,2 i przy 1,5. Przy niskiej nazwy będą do siebie podobne, przy wysokiej różnorodne, ale część będzie dziwna. Dokładnie to zrobią w zadaniu 1.
+
+**Uwaga do najnowszych modeli:** Google zaleca zostawić temperaturę domyślną 1 przy modelach, które myślą. Różnicę łatwiej zobaczyć na modelach Flash i przy zadaniach kreatywnych.
+
+</Notes>
+
+---
+
+<Head kicker="Instrukcja systemowa">Stała rola modelu</Head>
+
+<Anatomy
+  lang="Instrukcja systemowa"
+  parts="Copywriter marki Szprycha:rola|serwis rowerowy, klienci 25–45:kontekst|krótko, z humorem:głos marki|terminy od 48 h:zasady|JSON według schematu:format"
+/>
+
+<Caption>Instrukcja systemowa to tekst, który model dostaje przed każdą wiadomością: rola, kontekst, głos i zasady na całą rozmowę.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Instrukcja systemowa to najważniejsze narzędzie w AI Studio dla marketera. Raz opisuje się markę, a model pamięta to przy każdej wiadomości.
+
+**Co widać:** Instrukcja rozłożona na pięć części, w skrócie. Rola: „Jesteś copywriterem marki Szprycha”. Kontekst: „serwis rowerowy we Wrocławiu, klienci 25–45 lat”. Głos marki: „piszesz krótko, z humorem, bez anglicyzmów”. Zasady: „nie obiecujesz terminów krótszych niż 48 godzin”. Format: „odpowiadasz w JSON według schematu”. Pod spodem definicja.
+
+**Pojęcia:** Instrukcja systemowa, po angielsku system instructions albo system prompt. Głos marki, po angielsku brand voice, to stały sposób, w jaki marka mówi do klientów. Brand book to dokument z zasadami marki: logo, kolory, ton, słownictwo. Przykłady w instrukcji, po angielsku few-shot, to kilka wzorcowych odpowiedzi, które model naśladuje.
+
+**W AI Studio:** pole System instructions na górze czatu. W aplikacji Gemini to samo robi się przez Gemy, czyli własnych asystentów. Instrukcję systemową można zapisać i używać wielokrotnie.
+
+**Dobra praktyka:** najlepsze instrukcje zawierają dwa, trzy przykłady prawdziwych tekstów marki. Model łatwiej naśladuje przykład niż opis.
+
+Nazwa Szprycha i dane są wymyślone na potrzeby przykładu.
+
+</Notes>
+
+---
+
+<Head kicker="Format">Odpowiedź w JSON zamiast tekstu</Head>
+
+```json title="Warianty reklam od modelu"
+{
+  "kampania": "Przegląd roweru przed zimą",
+  "reklamy": [
+    {
+      "naglowek": "Rower gotowy na zimę",
+      "opis": "Przegląd w 48 h, odbiór z domu.",
+      "kanal": "Google"
+    }
+  ]
+}
+```
+
+<Explain>
+  <Term word="Wynik ustrukturyzowany (structured output)">Model odpowiada dokładnie według podanego schematu: te same pola, w tej samej kolejności. Można to od razu wkleić do arkusza albo automatyzacji.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Zamiast zwykłego tekstu model może zwracać dane w ustalonym formacie JSON. To różnica między „AI napisało mi coś” a „AI zasila mój arkusz, sklep albo automatyzację”.
+
+**Co widać, linijka po linijce:** Obiekt JSON z nazwą kampanii i listą reklam. Na slajdzie jedna reklama z trzema polami: nagłówek, opis i kanał. W prawdziwej odpowiedzi takich obiektów jest tyle, ile wariantów. Kolejne wywołania modelu zwrócą dokładnie te same pola, więc wynik da się przetwarzać automatycznie.
+
+**Pojęcia:** JSON (JavaScript Object Notation) to format zapisu danych: pola w cudzysłowach, wartości po dwukropku, listy w nawiasach kwadratowych. Schemat, po angielsku schema, to opis, jakie pola ma mieć odpowiedź i jakiego typu. Wynik ustrukturyzowany, po angielsku structured output, to tryb, w którym model musi trzymać się schematu.
+
+**W AI Studio:** w ustawieniach przełącznik Structured output i przycisk Edit, w którym schemat buduje się wizualnie albo wkleja jako JSON. Można też po prostu poprosić model o schemat polecenia.
+
+**Dlaczego marketer powinien to znać:** na zajęciach 7 Make będzie wysyłał do Gemini zgłoszenia z formularza i odbierał odpowiedź w JSON: kategorię, priorytet, szkic odpowiedzi. To zaczyna się dokładnie od tego ustawienia.
+
+**Pułapka:** polskie znaki w nazwach pól, np. „nagłówek”, działają, ale w automatyzacjach bezpieczniej używać nazw bez polskich liter, jak na slajdzie.
+
+</Notes>
+
+---
+
+<Head kicker="Źródła">Odpowiedzi oparte na wyszukiwarce</Head>
+
+<TwoCol>
+<Col label="Bez wyszukiwarki">
+
+- Model odpowiada z pamięci treningowej
+- Nie zna świeżych faktów, cen, nowości
+- Może pewnie zmyślać (halucynacje)
+
+</Col>
+<Col label="Z wyszukiwarką Google" panel>
+
+- Model najpierw szuka w Google
+- Odpowiedź z linkami do źródeł
+- Aktualne dane, ale źródła trzeba sprawdzić
+- Dodatkowo: kontekst z podanego adresu URL
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Model sam z siebie zna świat do daty zakończenia treningu. Jeśli marketer pyta o aktualne ceny, trendy albo konkurencję, trzeba włączyć wyszukiwarkę.
+
+**Co widać:** Po lewej odpowiedź bez wyszukiwarki: z pamięci treningowej, bez świeżych faktów, z ryzykiem zmyśleń. Po prawej z włączoną wyszukiwarką Google: model najpierw szuka, a odpowiedź ma linki do źródeł. Dane są aktualne, ale źródła i tak trzeba sprawdzić. Dodatkowe narzędzie, kontekst z adresu URL, pozwala kazać modelowi przeczytać konkretną stronę, np. landing konkurenta.
+
+**Pojęcia:** Halucynacja to pewnie podana nieprawda wygenerowana przez model. Ugruntowanie, po angielsku grounding, to oparcie odpowiedzi na zewnętrznym źródle, tu na wynikach wyszukiwania Google. Kontekst z URL, po angielsku URL context, to narzędzie, które pobiera treść wskazanej strony. Data odcięcia wiedzy, po angielsku knowledge cutoff, to moment, do którego sięgają dane treningowe.
+
+**W AI Studio:** w ustawieniach sekcja Tools, przełączniki Grounding with Google Search i URL context.
+
+**Pułapka do powiedzenia:** link pod odpowiedzią nie znaczy, że odpowiedź jest zgodna z linkiem. Model może źle streścić źródło. W marketingu każda liczba i cena w tekście dla klientów musi być sprawdzona przez człowieka.
+
+</Notes>
+
+---
+
+<Head kicker="Multimodalność">Model czyta obraz, PDF, wideo i dźwięk</Head>
+
+<Tools>
+  <Tool name="Obraz" by="Zrzut, zdjęcie, kreacja" tag="analiza">
+    „Oceń tę reklamę konkurencji: hook, obietnica, czytelność na telefonie”.
+  </Tool>
+  <Tool name="PDF" by="Raport, oferta, brand book" tag="długie dokumenty">
+    „Wypisz 5 wniosków z raportu dla naszej branży, ze stronami”.
+  </Tool>
+  <Tool name="Wideo" by="Plik albo link do YouTube" tag="sceny i czas">
+    „Rozpisz spot konkurencji na ujęcia z czasem i tekstem”.
+  </Tool>
+  <Tool name="Dźwięk" by="Nagranie, podcast" tag="transkrypcja">
+    „Spisz rozmowę z klientem i wypisz jego obawy”.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Gemini od początku był projektowany jako model multimodalny, czyli rozumiejący nie tylko tekst. Dla marketera to oznacza analizę reklam, raportów i wideo bez przepisywania ich ręcznie.
+
+**Co widać, karta po karcie:** Obraz: zrzut ekranu reklamy albo zdjęcie, np. ocena kreacji konkurencji. PDF: raport branżowy, oferta, brand book, nawet kilkaset stron. Wideo: plik albo link do YouTube, model widzi sceny i rozumie czas, np. rozpisuje spot na ujęcia. Dźwięk: nagranie rozmowy albo podcast, model robi transkrypcję i wyciąga wnioski. Pod każdą kartą przykładowe polecenie.
+
+**Pojęcia:** Multimodalność to zdolność modelu do pracy z różnymi typami danych: tekstem, obrazem, dźwiękiem, wideo. Transkrypcja to zamiana mowy na tekst. Wejście, po angielsku input, to to, co dostaje model, a wyjście, po angielsku output, to to, co generuje.
+
+**W AI Studio:** przycisk z plusem przy polu wiadomości, wgrywanie plików, link do YouTube albo plik z Dysku Google.
+
+**Prawo i etyka:** wgrywanie nagrań rozmów z klientami i ich danych wymaga podstawy prawnej według RODO. Do ćwiczeń używamy materiałów publicznych albo wymyślonych.
+
+To jest temat zadania 2.
+
+</Notes>
+
+---
+
+<Head kicker="Obraz">Generowanie i edycja obrazów poleceniem</Head>
+
+<TwoCol>
+<Col label="Co potrafi">
+
+- Obraz z opisu, w wybranym formacie
+- Edycja poleceniem: „zmień tło na zimowe”
+- Łączenie kilku zdjęć, np. produkt i scena
+- Zachowanie tej samej postaci i produktu
+- Tekst na grafice, coraz lepiej po polsku
+
+</Col>
+<Col label="O czym pamiętać" panel>
+
+- Znak wodny SynthID w każdym obrazie
+- Treści realistyczne oznaczamy jako AI
+- Bez cudzych logo, twarzy i znaków towarowych
+- Produkt musi wyglądać jak naprawdę
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Model obrazu Google, nazywany Nano Banana, dostępny w aplikacji Gemini i w AI Studio, to dziś jedno z najmocniejszych narzędzi do edycji grafik poleceniem. Więcej o obrazie na zajęciach 4, dziś tylko pierwszy kontakt.
+
+**Co widać:** Po lewej możliwości. Generowanie obrazu z opisu w wybranych proporcjach. Edycja zwykłym poleceniem, np. zmiana tła, pory roku, koloru produktu. Łączenie kilku zdjęć, np. produktu i sceny. Zachowanie tej samej postaci albo produktu w kolejnych obrazach, czyli spójność potrzebna w kampanii. Tekst na grafice, coraz lepszy także po polsku. Po prawej, o czym pamiętać. Każdy obraz ma niewidoczny znak wodny SynthID. Realistyczne obrazy z AI w reklamie trzeba oznaczać. Nie wolno używać cudzych logo, twarzy ani znaków towarowych. Produkt na grafice musi wyglądać tak jak w rzeczywistości.
+
+**Pojęcia:** SynthID to niewidoczny znak wodny Google, który pozwala rozpoznać treść wygenerowaną przez AI Google. Edycja poleceniem, po angielsku prompt-based editing. Spójność postaci, po angielsku character consistency. Znak towarowy to chronione logo albo nazwa marki.
+
+**Limity:** w darmowym planie liczba obrazów dziennie jest ograniczona, a najmocniejsza wersja modelu obrazu ma limit najniższy. Jeśli limit się skończy, AI Studio zwykle przełącza na prostszy model albo prosi o płatny klucz. Sprawdź limity przed zajęciami.
+
+**Prawo:** od sierpnia 2026 unijny AI Act wymaga oznaczania realistycznych treści typu deepfake. Do tego reklama z produktem wyglądającym lepiej niż w rzeczywistości może być nieuczciwą praktyką rynkową.
+
+**Źródła:** Google DeepMind (SynthID), dokumentacja Gemini API (generowanie obrazów), AI Act art. 50.
+
+</Notes>
+
+---
+
+<Head kicker="Build">Aplikacja z jednego polecenia</Head>
+
+<NodeFlow nodes="Opis:co ma robić aplikacja i dla kogo|Plan:model rozpisuje funkcje i ekrany|Kod:aplikacja z Gemini w środku|Podgląd:testujesz i poprawiasz poleceniami|Udostępnienie:link, publikacja albo eksport do Antigravity" />
+
+<Explain>
+  <Term word="Tryb Build">Część AI Studio, w której z opisu powstaje działająca aplikacja internetowa, często z modelem Gemini w środku, np. generator haseł.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Najbardziej efektowna część AI Studio. W trybie Build marketer może sam zbudować małe narzędzie dla siebie albo dla klienta, bez programisty.
+
+**Co widać, krok po kroku:** Opis: co aplikacja ma robić i dla kogo, np. „generator trzech wariantów reklamy z nazwy produktu i grupy docelowej”. Plan: model rozpisuje funkcje i ekrany. Kod: AI Studio pisze aplikację, która w środku sama korzysta z Gemini. Podgląd: aplikacja działa obok i można ją poprawiać kolejnymi poleceniami, np. „dodaj przycisk kopiowania”. Udostępnienie: link do aplikacji, publikacja albo eksport do Antigravity, gdzie można ją rozwijać jak na zajęciach 1.
+
+**Pojęcia:** Aplikacja internetowa, po angielsku web app, to program działający w przeglądarce. Prototyp to szybka, robocza wersja do sprawdzenia pomysłu. Publikacja to umieszczenie aplikacji pod publicznym adresem. Według opisów z 2026 roku AI Studio pozwala opublikować kilka aplikacji z trybu Build bez podpinania płatności.
+
+**Przykłady narzędzi dla marketera:** generator haseł reklamowych w głosie marki, kalkulator budżetu kampanii, quiz produktowy na stronę, generator opisów produktów z listy cech, narzędzie do przerabiania jednego tekstu na pięć formatów.
+
+**Pułapki:** aplikacja z Gemini w środku zużywa limit klucza API osoby, która ją udostępnia. Nie wolno w niej zbierać danych osobowych bez zgody ani udostępniać jej publicznie jako gotowego produktu dla klientów bez sprawdzenia.
+
+To jest temat zadania 3.
+
+**Źródła:** opisy trybu Build w AI Studio (2026), dokumentacja Google AI Studio.
+
+</Notes>
+
+---
+
+<Head kicker="Dane i koszty">Limity, klucz API i Wasze dane</Head>
+
+<TwoCol>
+<Col label="Limity i koszty">
+
+- AI Studio: darmowe, z dziennymi limitami na model
+- Najmocniejsze modele i wideo: limity najmniejsze
+- API płatne: cena za milion tokenów wejścia i wyjścia
+- Klucz API to hasło: nie wklejać do kodu strony
+
+</Col>
+<Col label="Dane" panel>
+
+- Poza Europą darmowe użycie może trenować modele
+- W EOG darmowe AI Studio podlega zasadom płatnym
+- Mimo to: bez danych klientów i tajemnic firmy
+- Firmowo: płatne konto i umowa przetwarzania
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Ostatni slajd wykładu: ile to kosztuje i co dzieje się z danymi. To pytanie, które zada każdy klient i każdy dział prawny.
+
+**Co widać:** Po lewej limity i koszty. AI Studio jest darmowe, ale każdy model ma dzienne limity zapytań. Najmocniejsze modele, generowanie obrazów w najwyższej jakości i wideo mają limity najmniejsze albo wymagają płatności. W płatnym API płaci się za tokeny, osobno za wejście i za wyjście, a cennik podaje się za milion tokenów. Klucz API to hasło i nie wolno go umieszczać w kodzie strony, bo każdy go zobaczy. Po prawej dane. W darmowym planie poza Europą treści mogą być używane do ulepszania modeli Google i czytane przez recenzentów. Dla użytkowników z Europejskiego Obszaru Gospodarczego, Szwajcarii i Wielkiej Brytanii warunki Google przewidują zasady jak dla usług płatnych także w darmowym AI Studio. Mimo to do darmowych narzędzi nie wkleja się danych klientów ani tajemnic firmy. Firma, która używa AI na danych klientów, potrzebuje płatnego konta i umowy powierzenia przetwarzania danych.
+
+**Pojęcia:** Limit zapytań, po angielsku rate limit, to liczba zapytań na minutę albo dzień. EOG to Europejski Obszar Gospodarczy. Umowa powierzenia przetwarzania danych, po angielsku DPA (Data Processing Agreement), to umowa wymagana przez RODO, gdy inna firma przetwarza dane osobowe w naszym imieniu.
+
+**Pułapka:** studenci wklejają do AI prawdziwe bazy klientów z pracy. To naruszenie RODO i zasad firmy, niezależnie od narzędzia.
+
+**Uwaga:** warunki i limity zmieniają się. Sprawdź aktualne na ai.google.dev (Pricing i Terms) przed zajęciami.
+
+**Źródła:** warunki Gemini API (Unpaid Services, zasady dla EOG), cennik Gemini API, stan na 2026.
+
+**Czas:** około 30. minuty. Teraz pokaz.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 10 min">Jedno polecenie od pierwszej wersji do aplikacji</Head>
+
+1. **Czat**: „Napisz 5 nagłówków reklamy dla marki X” bez ustawień.
+2. **Instrukcja systemowa** z głosem marki: ta sama prośba, inny wynik.
+3. **Temperatura** 0,3 i 1,5 w trybie porównania: różnorodność wyników.
+4. **Structured output**: te same nagłówki jako JSON.
+5. **Build**: „Zrób z tego aplikację, w której wpisuję produkt i dostaję 5 reklam”.
+
+<Notes>
+
+**O czym mówisz:** Pokaz na rzutniku. Jedno zadanie marketingowe przeprowadzone przez wszystkie poziomy AI Studio. To dokładnie to, co studenci zrobią w zadaniach, więc pokazujesz drogę, a nie gotowy wynik.
+
+**Co pokazujesz, krok po kroku:** Pierwszy: zwykły czat i polecenie bez kontekstu. Wynik będzie poprawny, ale nijaki. Drugi: wklej instrukcję systemową z rolą, kontekstem marki i dwoma przykładami tekstów. Ta sama prośba daje teksty w głosie marki. Trzeci: włącz tryb porównania (Compare) albo uruchom dwa razy z temperaturą 0,3 i 1,5 na modelu Flash. Pokaż różnicę. Czwarty: włącz Structured output, zdefiniuj pola naglowek, opis, kanal i pokaż wynik w JSON. Piąty: przejdź do Build i poproś o aplikację, która robi to samo dla dowolnego produktu. Pokaż podgląd i jedną poprawkę poleceniem.
+
+**Pojęcia:** Compare to tryb AI Studio, w którym dwa modele albo dwie konfiguracje odpowiadają obok siebie na to samo polecenie.
+
+**Rada:** przygotuj instrukcję systemową wcześniej w notatniku, żeby nie pisać jej na żywo. Generowanie aplikacji w Build trwa zwykle od kilkudziesięciu sekund do kilku minut, więc w tym czasie omów, co się dzieje.
+
+**Plan B, gdy Build długo się generuje:** pokaż aplikację przygotowaną przed zajęciami.
+
+**Czas:** około 10 minut. Potem zadania.
+
+</Notes>
+
+---
+
+<Exercise title="Asystent kampanii w JSON" time="40 min" result="Zapisane polecenie w AI Studio: instrukcja systemowa marki, schemat JSON i wynik z 6 wariantami reklam, plus wnioski z porównania modeli i temperatury.">
+
+1. Napiszcie **instrukcję systemową** dla swojej marki: rola, kontekst, głos marki, zasady, 2 przykładowe teksty.
+2. Włączcie **Structured output** i zdefiniujcie pola: `naglowek`, `opis`, `kanal`, `grupa_docelowa`.
+3. Poproście o 6 wariantów reklam na Google, Meta i TikToka.
+4. Porównajcie **Flash i Pro** oraz temperaturę **0,3 i 1,5**. Zapiszcie 3 wnioski.
+5. **Dla szybszych:** włączcie wyszukiwarkę Google i poproście o reklamy nawiązujące do aktualnego trendu. Sprawdźcie źródła.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Pierwsze zadanie: tekst i sterowanie modelem. Studenci budują asystenta kampanii, który zawsze pisze w głosie ich marki i zwraca reklamy w stałym formacie.
+
+**Co robią studenci:** Piszą instrukcję systemową dla swojej marki według pięciu części z wykładu. Włączają wynik ustrukturyzowany i budują schemat z czterema polami. Proszą o sześć wariantów reklam dla trzech kanałów. Porównują dwa modele i dwie temperatury i zapisują wnioski. Zapisują polecenie, przycisk Save, i kopiują link.
+
+**Pojęcia przypomnienie:** grupa_docelowa to pole na opis odbiorcy, do którego reklama jest skierowana. Kanał to miejsce publikacji: Google, Meta, TikTok.
+
+**Przykładowe wnioski, które powinny paść:** Pro pisze bardziej przemyślane teksty, ale wolniej. Flash wystarcza do wariantów. Przy temperaturze 1,5 nagłówki są różnorodne, ale część łamie zasady marki. Bez przykładów w instrukcji głos marki jest dużo słabszy.
+
+**Na co zwrócić uwagę przy ocenie:** czy instrukcja ma przykłady, czy schemat działa, czy reklamy trzymają się zasad marki, czy wnioski z porównania są konkretne.
+
+**Typowe problemy:** błąd schematu, gdy ktoś wpisze polskie znaki albo spację w nazwie pola. Limit zapytań przy modelu Pro, wtedy porównanie na dwóch wersjach Flash. Konto uczelniane bez dostępu, wtedy prywatne konto Google.
+
+**Czas:** 40 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Reklama konkurencji: analiza i nowa grafika" time="40 min" result="Analiza reklamy konkurencji w 5 punktach i nowa grafika do Waszej kampanii w dwóch formatach.">
+
+1. Zróbcie zrzut ekranu reklamy konkurencji z Biblioteki reklam Meta albo landingu konkurenta.
+2. Wgrajcie go do AI Studio i poproście o analizę: hook, obietnica, dowód, wezwanie do działania, czytelność na telefonie.
+3. Poproście o 3 pomysły, jak Wasza marka może zrobić to lepiej.
+4. Wygenerujcie modelem obrazu grafikę do najlepszego pomysłu w formacie 4:5, potem przeróbcie ją poleceniem na 9:16.
+5. **Dla szybszych:** wgrajcie link do spotu konkurencji z YouTube i poproście o rozpisanie go na ujęcia z czasem.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Drugie zadanie: multimodalność. Model najpierw analizuje cudzą reklamę, a potem pomaga zrobić własną grafikę.
+
+**Co robią studenci:** Wybierają reklamę konkurencji, najprościej z facebook.com/ads/library, i robią zrzut ekranu. Wgrywają go do czatu w AI Studio i proszą o analizę według pięciu kryteriów. Proszą o trzy pomysły na lepszą reklamę. Wybierają najlepszy i generują grafikę modelem obrazu w formacie 4:5, a potem poleceniem przerabiają ją na pionowe 9:16.
+
+**Pojęcia:** Format 4:5 to pionowy post w Instagramie i Facebooku, 9:16 to pełny ekran telefonu, czyli Stories i Reels. Hook to pierwsze zdanie albo kadr, który zatrzymuje uwagę.
+
+**Na co zwrócić uwagę:** czy analiza jest konkretna, a nie ogólnikowa. Czy nowa grafika naprawdę realizuje pomysł, a nie kopiuje reklamy konkurencji. Kopiowanie cudzej kreacji, logo albo wizerunku to naruszenie praw.
+
+**Limity:** jeśli model obrazu w AI Studio wyczerpie dzienny limit, studenci mogą przejść do aplikacji Gemini, gdzie ten sam model jest dostępny z osobnym limitem.
+
+**Ostrożnie:** obrazy realistycznych ludzi z AI w prawdziwej reklamie trzeba oznaczyć. W zadaniu wystarczy, że student zapisze, czy jego grafika wymagałaby oznaczenia.
+
+**Czas:** 40 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Mini aplikacja dla marketera" time="40 min" result="Działająca aplikacja z trybu Build, udostępniona linkiem, z opisem: dla kogo jest i jaki problem rozwiązuje.">
+
+1. Wybierzcie problem: generator haseł, kalkulator budżetu kampanii, quiz produktowy albo „jeden tekst w 5 formatach”.
+2. Opiszcie aplikację w **Build**: dla kogo, co wpisuje użytkownik, co dostaje, jak wygląda.
+3. Przetestujcie i poprawcie trzema poleceniami, np. styl, przycisk kopiowania, wersja na telefon.
+4. Wklejcie do aplikacji instrukcję systemową z zadania 1, żeby pisała w głosie marki.
+5. **Dla szybszych:** udostępnijcie link osobie z innej grupy i zbierzcie jedną uwagę do poprawki.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Trzecie zadanie, najbardziej kreatywne. Studenci budują w trybie Build małe narzędzie, które sami mogliby wykorzystać w pracy.
+
+**Co robią studenci:** Wybierają problem z listy albo własny. Opisują aplikację w jednym poleceniu: użytkownik, wejście, wynik, wygląd. Testują i poprawiają kolejnymi poleceniami. Łączą aplikację z instrukcją systemową z zadania 1, żeby generowała teksty w głosie marki. Udostępniają link.
+
+**Przykładowe dobre polecenie:** „Zbuduj aplikację dla właściciela małego sklepu. Użytkownik wpisuje nazwę produktu, trzy cechy i grupę docelową. Aplikacja zwraca pięć wariantów reklamy na Facebooka w głosie marki Szprycha: krótko, z humorem, bez anglicyzmów. Każdy wariant ma przycisk kopiowania. Prosty, jasny wygląd, działa na telefonie”.
+
+**Na co zwrócić uwagę przy ocenie:** czy aplikacja działa i rozwiązuje konkretny problem, czy grupa poprawiała ją świadomie, a nie generowała od nowa, czy opis mówi, dla kogo jest narzędzie.
+
+**Typowe problemy:** aplikacja nie działa po udostępnieniu, bo wymaga klucza API osoby, która ją otwiera. W takim wypadku wystarczy link do projektu w AI Studio i zrzut ekranu działającego podglądu. Długie generowanie: niech grupa w tym czasie pisze opis.
+
+**Związek z innymi zajęciami:** na zajęciach 1 studenci budowali stronę w Antigravity. Projekt z Build można wyeksportować do Antigravity i rozwijać tam dalej.
+
+**Czas:** 40 minut. Potem około 15 minut na pokazanie 2–3 aplikacji na rzutniku.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Czat daje odpowiedź. AI Studio daje narzędzie"
+  lead="Instrukcja systemowa, stały format i aplikacja z polecenia to krok od zabawy z AI do pracy z AI."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie. W czacie każdy pyta od nowa i dostaje inną odpowiedź. W AI Studio marketer raz ustawia rolę, głos marki i format, a potem zamienia to w aplikację albo automatyzację, która działa powtarzalnie.
+
+**Jak to podsumować:** trzy rzeczy z dzisiaj, które przydadzą się w pracy. Instrukcja systemowa, czyli głos marki zapisany raz. Wynik w JSON, czyli AI, które zasila arkusze i automatyzacje. Tryb Build, czyli własne narzędzie bez programisty.
+
+**Zapowiedź:** zajęcia 4 to obraz w marketingu: spójne kreacje, edycja zdjęć produktów i adaptacja do formatów reklamowych.
+
+Pokaż na koniec 2–3 aplikacje studentów i zapytaj autorów, czego by użyli w pracy.
+
+</Notes>
