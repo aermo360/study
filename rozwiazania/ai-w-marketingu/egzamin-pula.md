@@ -99,66 +99,70 @@ Pytania z zajęć 1–2 opierają się na tym, co według prowadzącego było na
     a) nie wymaga żadnych działań · **b) trzeba oznaczyć, a użycie prawdziwej osoby wymaga jej zgody** · c) wystarczy oznaczyć w regulaminie strony · d) jest zawsze legalne bez oznaczenia
 42. Google Flow to:
     a) system automatyzacji · **b) narzędzie Google do tworzenia filmów z AI, oparte na modelach Veo** · c) aplikacja do montażu audio · d) wyszukiwarka
+43. Higgsfield to przykład:
+    a) otwartego modelu wideo · **b) platformy zbiorczej, która daje dostęp do modeli wideo wielu firm i dodaje narzędzia do reklam** · c) programu do montażu · d) znaku wodnego
+44. Reklama, w której awatar AI mówi „używam tego kremu od miesiąca”:
+    a) jest w porządku, jeśli ma oznaczenie AI · **b) jest fałszywą opinią konsumenta, nawet z oznaczeniem AI** · c) jest dozwolona tylko na TikToku · d) wymaga tylko licencji narzędzia
 
 ## Zajęcia 6: muzyka i dźwięk
 
-43. Sonic branding to:
+45. Sonic branding to:
     a) głośna reklama radiowa · **b) dźwiękowa identyfikacja marki: logo dźwiękowe, jingle, głos, muzyka** · c) kodowanie plików audio · d) analiza wzmianek
-44. BPM w poleceniu muzycznym oznacza:
+46. BPM w poleceniu muzycznym oznacza:
     a) jakość pliku · **b) tempo w uderzeniach na minutę** · c) liczbę instrumentów · d) długość utworu
-45. Dlaczego w poleceniu muzycznym nie podaje się nazwisk artystów?
+47. Dlaczego w poleceniu muzycznym nie podaje się nazwisk artystów?
     a) bo model ich nie zna · **b) bo narzędzia to blokują, a naśladowanie konkretnego wykonawcy to ryzyko prawne** · c) bo utwór będzie za krótki · d) bo tak każe AI Act
-46. Stem to:
+48. Stem to:
     a) pierwsza nuta utworu · **b) osobna ścieżka jednego elementu utworu, np. samych bębnów** · c) rodzaj mikrofonu · d) licencja
-47. Tekst dla lektora AI piszemy:
+49. Tekst dla lektora AI piszemy:
     a) długimi zdaniami z nawiasami · **b) krótkimi zdaniami, z liczbami zapisanymi słownie** · c) wyłącznie wielkimi literami · d) jako listę punktów
-48. Klonowanie głosu znanej osoby do reklamy bez jej zgody:
+50. Klonowanie głosu znanej osoby do reklamy bez jej zgody:
     a) jest dozwolone, jeśli nagrania są publiczne · **b) narusza jej prawa (wizerunek, dobra osobiste) i wprowadza odbiorców w błąd** · c) jest dozwolone z oznaczeniem #AI · d) wymaga tylko licencji narzędzia
-49. Darmowy plan narzędzia głosowego (np. ElevenLabs) zwykle:
+51. Darmowy plan narzędzia głosowego (np. ElevenLabs) zwykle:
     a) pozwala na każdy użytek · **b) nie obejmuje licencji komercyjnej** · c) zakazuje polskiego języka · d) nie pozwala pobrać pliku
-50. W miksie spotu najważniejszy jest:
+52. W miksie spotu najważniejszy jest:
     **a) lektor, który musi być zawsze słyszalny** · b) efekt dźwiękowy · c) najgłośniejsza muzyka · d) cisza
 
 ## Zajęcia 7: automatyzacje i agenci
 
-51. W automatyzacji z AI model najczęściej zastępuje krok:
+53. W automatyzacji z AI model najczęściej zastępuje krok:
     a) wyzwalacza · **b) którego nie da się opisać sztywną regułą, np. zrozumienie treści zgłoszenia** · c) zapisu do arkusza · d) płatności
-52. Człowiek w pętli (human in the loop) to:
+54. Człowiek w pętli (human in the loop) to:
     a) programista, który pisze kod · **b) krok zatwierdzenia przez człowieka w automatycznym procesie** · c) użytkownik formularza · d) pętla w scenariuszu
-53. Wstrzykiwanie poleceń (prompt injection) to:
+55. Wstrzykiwanie poleceń (prompt injection) to:
     a) szybsze uruchamianie modelu · **b) ukrycie w danych instrukcji, która zmienia zachowanie modelu** · c) import poleceń z pliku · d) aktualizacja modelu
-54. Czym automatyzacja różni się od agenta?
+56. Czym automatyzacja różni się od agenta?
     **a) w automatyzacji kroki ustala człowiek z góry, agent wybiera je sam w trakcie** · b) niczym · c) agent nie używa AI · d) automatyzacja działa tylko w nocy
-55. MCP (Model Context Protocol) to:
+57. MCP (Model Context Protocol) to:
     a) model Google · **b) otwarty standard łączenia agentów AI z narzędziami i danymi** · c) format wideo · d) protokół płatności
-56. Router w scenariuszu Make służy do:
+58. Router w scenariuszu Make służy do:
     a) połączenia z internetem · **b) rozdzielenia scenariusza na kilka ścieżek według warunku** · c) wysyłki e-maili · d) logowania
-57. Odpowiedzi modelu wysyłane klientom w automatyzacji najlepiej traktować jako:
+59. Odpowiedzi modelu wysyłane klientom w automatyzacji najlepiej traktować jako:
     a) gotowe i ostateczne · **b) szkice zatwierdzane przez człowieka** · c) dane techniczne · d) tajemnicę firmy
-58. Cicha awaria automatyzacji to sytuacja, gdy:
+60. Cicha awaria automatyzacji to sytuacja, gdy:
     a) scenariusz działa zbyt głośno · **b) scenariusz przestał działać, np. wygasł klucz, a nikt o tym nie wie** · c) model odpowiada szeptem · d) scenariusz działa bez internetu
 
 ## Zajęcia 8: reklama, wyszukiwanie, prawo i etyka
 
-59. Meta Advantage+ i Google Performance Max to przykłady:
+61. Meta Advantage+ i Google Performance Max to przykłady:
     a) programów do montażu · **b) kampanii, w których AI dobiera odbiorców, miejsca i warianty reklam** · c) formatów plików · d) narzędzi do SEO
-60. AI Overviews to:
+62. AI Overviews to:
     a) raport w Google Ads · **b) odpowiedzi generowane przez AI na górze wyników Google, z linkami do źródeł** · c) panel analityczny · d) aplikacja Gemini
-61. AI Act dzieli systemy AI według:
+63. AI Act dzieli systemy AI według:
     a) ceny · **b) poziomu ryzyka** · c) kraju producenta · d) liczby użytkowników
-62. Od 2 sierpnia 2026 AI Act wymaga m.in.:
+64. Od 2 sierpnia 2026 AI Act wymaga m.in.:
     a) zakazu wszystkich reklam z AI · **b) informowania, że rozmawia się z chatbotem, i oznaczania treści typu deepfake** · c) rejestracji każdego obrazu z AI w urzędzie · d) płatnej licencji na AI
-63. Kierowanie reklam na podstawie danych wrażliwych (np. zdrowia, poglądów) jest w UE:
+65. Kierowanie reklam na podstawie danych wrażliwych (np. zdrowia, poglądów) jest w UE:
     a) dozwolone za zgodą platformy · **b) zakazane przez akt o usługach cyfrowych (DSA)** · c) dozwolone tylko w Google · d) dozwolone dla dużych firm
-64. Uprzedzenie modelu (bias) to:
+66. Uprzedzenie modelu (bias) to:
     a) odmowa odpowiedzi · **b) systematyczne zniekształcenie wyników, np. powielanie stereotypów** · c) zbyt wysoka temperatura · d) błąd połączenia
-65. Wygenerowane przez AI opinie klientów na stronie sklepu:
+67. Wygenerowane przez AI opinie klientów na stronie sklepu:
     a) są dozwolone, jeśli brzmią realistycznie · **b) wprowadzają w błąd i są nieuczciwą praktyką rynkową** · c) są wymagane przez platformy · d) są dozwolone bez oznaczenia
-66. Shadow AI to:
+68. Shadow AI to:
     a) AI działające nocą · **b) używanie przez pracowników narzędzi AI niezatwierdzonych przez firmę** · c) ciemny motyw interfejsu · d) model bez dostępu do internetu
-67. GEO (Generative Engine Optimization) to:
+69. GEO (Generative Engine Optimization) to:
     a) pozycjonowanie map · **b) dbanie o widoczność marki w odpowiedziach generowanych przez AI** · c) geolokalizacja reklam · d) format grafiki
-68. Obowiązek AI literacy w AI Act oznacza, że:
+70. Obowiązek AI literacy w AI Act oznacza, że:
     a) każdy musi umieć programować · **b) firmy używające AI dbają o odpowiednią wiedzę pracowników o AI** · c) AI musi umieć czytać · d) szkoły uczą AI od podstawówki
 
 ## Źródła faktów (stan: październik 2026)

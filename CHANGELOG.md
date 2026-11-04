@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.27.0] - 2026-11-04
+
+### Added
+- „AI w marketingu” zaj. 5 (`/s/ai-5`): slajd o Higgsfield jako platformie zbiorczej (modele wielu firm, ruchy kamery, szablony UGC, ceny i ograniczenia) i slajd o awatarach i reklamach UGC z AI (gdzie się sprawdzają, granice: fałszywe opinie, wizerunek, oznaczanie).
+- 2 nowe pytania do puli egzaminacyjnej (razem 70).
+
+### Changed
+- Zaj. 5:
+  - limity Flow przeliczone na Google AI Pro (1000 kredytów miesięcznie; Lite około 10, Fast około 20, Quality około 100);
+  - zadanie 1 działa bez kreacji z zajęć 4, bo obrazy startowe można wygenerować w Gemini;
+  - uwagi do CapCut: darmowe konto bez karty, znak wodny tylko przy elementach Pro, nie włączać okresu próbnego.
+
 ## [0.26.0] - 2026-10-28
 
 ### Added

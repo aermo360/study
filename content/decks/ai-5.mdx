@@ -35,7 +35,7 @@ description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele w
 <Head kicker="Plan">Dzisiaj</Head>
 
 <Agenda>
-  <AgendaItem title="Wykład" note="Jak działa wideo z AI, polecenie wideo, ograniczenia, narzędzia, koszty, montaż" />
+  <AgendaItem title="Wykład" note="Jak działa wideo z AI, polecenie wideo, ograniczenia, narzędzia, Higgsfield, awatary i UGC, koszty, montaż" />
   <AgendaItem title="Pokaz" note="Jedno ujęcie z obrazu produktu i jego poprawki" />
   <AgendaItem title="Zadanie 1 · 25 min" note="Scenariusz i storyboard spotu 15 s" />
   <AgendaItem title="Zadanie 2 · 55 min" note="Ujęcia z obrazów w Google Flow" />
@@ -196,25 +196,107 @@ description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele w
 
 | Narzędzie | Co robi | Dostęp |
 | --- | --- | --- |
-| Google Flow (Veo) | Ujęcia z tekstu i obrazów, sceny, klatka początkowa i końcowa | Darmowe dzienne kredyty, więcej w Google AI |
-| Aplikacja Gemini | Krótkie wideo z polecenia | Zwykle w płatnej subskrypcji Google AI |
+| Google Flow (Veo) | Ujęcia z tekstu i obrazów, sceny, klatka początkowa i końcowa | 1000 kredytów miesięcznie w Google AI Pro |
+| Aplikacja Gemini | Krótkie wideo z polecenia | W Google AI Pro, z dziennym limitem |
 | Runway, Kling, Luma, Sora | Modele wideo innych firm | Kredyty na start, potem płatne |
+| Higgsfield | Wiele modeli w jednym miejscu, ruchy kamery, reklamy UGC | Płatne, darmowy plan prawie bez wideo |
 | ComfyUI z Wan | Otwarte modele na własnym komputerze | Darmowe, wymaga mocnej karty graficznej |
 | CapCut | Montaż, napisy, efekty, część funkcji AI | Darmowy plan z ograniczeniami |
 
 <Notes>
 
-**O czym mówisz:** Pięć narzędzi, z których dziś korzysta się w marketingu wideo z AI. Na zajęciach używamy Flow i CapCut, bo są dostępne za darmo.
+**O czym mówisz:** Sześć narzędzi, z których dziś korzysta się w marketingu wideo z AI. Na zajęciach używamy Flow i CapCut: Flow jest w Google AI Pro, które macie, a CapCut ma darmowy plan.
 
-**Co widać, wiersz po wierszu:** Google Flow: narzędzie Google do filmów z AI, oparte na modelach Veo. Robi ujęcia z tekstu i obrazów, pozwala ustawić klatkę początkową i końcową oraz składać sceny. Ma darmową dzienną pulę kredytów. Aplikacja Gemini: generuje krótkie wideo z polecenia, ale zwykle w płatnej subskrypcji. Runway, Kling, Luma, Sora: modele wideo innych firm, z kredytami na start. ComfyUI z modelami Wan: otwarte modele działające na własnym komputerze, darmowe, ale wymagają mocnej karty graficznej i czasu. CapCut: montaż, napisy, efekty i część funkcji AI w darmowym planie.
+**Co widać, wiersz po wierszu:** Google Flow: narzędzie Google do filmów z AI, oparte na modelach Veo. Robi ujęcia z tekstu i obrazów, pozwala ustawić klatkę początkową i końcową oraz składać sceny. Ma darmową dzienną pulę kredytów. Aplikacja Gemini: generuje krótkie wideo z polecenia, ale zwykle w płatnej subskrypcji. Runway, Kling, Luma, Sora: modele wideo innych firm, z kredytami na start. Higgsfield: platforma, która zbiera wiele takich modeli w jednym miejscu i dokłada gotowe ruchy kamery oraz szablony reklam, więcej na następnym slajdzie. ComfyUI z modelami Wan: otwarte modele działające na własnym komputerze, darmowe, ale wymagają mocnej karty graficznej i czasu. CapCut: montaż, napisy, efekty i część funkcji AI w darmowym planie.
 
 **Pojęcia:** Veo to rodzina modeli wideo Google. Kredyt to jednostka rozliczenia w narzędziu, każdy klip zużywa ich określoną liczbę. Otwarty model, po angielsku open-weight, to model, którego pliki można pobrać i uruchomić u siebie. Wan to rodzina otwartych modeli wideo, popularna w ComfyUI.
 
-**Darmowe limity według opisów z jesieni 2026:** Flow daje użytkownikom bez subskrypcji około 50 kredytów dziennie, a najtańszy klip Veo kosztuje około 10, więc to kilka ujęć dziennie. Najwyższa jakość Veo wymaga wielokrotnie więcej kredytów niż dzienna darmowa pula. Kredyty nie przechodzą na kolejny dzień. Wszystkie klipy mają niewidoczny znak wodny SynthID.
+**Limity według opisów z jesieni 2026:** Google AI Pro daje w Flow 1000 kredytów miesięcznie. Klip Veo Lite kosztuje około 10 kredytów, Veo Fast około 20, a najwyższa jakość, Veo Quality, około 100. To miesięcznie około 100 klipów Lite, 50 Fast albo 10 Quality. Bez subskrypcji Flow daje około 50 kredytów dziennie. Pula jest miesięczna, więc student, który dziś zrobi wszystko w Quality, nie będzie miał kredytów na resztę miesiąca. Wszystkie klipy mają niewidoczny znak wodny SynthID.
 
 **Uwaga:** ceny i limity zmieniają się co kilka miesięcy. Sprawdź przed zajęciami na labs.google/flow.
 
-**Źródła:** opisy cennika Google Flow i Veo z 2026 roku (diyai.io, costbench.com), dokumentacja Google Labs.
+**Źródła:** opisy cennika Google Flow i Veo z 2026 roku (diyai.io, cloudzero.com, costgoat.com), dokumentacja Google Labs.
+
+</Notes>
+
+---
+
+<Head kicker="Platformy zbiorcze">Higgsfield: wiele modeli, jedno studio</Head>
+
+<TwoCol>
+<Col label="Co daje">
+
+- Veo, Kling, Seedance i inne modele w jednym miejscu
+- Nazwane ruchy kamery zamiast opisu słowami
+- Gotowe szablony reklam i filmów UGC
+- Gadający awatar i synchronizacja ust
+- Reklama produktu z adresu strony sklepu
+
+</Col>
+<Col label="O czym pamiętać" panel>
+
+- Płatny: plany od około 15–20 $ miesięcznie
+- Ten sam model drożej niż u producenta
+- Prawa do użytku komercyjnego zależą od planu
+- Szablony dają filmy podobne do cudzych
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Obok narzędzi producentów modeli, takich jak Flow od Google, powstały platformy zbiorcze. Najgłośniejsza z nich w 2026 roku to Higgsfield. Nie ma jednego własnego modelu, tylko daje dostęp do wielu cudzych i dokłada do nich narzędzia dla twórców reklam. Na zajęciach z niego nie korzystamy, bo darmowy plan praktycznie nie pozwala generować wideo, ale w agencjach to dziś popularne narzędzie.
+
+**Co widać:** Po lewej, co daje. Modele wideo wielu firm, np. Veo od Google, Kling od Kuaishou i Seedance od ByteDance, w jednym miejscu i za jedne kredyty. Ruchy kamery wybierane z listy gotowych ustawień, np. najazd, obrót wokół obiektu, szybkie przybliżenie, zamiast opisywania ich w poleceniu. Szablony reklam i filmów UGC, czyli takich, które wyglądają, jakby nagrał je klient. Gadające awatary z synchronizacją ust z nagranym albo wygenerowanym głosem. Reklama produktu tworzona z adresu strony produktu w sklepie. Po prawej ograniczenia. Higgsfield jest płatny, a ceny w różnych źródłach różnią się. Za ten sam model płaci się zwykle więcej niż bezpośrednio u producenta, bo platforma dolicza swoją marżę. Prawo do użycia filmów w reklamach komercyjnych zależy od planu. Gotowe szablony sprawiają, że wiele reklam wygląda podobnie.
+
+**Pojęcia:** Platforma zbiorcza, po angielsku aggregator, to serwis, który daje dostęp do modeli wielu firm przez jeden interfejs. UGC (User-Generated Content) to treści tworzone przez użytkowników, a w reklamie: filmy w stylu nagrania klienta telefonem. Synchronizacja ust, po angielsku lip sync, to dopasowanie ruchu ust postaci do ścieżki głosu. Ustawienie kamery z listy, po angielsku camera preset, to gotowy, nazwany ruch kamery.
+
+**Kiedy agencja za to płaci:** gdy potrzebuje porównać kilka modeli na tym samym ujęciu, szybko robić dużo wariantów reklam UGC albo dokładnie sterować ruchem kamery. Pojedynczy marketer z subskrypcją Google zwykle wystarczy mu Flow.
+
+**Uwaga:** Higgsfield szybko się zmienia: nowe modele, funkcje i ceny pojawiają się co kilka tygodni. W 2026 roku firma pozyskała duże finansowanie, m.in. od NVIDII. Sprawdź aktualną ofertę przed zajęciami.
+
+**Źródła:** recenzje i cenniki Higgsfield z 2026 roku (krea.ai, heygen.com, creatify.ai, fluxnote.io), blog Higgsfield, unite.ai (finansowanie).
+
+</Notes>
+
+---
+
+<Head kicker="Awatary i UGC">Reklama z gadającą głową</Head>
+
+<TwoCol>
+<Col label="Gdzie się sprawdza">
+
+- Wersje językowe tego samego filmu
+- Instrukcja, szkolenie, prezentacja produktu
+- Szybkie testy wielu wersji scenariusza
+- Postać marki, wyraźnie wymyślona
+
+</Col>
+<Col label="Granice" alt>
+
+- Awatar jako „zadowolony klient”: fałszywa opinia
+- Twarz albo głos prawdziwej osoby bez zgody
+- Realistyczny awatar bez oznaczenia
+- Obietnice, których nikt naprawdę nie sprawdził
+
+</Col>
+</TwoCol>
+
+<Caption>Narzędzia: HeyGen, Synthesia, Higgsfield, a także awatary w CapCut. Darmowe plany zwykle dają kilka krótkich filmów ze znakiem wodnym.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Filmy z osobą mówiącą prosto do kamery to jeden z najczęstszych formatów w reklamach na TikToku, Instagramie i Facebooku. AI potrafi dziś wygenerować taką osobę, czyli awatara, i włożyć jej w usta dowolny tekst. To bardzo tanie i bardzo ryzykowne.
+
+**Co widać:** Po lewej, gdzie awatar ma sens. Wersje językowe tego samego filmu: nagrywa się raz, a awatar mówi po niemiecku i hiszpańsku. Instrukcje, szkolenia i prezentacje produktu, gdzie nikt nie udaje klienta. Szybkie testy wielu wersji scenariusza przed nagraniem prawdziwego filmu. Postać marki, która jest wyraźnie wymyślona, jak maskotka. Po prawej granice. Awatar przedstawiony jako zadowolony klient to fałszywa opinia, czyli nieuczciwa praktyka rynkowa. Użycie twarzy albo głosu prawdziwej osoby bez jej zgody narusza jej prawa. Realistyczny awatar w reklamie trzeba oznaczyć jako treść z AI. Awatar nie może obiecywać efektów, których nikt nie sprawdził.
+
+**Pojęcia:** Awatar AI to wygenerowana postać, która mówi podany tekst z dopasowanym ruchem ust i mimiką. Gadająca głowa, po angielsku talking head, to film z osobą mówiącą do kamery w zbliżeniu. Reklama UGC to reklama w stylu nagrania zwykłego klienta. Twórca UGC to osoba, której marka płaci za nagranie takiego filmu, i to jej prawdziwa opinia ma wartość.
+
+**Prawo:** dyrektywa o nieuczciwych praktykach handlowych i polska ustawa o przeciwdziałaniu nieuczciwym praktykom rynkowym zakazują fałszywych opinii konsumentów. AI Act wymaga oznaczania realistycznych treści typu deepfake. Platformy reklamowe wymagają zaznaczenia treści z AI w realistycznych reklamach.
+
+**Pytanie do sali:** czy reklama, w której awatar mówi „używam tego kremu od miesiąca”, jest w porządku, jeśli w rogu jest napis „AI”? Odpowiedź: nie, bo oznaczenie nie zmienia tego, że to wymyślona opinia.
+
+**Źródła:** cenniki HeyGen i Synthesia (2026), dyrektywa 2005/29/WE ze zmianami z dyrektywy Omnibus, AI Act art. 50, zasady reklamowe Meta i TikTok.
 
 </Notes>
 
@@ -228,7 +310,7 @@ description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele w
 - 15 s = 4–5 ujęć po 3–4 s
 - Na każde ujęcie 2–3 próby
 - Razem 10–15 generacji
-- To kilka dni darmowej puli jednego konta
+- W Google AI Pro: 100–300 z 1000 kredytów
 
 </Col>
 <Col label="Jak oszczędzać" panel>
@@ -245,7 +327,7 @@ description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele w
 
 **O czym mówisz:** Wideo z AI jest tanie w porównaniu z ekipą filmową, ale nie jest darmowe. Prosty rachunek pomaga zaplanować pracę i budżet.
 
-**Co widać:** Po lewej rachunek dla spotu 15 sekund: cztery, pięć ujęć po trzy, cztery sekundy, na każde dwie, trzy próby, razem 10 do 15 generacji. W darmowym planie Flow to kilka dni puli jednego konta, dlatego na zajęciach pracujemy w parach i łączymy kreacje z obrazami. Po prawej, jak oszczędzać: dopracować obraz przed animacją, używać najtańszego modelu do prób, a lepszego tylko do ujęć finalnych, robić krótkie ujęcia, a część spotu zbudować z grafik i zdjęć z efektem ruchu w montażu.
+**Co widać:** Po lewej rachunek dla spotu 15 sekund: cztery, pięć ujęć po trzy, cztery sekundy, na każde dwie, trzy próby, razem 10 do 15 generacji. W Lite to około 100–150 kredytów, a z ujęciami finalnymi w Fast do około 300, czyli mniej więcej jedna trzecia miesięcznej puli Google AI Pro. Dlatego w grupie dzielimy ujęcia między konta, a Quality zostawiamy najwyżej na jedno, najważniejsze ujęcie. Po prawej, jak oszczędzać: dopracować obraz przed animacją, używać najtańszego modelu do prób, a lepszego tylko do ujęć finalnych, robić krótkie ujęcia, a część spotu zbudować z grafik i zdjęć z efektem ruchu w montażu.
 
 **Pojęcia:** Generacja to jedno uruchomienie modelu. Efekt Kena Burnsa to powolne przybliżanie i przesuwanie nieruchomego zdjęcia w montażu, który daje wrażenie ruchu bez AI. Wersja robocza to tańszy podgląd przed finalną jakością.
 
@@ -316,7 +398,7 @@ description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele w
 
 **Źródła:** AI Act art. 50, zasady reklamowe Meta i TikTok dotyczące treści z AI, Google DeepMind (SynthID).
 
-**Czas:** około 30. minuty. Teraz pokaz.
+**Czas:** około 35. minuty. Teraz pokaz.
 
 </Notes>
 
@@ -350,7 +432,7 @@ description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele w
 
 <Exercise title="Scenariusz i storyboard" time="25 min" result="Scenariusz spotu 15 s w tabeli: 4–5 ujęć z czasem, obrazem startowym, poleceniem wideo i tekstem na ekranie.">
 
-1. Weźcie produkt i kreacje z zajęć 4.
+1. Weźcie produkt i kreacje z zajęć 4 albo wygenerujcie w **Gemini** 2–3 obrazy produktu w scenach.
 2. Poproście **Gemini** o 3 pomysły na spot 15 s według schematu: hook, problem, produkt, dowód, wezwanie.
 3. Wybierzcie jeden i rozpiszcie go w tabeli na **4–5 ujęć** po 2–4 sekundy.
 4. Do każdego ujęcia: obraz startowy, polecenie wideo z pięciu części, tekst na ekranie.
@@ -362,7 +444,7 @@ description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele w
 
 **O czym mówisz:** Pierwsze zadanie, krótkie, ale najważniejsze: dobry scenariusz oszczędza kredyty i czas w zadaniu 2.
 
-**Co robią studenci:** Biorą produkt i kreacje z zajęć 4. Proszą Gemini o trzy pomysły na spot. Wybierają jeden i rozpisują go w tabeli: czas, obraz startowy, polecenie wideo, tekst na ekranie. Pilnują, żeby każde ujęcie miało jedną akcję.
+**Co robią studenci:** Biorą produkt i kreacje z zajęć 4. Kto ich nie ma, generuje w aplikacji Gemini dwa, trzy obrazy produktu w scenach, to około 5 minut. Proszą Gemini o trzy pomysły na spot. Wybierają jeden i rozpisują go w tabeli: czas, obraz startowy, polecenie wideo, tekst na ekranie. Pilnują, żeby każde ujęcie miało jedną akcję.
 
 **Przykład wiersza tabeli:** „0–3 s · obraz: butelka na plecaku w Tatrach · polecenie: zbliżenie, kamera powoli odjeżdża, słońce wychodzi zza grani, poranne światło, szum wiatru · tekst: »Gdzie Ty, tam ona«”.
 
@@ -386,11 +468,13 @@ description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele w
 
 <Notes>
 
-**O czym mówisz:** Drugie zadanie, najdłuższe: generowanie ujęć. Pary dzielą się pracą i kredytami.
+**O czym mówisz:** Drugie zadanie, najdłuższe: generowanie ujęć. Grupa dzieli ujęcia między konta, każdy generuje inne. Próby w Veo Lite, finał w Fast, Quality najwyżej raz.
 
 **Co robią studenci:** Zakładają projekt w Flow. Dla każdego ujęcia wgrywają obraz startowy i wpisują polecenie. Na próby używają najtańszego modelu, notują, co działało. Wybierają najlepsze wersje i pobierają pliki.
 
-**Typowe problemy:** skończone kredyty, wtedy druga osoba w parze generuje na swoim koncie, a brakujące ujęcia zastępuje się w montażu grafiką z efektem ruchu. Model zmienia produkt: krótsze ujęcie i polecenie „bez zmian produktu i etykiety”. Konto bez dostępu: osoby poniżej 18 lat albo konto uczelniane z blokadą, wtedy prywatne konto.
+**Kredyty:** Google AI Pro daje 1000 kredytów miesięcznie, Lite kosztuje około 10, Fast około 20, Quality około 100. Powiedz na starcie, że pula musi wystarczyć na cały miesiąc, także na zajęcia 6.
+
+**Typowe problemy:** skończone kredyty, wtedy inna osoba w grupie generuje na swoim koncie, a brakujące ujęcia zastępuje się w montażu grafiką z efektem ruchu. Model zmienia produkt: krótsze ujęcie i polecenie „bez zmian produktu i etykiety”. Konto bez dostępu: osoby poniżej 18 lat albo konto uczelniane z blokadą, wtedy prywatne konto.
 
 **Plan B, jeśli Flow nie działa w sali:** ComfyUI z otwartym modelem wideo na komputerach z odpowiednią kartą graficzną, albo darmowe kredyty startowe w innym narzędziu. Sprawdź przed zajęciami.
 
@@ -422,7 +506,7 @@ description: "Zajęcia 5 (3 h): wideo z AI w marketingu. Jak działają modele w
 
 **Na co zwrócić uwagę przy ocenie:** czy spot ma 15 sekund i czytelny przekaz bez dźwięku, czy tekst jest w strefie bezpiecznej, czy jest wezwanie do działania.
 
-**Uwaga do CapCut:** część funkcji AI i efektów jest płatna albo dodaje znak wodny. Podstawowy montaż, tekst i eksport działają w darmowym planie. Sprawdź przed zajęciami, czy eksport w darmowym planie nie dodaje znaku wodnego.
+**Uwaga do CapCut:** darmowe konto nie wymaga karty płatniczej, wystarczy logowanie np. kontem Google. Podstawowy montaż, tekst i eksport do 1080p działają za darmo. Znak wodny i prośba o płatność pojawiają się przy elementach oznaczonych jako Pro: części szablonów, efektów, czcionek i funkcji AI. Niech studenci nie włączają darmowego okresu próbnego Pro, bo ten może wymagać karty i po kilku dniach zamienia się w płatną subskrypcję. Końcówkę szablonu z logo CapCut można usunąć z osi czasu.
 
 **Czas:** 40 minut. Potem około 15 minut na pokazanie spotów na rzutniku.
 
