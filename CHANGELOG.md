@@ -2,6 +2,22 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.30.0] - 2026-11-07
+
+### Added
+- Gra „Bitwa o `<body>`”: tryb przygodowy obejmuje całą grę. Doszły regiony 2–6 i zamek bossa, każdy z własną mapą, questami, potworami dla wszystkich zadań świata, tabliczkami, strażnikiem bramy i ukrytą skrzynią:
+  - **Las Linków** (świat 2): Zbłądzisław od ścieżek względnych, Alticja od `alt`, Janusz Tabelka, Kapitan Kotwica.
+  - **Kolorowe Bagna CSS** (świat 3): Ropuch Sigma, Grażyna Gradient, streamer xX_Selektor_Xx, Inspektor Zbadajski.
+  - **Góry Pudełkowe** (świat 4): kurier Paczkomaciej, Seba Grindset, Janusz Importański, Kodziulo w schronisku.
+  - **Port Flex** (świat 5): Flexata (unboxing flexboxa), Bosman Napinacz, Dziadek Zoomek, nocny streamer Gridek.
+  - **Biblioteka Dostępności** (świat 6): Sentag, Pani Aria (szepcze jak czytnik ekranu), robot Guglarz, Dziadek Opengraf.
+  - **Zamek Zupy z Divów** (boss): Wielka Zupa z Divów z fazą „Skibidi Zupa”, hymn Skrolima przed walką.
+- Brama prowadzi do następnego regionu po zaliczeniu 67% poprzedniego. Mapa świata (M) teleportuje do odblokowanych regionów i pokazuje ich nazwy.
+
+### Changed
+- Mgła i pozycja są zapamiętywane osobno dla każdego regionu, rozmowy z NPC liczą się per region, a wskazówka na mapie pochodzi z bieżącego regionu.
+- W zamku bossa karty chaosu nie działają także w trybie przygodowym.
+
 ## [0.29.0] - 2026-11-06
 
 ### Added
