@@ -52,6 +52,15 @@ function load(storeKey: string): Saved | null {
   }
 }
 
+/** Stan z przeglądarki po zmianie mapy (wdrożenie) może wskazywać ścianę albo nieistniejący region: wtedy start regionu. */
+function sanitize(s: Saved | null): Saved | null {
+  if (!s) return null;
+  const r = REGIONS[s.region];
+  if (!r) return null;
+  const g = parseMap(r.map);
+  return walkable(g, s.pos) ? s : { ...s, pos: r.spawn, dir: "down" };
+}
+
 function fresh(region: WorldId): Saved {
   const r = REGIONS[region]!;
   return { region, pos: r.spawn, dir: "down", fog: [], accepted: [], acceptedAt: {}, talked: [], rewarded: [], hats: [], hat: "", steps: 0 };
@@ -62,6 +71,7 @@ export function Adventure({
   me,
   mates,
   reversed,
+  paused,
   onToast,
   onListMode,
   onRegion,
@@ -70,13 +80,15 @@ export function Adventure({
   me: { id: number; emoji: string };
   mates: Mate[];
   reversed: boolean;
+  /** Pauza prowadzącego: mapa stoi (bez ruchu i rozmów). */
+  paused: boolean;
   onToast: (t: string) => void;
   onListMode: (world: WorldId) => void;
   /** Region, w którym jest gracz (np. w zamku bossa karty chaosu nie działają). */
   onRegion?: (world: WorldId) => void;
 }) {
   const storeKey = `gra-adv-${code}-${me.id}`;
-  const [saved, setSaved] = useState<Saved>(() => load(storeKey) ?? fresh(1));
+  const [saved, setSaved] = useState<Saved>(() => sanitize(load(storeKey)) ?? fresh(1));
   const region = REGIONS[saved.region] ?? REGIONS[1]!;
   const grid = useMemo(() => parseMap(region.map), [region]);
   const fog = useMemo(() => reveal(new Set(saved.fog), grid, saved.pos), [saved.fog, grid, saved.pos]);
@@ -146,19 +158,34 @@ export function Adventure({
   const blockers = useMemo(() => new Set(at.keys()), [at]);
   const quests = useMemo(() => region.quests.map((q) => questProgress(q, statuses, accepted)), [region, statuses, accepted]);
 
-  const sendPosition = useCallback(
-    (s: Saved) => {
+  // Pozycja dla drużyny: wysyłana po zmianie (najwyżej co ~1 s) i co 8 s jako „żyję”, także gdy gracz stoi
+  // (wpis na serwerze wygasa po 20 s). Pierwsza wysyłka od razu po wejściu, więc widać też nowo dołączonych.
+  const latest = useRef(saved);
+  useEffect(() => {
+    latest.current = saved;
+  });
+  useEffect(() => {
+    let sentKey = "";
+    const tick = () => {
+      const s = latest.current;
+      const k = `${s.region}:${s.pos.x},${s.pos.y}:${s.dir}`;
       const now = Date.now();
-      if (now - lastSent.current < 900) return;
+      if (k === sentKey && now - lastSent.current < 8000) return;
+      sentKey = k;
       lastSent.current = now;
       void fetch(`/api/gra/${code}/pozycja`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ region: s.region, x: s.pos.x, y: s.pos.y, dir: s.dir }),
       }).catch(() => undefined);
-    },
-    [code],
-  );
+    };
+    const first = setTimeout(tick, 0);
+    const t = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(t);
+    };
+  }, [code]);
 
   // Nowa Zemsta Buga odradza się w najbliższym wolnym punkcie przy graczu (a nie gdzieś we mgle).
   useEffect(() => {
@@ -197,10 +224,9 @@ export function Adventure({
       const nextFog = reveal(fog, grid, pos);
       const next = { ...saved, pos, dir, steps: saved.steps + 1, fog: [...nextFog] };
       setSaved(next);
-      sendPosition(next);
       if (next.steps === 67) achieve("six-seven");
     },
-    [fog, grid, saved, sendPosition, achieve],
+    [fog, grid, saved, achieve],
   );
 
   // ---- Interakcje ----
@@ -308,7 +334,7 @@ export function Adventure({
     [talk, saved.hats, achieve, adv, onListMode, travel, onToast],
   );
 
-  const busy = !!dialog || !!foe || log || worldMap;
+  const busy = paused || !!dialog || !!foe || log || worldMap;
 
   const move = useCallback(
     (d: Dir) => {

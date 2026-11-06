@@ -2,7 +2,11 @@ import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 import { sessionById, standingsOf, teamsOf } from "@/lib/game/data";
 
-const cell = (v: string | number) => `"${String(v).replaceAll('"', '""')}"`;
+/** Komórka CSV. Tekst zaczynający się od = + - @ dostaje apostrof, żeby arkusz nie potraktował go jak formuły (nick „-2+3”). */
+const cell = (v: string | number) => {
+  const text = typeof v === "string" && /^[=+\-@]/.test(v) ? `'${v}` : String(v);
+  return `"${text.replaceAll('"', '""')}"`;
+};
 
 /** Wyniki gry do arkusza: gracz, drużyna, punkty, zadania, światy. */
 export async function GET(_req: Request, ctx: RouteContext<"/panel/gra/[id]/csv">) {

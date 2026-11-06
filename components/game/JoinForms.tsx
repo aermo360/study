@@ -41,21 +41,8 @@ export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: Te
   const [emoji, setEmoji] = useState(PLAYER_EMOJIS[0]);
   const [teamId, setTeamId] = useState<number | null>(null);
   const [pin, setPin] = useState("");
-  const [shownPin, setShownPin] = useState("");
   const [error, setError] = useState("");
   const [busy, start] = useTransition();
-
-  if (shownPin)
-    return (
-      <div className="gra-stack gra-center">
-        <p>Jesteś w grze! Twój PIN do powrotu, gdy zamkniesz przeglądarkę:</p>
-        <p className="gra-pin">{shownPin}</p>
-        <p className="gra-small gra-muted">Zapisz go albo zrób zdjęcie. Nikomu nie podawaj, to Twój klucz do punktów.</p>
-        <button type="button" className="gra-btn gra-btn--primary" onClick={() => router.refresh()} autoFocus>
-          Zapisałem, gramy →
-        </button>
-      </div>
-    );
 
   if (mode === "rejoin")
     return (
@@ -99,7 +86,6 @@ export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: Te
           if (!r.ok) return setError(r.error);
           // Akcja ustawia ciasteczko, więc Next od razu przerysowuje stronę jako grę: PIN pokaże GameClient.
           sessionStorage.setItem(`gra-pin-${code}`, r.pin);
-          setShownPin(r.pin);
         });
       }}
     >

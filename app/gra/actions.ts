@@ -21,7 +21,6 @@ import {
   pinMatches,
   sessionByCode,
   setPlayerCookie,
-  teamSizes,
   toAnswerLite,
   type GamePlayerRow,
   type GameSessionRow,
@@ -109,15 +108,25 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
     .from(gameTeams)
     .where(and(eq(gameTeams.id, Number(input.teamId) || 0), eq(gameTeams.sessionId, session.id)));
   if (!team) return fail("Wybierz drużynę.");
-  if (((await teamSizes(session.id)).get(team.id) ?? 0) >= session.maxTeamSize) return fail(`${team.name} ma już komplet. Wybierz inną drużynę.`);
 
   const pin = newPin();
   const { token, tokenHash } = newPlayerSecret();
   try {
-    const [player] = await db
-      .insert(gamePlayers)
-      .values({ sessionId: session.id, teamId: team.id, nickname: nick.data, emoji, tokenHash, pinHash: pinHash(session.id, nick.data, pin) })
-      .returning();
+    // Blokada wiersza drużyny: dwa równoczesne dołączenia nie przekroczą limitu miejsc.
+    const player = await db.transaction(async (tx) => {
+      await tx.select({ id: gameTeams.id }).from(gameTeams).where(eq(gameTeams.id, team.id)).for("update");
+      const [{ n }] = await tx
+        .select({ n: sql<number>`count(*)::int` })
+        .from(gamePlayers)
+        .where(and(eq(gamePlayers.teamId, team.id), eq(gamePlayers.kicked, false)));
+      if (n >= session.maxTeamSize) return null;
+      const [row] = await tx
+        .insert(gamePlayers)
+        .values({ sessionId: session.id, teamId: team.id, nickname: nick.data, emoji, tokenHash, pinHash: pinHash(session.id, nick.data, pin) })
+        .returning();
+      return row;
+    });
+    if (!player) return fail(`${team.name} ma już komplet. Wybierz inną drużynę.`);
     await setPlayerCookie(player.id, token);
     await addEvent({ sessionId: session.id, kind: "join", teamId: team.id, playerId: player.id, message: `${emoji} ${nick.data} dołącza do drużyny ${team.emoji} ${team.name}` });
     invalidateStandings(session.id);
@@ -344,6 +353,8 @@ async function finishTask(
   if (correct && earnsCard(streak)) {
     events.push({ kind: "streak", message: `🔥 ${who}: ${streak} poprawnych z rzędu!` });
     if (ctx.session.cardsEnabled) {
+      // Blokada drużyny: dwóch graczy z serią w tej samej chwili nie przekroczy limitu kart.
+      await tx.select({ id: gameTeams.id }).from(gameTeams).where(eq(gameTeams.id, player.teamId)).for("update");
       const held = await tx
         .select({ id: gameCards.id })
         .from(gameCards)
@@ -485,8 +496,11 @@ export async function takeHint(code: string, taskId: string): Promise<Result<{ h
 export async function skipTask(code: string, taskId: string): Promise<Result<object>> {
   const ctx = await context(code);
   if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const why = blocked(ctx.session);
+  if (why) return fail(why);
   const task = getTask(taskId);
   if (!task || task.rematch) return fail("Rewanżu nie można pominąć. 🔁");
+  if (!available(task, await answersOf(ctx.player.id))) return fail("To zadanie nie jest teraz dostępne.");
   await db
     .insert(gameAnswers)
     .values({ playerId: ctx.player.id, taskId: task.id, skippedAt: new Date() })

@@ -37,6 +37,8 @@ export function DialogueBox({ dialog, onClose }: { dialog: Dialog; onClose: () =
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Na linii z wyborami Enter/Spacja należą do przycisku z fokusem (np. „Przyjmuję questa”).
+      if (last && !typing && dialog.choices?.length && (e.key === "Enter" || e.key === " ")) return;
       if (["Enter", " ", "e", "E"].includes(e.key)) {
         e.preventDefault();
         advance();

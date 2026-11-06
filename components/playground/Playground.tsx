@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { indentOnKey } from "./codeKeys";
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { DemoFrame } from "@/components/slides/DemoFrame";
 import { browserStore, clearDraft, loadDraft, saveDraft } from "@/lib/playground-store";
@@ -99,21 +100,10 @@ function Editor({ storageKey, starter, title, backHref }: Props) {
       escaped.current = true; // Esc, potem Tab: wyjście z pola klawiaturą
       return;
     }
-    const plain = !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey;
     const wasEscaped = escaped.current;
     escaped.current = false;
-    if (!plain || (e.key !== "Tab" && e.key !== "Enter") || (e.key === "Tab" && wasEscaped)) return;
-
-    const el = e.currentTarget;
-    const { selectionStart: start, selectionEnd: end, value } = el;
-    // Tab = dwie spacje; Enter zachowuje wcięcie bieżącej linii.
-    const insert = e.key === "Tab" ? "  " : `\n${/^[ \t]*/.exec(value.slice(value.lastIndexOf("\n", start - 1) + 1, start))![0]}`;
-    e.preventDefault();
-    // insertText zachowuje historię cofania (Ctrl+Z); gdy przeglądarka go nie obsługuje, podmieniamy tekst sami.
-    if (!document.execCommand("insertText", false, insert)) {
-      change({ [field]: value.slice(0, start) + insert + value.slice(end) });
-      requestAnimationFrame(() => el.setSelectionRange(start + insert.length, start + insert.length));
-    }
+    if (e.key === "Tab" && wasEscaped) return; // Esc, potem Tab: wyjście z pola
+    indentOnKey(e, (value) => change({ [field]: value }));
   };
 
   const pane = (field: keyof Code, file: string, grow: string) => (

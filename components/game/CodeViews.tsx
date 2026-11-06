@@ -1,26 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { checkSelector, runRules, widthsFor, type CheckResult } from "@/lib/game/checks";
 import type { Snippet } from "@/lib/game/types";
 import type { ViewProps } from "./ClosedViews";
+import { indentOnKey } from "@/components/playground/codeKeys";
 import { GameFrame } from "./GameFrame";
 import { CodeBlock, Rich } from "./Rich";
 
-/** Tab = dwie spacje, Enter zachowuje wcięcie (jak w piaskownicy, components/playground/Playground.tsx). */
-function onCodeKey(e: KeyboardEvent<HTMLTextAreaElement>, set: (v: string) => void) {
-  if (e.shiftKey || e.metaKey || e.ctrlKey || e.altKey || (e.key !== "Tab" && e.key !== "Enter")) return;
-  const el = e.currentTarget;
-  const { selectionStart: start, selectionEnd: end, value } = el;
-  const insert = e.key === "Tab" ? "  " : `\n${/^[ \t]*/.exec(value.slice(value.lastIndexOf("\n", start - 1) + 1, start))![0]}`;
-  e.preventDefault();
-  if (!document.execCommand("insertText", false, insert)) {
-    set(value.slice(0, start) + insert + value.slice(end));
-    requestAnimationFrame(() => el.setSelectionRange(start + insert.length, start + insert.length));
-  }
-}
-
 function Editor({ label, value, onChange, disabled, rows = 10 }: { label: string; value: string; onChange: (v: string) => void; disabled?: boolean; rows?: number }) {
+  const escaped = useRef(false);
   return (
     <label className="gra-editor">
       <span className="gra-editor__label">{label}</span>
@@ -29,7 +18,15 @@ function Editor({ label, value, onChange, disabled, rows = 10 }: { label: string
         value={value}
         rows={rows}
         onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => onCodeKey(e, onChange)}
+        onKeyDown={(e) => {
+          // Esc, potem Tab: wyjście z pola klawiaturą (jak w piaskownicy).
+          if (e.key === "Escape") escaped.current = true;
+          else if (e.key === "Tab" && escaped.current) escaped.current = false;
+          else {
+            escaped.current = false;
+            indentOnKey(e, onChange);
+          }
+        }}
         spellCheck={false}
         autoCapitalize="off"
         autoCorrect="off"

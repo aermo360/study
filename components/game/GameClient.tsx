@@ -424,6 +424,7 @@ export function GameClient({ code }: { code: string }) {
               me={{ id: state.me.id, emoji: state.me.emoji }}
               mates={state.nearby ?? []}
               reversed={fx.reversed}
+              paused={state.status === "paused"}
               onRegion={setAdvRegion}
               onToast={setToast}
               onListMode={(w) => {
