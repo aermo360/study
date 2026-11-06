@@ -1,0 +1,173 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { ConfirmButton } from "@/components/panel/ConfirmButton";
+import { CopyLink } from "@/components/panel/CopyLink";
+import { Card, Empty, PageTitle } from "@/components/panel/ui";
+import { allTasks } from "@/lib/game/bank";
+import { formatClock } from "@/lib/game/clock";
+import { clockOf, playersOf, sessionAnswers, sessionById, standingsOf, teamsOf } from "@/lib/game/data";
+import { taskNumber } from "@/lib/game/progress";
+import { classInsights } from "@/lib/game/standings";
+import { clockAction, deleteGame, toggleCards, updatePlayer } from "../actions";
+
+export const metadata = { title: "Gra · Study" };
+
+const STATUS = { lobby: "Lobby: czekamy na graczy", running: "Gra trwa", paused: "Pauza", finished: "Koniec gry" } as const;
+
+function ClockButton({ id, action, label, primary }: { id: number; action: string; label: string; primary?: boolean }) {
+  return (
+    <form action={clockAction}>
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="action" value={action} />
+      <button type="submit" className={primary ? "btn btn-primary" : "btn btn-ghost"}>
+        {label}
+      </button>
+    </form>
+  );
+}
+
+export default async function GamePage({ params }: { params: Promise<{ id: string }> }) {
+  await connection();
+  const gameId = Number((await params).id);
+  if (!Number.isInteger(gameId)) notFound();
+  const session = await sessionById(gameId);
+  if (!session) notFound();
+  const [teams, players, standings, answers] = await Promise.all([teamsOf(gameId), playersOf(gameId), standingsOf(gameId), sessionAnswers(gameId)]);
+  const clock = clockOf(session);
+  const tasks = allTasks();
+  const insights = classInsights(tasks, answers);
+  const byId = new Map(tasks.map((t) => [t.id, t]));
+  const points = new Map(standings.players.map((p) => [p.id, p]));
+
+  return (
+    <>
+      <PageTitle
+        eyebrow={<Link href="/panel/gra">← Gry</Link>}
+        sub={`${STATUS[clock.status]} · zostało ${formatClock(clock.remainingS)} · ${players.filter((p) => !p.kicked).length} graczy`}
+        actions={
+          <>
+            <Link href={`/panel/gra/${gameId}/ekran`} className="btn btn-primary" target="_blank">
+              Otwórz rzutnik ↗
+            </Link>
+            <a href={`/panel/gra/${gameId}/csv`} className="btn btn-ghost">
+              Wyniki CSV
+            </a>
+          </>
+        }
+      >
+        {session.title}
+      </PageTitle>
+
+      <Card title="Sterowanie" i={1} aside={<CopyLink path={`/gra/${session.code}`} label="Kopiuj link do gry" />}>
+        <p className="mb-4 text-sm text-muted">
+          Studenci wchodzą na <strong className="text-ink">/gra</strong> i wpisują kod <span className="num text-3xl font-bold text-ink">{session.code}</span>
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {clock.status === "lobby" && <ClockButton id={gameId} action="start" label="▶ Start" primary />}
+          {clock.status === "running" && <ClockButton id={gameId} action="pause" label="⏸ Pauza" />}
+          {clock.status === "paused" && <ClockButton id={gameId} action="resume" label="▶ Wznów" primary />}
+          {clock.status !== "lobby" && <ClockButton id={gameId} action="extend" label="+10 min" />}
+          {clock.status !== "finished" && <ClockButton id={gameId} action="finish" label="🏁 Koniec" />}
+          <form action={toggleCards}>
+            <input type="hidden" name="id" value={gameId} />
+            <button type="submit" className="btn btn-ghost">
+              Karty chaosu: {session.cardsEnabled ? "włączone" : "wyłączone"}
+            </button>
+          </form>
+        </div>
+      </Card>
+
+      <Card title="Drużyny i gracze" i={2} aside="Zmiana nicku, drużyny albo wyrzucenie z gry">
+        {players.length === 0 ? (
+          <Empty>Nikt jeszcze nie dołączył.</Empty>
+        ) : (
+          <div className="grid gap-4 lg:grid-cols-2">
+            {standings.teams.map((t) => (
+              <div key={t.id} className="rounded-xl border border-line p-4">
+                <div className="mb-2 flex items-baseline justify-between">
+                  <strong>
+                    {t.emoji} {t.name}
+                  </strong>
+                  <span className="num text-sm text-muted">
+                    {t.score} pkt (średnio {t.average}
+                    {t.bonus ? ` + bonus ${t.bonus}` : ""})
+                  </span>
+                </div>
+                <ul className="flex flex-col gap-2">
+                  {players
+                    .filter((p) => p.teamId === t.id)
+                    .map((p) => (
+                      <li key={p.id}>
+                        <form action={updatePlayer} className="flex flex-wrap items-center gap-2 text-sm">
+                          <input type="hidden" name="id" value={p.id} />
+                          <input type="hidden" name="gameId" value={gameId} />
+                          <span>{p.emoji}</span>
+                          <input name="nickname" defaultValue={p.nickname} className="input w-36 py-1" maxLength={20} />
+                          <select name="teamId" defaultValue={p.teamId} className="input w-36 py-1">
+                            {teams.map((x) => (
+                              <option key={x.id} value={x.id}>
+                                {x.emoji} {x.name}
+                              </option>
+                            ))}
+                          </select>
+                          <label className="flex items-center gap-1 text-xs text-muted">
+                            <input type="checkbox" name="kicked" defaultChecked={p.kicked} /> wyrzucony
+                          </label>
+                          <span className="num text-xs text-muted">{points.get(p.id)?.points ?? 0} pkt</span>
+                          <button type="submit" className="btn btn-ghost btn-sm">
+                            Zapisz
+                          </button>
+                        </form>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </Card>
+
+      <Card title="Co sprawia problem" i={3} aside="Odsetek błędów, kilku prób i podpowiedzi">
+        {insights.concepts.length === 0 ? (
+          <Empty>Dane pojawią się, gdy gracze zaczną odpowiadać.</Empty>
+        ) : (
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div>
+              <h3 className="mb-2 text-sm font-semibold">Pojęcia</h3>
+              <ul className="flex flex-col gap-1.5">
+                {insights.concepts.slice(0, 15).map((c) => (
+                  <li key={c.concept} className="flex items-center gap-3 text-sm">
+                    <span className="w-32 shrink-0 truncate">{c.concept}</span>
+                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-paper-3">
+                      <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.round(c.rate * 100)}%` }} />
+                    </span>
+                    <span className="num w-20 text-right text-xs text-muted">
+                      {Math.round(c.rate * 100)}% z {c.attempts}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="mb-2 text-sm font-semibold">Najtrudniejsze zadania</h3>
+              <ol className="flex flex-col gap-2 text-sm">
+                {insights.hardest.map((h) => (
+                  <li key={h.taskId}>
+                    <span className="num font-semibold">{taskNumber(tasks, byId.get(h.taskId)!)}</span> {h.prompt.replace(/[`*]/g, "").slice(0, 110)}
+                    <span className="num text-xs text-muted"> · {Math.round(h.rate * 100)}% problemów</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        )}
+      </Card>
+
+      <form action={deleteGame} className="mt-8">
+        <input type="hidden" name="id" value={gameId} />
+        <ConfirmButton message="Usunąć grę razem z graczami i wynikami? Tego nie da się cofnąć.">Usuń grę</ConfirmButton>
+      </form>
+    </>
+  );
+}

@@ -5,7 +5,7 @@
  */
 import type { Rule } from "./types";
 
-export const DEFAULT_WIDTH = 800;
+export const DEFAULT_WIDTH = 640;
 
 export type CheckResult = { id: string; ok: boolean; message?: string };
 

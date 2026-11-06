@@ -1,0 +1,498 @@
+"use server";
+
+import { and, eq, isNull, ne, sql } from "drizzle-orm";
+import { headers } from "next/headers";
+import { z } from "zod";
+import { gameAnswers, gameCards, gameEvents as gameEventsTable, gamePlayers, gameTeams } from "@/db/schema";
+import { db } from "@/lib/db";
+import { allTasks, getTask } from "@/lib/game/bank";
+import { CARDS, MAX_CARDS_HELD, cooldownLeft, drawCard, earnsCard } from "@/lib/game/cards";
+import { CODE_RE } from "@/lib/game/clock";
+import { PLAYER_EMOJIS } from "@/lib/game/copy";
+import {
+  addEvent,
+  answersOf,
+  clockOf,
+  currentPlayer,
+  invalidateStandings,
+  newPin,
+  newPlayerSecret,
+  pinHash,
+  pinMatches,
+  sessionByCode,
+  setPlayerCookie,
+  teamSizes,
+  toAnswerLite,
+  type GamePlayerRow,
+  type GameSessionRow,
+} from "@/lib/game/data";
+import { buildFeedback, type Feedback } from "@/lib/game/feedback";
+import { answerPayload, judge, type AnswerPayload, type Verdict } from "@/lib/game/judge";
+import {
+  answerClean,
+  conceptMastery,
+  finished,
+  finishedInWorld,
+  mainTasks,
+  nextTaskId,
+  pickRematch,
+  rematchDueAfter,
+  worldProgress,
+  type AnswerLite,
+  type Mastery,
+  type WorldProgress,
+  taskNumber as numberOf,
+} from "@/lib/game/progress";
+import { publicTask, type PublicTask } from "@/lib/game/public";
+import { SOLUTION_AFTER_FAILS, computePoints, countsAsCorrect, currentStreak } from "@/lib/game/scoring";
+import { BOSS_WORLD, CODE_TYPES, SINGLE_SHOT, worldById, type Task, type WorldId } from "@/lib/game/types";
+import { clientKey, takeAttempt } from "@/lib/rate-limit";
+
+export type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
+
+const fail = (error: string) => ({ ok: false as const, error });
+
+const codeSchema = z.string().trim().toUpperCase().regex(CODE_RE);
+const nicknameSchema = z
+  .string()
+  .trim()
+  .min(2, "Nick: co najmniej 2 znaki.")
+  .max(20, "Nick: najwyżej 20 znaków.")
+  .regex(/^[\p{L}\p{N} ._-]+$/u, "Nick: litery, cyfry, spacja, kropka, myślnik.");
+
+type Ctx = { session: GameSessionRow; player: GamePlayerRow };
+
+async function context(code: string): Promise<Ctx | null> {
+  const parsed = codeSchema.safeParse(code);
+  if (!parsed.success) return null;
+  const session = await sessionByCode(parsed.data);
+  if (!session) return null;
+  const player = await currentPlayer(session.id);
+  return player ? { session, player } : null;
+}
+
+/** Odpowiedzi tylko w trakcie gry: lobby, pauza i koniec blokują zapis. */
+function blocked(session: GameSessionRow): string | null {
+  const { status } = clockOf(session);
+  if (status === "lobby") return "Gra jeszcze się nie zaczęła. Czekamy na start prowadzącego.";
+  if (status === "paused") return "Pauza. Ręce od klawiatury, słuchamy prowadzącego. ✋";
+  if (status === "finished") return "Koniec gry! Zobacz wyniki.";
+  return null;
+}
+
+/** Zadanie jest dostępne: główne w odblokowanym świecie albo rewanż przydzielony graczowi. */
+function available(task: Task, answers: Map<string, AnswerLite>): boolean {
+  if (task.rematch) return answers.get(task.id)?.isRematch === true;
+  const progress = worldProgress(allTasks(), answers);
+  return progress.find((p) => p.world === task.world)?.unlocked ?? false;
+}
+
+const taskNumber = (task: Task) => numberOf(allTasks(), task);
+
+// ---- Dołączanie ------------------------------------------------------------------
+
+export async function joinGame(input: { code: string; nickname: string; emoji: string; teamId: number }): Promise<Result<{ pin: string }>> {
+  if (!takeAttempt(`gra-join:${clientKey(await headers())}`, 100, 15 * 60_000)) return fail("Za dużo prób z tej sieci. Odczekaj chwilę.");
+  const code = codeSchema.safeParse(input.code);
+  const nick = nicknameSchema.safeParse(input.nickname);
+  if (!code.success) return fail("Kod gry to 4 litery.");
+  if (!nick.success) return fail(nick.error.issues[0]?.message ?? "Zły nick.");
+  const emoji = PLAYER_EMOJIS.includes(input.emoji) ? input.emoji : PLAYER_EMOJIS[0];
+
+  const session = await sessionByCode(code.data);
+  if (!session) return fail("Nie ma gry o takim kodzie.");
+  if (clockOf(session).status === "finished") return fail("Ta gra już się skończyła.");
+  const [team] = await db
+    .select()
+    .from(gameTeams)
+    .where(and(eq(gameTeams.id, Number(input.teamId) || 0), eq(gameTeams.sessionId, session.id)));
+  if (!team) return fail("Wybierz drużynę.");
+  if (((await teamSizes(session.id)).get(team.id) ?? 0) >= session.maxTeamSize) return fail(`${team.name} ma już komplet. Wybierz inną drużynę.`);
+
+  const pin = newPin();
+  const { token, tokenHash } = newPlayerSecret();
+  try {
+    const [player] = await db
+      .insert(gamePlayers)
+      .values({ sessionId: session.id, teamId: team.id, nickname: nick.data, emoji, tokenHash, pinHash: pinHash(session.id, nick.data, pin) })
+      .returning();
+    await setPlayerCookie(player.id, token);
+    await addEvent({ sessionId: session.id, kind: "join", teamId: team.id, playerId: player.id, message: `${emoji} ${nick.data} dołącza do drużyny ${team.emoji} ${team.name}` });
+    invalidateStandings(session.id);
+    return { ok: true, pin };
+  } catch {
+    return fail("Ten nick jest już zajęty. Jeśli to Ty, wróć do gry PIN-em.");
+  }
+}
+
+export async function rejoinGame(input: { code: string; nickname: string; pin: string }): Promise<Result<object>> {
+  const code = codeSchema.safeParse(input.code);
+  if (!code.success) return fail("Kod gry to 4 litery.");
+  const nick = input.nickname.trim().slice(0, 20);
+  if (!takeAttempt(`gra-pin:${code.data}:${nick.toLowerCase()}`, 5, 15 * 60_000)) return fail("Za dużo prób PIN-u. Poproś prowadzącego o pomoc.");
+  const session = await sessionByCode(code.data);
+  if (!session) return fail("Nie ma gry o takim kodzie.");
+  const [player] = await db
+    .select()
+    .from(gamePlayers)
+    .where(and(eq(gamePlayers.sessionId, session.id), sql`lower(${gamePlayers.nickname}) = ${nick.toLowerCase()}`));
+  if (!player || player.kicked || !/^\d{4}$/.test(input.pin) || !pinMatches(player, input.pin)) return fail("Nick albo PIN się nie zgadza.");
+  const { token, tokenHash } = newPlayerSecret();
+  await db.update(gamePlayers).set({ tokenHash }).where(eq(gamePlayers.id, player.id));
+  await setPlayerCookie(player.id, token);
+  return { ok: true };
+}
+
+// ---- Mapa i zadania -----------------------------------------------------------------
+
+export type MapWorld = WorldProgress & { concepts: { concept: string; mastery: Mastery | null }[] };
+
+export async function getMap(code: string): Promise<Result<{ worlds: MapWorld[]; review: { concept: string; world: WorldId; deck: string; index: number }[] }>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const tasks = allTasks();
+  const answers = await answersOf(ctx.player.id);
+  const mastery = conceptMastery(tasks, answers);
+  const worlds = worldProgress(tasks, answers).map((p) => {
+    const concepts = [...new Set(mainTasks(tasks, p.world).flatMap((t) => t.concepts))];
+    return { ...p, concepts: concepts.map((concept) => ({ concept, mastery: mastery.get(concept) ?? null })) };
+  });
+  // Lista do powtórki: czerwone pojęcia z linkiem do slajdu pierwszego zadania z tym pojęciem.
+  const review = [...mastery.entries()]
+    .filter(([, m]) => m === "red")
+    .map(([concept]) => {
+      const t = tasks.find((x) => x.concepts.includes(concept))!;
+      return { concept, world: t.world, deck: t.slide.deck, index: t.slide.index };
+    });
+  return { ok: true, worlds, review };
+}
+
+export type TaskState = {
+  task: PublicTask;
+  number: string;
+  isRematch: boolean;
+  attempts: number;
+  hints: string[];
+  /** Ile podpowiedzi jeszcze jest (zadania z kodem). */
+  hintsLeft: number;
+  canGiveUp: boolean;
+};
+
+function stateOf(task: Task, a: AnswerLite | undefined): TaskState {
+  const attempts = a?.attempts ?? 0;
+  const isCode = CODE_TYPES.has(task.type);
+  const hints = isCode && "hints" in task ? task.hints.slice(0, a?.hintsUsed ?? 0) : [];
+  return {
+    task: publicTask(task),
+    number: taskNumber(task),
+    isRematch: a?.isRematch ?? false,
+    attempts,
+    hints,
+    hintsLeft: isCode ? 2 - hints.length : 0,
+    canGiveUp: canGiveUp(task, attempts),
+  };
+}
+
+function canGiveUp(task: Task, attempts: number): boolean {
+  if (SINGLE_SHOT.has(task.type) || task.type === "swipe") return false;
+  return CODE_TYPES.has(task.type) ? attempts >= SOLUTION_AFTER_FAILS : attempts >= 2;
+}
+
+export async function nextTask(code: string, world: number): Promise<Result<{ state: TaskState | null }>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const why = blocked(ctx.session);
+  if (why) return fail(why);
+  const w = worldById(world);
+  if (!w) return fail("Nie ma takiego świata.");
+  const answers = await answersOf(ctx.player.id);
+  if (!worldProgress(allTasks(), answers).find((p) => p.world === w.id)?.unlocked) return fail("Ten świat jest jeszcze zamknięty.");
+  const id = nextTaskId(allTasks(), answers, w.id);
+  if (!id) return { ok: true, state: null };
+  return { ok: true, state: stateOf(getTask(id)!, answers.get(id)) };
+}
+
+// ---- Odpowiedź --------------------------------------------------------------------
+
+type Finish = { correct: boolean; verdict: Verdict; solutionShown: boolean; chosen?: number | string; values?: string[]; code?: string };
+
+/**
+ * Zamyka zadanie: punkty, seria, rewanż, karta, zdarzenia do feedu. Wywoływane w transakcji
+ * z zablokowanym wierszem odpowiedzi.
+ */
+async function finishTask(
+  tx: Parameters<Parameters<typeof db.transaction>[0]>[0],
+  ctx: Ctx,
+  task: Task,
+  row: typeof gameAnswers.$inferSelect,
+  attempts: number,
+  f: Finish,
+): Promise<Feedback> {
+  const now = new Date();
+  const [player] = await tx.select().from(gamePlayers).where(eq(gamePlayers.id, ctx.player.id)).for("update");
+  const history = await tx
+    .select({ status: gameAnswers.status, finishedAt: gameAnswers.finishedAt })
+    .from(gameAnswers)
+    .where(and(eq(gameAnswers.playerId, player.id), ne(gameAnswers.status, "open"), ne(gameAnswers.id, row.id)));
+  const fraction = task.type === "swipe" ? f.verdict.fraction : undefined;
+  const correct = countsAsCorrect(task, f.correct, fraction) && !f.solutionShown;
+  const streak = correct ? currentStreak([...history.map((h) => ({ correct: h.status === "solved", finishedAt: h.finishedAt! })), { correct: true, finishedAt: now }]) : 0;
+  const outcome = { correct: f.correct, attempts, hintsUsed: row.hintsUsed, solutionShown: f.solutionShown, isRematch: row.isRematch, fraction, streak, boost: player.boostPending };
+  const points = computePoints(task, outcome);
+
+  const [updated] = await tx
+    .update(gameAnswers)
+    .set({ status: correct ? "solved" : "failed", attempts, points, score: f.verdict.score ?? null, solutionShown: f.solutionShown, finishedAt: now, lastCode: f.code ?? row.lastCode })
+    .where(eq(gameAnswers.id, row.id))
+    .returning();
+  if (player.boostPending) await tx.update(gamePlayers).set({ boostPending: false }).where(eq(gamePlayers.id, player.id));
+
+  // Rewanż: po nieczystym zadaniu inne zadanie na to samo pojęcie, 2–3 ukończone zadania później.
+  let rematchScheduled = false;
+  const tasks = allTasks();
+  const all = await tx.select().from(gameAnswers).where(eq(gameAnswers.playerId, player.id));
+  const answers = new Map(all.map((a) => [a.taskId, toAnswerLite(a)]));
+  if (!answerClean(task, toAnswerLite(updated))) {
+    const rematch = pickRematch(task, tasks, new Set(answers.keys()));
+    if (rematch) {
+      await tx
+        .insert(gameAnswers)
+        .values({ playerId: player.id, taskId: rematch.id, isRematch: true, dueAfter: rematchDueAfter(finishedInWorld(tasks, answers, task.world), task.id) })
+        .onConflictDoNothing();
+      rematchScheduled = true;
+    }
+  }
+
+  const who = `${player.emoji} ${player.nickname}`;
+  const events: { kind: string; message: string; teamOnly?: boolean }[] = [];
+  let card: Feedback["card"] = null;
+  if (correct && earnsCard(streak)) {
+    events.push({ kind: "streak", message: `🔥 ${who}: ${streak} poprawnych z rzędu!` });
+    if (ctx.session.cardsEnabled) {
+      const held = await tx
+        .select({ id: gameCards.id })
+        .from(gameCards)
+        .where(and(eq(gameCards.teamId, player.teamId), isNull(gameCards.playedAt)));
+      if (held.length < MAX_CARDS_HELD) {
+        card = drawCard(Math.random());
+        await tx.insert(gameCards).values({ teamId: player.teamId, kind: card, earnedBy: player.id });
+        events.push({ kind: "card", message: `🃏 ${who} zdobywa dla drużyny kartę ${CARDS[card].emoji} ${CARDS[card].name}`, teamOnly: true });
+      }
+    }
+  }
+  if (!task.rematch && finished(answers.get(task.id))) {
+    const main = mainTasks(tasks, task.world);
+    if (main.every((t) => finished(answers.get(t.id)))) {
+      const w = worldById(task.world)!;
+      events.push(
+        task.world === BOSS_WORLD
+          ? { kind: correct ? "boss" : "world", message: correct ? `🏆 ${who} pokonuje bossa! Zupa z divów wylana.` : `🍲 ${who} kończy walkę z bossem.` }
+          : { kind: "world", message: `${w.emoji} ${who} kończy świat „${w.name}”` },
+      );
+    }
+  }
+  for (const e of events) {
+    await tx.insert(gameEventsTable).values({ sessionId: ctx.session.id, kind: e.kind, teamId: player.teamId, playerId: player.id, message: e.message, teamOnly: e.teamOnly ?? false });
+  }
+
+  return buildFeedback(task, f.verdict, {
+    finished: true,
+    attempts,
+    points,
+    streak,
+    card,
+    rematchScheduled,
+    solutionShown: f.solutionShown,
+    chosen: f.chosen,
+    values: f.values,
+  });
+}
+
+function chosenOf(p: AnswerPayload): number | string | undefined {
+  if (p.kind === "choice") return p.choice;
+  if (p.kind === "duel") return p.choice;
+  if (p.kind === "number") return p.value;
+  if (p.kind === "text") return p.text;
+  return undefined;
+}
+
+async function lockedRow(tx: Parameters<Parameters<typeof db.transaction>[0]>[0], playerId: number, taskId: string) {
+  await tx.insert(gameAnswers).values({ playerId, taskId }).onConflictDoNothing();
+  const [row] = await tx
+    .select()
+    .from(gameAnswers)
+    .where(and(eq(gameAnswers.playerId, playerId), eq(gameAnswers.taskId, taskId)))
+    .for("update");
+  return row;
+}
+
+export async function submitAnswer(code: string, taskId: string, payload: unknown): Promise<Result<{ feedback: Feedback }>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const why = blocked(ctx.session);
+  if (why) return fail(why);
+  if (!takeAttempt(`gra-answer:${ctx.player.id}`, 60, 60_000)) return fail("Wolniej, speedrunnerze. 🐢 Odczekaj chwilę.");
+  const task = getTask(taskId);
+  const parsed = answerPayload.safeParse(payload);
+  if (!task || !parsed.success) return fail("Nie rozumiem tej odpowiedzi.");
+  const answers = await answersOf(ctx.player.id);
+  if (!available(task, answers)) return fail("To zadanie nie jest teraz dostępne.");
+  const p = parsed.data;
+
+  const feedback = await db.transaction(async (tx) => {
+    const row = await lockedRow(tx, ctx.player.id, task.id);
+    if (row.status !== "open") return null;
+    const verdict = judge(task, p);
+    const attempts = row.attempts + 1;
+    const done = verdict.correct || SINGLE_SHOT.has(task.type) || task.type === "swipe";
+    const code = p.kind === "code" ? p.code : undefined;
+    if (done) {
+      return finishTask(tx, ctx, task, row, attempts, {
+        correct: verdict.correct,
+        verdict,
+        solutionShown: false,
+        chosen: chosenOf(p),
+        values: p.kind === "values" ? p.values : undefined,
+        code,
+      });
+    }
+    await tx
+      .update(gameAnswers)
+      .set({ attempts, lastCode: code ?? row.lastCode })
+      .where(eq(gameAnswers.id, row.id));
+    return buildFeedback(task, verdict, { finished: false, attempts, points: 0, streak: 0, card: null, rematchScheduled: false, solutionShown: false, chosen: chosenOf(p) });
+  });
+  if (!feedback) return fail("To zadanie jest już zamknięte.");
+  invalidateStandings(ctx.session.id);
+  return { ok: true, feedback };
+}
+
+/** Poddaję się (zamknięte, od 2. próby) albo pokaż rozwiązanie (kod, od 5. nieudanego sprawdzenia): 0 pkt, wyjaśnienie, rewanż. */
+export async function giveUp(code: string, taskId: string): Promise<Result<{ feedback: Feedback }>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const why = blocked(ctx.session);
+  if (why) return fail(why);
+  const task = getTask(taskId);
+  if (!task) return fail("Nie ma takiego zadania.");
+  const answers = await answersOf(ctx.player.id);
+  if (!available(task, answers)) return fail("To zadanie nie jest teraz dostępne.");
+  const feedback = await db.transaction(async (tx) => {
+    const row = await lockedRow(tx, ctx.player.id, task.id);
+    if (row.status !== "open" || !canGiveUp(task, row.attempts)) return null;
+    return finishTask(tx, ctx, task, row, row.attempts, { correct: false, verdict: { correct: false }, solutionShown: CODE_TYPES.has(task.type) });
+  });
+  if (!feedback) return fail("Jeszcze nie: najpierw spróbuj kilka razy.");
+  invalidateStandings(ctx.session.id);
+  return { ok: true, feedback };
+}
+
+export async function takeHint(code: string, taskId: string): Promise<Result<{ hints: string[]; hintsLeft: number }>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const why = blocked(ctx.session);
+  if (why) return fail(why);
+  const task = getTask(taskId);
+  if (!task || !(task.type === "code" || task.type === "selector")) return fail("To zadanie nie ma podpowiedzi.");
+  const answers = await answersOf(ctx.player.id);
+  if (!available(task, answers)) return fail("To zadanie nie jest teraz dostępne.");
+  const used = await db.transaction(async (tx) => {
+    const row = await lockedRow(tx, ctx.player.id, task.id);
+    if (row.status !== "open") return null;
+    const next = Math.min(2, row.hintsUsed + 1);
+    await tx.update(gameAnswers).set({ hintsUsed: next }).where(eq(gameAnswers.id, row.id));
+    return next;
+  });
+  if (used === null) return fail("To zadanie jest już zamknięte.");
+  return { ok: true, hints: task.hints.slice(0, used), hintsLeft: 2 - used };
+}
+
+export async function skipTask(code: string, taskId: string): Promise<Result<object>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const task = getTask(taskId);
+  if (!task || task.rematch) return fail("Rewanżu nie można pominąć. 🔁");
+  await db
+    .insert(gameAnswers)
+    .values({ playerId: ctx.player.id, taskId: task.id, skippedAt: new Date() })
+    .onConflictDoUpdate({ target: [gameAnswers.playerId, gameAnswers.taskId], set: { skippedAt: new Date() }, where: eq(gameAnswers.status, "open") });
+  return { ok: true };
+}
+
+export async function askTeam(code: string, taskId: string): Promise<Result<object>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const task = getTask(taskId);
+  if (!task) return fail("Nie ma takiego zadania.");
+  if (!takeAttempt(`gra-help:${ctx.player.id}`, 1, 45_000)) return fail("Drużyna już wie. Daj im chwilę. 😉");
+  await addEvent({
+    sessionId: ctx.session.id,
+    kind: "help",
+    teamId: ctx.player.teamId,
+    playerId: ctx.player.id,
+    teamOnly: true,
+    message: `🆘 ${ctx.player.emoji} ${ctx.player.nickname} prosi o pomoc: zadanie ${taskNumber(task)} (${task.concepts.join(", ")})`,
+  });
+  return { ok: true };
+}
+
+// ---- Karty chaosu -------------------------------------------------------------------
+
+export async function playCard(code: string, cardId: number, targetTeamId?: number): Promise<Result<{ message: string }>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const why = blocked(ctx.session);
+  if (why) return fail(why);
+  if (!ctx.session.cardsEnabled) return fail("Prowadzący wyłączył karty chaosu.");
+  const now = new Date();
+  const result = await db.transaction(async (tx): Promise<{ error: string } | { message: string }> => {
+    const [card] = await tx
+      .select()
+      .from(gameCards)
+      .where(and(eq(gameCards.id, Number(cardId) || 0), eq(gameCards.teamId, ctx.player.teamId), isNull(gameCards.playedAt)))
+      .for("update");
+    if (!card) return { error: "Tej karty już nie ma. Ktoś z drużyny był szybszy." };
+    const info = CARDS[card.kind];
+    const [mine] = await tx.select().from(gameTeams).where(eq(gameTeams.id, ctx.player.teamId));
+    const who = `${ctx.player.emoji} ${ctx.player.nickname}`;
+    const played = { playedBy: ctx.player.id, playedAt: now };
+
+    if (info.target === "self") {
+      await tx.update(gameCards).set(played).where(eq(gameCards.id, card.id));
+      await tx.update(gamePlayers).set({ boostPending: true }).where(eq(gamePlayers.id, ctx.player.id));
+      await tx.insert(gameEventsTable).values({ sessionId: ctx.session.id, kind: "card", teamId: mine.id, playerId: ctx.player.id, message: `${info.emoji} ${who} gra ${info.name}: następne zadanie ×2`, teamOnly: true });
+      return { message: "Następne ukończone zadanie liczy się podwójnie." };
+    }
+    if (info.target === "own") {
+      if (mine.shielded) return { error: "Drużyna już ma tarczę." };
+      await tx.update(gameCards).set({ ...played, targetTeamId: mine.id }).where(eq(gameCards.id, card.id));
+      await tx.update(gameTeams).set({ shielded: true }).where(eq(gameTeams.id, mine.id));
+      await tx.insert(gameEventsTable).values({ sessionId: ctx.session.id, kind: "card", teamId: mine.id, playerId: ctx.player.id, message: `🛡️ ${mine.emoji} ${mine.name} stawia tarczę \`display: none\`` });
+      return { message: "Tarcza stoi. Następna karta na Waszą drużynę zniknie." };
+    }
+
+    const [target] = await tx
+      .select()
+      .from(gameTeams)
+      .where(and(eq(gameTeams.id, Number(targetTeamId) || 0), eq(gameTeams.sessionId, ctx.session.id)))
+      .for("update");
+    if (!target || target.id === mine.id) return { error: "Wybierz drużynę rywali." };
+    const wait = cooldownLeft(target.lastHitAt, now);
+    if (wait > 0) return { error: `${target.name} ma jeszcze ${wait} s ochrony. Wybierz inną drużynę albo poczekaj.` };
+    if (target.shielded) {
+      await tx.update(gameCards).set({ ...played, targetTeamId: target.id, blocked: true }).where(eq(gameCards.id, card.id));
+      await tx.update(gameTeams).set({ shielded: false, lastHitAt: now }).where(eq(gameTeams.id, target.id));
+      await tx.insert(gameEventsTable).values({ sessionId: ctx.session.id, kind: "card", teamId: mine.id, playerId: ctx.player.id, message: `🛡️ Tarcza ${target.emoji} ${target.name} blokuje ${info.emoji} ${info.name} od ${mine.name}` });
+      return { message: `Pudło! ${target.name} miało tarczę.` };
+    }
+    await tx
+      .update(gameCards)
+      .set({ ...played, targetTeamId: target.id, effectUntil: new Date(now.getTime() + info.seconds * 1000) })
+      .where(eq(gameCards.id, card.id));
+    await tx.update(gameTeams).set({ lastHitAt: now }).where(eq(gameTeams.id, target.id));
+    await tx.insert(gameEventsTable).values({ sessionId: ctx.session.id, kind: "card", teamId: mine.id, playerId: ctx.player.id, message: `${info.emoji} ${mine.emoji} ${mine.name} gra ${info.name} na ${target.emoji} ${target.name}` });
+    return { message: `${info.name} poleciało do ${target.name}. 😈` };
+  });
+  if ("error" in result) return fail(result.error);
+  return { ok: true, message: result.message };
+}

@@ -1,0 +1,495 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Feedback } from "@/lib/game/feedback";
+import type { AnswerPayload } from "@/lib/game/judge";
+import type { PublicTask } from "@/lib/game/public";
+import { GameFrame } from "./GameFrame";
+import { CodeBlock, CodeLine, Rich } from "./Rich";
+
+type Of<T extends PublicTask["type"]> = Extract<PublicTask, { type: T }>;
+
+export type ViewProps<T extends PublicTask["type"]> = {
+  task: Of<T>;
+  busy: boolean;
+  /** Ostatnia informacja zwrotna (częściowa po błędzie albo końcowa). */
+  feedback: Feedback | null;
+  onSubmit: (p: AnswerPayload) => void;
+};
+
+const done = (f: Feedback | null) => !!f?.finished;
+const wrongSet = (f: Feedback | null) => new Set((f && !f.finished ? f.wrong : undefined) ?? []);
+
+function SubmitButton({ disabled, busy, label = "Sprawdź" }: { disabled?: boolean; busy: boolean; label?: string }) {
+  return (
+    <button type="submit" className="gra-btn gra-btn--primary" disabled={disabled || busy}>
+      {busy ? "Sprawdzam…" : label}
+    </button>
+  );
+}
+
+// ---- Wybór jednej opcji -----------------------------------------------------------------
+
+export function QuizView({ task, busy, feedback, onSubmit }: ViewProps<"quiz">) {
+  const [chosen, setChosen] = useState<number | null>(null);
+  const reveal = feedback?.reveal?.type === "choice" ? feedback.reveal : null;
+  return (
+    <div className="gra-options">
+      {task.options.map((o, i) => {
+        const state = reveal ? (o.id === reveal.answer ? "ok" : o.id === chosen ? "bad" : "dim") : "";
+        return (
+          <button
+            key={o.id}
+            type="button"
+            className={`gra-option ${state && `gra-option--${state}`}`}
+            disabled={busy || done(feedback)}
+            onClick={() => {
+              setChosen(o.id);
+              onSubmit({ kind: "choice", choice: o.id });
+            }}
+          >
+            <span className="gra-option__key">{"ABCDEF"[i]}</span>
+            <span>
+              <Rich text={o.text} />
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function ColorView({ task, busy, feedback, onSubmit }: ViewProps<"color">) {
+  const [chosen, setChosen] = useState<number | null>(null);
+  const reveal = feedback?.reveal?.type === "choice" ? feedback.reveal : null;
+  const swatchFirst = task.mode === "swatch-to-code";
+  return (
+    <div className="gra-stack">
+      {swatchFirst ? (
+        <div className="gra-swatch gra-swatch--big" style={{ background: task.color }} aria-label="Próbka koloru" />
+      ) : (
+        <p className="gra-bigcode">{task.color}</p>
+      )}
+      <div className={`gra-options ${swatchFirst ? "" : "gra-options--grid"}`}>
+        {task.options.map((o, i) => {
+          const state = reveal ? (o.id === reveal.answer ? "ok" : o.id === chosen ? "bad" : "dim") : "";
+          return (
+            <button
+              key={o.id}
+              type="button"
+              className={`gra-option ${state && `gra-option--${state}`}`}
+              disabled={busy || done(feedback)}
+              onClick={() => {
+                setChosen(o.id);
+                onSubmit({ kind: "choice", choice: o.id });
+              }}
+            >
+              <span className="gra-option__key">{"ABCD"[i]}</span>
+              {swatchFirst ? <code>{o.text}</code> : <span className="gra-swatch" style={{ background: o.text }} aria-label={`Próbka ${"ABCD"[i]}`} />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function DuelView({ task, busy, feedback, onSubmit }: ViewProps<"duel">) {
+  const [chosen, setChosen] = useState<"a" | "b" | null>(null);
+  const answer = feedback?.reveal?.type === "duel" ? feedback.reveal.answer : null;
+  return (
+    <div className="gra-stack">
+      <CodeBlock code={task.html} />
+      <div className="gra-duel">
+        {(["a", "b"] as const).map((k, i) => {
+          const sel = k === "a" ? task.a : task.b;
+          const state = answer ? (sel === answer ? "ok" : chosen === k ? "bad" : "dim") : "";
+          return (
+            <button
+              key={k}
+              type="button"
+              className={`gra-duel__card ${state && `gra-option--${state}`}`}
+              disabled={busy || done(feedback)}
+              onClick={() => {
+                setChosen(k);
+                onSubmit({ kind: "duel", choice: k });
+              }}
+            >
+              <span className="gra-duel__corner">{i === 0 ? "🥊 Lewy" : "Prawy 🥊"}</span>
+              <CodeBlock code={sel} lang="css" className="gra-code--plain" />
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ---- Wpisywanie -----------------------------------------------------------------------
+
+export function RebusView({ task, busy, feedback, onSubmit }: ViewProps<"rebus">) {
+  const [text, setText] = useState("");
+  return (
+    <form
+      className="gra-stack gra-center"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit({ kind: "text", text });
+      }}
+    >
+      <div className="gra-rebus" aria-hidden>
+        {task.emoji}
+      </div>
+      <div className="gra-row">
+        <input className="gra-input gra-input--mono" value={text} onChange={(e) => setText(e.target.value)} placeholder="np. strong" disabled={done(feedback)} autoFocus aria-label="Odpowiedź" />
+        <SubmitButton busy={busy} disabled={!text.trim() || done(feedback)} />
+      </div>
+    </form>
+  );
+}
+
+export function NumericView({ task, busy, feedback, onSubmit }: ViewProps<"numeric">) {
+  const [text, setText] = useState("");
+  const value = Number(text.replace(",", "."));
+  return (
+    <form
+      className="gra-row"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit({ kind: "number", value });
+      }}
+    >
+      <input className="gra-input gra-input--mono gra-input--short" inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} disabled={done(feedback)} autoFocus aria-label="Wynik" />
+      <span className="gra-muted">{task.unit}</span>
+      <SubmitButton busy={busy} disabled={!text.trim() || !Number.isFinite(value) || done(feedback)} />
+    </form>
+  );
+}
+
+export function ClozeView({ task, busy, feedback, onSubmit }: ViewProps<"cloze">) {
+  const [values, setValues] = useState<string[]>(task.gaps.map(() => ""));
+  const wrong = wrongSet(feedback);
+  const reveal = feedback?.reveal?.type === "gaps" ? feedback.reveal : null;
+  const parts = task.code.split(/\[\[(\d+)\]\]/);
+  return (
+    <form
+      className="gra-stack"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit({ kind: "values", values });
+      }}
+    >
+      <pre className="gra-code gra-cloze">
+        {parts.map((p, i) => {
+          if (i % 2 === 0) return <span key={i}>{p}</span>;
+          const g = Number(p);
+          const gap = task.gaps[g];
+          const cls = `gra-gap ${wrong.has(g) ? "gra-gap--bad" : ""} ${reveal ? (reveal.gaps[g]?.ok ? "gra-gap--ok" : "gra-gap--bad") : ""}`;
+          const set = (v: string) => setValues((old) => old.map((x, j) => (j === g ? v : x)));
+          return gap.options ? (
+            <select key={i} className={cls} value={values[g]} onChange={(e) => set(e.target.value)} disabled={done(feedback)} aria-label={`Luka ${g + 1}`}>
+              <option value="">…</option>
+              {gap.options.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <input key={i} className={cls} value={values[g]} size={Math.max(6, values[g].length + 1)} onChange={(e) => set(e.target.value)} disabled={done(feedback)} aria-label={`Luka ${g + 1}`} />
+          );
+        })}
+      </pre>
+      <div>
+        <SubmitButton busy={busy} disabled={values.some((v) => !v.trim()) || done(feedback)} />
+      </div>
+    </form>
+  );
+}
+
+// ---- Klikanie w kod ------------------------------------------------------------------
+
+export function SpotView({ task, busy, feedback, onSubmit }: ViewProps<"spot">) {
+  const [picks, setPicks] = useState<number[]>([]);
+  const wrong = wrongSet(feedback);
+  const bugs = feedback?.reveal?.type === "bugs" ? new Set(feedback.reveal.bugs.map((b) => b.line)) : null;
+  return (
+    <div className="gra-stack">
+      <ol className="gra-lines">
+        {task.lines.map((line, i) => {
+          const picked = picks.includes(i);
+          const state = bugs ? (bugs.has(i) ? "ok" : picked ? "bad" : "") : wrong.has(String(i)) ? "bad" : picked ? "pick" : "";
+          return (
+            <li key={i}>
+              <button
+                type="button"
+                className={`gra-lines__line ${state && `gra-lines__line--${state}`}`}
+                disabled={done(feedback)}
+                aria-pressed={picked}
+                onClick={() => setPicks((p) => (p.includes(i) ? p.filter((x) => x !== i) : [...p, i]))}
+              >
+                <span className="gra-lines__no">{i + 1}</span>
+                <CodeLine code={line} />
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      {feedback && !feedback.finished && feedback.missing ? <p className="gra-hint">Brakuje jeszcze {feedback.missing} {feedback.missing === 1 ? "błędu" : "błędów"}.</p> : null}
+      <div>
+        <button type="button" className="gra-btn gra-btn--primary" disabled={busy || !picks.length || done(feedback)} onClick={() => onSubmit({ kind: "picks", picks: picks.map(String) })}>
+          {busy ? "Sprawdzam…" : `Sprawdź (${picks.length})`}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function OrderView({ task, busy, feedback, onSubmit }: ViewProps<"order">) {
+  const [items, setItems] = useState(task.lines);
+  const wrong = wrongSet(feedback);
+  const move = (i: number, d: -1 | 1) =>
+    setItems((list) => {
+      const j = i + d;
+      if (j < 0 || j >= list.length) return list;
+      const next = [...list];
+      [next[i], next[j]] = [next[j], next[i]];
+      return next;
+    });
+  return (
+    <div className="gra-stack">
+      <ol className="gra-lines">
+        {items.map((it, i) => (
+          <li key={it.id} className={`gra-order ${wrong.has(i) ? "gra-lines__line--bad" : ""} ${done(feedback) && feedback?.correct ? "gra-lines__line--ok" : ""}`}>
+            <span className="gra-lines__no">{i + 1}</span>
+            <CodeLine code={it.text} />
+            <span className="gra-order__btns">
+              <button type="button" className="gra-icon" onClick={() => move(i, -1)} disabled={i === 0 || done(feedback)} aria-label="W górę">
+                ▲
+              </button>
+              <button type="button" className="gra-icon" onClick={() => move(i, 1)} disabled={i === items.length - 1 || done(feedback)} aria-label="W dół">
+                ▼
+              </button>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div>
+        <button type="button" className="gra-btn gra-btn--primary" disabled={busy || done(feedback)} onClick={() => onSubmit({ kind: "order", order: items.map((x) => x.id) })}>
+          {busy ? "Sprawdzam…" : "Sprawdź kolejność"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function MatchView({ task, busy, feedback, onSubmit }: ViewProps<"match">) {
+  const [active, setActive] = useState(0);
+  const [assigned, setAssigned] = useState<(number | null)[]>(task.left.map(() => null));
+  const wrong = wrongSet(feedback);
+  const pairs = feedback?.reveal?.type === "pairs" ? feedback.reveal.pairs : null;
+  const textOf = (id: number | null) => task.right.find((r) => r.id === id)?.text ?? "";
+  const assign = (rightId: number) => {
+    setAssigned((old) => {
+      const next = old.map((x) => (x === rightId ? null : x));
+      next[active] = rightId;
+      const empty = next.findIndex((x) => x === null);
+      setActive(empty === -1 ? active : empty);
+      return next;
+    });
+  };
+  return (
+    <div className="gra-stack">
+      <div className="gra-match">
+        <ul className="gra-match__left">
+          {task.left.map((l, i) => (
+            <li key={i}>
+              <button
+                type="button"
+                className={`gra-match__slot ${active === i && !done(feedback) ? "is-active" : ""} ${wrong.has(i) ? "gra-lines__line--bad" : ""} ${pairs ? "gra-lines__line--ok" : ""}`}
+                onClick={() => setActive(i)}
+                disabled={done(feedback)}
+              >
+                <span className="gra-match__l">
+                  <Rich text={l} />
+                </span>
+                <span className="gra-match__r">{pairs ? pairs[i].right : assigned[i] !== null ? textOf(assigned[i]) : "wybierz →"}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <ul className="gra-match__right">
+          {task.right.map((r) => (
+            <li key={r.id}>
+              <button type="button" className={`gra-chip ${assigned.includes(r.id) ? "is-used" : ""}`} onClick={() => assign(r.id)} disabled={done(feedback)}>
+                {r.text}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <button
+          type="button"
+          className="gra-btn gra-btn--primary"
+          disabled={busy || assigned.some((a) => a === null) || done(feedback)}
+          onClick={() => onSubmit({ kind: "order", order: assigned.map((a) => a ?? -1) })}
+        >
+          {busy ? "Sprawdzam…" : "Sprawdź pary"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ---- Fakt czy fejk ---------------------------------------------------------------------
+
+export function SwipeView({ task, busy, feedback, onSubmit }: ViewProps<"swipe">) {
+  const [answers, setAnswers] = useState<(boolean | null)[]>(task.statements.map(() => null));
+  const [i, setI] = useState(0);
+  const [left, setLeft] = useState(task.seconds);
+  const [fly, setFly] = useState<"l" | "r" | null>(null);
+  const sent = useRef(false);
+  const send = (a: (boolean | null)[]) => {
+    if (sent.current) return;
+    sent.current = true;
+    onSubmit({ kind: "swipe", answers: a });
+  };
+  const answer = (v: boolean) => {
+    if (i >= task.statements.length || done(feedback)) return;
+    const next = answers.map((x, j) => (j === i ? v : x));
+    setAnswers(next);
+    setFly(v ? "r" : "l");
+    setTimeout(() => {
+      setFly(null);
+      setI(i + 1);
+      if (i + 1 >= task.statements.length) send(next);
+    }, 180);
+  };
+
+  useEffect(() => {
+    if (done(feedback) || sent.current) return;
+    if (left <= 0) {
+      send(answers);
+      return;
+    }
+    const t = setTimeout(() => setLeft((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  });
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") answer(true);
+      if (e.key === "ArrowLeft") answer(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  if (feedback?.reveal?.type === "swipe") {
+    return (
+      <ul className="gra-swipe-list">
+        {feedback.reveal.items.map((it, j) => (
+          <li key={j} className={it.ok ? "is-ok" : "is-bad"}>
+            <span className="gra-swipe-list__mark">{it.ok ? "✅" : "❌"}</span>
+            <span>
+              <Rich text={it.text} /> <strong>{it.fact ? "Fakt." : "Fejk."}</strong> <span className="gra-muted"><Rich text={it.why} /></span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  const current = task.statements[i];
+  return (
+    <div className="gra-swipe">
+      <div className="gra-swipe__meta">
+        <span>
+          {Math.min(i + 1, task.statements.length)} / {task.statements.length}
+        </span>
+        <span className={left <= 10 ? "gra-hot" : ""}>⏱ {left} s</span>
+      </div>
+      <div className={`gra-swipe__card ${fly ? `fly-${fly}` : ""}`}>{current ? <Rich text={current} /> : busy ? "Liczę…" : "Gotowe!"}</div>
+      <div className="gra-swipe__btns">
+        <button type="button" className="gra-btn gra-btn--bad" onClick={() => answer(false)} disabled={!current || busy}>
+          👈 Fejk
+        </button>
+        <button type="button" className="gra-btn gra-btn--ok" onClick={() => answer(true)} disabled={!current || busy}>
+          Fakt 👉
+        </button>
+      </div>
+      <p className="gra-muted gra-small">Strzałki ← → też działają.</p>
+    </div>
+  );
+}
+
+// ---- Audyt na makiecie ---------------------------------------------------------------
+
+const HS_STYLE = `[data-hs]{cursor:pointer;transition:outline-color .15s} [data-hs]:hover{outline:2px dashed #7c3aed;outline-offset:3px}
+.gra-hs-pick{outline:3px solid #7c3aed!important;outline-offset:3px;background-color:rgb(124 58 237 / .08)!important}
+.gra-hs-bad{outline:3px solid #e11d48!important;outline-offset:3px}
+.gra-hs-ok{outline:3px solid #16a34a!important;outline-offset:3px}`;
+
+export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotspot">) {
+  const [picks, setPicks] = useState<string[]>([]);
+  const [doc, setDoc] = useState<Document | null>(null);
+  const finished = done(feedback);
+  const wrong = wrongSet(feedback);
+  const spots = feedback?.reveal?.type === "spots" ? feedback.reveal.spots : null;
+
+  // Klik w makietę: nasłuch dokładamy z zewnątrz (ramka nie uruchamia własnych skryptów).
+  useEffect(() => {
+    if (!doc) return;
+    if (!doc.getElementById("gra-hs-style")) {
+      const style = doc.createElement("style");
+      style.id = "gra-hs-style";
+      style.textContent = HS_STYLE;
+      doc.head.appendChild(style);
+    }
+    const onClick = (e: MouseEvent) => {
+      e.preventDefault();
+      if (finished) return;
+      const el = (e.target as Element).closest?.("[data-hs]");
+      const id = el?.getAttribute("data-hs");
+      if (id) setPicks((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+    };
+    doc.addEventListener("click", onClick);
+    return () => doc.removeEventListener("click", onClick);
+  }, [doc, finished]);
+
+  useEffect(() => {
+    if (!doc) return;
+    doc.querySelectorAll("[data-hs]").forEach((el) => {
+      const id = el.getAttribute("data-hs")!;
+      el.classList.remove("gra-hs-pick", "gra-hs-bad", "gra-hs-ok");
+      const spot = spots?.find((s) => s.id === id);
+      if (spot?.problem) el.classList.add("gra-hs-ok");
+      else if (spots && picks.includes(id)) el.classList.add("gra-hs-bad");
+      else if (wrong.has(id)) el.classList.add("gra-hs-bad");
+      else if (picks.includes(id)) el.classList.add("gra-hs-pick");
+    });
+  });
+
+  return (
+    <div className="gra-stack">
+      <GameFrame snippet={task.page} width={720} height={420} title="Makieta do audytu" onDoc={setDoc} />
+      {feedback && !feedback.finished && feedback.missing ? <p className="gra-hint">Znalezione nie wszystko: brakuje jeszcze {feedback.missing}.</p> : null}
+      {spots && (
+        <ul className="gra-why">
+          {spots.map((s) => (
+            <li key={s.id} className={s.problem ? "is-ok" : picks.includes(s.id) ? "is-bad" : "gra-muted"}>
+              {s.problem ? "🎯 " : picks.includes(s.id) ? "🙅 " : "· "}
+              <Rich text={s.why} />
+            </li>
+          ))}
+        </ul>
+      )}
+      <div>
+        <button type="button" className="gra-btn gra-btn--primary" disabled={busy || !picks.length || finished} onClick={() => onSubmit({ kind: "picks", picks })}>
+          {busy ? "Sprawdzam…" : `Sprawdź (${picks.length})`}
+        </button>
+      </div>
+    </div>
+  );
+}

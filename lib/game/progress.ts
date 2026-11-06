@@ -150,3 +150,9 @@ export function conceptMastery(tasks: Task[], answers: Map<string, AnswerLite>):
   }
   return state;
 }
+
+/** Numer zadania do wyświetlenia: „3.7”, a rewanż „3.🔁”. */
+export function taskNumber(tasks: Task[], task: Task): string {
+  if (task.rematch) return `${task.world}.🔁`;
+  return `${task.world}.${mainTasks(tasks, task.world).findIndex((t) => t.id === task.id) + 1}`;
+}

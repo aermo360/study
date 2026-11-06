@@ -1,0 +1,205 @@
+"use client";
+
+import { useCallback, useEffect, useState, useTransition } from "react";
+import { askTeam, giveUp, nextTask, skipTask, submitAnswer, takeHint, type TaskState } from "@/app/gra/actions";
+import type { Feedback } from "@/lib/game/feedback";
+import type { AnswerPayload } from "@/lib/game/judge";
+import { SOLUTION_AFTER_FAILS } from "@/lib/game/scoring";
+import { worldById, type WorldId } from "@/lib/game/types";
+import { ClozeView, ColorView, DuelView, HotspotView, MatchView, NumericView, OrderView, QuizView, RebusView, SpotView, SwipeView } from "./ClosedViews";
+import { CodeView, SelectorView } from "./CodeViews";
+import { FeedbackPanel } from "./FeedbackPanel";
+import { GameFrame } from "./GameFrame";
+import { CodeBlock, Rich } from "./Rich";
+
+const TYPE_LABEL: Record<string, string> = {
+  quiz: "Pytanie",
+  color: "Zgadnij kolor",
+  duel: "Wojna selektorów",
+  swipe: "Fakt czy fejk",
+  match: "Pary",
+  order: "Ułóż kod",
+  cloze: "Luka",
+  spot: "Złap buga",
+  numeric: "Kalkulator pudełka",
+  rebus: "Emoji-rebus",
+  hotspot: "Audyt",
+  selector: "Snajper",
+  "code:fix": "Napraw stronę",
+  "code:mimic": "Odwzoruj",
+  "code:flex": "Ustaw pudełka",
+  "code:responsive": "Telefon",
+};
+
+export function TaskRunner({ code, world, onExit, onToast }: { code: string; world: WorldId; onExit: () => void; onToast: (text: string) => void }) {
+  const [state, setState] = useState<TaskState | null>(null);
+  const [empty, setEmpty] = useState(false);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [error, setError] = useState("");
+  const [busy, startBusy] = useTransition();
+  const [round, setRound] = useState(0);
+
+  const load = useCallback(() => {
+    startBusy(async () => {
+      const r = await nextTask(code, world);
+      if (!r.ok) return setError(r.error);
+      setError("");
+      setFeedback(null);
+      setState(r.state);
+      setEmpty(!r.state);
+      setRound((x) => x + 1);
+    });
+  }, [code, world]);
+
+  useEffect(load, [load]);
+
+  if (error)
+    return (
+      <div className="gra-card gra-center">
+        <p>{error}</p>
+        <button type="button" className="gra-btn" onClick={onExit}>
+          ← Mapa
+        </button>
+      </div>
+    );
+  if (empty) {
+    const w = worldById(world)!;
+    return (
+      <div className="gra-card gra-center gra-stack">
+        <div className="gra-rebus">{w.emoji}</div>
+        <h2 className="gra-h2">Świat „{w.name}” zaliczony!</h2>
+        <p className="gra-muted">Wracaj na mapę po następny. Sprawdź też kolory pojęć: czerwone warto powtórzyć.</p>
+        <button type="button" className="gra-btn gra-btn--primary" onClick={onExit}>
+          Mapa światów →
+        </button>
+      </div>
+    );
+  }
+  if (!state) return <div className="gra-card gra-center gra-muted">Ładuję zadanie…</div>;
+
+  const { task } = state;
+  const submit = (p: AnswerPayload) =>
+    startBusy(async () => {
+      const r = await submitAnswer(code, task.id, p);
+      if (!r.ok) return onToast(r.error);
+      setFeedback(r.feedback);
+      if (!r.feedback.finished) {
+        const attempts = r.feedback.attempts;
+        setState((s) => s && { ...s, attempts, canGiveUp: task.isCode ? attempts >= SOLUTION_AFTER_FAILS : attempts >= 2 });
+      }
+    });
+  const hint = () =>
+    startBusy(async () => {
+      const r = await takeHint(code, task.id);
+      if (!r.ok) return onToast(r.error);
+      setState((s) => s && { ...s, hints: r.hints, hintsLeft: r.hintsLeft });
+    });
+  const surrender = () =>
+    startBusy(async () => {
+      const r = await giveUp(code, task.id);
+      if (!r.ok) return onToast(r.error);
+      setFeedback(r.feedback);
+    });
+  const skip = () =>
+    startBusy(async () => {
+      const r = await skipTask(code, task.id);
+      if (!r.ok) return onToast(r.error);
+      load();
+    });
+  const help = () =>
+    startBusy(async () => {
+      const r = await askTeam(code, task.id);
+      onToast(r.ok ? "Drużyna dostała Twoje 🆘. Pogadajcie!" : r.error);
+    });
+
+  const props = { busy, feedback, onSubmit: submit };
+  const view = (() => {
+    switch (task.type) {
+      case "quiz":
+        return <QuizView task={task} {...props} />;
+      case "color":
+        return <ColorView task={task} {...props} />;
+      case "duel":
+        return <DuelView task={task} {...props} />;
+      case "swipe":
+        return <SwipeView task={task} {...props} />;
+      case "match":
+        return <MatchView task={task} {...props} />;
+      case "order":
+        return <OrderView task={task} {...props} />;
+      case "cloze":
+        return <ClozeView task={task} {...props} />;
+      case "spot":
+        return <SpotView task={task} {...props} />;
+      case "numeric":
+        return <NumericView task={task} {...props} />;
+      case "rebus":
+        return <RebusView task={task} {...props} />;
+      case "hotspot":
+        return <HotspotView task={task} {...props} />;
+      case "code":
+        return <CodeView task={task} {...props} />;
+      case "selector":
+        return <SelectorView task={task} {...props} />;
+    }
+  })();
+  const label = TYPE_LABEL[task.type === "code" ? `code:${task.variant}` : task.type];
+  const finished = !!feedback?.finished;
+
+  return (
+    <div className="gra-task" key={round}>
+      <div className="gra-task__head">
+        <button type="button" className="gra-link" onClick={onExit}>
+          ← Mapa
+        </button>
+        <span className="gra-badge">{state.number}</span>
+        <span className="gra-badge gra-badge--type">{label}</span>
+        {state.isRematch && <span className="gra-badge gra-badge--rematch">🔁 Rewanż · 50% pkt</span>}
+        <span className="gra-badge gra-badge--diff">{"★".repeat(task.difficulty)}</span>
+        {!state.isRematch && !finished && (
+          <button type="button" className="gra-link gra-push" onClick={skip} disabled={busy}>
+            Pomiń na później ⏭
+          </button>
+        )}
+      </div>
+      <h2 className="gra-prompt">
+        <Rich text={task.prompt} />
+      </h2>
+      {task.preview && (
+        <div className="gra-preview">
+          <CodeBlock code={task.preview.html} />
+          <GameFrame snippet={task.preview} width={560} height={200} title="Podgląd do pytania" />
+        </div>
+      )}
+      {view}
+      {task.isCode && !finished && (
+        <div className="gra-hints">
+          {state.hints.map((h, i) => (
+            <div key={i} className="gra-hintbox">
+              <p className="gra-eyebrow">Podpowiedź {i + 1}</p>
+              {h.includes("\n") ? <CodeBlock code={h} lang={h.includes("{") ? "css" : "html"} /> : <p><Rich text={h} /></p>}
+            </div>
+          ))}
+          <div className="gra-row">
+            {state.hintsLeft > 0 && (
+              <button type="button" className={`gra-btn gra-btn--ghost ${state.attempts >= 2 ? "gra-pulse" : ""}`} onClick={hint} disabled={busy}>
+                💡 Podpowiedź ({state.hintsLeft === 2 ? "−25%" : "−50%"})
+              </button>
+            )}
+            <button type="button" className="gra-btn gra-btn--ghost" onClick={help} disabled={busy}>
+              🆘 Zapytaj drużynę
+            </button>
+            {state.canGiveUp && (
+              <button type="button" className="gra-btn gra-btn--ghost" onClick={surrender} disabled={busy}>
+                Pokaż rozwiązanie (0 pkt)
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+      {feedback && !(task.isCode && !feedback.finished) && (
+        <FeedbackPanel feedback={feedback} onNext={load} onAskTeam={help} onGiveUp={surrender} canGiveUp={state.canGiveUp} isCode={task.isCode} />
+      )}
+    </div>
+  );
+}

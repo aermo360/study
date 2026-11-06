@@ -16,8 +16,8 @@ type PublicBase = {
 
 export type PublicTask = PublicBase &
   (
-    | { type: "quiz"; options: string[] }
-    | { type: "color"; mode: "swatch-to-code" | "code-to-swatch"; color: string; options: string[] }
+    | { type: "quiz"; options: { id: number; text: string }[] }
+    | { type: "color"; mode: "swatch-to-code" | "code-to-swatch"; color: string; options: { id: number; text: string }[] }
     | { type: "duel"; html: string; a: string; b: string }
     | { type: "swipe"; seconds: number; statements: string[] }
     | { type: "match"; left: string[]; right: { id: number; text: string }[] }
@@ -94,10 +94,11 @@ export function publicTask(task: Task): PublicTask {
     isCode: task.type === "code" || task.type === "selector",
   };
   switch (task.type) {
+    // Opcje tasowane: w treści poprawna bywa pierwsza, a gracz nie może zgadywać z pozycji. `id` = indeks w treści.
     case "quiz":
-      return { ...base, type: "quiz", options: task.options };
+      return { ...base, type: "quiz", options: shuffled(task.options.map((text, id) => ({ id, text })), task.id) };
     case "color":
-      return { ...base, type: "color", mode: task.mode, color: task.color, options: task.options };
+      return { ...base, type: "color", mode: task.mode, color: task.color, options: shuffled(task.options.map((text, id) => ({ id, text })), task.id) };
     case "duel":
       return { ...base, type: "duel", html: task.html, a: task.a, b: task.b };
     case "swipe":
@@ -132,7 +133,7 @@ export function publicTask(task: Task): PublicTask {
         edit: task.edit,
         starter: task.starter,
         rules: task.rules,
-        widths: task.widths ?? [800],
+        widths: task.widths ?? [640],
         target: task.showTarget ? task.solution : undefined,
       };
     case "selector": {

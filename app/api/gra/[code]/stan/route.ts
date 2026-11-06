@@ -1,0 +1,57 @@
+import { CARDS, cooldownLeft } from "@/lib/game/cards";
+import { CODE_RE } from "@/lib/game/clock";
+import { activeEffects, answersOf, clockOf, currentPlayer, feedOf, heldCards, sessionByCode, standingsOf, teamsOf } from "@/lib/game/data";
+import { currentStreak } from "@/lib/game/scoring";
+import { takeAttempt } from "@/lib/rate-limit";
+
+/** Stan gry dla gracza, odpytywany co 3 s: czas, punkty, ranking drużyn, karty, efekty, feed. */
+export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/stan">) {
+  const { code } = await ctx.params;
+  if (!CODE_RE.test(code)) return Response.json({ error: "Zły kod." }, { status: 404 });
+  const session = await sessionByCode(code);
+  if (!session) return Response.json({ error: "Nie ma takiej gry." }, { status: 404 });
+  const player = await currentPlayer(session.id);
+  if (!player) return Response.json({ error: "Dołącz do gry." }, { status: 401 });
+  if (!takeAttempt(`gra-stan:${player.id}`, 120, 60_000)) return Response.json({ error: "Za często." }, { status: 429 });
+
+  const now = new Date();
+  const [standings, answers, teams, cards, effects, feed] = await Promise.all([
+    standingsOf(session.id),
+    answersOf(player.id),
+    teamsOf(session.id),
+    heldCards(player.teamId),
+    activeEffects(player.teamId, now),
+    feedOf(session.id, player.teamId, 10),
+  ]);
+  const me = standings.players.find((p) => p.id === player.id);
+  const finishedAnswers = [...answers.values()].filter((a) => a.status !== "open");
+  const clock = clockOf(session, now);
+
+  return Response.json(
+    {
+      status: clock.status,
+      remainingS: clock.remainingS,
+      cardsEnabled: session.cardsEnabled,
+      me: {
+        id: player.id,
+        nickname: player.nickname,
+        emoji: player.emoji,
+        teamId: player.teamId,
+        points: me?.points ?? 0,
+        streak: currentStreak(finishedAnswers.map((a) => ({ correct: a.status === "solved", finishedAt: a.finishedAt! }))),
+        boost: player.boostPending,
+      },
+      teams: standings.teams.map((t, i) => ({ id: t.id, name: t.name, emoji: t.emoji, score: t.score, members: t.members, rank: i + 1 })),
+      teammates: standings.players.filter((p) => p.teamId === player.teamId).map((p) => ({ nickname: p.nickname, emoji: p.emoji, points: p.points })),
+      cards: cards.map((c) => ({ ...CARDS[c.kind], id: c.id })),
+      shielded: teams.find((t) => t.id === player.teamId)?.shielded ?? false,
+      targets: teams
+        .filter((t) => t.id !== player.teamId)
+        .map((t) => ({ id: t.id, name: t.name, emoji: t.emoji, cooldown: cooldownLeft(t.lastHitAt, now) })),
+      effects: effects.map((e) => ({ kind: e.kind, untilMs: e.effectUntil!.getTime() })),
+      feed: feed.map((f) => ({ id: f.id, kind: f.kind, message: f.message, teamOnly: f.teamOnly, at: f.createdAt.toISOString() })),
+      serverNow: now.getTime(),
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}

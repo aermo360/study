@@ -135,7 +135,7 @@ export type HotspotTask = Base & {
 /**
  * Reguła sprawdzania kodu (lib/game/checks.ts). `fail` to komunikat po niezaliczeniu;
  * `{actual}` zastępuje faktyczna wartość z podglądu.
- * `width`: reguła liczona w ramce o tej szerokości (domyślnie 800 px).
+ * `width`: reguła liczona w ramce o tej szerokości (domyślnie 640 px).
  */
 export type Rule = { id: string; fail: string; width?: number } & (
   | { kind: "exists"; sel: string }

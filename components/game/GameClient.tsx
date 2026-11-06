@@ -1,0 +1,443 @@
+"use client";
+
+import { useCallback, useEffect, useState, useTransition } from "react";
+import { getMap, playCard, type MapWorld } from "@/app/gra/actions";
+import type { CardInfo } from "@/lib/game/cards";
+import { formatClock } from "@/lib/game/clock";
+import { PRIMERS } from "@/lib/game/primers";
+import { worldById, type WorldId } from "@/lib/game/types";
+import { secondsLeft, useNow } from "./hooks";
+import { CodeBlock, Rich } from "./Rich";
+import { TaskRunner } from "./TaskRunner";
+
+export type GameState = {
+  status: "lobby" | "running" | "paused" | "finished";
+  remainingS: number;
+  cardsEnabled: boolean;
+  me: { id: number; nickname: string; emoji: string; teamId: number; points: number; streak: number; boost: boolean };
+  teams: { id: number; name: string; emoji: string; score: number; members: number; rank: number }[];
+  teammates: { nickname: string; emoji: string; points: number }[];
+  cards: (CardInfo & { id: number })[];
+  shielded: boolean;
+  targets: { id: number; name: string; emoji: string; cooldown: number }[];
+  effects: { kind: string; untilMs: number }[];
+  feed: { id: number; kind: string; message: string; teamOnly: boolean; at: string }[];
+  serverNow: number;
+};
+
+const POLL_MS = 3000;
+
+function usePolledState(code: string) {
+  const [state, setState] = useState<GameState | null>(null);
+  const [lost, setLost] = useState(false);
+  const [skew, setSkew] = useState(0);
+  const [base, setBase] = useState({ at: 0, remaining: 0 });
+  const refresh = useCallback(async () => {
+    try {
+      const r = await fetch(`/api/gra/${code}/stan`, { cache: "no-store" });
+      if (r.status === 401) return setLost(true);
+      if (!r.ok) return;
+      const s = (await r.json()) as GameState;
+      const now = Date.now();
+      setSkew(now - s.serverNow);
+      setBase({ at: now, remaining: s.remainingS });
+      setState(s);
+    } catch {
+      /* chwilowy brak sieci: następne odpytanie spróbuje ponownie */
+    }
+  }, [code]);
+  useEffect(() => {
+    const first = setTimeout(refresh, 0);
+    const t = setInterval(refresh, POLL_MS);
+    return () => {
+      clearTimeout(first);
+      clearInterval(t);
+    };
+  }, [refresh]);
+  return { state, lost, skew, base, refresh };
+}
+
+/** Zegar odliczający lokalnie między odpytaniami serwera. */
+function Clock({ state, base }: { state: GameState; base: { at: number; remaining: number } }) {
+  const now = useNow();
+  const left = secondsLeft(state.status === "running", base, now);
+  return <span className={`gra-clock ${left < 300 && state.status === "running" ? "gra-hot" : ""}`}>⏱ {formatClock(left)}</span>;
+}
+
+function Hud({ state, base, onCheat }: { state: GameState; base: { at: number; remaining: number }; onCheat?: () => void }) {
+  const myTeam = state.teams.find((t) => t.id === state.me.teamId);
+  return (
+    <header className="gra-hud">
+      <span className="gra-logo">
+        Bitwa o <code>&lt;body&gt;</code>
+      </span>
+      <span className="gra-hud__me">
+        {state.me.emoji} {state.me.nickname}
+      </span>
+      <span className="gra-hud__pts">{state.me.points} pkt</span>
+      {state.me.streak >= 2 && <span className="gra-hud__streak">🔥 {state.me.streak}</span>}
+      {state.me.boost && <span className="gra-badge gra-badge--boost">❗ ×2</span>}
+      {myTeam && (
+        <span className="gra-hud__team">
+          {myTeam.emoji} {myTeam.name} · #{myTeam.rank}
+        </span>
+      )}
+      {state.shielded && <span title="Tarcza drużyny">🛡️</span>}
+      <span className="gra-push" />
+      {onCheat && (
+        <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm" onClick={onCheat}>
+          📜 Ściąga
+        </button>
+      )}
+      <Clock state={state} base={base} />
+    </header>
+  );
+}
+
+function PrimerCard({ world, onStart, onClose, cta }: { world: WorldId; onStart?: () => void; onClose?: () => void; cta: string }) {
+  const w = worldById(world)!;
+  const p = PRIMERS[world];
+  return (
+    <div className="gra-card gra-primer">
+      <p className="gra-eyebrow">Przypominajka · 30 sekund</p>
+      <h2 className="gra-h2">
+        {w.emoji} {w.name}
+      </h2>
+      <ul className="gra-facts">
+        {p.facts.map((f, i) => (
+          <li key={i}>
+            <Rich text={f} />
+          </li>
+        ))}
+      </ul>
+      <CodeBlock code={p.example.code} lang={p.example.lang} />
+      <div className="gra-row">
+        {onClose && (
+          <button type="button" className="gra-btn gra-btn--ghost" onClick={onClose}>
+            Zamknij
+          </button>
+        )}
+        {onStart && (
+          <button type="button" className="gra-btn gra-btn--primary gra-push" onClick={onStart} autoFocus>
+            {cta}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const MASTERY_LABEL = { green: "opanowane", yellow: "po rewanżu", red: "do powtórki" } as const;
+
+function MapView({ worlds, onPick }: { worlds: MapWorld[]; onPick: (w: WorldId) => void }) {
+  return (
+    <div className="gra-map">
+      {worlds.map((p) => {
+        const w = worldById(p.world)!;
+        const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
+        return (
+          <button key={p.world} type="button" className={`gra-world ${p.unlocked ? "" : "is-locked"} ${p.complete ? "is-done" : ""}`} onClick={() => onPick(p.world)} disabled={!p.unlocked || p.total === 0}>
+            <span className="gra-world__emoji">{p.unlocked ? w.emoji : "🔒"}</span>
+            <span className="gra-world__name">
+              {p.world === 7 ? "" : `${p.world}. `}
+              {w.name}
+            </span>
+            <span className="gra-world__tag">{p.total === 0 ? "Wkrótce" : p.unlocked ? w.tagline : "Zalicz 70% poprzedniego świata"}</span>
+            <span className="gra-bar">
+              <span style={{ width: `${pct}%` }} />
+            </span>
+            <span className="gra-world__count">
+              {p.done}/{p.total} {p.complete ? "✅" : ""}
+            </span>
+            {p.concepts.some((c) => c.mastery) && (
+              <span className="gra-world__concepts">
+                {p.concepts.map((c) => (
+                  <span key={c.concept} className={`gra-concept gra-concept--${c.mastery ?? "none"}`} title={c.mastery ? MASTERY_LABEL[c.mastery] : "jeszcze nie było"}>
+                    {c.concept}
+                  </span>
+                ))}
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function CardTray({ code, state, onToast, onPlayed }: { code: string; state: GameState; onToast: (t: string) => void; onPlayed: () => void }) {
+  const [choosing, setChoosing] = useState<number | null>(null);
+  const [busy, start] = useTransition();
+  if (!state.cardsEnabled || !state.cards.length) return null;
+  const play = (cardId: number, target?: number) =>
+    start(async () => {
+      const r = await playCard(code, cardId, target);
+      onToast(r.ok ? r.message : r.error);
+      setChoosing(null);
+      onPlayed();
+    });
+  return (
+    <div className="gra-tray">
+      <span className="gra-eyebrow">Karty drużyny</span>
+      {state.cards.map((c) => (
+        <div key={c.id} className="gra-cardchip">
+          <button type="button" className="gra-cardchip__main" disabled={busy} onClick={() => (c.target === "enemy" ? setChoosing(choosing === c.id ? null : c.id) : play(c.id))} title={c.description}>
+            <span className="gra-cardchip__emoji">{c.emoji}</span>
+            <span>
+              <strong>{c.name}</strong>
+              <span className="gra-small gra-muted gra-block">
+                <Rich text={c.description} />
+              </span>
+            </span>
+          </button>
+          {choosing === c.id && (
+            <div className="gra-targets">
+              {state.targets.map((t) => (
+                <button key={t.id} type="button" className="gra-btn gra-btn--sm" disabled={busy || t.cooldown > 0} onClick={() => play(c.id, t.id)}>
+                  {t.emoji} {t.name}
+                  {t.cooldown > 0 ? ` (${t.cooldown} s)` : ""}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Feed({ state }: { state: GameState }) {
+  if (!state.feed.length) return null;
+  return (
+    <aside className="gra-feed" aria-label="Co się dzieje">
+      <p className="gra-eyebrow">Na żywo</p>
+      <ul>
+        {state.feed.map((f) => (
+          <li key={f.id} className={f.kind === "help" ? "is-help" : f.teamOnly ? "is-team" : ""}>
+            <Rich text={f.message} />
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
+/** Efekty kart chaosu u drużyny-celu. Wyłącznie kosmetyczne. */
+function useEffectsClass(state: GameState | null, inBoss: boolean, skew: number): { cls: string; cookies: boolean } {
+  const clientNow = useNow();
+  if (!state || inBoss || !clientNow) return { cls: "", cookies: false };
+  const now = clientNow - skew; // czas serwera: zegar komputera studenta może się spieszyć
+  const active = new Set(state.effects.filter((e) => e.untilMs > now).map((e) => e.kind));
+  return {
+    cls: [active.has("comic") && "fx-comic", active.has("y1999") && "fx-1999", active.has("reverse") && "fx-reverse"].filter(Boolean).join(" "),
+    cookies: active.has("cookies"),
+  };
+}
+
+function CookieBanner({ onClose }: { onClose: () => void }) {
+  const [dodged, setDodged] = useState(false);
+  return (
+    <div className="gra-cookies" role="dialog" aria-label="Baner cookies">
+      <div className="gra-cookies__box">
+        <p className="gra-h2">🍪 Ta strona używa ciasteczek</p>
+        <p>
+          Oraz <code className="gra-inline">z-index: 9999</code>, czego właśnie doświadczasz. Pozdrowienia od rywali. 😈
+        </p>
+        <div className="gra-row">
+          <button type="button" className="gra-btn gra-btn--primary" onClick={onClose}>
+            Akceptuję wszystko
+          </button>
+          <button type="button" className={`gra-btn ${dodged ? "" : "gra-cookies__dodge"}`} onMouseEnter={() => setDodged(true)} onClick={() => (dodged ? onClose() : setDodged(true))}>
+            Odrzuć
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Summary({ code, state }: { code: string; state: GameState }) {
+  const [map, setMap] = useState<Awaited<ReturnType<typeof getMap>> | null>(null);
+  useEffect(() => {
+    void getMap(code).then(setMap);
+  }, [code]);
+  const myTeam = state.teams.find((t) => t.id === state.me.teamId);
+  return (
+    <div className="gra-stack">
+      <div className="gra-card gra-center">
+        <p className="gra-eyebrow">Koniec gry</p>
+        <h2 className="gra-h1">{myTeam?.rank === 1 ? "🏆 Wasza drużyna wygrywa!" : `Drużyna na miejscu #${myTeam?.rank ?? "?"}`}</h2>
+        <p className="gra-muted">
+          Twoje punkty: <strong>{state.me.points}</strong>. Wyniki i nagrody są na rzutniku.
+        </p>
+      </div>
+      <div className="gra-card">
+        <h3 className="gra-h3">Ranking drużyn</h3>
+        <ol className="gra-ranking">
+          {state.teams.map((t) => (
+            <li key={t.id} className={t.id === state.me.teamId ? "is-me" : ""}>
+              <span>
+                {t.emoji} {t.name}
+              </span>
+              <strong>{t.score}</strong>
+            </li>
+          ))}
+        </ol>
+      </div>
+      {map?.ok && (
+        <div className="gra-card">
+          <h3 className="gra-h3">Twoja lista do powtórki</h3>
+          {map.review.length === 0 ? (
+            <p>Nic na czerwono. Szacun. 🫡</p>
+          ) : (
+            <ul className="gra-why">
+              {map.review.map((r) => (
+                <li key={r.concept}>
+                  <span className="gra-concept gra-concept--red">{r.concept}</span> ·{" "}
+                  <a className="gra-link" href={`/s/${r.deck}#${r.index}`} target="_blank" rel="noreferrer">
+                    slajd
+                  </a>{" "}
+                  ·{" "}
+                  <a className="gra-link" href="/piaskownica" target="_blank" rel="noreferrer">
+                    piaskownica
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <MapView worlds={map.worlds} onPick={() => undefined} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function GameClient({ code }: { code: string }) {
+  const { state, lost, skew, base, refresh } = usePolledState(code);
+  const [view, setView] = useState<{ kind: "map" } | { kind: "primer"; world: WorldId } | { kind: "play"; world: WorldId }>({ kind: "map" });
+  const [worlds, setWorlds] = useState<MapWorld[] | null>(null);
+  const [cheat, setCheat] = useState(false);
+  const [toast, setToast] = useState("");
+  const [cookiesClosedAt, setCookiesClosedAt] = useState(0);
+  const [pin, setPin] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => setPin(sessionStorage.getItem(`gra-pin-${code}`) ?? ""), 0);
+    return () => clearTimeout(t);
+  }, [code]);
+
+  const loadMap = useCallback(async () => {
+    const r = await getMap(code);
+    if (r.ok) setWorlds(r.worlds);
+  }, [code]);
+  useEffect(() => {
+    if (view.kind !== "map") return;
+    const t = setTimeout(loadMap, 0);
+    return () => clearTimeout(t);
+  }, [view, loadMap]);
+  useEffect(() => {
+    if (!toast) return;
+    const t = setTimeout(() => setToast(""), 3500);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const inBoss = view.kind === "play" && view.world === 7;
+  const fx = useEffectsClass(state, inBoss, skew);
+  const cookieEffect = state?.effects.find((e) => e.kind === "cookies");
+  const showCookies = fx.cookies && cookieEffect !== undefined && cookieEffect.untilMs > cookiesClosedAt;
+
+  if (lost)
+    return (
+      <div className="gra-shell">
+        <div className="gra-card gra-center">
+          <p>Twoja sesja gracza wygasła albo prowadzący usunął Cię z gry.</p>
+          <a className="gra-btn gra-btn--primary" href={`/gra/${code}`}>
+            Dołącz ponownie
+          </a>
+        </div>
+      </div>
+    );
+  if (!state) return <div className="gra-shell gra-center gra-muted">Łączę z grą…</div>;
+
+  const world = view.kind === "map" ? null : view.world;
+  return (
+    <div className={`gra-shell ${fx.cls}`}>
+      <Hud state={state} base={base} onCheat={world ? () => setCheat(true) : undefined} />
+      <div className="gra-body">
+        <main className="gra-main">
+          {state.status === "lobby" && (
+            <div className="gra-card gra-center gra-stack">
+              <div className="gra-rebus">⏳</div>
+              <h2 className="gra-h2">Czekamy na start</h2>
+              <p className="gra-muted">Prowadzący zaraz odpali grę. Twoja drużyna:</p>
+              <ul className="gra-team-list">
+                {state.teammates.map((p) => (
+                  <li key={p.nickname}>
+                    {p.emoji} {p.nickname}
+                  </li>
+                ))}
+              </ul>
+              <p className="gra-small gra-muted">Zasada: każdy gra na swoim komputerze, a wynik drużyny to średnia punktów. Pomagajcie sobie na głos.</p>
+            </div>
+          )}
+          {state.status === "finished" && <Summary code={code} state={state} />}
+          {(state.status === "running" || state.status === "paused") && (
+            <>
+              {view.kind === "map" && (
+                <>
+                  <h1 className="gra-h1">Wybierz świat</h1>
+                  {worlds ? <MapView worlds={worlds} onPick={(w) => setView({ kind: "primer", world: w })} /> : <p className="gra-muted">Ładuję mapę…</p>}
+                </>
+              )}
+              {view.kind === "primer" && <PrimerCard world={view.world} cta="Jedziemy! →" onStart={() => setView({ kind: "play", world: view.world })} onClose={() => setView({ kind: "map" })} />}
+              {view.kind === "play" && <TaskRunner key={view.world} code={code} world={view.world} onExit={() => setView({ kind: "map" })} onToast={setToast} />}
+            </>
+          )}
+        </main>
+        <Feed state={state} />
+      </div>
+      <CardTray code={code} state={state} onToast={setToast} onPlayed={refresh} />
+      {state.status === "paused" && (
+        <div className="gra-overlay">
+          <div className="gra-card gra-center">
+            <div className="gra-rebus">✋</div>
+            <h2 className="gra-h2">Pauza</h2>
+            <p>Ręce od klawiatury, słuchamy prowadzącego.</p>
+          </div>
+        </div>
+      )}
+      {cheat && world && (
+        <div className="gra-overlay" onClick={() => setCheat(false)}>
+          <div onClick={(e) => e.stopPropagation()}>
+            <PrimerCard world={world} cta="" onClose={() => setCheat(false)} />
+          </div>
+        </div>
+      )}
+      {pin && (
+        <div className="gra-overlay">
+          <div className="gra-card gra-center gra-stack">
+            <p>Jesteś w grze! Twój PIN do powrotu, gdy zamkniesz przeglądarkę:</p>
+            <p className="gra-pin">{pin}</p>
+            <p className="gra-small gra-muted">Zapisz go albo zrób zdjęcie. Nikomu nie podawaj, to Twój klucz do punktów.</p>
+            <button
+              type="button"
+              className="gra-btn gra-btn--primary"
+              autoFocus
+              onClick={() => {
+                sessionStorage.removeItem(`gra-pin-${code}`);
+                setPin("");
+              }}
+            >
+              Zapisałem, gramy →
+            </button>
+          </div>
+        </div>
+      )}
+      {showCookies && <CookieBanner onClose={() => setCookiesClosedAt(cookieEffect!.untilMs + 1)} />}
+      {toast && (
+        <div className="gra-toast" role="status">
+          {toast}
+        </div>
+      )}
+    </div>
+  );
+}
