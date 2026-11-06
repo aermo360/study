@@ -2,6 +2,27 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.28.0] - 2026-11-06
+
+### Added
+- Gra „Bitwa o `<body>`” dla przedmiotu „Podstawy HTML i CSS”. Studenci wchodzą na `/gra` z kodem z rzutnika, a prowadzący zarządza grą w panelu → **Gra**.
+  - Treść: 6 światów (decki `html-cw-1`, `html-cw-2`, `html-w-1`, `html-cw-5`, `html-cw-6`, `html-w-3`) i boss „Zupa z divów”. Razem 86 zadań głównych (ok. 117 minut dla przeciętnego studenta) i 64 rewanże.
+  - 16 mechanik: pytanie, fakt czy fejk, pary, ułóż kod, luka, złap buga, kalkulator pudełka, wojna selektorów, emoji-rebus, zgadnij kolor, audyt, snajper selektorów, napraw stronę, odwzoruj, ustaw pudełka i telefon.
+  - Rywalizacja drużyn: każdy gra na swoim komputerze, a wynik drużyny to średnia punktów plus bonusy. Są serie (×1,2 i ×1,5), łagodne karty chaosu (Comic Sans, tryb 1999, `row-reverse`, baner cookies, `!important`, tarcza) i ranking na żywo.
+  - Rzutnik: kod do dołączenia, wyścig drużyn, top 10, feed, a na koniec podium i nagrody (MVP, Najdłuższa seria, Snajper, Pixel-perfect, Comeback, Kamikaze).
+  - Nauka: po każdej odpowiedzi gracz widzi, dlaczego jego odpowiedź jest zła i dlaczego poprawna jest poprawna, podgląd na żywo i link do slajdu. Inne elementy:
+    - rewanże na pojęcia, w których był błąd;
+    - drabinka podpowiedzi w zadaniach z kodem i wzorzec z różnicami;
+    - przypominajka przed światem i ściąga;
+    - „Zapytaj drużynę”;
+    - mapa opanowania pojęć i lista do powtórki.
+  - Panel: zakładanie gry, start, pauza, +10 min i koniec, zarządzanie graczami, mapa ciepła pojęć dla grupy, najtrudniejsze zadania, wyniki CSV.
+  - Strona „Sprawdź bank zadań” uruchamia każde zadanie z kodem w przeglądarce. Kod startowy ma nie przechodzić reguł, a wzorzec ma przechodzić wszystkie.
+- Grafiki zastępcze do makiet w grze (`public/materialy/html-css/demo/`: scena, bluzy, baner, fala).
+
+### Changed
+- Migracje `0005_game` (tabele gry) i `0006_game_fk_on_delete` (usuwanie gry razem z kartami i graczami).
+
 ## [0.27.0] - 2026-11-04
 
 ### Added
