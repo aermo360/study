@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.30.1] - 2026-11-07
+
+### Fixed
+- Gra: przyjęcie questa i inne wybory w dialogu działają z klawiatury (Enter/Spacja).
+- Gra: podczas pauzy prowadzącego mapa stoi (bez chodzenia i rozmów).
+- Gra: jeśli zapamiętana pozycja nie pasuje do mapy po zmianie, gracz wraca na start regionu zamiast utknąć w ścianie.
+- Gra: koledzy z drużyny są widoczni na mapie od razu po wejściu i nie znikają, gdy stoją w miejscu.
+- Gra: limit osób w drużynie i limit kart drużyny działają także przy równoczesnych kliknięciach. Pomijanie zadania podlega pauzie i odblokowaniu świata.
+
+### Security
+- Eksport wyników CSV: nicki zaczynające się od `=`, `+`, `-` albo `@` nie są traktowane w arkuszu jak formuły.
+
 ## [0.30.0] - 2026-11-07
 
 ### Added
