@@ -124,15 +124,15 @@ nav a:hover { text-decoration: underline; }`,
     facts: [
       "Boss to jedna strona z „zupy divów”. Naprawiasz ją w trzech fazach: semantyka, wygląd, telefon.",
       "Faza 1: zamień `div` na `header`, `nav`, `main`, `footer`, popraw nagłówki i `alt`.",
-      "Faza 2: kontener `max-width` + `margin: 0 auto`, menu we flexie.",
+      "Faza 2: `main` z `max-width` + `margin: 0 auto`, menu we flexie (linki zostają bezpośrednio w `nav`), klasa `karta` zostaje.",
       "Faza 3: `@media` na wąski ekran i obrazy `max-width: 100%`.",
     ],
     example: {
       lang: "css",
-      code: `.kontener { max-width: 960px; margin: 0 auto; }
-nav ul { display: flex; gap: 1rem; }
+      code: `main { max-width: 960px; margin: 0 auto; }
+nav { display: flex; gap: 1rem; }
 @media (max-width: 600px) {
-  nav ul { flex-direction: column; }
+  nav { flex-direction: column; }
 }`,
     },
   },
