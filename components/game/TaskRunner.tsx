@@ -34,9 +34,8 @@ const TYPE_LABEL: Record<string, string> = {
 export function TaskRunner({ code, world, onExit, onToast }: { code: string; world: WorldId; onExit: () => void; onToast: (text: string) => void }) {
   const [state, setState] = useState<TaskState | null>(null);
   const [empty, setEmpty] = useState(false);
-  const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [error, setError] = useState("");
-  const [busy, startBusy] = useTransition();
+  const [, startBusy] = useTransition();
   const [round, setRound] = useState(0);
 
   const load = useCallback(() => {
@@ -44,7 +43,6 @@ export function TaskRunner({ code, world, onExit, onToast }: { code: string; wor
       const r = await nextTask(code, world);
       if (!r.ok) return setError(r.error);
       setError("");
-      setFeedback(null);
       setState(r.state);
       setEmpty(!r.state);
       setRound((x) => x + 1);
@@ -76,35 +74,67 @@ export function TaskRunner({ code, world, onExit, onToast }: { code: string; wor
     );
   }
   if (!state) return <div className="gra-card gra-center gra-muted">Ładuję zadanie…</div>;
+  const skip = async () => {
+    const r = await skipTask(code, state.task.id);
+    if (!r.ok) return onToast(r.error);
+    load();
+  };
+  return <TaskPanel key={round} code={code} initial={state} onNext={load} onToast={onToast} onExit={onExit} onSkip={skip} />;
+}
 
+/**
+ * Jedno zadanie: treść, widok mechaniki, podpowiedzi i informacja zwrotna. Używane w trybie listy
+ * (TaskRunner) i w starciu z potworem na mapie (adventure/Encounter).
+ */
+export function TaskPanel({
+  code,
+  initial,
+  onNext,
+  onToast,
+  onExit,
+  onSkip,
+  onFinished,
+  exitLabel = "← Mapa",
+}: {
+  code: string;
+  initial: TaskState;
+  onNext: () => void;
+  onToast: (text: string) => void;
+  onExit?: () => void;
+  onSkip?: () => void;
+  onFinished?: (f: Feedback) => void;
+  exitLabel?: string;
+}) {
+  const [state, setState] = useState<TaskState>(initial);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [busy, startBusy] = useTransition();
   const { task } = state;
+  const finish = (f: Feedback) => {
+    setFeedback(f);
+    if (f.finished) onFinished?.(f);
+  };
+
   const submit = (p: AnswerPayload) =>
     startBusy(async () => {
       const r = await submitAnswer(code, task.id, p);
       if (!r.ok) return onToast(r.error);
-      setFeedback(r.feedback);
+      finish(r.feedback);
       if (!r.feedback.finished) {
         const attempts = r.feedback.attempts;
-        setState((s) => s && { ...s, attempts, canGiveUp: task.isCode ? attempts >= SOLUTION_AFTER_FAILS : attempts >= 2 });
+        setState((s) => ({ ...s, attempts, canGiveUp: task.isCode ? attempts >= SOLUTION_AFTER_FAILS : attempts >= 2 }));
       }
     });
   const hint = () =>
     startBusy(async () => {
       const r = await takeHint(code, task.id);
       if (!r.ok) return onToast(r.error);
-      setState((s) => s && { ...s, hints: r.hints, hintsLeft: r.hintsLeft });
+      setState((s) => ({ ...s, hints: r.hints, hintsLeft: r.hintsLeft }));
     });
   const surrender = () =>
     startBusy(async () => {
       const r = await giveUp(code, task.id);
       if (!r.ok) return onToast(r.error);
-      setFeedback(r.feedback);
-    });
-  const skip = () =>
-    startBusy(async () => {
-      const r = await skipTask(code, task.id);
-      if (!r.ok) return onToast(r.error);
-      load();
+      finish(r.feedback);
     });
   const help = () =>
     startBusy(async () => {
@@ -147,17 +177,19 @@ export function TaskRunner({ code, world, onExit, onToast }: { code: string; wor
   const finished = !!feedback?.finished;
 
   return (
-    <div className="gra-task" key={round}>
+    <div className="gra-task">
       <div className="gra-task__head">
-        <button type="button" className="gra-link" onClick={onExit}>
-          ← Mapa
-        </button>
+        {onExit && (
+          <button type="button" className="gra-link" onClick={onExit}>
+            {exitLabel}
+          </button>
+        )}
         <span className="gra-badge">{state.number}</span>
         <span className="gra-badge gra-badge--type">{label}</span>
         {state.isRematch && <span className="gra-badge gra-badge--rematch">🔁 Rewanż · 50% pkt</span>}
         <span className="gra-badge gra-badge--diff">{"★".repeat(task.difficulty)}</span>
-        {!state.isRematch && !finished && (
-          <button type="button" className="gra-link gra-push" onClick={skip} disabled={busy}>
+        {onSkip && !state.isRematch && !finished && (
+          <button type="button" className="gra-link gra-push" onClick={onSkip} disabled={busy}>
             Pomiń na później ⏭
           </button>
         )}
@@ -198,7 +230,7 @@ export function TaskRunner({ code, world, onExit, onToast }: { code: string; wor
         </div>
       )}
       {feedback && !(task.isCode && !feedback.finished) && (
-        <FeedbackPanel feedback={feedback} onNext={load} onAskTeam={help} onGiveUp={surrender} canGiveUp={state.canGiveUp} isCode={task.isCode} />
+        <FeedbackPanel feedback={feedback} onNext={onNext} onAskTeam={help} onGiveUp={surrender} canGiveUp={state.canGiveUp} isCode={task.isCode} />
       )}
     </div>
   );

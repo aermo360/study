@@ -1,6 +1,7 @@
 import { CARDS, cooldownLeft } from "@/lib/game/cards";
 import { CODE_RE } from "@/lib/game/clock";
 import { activeEffects, answersOf, clockOf, currentPlayer, feedOf, heldCards, sessionByCode, standingsOf, teamsOf } from "@/lib/game/data";
+import { positions } from "@/lib/game/presence";
 import { currentStreak } from "@/lib/game/scoring";
 import { takeAttempt } from "@/lib/rate-limit";
 
@@ -43,6 +44,13 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/stan
       },
       teams: standings.teams.map((t, i) => ({ id: t.id, name: t.name, emoji: t.emoji, score: t.score, members: t.members, rank: i + 1 })),
       teammates: standings.players.filter((p) => p.teamId === player.teamId).map((p) => ({ nickname: p.nickname, emoji: p.emoji, points: p.points })),
+      // Ludziki kolegów z drużyny na mapie (bez siebie), z dymkiem 🆘 po prośbie o pomoc.
+      nearby: positions(session.id, now.getTime())
+        .filter((p) => p.teamId === player.teamId && p.playerId !== player.id)
+        .map((p) => {
+          const who = standings.players.find((x) => x.id === p.playerId);
+          return { id: p.playerId, nickname: who?.nickname ?? "?", emoji: who?.emoji ?? "🙂", region: p.region, x: p.x, y: p.y, dir: p.dir, help: p.helpUntil > now.getTime() };
+        }),
       cards: cards.map((c) => ({ ...CARDS[c.kind], id: c.id })),
       shielded: teams.find((t) => t.id === player.teamId)?.shielded ?? false,
       targets: teams

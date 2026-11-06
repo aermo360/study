@@ -8,6 +8,7 @@ import { PRIMERS } from "@/lib/game/primers";
 import { worldById, type WorldId } from "@/lib/game/types";
 import { secondsLeft, useNow } from "./hooks";
 import { CodeBlock, Rich } from "./Rich";
+import { Adventure, type Mate } from "./adventure/Adventure";
 import { TaskRunner } from "./TaskRunner";
 
 export type GameState = {
@@ -17,6 +18,7 @@ export type GameState = {
   me: { id: number; nickname: string; emoji: string; teamId: number; points: number; streak: number; boost: boolean };
   teams: { id: number; name: string; emoji: string; score: number; members: number; rank: number }[];
   teammates: { nickname: string; emoji: string; points: number }[];
+  nearby: Mate[];
   cards: (CardInfo & { id: number })[];
   shielded: boolean;
   targets: { id: number; name: string; emoji: string; cooldown: number }[];
@@ -64,7 +66,19 @@ function Clock({ state, base }: { state: GameState; base: { at: number; remainin
   return <span className={`gra-clock ${left < 300 && state.status === "running" ? "gra-hot" : ""}`}>⏱ {formatClock(left)}</span>;
 }
 
-function Hud({ state, base, onCheat }: { state: GameState; base: { at: number; remaining: number }; onCheat?: () => void }) {
+function Hud({
+  state,
+  base,
+  onCheat,
+  mode,
+  onMode,
+}: {
+  state: GameState;
+  base: { at: number; remaining: number };
+  onCheat?: () => void;
+  mode?: "adventure" | "list";
+  onMode: (m: "adventure" | "list") => void;
+}) {
   const myTeam = state.teams.find((t) => t.id === state.me.teamId);
   return (
     <header className="gra-hud">
@@ -84,6 +98,11 @@ function Hud({ state, base, onCheat }: { state: GameState; base: { at: number; r
       )}
       {state.shielded && <span title="Tarcza drużyny">🛡️</span>}
       <span className="gra-push" />
+      {mode && (
+        <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm" onClick={() => onMode(mode === "adventure" ? "list" : "adventure")}>
+          {mode === "adventure" ? "📋 Tryb listy" : "🗺️ Tryb przygody"}
+        </button>
+      )}
       {onCheat && (
         <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm" onClick={onCheat}>
           📜 Ściąga
@@ -142,7 +161,7 @@ function MapView({ worlds, onPick }: { worlds: MapWorld[]; onPick: (w: WorldId) 
               {p.world === 7 ? "" : `${p.world}. `}
               {w.name}
             </span>
-            <span className="gra-world__tag">{p.total === 0 ? "Wkrótce" : p.unlocked ? w.tagline : "Zalicz 70% poprzedniego świata"}</span>
+            <span className="gra-world__tag">{p.total === 0 ? "Wkrótce" : p.unlocked ? w.tagline : "Zalicz 67% poprzedniego świata (six seven 🤷)"}</span>
             <span className="gra-bar">
               <span style={{ width: `${pct}%` }} />
             </span>
@@ -223,14 +242,16 @@ function Feed({ state }: { state: GameState }) {
 }
 
 /** Efekty kart chaosu u drużyny-celu. Wyłącznie kosmetyczne. */
-function useEffectsClass(state: GameState | null, inBoss: boolean, skew: number): { cls: string; cookies: boolean } {
+function useEffectsClass(state: GameState | null, inBoss: boolean, skew: number): { cls: string; cookies: boolean; reversed: boolean } {
   const clientNow = useNow();
-  if (!state || inBoss || !clientNow) return { cls: "", cookies: false };
+  if (!state || inBoss || !clientNow) return { cls: "", cookies: false, reversed: false };
   const now = clientNow - skew; // czas serwera: zegar komputera studenta może się spieszyć
   const active = new Set(state.effects.filter((e) => e.untilMs > now).map((e) => e.kind));
   return {
     cls: [active.has("comic") && "fx-comic", active.has("y1999") && "fx-1999", active.has("reverse") && "fx-reverse"].filter(Boolean).join(" "),
     cookies: active.has("cookies"),
+    // Na mapie `row-reverse` zamienia sterowanie lewo/prawo.
+    reversed: active.has("reverse"),
   };
 }
 
@@ -315,6 +336,16 @@ function Summary({ code, state }: { code: string; state: GameState }) {
 export function GameClient({ code }: { code: string }) {
   const { state, lost, skew, base, refresh } = usePolledState(code);
   const [view, setView] = useState<{ kind: "map" } | { kind: "primer"; world: WorldId } | { kind: "play"; world: WorldId }>({ kind: "map" });
+  // Tryb przygodowy (mapa, questy) albo tryb listy (dotychczasowe światy z kolejką zadań).
+  const [mode, setMode] = useState<"adventure" | "list">("adventure");
+  useEffect(() => {
+    const t = setTimeout(() => setMode(localStorage.getItem("gra-mode") === "list" ? "list" : "adventure"), 0);
+    return () => clearTimeout(t);
+  }, []);
+  const switchMode = (m: "adventure" | "list") => {
+    localStorage.setItem("gra-mode", m);
+    setMode(m);
+  };
   const [worlds, setWorlds] = useState<MapWorld[] | null>(null);
   const [cheat, setCheat] = useState(false);
   const [toast, setToast] = useState("");
@@ -340,7 +371,7 @@ export function GameClient({ code }: { code: string }) {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const inBoss = view.kind === "play" && view.world === 7;
+  const inBoss = mode === "list" && view.kind === "play" && view.world === 7;
   const fx = useEffectsClass(state, inBoss, skew);
   const cookieEffect = state?.effects.find((e) => e.kind === "cookies");
   const showCookies = fx.cookies && cookieEffect !== undefined && cookieEffect.untilMs > cookiesClosedAt;
@@ -358,10 +389,16 @@ export function GameClient({ code }: { code: string }) {
     );
   if (!state) return <div className="gra-shell gra-center gra-muted">Łączę z grą…</div>;
 
-  const world = view.kind === "map" ? null : view.world;
+  const world = mode === "list" && view.kind !== "map" ? view.world : null;
   return (
     <div className={`gra-shell ${fx.cls}`}>
-      <Hud state={state} base={base} onCheat={world ? () => setCheat(true) : undefined} />
+      <Hud
+        state={state}
+        base={base}
+        onCheat={world ? () => setCheat(true) : undefined}
+        mode={state.status === "running" || state.status === "paused" ? mode : undefined}
+        onMode={switchMode}
+      />
       <div className="gra-body">
         <main className="gra-main">
           {state.status === "lobby" && (
@@ -380,7 +417,20 @@ export function GameClient({ code }: { code: string }) {
             </div>
           )}
           {state.status === "finished" && <Summary code={code} state={state} />}
-          {(state.status === "running" || state.status === "paused") && (
+          {(state.status === "running" || state.status === "paused") && mode === "adventure" && (
+            <Adventure
+              code={code}
+              me={{ id: state.me.id, emoji: state.me.emoji }}
+              mates={state.nearby ?? []}
+              reversed={fx.reversed}
+              onToast={setToast}
+              onListMode={(w) => {
+                switchMode("list");
+                setView({ kind: "primer", world: w });
+              }}
+            />
+          )}
+          {(state.status === "running" || state.status === "paused") && mode === "list" && (
             <>
               {view.kind === "map" && (
                 <>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatClock } from "@/lib/game/clock";
+import { WORLDS } from "@/lib/game/types";
 import type { Award, PlayerStanding, TeamStanding } from "@/lib/game/standings";
 import { secondsLeft, useNow } from "./hooks";
 import { Rich } from "./Rich";
@@ -17,6 +18,7 @@ type Screen = {
   lobby: { nickname: string; emoji: string; teamId: number }[];
   feed: { id: number; message: string }[];
   awards: Award[] | null;
+  regions?: Record<number, number>;
 };
 
 /** Widok na rzutnik: kod do dołączenia, wyścig drużyn, top 10, feed, a na koniec podium i nagrody. */
@@ -85,6 +87,16 @@ export function Projector({ code, host }: { code: string; host: string }) {
         </main>
       )}
 
+      {(s.status === "running" || s.status === "paused") && s.regions && Object.keys(s.regions).length > 0 && (
+        <p className="gra-projector__where">
+          🗺️ Gdzie jest grupa:{" "}
+          {WORLDS.filter((w) => s.regions![w.id]).map((w) => (
+            <span key={w.id} className="gra-badge">
+              {w.emoji} {w.name}: {s.regions![w.id]}
+            </span>
+          ))}
+        </p>
+      )}
       {(s.status === "running" || s.status === "paused") && (
         <main className="gra-projector__grid">
           <section className="gra-card">

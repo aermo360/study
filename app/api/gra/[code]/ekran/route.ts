@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { CODE_RE } from "@/lib/game/clock";
 import { allTasks } from "@/lib/game/bank";
 import { clockOf, feedOf, playersOf, sessionAnswers, sessionByCode, sessionCards, standingsOf } from "@/lib/game/data";
+import { positions } from "@/lib/game/presence";
 import { computeAwards } from "@/lib/game/standings";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 
@@ -30,6 +31,8 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/ekra
       playerCount: standings.players.length,
       lobby: clock.status === "lobby" ? players.filter((p) => !p.kicked).map((p) => ({ nickname: p.nickname, emoji: p.emoji, teamId: p.teamId })) : [],
       feed: feed.map((f) => ({ id: f.id, message: f.message })),
+      // Ilu graczy jest w każdym regionie mapy (tryb przygodowy).
+      regions: positions(session.id).reduce<Record<number, number>>((acc, p) => ({ ...acc, [p.region]: (acc[p.region] ?? 0) + 1 }), {}),
       awards,
     },
     { headers: { "Cache-Control": "no-store" } },

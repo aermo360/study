@@ -47,6 +47,8 @@ import { publicTask, type PublicTask } from "@/lib/game/public";
 import { SOLUTION_AFTER_FAILS, computePoints, countsAsCorrect, currentStreak } from "@/lib/game/scoring";
 import { BOSS_WORLD, CODE_TYPES, SINGLE_SHOT, worldById, type Task, type WorldId } from "@/lib/game/types";
 import { clientKey, takeAttempt } from "@/lib/rate-limit";
+import { ACHIEVEMENTS, isAchievement } from "@/lib/game/adventure/achievements";
+import { markHelp } from "@/lib/game/presence";
 
 export type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
 
@@ -210,6 +212,79 @@ export async function nextTask(code: string, world: number): Promise<Result<{ st
   const id = nextTaskId(allTasks(), answers, w.id);
   if (!id) return { ok: true, state: null };
   return { ok: true, state: stateOf(getTask(id)!, answers.get(id)) };
+}
+
+// ---- Tryb przygodowy ---------------------------------------------------------------
+
+export type AdventureState = {
+  worlds: WorldProgress[];
+  /** Status zadań, z którymi gracz już walczył (bez kluczy odpowiedzi). */
+  statuses: Record<string, "open" | "solved" | "failed">;
+  /** Rewanże („Zemsta Buga”): otwarte i czy już się odrodziły. */
+  rematches: { taskId: string; world: WorldId; due: boolean }[];
+  /** Zdobyte osiągnięcia (klucze). */
+  achievements: string[];
+};
+
+export async function getAdventure(code: string): Promise<Result<AdventureState>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const tasks = allTasks();
+  const answers = await answersOf(ctx.player.id);
+  const statuses: AdventureState["statuses"] = {};
+  const rematches: AdventureState["rematches"] = [];
+  for (const a of answers.values()) {
+    const t = getTask(a.taskId);
+    if (!t) continue;
+    if (a.isRematch) {
+      if (a.status === "open") rematches.push({ taskId: t.id, world: t.world, due: finishedInWorld(tasks, answers, t.world) >= (a.dueAfter ?? 0) });
+    } else if (a.attempts > 0 || a.status !== "open") {
+      statuses[t.id] = a.status;
+    }
+  }
+  const achievements = await db
+    .select({ kind: gameEventsTable.kind })
+    .from(gameEventsTable)
+    .where(and(eq(gameEventsTable.sessionId, ctx.session.id), eq(gameEventsTable.playerId, ctx.player.id), sql`${gameEventsTable.kind} like 'ach:%'`));
+  return { ok: true, worlds: worldProgress(tasks, answers), statuses, rematches, achievements: achievements.map((a) => a.kind.slice(4)) };
+}
+
+/** Konkretne zadanie wybrane na mapie (potwór, Zemsta Buga), a nie następne z kolejki. */
+export async function openTask(code: string, taskId: string): Promise<Result<{ state: TaskState }>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const why = blocked(ctx.session);
+  if (why) return fail(why);
+  const task = getTask(taskId);
+  if (!task) return fail("Ten potwór nie istnieje. Albo istnieje tylko w Ohio.");
+  const answers = await answersOf(ctx.player.id);
+  if (!available(task, answers)) return fail("Ten region jest jeszcze zamknięty.");
+  const a = answers.get(task.id);
+  if (finished(a)) return fail("Ten bug już pokonany. GG.");
+  if (a?.isRematch && finishedInWorld(allTasks(), answers, task.world) < (a.dueAfter ?? 0)) return fail("Zemsta Buga jeszcze się nie odrodziła.");
+  return { ok: true, state: stateOf(task, a) };
+}
+
+export async function reportAchievement(code: string, key: string): Promise<Result<object>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  if (!isAchievement(key)) return fail("Nie ma takiego osiągnięcia.");
+  if (!takeAttempt(`gra-ach:${ctx.player.id}`, 20, 60_000)) return fail("Za dużo osiągnięć naraz. Szacun, ale zwolnij.");
+  const kind = `ach:${key}`;
+  const [exists] = await db
+    .select({ id: gameEventsTable.id })
+    .from(gameEventsTable)
+    .where(and(eq(gameEventsTable.sessionId, ctx.session.id), eq(gameEventsTable.playerId, ctx.player.id), eq(gameEventsTable.kind, kind)));
+  if (exists) return { ok: true };
+  const a = ACHIEVEMENTS[key];
+  await addEvent({
+    sessionId: ctx.session.id,
+    kind,
+    teamId: ctx.player.teamId,
+    playerId: ctx.player.id,
+    message: `${a.emoji} ${ctx.player.emoji} ${ctx.player.nickname}: osiągnięcie „${a.title}”`,
+  });
+  return { ok: true };
 }
 
 // ---- Odpowiedź --------------------------------------------------------------------
@@ -433,6 +508,7 @@ export async function askTeam(code: string, taskId: string): Promise<Result<obje
     teamOnly: true,
     message: `🆘 ${ctx.player.emoji} ${ctx.player.nickname} prosi o pomoc: zadanie ${taskNumber(task)} (${task.concepts.join(", ")})`,
   });
+  markHelp(ctx.session.id, ctx.player.id); // dymek 🆘 nad ludzikiem na mapie
   return { ok: true };
 }
 

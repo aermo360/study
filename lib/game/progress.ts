@@ -21,7 +21,8 @@ export type AnswerLite = {
   createdAt: Date;
 };
 
-export const UNLOCK_SHARE = 0.7;
+/** Próg odblokowania następnego świata: 67% („six seven”, mem; wcześniej 70%). */
+export const UNLOCK_SHARE = 0.67;
 
 export const finished = (a: AnswerLite | undefined) => a !== undefined && a.status !== "open";
 
