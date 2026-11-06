@@ -36,6 +36,13 @@
       "when": 1789810621997,
       "tag": "0004_backfill_courses_university",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793997105735,
+      "tag": "0005_game",
+      "breakpoints": true
     }
   ]
 }
