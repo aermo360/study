@@ -95,6 +95,8 @@ Drużynowa gra na zajęcia: 6 światów (decki `html-cw-1`, `html-cw-2`, `html-w
 
 **Treść:** `lib/game/tasks/world-*.ts` i `boss.ts` (typy w `lib/game/types.ts`, przypominajki w `lib/game/primers.ts`). `npm test` pilnuje różnorodności, rewanżu dla każdego pojęcia, slajdów i sumy minut (≥ 90). Po zmianie zadań z kodem otwórz **Panel → Gra → Sprawdź bank zadań**: kod startowy ma nie przechodzić reguł, rozwiązanie wzorcowe ma przechodzić wszystkie. Pytań z `rozwiazania/html-css/test-pula.md` w grze nie ma (test to sprawdza).
 
+**Tryb przygodowy** (domyślny): ludzik chodzi po mapie regionu (strzałki/WASD, klik, krzyżyk na telefonie), NPC dają questy, zadania to potwory odsłaniane z mgły. Mapy i questy: `lib/game/adventure/regions/*.ts` (mapa ASCII, encje, questy), testy w `lib/game/adventure/adventure.test.ts` pilnują, żeby każde zadanie główne świata miało potwora i quest, a każda encja była osiągalna. Pozycja, mgła i czapki są w `localStorage` gracza; punkty liczy serwer jak w trybie listy. Na razie gotowy jest region 1, pozostałe światy gra się w trybie listy.
+
 **Technicznie:** stan na żywo przez odpytywanie co 2–3 s (`/api/gra/<kod>/stan`, `/api/gra/<kod>/ekran`), bez WebSocketów, więc działa za Cloudflare i nginx bez zmian. Limity zapytań liczone na gracza, bo cała pracownia wychodzi zwykle z jednego IP. Kod studenta sprawdza przeglądarka w ramce `sandbox="allow-same-origin"` bez skryptów.
 
 ## Wdrożenie (Hetzner 157.180.18.130)

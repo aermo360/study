@@ -2,6 +2,24 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.29.0] - 2026-11-06
+
+### Added
+- Gra „Bitwa o `<body>`”: tryb przygodowy, na razie region 1 (Wioska Szkieletów, świat 1).
+  - Ludzik chodzi po mapie z kafelków: strzałki/WASD, klik w kafelek (sam dochodzi najkrótszą drogą), na telefonie krzyżyk i przycisk A. Mgła odsłania mapę podczas chodzenia, w rogu jest minimapa.
+  - NPC dają questy. Postacie to parodie z przerobionymi imionami: Kodziulo, Skrolim, Sentag, Babcia Kaskada, Janek Inline i świadomy siebie NPC.
+  - Każde zadanie główne to potwór-bug (Hydra Trzech Plików, Skibidi Div, Niezamknięty Tag i inne), który wychodzi z krzaków po przyjęciu questa.
+  - Starcie to dotychczasowe zadanie z całą informacją zwrotną. Przegrany potwór ucieka i wraca jako Zemsta Buga (rewanż) blisko gracza.
+  - Tabliczki z „lore”, ukryta polana ze skrzynią, czapki-nagrody nad ludzikiem.
+  - Osiągnięcia w feedzie: Touch grass, Six seven, kod Konami, Speedrun any% i inne.
+  - Koledzy z drużyny widoczni na mapie, z dymkiem 🆘 po prośbie o pomoc. Na rzutniku widać, ilu graczy jest w którym regionie.
+  - Przełącznik „📋 Tryb listy” zostawia dotychczasową kolejkę zadań; światy 2–7 grają się na razie w trybie listy.
+  - Nowe teksty reakcji z polskim slangiem (essa, aura, skill issue, sześć siedem).
+
+### Changed
+- Następny świat odblokowuje się po zaliczeniu 67% poprzedniego (wcześniej 70%), pod mem „six seven”.
+- Propozycje nazw drużyn: Skibidi Divy, Six Seven Squad, Sigma Selektory i inne.
+
 ## [0.28.0] - 2026-11-06
 
 ### Added
