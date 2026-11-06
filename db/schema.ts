@@ -166,7 +166,7 @@ export const gamePlayers = pgTable(
       .references(() => gameSessions.id, { onDelete: "cascade" }),
     teamId: integer("team_id")
       .notNull()
-      .references(() => gameTeams.id),
+      .references(() => gameTeams.id, { onDelete: "cascade" }),
     nickname: text("nickname").notNull(),
     emoji: text("emoji").notNull(),
     tokenHash: text("token_hash").notNull(),
@@ -221,11 +221,11 @@ export const gameCards = pgTable(
       .notNull()
       .references(() => gameTeams.id, { onDelete: "cascade" }),
     kind: gameCardKind("kind").notNull(),
-    earnedBy: integer("earned_by").references(() => gamePlayers.id),
+    earnedBy: integer("earned_by").references(() => gamePlayers.id, { onDelete: "set null" }),
     earnedAt: timestamp("earned_at", { withTimezone: true }).notNull().defaultNow(),
-    playedBy: integer("played_by").references(() => gamePlayers.id),
+    playedBy: integer("played_by").references(() => gamePlayers.id, { onDelete: "set null" }),
     playedAt: timestamp("played_at", { withTimezone: true }),
-    targetTeamId: integer("target_team_id").references(() => gameTeams.id),
+    targetTeamId: integer("target_team_id").references(() => gameTeams.id, { onDelete: "set null" }),
     effectUntil: timestamp("effect_until", { withTimezone: true }),
     // Zablokowana tarczą rywali: zagrana, ale bez efektu.
     blocked: boolean("blocked").notNull().default(false),
