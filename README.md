@@ -80,6 +80,23 @@ h1 { color: tomato; }
 Materiały dla studentów leżą w `public/materialy/` (serwowane publicznie). Po zmianie plików źródłowych paczek: `npm run materials:pack`.
 Rozwiązania zadań: `rozwiazania/` (poza obrazem Dockera i serwerem). Ilustracje strony przykładowej: `python3 scripts/materials/make-demo-images.py` (macOS).
 
+## Gra „Bitwa o <body>” (Podstawy HTML i CSS)
+
+Drużynowa gra na zajęcia: 6 światów (decki `html-cw-1`, `html-cw-2`, `html-w-1`, `html-cw-5`, `html-cw-6`, `html-w-3`) i boss, 16 mechanik zadań, ok. 100 minut dla przeciętnego studenta.
+
+**Jak poprowadzić:**
+1. Panel → **Gra** → „Nowa gra”: czas (domyślnie 90 min), maks. osób w drużynie, nazwy drużyn, karty chaosu.
+2. „Otwórz rzutnik ↗” na projektor: duży kod, potem wyścig drużyn, top 10 i feed, na koniec podium i nagrody.
+3. Studenci wchodzą na `/gra`, wpisują kod, nick, emoji i wybierają drużynę. Dostają 4-cyfrowy PIN do powrotu po zamknięciu przeglądarki (nick + PIN).
+4. „▶ Start”, w razie potrzeby „⏸ Pauza” (odpowiedzi są wtedy odrzucane), „+10 min”, „🏁 Koniec”.
+5. Po grze: „Co sprawia problem” (pojęcia z największym odsetkiem błędów, 5 najtrudniejszych zadań) i „Wyniki CSV”.
+
+**Zasady:** wynik drużyny to średnia punktów członków plus bonusy (+300 za pierwszą drużynę z ukończonym światem, +1000 za bossa pokonanego przez co najmniej połowę drużyny). Seria 3 poprawnych daje ×1,2, seria 5 daje ×1,5 i kartę chaosu dla drużyny. Karty są wyłącznie kosmetyczne (Comic Sans, tryb 1999, odwrócone odpowiedzi, baner cookies) albo dają ×2 za następne zadanie i tarczę; nikt nie traci punktów. Każde zadanie ma informację zwrotną: dlaczego wybrana odpowiedź jest zła, wyjaśnienie, podgląd na żywo i link do slajdu. Po nieczystym rozwiązaniu wraca rewanż na to samo pojęcie (za 50% punktów). Zadania z kodem mają drabinkę podpowiedzi (−25%, −50%) i po 5 nieudanych próbach wzorzec z różnicami.
+
+**Treść:** `lib/game/tasks/world-*.ts` i `boss.ts` (typy w `lib/game/types.ts`, przypominajki w `lib/game/primers.ts`). `npm test` pilnuje różnorodności, rewanżu dla każdego pojęcia, slajdów i sumy minut (≥ 90). Po zmianie zadań z kodem otwórz **Panel → Gra → Sprawdź bank zadań**: kod startowy ma nie przechodzić reguł, rozwiązanie wzorcowe ma przechodzić wszystkie. Pytań z `rozwiazania/html-css/test-pula.md` w grze nie ma (test to sprawdza).
+
+**Technicznie:** stan na żywo przez odpytywanie co 2–3 s (`/api/gra/<kod>/stan`, `/api/gra/<kod>/ekran`), bez WebSocketów, więc działa za Cloudflare i nginx bez zmian. Limity zapytań liczone na gracza, bo cała pracownia wychodzi zwykle z jednego IP. Kod studenta sprawdza przeglądarka w ramce `sandbox="allow-same-origin"` bez skryptów.
+
 ## Wdrożenie (Hetzner 157.180.18.130)
 
 Aplikacja: `/opt/study` (docker compose), kontener `study-app` na `127.0.0.1:4370`, przed nim nginx

@@ -23,6 +23,11 @@ type Props = {
 
 export function GameFrame({ snippet, width = 640, height = 360, title, onDoc, className = "" }: Props) {
   const box = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const onDocRef = useRef(onDoc);
+  useEffect(() => {
+    onDocRef.current = onDoc;
+  });
   const [scale, setScale] = useState(1);
   const srcDoc = buildSrcDoc({ html: snippet.html, css: snippet.css ?? "" });
 
@@ -34,9 +39,16 @@ export function GameFrame({ snippet, width = 640, height = 360, title, onDoc, cl
     return () => ro.disconnect();
   }, [width]);
 
+  // Przy renderze na serwerze ramka może się wczytać przed hydratacją (onLoad przepada): sprawdzamy ją po montażu.
+  useEffect(() => {
+    const doc = frame.current?.contentDocument;
+    if (doc && doc.readyState === "complete" && doc.URL === "about:srcdoc") onDocRef.current?.(doc);
+  }, []);
+
   return (
     <div ref={box} className={`gra-frame ${className}`} style={{ height: height * scale }}>
       <iframe
+        ref={frame}
         sandbox={GAME_SANDBOX}
         srcDoc={srcDoc}
         title={title}

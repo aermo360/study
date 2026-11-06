@@ -1,0 +1,65 @@
+/**
+ * Gra: ograniczenia w bazie (Postgres). Uruchamiane przez npm run test:db.
+ */
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+
+const url = process.env.TEST_DATABASE_URL;
+
+describe.skipIf(!url)("gra (Postgres)", () => {
+  let dbMod: typeof import("@/lib/db");
+  let schema: typeof import("@/db/schema");
+
+  beforeAll(async () => {
+    process.env.DATABASE_URL = url;
+    const { runMigrations } = await import("@/lib/migrate");
+    await runMigrations(url!);
+    [dbMod, schema] = await Promise.all([import("@/lib/db"), import("@/db/schema")]);
+  });
+
+  beforeEach(async () => {
+    const { sql } = await import("drizzle-orm");
+    await dbMod.db.execute(sql`TRUNCATE game_sessions RESTART IDENTITY CASCADE`);
+  });
+
+  async function setup() {
+    const { db } = dbMod;
+    const [s] = await db.insert(schema.gameSessions).values({ code: "ABCD", title: "Test" }).returning();
+    const [t] = await db.insert(schema.gameTeams).values({ sessionId: s.id, name: "Divy", emoji: "🦊", position: 0 }).returning();
+    const [p] = await db.insert(schema.gamePlayers).values({ sessionId: s.id, teamId: t.id, nickname: "Ola", emoji: "😎", tokenHash: "a", pinHash: "b" }).returning();
+    return { s, t, p };
+  }
+
+  it("nie pozwala na dwa takie same nicki w grze (bez względu na wielkość liter)", async () => {
+    const { s, t } = await setup();
+    await expect(
+      dbMod.db.insert(schema.gamePlayers).values({ sessionId: s.id, teamId: t.id, nickname: "OLA", emoji: "😎", tokenHash: "c", pinHash: "d" }),
+    ).rejects.toThrow();
+  });
+
+  it("trzyma jedną odpowiedź na zadanie i gracza", async () => {
+    const { p } = await setup();
+    await dbMod.db.insert(schema.gameAnswers).values({ playerId: p.id, taskId: "w1-warstwy" });
+    const again = await dbMod.db.insert(schema.gameAnswers).values({ playerId: p.id, taskId: "w1-warstwy" }).onConflictDoNothing().returning();
+    expect(again).toHaveLength(0);
+  });
+
+  it("pilnuje zakresu podpowiedzi i czasu gry", async () => {
+    const { p } = await setup();
+    await expect(dbMod.db.insert(schema.gameAnswers).values({ playerId: p.id, taskId: "x", hintsUsed: 3 })).rejects.toThrow();
+    await expect(dbMod.db.insert(schema.gameSessions).values({ code: "ZZZZ", title: "x", durationMin: 1 })).rejects.toThrow();
+  });
+
+  it("usuwa grę razem z drużynami, graczami, odpowiedziami, kartami i zdarzeniami", async () => {
+    const { db } = dbMod;
+    const { eq } = await import("drizzle-orm");
+    const { s, t, p } = await setup();
+    await db.insert(schema.gameAnswers).values({ playerId: p.id, taskId: "w1-warstwy" });
+    await db.insert(schema.gameCards).values({ teamId: t.id, kind: "comic", earnedBy: p.id });
+    await db.insert(schema.gameEvents).values({ sessionId: s.id, message: "hej", kind: "join" });
+    await db.delete(schema.gameSessions).where(eq(schema.gameSessions.id, s.id));
+    expect(await db.select().from(schema.gamePlayers)).toHaveLength(0);
+    expect(await db.select().from(schema.gameAnswers)).toHaveLength(0);
+    expect(await db.select().from(schema.gameCards)).toHaveLength(0);
+    expect(await db.select().from(schema.gameEvents)).toHaveLength(0);
+  });
+});
