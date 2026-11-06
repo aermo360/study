@@ -80,9 +80,26 @@ describe.each(Object.values(REGIONS))("region $id: $name", (region) => {
     for (const q of region.quests) expect(npcIds.has(q.giver), q.id).toBe(true);
   });
 
-  it("ma bramę i tabliczki", () => {
+  it("ma bramę, strażnika, tabliczki i ukrytą skrzynię za przejściem", () => {
     expect(region.entities.some((e) => e.kind === "gate")).toBe(true);
+    expect(region.entities.some((e) => e.kind === "npc" && e.id === "straznik")).toBe(true);
     expect(region.entities.filter((e) => e.kind === "sign").length).toBeGreaterThanOrEqual(3);
+    expect(region.entities.some((e) => e.kind === "chest")).toBe(true);
+    expect(region.map.join("")).toContain(":");
+  });
+});
+
+describe("wszystkie regiony razem", () => {
+  const regions = Object.values(REGIONS);
+  it("mają unikalne id questów i unikalne czapki (skrzynie i nagrody)", () => {
+    const quests = regions.flatMap((r) => r.quests.map((q) => q.id));
+    expect(new Set(quests).size).toBe(quests.length);
+    const hats = regions.flatMap((r) => [...r.quests.map((q) => q.reward.hat), ...r.entities.flatMap((e) => (e.kind === "chest" ? [e.hat] : []))]);
+    expect(new Set(hats).size, hats.join(" ")).toBe(hats.length);
+  });
+  it("nie używają prawdziwych nazwisk (postacie to parodie)", () => {
+    const text = JSON.stringify(regions).toLowerCase();
+    for (const real of ["fagata", "skolim", "książulo", "ksiazulo", "sentino"]) expect(text).not.toContain(real);
   });
 });
 

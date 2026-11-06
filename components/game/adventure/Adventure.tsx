@@ -29,6 +29,8 @@ type Saved = {
   steps: number;
   /** Gdzie odrodziła się Zemsta Buga (rewanż): najbliższy wolny punkt przy graczu w chwili odrodzenia. */
   rematchAt?: Record<string, Pos>;
+  /** Mgła i pozycja w pozostałych regionach (po powrocie mapa jest odkryta tak, jak ją zostawiono). */
+  others?: Record<string, { fog: string[]; pos: Pos }>;
 };
 
 const STEP_MS = 125;
@@ -62,6 +64,7 @@ export function Adventure({
   reversed,
   onToast,
   onListMode,
+  onRegion,
 }: {
   code: string;
   me: { id: number; emoji: string };
@@ -69,6 +72,8 @@ export function Adventure({
   reversed: boolean;
   onToast: (t: string) => void;
   onListMode: (world: WorldId) => void;
+  /** Region, w którym jest gracz (np. w zamku bossa karty chaosu nie działają). */
+  onRegion?: (world: WorldId) => void;
 }) {
   const storeKey = `gra-adv-${code}-${me.id}`;
   const [saved, setSaved] = useState<Saved>(() => load(storeKey) ?? fresh(1));
@@ -80,11 +85,16 @@ export function Adventure({
   const [foe, setFoe] = useState<Foe | null>(null);
   const [log, setLog] = useState(false);
   const [worldMap, setWorldMap] = useState(false);
-  const [tip] = useState(() => region.tips[0]);
+
   const walking = useRef<Pos[]>([]);
   const lastMove = useRef(0);
   const konami = useRef<string[]>([]);
   const lastSent = useRef(0);
+
+  useEffect(() => {
+    const t = setTimeout(() => onRegion?.(region.id), 0);
+    return () => clearTimeout(t);
+  }, [region.id, onRegion]);
 
   // Zapis stanu (pozycja, mgła, questy) w przeglądarce gracza.
   useEffect(() => {
@@ -172,6 +182,15 @@ export function Adventure({
     return () => clearTimeout(t);
   }, [adv, region, saved.rematchAt, saved.pos, blockers, onToast]);
 
+  /** Przejście do innego regionu: zapamiętuje mgłę i pozycję w obecnym, wczytuje zapamiętane w docelowym. */
+  const travel = useCallback((to: WorldId) => {
+    setSaved((s) => {
+      const others: Record<string, { fog: string[]; pos: Pos }> = { ...s.others, [s.region]: { fog: s.fog, pos: s.pos } };
+      const back = others[String(to)];
+      return { ...s, others, region: to, pos: back?.pos ?? REGIONS[to]!.spawn, fog: back?.fog ?? [], dir: "down" };
+    });
+  }, []);
+
   /** Krok na nowe pole: mgła, licznik kroków (osiągnięcie 67), pozycja dla drużyny. */
   const goTo = useCallback(
     (pos: Pos, dir: Dir) => {
@@ -188,20 +207,23 @@ export function Adventure({
 
   const talk = useCallback(
     (npc: NpcEntity) => {
-      const talked = saved.talked.includes(npc.id) ? saved.talked : [...saved.talked, npc.id];
+      // Rozmowy liczone per region: te same postacie (cameo) mają w różnych regionach te same id.
+      const tag = (id: string) => `${region.id}:${id}`;
+      const talked = saved.talked.includes(tag(npc.id)) ? saved.talked : [...saved.talked, tag(npc.id)];
       setSaved((s) => ({ ...s, talked }));
       const npcs = region.entities.filter((e) => e.kind === "npc");
-      if (npcs.every((n) => talked.includes(n.id))) achieve("all-npcs");
+      if (npcs.every((n) => talked.includes(tag(n.id)))) achieve("all-npcs");
       const base = { speaker: npc.name, emoji: npc.emoji, role: npc.role };
 
       if (npc.id === "straznik") {
-        const next = adv?.worlds.find((w) => w.world === region.id + 1);
+        const gate = region.entities.find((e) => e.kind === "gate");
+        const next = adv?.worlds.find((w) => w.world === (gate?.kind === "gate" ? gate.to : region.id + 1));
         const mine = adv?.worlds.find((w) => w.world === region.id);
         const pct = mine && mine.total ? Math.round((mine.done / mine.total) * 100) : 0;
         setDialog({
           ...base,
           lines: next?.unlocked
-            ? ["Sześć… siedem. 🤷", `Masz ${pct}% regionu. Przechodzisz. Brama na wschód stoi otworem.`]
+            ? ["Sześć… siedem. 🤷", `Masz ${pct}% regionu. Przechodzisz, brama stoi otworem.`]
             : [...npc.lines, `Na razie masz ${pct}%. Wróć z 67%, bambiku.`],
         });
         return;
@@ -265,7 +287,8 @@ export function Adventure({
           const next = adv?.worlds.find((w) => w.world === e.to);
           if (!next?.unlocked) return setDialog({ speaker: e.name, emoji: "🚪", lines: ["Zamknięte na cztery spusty. Strażnik obok mówi coś o 67%."] });
           if (REGIONS[e.to]) {
-            setSaved((s) => ({ ...s, region: e.to, pos: REGIONS[e.to]!.spawn, fog: [] }));
+            travel(e.to);
+            onToast(`🌀 ${REGIONS[e.to]!.name}`);
             return;
           }
           return setDialog({
@@ -282,7 +305,7 @@ export function Adventure({
           return setFoe({ taskId: e.taskId, name: e.name, emoji: e.emoji, taunt: e.taunt, defeat: e.defeat });
       }
     },
-    [talk, saved.hats, achieve, adv, onListMode],
+    [talk, saved.hats, achieve, adv, onListMode, travel, onToast],
   );
 
   const busy = !!dialog || !!foe || log || worldMap;
@@ -401,6 +424,8 @@ export function Adventure({
   for (const m of here) sprites.push({ id: `mate-${m.id}`, x: m.x, y: m.y, emoji: m.emoji, label: m.nickname, badge: m.help ? "🆘" : undefined, kind: "mate" });
 
   const active = quests.filter((q) => q.started && !q.complete);
+  // Wskazówka z bieżącego regionu, zmienia się co 16 kroków.
+  const tip = region.tips[Math.floor(saved.steps / 16) % region.tips.length];
   const done = adv?.worlds.find((w) => w.world === region.id);
 
   return (
@@ -438,7 +463,7 @@ export function Adventure({
             </ul>
           )}
         </div>
-        {!active.length && !quests.some((q) => q.started) && <p className="adv-tip">💡 {tip}</p>}
+        {!active.length && tip && <p className="adv-tip">💡 {tip}</p>}
         <DPad onMove={move} onAction={() => {
           const ent = at.get(key(step(saved.pos, saved.dir)));
           if (ent) interact(ent);
@@ -454,7 +479,7 @@ export function Adventure({
           onClose={() => setWorldMap(false)}
           onList={(w) => onListMode(w)}
           onTravel={(w) => {
-            setSaved((s) => ({ ...s, region: w, pos: REGIONS[w]!.spawn, fog: [] }));
+            travel(w);
             setWorldMap(false);
           }}
         />

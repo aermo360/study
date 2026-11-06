@@ -201,7 +201,8 @@ export function WorldMapModal({ adv, current, onTravel, onList, onClose }: { adv
             return (
               <li key={w.id} className={p?.complete ? "is-done" : ""}>
                 <span className="adv-log__title">
-                  {p?.unlocked ? w.emoji : "🔒"} {w.name} {w.id === current && <span className="gra-badge">jesteś tu</span>}
+                  {p?.unlocked ? w.emoji : "🔒"} {REGIONS[w.id]?.name ?? w.name} {w.id === current && <span className="gra-badge">jesteś tu</span>}
+                  {REGIONS[w.id] && <span className="gra-muted gra-small"> · świat: {w.name}</span>}
                 </span>
                 <span className="gra-muted gra-small">
                   {p ? `${p.done}/${p.total} pokonanych` : ""} {p && !p.unlocked && "· brama otworzy się przy 67% poprzedniego"}

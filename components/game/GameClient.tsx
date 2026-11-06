@@ -371,7 +371,8 @@ export function GameClient({ code }: { code: string }) {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const inBoss = mode === "list" && view.kind === "play" && view.world === 7;
+  const [advRegion, setAdvRegion] = useState<WorldId>(1);
+  const inBoss = mode === "list" ? view.kind === "play" && view.world === 7 : advRegion === 7;
   const fx = useEffectsClass(state, inBoss, skew);
   const cookieEffect = state?.effects.find((e) => e.kind === "cookies");
   const showCookies = fx.cookies && cookieEffect !== undefined && cookieEffect.untilMs > cookiesClosedAt;
@@ -423,6 +424,7 @@ export function GameClient({ code }: { code: string }) {
               me={{ id: state.me.id, emoji: state.me.emoji }}
               mates={state.nearby ?? []}
               reversed={fx.reversed}
+              onRegion={setAdvRegion}
               onToast={setToast}
               onListMode={(w) => {
                 switchMode("list");
