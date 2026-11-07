@@ -2,6 +2,27 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.32.0] - 2026-11-07
+
+### Added
+- Prezentacja „Reklama w sieci · Wykład rozszerzony” (`/s/reklama-wyklad`, folder Marketing internetowy): wykład na około 3 godziny w dwóch blokach, z trzema pokazami na żywo. Ma 75 slajdów i notatki ze źródłami.
+  - **Blok 1:**
+    - historia reklamy online;
+    - ekonomia uwagi, formaty, modele rozliczeń i eCPM;
+    - teoria aukcji: Vickrey, GSP z rachunkiem, wynik jakości, aukcja Meta, pierwsza cena w programmatic;
+    - programmatic (RTB, uczestnicy i opłaty pośredników, PMP, fraud i widoczność, proces Google o ad tech);
+    - dane i kierowanie: cookies, ATT, koniec Privacy Sandbox, Consent Mode, API konwersji;
+    - skuteczność: zasięg i częstotliwość, Binet i Field, Byron Sharp, badanie Nielsena o kreacji.
+  - **Blok 2:**
+    - Google Ads (kampanie, struktura, dopasowania, RSA, strategie stawek, PMax i AI Max);
+    - Meta (cele, Advantage+ i Andromeda, piksel i CAPI);
+    - inne platformy i retail media;
+    - kreacja;
+    - pomiar (wzory, ROAS a zysk, atrybucja, przyrostowość, MMM, budżet);
+    - AI i reklamy w czatach;
+    - prawo: DSA, reklama polityczna, UOKiK, RODO, AI Act;
+    - etyka.
+
 ## [0.31.0] - 2026-11-07
 
 ### Added
