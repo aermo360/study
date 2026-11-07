@@ -2,6 +2,26 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.31.0] - 2026-11-07
+
+### Added
+- Prezentacja „SEO · Wykład rozszerzony” (`/s/seo-wyklad`, folder Marketing internetowy), wykład na około 3 godziny w dwóch blokach, z czterema pokazami na żywo. Ma 107 slajdów i notatki ze źródłami.
+  - **Blok 1:**
+    - historia wyszukiwania;
+    - pięć etapów od robota do wyniku (indeks odwrócony, kanonikalizacja, systemy rankingowe, Navboost);
+    - teoria trafności: TF-IDF i BM25, encje, wektory znaczenia, BERT;
+    - PageRank z rachunkiem na trzech stronach;
+    - E-E-A-T, YMYL i wytyczne dla oceniających;
+    - strona wyników i CTR przy AI Overviews;
+    - intencje, długi ogon, klastry, messy middle.
+  - **Blok 2:**
+    - SEO na stronie;
+    - SEO techniczne (robots.txt a noindex, kody, migracje, canonical, hreflang, renderowanie, Core Web Vitals, sklepy);
+    - linki i SEO lokalne;
+    - treści z AI i polityki spamu;
+    - SEO w czasach AI (query fan-out, GEO, llms.txt, pomiar);
+    - Search Console, KPI, audyt, priorytety, mity.
+
 ## [0.30.1] - 2026-11-07
 
 ### Fixed
