@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Worktree innych sesji Claude Code: ich kod i build nie są częścią tego drzewa.
+    ".claude/**",
   ]),
 ]);
 

@@ -1,0 +1,1963 @@
+---
+title: "Reklama w sieci · Wykład rozszerzony"
+footer: "Marketing internetowy · Reklama w sieci"
+folder: Marketing internetowy
+order: 4
+description: "Wykład na około 3 godziny (dwa bloki po 90 minut) z pokazami na żywo. Blok 1: historia reklamy online, ekonomia uwagi i modele rozliczeń, teoria aukcji (Vickrey, GSP, ranking reklamy, wynik jakości, aukcja Meta, pierwsza cena w programmatic), programmatic od środka (RTB, DSP, SSP, PMP, fraud, widoczność), dane i kierowanie (cookies, ATT, koniec Privacy Sandbox, zgody), teoria skuteczności (zasięg i częstotliwość, Binet i Field, Byron Sharp, kreacja). Blok 2: Google Ads i Meta Ads w praktyce, inne platformy i retail media, kreacja, pomiar (atrybucja, przyrostowość, MMM, ROAS a zysk), AI i automatyzacja, reklamy w odpowiedziach AI, prawo (DSA, reklama polityczna, oznaczanie, RODO, AI Act)."
+---
+
+<TitleSlide
+  title="Reklama w sieci"
+  badge="Wykład rozszerzony"
+  subtitle="Jak działa rynek reklamy online: aukcje, dane, platformy i pomiar"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Długi wykład o reklamie w internecie, dwa bloki po około 90 minut z przerwą. Pierwszy blok wyjaśnia, jak działa ten rynek od środka: skąd biorą się ceny, jak działa aukcja, czym jest programmatic, skąd platformy wiedzą, komu pokazać reklamę, i co mówią badania o skuteczności reklamy. Drugi blok to praktyka: Google Ads, Meta, inne platformy, kreacja, pomiar, AI i prawo.
+
+**Główna myśl na cały wykład:** reklama w sieci to rynek aukcyjny, na którym platformy sprzedają uwagę ludzi. Kto rozumie, jak platforma liczy, komu pokazać reklamę i ile za nią wziąć, ten lepiej ustawia kampanie i nie wierzy ślepo w liczby z panelu.
+
+**Pojęcia:** Reklama w sieci, po angielsku online advertising albo digital advertising, to płatne komunikaty w wyszukiwarkach, mediach społecznościowych, na stronach, w aplikacjach, wideo i sklepach internetowych. Platforma reklamowa to firma, która sprzedaje miejsca reklamowe i dostarcza narzędzia do kampanii, np. Google, Meta, TikTok.
+
+**Czas:** blok 1 około 90 minut: start 5, historia 7, ekonomia i modele rozliczeń 10, teoria aukcji 20, programmatic 14, dane i kierowanie 14, skuteczność reklamy 17 z pokazem. Blok 2 około 90 minut: Google Ads 18 z pokazem, Meta 12, inne platformy 6, kreacja 8, pomiar 18, AI i automatyzacja 10, prawo 12, zamknięcie 4.
+
+**Stan wiedzy:** listopad 2026. Liczby z badań i rynku mają w notatkach źródło i datę.
+
+**Związek z innymi zajęciami:** krótsza wersja z ćwiczeniami to „Reklamy płatne · Wykład i ćwiczenia”. Wykład rozszerzony o SEO to druga połowa tej samej strony wyników.
+
+</Notes>
+
+---
+
+<Head kicker="Plan · blok 1">Jak działa rynek reklamy online</Head>
+
+<Agenda>
+  <AgendaItem title="Krótka historia" note="Od banera z 1994 roku do reklam w czatach AI" />
+  <AgendaItem title="Ekonomia uwagi" note="Media płatne, formaty i modele rozliczeń" />
+  <AgendaItem title="Teoria aukcji" note="Vickrey, GSP, ranking reklamy, wynik jakości, aukcja Meta" />
+  <AgendaItem title="Programmatic od środka" note="RTB, DSP, SSP i 100 milisekund" />
+  <AgendaItem title="Dane i kierowanie" note="Cookies, zgody, ATT i koniec Privacy Sandbox" />
+  <AgendaItem title="Czy reklama działa" note="Zasięg, częstotliwość, marka i sprzedaż, kreacja" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Plan pierwszego bloku. Najpierw historia i ekonomia, czyli skąd rynek się wziął i za co płaci reklamodawca. Potem trzy mechanizmy, które decydują o wszystkim: aukcja, programmatic i dane. Na końcu najważniejsze pytanie: co mówią badania o tym, czy i jak reklama działa.
+
+**Co widać:** sześć części pierwszego bloku. Plan drugiego bloku pokażesz po przerwie.
+
+</Notes>
+
+---
+
+<Stat value="11" unit="mld zł" source="Źródło: IAB Polska i PwC, AdEx 2025, relacja z Forum IAB 2026; dane za 2024: internet to 57% wydatków reklamowych w Polsce">
+  wydały firmy na reklamę online w Polsce w 2025 roku. To ponad połowa całego rynku reklamy i co roku więcej.
+</Stat>
+
+<Notes>
+
+**O czym mówisz:** Skala rynku. Reklama w internecie to w Polsce największy kanał reklamowy, większy niż telewizja.
+
+**Co widać:** Według badania AdEx, które dla IAB Polska prowadzi PwC, polski rynek reklamy online w 2025 roku był wart prawie 11 miliardów złotych. W 2024 roku internet odpowiadał za około 57% wszystkich wydatków reklamowych w Polsce, a rynek rósł o blisko 20% rok do roku. Najszybciej rosło wideo online.
+
+**Pojęcia:** IAB Polska (Interactive Advertising Bureau) to związek pracodawców branży internetowej. AdEx (Advertising Expenditure) to badanie wydatków na reklamę online, prowadzone w wielu krajach Europy według tej samej metody. Wydatki netto to kwoty po rabatach, bez opłat agencyjnych.
+
+**Na świecie:** według prognoz WARC i WPP Media w 2026 roku reklama cyfrowa to około 70% światowych wydatków reklamowych, a Alphabet, Meta i Amazon razem biorą prawie 60% wydatków poza Chinami. Rynek jest bardzo skoncentrowany.
+
+**Uwaga:** kwota za 2025 rok pochodzi z relacji z Forum IAB 2026. Pełny raport z podziałem na kanały jest na stronie IAB Polska.
+
+**Źródła:** IAB Polska, raport strategiczny „Internet 2024/2025” i AdEx 2025, money.pl (Forum IAB 2026), WARC Global Ad Spend Forecast (2026), WPP Media (grudzień 2025).
+
+</Notes>
+
+---
+
+<Section number="01" title="Krótka historia" note="Od banera do aukcji i od aukcji do AI" />
+
+<Notes>
+
+**O czym mówisz:** Historia reklamy online w pigułce. Pokazuje trzy wielkie zmiany: od sprzedawania miejsca do sprzedawania kliknięć, od ręcznego zakupu do aukcji w czasie rzeczywistym i od ustawień człowieka do automatyzacji przez AI.
+
+**Czas:** około 7 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Historia">Od banera do aukcji</Head>
+
+<Timeline>
+  <TimelineItem year="1994" title="Pierwszy baner" note="HotWired, reklama AT&T: kliknęło 44% osób, które go widziały" />
+  <TimelineItem year="1998" title="Płatność za kliknięcie" note="GoTo.com: aukcja na pozycje w wynikach wyszukiwania" />
+  <TimelineItem year="2002" title="AdWords z aukcją jakości" note="Google: o pozycji decyduje stawka i przewidywane kliknięcia" />
+  <TimelineItem year="2007" title="Reklamy na Facebooku" note="Kierowanie na ludzi, a nie na słowa czy strony" />
+  <TimelineItem year="2008" title="Google kupuje DoubleClick" note="Początek dominacji Google w reklamie na stronach" />
+  <TimelineItem year="2009" title="Aukcje w czasie rzeczywistym" note="RTB: każde wyświetlenie sprzedawane osobno" />
+</Timeline>
+
+<Notes>
+
+**O czym mówisz:** Pierwsza połowa historii: od banera do aukcji.
+
+**Co widać, rok po roku:** W 1994 roku magazyn internetowy HotWired, internetowa wersja „Wired”, pokazuje pierwszy baner reklamowy firmy AT&T z pytaniem „Czy kliknąłeś już tutaj myszką?”. Kliknęło 44% osób, które go zobaczyły. Dziś typowy CTR banera to ułamek procenta. W 1998 roku GoTo.com, później Overture, wprowadza aukcję, w której firmy licytują pozycje w wynikach wyszukiwania i płacą za kliknięcie. W 2002 roku Google wprowadza do AdWords aukcję, w której o pozycji decyduje nie tylko stawka, ale też przewidywana liczba kliknięć. W 2007 roku Facebook uruchamia reklamy kierowane na cechy ludzi. W 2008 roku Google kupuje DoubleClick, największą firmę technologii reklamowych na stronach. Od około 2009 roku rozwija się RTB, czyli sprzedaż każdego pojedynczego wyświetlenia na aukcji w czasie rzeczywistym.
+
+**Pojęcia:** Baner to graficzna reklama na stronie. CTR (Click-Through Rate) to odsetek wyświetleń, które kończą się kliknięciem. PPC (Pay Per Click) to model, w którym płaci się za kliknięcie. RTB (Real-Time Bidding) to licytacja w czasie rzeczywistym, wyjaśnimy ją szczegółowo.
+
+**Ciekawostka:** pomysł Google z 2002 roku, żeby uwzględniać jakość, a nie tylko stawkę, to jeden z najbardziej dochodowych pomysłów w historii biznesu. Wrócimy do niego w części o aukcjach.
+
+**Źródła:** historia HotWired i AT&T (The Atlantic, 2017), historia GoTo.com i AdWords (Battelle, „The Search”, 2005).
+
+</Notes>
+
+---
+
+<Head kicker="Historia">Od danych do AI</Head>
+
+<Timeline>
+  <TimelineItem year="2018" title="RODO" note="Zgoda na dane i cookies staje się obowiązkiem w Europie" />
+  <TimelineItem year="2021" title="Apple ATT" note="iPhone pyta o zgodę na śledzenie: większość odmawia" />
+  <TimelineItem year="2021–22" title="PMax i Advantage+" note="Kampanie, w których AI wybiera ludzi, miejsca i kreacje" />
+  <TimelineItem year="2025" title="Koniec Privacy Sandbox" note="Chrome zostawia cookies firm trzecich" />
+  <TimelineItem year="2025" title="Reklama polityczna w UE" note="Google i Meta przestają ją sprzedawać" />
+  <TimelineItem year="2026" title="Reklamy w czatach AI" note="ChatGPT pokazuje reklamy także w Polsce" />
+</Timeline>
+
+<Notes>
+
+**O czym mówisz:** Druga połowa historii: prywatność, automatyzacja i AI.
+
+**Co widać, rok po roku:** W 2018 roku RODO wymusza w Europie zgodę na przetwarzanie danych i pliki cookie do reklamy. W 2021 roku Apple wprowadza ATT: aplikacje na iPhone muszą pytać o zgodę na śledzenie, a większość ludzi odmawia. Meta szacowała, że kosztowało ją to około 10 miliardów dolarów przychodu w 2022 roku. W latach 2021–2022 Google uruchamia Performance Max, a Meta Advantage+, czyli kampanie, w których AI sama wybiera odbiorców, miejsca i warianty kreacji. W 2025 roku Google rezygnuje z planu wyłączenia cookies firm trzecich w Chrome i wygasza Privacy Sandbox. W październiku 2025 roku w UE wchodzi rozporządzenie o reklamie politycznej, a Google, Meta, TikTok i LinkedIn przestają ją sprzedawać. W sierpniu 2026 roku OpenAI uruchamia reklamy w ChatGPT w 31 krajach Europy, w tym w Polsce.
+
+**Pojęcia:** RODO to unijne rozporządzenie o ochronie danych osobowych, po angielsku GDPR. ATT (App Tracking Transparency) to mechanizm Apple wymagający zgody na śledzenie między aplikacjami. Cookie firmy trzeciej to plik zapisany przez inną domenę niż ta, którą odwiedzamy, np. przez firmę reklamową. Privacy Sandbox to projekt Google, który miał zastąpić te pliki.
+
+**Wniosek z historii:** każda fala zmieniała to, za co się płaci i kto decyduje. Najpierw człowiek kupował miejsce, potem licytował kliknięcia, potem wybierał grupy ludzi, a dziś coraz częściej daje AI cel i budżet, a resztę robi platforma.
+
+**Źródła:** Meta, wyniki finansowe (luty 2022), Google Privacy Sandbox (komunikaty z kwietnia i października 2025), Komisja Europejska (rozporządzenie 2024/900 o reklamie politycznej), OpenAI, „ChatGPT ads expands across Europe” (sierpień 2026), pinmeto.com (lista krajów).
+
+</Notes>
+
+---
+
+<Head kicker="Historia">Za co płacił reklamodawca</Head>
+
+| Okres | Kupowano | Kto decydował | Miara sukcesu |
+| --- | --- | --- | --- |
+| Lata 90. | Miejsce na stronie | Wydawca i dział sprzedaży | Wyświetlenia |
+| 2000–2010 | Kliknięcie na słowo kluczowe | Reklamodawca w panelu | Kliknięcia, CPC |
+| 2010–2020 | Konkretnego człowieka | Reklamodawca i dane | Konwersje, CPA |
+| Od 2020 | Wynik biznesowy | Algorytm platformy | ROAS, przyrost sprzedaży |
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie historii w jednej tabeli. Najważniejsza zmiana: przedmiot zakupu przesuwał się od miejsca, przez kliknięcie i człowieka, do wyniku.
+
+**Co widać, wiersz po wierszu:** W latach 90. kupowało się miejsce na stronie, jak w gazecie, a sukcesem były wyświetlenia. W pierwszej dekadzie XXI wieku kupowało się kliknięcia na słowa kluczowe, a reklamodawca sam ustawiał wszystko w panelu. W kolejnej dekadzie kupowało się dotarcie do konkretnych ludzi na podstawie danych, a miarą był koszt konwersji. Od około 2020 roku reklamodawca coraz częściej kupuje wynik: podaje cel i budżet, a algorytm decyduje, komu, gdzie i co pokazać.
+
+**Pojęcia:** CPC (Cost Per Click) to koszt kliknięcia. CPA (Cost Per Acquisition albo Action) to koszt pozyskania, np. zakupu. ROAS (Return On Ad Spend) to przychód podzielony przez wydatki na reklamę. Konwersja to pożądane działanie użytkownika, np. zakup albo wysłanie formularza.
+
+**Wniosek:** rola marketera się zmienia. Mniej ręcznego ustawiania, więcej pracy nad celem, danymi, kreacją i pomiarem. To oś drugiego bloku.
+
+</Notes>
+
+---
+
+<Section number="02" title="Ekonomia uwagi" note="Co właściwie kupuje reklamodawca" />
+
+<Notes>
+
+**O czym mówisz:** Podstawy ekonomii reklamy online: rodzaje mediów, formaty i modele rozliczeń. Bez tego nie da się zrozumieć aukcji.
+
+**Czas:** około 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Ekonomia uwagi">Media płatne, własne i zdobyte</Head>
+
+<Tools>
+  <Tool name="Płatne" by="Paid media" tag="kupujesz zasięg">
+    Reklamy w wyszukiwarce, social media, wideo, na stronach i w sklepach.
+  </Tool>
+  <Tool name="Własne" by="Owned media" tag="kontrolujesz">
+    Strona, sklep, newsletter, aplikacja, własne profile w social media.
+  </Tool>
+  <Tool name="Zdobyte" by="Earned media" tag="zasługujesz">
+    Polecenia, recenzje, artykuły, udostępnienia, wyniki SEO.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Klasyczny podział mediów, który pokazuje, gdzie w całym marketingu jest reklama płatna. To jedyny z trzech rodzajów, w którym zasięg można po prostu kupić.
+
+**Co widać, karta po karcie:** Media płatne: wszystkie reklamy, za które płaci się platformie albo wydawcy. Media własne: kanały, które firma kontroluje i nie płaci za każde wyświetlenie, np. strona, sklep, newsletter. Media zdobyte: to, co inni mówią o firmie z własnej woli, czyli polecenia, recenzje, artykuły, udostępnienia, a także bezpłatne wyniki w wyszukiwarce.
+
+**Pojęcia:** Model POEM (Paid, Owned, Earned Media) opisano m.in. w raportach Forrester z 2009 roku. Media współdzielone, po angielsku shared, to czasem dodawana czwarta kategoria: treści w social media, które łączą cechy własnych i zdobytych.
+
+**Jak to się łączy:** reklama płatna najczęściej prowadzi do mediów własnych, np. na stronę, a dobra kampania generuje media zdobyte, np. udostępnienia. Firmy, które mają tylko media płatne, płacą za każdą wizytę bez końca.
+
+**Pytanie do sali:** jaki procent ruchu w Waszym ulubionym sklepie internetowym pochodzi z reklam, a jaki z wyszukiwarki i poleceń? Zwykle nikt nie wie, i to dobra zapowiedź części o pomiarze.
+
+</Notes>
+
+---
+
+<Head kicker="Ekonomia uwagi">Formaty reklamy online</Head>
+
+| Format | Gdzie | Do czego najlepiej |
+| --- | --- | --- |
+| Reklama w wyszukiwarce | Google, Bing, Allegro | Złapanie istniejącego popytu |
+| Social media | Facebook, Instagram, TikTok, LinkedIn | Docieranie do ludzi, tworzenie popytu |
+| Display i natywne | Strony, aplikacje | Zasięg, przypomnienie, remarketing |
+| Wideo i CTV | YouTube, serwisy wideo, telewizory smart | Marka, emocje, zasięg jak w TV |
+| Retail media | Allegro, Amazon, sklepy | Sprzedaż w miejscu zakupu |
+| Audio i DOOH | Spotify, podcasty, ekrany w mieście | Zasięg w kontekście |
+
+<Notes>
+
+**O czym mówisz:** Przegląd formatów. Najważniejsze rozróżnienie: reklama, która łapie istniejący popyt, i reklama, która go tworzy.
+
+**Co widać, wiersz po wierszu:** Reklama w wyszukiwarce odpowiada ludziom, którzy już czegoś szukają, więc łapie istniejący popyt. Social media docierają do ludzi, którzy nie szukają, więc tworzą popyt. Display i reklamy natywne na stronach i w aplikacjach dają zasięg i przypominają o marce, m.in. w remarketingu. Wideo, także na telewizorach podłączonych do internetu, buduje markę jak telewizja. Retail media to reklamy w sklepach internetowych, blisko decyzji zakupowej. Audio i reklama na ekranach w przestrzeni miejskiej to zasięg w konkretnym kontekście.
+
+**Pojęcia:** Display to reklamy graficzne na stronach. Reklama natywna to reklama dopasowana wyglądem do treści serwisu, np. artykuł sponsorowany albo polecany produkt. CTV (Connected TV) to telewizory podłączone do internetu. Retail media to sieci reklamowe sklepów, np. Allegro Ads. DOOH (Digital Out-Of-Home) to cyfrowe ekrany w przestrzeni publicznej. Popyt istniejący, po angielsku demand capture, i tworzenie popytu, po angielsku demand generation.
+
+**Wniosek:** firma, która robi tylko reklamy w wyszukiwarce, walczy o ludzi, którzy już szukają, często także jej marki. Rośnie się zwykle przez tworzenie popytu.
+
+</Notes>
+
+---
+
+<Head kicker="Ekonomia uwagi">Modele rozliczeń: za co płacisz</Head>
+
+| Model | Płacisz za | Ryzyko po stronie | Typowo |
+| --- | --- | --- | --- |
+| CPM | 1000 wyświetleń | Reklamodawcy | Zasięg, wideo, display, social |
+| CPC | Kliknięcie | Dzielone | Wyszukiwarka, ruch na stronę |
+| CPV | Obejrzenie wideo | Dzielone | YouTube, wideo w social |
+| CPA, CPL | Zakup, kontakt | Platformy albo partnera | Afiliacja, kampanie leadowe |
+| Flat fee | Czas emisji | Reklamodawcy | Sponsoring, strona główna portalu |
+
+<Notes>
+
+**O czym mówisz:** Pięć sposobów rozliczania reklamy. Każdy przesuwa ryzyko między reklamodawcą a platformą.
+
+**Co widać, wiersz po wierszu:** CPM: płacisz za tysiąc wyświetleń, niezależnie od efektów, więc ryzyko jest po stronie reklamodawcy. CPC: płacisz za kliknięcie, czyli platforma bierze część ryzyka, że nikt nie kliknie. CPV: płacisz za obejrzenie wideo, np. 30 sekund albo do końca. CPA i CPL: płacisz za zakup albo kontakt, najczęściej w afiliacji. Flat fee: stała opłata za czas, np. dzień na stronie głównej portalu.
+
+**Pojęcia:** CPM (Cost Per Mille), od łacińskiego „mille”, czyli tysiąc. CPV (Cost Per View). CPL (Cost Per Lead). Afiliacja, po angielsku affiliate marketing, to model, w którym partner promuje produkt i dostaje prowizję od sprzedaży.
+
+**Ważna uwaga:** w Google Ads i Meta model rozliczeń to nie to samo co optymalizacja. Kampania może płacić za wyświetlenia, a algorytm i tak optymalizuje pod zakupy. Dlatego dziś ważniejsze od modelu rozliczeń jest to, pod jaki cel optymalizuje algorytm.
+
+**Pułapka:** płacenie tylko za efekt wydaje się bezpieczne, ale partner, który dostaje prowizję za sprzedaż, może przypisywać sobie zakupy, które i tak by się wydarzyły, np. przez kody rabatowe. Wrócimy do tego przy przyrostowości.
+
+</Notes>
+
+---
+
+<Head kicker="Ekonomia uwagi">Wspólna waluta: przychód z tysiąca wyświetleń</Head>
+
+| Reklama | Płaci | CTR | Platforma zarabia na 1000 wyświetleń |
+| --- | --- | --- | --- |
+| A | 2,00 zł za kliknięcie | 1,0% | 2,00 × 10 = 20 zł |
+| B | 5,00 zł za kliknięcie | 0,2% | 5,00 × 2 = 10 zł |
+| C | 15 zł za 1000 wyświetleń | nieważne | 15 zł |
+
+<Caption>eCPM = CPC × CTR × 1000. Platforma porównuje reklamy rozliczane na różne sposoby, licząc, ile zarobi na tysiącu wyświetleń.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Klucz do zrozumienia aukcji. Platforma ma reklamy rozliczane za kliknięcie, za wyświetlenie i za akcję. Żeby je porównać, przelicza wszystko na jedną walutę: ile zarobi na tysiącu wyświetleń.
+
+**Co widać, wiersz po wierszu:** Reklama A płaci 2 zł za kliknięcie, a klika ją 1% osób. Na tysiącu wyświetleń to 10 kliknięć, czyli 20 zł. Reklama B płaci dwa i pół raza więcej za kliknięcie, ale klika ją tylko 0,2% osób, czyli 2 kliknięcia i 10 zł. Reklama C płaci 15 zł za tysiąc wyświetleń, więc CTR nie ma znaczenia dla przychodu platformy.
+
+**Pojęcia:** eCPM (effective Cost Per Mille), czyli efektywny CPM, to przychód z tysiąca wyświetleń przeliczony z dowolnego modelu rozliczeń. Przewidywany CTR, po angielsku predicted CTR, to szacunek platformy, jak często reklama zostanie kliknięta.
+
+**Najważniejszy wniosek:** reklama, którą ludzie chętnie klikają, wygrywa z reklamą, która płaci więcej. Platformie bardziej opłaca się pokazać reklamę A niż B. Na tym prostym rachunku opiera się cała idea jakości w aukcjach Google i Meta.
+
+**Do zapamiętania:** platforma nie przewiduje CTR po fakcie, tylko zanim pokaże reklamę. Dlatego tak ważne są modele uczenia maszynowego, które przewidują zachowanie ludzi.
+
+</Notes>
+
+---
+
+<Stat value="0,1" unit="%" source="Źródło: rząd wielkości CTR banerów display według zestawień branżowych z lat 2020–2026; Nielsen Norman Group o ślepocie banerowej (1998, 2018)">
+  osób klika typowy baner. Ludzie nauczyli się omijać reklamy wzrokiem. Dlatego liczy się nie tylko kliknięcie, ale też to, czy reklama w ogóle została zobaczona.
+</Stat>
+
+<Notes>
+
+**O czym mówisz:** Od 44% CTR pierwszego banera do około jednej dziesiątej procenta dziś. To nie znaczy, że reklama nie działa, tylko że kliknięcie jest złą jedyną miarą.
+
+**Co widać:** Rząd wielkości CTR typowego banera display. W wyszukiwarce CTR jest kilkadziesiąt razy wyższy, bo reklama odpowiada na pytanie, a w social media zwykle mieści się między 0,5% a 2%.
+
+**Pojęcia:** Ślepota banerowa, po angielsku banner blindness, to zjawisko opisane w 1998 roku: użytkownicy nieświadomie pomijają elementy wyglądające jak reklamy. Badania śledzenia wzroku Nielsen Norman Group potwierdziły je ponownie w 2018 roku. Widoczność, po angielsku viewability, to informacja, czy reklama w ogóle pojawiła się na ekranie. Standard branżowy MRC: co najmniej 50% powierzchni reklamy na ekranie przez co najmniej sekundę, dla wideo dwie sekundy.
+
+**Wniosek:** reklama wpływa na ludzi także bez kliknięcia, przez zapamiętanie marki. Wiele kampanii ocenia się więc po zasięgu, widoczności, wzroście wyszukiwań marki albo po teście przyrostowości, a nie po CTR.
+
+**Uwaga:** wartości CTR różnią się bardzo między branżami, formatami i krajami. To rząd wielkości dla orientacji.
+
+**Źródła:** Benway i Lane, „Banner blindness” (1998), Nielsen Norman Group (2018), Media Rating Council, standard widoczności.
+
+</Notes>
+
+---
+
+<Section number="03" title="Teoria aukcji" note="Jak platforma decyduje, czyja reklama się pokaże i za ile" />
+
+<Notes>
+
+**O czym mówisz:** Najważniejsza część teorii. Prawie każda reklama w internecie jest sprzedawana na aukcji, miliardy razy dziennie. Kto rozumie zasady aukcji, rozumie, dlaczego czasem płaci mniej niż konkurencja, a mimo to wygrywa.
+
+**Czas:** około 20 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcje">Cztery klasyczne rodzaje aukcji</Head>
+
+| Aukcja | Jak przebiega | Ile płaci zwycięzca | Gdzie w reklamie |
+| --- | --- | --- | --- |
+| Angielska | Cena rośnie, aż zostanie jeden | Swoją ostatnią ofertę | Prawie nigdzie |
+| Holenderska | Cena spada, aż ktoś przyjmie | Cenę, przy której przerwał | Prawie nigdzie |
+| Pierwszej ceny, zamknięta | Każdy składa jedną ukrytą ofertę | Swoją ofertę | Programmatic od 2019 |
+| Drugiej ceny, zamknięta | Każdy składa jedną ukrytą ofertę | Ofertę drugiego | Wyszukiwarka, dawniej programmatic |
+
+<Notes>
+
+**O czym mówisz:** Teoria aukcji to dział ekonomii, za który przyznano kilka Nagród Nobla. Na slajdzie cztery klasyczne typy. Reklama w internecie korzysta z dwóch ostatnich.
+
+**Co widać, wiersz po wierszu:** Aukcja angielska, jak u Sotheby's: cena rośnie, aż zostanie jeden chętny. Aukcja holenderska, znana z holenderskich giełd kwiatowych: cena spada, aż ktoś ją przyjmie. Aukcja pierwszej ceny w zamkniętych kopertach: każdy składa jedną ukrytą ofertę, wygrywa najwyższa i płaci tyle, ile zaoferował. Aukcja drugiej ceny: wygrywa najwyższa oferta, ale płaci tyle, ile zaoferował drugi.
+
+**Pojęcia:** Oferta zamknięta, po angielsku sealed bid, to oferta, której inni uczestnicy nie widzą. Licytujący, po angielsku bidder, to uczestnik aukcji. Cena minimalna, po angielsku reserve price albo floor price, to najniższa cena, poniżej której sprzedający nie sprzeda.
+
+**Ciekawostka:** w 2020 roku Nagrodę Nobla z ekonomii dostali Paul Milgrom i Robert Wilson za rozwój teorii aukcji i nowe formaty aukcji. Wcześniej, w 1996 roku, nagrodę dostał William Vickrey, o którym za chwilę.
+
+**Źródła:** Komitet Noblowski, uzasadnienia nagród z 1996 i 2020 roku, Krishna, „Auction Theory”.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcje">Vickrey: dlaczego warto licytować uczciwie</Head>
+
+<TwoCol>
+<Col label="Aukcja pierwszej ceny">
+
+- Klik jest dla Ciebie wart 5 zł
+- Zaoferujesz 5 zł? Zero zysku
+- Opłaca się zgadywać i zaniżać
+- Każdy kombinuje, ceny są chaotyczne
+
+</Col>
+<Col label="Aukcja drugiej ceny" panel>
+
+- Klik jest dla Ciebie wart 5 zł
+- Oferujesz 5 zł, a płacisz ofertę drugiego
+- Zaniżanie nic nie daje, może tylko przegrać
+- Najlepiej podać prawdziwą wartość
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Odkrycie Williama Vickreya z 1961 roku, za które dostał Nagrodę Nobla. W aukcji drugiej ceny najlepszą strategią jest podanie prawdziwej wartości. To dlatego wyszukiwarki przyjęły ten model.
+
+**Co widać:** Po lewej aukcja pierwszej ceny. Kliknięcie jest dla Ciebie warte 5 zł, bo tyle średnio z niego zarabiasz. Jeśli zaoferujesz 5 zł i wygrasz, zapłacisz 5 zł i nic nie zarobisz. Opłaca się więc zaniżać ofertę i zgadywać, ile dadzą inni. Każdy kombinuje. Po prawej aukcja drugiej ceny. Oferujesz 5 zł, ale płacisz tyle, ile zaoferował drugi, np. 3 zł. Zaniżenie oferty do 4 zł nie zmniejszy ceny, bo ta zależy od innych, a może sprawić, że przegrasz, gdy ktoś da 4,50 zł. Zawyżenie ponad 5 zł może sprawić, że zapłacisz więcej, niż klik jest wart.
+
+**Pojęcia:** Aukcja Vickreya to aukcja drugiej ceny w zamkniętych kopertach. Strategia dominująca to strategia najlepsza bez względu na to, co zrobią inni. W aukcji Vickreya jest nią licytowanie własnej wartości. Licytowanie zgodne z wartością, po angielsku truthful bidding.
+
+**Wniosek dla marketera:** stawka w kampanii powinna wynikać z tego, ile wart jest dla firmy klik albo konwersja, a nie z tego, ile chcielibyśmy zapłacić. Rachunek wartości konwersji to podstawa ustawiania stawek.
+
+**Źródła:** Vickrey, „Counterspeculation, Auctions, and Competitive Sealed Tenders”, Journal of Finance (1961).
+
+</Notes>
+
+---
+
+<Head kicker="Aukcje">Ranking reklamy: stawka razy jakość</Head>
+
+| Reklamodawca | Maks. stawka | Wynik jakości | Ranking | Pozycja | Płaci za klik |
+| --- | --- | --- | --- | --- | --- |
+| A | 4 zł | 10 | 40 | 1 | 32 / 10 + 0,01 = 3,21 zł |
+| B | 8 zł | 4 | 32 | 2 | 30 / 4 + 0,01 = 7,51 zł |
+| C | 6 zł | 5 | 30 | 3 | 20 / 5 + 0,01 = 4,01 zł |
+| D | 10 zł | 2 | 20 | 4 | minimalna cena |
+
+<Caption>Uproszczony model aukcji w wyszukiwarce. Płacisz tyle, ile trzeba, żeby utrzymać swoją pozycję nad kolejnym reklamodawcą.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Najważniejszy slajd tej części. W wyszukiwarce nie wygrywa ten, kto płaci najwięcej. Pozycję wyznacza ranking: stawka razy jakość. Cena też od tego zależy.
+
+**Co widać, wiersz po wierszu:** Czterech reklamodawców na tę samą frazę. A daje tylko 4 zł, ale ma wynik jakości 10, więc ranking 40 i pierwszą pozycję. B daje 8 zł, ale ma wynik jakości 4, ranking 32, druga pozycja. C ranking 30, D, który daje najwięcej, 10 zł, ma wynik jakości 2 i jest ostatni. Cena: każdy płaci tyle, żeby jego ranking był o włos wyższy od rankingu reklamodawcy pod nim. A płaci 32 podzielone przez swoją jakość 10, plus grosz, czyli 3,21 zł. B płaci 7,51 zł, czyli ponad dwa razy więcej niż A, choć jest niżej.
+
+**Pojęcia:** Ranking reklamy, po angielsku Ad Rank, wyznacza pozycję reklamy. Wynik jakości, po angielsku Quality Score, to ocena od 1 do 10. GSP (Generalized Second Price), czyli uogólniona aukcja drugiej ceny, to model, w którym każda pozycja płaci tyle, ile trzeba, żeby pokonać reklamę pod sobą. Model opisali w 2007 roku Edelman, Ostrovsky i Schwarz oraz niezależnie Hal Varian z Google.
+
+**Ważne uproszczenie:** w rzeczywistości Google liczy ranking z wielu sygnałów: przewidywanego CTR, trafności, jakości strony docelowej, kontekstu wyszukiwania, rozszerzeń reklamy i progów minimalnych. Wynik jakości w panelu to tylko diagnostyczne przybliżenie. Zasada jest jednak ta sama: lepsza reklama płaci mniej.
+
+**Wniosek:** poprawa jakości reklamy i strony docelowej obniża koszt kliknięcia. Podwojenie wyniku jakości działa jak podwojenie budżetu.
+
+**Źródła:** Edelman, Ostrovsky, Schwarz, „Internet Advertising and the Generalized Second-Price Auction”, American Economic Review (2007), Varian, „Position Auctions” (2007), Pomoc Google Ads (ranking reklamy).
+
+</Notes>
+
+---
+
+<Head kicker="Aukcje">Wynik jakości w Google Ads: trzy składniki</Head>
+
+<Tools>
+  <Tool name="Oczekiwany CTR" by="Expected click-through rate" tag="czy ludzie klikną">
+    Jak często, według Google, ludzie klikną reklamę na tę frazę.
+  </Tool>
+  <Tool name="Trafność reklamy" by="Ad relevance" tag="czy pasuje">
+    Czy reklama odpowiada na intencję zapytania.
+  </Tool>
+  <Tool name="Strona docelowa" by="Landing page experience" tag="czy pomaga">
+    Czy strona jest przydatna, szybka i spełnia obietnicę reklamy.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Skoro jakość tak mocno obniża cenę, trzeba wiedzieć, z czego się składa. Google pokazuje w panelu wynik jakości od 1 do 10 i trzy składniki ocenione jako „powyżej średniej”, „średnio” albo „poniżej średniej”.
+
+**Co widać, karta po karcie:** Oczekiwany CTR: przewidywanie, jak często reklama zostanie kliknięta przy tym słowie kluczowym, w porównaniu z innymi reklamodawcami. Trafność reklamy: czy tekst reklamy pasuje do intencji wyszukiwania. Jakość strony docelowej: czy strona po kliknięciu jest przydatna, szybka, działa na telefonie i daje to, co obiecała reklama.
+
+**Pojęcia:** Strona docelowa, po angielsku landing page, to strona, na którą trafia użytkownik po kliknięciu reklamy. Słowo kluczowe to fraza, na którą reklamodawca chce wyświetlać reklamę.
+
+**Jak poprawić każdy składnik:** CTR: lepszy nagłówek, konkret, cena, rozszerzenia reklamy. Trafność: grupy reklam z wąskimi tematami, słowo kluczowe w nagłówku. Strona docelowa: ta sama obietnica co w reklamie, szybkość, wygoda na telefonie, prosty formularz.
+
+**Związek z SEO:** jakość strony docelowej w reklamach i jakość strony w SEO opierają się na tych samych zasadach. Dobra strona pomaga w obu kanałach.
+
+**Źródła:** Pomoc Google Ads, „About Quality Score”.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcje">Aukcja Meta: całkowita wartość reklamy</Head>
+
+<Anatomy
+  lang="Całkowita wartość"
+  parts="stawka:ile reklamodawca chce zapłacić|× szacowany współczynnik akcji:jak prawdopodobne, że ta osoba zrobi to, czego chcesz|+ jakość reklamy:opinie ludzi, ukrywanie, przynęta na kliknięcia"
+/>
+
+<Caption>Meta wybiera reklamę, która daje najwięcej wartości reklamodawcy i najlepsze doświadczenie użytkownikowi, a nie tę z najwyższą stawką.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Aukcja w Meta, czyli na Facebooku i Instagramie, działa na podobnej zasadzie, ale zamiast słowa kluczowego jest konkretna osoba w konkretnej chwili.
+
+**Co widać:** Całkowita wartość reklamy rozłożona na trzy części. Stawka: ile reklamodawca jest gotów zapłacić za wynik, często ustawiana automatycznie. Szacowany współczynnik akcji: jak bardzo prawdopodobne jest, że ta osoba zrobi to, na czym zależy reklamodawcy, np. kupi. Jakość reklamy: oceniana z reakcji ludzi, np. ukrywania reklamy, negatywnych komentarzy, oraz z wykrywania przynęt na kliknięcia i zatajania informacji.
+
+**Pojęcia:** Szacowany współczynnik akcji, po angielsku estimated action rate, to przewidywanie modelu Meta dla konkretnej osoby. Clickbait, po polsku przynęta na kliknięcia, to nagłówek, który obiecuje więcej, niż daje. Aukcja VCG (Vickrey-Clarke-Groves) to model, na którym historycznie opierała się aukcja Facebooka.
+
+**Wniosek:** w Meta reklamodawca nie licytuje słowa, tylko szansę na reakcję konkretnej osoby. Algorytm pokaże reklamę tym, którzy najpewniej zareagują. Dlatego tak ważne jest, pod jaki cel optymalizuje kampania i jakie dane o konwersjach dostaje Meta.
+
+**Pułapka:** reklama, która działa, ale irytuje ludzi, dostaje niższą ocenę jakości i drożeje.
+
+**Źródła:** Meta Business Help Center, „About ad auctions”, Varian, „Computational advertising and auctions” (wykład o VCG w Facebooku).
+
+</Notes>
+
+---
+
+<Head kicker="Aukcje">Programmatic przeszedł na pierwszą cenę</Head>
+
+<TwoCol>
+<Col label="Dlaczego zmiana">
+
+- Header bidding: wiele aukcji naraz
+- Druga cena łatwa do manipulacji
+- Brak przejrzystości, kto ile wziął
+- Google Ad Manager: pierwsza cena od 2019
+
+</Col>
+<Col label="Co z tego wynika" panel>
+
+- Płacisz tyle, ile zaoferujesz
+- Narzędzia zaniżają oferty: bid shading
+- Ważne ceny minimalne wydawców
+- Strategia stawek po stronie platformy zakupowej
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** W reklamie na stronach, czyli programmatic, aukcja drugiej ceny się nie utrzymała. Od około 2017–2019 roku standardem jest aukcja pierwszej ceny.
+
+**Co widać:** Po lewej powody zmiany. Header bidding, czyli równoległe aukcje wielu giełd naraz, sprawił, że druga cena traciła sens. Druga cena była podatna na manipulację, bo pośrednicy mogli ustawiać ceny minimalne i zatrzymywać różnicę. Brakowało przejrzystości. W 2019 roku Google Ad Manager przeszedł na pierwszą cenę. Po prawej konsekwencje. Płacisz tyle, ile zaoferujesz, więc systemy kupujące automatycznie obniżają oferty, licząc, ile wystarczy, żeby wygrać. To nazywa się bid shading. Rosną znaczenie cen minimalnych ustawianych przez wydawców i strategii stawek po stronie platform zakupowych.
+
+**Pojęcia:** Header bidding to technika, w której strona wydawcy przed załadowaniem reklamy wysyła zapytanie do wielu giełd reklamowych naraz. Bid shading, po polsku cieniowanie oferty, to automatyczne obniżanie oferty w aukcji pierwszej ceny do poziomu, który najpewniej wystarczy. Wydawca, po angielsku publisher, to właściciel strony albo aplikacji, który sprzedaje miejsca reklamowe.
+
+**Ciekawostka z sądu:** w procesie antymonopolowym w USA wyszło, że Google przez lata stosował wewnętrzne mechanizmy wpływające na ceny w aukcjach, m.in. w wyszukiwarce, o których reklamodawcy nie wiedzieli. Sąd uznał w 2025 roku, że Google nielegalnie zmonopolizował technologię reklamy na stronach. O tym za chwilę.
+
+**Źródła:** Google Ad Manager, ogłoszenie przejścia na aukcję pierwszej ceny (2019), Digiday (header bidding), zeznania w sprawie U.S. v. Google (2023–2025).
+
+</Notes>
+
+---
+
+<Section number="04" title="Programmatic od środka" note="Sto milisekund, kilka firm i jedna reklama" />
+
+<Notes>
+
+**O czym mówisz:** Programmatic to automatyczny zakup reklam na stronach, w aplikacjach, wideo i telewizorach. Za każdą reklamą na portalu stoi aukcja, w której w ułamku sekundy biorą udział dziesiątki systemów. Pokażemy, kto w tym uczestniczy i ile kosztuje każdy pośrednik.
+
+**Czas:** około 14 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Programmatic">Co się dzieje w 100 milisekund</Head>
+
+<NodeFlow nodes="Wejście:użytkownik otwiera stronę portalu|SSP:wydawca wystawia wyświetlenie na aukcję|Giełda:zapytanie trafia do wielu DSP z danymi o kontekście|DSP:każdy liczy wartość i składa ofertę|Wygrana:reklama ładuje się na stronie" />
+
+<Explain>
+  <Term word="RTB (Real-Time Bidding)">Aukcja jednego wyświetlenia, przeprowadzana w czasie ładowania strony, zwykle w mniej niż 100 milisekund.</Term>
+</Explain>
+
+<Notes>
+
+**O czym mówisz:** Krok po kroku, co się dzieje, gdy otwieramy portal i widzimy reklamę. Cała aukcja trwa krócej niż mrugnięcie oka.
+
+**Co widać, krok po kroku:** Użytkownik otwiera stronę. System wydawcy, czyli SSP, wystawia to konkretne wyświetlenie na aukcję: miejsce na stronie, rozmiar, adres, przybliżona lokalizacja, urządzenie i identyfikator użytkownika, jeśli jest zgoda. Giełda reklamowa przesyła zapytanie do wielu systemów kupujących, czyli DSP. Każdy DSP sprawdza, czy ma kampanię dla tej osoby i miejsca, liczy, ile wart jest ten widz, i składa ofertę. Wygrywa najwyższa, reklama ładuje się na stronie.
+
+**Pojęcia:** SSP (Supply-Side Platform) to system po stronie wydawcy, który sprzedaje jego miejsca reklamowe. DSP (Demand-Side Platform) to system po stronie reklamodawcy, w którym ustawia się kampanie i stawki, np. Google Display & Video 360, The Trade Desk. Giełda reklamowa, po angielsku ad exchange, to rynek łączący SSP i DSP, np. Google AdX. OpenRTB to standard techniczny tych zapytań, prowadzony przez IAB Tech Lab.
+
+**Skala:** największe DSP przetwarzają setki tysięcy, a nawet miliony zapytań na sekundę.
+
+**Prywatność:** zapytanie aukcyjne może trafić do setek firm, które widzą informacje o użytkowniku, nawet jeśli nie wygrają. To jeden z głównych zarzutów organizacji zajmujących się prywatnością wobec RTB.
+
+**Źródła:** IAB Tech Lab, specyfikacja OpenRTB, dokumentacja Google Ad Manager.
+
+</Notes>
+
+---
+
+<Head kicker="Programmatic">Kto bierze udział i ile zostaje dla wydawcy</Head>
+
+| Uczestnik | Rola | Przykłady |
+| --- | --- | --- |
+| Reklamodawca i agencja | Ustala cel, budżet, kreacje | Marka, dom mediowy |
+| DSP | Kupuje wyświetlenia według stawek | DV360, The Trade Desk, Amazon DSP |
+| Dostawcy danych i weryfikacji | Grupy odbiorców, kontrola jakości | DoubleVerify, IAS, Gemius |
+| Giełda i SSP | Prowadzi aukcję, sprzedaje miejsca | Google AdX, Magnite, PubMatic |
+| Wydawca | Ma treść i ludzi | Portale, aplikacje, serwisy wideo |
+
+<Caption>Według badania ISBA i PwC z 2020 roku do wydawców trafiało około połowy wydatków reklamodawców. Około 15% znikało w łańcuchu bez śladu.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Między reklamodawcą a wydawcą stoi kilka firm i każda bierze swoją część. Branża nazywa to podatkiem od technologii reklamowej.
+
+**Co widać, wiersz po wierszu:** Reklamodawca z agencją ustala cel, budżet i kreacje. DSP kupuje wyświetlenia. Dostawcy danych dostarczają grupy odbiorców, a firmy weryfikacyjne sprawdzają, czy reklama była widoczna, bezpieczna i obejrzana przez człowieka. Giełda i SSP prowadzą aukcję w imieniu wydawcy. Wydawca ma treść i odbiorców.
+
+**Pojęcia:** Ad tech to technologia reklamowa. Podatek ad tech, po angielsku ad tech tax, to suma opłat pośredników. Dom mediowy to agencja, która planuje i kupuje media. Ścieżka zakupu, po angielsku supply path, to łańcuch pośredników od DSP do wydawcy. SPO (Supply Path Optimization) to skracanie tej ścieżki.
+
+**Badanie, które zszokowało branżę:** ISBA, brytyjskie stowarzyszenie reklamodawców, z PwC prześledziło w 2020 roku wydatki w programmatic. Do wydawców trafiało około 51% pieniędzy. Około 15% wydatków nie dało się przypisać żadnemu ogniwu łańcucha. Późniejsze badania pokazują poprawę, ale problem przejrzystości pozostał.
+
+**Wniosek:** w programmatic pytanie „ile kosztuje wyświetlenie” jest mniej ważne niż „ile z tych pieniędzy trafia do wydawcy, a ile do pośredników”.
+
+**Źródła:** ISBA i PwC, „Programmatic Supply Chain Transparency Study” (2020), ANA, „Programmatic Media Supply Chain Transparency Study” (2023).
+
+</Notes>
+
+---
+
+<Head kicker="Programmatic">Trzy sposoby zakupu</Head>
+
+| Sposób | Kto może kupić | Cena | Kiedy |
+| --- | --- | --- | --- |
+| Aukcja otwarta | Każdy | Aukcja, zmienna | Zasięg tanio, mniejsza kontrola |
+| PMP, prywatny rynek | Zaproszeni reklamodawcy | Aukcja z ceną minimalną | Lepsze miejsca, wybrani wydawcy |
+| Programmatic guaranteed | Jeden reklamodawca | Stała, ustalona z góry | Gwarantowany zasięg u wydawcy |
+
+<Notes>
+
+**O czym mówisz:** Programmatic to nie tylko otwarta aukcja. Są trzy sposoby zakupu, różniące się kontrolą i ceną.
+
+**Co widać, wiersz po wierszu:** Aukcja otwarta: każdy reklamodawca może licytować każde wolne wyświetlenie. Najtańsza i największa, ale z najmniejszą kontrolą, gdzie reklama się pokaże. Prywatny rynek, czyli PMP: wydawca zaprasza wybranych reklamodawców do aukcji na lepsze miejsca, z ceną minimalną. Programmatic guaranteed: stała cena i gwarantowana liczba wyświetleń u jednego wydawcy, czyli tradycyjna umowa, tylko obsługiwana automatycznie.
+
+**Pojęcia:** PMP (Private Marketplace) to prywatny rynek. Deal ID to identyfikator umowy, który DSP przesyła w aukcji, żeby skorzystać z warunków PMP. Programmatic direct to ogólna nazwa zakupów bez otwartej aukcji. Premium inventory to najlepsze, najbardziej widoczne miejsca reklamowe.
+
+**Przykład z Polski:** duże grupy mediowe sprzedają najlepsze miejsca na stronach głównych portali w modelu guaranteed albo PMP, a resztę oddają do aukcji otwartej.
+
+**Wniosek:** dla marki, której zależy na bezpiecznym otoczeniu i jakości, PMP i guaranteed są droższe za tysiąc wyświetleń, ale często tańsze za faktycznie zobaczoną reklamę.
+
+</Notes>
+
+---
+
+<Head kicker="Programmatic">Fraud, widoczność, bezpieczeństwo marki</Head>
+
+<Tools>
+  <Tool name="Fraud" by="Fałszywy ruch" tag="boty, farmy kliknięć">
+    Wyświetlenia i kliknięcia generowane przez programy, a nie ludzi.
+  </Tool>
+  <Tool name="Widoczność" by="Viewability" tag="standard MRC">
+    Czy reklama była na ekranie: połowa przez sekundę, wideo dwie.
+  </Tool>
+  <Tool name="Bezpieczeństwo marki" by="Brand safety" tag="złe sąsiedztwo">
+    Reklama obok przemocy, dezinformacji czy treści dla dorosłych.
+  </Tool>
+  <Tool name="ads.txt i sellers.json" by="Przejrzystość" tag="kto sprzedaje">
+    Publiczne listy, kto ma prawo sprzedawać miejsca na stronie.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Cztery problemy jakości w programmatic. Reklamodawca płaci za wyświetlenia, ale część z nich nikt nie widział, część widziały boty, a część pojawiła się w miejscach, w których marka nie chce być.
+
+**Co widać, karta po karcie:** Fraud, czyli oszustwa reklamowe: boty i farmy kliknięć generują sztuczne wyświetlenia i kliknięcia, a oszuści podszywają się pod znane strony. Widoczność: standard Media Rating Council mówi, że reklama graficzna jest widoczna, jeśli co najmniej połowa jej powierzchni była na ekranie przez sekundę, a wideo przez dwie sekundy. Bezpieczeństwo marki: reklama nie powinna pojawiać się obok treści szkodliwych dla wizerunku. Ads.txt i sellers.json: pliki, w których wydawca i pośrednicy publicznie podają, kto ma prawo sprzedawać ich miejsca reklamowe, co utrudnia podszywanie się.
+
+**Pojęcia:** IVT (Invalid Traffic) to nieprawidłowy ruch, np. boty. MFA (Made For Advertising) to strony tworzone tylko po to, by wyświetlać jak najwięcej reklam, z treścią niskiej jakości i agresywnym ruchem kupowanym z innych źródeł. Brand suitability, czyli dopasowanie do marki, to szersze pojęcie niż bezpieczeństwo: nie tylko czego unikać, ale gdzie marka pasuje.
+
+**Badanie ANA z 2023 roku:** około 15% wydatków w programmatic w badanej próbie trafiało na strony typu MFA.
+
+**Pułapka:** zbyt szerokie listy zablokowanych słów, np. „strzał”, „atak”, blokują też wiadomości sportowe i poważne dziennikarstwo, co szkodzi wydawcom i ogranicza zasięg.
+
+**Źródła:** Media Rating Council (standard widoczności), IAB Tech Lab (ads.txt, sellers.json), ANA, „Programmatic Media Supply Chain Transparency Study” (2023).
+
+</Notes>
+
+---
+
+<Head kicker="Programmatic">Google przed sądem za monopol w ad tech</Head>
+
+<TwoCol>
+<Col label="Co ustalił sąd">
+
+- Kwiecień 2025: Google zmonopolizował narzędzia wydawców i giełdę
+- Połączył swoje systemy, by faworyzować własną giełdę
+- Szkodził wydawcom i reklamodawcom
+
+</Col>
+<Col label="Jakie środki" panel>
+
+- Wrzesień 2026: bez przymusowej sprzedaży AdX
+- Nakazy otwartości i równego traktowania
+- Google zapowiada odwołanie
+- Komisja Europejska prowadzi własne postępowanie
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Dwa procesy antymonopolowe w USA dotyczą Google. Pierwszy, o wyszukiwarkę, omawialiśmy przy SEO. Drugi dotyczy technologii reklamowej na stronach i bezpośrednio pokazuje, jak działa ten rynek.
+
+**Co widać:** Po lewej ustalenia. W kwietniu 2025 roku sędzia Leonie Brinkema uznała, że Google nielegalnie zmonopolizował rynek narzędzi dla wydawców i giełd reklamowych, łącząc swoje systemy tak, żeby faworyzować własną giełdę AdX, ze szkodą dla wydawców i reklamodawców. Po prawej środki zaradcze. Około września 2026 roku sąd odrzucił żądanie przymusowej sprzedaży AdX i nakazał zmiany w zachowaniu: otwartość na systemy konkurencji i równe traktowanie. Google zapowiada odwołanie. W Europie Komisja prowadzi osobne postępowanie i w 2025 roku nałożyła na Google karę w sprawie technologii reklamowej.
+
+**Pojęcia:** Środki zaradcze, po angielsku remedies, to to, co sąd nakazuje po stwierdzeniu naruszenia. Środki strukturalne to podział firmy albo sprzedaż części biznesu. Środki behawioralne to nakazy i zakazy dotyczące zachowania. DFP (DoubleClick for Publishers), dziś Google Ad Manager, to system wydawców do zarządzania reklamą.
+
+**Wniosek:** Google jest jednocześnie po stronie kupujących, sprzedających i prowadzi giełdę. To tak, jakby jedna firma była maklerem obu stron i właścicielem giełdy. Dlatego przejrzystość i niezależna weryfikacja w programmatic są tak ważne.
+
+**Uwaga:** dokładne daty i treść środków warto sprawdzić przed zajęciami, bo sprawa toczy się dalej.
+
+**Źródła:** wyrok w sprawie U.S. v. Google, Wschodni Dystrykt Wirginii (kwiecień 2025), Courthouse News i Tech Policy Press (środki zaradcze, 2026), Komisja Europejska (decyzja w sprawie Google ad tech, 2025).
+
+</Notes>
+
+---
+
+<Section number="05" title="Dane i kierowanie" note="Skąd platforma wie, komu pokazać reklamę" />
+
+<Notes>
+
+**O czym mówisz:** Trzeci mechanizm: dane. Platforma wygrywa aukcję dla reklamodawcy tylko wtedy, gdy umie przewidzieć, kto zareaguje. Zobaczymy, jakie dane są używane, jak zmieniły je prywatność i prawo i dlaczego dziś coraz więcej kierowania robi sam algorytm.
+
+**Czas:** około 14 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Dane">Cztery rodzaje danych</Head>
+
+<Tools>
+  <Tool name="Własne" by="First-party" tag="najcenniejsze">
+    Klienci, zakupy, wizyty na stronie, newsletter, CRM.
+  </Tool>
+  <Tool name="Podane wprost" by="Zero-party" tag="z deklaracji">
+    Preferencje, które klient sam podał, np. w quizie czy ankiecie.
+  </Tool>
+  <Tool name="Partnera" by="Second-party" tag="wymiana">
+    Dane innej firmy udostępnione na podstawie umowy, np. sieci sklepów.
+  </Tool>
+  <Tool name="Zewnętrzne" by="Third-party" tag="kupowane, znikają">
+    Grupy z rynku danych, zbierane przez obce cookies i aplikacje.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Dane, na których opiera się kierowanie reklam, dzieli się według tego, kto je zebrał. Ten podział tłumaczy, dlaczego wszyscy mówią dziś o danych własnych.
+
+**Co widać, karta po karcie:** Dane własne: zebrane przez firmę od jej klientów, np. historia zakupów, wizyty na stronie, lista mailingowa. Dane podane wprost: preferencje, które klient sam zadeklarował, np. rozmiar, ulubiony styl. Dane partnera: dane innej firmy udostępnione na podstawie umowy, np. sieć handlowa udostępnia producentowi informacje o kupujących jego produkty. Dane zewnętrzne: kupowane od pośredników grupy odbiorców, np. „zainteresowani motoryzacją”, zbierane przez cookies firm trzecich i aplikacje.
+
+**Pojęcia:** CRM (Customer Relationship Management) to system z danymi klientów. DMP (Data Management Platform) to dawny system do łączenia danych zewnętrznych w grupy odbiorców. CDP (Customer Data Platform) to system łączący dane własne o klientach z różnych źródeł. Clean room to bezpieczne środowisko, w którym dwie firmy porównują dane bez przekazywania ich sobie nawzajem, np. Ads Data Hub Google.
+
+**Trend:** dane zewnętrzne tracą na znaczeniu przez prawo, blokowanie cookies w Safari i Firefox oraz ATT. Rosną znaczenie danych własnych i retail media, gdzie sklep ma dane o prawdziwych zakupach.
+
+**Prawo:** każdy rodzaj danych osobowych wymaga podstawy prawnej według RODO, zwykle zgody.
+
+</Notes>
+
+---
+
+<Head kicker="Kierowanie">Sposoby kierowania reklam</Head>
+
+| Sposób | Na czym się opiera | Przykład |
+| --- | --- | --- |
+| Demograficzne | Wiek, płeć, lokalizacja | Kobiety 25–44, Wrocław |
+| Zainteresowania | Zachowanie w sieci i aplikacji | Fani kolarstwa |
+| Kontekstowe | Treść strony, nie osoba | Reklama roweru przy artykule o trasach |
+| Remarketing | Wizyta na Twojej stronie | Porzucony koszyk |
+| Podobni odbiorcy | Cechy obecnych klientów | Ludzie podobni do kupujących |
+| Szerokie, algorytmiczne | Model platformy i sygnał konwersji | Cała Polska, AI szuka kupujących |
+
+<Notes>
+
+**O czym mówisz:** Przegląd sposobów kierowania, od najstarszych do najnowszych. Ostatni wiersz to dzisiejszy standard w Meta i coraz częściej w Google.
+
+**Co widać, wiersz po wierszu:** Demograficzne: wiek, płeć, lokalizacja. Zainteresowania: grupy wyznaczone przez platformę na podstawie zachowania. Kontekstowe: reklama dopasowana do treści strony, a nie do osoby, więc nie wymaga danych osobowych. Remarketing: reklama dla osób, które już odwiedziły stronę albo dodały coś do koszyka. Podobni odbiorcy: platforma szuka ludzi podobnych do listy obecnych klientów. Kierowanie szerokie: reklamodawca podaje tylko kraj i cel, a model platformy sam znajduje osoby, które najpewniej kupią.
+
+**Pojęcia:** Targetowanie, po polsku kierowanie, to wybór odbiorców reklamy. Remarketing albo retargeting to ponowne docieranie do osób, które miały kontakt z marką. Lookalike, po polsku podobni odbiorcy. Broad targeting, po polsku kierowanie szerokie. Sygnał konwersji to informacja wysyłana do platformy, że ktoś kupił, którą model wykorzystuje do nauki.
+
+**Dlaczego szerokie kierowanie działa:** model platformy widzi miliardy sygnałów, których reklamodawca nie widzi: co ktoś ogląda, jak długo, na co reaguje. Wąskie ustawienia często ograniczają algorytm. Warunek: dobry sygnał konwersji i różnorodne kreacje.
+
+**Pułapka:** szerokie kierowanie bez danych o konwersjach to strzelanie na ślepo. Algorytm uczy się z wyników, a jeśli ich nie dostaje, optymalizuje pod kliknięcia, często przypadkowe.
+
+</Notes>
+
+---
+
+<Head kicker="Prywatność">Cookies, iPhone i koniec Privacy Sandbox</Head>
+
+<TwoCol>
+<Col label="Co ograniczyło śledzenie">
+
+- Safari i Firefox blokują obce cookies od lat
+- iPhone: ATT, większość odmawia śledzenia
+- RODO i baner zgody na stronach
+- Krótsze życie cookies, blokery reklam
+
+</Col>
+<Col label="Co się zmieniło w 2025" panel>
+
+- Chrome zostawia cookies firm trzecich
+- Privacy Sandbox wygaszony
+- Zgoda w Europie dalej obowiązkowa
+- Branża i tak przechodzi na dane własne
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Przez pięć lat branża żyła zapowiedzią „końca cookies”. W 2025 roku okazało się, że cookies w Chrome zostają, ale świat i tak się zmienił.
+
+**Co widać:** Po lewej, co ograniczyło śledzenie. Safari od 2017 roku i Firefox od 2019 roku blokują cookies firm trzecich. Na iPhone od 2021 roku działa ATT, a większość użytkowników odmawia zgody. W Europie strony muszą pytać o zgodę na cookies reklamowe. Do tego blokery reklam i skracanie życia cookies. Po prawej rok 2025: Google ogłosił, że Chrome zostawi cookies firm trzecich i nie wprowadzi osobnego pytania o zgodę, a w październiku wygasił Privacy Sandbox, czyli zestaw technologii, które miały je zastąpić. W Europie obowiązek zgody pozostaje bez zmian.
+
+**Pojęcia:** Cookie to mały plik zapisywany przez przeglądarkę. Cookie własne, po angielsku first-party, zapisuje odwiedzana strona. Cookie firmy trzeciej zapisuje inna domena, np. sieć reklamowa obecna na wielu stronach, i pozwala śledzić użytkownika między stronami. Privacy Sandbox to projekt Google z lat 2019–2025, m.in. z tematami zainteresowań liczonymi w przeglądarce.
+
+**Wniosek:** cookies w Chrome zostały, ale w Safari, na iPhone i u osób, które nie dały zgody, ich nie ma. Według różnych szacunków dużej części użytkowników nie da się już śledzić klasycznie. Dlatego platformy przeszły na dane własne reklamodawców przesyłane z serwera i na modelowanie.
+
+**Źródła:** Google, Privacy Sandbox (komunikaty z kwietnia i października 2025), Apple (ATT, 2021), Engadget i Digiday (2025).
+
+</Notes>
+
+---
+
+<Head kicker="Prywatność">Zgody i dane z serwera</Head>
+
+<NodeFlow nodes="Baner zgody:użytkownik wybiera, na co się zgadza|Consent Mode:tagi Google dostosowują się do zgody|Konwersja:zakup zapisany na serwerze sklepu|API konwersji:serwer wysyła dane do Google i Meta|Modelowanie:platforma szacuje brakujące konwersje" />
+
+<Notes>
+
+**O czym mówisz:** Jak dziś działa pomiar konwersji przy ograniczonych cookies. To techniczny temat, ale marketer musi go rozumieć, bo od jakości tych danych zależy skuteczność kampanii z AI.
+
+**Co widać, krok po kroku:** Baner zgody na stronie: użytkownik decyduje, czy zgadza się na cookies analityczne i reklamowe. Consent Mode, czyli tryb uzyskiwania zgody Google: tagi Google działają inaczej w zależności od decyzji. Bez zgody wysyłają tylko anonimowe sygnały, bez cookies. Konwersja zapisuje się na serwerze sklepu. API konwersji: serwer sklepu wysyła informację o zakupie bezpośrednio do Google i Meta, zamiast polegać tylko na kodzie w przeglądarce. Modelowanie: platforma szacuje, ile konwersji przyszło od osób, których nie mogła zmierzyć.
+
+**Pojęcia:** CMP (Consent Management Platform) to system obsługujący baner zgody. Consent Mode v2 jest od marca 2024 roku wymagany przez Google w Europejskim Obszarze Gospodarczym do korzystania z remarketingu i pełnego pomiaru. Conversions API (CAPI) to interfejs Meta do przesyłania zdarzeń z serwera. Ulepszone konwersje, po angielsku enhanced conversions, to rozwiązanie Google, które przesyła zaszyfrowane dane klienta, np. e-mail, do dopasowania konwersji.
+
+**Wniosek:** kampanie automatyczne uczą się z sygnału konwersji. Słaby sygnał, czyli brak CAPI, źle wdrożony Consent Mode, liczenie byle kliknięć jako konwersji, oznacza słabą optymalizację. Wdrożenie pomiaru to dziś część skuteczności, a nie tylko analityki.
+
+**Prawo:** przesyłanie danych z serwera nie zwalnia z obowiązku zgody. Dane osobowe, nawet zaszyfrowane, wymagają podstawy prawnej.
+
+**Źródła:** Pomoc Google (Consent Mode, enhanced conversions), Meta (Conversions API).
+
+</Notes>
+
+---
+
+<Section number="06" title="Czy reklama działa" note="Co mówią badania o skuteczności" />
+
+<Notes>
+
+**O czym mówisz:** Ostatnia część pierwszego bloku i najważniejsza dla strategii. Platformy chętnie pokazują, że wszystko działa. Badania nad skutecznością reklamy mówią coś bardziej złożonego: jak działa pamięć, ile razy trzeba coś zobaczyć, dlaczego marka i sprzedaż potrzebują różnych działań i co najbardziej wpływa na wynik.
+
+**Czas:** około 17 minut razem z pokazem.
+
+</Notes>
+
+---
+
+<Head kicker="Skuteczność">Zasięg, częstotliwość i pamięć</Head>
+
+<TwoCol>
+<Col label="Krzywa zapominania">
+
+- Ebbinghaus, 1885: zapominamy szybko
+- Powtórzenie odnawia pamięć
+- Jedno wyświetlenie to za mało
+- Odstępy działają lepiej niż seria naraz
+
+</Col>
+<Col label="Ile razy pokazać" panel>
+
+- Krugman, 1972: trzy kontakty
+- Za mało: nikt nie zapamięta
+- Za dużo: irytacja i marnowanie budżetu
+- Najpierw zasięg, potem częstotliwość
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Dwa pojęcia, na których opiera się planowanie mediów: zasięg, czyli ilu różnym ludziom pokazano reklamę, i częstotliwość, czyli ile razy średnio każdy ją zobaczył. Za nimi stoi psychologia pamięci.
+
+**Co widać:** Po lewej krzywa zapominania Hermanna Ebbinghausa z 1885 roku. Większość nowej informacji zapominamy w ciągu godzin i dni, a każde powtórzenie odnawia ślad pamięciowy. Rozłożenie powtórzeń w czasie działa lepiej niż skupienie ich naraz. Po prawej, ile razy pokazać reklamę. Herbert Krugman w 1972 roku zaproponował teorię trzech kontaktów: pierwszy budzi ciekawość, drugi pozwala ocenić, trzeci przypomina. Liczba trzy to uproszczenie, ale idea efektywnej częstotliwości przetrwała. Za mało kontaktów, a nikt nie zapamięta. Za dużo, a ludzie są zirytowani i budżet się marnuje.
+
+**Pojęcia:** Zasięg, po angielsku reach. Częstotliwość, po angielsku frequency. Limit częstotliwości, po angielsku frequency cap, to ustawienie, ile razy maksymalnie jedna osoba zobaczy reklamę w danym czasie. Zmęczenie reklamą, po angielsku ad fatigue, to spadek skuteczności, gdy ludzie widzą tę samą reklamę zbyt często.
+
+**Wniosek:** w kampaniach wizerunkowych liczy się najpierw zasięg, czyli dotarcie do jak najwięcej osób z grupy, a potem rozsądna częstotliwość. Pokazanie reklamy dwadzieścia razy tej samej osobie to częsty błąd remarketingu.
+
+**Źródła:** Ebbinghaus, „Über das Gedächtnis” (1885), Krugman, „Why Three Exposures May Be Enough”, Journal of Advertising Research (1972).
+
+</Notes>
+
+---
+
+<Head kicker="Skuteczność">Marka i sprzedaż: dwa różne efekty</Head>
+
+<TwoCol>
+<Col label="Budowanie marki">
+
+- Szeroki zasięg, emocje
+- Efekt rośnie powoli, trwa długo
+- Obniża wrażliwość na cenę
+- Około 60% budżetu według Binet i Field
+
+</Col>
+<Col label="Aktywacja sprzedaży" panel>
+
+- Wąsko, racjonalnie, z wezwaniem do działania
+- Efekt szybki, ale krótki
+- Łatwo zmierzyć w panelu
+- Około 40% budżetu według Binet i Field
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Jedno z najważniejszych badań w historii marketingu. Les Binet i Peter Field przeanalizowali setki kampanii z bazy nagród za skuteczność IPA i opisali dwa różne efekty reklamy.
+
+**Co widać:** Po lewej budowanie marki: szeroki zasięg, przekaz emocjonalny, efekt narasta powoli, ale trwa latami, a silna marka może brać wyższe ceny. Po prawej aktywacja sprzedaży: precyzyjne kierowanie, racjonalny przekaz z ofertą, efekt natychmiastowy, ale znika szybko. Najlepsze wyniki w długim okresie dawało w ich badaniu podzielenie budżetu mniej więcej 60 do 40 między markę i aktywację, przy czym proporcja zależy od branży i kategorii.
+
+**Pojęcia:** IPA (Institute of Practitioners in Advertising) to brytyjskie stowarzyszenie agencji z bazą przypadków skuteczności. Aktywacja, po angielsku activation, to działania nastawione na natychmiastową reakcję. Elastyczność cenowa to to, jak bardzo popyt spada przy wzroście ceny.
+
+**Dlaczego to ważne w sieci:** panele reklamowe pokazują świetnie efekty aktywacji, bo są szybkie i mierzalne. Efekty budowania marki widać po miesiącach i trudno je przypisać jednej kampanii. Firmy, które patrzą tylko na panel, przesuwają budżet w stronę aktywacji, a po kilku latach ich marka słabnie i reklama drożeje.
+
+**Uwaga:** proporcja 60/40 to średnia dla marek konsumenckich. Dla B2B badanie LinkedIn B2B Institute podaje raczej około 46/54, a dla nowych produktów i e-commerce proporcje bywają inne.
+
+**Źródła:** Binet i Field, „The Long and the Short of It” (IPA, 2013), Binet i Field, „Effectiveness in Context” (2018), LinkedIn B2B Institute (2019).
+
+</Notes>
+
+---
+
+<Head kicker="Skuteczność">Jak rosną marki: dostępność w głowie i na półce</Head>
+
+<Tools>
+  <Tool name="Dostępność w głowie" by="Mental availability" tag="przypomnij się">
+    Marka przychodzi do głowy w chwili potrzeby.
+  </Tool>
+  <Tool name="Dostępność fizyczna" by="Physical availability" tag="bądź pod ręką">
+    Łatwo ją znaleźć i kupić tam, gdzie klient jest.
+  </Tool>
+  <Tool name="Wyróżniki marki" by="Distinctive assets" tag="rozpoznawalność">
+    Kolor, logo, dźwięk, postać: rozpoznanie w sekundę.
+  </Tool>
+  <Tool name="Zasada 95/5" by="Klienci poza rynkiem" tag="B2B">
+    W danej chwili tylko około 5% firm kupuje. Reszta kupi później.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Druga ważna szkoła: Byron Sharp i Ehrenberg-Bass Institute. Ich badania pokazują, że marki rosną głównie przez docieranie do wielu kupujących, także rzadkich, a nie przez lojalność wąskiej grupy.
+
+**Co widać, karta po karcie:** Dostępność w głowie: marka przychodzi na myśl w momencie potrzeby, np. „głodny w nocy”. Dostępność fizyczna: łatwo ją kupić, czyli jest w sklepach, w wyszukiwarce, w aplikacji. Wyróżniki marki: elementy, po których rozpoznaje się markę bez czytania nazwy. Zasada 95/5 z badań LinkedIn B2B Institute: w danym kwartale tylko około 5% firm jest gotowych kupić daną usługę, więc reklama skierowana tylko do „gotowych” pomija 95% przyszłych klientów.
+
+**Pojęcia:** Ehrenberg-Bass Institute to ośrodek badawczy przy University of South Australia. „How Brands Grow” to książka Byrona Sharpa z 2010 roku. Penetracja to odsetek ludzi, którzy kupili markę w danym okresie. Wyróżniki marki, po angielsku distinctive brand assets.
+
+**Wniosek dla reklamy w sieci:** kierowanie tylko na „gorących” odbiorców, np. remarketing i frazy z nazwą marki, daje świetne wyniki w panelu, ale nie buduje przyszłego popytu. Potrzebne jest też szerokie dotarcie z rozpoznawalną kreacją.
+
+**Źródła:** Sharp, „How Brands Grow” (2010), Romaniuk, „Building Distinctive Brand Assets” (2018), LinkedIn B2B Institute, „The 95-5 Rule” (2021).
+
+</Notes>
+
+---
+
+<Stat value="47" unit="%" source="Źródło: Nielsen i Nielsen Catalina Solutions, analiza prawie 500 kampanii FMCG, 2017; kolejne czynniki: zasięg 22%, marka 15%, kierowanie 9%">
+  efektu sprzedażowego reklamy wynika z kreacji. Kierowanie to tylko 9%. Najlepsze ustawienia nie uratują słabej reklamy.
+</Stat>
+
+<Notes>
+
+**O czym mówisz:** Co najbardziej wpływa na to, czy reklama sprzeda. Badanie Nielsena z 2017 roku na prawie 500 kampaniach produktów codziennego użytku daje jasną odpowiedź: kreacja.
+
+**Co widać:** Według badania 47% wzrostu sprzedaży wynikającego z reklamy przypada na jakość kreacji. Dalej zasięg 22%, siła marki 15%, kierowanie 9%, aktualność, czyli pokazanie reklamy blisko zakupu, 5%, kontekst 2%.
+
+**Pojęcia:** FMCG (Fast-Moving Consumer Goods) to produkty szybko zbywalne, np. jedzenie, kosmetyki, chemia. Wzrost sprzedaży, po angielsku sales lift, to dodatkowa sprzedaż przypisana kampanii. Kreacja, po angielsku creative, to sama reklama: obraz, wideo, tekst, przekaz.
+
+**Wniosek, który łączy całą część:** w czasach, gdy kierowanie i stawki ustawia algorytm, kreacja staje się głównym narzędziem marketera. W Meta mówi się wręcz, że kreacja jest nowym kierowaniem, bo algorytm na podstawie treści reklamy wybiera, komu ją pokazać.
+
+**Uwaga:** badanie dotyczy produktów codziennego użytku i reklam głównie w telewizji i internecie. W innych branżach proporcje mogą być inne, ale kierunek potwierdzają inne badania, np. analiz WARC i System1.
+
+**Źródła:** Nielsen, „When it comes to advertising effectiveness, what is key?” (2017), MarketingCharts (podsumowanie badania).
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 7 min">Biblioteki reklam: co robi konkurencja</Head>
+
+1. **Biblioteka reklam Meta**: aktywne reklamy znanej polskiej marki.
+2. **Centrum przejrzystości reklam Google**: reklamy w wyszukiwarce, YouTube i display.
+3. **Marka czy aktywacja**: które reklamy budują markę, a które sprzedają.
+4. **Ile wariantów**: jak wiele wersji kreacji testuje duża marka.
+
+<Notes>
+
+**O czym mówisz:** Pokaz, który łączy teorię z praktyką. Dzięki przepisom o przejrzystości każdy może zobaczyć reklamy dowolnej firmy.
+
+**Co pokazujesz, krok po kroku:** Pierwszy: facebook.com/ads/library, kraj Polska, wszystkie reklamy, nazwa znanej marki, np. sieci handlowej albo banku. Pokaż liczbę aktywnych reklam, daty rozpoczęcia i platformy. Drugi: adstransparency.google.com, ta sama marka. Pokaż reklamy tekstowe, wideo i graficzne. Trzeci: z sali zapytaj, które reklamy budują markę, a które sprzedają. Odnieś to do Binet i Field. Czwarty: pokaż, że duże marki mają dziesiątki albo setki wariantów tej samej kampanii, bo algorytm sam wybiera najlepsze dla różnych ludzi.
+
+**Pojęcia:** Biblioteka reklam Meta to publiczne archiwum reklam z Facebooka i Instagrama. Centrum przejrzystości reklam Google, po angielsku Ads Transparency Center, to podobne archiwum Google. W UE obie platformy muszą udostępniać takie repozytoria na podstawie aktu o usługach cyfrowych.
+
+**Rada:** wybierz markę przed zajęciami i sprawdź, czy ma wystarczająco dużo różnorodnych reklam.
+
+**Czas:** 7 minut. Potem przerwa.
+
+</Notes>
+
+---
+
+<Section title="Przerwa" note="Za chwilę: platformy, pomiar, AI i prawo" />
+
+<Notes>
+
+**O czym mówisz:** Koniec pierwszego bloku. Podsumowanie w jednym zdaniu: reklama w sieci to rynek aukcyjny, w którym wygrywa lepsza reklama, a nie tylko wyższa stawka, platformy decydują na podstawie danych, a największy wpływ na wynik ma kreacja i równowaga między budowaniem marki a sprzedażą.
+
+**Czas:** przerwa około 10–15 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Plan · blok 2">Platformy, pomiar, AI i prawo</Head>
+
+<Agenda>
+  <AgendaItem title="Google Ads" note="Kampanie, słowa kluczowe, reklamy, stawki, PMax i AI Max" />
+  <AgendaItem title="Meta Ads" note="Struktura, cele, Advantage+ i kreacja jako kierowanie" />
+  <AgendaItem title="Inne platformy" note="TikTok, LinkedIn, YouTube, Allegro i retail media" />
+  <AgendaItem title="Kreacja" note="Co działa w reklamie w sieci" />
+  <AgendaItem title="Pomiar" note="Wskaźniki, atrybucja, przyrostowość, MMM, ROAS a zysk" />
+  <AgendaItem title="AI i prawo" note="Automatyzacja, reklamy w czatach, DSA, oznaczanie, RODO" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Drugi blok. Teoria z pierwszego bloku zamienia się w decyzje: jaka platforma, jak ustawić kampanię, co pokazać, jak zmierzyć efekt i czego nie wolno.
+
+**Co widać:** sześć części drugiego bloku. Najwięcej czasu zajmie Google Ads i pomiar.
+
+</Notes>
+
+---
+
+<Section number="07" title="Google Ads w praktyce" note="Od słowa kluczowego do kampanii, w której decyduje AI" />
+
+<Notes>
+
+**O czym mówisz:** Google Ads to największa platforma reklamowa świata. Pokażemy rodzaje kampanii, strukturę konta, słowa kluczowe, reklamy, strategie stawek i kampanie automatyczne. Głębiej o Google Ads w prezentacji „Reklama w sieci i Google Ads”.
+
+**Czas:** około 18 minut razem z pokazem.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Rodzaje kampanii</Head>
+
+| Kampania | Gdzie się wyświetla | Do czego |
+| --- | --- | --- |
+| W sieci wyszukiwania | Wyniki Google | Łapanie istniejącego popytu |
+| Performance Max | Wszystkie miejsca Google naraz | Sprzedaż i leady z pomocą AI |
+| Produktowa, Shopping | Wyniki i zakładka Zakupy | Sklepy internetowe |
+| Wideo | YouTube i partnerzy | Zasięg, marka, rozważanie zakupu |
+| Demand Gen | YouTube, Discover, Gmail | Tworzenie popytu, obraz i wideo |
+| W sieci reklamowej | Strony i aplikacje partnerów | Zasięg i remarketing |
+
+<Notes>
+
+**O czym mówisz:** W Google Ads wybór rodzaju kampanii decyduje, gdzie reklama się wyświetli i jak będzie optymalizowana.
+
+**Co widać, wiersz po wierszu:** Kampania w sieci wyszukiwania: reklamy tekstowe w wynikach Google, na słowa kluczowe. Performance Max: jedna kampania, która wyświetla reklamy we wszystkich miejscach Google naraz, a AI sama dzieli budżet. Kampania produktowa: zdjęcie, cena i nazwa sklepu, oparta na pliku produktów z Merchant Center. Wideo: reklamy na YouTube. Demand Gen: reklamy obrazkowe i wideo w YouTube, Discover i Gmailu, do tworzenia popytu. Sieć reklamowa: banery na stronach i w aplikacjach partnerów Google.
+
+**Pojęcia:** Merchant Center to narzędzie Google do przesyłania danych o produktach sklepu. Sieć reklamowa Google, po angielsku Google Display Network, to miliony stron i aplikacji, które wyświetlają reklamy Google. Discover to kanał z artykułami w aplikacji Google na telefonie.
+
+**Wniosek:** dla małej firmy usługowej zwykle zaczyna się od kampanii w sieci wyszukiwania. Dla sklepu od kampanii produktowej albo Performance Max. Kampanie wizerunkowe dochodzą, gdy firma chce rosnąć poza istniejący popyt.
+
+**Źródła:** Pomoc Google Ads, „Choose the right campaign type” (2026).
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Struktura konta</Head>
+
+<NodeFlow nodes="Konto:płatności, dostęp, pomiar konwersji|Kampania:budżet, cel, strategia stawek, lokalizacja|Grupa reklam:jeden temat, np. rowery dziecięce|Słowa kluczowe:na co reklama ma się wyświetlać|Reklamy:nagłówki, teksty, zasoby" />
+
+<Notes>
+
+**O czym mówisz:** Konto Google Ads ma budowę piętrową. Na każdym piętrze ustawia się co innego, i to tłumaczy, dlaczego dobra struktura ma znaczenie.
+
+**Co widać, krok po kroku:** Konto: płatności, dostęp dla osób i pomiar konwersji. Kampania: budżet dzienny, cel, strategia stawek, lokalizacja i język. Grupa reklam: jeden wąski temat, np. „rowery dziecięce 20 cali”. Słowa kluczowe: frazy, przy których reklama może się pokazać. Reklamy: nagłówki, teksty i zasoby, czyli dodatkowe elementy, np. linki do podstron i numer telefonu.
+
+**Pojęcia:** Budżet dzienny to średnia kwota, jaką kampania może wydać dziennie. Google może w niektóre dni wydać do dwóch razy więcej, ale w miesiącu nie przekroczy średniego budżetu pomnożonego przez liczbę dni. Zasoby, dawniej rozszerzenia reklam, to dodatkowe informacje pod reklamą.
+
+**Dlaczego wąskie grupy:** w teorii aukcji wynik jakości zależy od trafności reklamy do słowa kluczowego. Grupa z jednym tematem pozwala napisać reklamę, która dokładnie odpowiada na wyszukiwanie.
+
+**Trend:** przy kampaniach z AI struktura się upraszcza. Zamiast dziesiątek małych grup stosuje się mniej, ale większych, żeby algorytm miał dość danych do nauki.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Słowa kluczowe i dopasowania</Head>
+
+| Dopasowanie | Zapis | Na co może się wyświetlić |
+| --- | --- | --- |
+| Przybliżone | rower dziecięcy | Także „prezent dla 7-latka na komunię” |
+| Do wyrażenia | "rower dziecięcy" | „tani rower dziecięcy 20 cali” |
+| Ścisłe | [rower dziecięcy] | „rower dziecięcy”, „rowery dla dzieci” |
+| Wykluczające | -używany | Nie wyświetla się przy „rower dziecięcy używany” |
+
+<Caption>Dopasowanie dotyczy znaczenia, a nie dokładnych słów. Prawdę pokazuje raport wyszukiwanych haseł.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Słowo kluczowe w Google Ads to nie dokładna fraza, tylko wskazówka, na jakie wyszukiwania reklama może się pokazać. Typ dopasowania mówi, jak szeroko Google może je interpretować.
+
+**Co widać, wiersz po wierszu:** Dopasowanie przybliżone: najszersze, Google pokazuje reklamę na wyszukiwania powiązane znaczeniowo, także bez tych słów. Dopasowanie do wyrażenia, w cudzysłowie: wyszukiwanie musi zawierać znaczenie frazy, ale może mieć słowa dookoła. Ścisłe, w nawiasach kwadratowych: to samo znaczenie, także odmiany i liczba mnoga. Wykluczające, z minusem: blokuje wyświetlanie przy danym słowie.
+
+**Pojęcia:** Typ dopasowania, po angielsku match type. Wyszukiwane hasło, po angielsku search term, to to, co naprawdę wpisał użytkownik, w odróżnieniu od słowa kluczowego ustawionego przez reklamodawcę. Słowo wykluczające, po angielsku negative keyword.
+
+**Teoria z pierwszego bloku:** to rozumienie znaczenia z SEO, czyli wektory i BERT, zastosowane w reklamach. Google dopasowuje intencję, a nie litery.
+
+**Najważniejsza praktyka:** regularnie czytać raport wyszukiwanych haseł i dodawać słowa wykluczające. Przy dopasowaniu przybliżonym bez dobrego sygnału konwersji budżet potrafi uciekać na zupełnie przypadkowe wyszukiwania.
+
+**Źródła:** Pomoc Google Ads, „About keyword matching options”.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Elastyczna reklama w wyszukiwarce</Head>
+
+<TwoCol>
+<Col label="Co podajesz">
+
+- Do 15 nagłówków po 30 znaków
+- Do 4 tekstów po 90 znaków
+- Ścieżka w adresie i strona docelowa
+- Zasoby: linki, objaśnienia, telefon, obrazy
+
+</Col>
+<Col label="Co robi Google" panel>
+
+- Składa reklamę z Twoich elementów
+- Różne połączenia dla różnych ludzi
+- Ocenia siłę reklamy: od słabej do doskonałej
+- Uczy się, które połączenia działają
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Reklama tekstowa w Google to dziś nie jeden gotowy tekst, tylko zestaw elementów, z którego Google sam składa reklamę dla każdego wyszukiwania.
+
+**Co widać:** Po lewej, co podaje reklamodawca: do 15 nagłówków po 30 znaków, do 4 tekstów reklamy po 90 znaków, ścieżkę wyświetlaną w adresie, stronę docelową i zasoby, np. dodatkowe linki do podstron, krótkie objaśnienia, numer telefonu i obrazy. Po prawej, co robi Google: składa reklamę z trzech nagłówków i dwóch tekstów, różnie dla różnych wyszukiwań, ocenia siłę reklamy i uczy się, które połączenia działają najlepiej.
+
+**Pojęcia:** RSA (Responsive Search Ad) to elastyczna reklama w wyszukiwarce. Siła reklamy, po angielsku ad strength, to ocena różnorodności i trafności elementów, nie skuteczności. Przypinanie, po angielsku pinning, to wymuszenie, żeby dany nagłówek zawsze był na danym miejscu.
+
+**Dobra praktyka:** nagłówki różne od siebie: jeden z frazą, jeden z ceną, jeden z korzyścią, jeden z marką, jeden z wezwaniem do działania. Jeśli wszystkie piętnaście mówią to samo innymi słowami, Google nie ma czego testować.
+
+**Pułapka:** zbyt wiele przypiętych nagłówków ogranicza testowanie, ale niektóre branże muszą przypinać, np. informacje prawne w finansach.
+
+**Źródła:** Pomoc Google Ads, „About responsive search ads”.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Strategie stawek: komu oddajesz decyzję</Head>
+
+| Strategia | Cel algorytmu | Kiedy |
+| --- | --- | --- |
+| Ręczny CPC | Ty ustawiasz stawki | Testy, mało danych, pełna kontrola |
+| Maksymalizacja kliknięć | Najwięcej kliknięć w budżecie | Ruch, gdy nie ma pomiaru konwersji |
+| Maksymalizacja konwersji | Najwięcej konwersji w budżecie | Start z pomiarem konwersji |
+| Docelowy CPA | Konwersje po zadanym koszcie | Znasz wartość klienta |
+| Docelowy ROAS | Przychód w zadanym stosunku do wydatków | Sklepy z wartością zamówień |
+
+<Notes>
+
+**O czym mówisz:** Strategia stawek mówi algorytmowi, co ma maksymalizować. Od tego zależy, za które aukcje zapłaci więcej, a które odpuści.
+
+**Co widać, wiersz po wierszu:** Ręczny CPC: reklamodawca sam ustawia maksymalne stawki. Dziś rzadko, ale przydatne do testów. Maksymalizacja kliknięć: najwięcej kliknięć w budżecie, przydatne, gdy nie ma pomiaru konwersji, ale kliknięcia bywają słabej jakości. Maksymalizacja konwersji: najwięcej konwersji w budżecie. Docelowy CPA: konwersje po zadanym średnim koszcie. Docelowy ROAS: przychód w zadanym stosunku do wydatków, np. 500%, czyli 5 zł przychodu z 1 zł reklamy.
+
+**Pojęcia:** Inteligentne określanie stawek, po angielsku Smart Bidding, to strategie, w których stawkę ustala AI w każdej aukcji osobno, biorąc pod uwagę urządzenie, miejsce, porę, historię i dziesiątki innych sygnałów. Okres nauki to pierwsze dni po zmianie strategii, gdy algorytm zbiera dane.
+
+**Teoria z pierwszego bloku:** to aukcja Vickreya w praktyce. Algorytm w każdej aukcji szacuje wartość tej konkretnej szansy na konwersję i licytuje zgodnie z nią.
+
+**Pułapka:** docelowy CPA albo ROAS ustawiony zbyt ambitnie sprawia, że kampania prawie przestaje się wyświetlać. Algorytm odpuszcza aukcje, w których nie widzi szansy na zadany wynik.
+
+**Źródła:** Pomoc Google Ads, „About Smart Bidding”.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Performance Max i AI Max: AI decyduje o więcej</Head>
+
+<TwoCol>
+<Col label="Co oddajesz AI">
+
+- Gdzie: wyszukiwarka, YouTube, Gmail, Mapy, strony
+- Komu: model sam szuka kupujących
+- Co: łączy teksty, obrazy, wideo
+- Za ile: stawka w każdej aukcji
+
+</Col>
+<Col label="Co zostaje Tobie" panel>
+
+- Cel i wartość konwersji
+- Dobre dane: pomiar, lista klientów, plik produktów
+- Materiały: zdjęcia, wideo, teksty
+- Wykluczenia, sygnały, kontrola wyników
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Performance Max, wprowadzony w 2021 roku, i AI Max dla kampanii w wyszukiwarce z 2025 roku to kierunek, w którym idzie Google: reklamodawca podaje cel i materiały, a AI decyduje o reszcie.
+
+**Co widać:** Po lewej, co reklamodawca oddaje AI: miejsca wyświetlania we wszystkich usługach Google, wybór odbiorców, łączenie elementów reklamy i stawki w każdej aukcji. Po prawej, co zostaje człowiekowi: cel i wartość konwersji, jakość danych, czyli pomiar, listy klientów, plik produktów, materiały reklamowe, wykluczenia i kontrola wyników.
+
+**Pojęcia:** PMax (Performance Max) to kampania na wszystkie miejsca Google naraz. AI Max dla kampanii w sieci wyszukiwania to zestaw funkcji, w których Google rozszerza słowa kluczowe, dopasowuje tekst reklamy do wyszukiwania i wybiera stronę docelową. Sygnał odbiorców to wskazówka dla algorytmu, od kogo zacząć szukanie, a nie sztywne ograniczenie.
+
+**Krytyka i kontrola:** PMax przez lata był krytykowany jako czarna skrzynka, bo nie pokazywał, gdzie wydaje pieniądze. Google stopniowo dodaje raporty: kanały, wyszukiwane hasła, wykluczenia. Ryzyko: kampania chętnie wydaje budżet na remarketing i wyszukiwania marki, czyli na ludzi, którzy kupiliby i tak.
+
+**Wniosek:** przy kampaniach z AI przewagą reklamodawcy są dane i kreacja, a nie ustawienia. To łączy się z badaniem Nielsena: kreacja to prawie połowa efektu.
+
+**Źródła:** Pomoc Google Ads (Performance Max, AI Max for Search campaigns, 2025–2026), Search Engine Land (raportowanie PMax).
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 8 min">Google Ads od środka</Head>
+
+1. **Konto Google Ads**: struktura kampanii, grup i reklam.
+2. **Planer słów kluczowych**: stawki dla frazy z dwóch branż.
+3. **Raport wyszukiwanych haseł**: co naprawdę wpisali ludzie.
+4. **Wynik jakości** i jego trzy składniki w kolumnach.
+5. **Podgląd reklamy**: jak wygląda na telefonie.
+
+<Notes>
+
+**O czym mówisz:** Pokaz panelu Google Ads. Cel: zobaczyć w prawdziwym narzędziu pojęcia z wykładu.
+
+**Co pokazujesz, krok po kroku:** Pierwszy: konto Google Ads, najlepiej własne albo demonstracyjne. Pokaż kampanię, grupy reklam, słowa kluczowe i reklamy. Drugi: Planer słów kluczowych, porównaj stawki dla frazy usługowej, np. „hydraulik Wrocław”, i frazy z finansów, np. „kredyt hipoteczny”. Różnica pokazuje, ile warte jest kliknięcie w różnych branżach. Trzeci: raport wyszukiwanych haseł w kampanii. Pokaż przykład wyszukiwania, które nie pasuje, i jak dodać słowo wykluczające. Czwarty: w widoku słów kluczowych dodaj kolumny wyniku jakości i trzech składników. Piąty: narzędzie podglądu i diagnozy reklam.
+
+**Pojęcia:** Konto MCC, po angielsku manager account, to konto menedżera agencji, z którego zarządza się wieloma kontami klientów. Narzędzie podglądu i diagnozy reklam pokazuje wyniki wyszukiwania bez wliczania wyświetlenia do statystyk.
+
+**Plan B:** jeśli nie masz dostępu do konta z danymi, pokaż Centrum przejrzystości reklam Google i Planer słów kluczowych, które działają na pustym koncie.
+
+**Czas:** 8 minut.
+
+</Notes>
+
+---
+
+<Section number="08" title="Meta Ads w praktyce" note="Reklama do ludzi, a nie do zapytań" />
+
+<Notes>
+
+**O czym mówisz:** Meta, czyli Facebook, Instagram, Messenger i Threads, to druga największa platforma reklamowa. Różni się od Google tym, że nikt niczego nie szuka: reklama przerywa przeglądanie treści.
+
+**Czas:** około 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Meta Ads">Struktura i sześć celów</Head>
+
+<TwoCol>
+<Col label="Trzy poziomy">
+
+- Kampania: cel i czasem budżet
+- Zestaw reklam: odbiorcy, miejsca, budżet, harmonogram
+- Reklama: kreacja, tekst, wezwanie do działania
+
+</Col>
+<Col label="Cele kampanii" panel>
+
+- Rozpoznawalność
+- Ruch
+- Aktywność
+- Kontakty, czyli leady
+- Promocja aplikacji
+- Sprzedaż
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Panel Meta ma trzy poziomy i sześć celów. Wybór celu jest najważniejszą decyzją, bo mówi algorytmowi, kogo szukać.
+
+**Co widać:** Po lewej trzy poziomy: kampania z celem, zestaw reklam z odbiorcami, miejscami wyświetlania, budżetem i harmonogramem, oraz reklama z kreacją. Po prawej sześć celów: rozpoznawalność, ruch, aktywność, czyli reakcje i wiadomości, kontakty, promocja aplikacji i sprzedaż.
+
+**Pojęcia:** ODAX (Outcome-Driven Ad Experiences) to nazwa uproszczonego zestawu sześciu celów, wprowadzonego w 2022 roku. Miejsca wyświetlania, po angielsku placements, to np. aktualności, Stories, Reels, Messenger. Budżet kampanii Advantage+, dawniej CBO, to budżet ustawiany na poziomie kampanii, który Meta sama dzieli między zestawy.
+
+**Teoria z pierwszego bloku:** cel decyduje o szacowanym współczynniku akcji w aukcji. Kampania z celem „ruch” szuka ludzi, którzy klikają. Kampania z celem „sprzedaż” szuka ludzi, którzy kupują, a to zupełnie inne osoby.
+
+**Pułapka:** kampania z celem „ruch” dla sklepu zwykle przynosi tanie kliknięcia od ludzi, którzy nie kupują. Cel musi odpowiadać temu, co naprawdę ma się wydarzyć.
+
+**Źródła:** Meta Business Help Center, „Choose the right objective”.
+
+</Notes>
+
+---
+
+<Head kicker="Meta Ads">Advantage+: kreacja jest nowym kierowaniem</Head>
+
+<NodeFlow nodes="Andromeda:wybiera kandydatów spośród milionów reklam|Ranking:ocenia każdą reklamę dla tej osoby|Aukcja:całkowita wartość wybiera zwycięzcę|Generowanie:AI tworzy warianty tekstu, tła, wideo" />
+
+<Caption>Podobne do siebie kreacje Meta traktuje jak jedną. Różnorodne kreacje to różne grupy odbiorców.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Jak działa dziś system reklamowy Meta i dlaczego marketerzy mówią, że kreacja stała się kierowaniem.
+
+**Co widać, krok po kroku:** Andromeda: system wyszukiwania, który dla danej osoby w danej chwili wybiera z milionów reklam kilkuset kandydatów. Ranking: modele oceniają każdą reklamę dla tej osoby. Aukcja: całkowita wartość wybiera zwycięzcę. Generowanie: narzędzia AI tworzą warianty tekstów, tła, obrazów i wideo z materiałów reklamodawcy.
+
+**Pojęcia:** Advantage+ to rodzina zautomatyzowanych funkcji Meta: odbiorcy, miejsca, kreacje i całe kampanie sprzedażowe. Andromeda to system wyszukiwania reklam, opisany przez Meta w 2024 roku. Kreacja jako kierowanie, po angielsku creative as targeting: algorytm analizuje treść reklamy i na tej podstawie wybiera, komu ją pokazać.
+
+**Co z tego wynika:** zamiast dziesięciu podobnych wersji tej samej reklamy potrzeba kilku naprawdę różnych: inny problem, inny bohater, inny format. Każda trafi do innej grupy ludzi. Meta zapowiada, że do końca 2026 roku chce w pełni automatyzować tworzenie reklam z samego produktu i budżetu. To zapowiedź, a nie gotowy produkt.
+
+**Pułapki:** domyślnie włączone ulepszenia AI potrafią zmienić tekst albo tło reklamy w sposób niezgodny z marką. Trzeba je przeglądać. Wygenerowane realistyczne obrazy w reklamie mogą wymagać oznaczenia.
+
+**Źródła:** Meta Engineering, opis systemu Andromeda (2024), Marketing Brew (kwiecień 2026), Meta (zapowiedzi automatyzacji reklam, 2025).
+
+</Notes>
+
+---
+
+<Head kicker="Meta Ads">Piksel i API konwersji</Head>
+
+<TwoCol>
+<Col label="Piksel">
+
+- Kod w przeglądarce
+- Zdarzenia: wyświetlenie, koszyk, zakup
+- Blokowany przez przeglądarki i brak zgody
+- Coraz więcej luk w danych
+
+</Col>
+<Col label="Conversions API" panel>
+
+- Dane wysyłane z serwera sklepu
+- Ten sam zakup liczony raz: deduplikacja
+- Lepsza jakość dopasowania do kont Meta
+- Wciąż wymaga zgody użytkownika
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** System Meta uczy się na danych o konwersjach. Jeśli dostaje ich mniej albo gorszej jakości, gorzej wybiera ludzi. Dlatego Meta zaleca łączenie piksela z API konwersji.
+
+**Co widać:** Po lewej piksel Meta, czyli fragment kodu na stronie, który wysyła zdarzenia z przeglądarki: wyświetlenie strony, dodanie do koszyka, zakup. Blokują go przeglądarki, blokery i brak zgody, więc ma coraz więcej luk. Po prawej API konwersji: serwer sklepu wysyła te same zdarzenia bezpośrednio do Meta. Każde zdarzenie ma identyfikator, więc zakup wysłany dwiema drogami liczy się raz. Dane z serwera mogą zawierać zaszyfrowane informacje, np. e-mail, które pomagają dopasować zdarzenie do konta.
+
+**Pojęcia:** Zdarzenie, po angielsku event, to działanie użytkownika zapisane przez system. Deduplikacja to usuwanie powtórzonych zdarzeń. EMQ (Event Match Quality) to ocena Meta, jak dobrze dane pozwalają dopasować zdarzenia do kont. Haszowanie to jednokierunkowe szyfrowanie danych, np. e-maila, przed wysłaniem.
+
+**Wniosek:** wdrożenie API konwersji to dziś jedna z najskuteczniejszych zmian w kampaniach Meta, bo poprawia dane, na których uczy się algorytm.
+
+**Prawo:** dane wysłane z serwera to też dane osobowe. Potrzebna zgoda i informacja w polityce prywatności.
+
+**Źródła:** Meta Business Help Center, „About Conversions API”.
+
+</Notes>
+
+---
+
+<Section number="09" title="Inne platformy" note="Poza Google i Meta" />
+
+<Notes>
+
+**O czym mówisz:** Google i Meta to razem większość rynku, ale nie całość. Krótki przegląd innych platform i jeden szybko rosnący obszar: retail media.
+
+**Czas:** około 6 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Inne platformy">Gdzie jeszcze reklamować</Head>
+
+| Platforma | Mocna strona | Typowe zastosowanie |
+| --- | --- | --- |
+| TikTok | Zasięg wśród młodszych, wideo pionowe | Tworzenie popytu, trendy, twórcy |
+| YouTube i CTV | Wideo w jakości telewizyjnej | Marka, zasięg jak w TV |
+| LinkedIn | Kierowanie po stanowisku i firmie | B2B, rekrutacja, drogie kliknięcia |
+| Pinterest | Planowanie, inspiracje | Dom, moda, uroda, śluby |
+| Microsoft Ads | Bing, wyższy udział na komputerach | Uzupełnienie Google, B2B |
+| ChatGPT | Reklamy przy rozmowach, od 2026 | Wczesny etap, testy |
+
+<Notes>
+
+**O czym mówisz:** Przegląd pozostałych platform. Każda ma inną publiczność i inny powód, żeby z niej korzystać.
+
+**Co widać, wiersz po wierszu:** TikTok: duży zasięg wśród młodszych, wideo pionowe, trendy i twórcy. YouTube i telewizory smart: wideo w jakości telewizyjnej, często tańsze dotarcie niż w TV. LinkedIn: kierowanie po stanowisku, branży i firmie, idealne do B2B, ale kliknięcia są drogie. Pinterest: ludzie planują i szukają inspiracji, ważny w kategoriach dom, moda, uroda. Microsoft Ads: reklamy w Bing, przydatne, bo na komputerach Bing ma w Polsce wyraźnie wyższy udział. ChatGPT: od sierpnia 2026 reklamy w darmowych planach w 31 krajach Europy, w tym w Polsce, w Europie bez personalizacji.
+
+**Pojęcia:** B2B (Business to Business) to sprzedaż firmom. Twórca, po angielsku creator, to osoba tworząca treści w social media. Spark Ads na TikToku to reklamy oparte na organicznych postach twórców.
+
+**Do powiedzenia o ChatGPT:** OpenAI zapowiada, że reklamy są oznaczone, oddzielone od odpowiedzi i nie wpływają na treść odpowiedzi. To nowy, nieprzetestowany kanał. W Google reklamy w AI Overviews i trybie AI według stanu z jesieni 2026 nie są jeszcze dostępne w Polsce.
+
+**Źródła:** OpenAI, „ChatGPT ads expands across Europe” (sierpień 2026), pinmeto.com (lista krajów), Pomoc Google Ads (reklamy w AI Overviews, 2026), StatCounter (Bing w Polsce).
+
+</Notes>
+
+---
+
+<Head kicker="Retail media">Reklama tam, gdzie się kupuje</Head>
+
+<TwoCol>
+<Col label="Dlaczego rośnie">
+
+- Sklep wie, co ludzie naprawdę kupują
+- Reklama tuż przed decyzją o zakupie
+- Pomiar sprzedaży bez cookies
+- Nowe źródło zysku dla sklepów
+
+</Col>
+<Col label="Przykłady" panel>
+
+- Allegro Ads: produkty w wynikach Allegro
+- Amazon Ads, także poza Amazonem
+- Sieci handlowe: aplikacje, strony, ekrany w sklepach
+- Platformy dostaw jedzenia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Retail media to najszybciej rosnący obszar reklamy cyfrowej na świecie. Sklepy zamieniają swoje strony i aplikacje w platformy reklamowe.
+
+**Co widać:** Po lewej, dlaczego rośnie: sklep ma dane o prawdziwych zakupach, a nie tylko o kliknięciach, reklama pojawia się tuż przed decyzją, pomiar sprzedaży działa w zamkniętym systemie bez cookies firm trzecich, a dla sklepu to marża wyższa niż ze sprzedaży. Po prawej przykłady: Allegro Ads, czyli promowane oferty w wynikach Allegro, Amazon Ads, także w sieciach poza Amazonem, sieci handlowe z reklamami w aplikacjach i na ekranach w sklepach oraz platformy dostaw jedzenia.
+
+**Pojęcia:** Retail media to reklama w kanałach należących do sprzedawcy. Closed loop, czyli zamknięta pętla, oznacza, że sklep widzi i reklamę, i zakup. Produkt sponsorowany to oferta wyświetlana wyżej w wynikach sklepu za opłatą.
+
+**Skala:** według prognoz WARC na 2026 rok media społecznościowe, wyszukiwarki i retail media razem to około dwóch trzecich światowych wydatków reklamowych, a retail media rośnie szybciej niż oba pozostałe.
+
+**Dla polskiej firmy:** sklep sprzedający na Allegro często musi korzystać z Allegro Ads, żeby być widocznym w wynikach, podobnie jak w Google.
+
+**Źródła:** WARC Global Ad Spend Forecast (2026), Allegro Ads (materiały dla sprzedawców).
+
+</Notes>
+
+---
+
+<Section number="10" title="Kreacja" note="Prawie połowa efektu" />
+
+<Notes>
+
+**O czym mówisz:** Skoro kreacja odpowiada za prawie połowę efektu sprzedażowego, a algorytm używa jej do wyboru odbiorców, warto wiedzieć, co działa w reklamie w sieci.
+
+**Czas:** około 8 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Kreacja">Reklama w telefonie ma trzy sekundy</Head>
+
+1. **Hak** w pierwszych sekundach: ruch, twarz, pytanie, problem.
+2. **Marka** wcześnie i wyraźnie, nie dopiero na końcu.
+3. **Bez dźwięku**: napisy i obraz muszą wystarczyć.
+4. **Pion** 9:16 i 4:5, ważne w strefie bezpiecznej.
+5. **Jedna myśl** i jasne wezwanie do działania.
+
+<Notes>
+
+**O czym mówisz:** Pięć zasad, które powtarzają się w zaleceniach Google, Meta i TikToka oraz w badaniach skuteczności reklam wideo w telefonie.
+
+**Co widać, zasada po zasadzie:** Hak: w pierwszych 2–3 sekundach decyduje się, czy ktoś przewinie dalej. Działa ruch, twarz patrząca w kamerę, pytanie, pokazanie problemu. Marka wcześnie: badania Google nad reklamami na YouTube pokazują, że widoczna marka w pierwszych sekundach poprawia zapamiętanie, a ludzie, którzy przewiną, i tak zobaczą, czyja to reklama. Bez dźwięku: duża część wideo w social media jest oglądana bez dźwięku, więc napisy są konieczne. Format pionowy: 9:16 w Stories, Reels i TikToku, 4:5 w aktualnościach, z ważnymi elementami w strefie bezpiecznej. Jedna myśl: reklama w telefonie nie zmieści pięciu argumentów.
+
+**Pojęcia:** Hak, po angielsku hook, to element przyciągający uwagę na początku. Strefa bezpieczna to część kadru, której nie zasłania interfejs aplikacji. CTA (Call To Action) to wezwanie do działania, np. „Sprawdź”, „Kup”.
+
+**Związek z teorią:** wyróżniki marki Byrona Sharpa, czyli kolor, logo, dźwięk, postać, pozwalają rozpoznać markę w sekundę, nawet gdy ktoś szybko przewija.
+
+**Źródła:** Google, ABCD dla reklam na YouTube, Meta Creative Best Practices, TikTok Creative Center.
+
+</Notes>
+
+---
+
+<Head kicker="Kreacja">Testowanie i zmęczenie kreacji</Head>
+
+<TwoCol>
+<Col label="Jak testować">
+
+- Różne koncepcje, nie kolory przycisku
+- Jedna zmiana na raz, gdy testujesz element
+- Wystarczająco dużo danych przed wnioskiem
+- Testy A/B w panelu albo podział budżetu
+
+</Col>
+<Col label="Zmęczenie kreacji" panel>
+
+- Ta sama osoba widzi reklamę zbyt często
+- CTR spada, koszt rośnie
+- Rozwiązanie: nowe koncepcje co kilka tygodni
+- Zapas kreacji przed dużą kampanią
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** W reklamie w sieci kreację się testuje, a każda w końcu się zużywa.
+
+**Co widać:** Po lewej testowanie. Największe różnice dają różne koncepcje, np. inny problem, inny bohater, a nie kolor przycisku. Gdy testuje się konkretny element, zmienia się jedną rzecz naraz. Przed wnioskiem trzeba zebrać dość danych, inaczej wygrywa przypadek. Platformy mają wbudowane testy A/B. Po prawej zmęczenie kreacji: gdy te same osoby widzą reklamę zbyt często, CTR spada, a koszt rośnie. Rozwiązanie to regularne dostarczanie nowych koncepcji i zapas kreacji przed dużą kampanią.
+
+**Pojęcia:** Test A/B to porównanie dwóch wersji na losowo podzielonych odbiorcach. Istotność statystyczna to pewność, że różnica nie jest przypadkiem. Zmęczenie kreacji, po angielsku creative fatigue.
+
+**Związek z innymi zajęciami:** szerzej o testach A/B w prezentacji „Testy A/B”, a o generowaniu kreacji z AI na zajęciach „AI w marketingu”.
+
+**Pułapka:** w kampaniach automatycznych algorytm szybko wybiera faworyta i większość budżetu idzie na jedną reklamę. To nie jest uczciwy test. Do rzetelnego porównania służą osobne testy z podziałem odbiorców.
+
+</Notes>
+
+---
+
+<Head kicker="Kreacja">AI w kreacji: szybciej, ale z zasadami</Head>
+
+<TwoCol>
+<Col label="Co daje" panel>
+
+- Dziesiątki wariantów zamiast kilku
+- Adaptacja do formatów i języków
+- Tła, sceny, wideo z jednego zdjęcia
+- Tańsze testy koncepcji
+
+</Col>
+<Col label="O czym pamiętać" alt>
+
+- Produkt musi wyglądać jak naprawdę
+- Realistyczne treści z AI oznaczamy
+- Bez cudzych twarzy, głosów, znaków
+- Człowiek zatwierdza przed publikacją
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** AI zmienia ekonomię kreacji: wariantów może być wielokrotnie więcej, a każdy kosztuje mniej. Ale ryzyka są prawne i wizerunkowe.
+
+**Co widać:** Po lewej korzyści: dziesiątki wariantów zamiast kilku, szybka adaptacja do formatów i języków, generowanie tła, scen i wideo z jednego zdjęcia produktu, tańsze testowanie koncepcji. Po prawej zasady: produkt na reklamie musi wyglądać jak w rzeczywistości, realistyczne treści z AI oznacza się, a platformy dodają własne etykiety, nie używa się cudzych twarzy, głosów i znaków towarowych, a człowiek zatwierdza reklamę przed publikacją.
+
+**Pojęcia:** Generatywna AI to modele tworzące tekst, obraz, dźwięk i wideo. Etykieta „Informacje o AI” na Instagramie i Facebooku oraz oznaczenia na TikToku i YouTube informują, że treść powstała albo została zmieniona przez AI.
+
+**Badanie Meta:** według Meta firmy korzystające z generowania obrazów w reklamach notują około 7% więcej konwersji. To dane samej platformy, więc warto traktować je ostrożnie.
+
+**Związek z innymi zajęciami:** praktycznie o obrazie, wideo i dźwięku z AI na zajęciach „AI w marketingu”.
+
+**Źródła:** Meta (wyniki narzędzi generatywnych, 2025–2026), AI Act art. 50, zasady reklamowe Meta, Google i TikTok dotyczące treści z AI.
+
+</Notes>
+
+---
+
+<Section number="11" title="Pomiar" note="Czy ta reklama naprawdę coś dała" />
+
+<Notes>
+
+**O czym mówisz:** Najtrudniejsze pytanie w reklamie: ile sprzedaży wydarzyło się dzięki reklamie, a ile wydarzyłoby się i tak. Panele reklamowe odpowiadają na nie bardzo optymistycznie. Pokażemy, jak to sprawdzić.
+
+**Czas:** około 18 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Wskaźniki i ich wzory</Head>
+
+| Wskaźnik | Wzór | Mówi o |
+| --- | --- | --- |
+| CPM | koszt / wyświetlenia × 1000 | Cenie zasięgu |
+| CTR | kliknięcia / wyświetlenia | Atrakcyjności reklamy |
+| CPC | koszt / kliknięcia | Cenie ruchu |
+| Współczynnik konwersji | konwersje / kliknięcia | Skuteczności strony i oferty |
+| CPA | koszt / konwersje | Koszcie pozyskania |
+| ROAS | przychód / koszt | Zwrocie z wydatków na reklamę |
+
+<Notes>
+
+**O czym mówisz:** Podstawowe wskaźniki kampanii. Każdy jest prostym ilorazem, a razem tworzą łańcuch od wyświetlenia do przychodu.
+
+**Co widać, wiersz po wierszu:** CPM: koszt tysiąca wyświetleń. CTR: jaki odsetek wyświetleń kończy się kliknięciem. CPC: ile kosztuje kliknięcie. Współczynnik konwersji: jaki odsetek kliknięć kończy się zakupem albo kontaktem. CPA: ile kosztuje jedna konwersja. ROAS: ile złotych przychodu przynosi złotówka wydana na reklamę.
+
+**Pojęcia:** Współczynnik konwersji, po angielsku conversion rate, w skrócie CR albo CVR. Lejek wskaźników: CPA równa się CPC podzielonemu przez współczynnik konwersji. Jeśli kliknięcie kosztuje 2 zł, a co 50. osoba kupuje, czyli 2%, to zakup kosztuje 100 zł.
+
+**Do policzenia z salą:** kampania kosztowała 3000 zł, miała 200 000 wyświetleń, 2000 kliknięć, 40 zakupów za łącznie 12 000 zł. CPM 15 zł, CTR 1%, CPC 1,50 zł, konwersja 2%, CPA 75 zł, ROAS 400%.
+
+**Pułapka:** każdy wskaźnik z osobna potrafi wprowadzić w błąd. Niski CPC przy zerowej sprzedaży to drogie kliknięcia. Wysoki CTR przy clickbaitowej reklamie to rozczarowani ludzie na stronie.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">ROAS to nie zysk</Head>
+
+| | Sklep A | Sklep B |
+| --- | --- | --- |
+| Wydatki na reklamę | 2 000 zł | 2 000 zł |
+| Przychód z reklamy | 10 000 zł | 10 000 zł |
+| ROAS | 500% | 500% |
+| Marża na produktach | 50% | 15% |
+| Zysk z marży minus reklama | 5 000 − 2 000 = 3 000 zł | 1 500 − 2 000 = −500 zł |
+| ROAS na zero | 1 / 0,50 = 200% | 1 / 0,15 = 667% |
+
+<Notes>
+
+**O czym mówisz:** Najczęstszy błąd w ocenie kampanii sprzedażowych. ROAS mówi o przychodzie, a nie o zysku. Ten sam ROAS może oznaczać zarobek albo stratę.
+
+**Co widać, kolumna po kolumnie:** Dwa sklepy wydają po 2000 zł na reklamę i mają po 10 000 zł przychodu, czyli ROAS 500%. Sklep A ma marżę 50%, więc zarabia na produktach 5000 zł, a po odjęciu reklamy zostaje 3000 zł. Sklep B ma marżę 15%, czyli 1500 zł, a po odjęciu reklamy traci 500 zł. Ostatni wiersz: ROAS, przy którym sklep wychodzi na zero, to jeden podzielony przez marżę. Sklep A wychodzi na zero przy 200%, sklep B dopiero przy 667%.
+
+**Pojęcia:** Marża to część ceny, która zostaje po odjęciu kosztu produktu. ROAS na zero, po angielsku break-even ROAS, to ROAS, przy którym reklama się zwraca, ale nic nie zarabia. POAS (Profit On Ad Spend) to zysk podzielony przez wydatki, alternatywa dla ROAS. LTV (Lifetime Value) to wartość klienta w całym okresie współpracy.
+
+**Wniosek:** cel ROAS w kampanii powinien wynikać z marży, a nie z tego, ile „zwykle się ustawia”. Do tego klient, który wraca, jest wart więcej niż pierwsze zamówienie, więc przy wysokim LTV można zaakceptować niższy ROAS pierwszego zakupu.
+
+**Pułapka:** ROAS z panelu Google czy Meta liczy przychód przypisany kampanii przez platformę, a nie przychód, który kampania naprawdę spowodowała. O tym na kolejnych slajdach.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Atrybucja: komu przypisać zakup</Head>
+
+| Model | Zasada | Kto zyskuje |
+| --- | --- | --- |
+| Ostatnie kliknięcie | Cały zakup dla ostatniego źródła | Wyszukiwanie marki, remarketing |
+| Pierwsze kliknięcie | Cały zakup dla pierwszego kontaktu | Kanały, które przyprowadzają nowych |
+| Oparty na danych | Model liczy wkład każdego kontaktu | Domyślny w GA4 i Google Ads |
+| Raport platformy | Każda platforma przypisuje sobie zakup | Wszystkie naraz: suma ponad 100% |
+
+<Notes>
+
+**O czym mówisz:** Klient zwykle ma kilka kontaktów z marką przed zakupem: reklama na Instagramie, potem wyszukiwanie w Google, potem newsletter. Atrybucja to sposób przypisania zakupu tym kontaktom.
+
+**Co widać, wiersz po wierszu:** Ostatnie kliknięcie: cały zakup dla ostatniego źródła, co faworyzuje wyszukiwanie marki i remarketing. Pierwsze kliknięcie: cały zakup dla pierwszego kontaktu. Model oparty na danych: algorytm porównuje ścieżki ludzi, którzy kupili i nie kupili, i dzieli zakup. To domyślny model w GA4 i Google Ads. Raporty platform: Google, Meta i TikTok każdy osobno przypisuje sobie ten sam zakup, więc suma z paneli bywa wyższa niż rzeczywista sprzedaż.
+
+**Pojęcia:** Model atrybucji to reguła podziału zasługi za konwersję. Okno konwersji to czas po kliknięciu albo wyświetleniu, w którym zakup jest przypisywany reklamie, np. 7 dni po kliknięciu i 1 dzień po wyświetleniu w Meta. Konwersja po wyświetleniu, po angielsku view-through, to zakup osoby, która widziała reklamę, ale jej nie kliknęła.
+
+**Najważniejsza myśl:** atrybucja odpowiada na pytanie „kto był na ścieżce”, a nie „kto spowodował zakup”. Osoba, która wpisuje nazwę sklepu w Google, i tak by kupiła. Reklama na tę frazę dostaje w atrybucji całą zasługę, chociaż jej faktyczny wpływ był niewielki.
+
+**Związek z innymi zajęciami:** szczegóły w prezentacjach o Google Analytics i analityce internetowej.
+
+**Źródła:** Pomoc Google Analytics (modele atrybucji), Meta (ustawienia atrybucji).
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Przyrostowość: ile sprzedaży spowodowała reklama</Head>
+
+| Grupa | Widzi reklamę | Kupiło |
+| --- | --- | --- |
+| Testowa, 100 000 osób | Tak | 2,4% = 2 400 osób |
+| Kontrolna, 100 000 osób | Nie | 2,0% = 2 000 osób |
+| Różnica | | 400 osób, czyli 17% zakupów grupy testowej |
+
+<Caption>Panel przypisał reklamie wszystkie 2 400 zakupów. Reklama spowodowała 400. Reszta wydarzyłaby się i tak.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Jedyny sposób, żeby sprawdzić, ile sprzedaży reklama naprawdę spowodowała: eksperyment z grupą kontrolną, jak w badaniach leków.
+
+**Co widać, wiersz po wierszu:** Losowo dzielimy odbiorców na dwie grupy. Grupa testowa widzi reklamę, kontrolna nie. W testowej kupiło 2,4%, w kontrolnej 2,0%. Różnica, 0,4 punktu procentowego, czyli 400 osób na 100 000, to efekt reklamy. To około 17% zakupów grupy testowej. Pozostałe 83% kupiłoby i tak, bo to lojalni klienci, osoby, które już były zdecydowane, albo efekt innych działań.
+
+**Pojęcia:** Przyrostowość, po angielsku incrementality, to dodatkowy efekt, którego bez reklamy by nie było. Grupa kontrolna, po angielsku holdout, to osoby celowo wyłączone z reklamy. Lift test, po polsku test wzrostu, to eksperyment mierzący przyrost konwersji albo zapamiętania marki. Test geograficzny to wersja, w której reklama jest wyłączona w części regionów, a wyniki porównuje się z pozostałymi.
+
+**Gdzie to zrobić:** Meta i Google mają wbudowane testy wzrostu konwersji i marki dla większych budżetów. Test geograficzny można zrobić samodzielnie, wyłączając kampanię w kilku województwach.
+
+**Wniosek:** kampanie remarketingowe i na frazy z nazwą marki często mają świetny ROAS w panelu i bardzo niską przyrostowość. Kampanie zasięgowe odwrotnie. Bez testów firmy przesuwają budżet tam, gdzie reklama mniej działa.
+
+**Uwaga:** liczby na slajdzie są przykładowe, żeby pokazać zasadę.
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Marketing mix modeling: widok z lotu ptaka</Head>
+
+<TwoCol>
+<Col label="Jak działa">
+
+- Statystyka na danych tygodniowych z 2–3 lat
+- Sprzedaż a wydatki w każdym kanale
+- Uwzględnia sezon, ceny, promocje, pogodę
+- Nie potrzebuje cookies ani danych osobowych
+
+</Col>
+<Col label="Narzędzia i ograniczenia" panel>
+
+- Google Meridian i Meta Robyn: otwarte i darmowe
+- Wymaga danych i statystyka
+- Wynik to szacunek z przedziałem niepewności
+- Najlepiej kalibrować testami przyrostowości
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Trzecie narzędzie pomiaru, obok atrybucji i eksperymentów. Marketing mix modeling, czyli modelowanie miksu marketingowego, ma korzenie w latach 60. i wraca, bo nie potrzebuje śledzenia ludzi.
+
+**Co widać:** Po lewej, jak działa: model statystyczny analizuje tygodniowe dane z kilku lat i szuka zależności między wydatkami w każdym kanale a sprzedażą, uwzględniając sezon, ceny, promocje, a nawet pogodę. Nie używa danych osobowych. Po prawej narzędzia: Google udostępnił w 2025 roku otwarty model Meridian, a Meta wcześniej Robyn. Oba są darmowe, ale wymagają danych i umiejętności statystycznych. Wynik to szacunek z przedziałem niepewności, a nie dokładna liczba.
+
+**Pojęcia:** MMM (Marketing Mix Modeling). Efekt opóźniony, po angielsku adstock, to to, że reklama działa jeszcze przez kilka tygodni po emisji. Nasycenie, po angielsku saturation, to malejący efekt kolejnych złotówek w tym samym kanale. Model bayesowski to model, który łączy dane z wcześniejszą wiedzą, np. z wynikami testów.
+
+**Triangulacja:** dojrzałe firmy łączą trzy metody: atrybucję do codziennej optymalizacji, testy przyrostowości do sprawdzania, czy kanał działa, i MMM do podziału budżetu na rok.
+
+**Pułapka:** źle zbudowany MMM potrafi mocno przeszacować skuteczność kanałów. Dlatego kalibruje się go wynikami eksperymentów.
+
+**Źródła:** Google, Meridian (premiera styczeń 2025, aktualizacja wrzesień 2025), Meta, Robyn, Forrester o Meridian (2025), ppc.land (2025–2026).
+
+</Notes>
+
+---
+
+<Head kicker="Pomiar">Budżet: od testu do skalowania</Head>
+
+<NodeFlow nodes="Wartość:ile wart jest klient, marża, LTV|Test:mały budżet, kilka koncepcji, jasny cel|Pomiar:CPA, ROAS, a przy większej skali przyrost|Skalowanie:stopniowo, bo koszt rośnie z budżetem|Równowaga:marka i aktywacja, nowe i stare kanały" />
+
+<Notes>
+
+**O czym mówisz:** Jak planować budżet reklamowy krok po kroku. Zaczyna się od rachunku wartości klienta, a nie od kwoty „na reklamę”.
+
+**Co widać, krok po kroku:** Wartość: ile firma może wydać na pozyskanie klienta, czyli marża i wartość klienta w czasie. Test: mały budżet, kilka różnych koncepcji, jeden jasny cel. Pomiar: koszt pozyskania i ROAS, a przy większych kwotach także test przyrostowości. Skalowanie: stopniowo, bo każda kolejna złotówka w tym samym kanale daje mniej, a algorytm po dużej zmianie budżetu musi się ponownie nauczyć. Równowaga: podział między budowanie marki i aktywację oraz między sprawdzone i nowe kanały.
+
+**Pojęcia:** CAC (Customer Acquisition Cost) to koszt pozyskania klienta. Relacja LTV do CAC: zdrowy biznes ma zwykle wartość klienta co najmniej trzy razy wyższą niż koszt jego pozyskania. Malejące przychody krańcowe to zjawisko, w którym każda kolejna złotówka daje mniejszy efekt.
+
+**Rada do rozmowy z klientem:** zamiast pytać „ile wydać na reklamę”, zapytaj „ile maksymalnie możemy zapłacić za klienta, żeby to się opłacało”. Wtedy budżet wynika z rachunku, a nie z intuicji.
+
+**Pułapka:** podwojenie budżetu rzadko podwaja wyniki. Koszt pozyskania rośnie, bo algorytm dociera do ludzi mniej skłonnych do zakupu.
+
+</Notes>
+
+---
+
+<Section number="12" title="AI i automatyzacja" note="Co robi maszyna, a co człowiek" />
+
+<Notes>
+
+**O czym mówisz:** Krótka część o tym, jak AI zmienia pracę w reklamie i co robić, żeby nie stać się tylko osobą, która zatwierdza budżet algorytmowi.
+
+**Czas:** około 10 minut.
+
+</Notes>
+
+---
+
+<Head kicker="AI">Kto co robi w kampanii w 2026 roku</Head>
+
+| Zadanie | Dawniej | Dziś |
+| --- | --- | --- |
+| Stawki w aukcji | Człowiek | AI, w każdej aukcji osobno |
+| Wybór odbiorców | Człowiek, wąskie grupy | AI, szerokie kierowanie z sygnałami |
+| Miejsca wyświetlania | Człowiek | AI, wszystkie miejsca naraz |
+| Warianty kreacji | Grafik, kilka wersji | AI, dziesiątki wariantów |
+| Cel, wartość, dane, marka | Człowiek | Nadal człowiek |
+| Kontrola, testy, odpowiedzialność | Człowiek | Nadal człowiek |
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie automatyzacji w jednej tabeli. AI przejęła decyzje taktyczne, a człowiekowi zostały decyzje strategiczne i odpowiedzialność.
+
+**Co widać, wiersz po wierszu:** Stawki: dawniej ustawiał je człowiek, dziś AI w każdej aukcji osobno. Odbiorcy: dawniej wąskie grupy wybierane przez człowieka, dziś szerokie kierowanie, w którym model sam szuka kupujących. Miejsca: dawniej wybierane ręcznie, dziś AI wyświetla we wszystkich naraz. Kreacje: dawniej kilka wersji od grafika, dziś dziesiątki wariantów z AI. Cel, wartość konwersji, dane i marka oraz kontrola, testy i odpowiedzialność za reklamę zostają po stronie człowieka.
+
+**Pojęcia:** Automatyzacja kampanii to przekazanie decyzji algorytmom platformy. Dźwignie, po angielsku levers, to rzeczy, na które reklamodawca ma wpływ w kampaniach automatycznych: cel, dane, kreacja, budżet, wykluczenia.
+
+**Konflikt interesów do powiedzenia na głos:** algorytm platformy optymalizuje pod cel, który mu podano, ale platforma zarabia na wydanym budżecie. Rekomendacje typu „zwiększ budżet” albo „włącz szerokie dopasowanie” nie zawsze są w interesie reklamodawcy. Dlatego potrzebny jest niezależny pomiar.
+
+**Wniosek:** praca specjalisty od reklam przesuwa się od ustawiania kampanii do strategii, danych, kreacji i pomiaru.
+
+</Notes>
+
+---
+
+<Head kicker="AI">Reklama w odpowiedziach AI</Head>
+
+<TwoCol>
+<Col label="Co już działa">
+
+- ChatGPT: reklamy w Europie od sierpnia 2026, także w Polsce
+- Tylko w planach Free i Go, w Europie bez personalizacji
+- Google: reklamy w AI Overviews i trybie AI w kilkunastu krajach
+- W Polsce na razie reklamy nad i pod odpowiedzią AI
+
+</Col>
+<Col label="Otwarte pytania" panel>
+
+- Czy reklama wpływa na odpowiedź
+- Jak oznaczać i oddzielać reklamę
+- Jak mierzyć efekty bez kliknięcia
+- Czy użytkownicy zaufają takim odpowiedziom
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Nowy obszar, który rozwija się na naszych oczach. Gdy ludzie pytają czaty zamiast wyszukiwarki, reklama idzie za nimi.
+
+**Co widać:** Po lewej, co już działa. OpenAI od lutego 2026 testował reklamy w USA, a 24 sierpnia 2026 uruchomił je w 31 krajach Europy, w tym w Polsce. Reklamy są tylko w darmowym planie i tańszym planie Go, w Europie bez personalizacji, oznaczone i oddzielone od odpowiedzi. Google pokazuje reklamy w AI Overviews i trybie AI w kilkunastu krajach, m.in. w USA. W Polsce według stanu z jesieni 2026 reklamy mogą się pojawiać nad i pod odpowiedzią AI, ale nie w jej środku. Po prawej otwarte pytania: czy reklama nie wpływa na treść odpowiedzi, jak ją oznaczać, jak mierzyć efekt, gdy użytkownik nie klika, i czy ludzie zaufają odpowiedziom z reklamami.
+
+**Pojęcia:** Reklama konwersacyjna to reklama wyświetlana w rozmowie z asystentem AI. Personalizacja to dopasowanie reklamy do danych o użytkowniku. W Europie OpenAI uruchomił reklamy bez personalizacji, z nową polityką prywatności zgodną z RODO.
+
+**Wniosek:** to wczesny etap, warto obserwować i testować małymi budżetami. Ważniejsze na dziś jest, żeby marka była dobrze opisana w odpowiedziach AI organicznie, o czym mówiliśmy przy SEO.
+
+**Uwaga:** ten obszar zmienia się co kilka tygodni. Sprawdź stan przed zajęciami.
+
+**Źródła:** OpenAI, „ChatGPT ads expands across Europe” (sierpień 2026), pinmeto.com i techrepublic.com (2026), Pomoc Google Ads (reklamy w AI Overviews i trybie AI), ppc.land i Search Engine Roundtable (2025–2026).
+
+</Notes>
+
+---
+
+<Section number="13" title="Prawo i etyka" note="Czego nie wolno, nawet gdy algorytm pozwala" />
+
+<Notes>
+
+**O czym mówisz:** Reklama w sieci jest coraz mocniej regulowana, szczególnie w Unii Europejskiej. Marketer odpowiada za reklamę, nawet jeśli wariant wybrała AI.
+
+**Czas:** około 12 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Prawo">Akt o usługach cyfrowych (DSA)</Head>
+
+<Tools>
+  <Tool name="Oznaczenie" by="Kto i dlaczego" tag="przejrzystość">
+    Każda reklama oznaczona, z informacją, kto zapłacił i dlaczego ją widzisz.
+  </Tool>
+  <Tool name="Dane wrażliwe" by="Zakaz profilowania" tag="art. 26">
+    Bez kierowania według zdrowia, religii, poglądów, orientacji.
+  </Tool>
+  <Tool name="Nieletni" by="Zakaz profilowania" tag="art. 28">
+    Bez reklam opartych na profilowaniu, gdy platforma wie, że to dziecko.
+  </Tool>
+  <Tool name="Repozytoria" by="Archiwa reklam" tag="duże platformy">
+    Publiczne biblioteki reklam z danymi o kierowaniu i zasięgu.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**O czym mówisz:** Akt o usługach cyfrowych obowiązuje w całej UE od lutego 2024 roku. Zmienił zasady reklamy na platformach internetowych.
+
+**Co widać, karta po karcie:** Oznaczenie: każda reklama musi być wyraźnie oznaczona, z informacją, kto ją opłacił i dlaczego użytkownik ją widzi. Dane wrażliwe: zakaz kierowania reklam na podstawie profilowania z użyciem szczególnych kategorii danych, np. zdrowia, pochodzenia, religii, poglądów politycznych, orientacji seksualnej. Nieletni: zakaz reklam opartych na profilowaniu, gdy platforma wie z wystarczającą pewnością, że użytkownik jest niepełnoletni. Repozytoria: bardzo duże platformy muszą prowadzić publiczne archiwa reklam, które widzieliśmy w pokazie.
+
+**Pojęcia:** DSA (Digital Services Act), po polsku akt o usługach cyfrowych. VLOP (Very Large Online Platform) to bardzo duża platforma, z ponad 45 milionami użytkowników w UE, z dodatkowymi obowiązkami. Profilowanie to automatyczna ocena cech osoby na podstawie danych.
+
+**Praktyczny skutek:** w Meta i Google zniknęły w UE opcje kierowania związane z wrażliwymi tematami, a kampanie do nastolatków mają bardzo ograniczone możliwości.
+
+**Źródła:** rozporządzenie (UE) 2022/2065, art. 26, 28 i 39.
+
+</Notes>
+
+---
+
+<Head kicker="Prawo">Reklama polityczna w UE od października 2025</Head>
+
+<TwoCol>
+<Col label="Co wymaga rozporządzenie">
+
+- Oznaczenie reklamy politycznej
+- Kto płaci, ile, za jaką kampanię
+- Ograniczenia kierowania i danych
+- Archiwum reklam politycznych
+
+</Col>
+<Col label="Co zrobiły platformy" panel>
+
+- Google, Meta, TikTok, LinkedIn: koniec sprzedaży reklam politycznych w UE
+- Dotyczy też reklam o sprawach społecznych
+- Posty organiczne polityków nadal dozwolone
+- Kłopot dla organizacji pozarządowych
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Przykład, jak regulacja potrafi zmienić cały rynek. Rozporządzenie o przejrzystości reklamy politycznej obowiązuje od 10 października 2025 roku.
+
+**Co widać:** Po lewej wymagania: oznaczenie reklamy politycznej, informacja o sponsorze, kwotach i powiązanych wyborach, ograniczenia w kierowaniu i użyciu danych osobowych, archiwum reklam. Po prawej reakcja platform: Google zapowiedział w listopadzie 2024 roku, a Meta w lipcu 2025, że przestają sprzedawać w UE reklamy polityczne, wyborcze i dotyczące spraw społecznych. Podobnie TikTok i LinkedIn. Organiczne posty polityków są nadal dozwolone. Problem mają organizacje pozarządowe, bo kampanie społeczne, np. o zdrowiu czy klimacie, bywają uznawane za reklamy w sprawach społecznych.
+
+**Pojęcia:** TTPA (Transparency and Targeting of Political Advertising) to rozporządzenie (UE) 2024/900. Reklama w sprawach społecznych, po angielsku social issue ad, to reklama dotycząca tematów debaty publicznej, np. imigracji, praw obywatelskich, środowiska.
+
+**Wniosek dla marketera:** kampania marki, która dotyka tematu społecznego, np. równości czy klimatu, może zostać odrzucona jako reklama polityczna. Warto to sprawdzić przed startem.
+
+**Źródła:** rozporządzenie (UE) 2024/900, TechCrunch i Axios (Meta, lipiec 2025), The Register (Google), ppc.land (październik 2025).
+
+</Notes>
+
+---
+
+<Head kicker="Prawo">Oznaczanie reklamy, RODO, AI Act</Head>
+
+| Obszar | Co wymaga | Kto pilnuje w Polsce |
+| --- | --- | --- |
+| Oznaczanie reklamy | Reklama i współpraca z twórcą wyraźnie oznaczone | UOKiK |
+| Fałszywe opinie | Zakaz zamawiania i publikowania nieprawdziwych opinii | UOKiK |
+| RODO i cookies | Zgoda na cookies reklamowe i przetwarzanie danych | UODO |
+| AI Act, art. 50 | Oznaczanie realistycznych treści z AI, od sierpnia 2026 | Organ nadzoru nad AI |
+| Branże szczególne | Leki, alkohol, hazard, finanse: osobne przepisy | Różne urzędy |
+
+<Notes>
+
+**O czym mówisz:** Pozostałe przepisy, które dotyczą każdej kampanii w Polsce.
+
+**Co widać, wiersz po wierszu:** Oznaczanie reklamy: reklama i współpraca z twórcą muszą być wyraźnie oznaczone, a UOKiK ma rekomendacje dla influencerów. Fałszywe opinie: od 2023 roku, po wdrożeniu dyrektywy Omnibus, wprost zakazane jest zamawianie i publikowanie fałszywych opinii. RODO i cookies: zgoda na cookies reklamowe i przetwarzanie danych do reklamy, a nadzoruje to UODO. AI Act, artykuł 50: od 2 sierpnia 2026 roku oznaczanie treści typu deepfake i realistycznych treści generowanych przez AI. Branże szczególne: reklama leków, alkoholu, hazardu i usług finansowych ma osobne ograniczenia, np. zakaz reklamy alkoholu poza piwem z wieloma warunkami.
+
+**Pojęcia:** UOKiK to Urząd Ochrony Konkurencji i Konsumentów. UODO to Urząd Ochrony Danych Osobowych. Kryptoreklama to reklama ukryta, nieoznaczona jako reklama. Dyrektywa Omnibus to unijna dyrektywa z 2019 roku wzmacniająca ochronę konsumentów, wdrożona w Polsce w 2023 roku.
+
+**Pułapka do powiedzenia:** „platforma przepuściła reklamę” nie oznacza, że jest legalna. Moderacja platform jest automatyczna i omylna, a odpowiedzialność prawna spoczywa na reklamodawcy.
+
+**Źródła:** UOKiK, rekomendacje dotyczące oznaczania treści reklamowych przez influencerów, ustawa o przeciwdziałaniu nieuczciwym praktykom rynkowym (zmiany z 2023), RODO, AI Act (rozporządzenie 2024/1689, art. 50).
+
+</Notes>
+
+---
+
+<Head kicker="Etyka">Granice, których nie wyznacza algorytm</Head>
+
+<TwoCol>
+<Col label="Wątpliwe praktyki" alt>
+
+- Ciemne wzorce: ukryte koszty, presja czasu
+- Kierowanie na ludzi w kryzysie lub uzależnionych
+- Dyskryminacja przez algorytm, np. w ofertach pracy
+- Reklama obok dezinformacji, która ją finansuje
+
+</Col>
+<Col label="Dobre praktyki" panel>
+
+- Uczciwa obietnica i jasna cena
+- Przegląd, komu algorytm pokazuje reklamę
+- Listy wykluczeń i dobór wydawców
+- Wewnętrzne zasady użycia AI i danych
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Nie wszystko, co legalne i skuteczne, jest w porządku. Algorytm optymalizuje pod cel, a nie pod etykę.
+
+**Co widać:** Po lewej wątpliwe praktyki: ciemne wzorce, czyli projektowanie, które popycha do decyzji wbrew interesowi klienta, np. ukryte koszty czy fałszywe odliczanie czasu. Kierowanie do ludzi w trudnej sytuacji, np. pożyczek do osób zadłużonych albo zakładów do osób z problemem hazardowym. Dyskryminacja przez algorytm: badania pokazały, że systemy reklamowe potrafiły pokazywać oferty pracy w zawodach technicznych głównie mężczyznom, nawet bez takiego ustawienia. Finansowanie dezinformacji przez reklamy na stronach, które ją publikują. Po prawej dobre praktyki: uczciwa obietnica i jasna cena, sprawdzanie, komu algorytm pokazuje reklamę, wykluczenia i dobór wydawców, wewnętrzne zasady użycia AI i danych.
+
+**Pojęcia:** Ciemne wzorce, po angielsku dark patterns, są w UE zakazane przez DSA na platformach. Dyskryminacja algorytmiczna to nierówne traktowanie grup ludzi przez system automatyczny, nawet bez intencji twórcy.
+
+**Przykład z badań:** zespół z Northeastern University i USC w 2019 roku pokazał, że reklamy ofert pracy z identycznym kierowaniem trafiały na Facebooku do bardzo różnych grup zależnie od zawodu, np. reklamy pracy taksówkarza głównie do mężczyzn.
+
+**Źródła:** Ali i in., „Discrimination through optimization” (2019), DSA art. 25 (ciemne wzorce), Global Disinformation Index (finansowanie dezinformacji).
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">Siedem zasad z całego wykładu</Head>
+
+1. Reklama w sieci to **aukcja**: wygrywa lepsza reklama, nie tylko wyższa stawka.
+2. Licytuj według **wartości klienta**, nie według intuicji.
+3. Platforma uczy się z **Twoich danych**: zadbaj o pomiar.
+4. **Kreacja** to prawie połowa efektu i nowe kierowanie.
+5. Buduj **markę i sprzedaż** jednocześnie.
+6. Mierz **przyrost**, a nie tylko to, co pokazuje panel.
+7. Za reklamę odpowiada **człowiek**, nie algorytm.
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie trzech godzin w siedmiu zasadach. Każda wynika z teorii z pierwszego bloku.
+
+**Co widać, zasada po zasadzie:** Pierwsza: teoria aukcji i ranking reklamy, jakość obniża cenę. Druga: Vickrey i strategie stawek, stawka wynika z wartości konwersji i marży. Trzecia: dane i sygnał konwersji, bez nich kampanie z AI nie działają dobrze. Czwarta: badanie Nielsena i Andromeda w Meta. Piąta: Binet i Field oraz Byron Sharp. Szósta: atrybucja a przyrostowość, panel przypisuje sobie zakupy, które i tak by się wydarzyły. Siódma: prawo i etyka, odpowiedzialność za reklamę zostaje po stronie firmy.
+
+**Jak to powiedzieć:** narzędzia zmieniają się co kilka miesięcy. Te zasady zmieniają się bardzo powoli, bo wynikają z ekonomii, psychologii i prawa.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Algorytm kupuje uwagę. Marketer decyduje, co z nią zrobić"
+  lead="Platformy coraz lepiej wybierają, komu i za ile pokazać reklamę. Co pokazać, po co i czy to się opłaca, nadal zależy od człowieka."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zdanie na zamknięcie. W reklamie w sieci coraz więcej robi algorytm, ale tylko w granicach celu, danych i kreacji, które dał mu człowiek. Marketer, który rozumie aukcje, dane i pomiar, wie, czego od algorytmu wymagać i kiedy mu nie wierzyć.
+
+**Pytania do sali na koniec:** którą reklamę z ostatniego tygodnia zapamiętaliście i dlaczego? Jak sprawdzilibyście, czy naprawdę wpłynęła na Waszą decyzję?
+
+**Związek z innymi zajęciami:** druga połowa strony wyników to SEO, o którym jest osobny wykład rozszerzony.
+
+</Notes>

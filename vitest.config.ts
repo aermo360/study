@@ -10,7 +10,7 @@ export default defineConfig({
     },
   },
   test: {
-    exclude: ["node_modules", ".next", "scripts/.venv"],
+    exclude: ["node_modules", ".next", "scripts/.venv", ".claude/**"],
     // Testy integracyjne dzielą jedną bazę — bez równoległości plików.
     fileParallelism: false,
   },
