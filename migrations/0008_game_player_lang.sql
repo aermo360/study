@@ -1,0 +1,2 @@
+ALTER TABLE "game_players" ADD COLUMN "lang" text DEFAULT 'pl' NOT NULL;--> statement-breakpoint
+ALTER TABLE "game_players" ADD CONSTRAINT "game_players_lang" CHECK ("game_players"."lang" IN ('pl', 'uk', 'ru'));

@@ -180,9 +180,12 @@ export const gamePlayers = pgTable(
     kicked: boolean("kicked").notNull().default(false),
     // Wyciszony przez prowadzącego: nie pisze na czacie (gra dalej normalnie).
     muted: boolean("muted").notNull().default(false),
+    // Język gracza (pl, uk, ru): interfejs i treść zadań w grach, które mają tłumaczenia.
+    lang: text("lang").notNull().default("pl"),
     createdAt: createdAt(),
   },
   (t) => [
+    check("game_players_lang", sql`${t.lang} IN ('pl', 'uk', 'ru')`),
     uniqueIndex("game_players_nick_idx").on(t.sessionId, sql`lower(${t.nickname})`),
     index("game_players_team_idx").on(t.teamId),
   ],

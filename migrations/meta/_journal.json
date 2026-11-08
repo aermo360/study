@@ -57,6 +57,13 @@
       "when": 1794129453921,
       "tag": "0007_game_packs_chat",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794166010675,
+      "tag": "0008_game_player_lang",
+      "breakpoints": true
     }
   ]
 }
