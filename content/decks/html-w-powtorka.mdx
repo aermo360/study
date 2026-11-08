@@ -1,0 +1,1149 @@
+---
+title: "HTML i CSS · Wykład · Powtórka po grze"
+footer: "Podstawy HTML i CSS · powtórka"
+folder: Podstawy HTML i CSS
+order: 9.5
+description: "Wykład (90 min) z pokazami w piaskownicy: powtórka tematów, które w grze „Bitwa o <body>” z 7 listopada poszły najsłabiej. Flexbox (rodzic i dzieci, osie, justify a align, gap, flex: 1, zawijanie), pudełka (blok a liniowy, margin a padding, outline, procenty i rem), kaskada i selektory (spacja a przecinek, id, specyficzność, remis), tekst i kolory (stos krojów, typowe błędy, rgb), HTML z sensem (element, hr i br, strong i b, section i aside, alt, kontrast, klawiatura), ścieżki ../ i title."
+---
+
+<TitleSlide
+  title="Powtórka po grze"
+  badge="Wykład"
+  subtitle="Siedem tematów, które w „Bitwie o <body>” poszły najsłabiej"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Wykład-powtórka. W grze „Bitwa o `<body>`” z 7 listopada każdy odpowiadał na pytania ze wszystkich dotychczasowych zajęć. Wyniki pokazały, które tematy siedzą w głowach, a które się rozjechały. Dziś wracamy tylko do tych drugich.
+
+**Jak prowadzić:** przy każdym temacie najpierw mówisz, jaki błąd był najczęstszy w grze, potem pokazujesz na żywo w piaskownicy, jak jest naprawdę. Studenci mogą otwierać każdy przykład u siebie przyciskiem „Otwórz w piaskownicy” i zmieniać kod razem z Tobą.
+
+**Pojęcia:** Piaskownica to strona w aplikacji, w której można edytować HTML i CSS i od razu widzieć wynik. Link przy każdym przykładzie otwiera go z gotowym kodem.
+
+**Czas:** start 5 · flexbox 25 · pudełka 13 · kaskada i selektory 14 · tekst i kolory 9 · HTML z sensem i dostępność 17 · ścieżki i title 4 · zamknięcie 3. Razem 90 minut.
+
+**Ważne:** wyniki gry na slajdach są zbiorcze. Nikogo nie wymieniamy z nicku i nie pokazujemy wyników drużyn.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Co dziś poprawiamy</Head>
+
+<Agenda>
+  <AgendaItem title="Flexbox" note="Rodzic i dzieci, osie, justify a align, gap, równe karty" />
+  <AgendaItem title="Pudełka" note="Blok a liniowy, margin a padding, outline, procenty" />
+  <AgendaItem title="Kaskada i selektory" note="Spacja a przecinek, id, specyficzność, remis" />
+  <AgendaItem title="Tekst i kolory" note="Krój z zapasem, typowe błędy, rgb" />
+  <AgendaItem title="HTML z sensem" note="Znaczniki, alt, kontrast, klawiatura" />
+  <AgendaItem title="Ścieżki i title" note="Dwie kropki i reklama w Google" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć bloków, ułożonych od tego, co poszło najgorzej. Flexbox dostaje najwięcej czasu, bo to temat, w którym błędów było najwięcej, a bez niego nie da się zrobić układu strony w projekcie.
+
+**Co widać:** sześć tematów z krótkim opisem, co w nich powtórzymy.
+
+**Uwaga do sali:** to nie jest kara za słabe wyniki. Gra była po to, żeby zobaczyć, co trzeba wyjaśnić jeszcze raz. Po tym wykładzie projekt zaliczeniowy pójdzie łatwiej.
+
+</Notes>
+
+---
+
+<Head kicker="Wyniki gry">Co pokazała gra z 7 listopada</Head>
+
+| Temat | Odsetek nieudanych odpowiedzi | Przykład błędu |
+| --- | --- | --- |
+| Flexbox: osie i kontener | 38–44% | „align-items działa wzdłuż rzędu” |
+| Blok a liniowy, margin a padding | 41% | „padding odsunie dwie karty od siebie” |
+| Kaskada i specyficzność | 33% | `h1 h2` to „wszystkie h1 i h2” |
+| Tekst w CSS | 27% | `line-height: 1,6` z przecinkiem |
+| Znaczniki i dostępność | 19–43% | `alt="fala"` dla ozdobnika |
+| Ścieżki i title | 20% | `index.html` zamiast `../index.html` |
+
+<Caption>26 graczy, 2057 odpowiedzi. W „Fakt czy fejk” o osiach flexa nie przeszło 15 z 16 osób.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Najpierw liczby, żeby było jasne, skąd wybór tematów. W grze wzięło udział 26 osób, które razem udzieliły ponad dwóch tysięcy odpowiedzi.
+
+**Co widać, wiersz po wierszu:** Flexbox ma najwyższy odsetek błędów, 38–44% w zależności od pojęcia. Rekord to „Fakt czy fejk” o osiach flexa: przeszła go jedna osoba na szesnaście. Pudełka: mylenie elementów blokowych i liniowych oraz marginesu z paddingiem. Kaskada: co trzecia odpowiedź o specyficzności i selektorach była błędna. Tekst w CSS: „Fakt czy fejk” o typografii nie przeszło trzy czwarte osób. Znaczniki i dostępność: od 19% w prostych pytaniach do 83% w „Fakt czy fejk” o klawiaturze i prawie. Ścieżki i title: co piąta odpowiedź błędna.
+
+**Pojęcia:** Odsetek nieudanych odpowiedzi to zadania zakończone porażką, z pokazanym rozwiązaniem albo pominięte. „Fakt czy fejk” to zadanie, w którym na czas ocenia się serię stwierdzeń.
+
+**Jak to powiedzieć:** w świecie 1 i 2 gry, czyli HTML, było dobrze, około 15% porażek. Od świata 3, czyli CSS, robi się trudniej, a światy 5 i 6, flexbox i dostępność, miały najwięcej błędów. To dokładnie te tematy, które były najpóźniej i najkrócej.
+
+**Uwaga:** do dalszych światów doszło mniej osób, więc tam liczby opierają się na mniejszej próbie.
+
+</Notes>
+
+---
+
+<Section number="01" title="Flexbox" note="Najwięcej błędów w grze, najważniejszy do projektu" />
+
+<Notes>
+
+**O czym mówisz:** Pierwszy i najdłuższy blok. Flexbox to narzędzie do układania elementów w rzędzie albo w kolumnie: menu, karty, nagłówek z logo. W grze był najsłabszy, więc rozbieramy go od podstaw, ale tym razem od błędów.
+
+**Czas:** około 25 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox · błędy z gry">Cztery fejki, w które uwierzyliście</Head>
+
+<TwoCol>
+<Col label="Fejk" alt>
+
+- `align-items` rozkłada elementy wzdłuż rzędu
+- `gap` dodaje odstęp też przy brzegach
+- Wnuki kontenera też stają w rzędzie
+- `display: flex` trzeba dać każdemu dziecku
+
+</Col>
+<Col label="Jak jest naprawdę" panel>
+
+- Wzdłuż osi działa `justify-content`
+- `gap` jest tylko między elementami
+- Flex ustawia tylko bezpośrednie dzieci
+- Wystarczy jeden `display: flex` na rodzicu
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** W zadaniu „Fakt czy fejk” o osiach flexa było osiem stwierdzeń. Najczęściej mylone były te cztery fejki. Każdemu poświęcimy pokaz.
+
+**Co widać:** Po lewej cztery nieprawdziwe stwierdzenia, które wiele osób uznało za prawdę. Po prawej, jak jest naprawdę. Wzdłuż osi głównej, czyli w rzędzie poziomo, elementy rozkłada justify-content, a nie align-items. Odstęp gap jest tylko między elementami, przy brzegach nic nie dodaje. Flex działa tylko o jeden poziom w dół, na bezpośrednie dzieci. Display: flex wpisuje się raz, rodzicowi.
+
+**Pojęcia:** Kontener flex to rodzic z display: flex. Elementy flex to jego bezpośrednie dzieci. Oś główna to kierunek, w którym dzieci się ustawiają, domyślnie poziomo. Oś poprzeczna jest do niej prostopadła.
+
+**W grze:** to zadanie przeszła jedna osoba na szesnaście, a średni wynik to niecałe 5 dobrych odpowiedzi na 8.
+
+**Jak prowadzić:** przeczytaj na głos lewą kolumnę i zapytaj, kto w to wierzył. Potem przejdź do pokazów, każdy fejk ma swój slajd.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox · rodzic i dzieci">Flex działa tylko o jeden poziom w dół</Head>
+
+<CodeDemo id="wnuki" title="Menu z listy" small>
+
+```html
+<ul class="menu">
+  <li><a href="#">Start</a></li>
+  <li><a href="#">Oferta</a></li>
+  <li><a href="#">Kontakt</a></li>
+</ul>
+```
+
+```css
+.menu {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+}
+.menu li { outline: 2px solid teal; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Pytanie z gry: lista `ul` z klasą menu ma display: flex, w każdym `li` jest link. Co stanie w rzędzie? Prawie połowa odpowiedziała, że linki. Stają elementy `li`.
+
+**Co widać:** Lista z trzema punktami, w każdym link. Kontener `ul` dostaje display: flex, odstęp gap i usunięte kropki listy. Elementy `li` mają turkusowy obrys, żeby było widać, kto stoi w rzędzie.
+
+**Pojęcia:** Bezpośrednie dziecko to element leżący dokładnie poziom niżej. Dla `ul` to `li`. Link `a` jest dzieckiem `li`, więc dla `ul` jest wnukiem. list-style: none usuwa kropki listy.
+
+**Pokaz w piaskownicy:** obrysy pokazują, że w rzędzie stoją trzy `li`. Linki jadą razem z nimi, bo siedzą w środku. Potem zmień selektor obrysu na `.menu a`. Linki też mają obrys, ale to `li` są ustawione przez flex.
+
+**Skutek praktyczny:** jeśli chcesz ułożyć coś w środku dziecka, np. ikonę obok tekstu w karcie, robisz flex z tego dziecka. Układy buduje się piętrowo: flex w flexie.
+
+**W grze:** 43% błędów w pytaniu o wnuki i 39% w pytaniu, komu dopisać display: flex w menu.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox · osie">Oś główna i oś poprzeczna</Head>
+
+<FlexLab only="direction,justify,align" />
+
+<Notes>
+
+**O czym mówisz:** Najważniejszy slajd bloku. Wszystko we flexboksie zależy od jednej rzeczy: w którą stronę biegnie oś główna.
+
+**Co widać:** Pudełka w kontenerze i trzy przełączniki: flex-direction, justify-content i align-items. Obok aktualny kod.
+
+**Pojęcia:** flex-direction ustala oś główną: row to poziomo, column to pionowo. justify-content rozkłada elementy wzdłuż osi głównej. align-items ustawia je w poprzek osi głównej.
+
+**Co pokazać, krok po kroku:** Najpierw row i justify-content: center. Elementy zbijają się na środku w poziomie. Teraz przełącz na column, nie ruszając justify-content. Elementy są na środku w pionie. To jest fakt z gry, który wiele osób uznało za fejk: po column justify-content działa w pionie. Potem align-items: center w row, czyli wyśrodkowanie w pionie, i to samo w column, czyli w poziomie.
+
+**Jak zapamiętać:** justify zawsze wzdłuż osi, align zawsze w poprzek. Nie „justify poziomo, align pionowo”, bo to prawda tylko w rzędzie.
+
+**Pułapka:** studenci uczą się na pamięć „justify w poziomie”. Działa do pierwszego column. Mów o osiach, nie o kierunkach.
+
+**Technicznie:** przełączniki działają też u studentów, którzy mają slajdy otwarte u siebie.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox · osie">Ściąga: co robi która właściwość</Head>
+
+| | W rzędzie: row | W kolumnie: column |
+| --- | --- | --- |
+| Oś główna biegnie | poziomo | pionowo |
+| `justify-content` działa | poziomo | pionowo |
+| `align-items` działa | pionowo | poziomo |
+| Wyśrodkowanie w pionie | `align-items: center` | `justify-content: center` |
+| Wyśrodkowanie w poziomie | `justify-content: center` | `align-items: center` |
+
+<Notes>
+
+**O czym mówisz:** To samo, co przed chwilą klikaliśmy, w jednej tabeli. Warto ją sfotografować.
+
+**Co widać, wiersz po wierszu:** W rzędzie oś główna biegnie poziomo, więc justify-content działa poziomo, a align-items pionowo. W kolumnie odwrotnie. Dwa ostatnie wiersze to najczęstsze zadanie z życia: jak wyśrodkować coś w pionie albo w poziomie. Odpowiedź zależy od kierunku.
+
+**Pojęcia:** Wyśrodkowanie w obu kierunkach naraz to justify-content: center i align-items: center na tym samym kontenerze, niezależnie od kierunku.
+
+**W grze:** pytanie o logo wyższe niż linki w nagłówku. Linki przyklejone do góry, trzeba je wyrównać w pionie. Prawie połowa wybrała justify-content: center albo vertical-align. Poprawnie: align-items: center, bo nagłówek to rząd. Pokażemy to za chwilę.
+
+**Dodatkowo:** vertical-align działa w tekście i w komórkach tabeli, a nie w kontenerze flex. To częsta pomyłka, bo nazwa brzmi właściwie.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox · wyrównanie">Logo wyższe niż linki</Head>
+
+<CodeDemo id="naglowek-align" title="Nagłówek" small>
+
+```html
+<header class="pasek">
+  <a class="logo" href="#">BREW</a>
+  <nav>
+    <a href="#">Menu</a>
+    <a href="#">Kontakt</a>
+  </nav>
+</header>
+```
+
+```css
+.pasek {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 40px; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Zadanie z gry na żywo. W nagłówku jest duże logo i małe linki. Bez wyrównania linki są przyklejone do góry.
+
+**Co widać:** Nagłówek z logo i nawigacją. Kontener ma display: flex, space-between, czyli logo po lewej, menu po prawej, i align-items: center, czyli wyśrodkowanie w pionie.
+
+**Pokaz w piaskownicy:** usuń align-items: center. Linki podjeżdżają do góry, bo domyślne align-items to stretch, czyli rozciągnięcie, a tekst w środku zostaje u góry. Dopisz z powrotem: linki są na środku wysokości logo. Potem zamień align-items na justify-content: center i pokaż, że wszystko zbija się na środku paska w poziomie. To była najczęstsza błędna odpowiedź.
+
+**Pojęcia:** space-between ustawia pierwszy element przy lewej krawędzi, ostatni przy prawej, a resztę równo pomiędzy. stretch to domyślna wartość align-items.
+
+**Związek z projektem:** to dokładnie wzorzec nagłówka z ćwiczeń 6. Jeśli w Waszym projekcie menu wygląda krzywo przy logo, brakuje tej jednej linijki.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox · odstępy">gap jest między elementami, padding przy brzegach</Head>
+
+<CodeDemo id="gap-padding" title="Odstępy">
+
+```html
+<div class="rzad">
+  <div>A</div><div>B</div><div>C</div>
+</div>
+```
+
+```css
+.rzad {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  outline: 2px solid crimson;
+}
+.rzad div { outline: 2px solid teal; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Fejk z gry: „gap dodaje odstęp także przed pierwszym i po ostatnim elemencie”. Nie dodaje. Od brzegów odsuwa padding kontenera.
+
+**Co widać:** Rząd trzech pudełek z czerwonym obrysem kontenera i turkusowymi obrysami dzieci. Kontener ma gap 16 pikseli i padding 16 pikseli.
+
+**Pokaz w piaskownicy:** usuń padding. Pierwsze i ostatnie pudełko dotykają czerwonej ramki kontenera, a odstępy między pudełkami zostają. Teraz usuń gap, a przywróć padding: pudełka sklejają się ze sobą, ale są odsunięte od brzegów. Każda właściwość robi jedną rzecz.
+
+**Pojęcia:** gap to odstęp między elementami flex albo grid. padding to odstęp wewnętrzny, między brzegiem pudełka a jego zawartością.
+
+**Dlaczego gap zamiast margin:** marginesy trzeba dawać każdemu elementowi i potem zdejmować z ostatniego. gap robi to sam.
+
+**Pułapka:** gap: center to błąd, który pojawił się w grze. gap przyjmuje długość, np. 16px, a nie słowo opisujące wyrównanie.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox · szerokości">Równe karty: flex: 1</Head>
+
+<CodeDemo id="flex-1" title="Trzy karty" small>
+
+```html
+<div class="karty">
+  <div>Kawa</div>
+  <div>Sernik z rosą i polewą czekoladową</div>
+  <div>Rogal</div>
+</div>
+```
+
+```css
+.karty { display: flex; gap: 16px; }
+.karty div {
+  flex: 1;
+  padding: 16px;
+  border: 2px solid teal;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Fakt z gry, który wiele osób uznało za fejk: flex: 1 na każdej karcie dzieli miejsce w rzędzie po równo, niezależnie od długości tekstu.
+
+**Co widać:** Trzy karty, środkowa ma dużo dłuższy tekst. Każda karta ma flex: 1. Wszystkie mają tę samą szerokość, a długi tekst zawija się w środkowej.
+
+**Pokaz w piaskownicy:** usuń flex: 1. Środkowa karta rozpycha się, a krótkie robią się wąskie. Każda ma szerokość swojej treści. Dopisz z powrotem: równe kolumny. Potem daj środkowej karcie flex: 2 przez osobną klasę i pokaż, że jest dwa razy szersza.
+
+**Pojęcia:** flex: 1 to skrót, który pozwala elementowi rosnąć i kurczyć się, a punkt wyjścia szerokości ustawia na zero. Dzięki temu wolne miejsce dzieli się według liczb: 1, 1, 1 to trzy równe części.
+
+**Związek z projektem:** rząd kart z ofertą, cennik, zespół. Najczęstszy problem w projektach to karty o różnej szerokości. Rozwiązanie to ta jedna linijka.
+
+**W grze:** zadanie z kodem na równe karty przeszło 10 z 13 osób, ale często po kilku próbach.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox · zawijanie">Gdy elementów jest za dużo: flex-wrap</Head>
+
+<CodeDemo id="wrap" title="Zawijanie" small>
+
+```html
+<div class="tagi">
+  <span>HTML</span><span>CSS</span>
+  <span>flexbox</span><span>semantyka</span>
+  <span>dostępność</span><span>kaskada</span>
+</div>
+```
+
+```css
+.tagi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 260px;
+}
+.tagi span { padding: 4px 8px; border: 1px solid; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Fakt z gry: bez flex-wrap wszystkie dzieci flexa próbują zmieścić się w jednym rzędzie, nawet jeśli trzeba je ścisnąć. Zawijanie trzeba włączyć.
+
+**Co widać:** Kontener szeroki na 260 pikseli z sześcioma etykietami. Dzięki flex-wrap: wrap etykiety, które się nie mieszczą, przechodzą do następnego wiersza, a gap działa także między wierszami.
+
+**Pokaz w piaskownicy:** usuń flex-wrap: wrap. Etykiety ściskają się w jednym rzędzie i wychodzą poza kontener. Dopisz z powrotem.
+
+**Pojęcia:** flex-wrap: wrap pozwala elementom flex przechodzić do nowej linii. Domyślna wartość to nowrap, czyli bez zawijania.
+
+**Związek z telefonem:** na ćwiczeniach 6 karty na telefonie przechodziły jedna pod drugą przez media query i flex-direction: column. Zawijanie to drugi sposób, bez media query: karty same spadają do następnego rzędu, gdy brakuje miejsca.
+
+</Notes>
+
+---
+
+<Head kicker="Flexbox · podsumowanie">Pięć zdań o flexboksie</Head>
+
+1. `display: flex` dostaje **rodzic**, ustawiają się jego **bezpośrednie dzieci**.
+2. `flex-direction` wybiera oś główną: rząd albo kolumnę.
+3. `justify-content` działa **wzdłuż** osi, `align-items` **w poprzek**.
+4. `gap` to odstęp **między** elementami, od brzegów odsuwa `padding`.
+5. `flex: 1` daje równe szerokości, `flex-wrap: wrap` pozwala zawijać.
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie bloku w pięciu zdaniach. Jeśli ktoś zapamięta tylko ten slajd, poradzi sobie z układem strony w projekcie.
+
+**Co widać, zdanie po zdaniu:** Rodzic dostaje display: flex, a ustawiają się jego bezpośrednie dzieci. flex-direction wybiera oś główną. justify-content działa wzdłuż osi, align-items w poprzek. gap to odstęp między elementami, a od brzegów odsuwa padding kontenera. flex: 1 daje równe szerokości, a flex-wrap: wrap pozwala zawijać do nowego wiersza.
+
+**Jak sprawdzić salę:** poproś, żeby ktoś bez patrzenia na slajd powiedział, jak wyśrodkować element w pionie w rzędzie. Odpowiedź: align-items: center na rodzicu.
+
+**Dla chętnych:** gra Flexbox Froggy z ćwiczeń 6 ma 24 poziomy. Poziomy 10–13 ćwiczą dokładnie zamianę osi po column.
+
+**Czas:** około 30. minuty wykładu.
+
+</Notes>
+
+---
+
+<Section number="02" title="Pudełka" note="Blok a liniowy, margines a padding" />
+
+<Notes>
+
+**O czym mówisz:** Drugi blok. Każdy element na stronie to pudełko. Błędy w grze dotyczyły dwóch rzeczy: które pudełka stoją pod sobą, a które płyną w tekście, i którą właściwością odsunąć pudełka od siebie.
+
+**Czas:** około 13 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Pudełka">Elementy blokowe i liniowe</Head>
+
+<CodeDemo id="blok-linia" title="Blok i linia" small>
+
+```html
+<p>Akapit to <span>blok</span>, a span
+  i <a href="#">link</a> płyną w tekście.</p>
+<div>Div też jest blokiem.</div>
+<a class="guzik" href="#">Link jako przycisk</a>
+```
+
+```css
+p, div { outline: 2px solid teal; }
+span, a { outline: 2px solid crimson; }
+span { width: 300px; }
+.guzik {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-top: 12px;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Fejk z gry: „span w środku akapitu przenosi tekst do nowej linii”. Nie przenosi. span jest elementem liniowym: płynie w tekście jak słowo.
+
+**Co widać:** Akapit i div z turkusowym obrysem: zajmują całą szerokość i zaczynają się od nowej linii. span i linki z czerwonym obrysem: siedzą w tekście i mają szerokość swojej treści. span ma ustawione width: 300px, ale nic się nie zmienia. Ostatni link ma display: inline-block, więc przyjmuje padding i odstęp od góry jak blok, a nadal jest w linii.
+
+**Pojęcia:** Element blokowy, np. `p`, `div`, `h1`, `section`, zaczyna się od nowej linii i zajmuje całą dostępną szerokość. Element liniowy, np. `span`, `a`, `strong`, płynie w tekście i ignoruje width i height. inline-block łączy oba: element stoi w linii, ale przyjmuje wymiary.
+
+**W grze:** pytanie, który element płynie w tekście i nie zaczyna nowej linii, miało 40% błędów, a „Fakt czy fejk” o pudełkach 62% nieudanych.
+
+**Pokaz w piaskownicy:** zmień span na display: block. Teraz zaczyna się od nowej linii i width: 300px zaczyna działać.
+
+</Notes>
+
+---
+
+<Head kicker="Pudełka">Model pudełkowy: cztery warstwy</Head>
+
+<BoxModel margin="24" border="4" padding="20" label="Treść" />
+
+<Notes>
+
+**O czym mówisz:** Przypomnienie z ćwiczeń 5. Każde pudełko ma cztery warstwy. Błędy w grze wynikały z mylenia warstw wewnętrznych i zewnętrznych.
+
+**Co widać:** Rysunek pudełka z podpisanymi warstwami: w środku treść, wokół niej padding, potem ramka, a na zewnątrz margines.
+
+**Pojęcia:** padding to odstęp wewnętrzny, między treścią a ramką. Ma kolor tła pudełka. border to ramka. margin to odstęp zewnętrzny, od sąsiednich pudełek. Jest zawsze przezroczysty. outline to obrys rysowany na wierzchu, który nie zmienia rozmiaru ani położenia pudełka.
+
+**Jak zapamiętać:** padding to wyściółka w środku kurtki, margin to odległość od innych ludzi w kolejce.
+
+**Narzędzia:** w Chrome „Zbadaj”, zakładka Computed, pokazuje dokładnie taki rysunek z liczbami dla każdego elementu. To też był fakt z gry.
+
+</Notes>
+
+---
+
+<Head kicker="Pudełka">Dwie karty się dotykają: czym je odsunąć?</Head>
+
+<CodeDemo id="margin-padding" title="Odstęp między kartami">
+
+```html
+<div class="karta">Karta 1</div>
+<div class="karta">Karta 2</div>
+```
+
+```css
+.karta {
+  border: 2px solid teal;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Pytanie z gry: dwie karty stoją jedna pod drugą i się dotykają. Którą właściwością je odsunąć? Połowa odpowiedziała padding. Poprawnie: margin.
+
+**Co widać:** Dwie karty z ramką, paddingiem i marginesem dolnym. Między ramkami jest odstęp.
+
+**Pokaz w piaskownicy:** usuń margin-bottom. Ramki się dotykają. Teraz zwiększ padding do 40 pikseli. Karty są większe w środku, ale ramki nadal się dotykają. To dokładnie błąd z gry: padding powiększa pudełko od środka, a nie odsuwa sąsiadów. Przywróć margin.
+
+**Pojęcia:** margin-bottom to margines tylko od dołu. Podobnie margin-top, margin-left, margin-right. Sam margin ustawia wszystkie cztery naraz.
+
+**Ciekawostka:** pionowe marginesy dwóch pudełek jeden pod drugim się nie sumują, tylko większy wygrywa. To zjawisko nazywa się łączeniem marginesów, po angielsku margin collapsing. W kontenerze flex z gap tego problemu nie ma.
+
+</Notes>
+
+---
+
+<Head kicker="Pudełka">Obrys wszystkiego, nic się nie przesuwa</Head>
+
+<CodeDemo id="outline-wszystko" title="Podgląd pudełek" small>
+
+```html
+<header><h1>Kawiarnia BREW</h1></header>
+<main>
+  <p>Kawa z palarni <a href="#">w Łodzi</a>.</p>
+  <ul><li>Espresso</li><li>Flat white</li></ul>
+</main>
+```
+
+```css
+* { outline: 1px solid crimson; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Narzędzie, które warto znać na każdą okazję, gdy układ „dziwnie się zachowuje”. Jedna reguła pokazuje wszystkie pudełka na stronie.
+
+**Co widać:** Prosta strona i jedna reguła CSS: gwiazdka, czyli wszystkie elementy, dostają czerwony obrys. Widać, które elementy są blokami na całą szerokość, a które liniowymi w tekście.
+
+**W grze:** 45% osób wybrało border zamiast outline albo body zamiast gwiazdki. border dolicza się do rozmiaru pudełek, więc układ się rozjeżdża. outline jest na wierzchu i niczego nie przesuwa. body to tylko jedno pudełko, a gwiazdka to wszystkie.
+
+**Pojęcia:** `*` to selektor uniwersalny: wybiera każdy element. outline to obrys poza modelem pudełkowym.
+
+**Pokaz w piaskownicy:** zamień outline na border: 5px solid. Wszystko się lekko rozsuwa. Wróć do outline.
+
+**Rada:** po obejrzeniu regułę się usuwa. Nie zostawia się jej w projekcie.
+
+</Notes>
+
+---
+
+<Head kicker="Pudełka">Procenty i rem: od czego się liczy</Head>
+
+| Zapis | Liczy się od | Przykład |
+| --- | --- | --- |
+| `px` | Nic, stała wielkość | `16px` zawsze tyle samo |
+| `%` | Szerokości **rodzica** | `width: 50%` w karcie 300 px to 150 px |
+| `rem` | Rozmiaru tekstu całej strony | `1rem` domyślnie to 16 px |
+| `em` | Rozmiaru tekstu elementu | `2em` w tekście 20 px to 40 px |
+| `vw`, `vh` | Okna przeglądarki | `100vw` to cała szerokość okna |
+
+<Notes>
+
+**O czym mówisz:** Fejk z gry: „width: 50% to zawsze połowa szerokości okna”. Nie. Procent liczy się od rodzica.
+
+**Co widać, wiersz po wierszu:** Piksele to stała wielkość. Procent szerokości liczy się od szerokości rodzica, więc w karcie szerokiej na 300 pikseli 50% to 150 pikseli. rem to wielokrotność rozmiaru tekstu całej strony, a ten domyślnie wynosi 16 pikseli. em to wielokrotność rozmiaru tekstu samego elementu. vw i vh to procenty szerokości i wysokości okna.
+
+**Pojęcia:** Jednostka względna to jednostka zależna od czegoś innego: rodzica, tekstu albo okna. rem pochodzi od root em, czyli em liczony od korzenia dokumentu, elementu `html`.
+
+**Dlaczego rem w tekście:** jeśli ktoś ma w przeglądarce ustawiony większy tekst, bo słabiej widzi, rozmiary w rem rosną razem z nim. Piksele zostają takie same. To kwestia dostępności.
+
+**W grze:** jednostki miały około 24% błędów, głównie przez procenty liczone od okna.
+
+</Notes>
+
+---
+
+<Section number="03" title="Kaskada i selektory" note="Kto wybiera element i kto wygrywa" />
+
+<Notes>
+
+**O czym mówisz:** Trzeci blok. Selektor mówi, które elementy dostają styl. Kaskada mówi, która reguła wygrywa, gdy kilka ustawia to samo. W grze co trzecia odpowiedź w tym temacie była błędna.
+
+**Czas:** około 14 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Spacja to „w środku”, przecinek to „i”</Head>
+
+<CodeDemo id="spacja-przecinek" title="Spacja i przecinek" small>
+
+```html
+<h1>Kawiarnia</h1>
+<h2>Menu</h2>
+<nav>
+  <a href="#">Start</a>
+  <a href="#">Kontakt</a>
+</nav>
+<p>Napisz <a href="#">do nas</a>.</p>
+```
+
+```css
+h1, h2 { color: teal; }
+nav a { color: crimson; }
+h1 h2 { color: orange; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Pytanie z gry: co wybierze selektor h1 h2 bez przecinka? Połowa odpowiedziała „wszystkie h1 i h2”. Tak działa przecinek. Spacja znaczy „h2 w środku h1”, czyli na normalnej stronie nic.
+
+**Co widać:** Trzy reguły. h1, h2 z przecinkiem: oba nagłówki są turkusowe. nav a ze spacją: na czerwono tylko linki w nawigacji, a link w akapicie zostaje niebieski. h1 h2 ze spacją: nic nie jest pomarańczowe, bo żaden h2 nie leży w środku h1.
+
+**Pojęcia:** Przecinek tworzy grupę selektorów: ta sama reguła dla kilku rzeczy. Spacja tworzy selektor potomka: element w środku innego, na dowolnej głębokości. Ostatni człon selektora to element, który dostaje styl.
+
+**Pokaz w piaskownicy:** zamień nav a na nav, a z przecinkiem. Teraz cała nawigacja i wszystkie linki na stronie są czerwone. Jeden znak zmienia wszystko.
+
+**Jak zapamiętać:** czytaj selektor od prawej. nav a to „link, który leży w nav”.
+
+**W grze:** 50% błędów w pytaniu o h1 h2, a pojęcie potomka ogółem 24%.
+
+</Notes>
+
+---
+
+<Head kicker="Selektory">Znacznik, klasa, id: trzy zapisy</Head>
+
+| W HTML | Selektor w CSS | Ile elementów |
+| --- | --- | --- |
+| `<p>` | `p` | Wszystkie akapity |
+| `<p class="cena">` | `.cena` | Wszystkie z tą klasą, może być wiele |
+| `<section id="kontakt">` | `#kontakt` | Jeden, id jest unikalne |
+| `<a class="btn duzy">` | `.btn.duzy` | Te, które mają obie klasy naraz |
+
+<Notes>
+
+**O czym mówisz:** Pytanie z gry: element to section z id kontakt, który selektor go wybierze? 43% błędów. Najczęściej `.kontakt` z kropką albo `id=kontakt`.
+
+**Co widać, wiersz po wierszu:** Znacznik piszesz samą nazwą. Klasę z kropką, a jedną klasę może mieć wiele elementów. Id z krzyżykiem, a id na stronie jest jedno. Dwie klasy bez spacji, np. `.btn.duzy`, wybierają element, który ma obie naraz.
+
+**Pojęcia:** Atrybut class nadaje elementowi jedną albo kilka klas, oddzielonych spacją. Atrybut id nadaje unikalny identyfikator. W HTML piszesz `id="kontakt"`, a w CSS `#kontakt`. Znak równości w CSS się nie pojawia.
+
+**Pułapka:** `.btn .duzy` ze spacją to coś innego: element z klasą duzy w środku elementu z klasą btn.
+
+**Rada:** do stylowania używaj klas. Id przydaje się do linków w obrębie strony, np. `href="#kontakt"`, i do JavaScriptu.
+
+</Notes>
+
+---
+
+<Head kicker="Kaskada">Specyficzność: kto ma mocniejszy selektor</Head>
+
+| Selektor | Specyficzność | Liczymy |
+| --- | --- | --- |
+| `p` | 0-0-1 | jeden znacznik |
+| `.cena` | 0-1-0 | jedna klasa |
+| `p.cena` | 0-1-1 | klasa i znacznik |
+| `nav .menu a` | 0-1-2 | klasa i dwa znaczniki |
+| `#kontakt` | 1-0-0 | jedno id |
+| `style="…"` w znaczniku | wygrywa z każdym selektorem | |
+
+<Notes>
+
+**O czym mówisz:** Gdy dwie reguły ustawiają to samo, wygrywa ta z mocniejszym selektorem. Moc liczy się trzema liczbami: id, klasy, znaczniki.
+
+**Co widać, wiersz po wierszu:** Sam znacznik to 0-0-1. Jedna klasa to 0-1-0 i wygrywa z każdą liczbą znaczników. Klasa ze znacznikiem to 0-1-1. Klasa i dwa znaczniki to 0-1-2. Id to 1-0-0 i wygrywa z każdą liczbą klas. Styl wpisany w atrybucie style wygrywa z każdym selektorem z arkusza.
+
+**Pojęcia:** Specyficzność, po angielsku specificity, to waga selektora. Liczby porównuje się od lewej, jak wynik meczu: najpierw id, przy remisie klasy, przy remisie znaczniki. Atrybut style to styl wpisany bezpośrednio w znacznik HTML.
+
+**W grze:** pytanie o selektor 0-1-1 miało 33% błędów, a fejk „kolor w style przegrywa z #id” wiele osób uznało za prawdę. Jest odwrotnie.
+
+**Pułapka:** !important wygrywa ze wszystkim, ale psuje porządek w arkuszu. W grze była taka karta i dobrze, że tylko w grze.
+
+</Notes>
+
+---
+
+<Head kicker="Kaskada">Remis: wygrywa reguła niżej w pliku</Head>
+
+<CodeDemo id="remis" title="Dwie klasy, jeden kolor">
+
+```html
+<p class="cena promocja">49 zł</p>
+```
+
+```css
+.promocja { color: crimson; }
+.cena { color: black; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Pojedynek z gry: cena ma dwie klasy, obie reguły ustawiają kolor, a reguła .cena stoi w pliku niżej. Która wygra? Prawie połowa wybrała .promocja.
+
+**Co widać:** Akapit z dwiema klasami. W arkuszu najpierw .promocja na czerwono, potem .cena na czarno. Cena jest czarna.
+
+**Dlaczego:** obie reguły mają specyficzność 0-1-0, czyli remis. Przy remisie wygrywa reguła, która stoi później w arkuszu. Kolejność klas w atrybucie class w HTML nie ma znaczenia.
+
+**Pokaz w piaskownicy:** zamień kolejność reguł w CSS. Cena robi się czerwona. Potem wróć i zmień selektor promocji na p.promocja. Teraz 0-1-1 wygrywa z 0-1-0, choć stoi wyżej.
+
+**Pojęcia:** Kaskada to zasady rozstrzygania konfliktów w CSS: najpierw ważność, potem specyficzność, na końcu kolejność w kodzie.
+
+**Wniosek praktyczny:** reguły specjalne, np. promocji, stawia się w arkuszu po regułach ogólnych.
+
+</Notes>
+
+---
+
+<Head kicker="Kaskada">Narzędzia deweloperskie mówią, kto wygrał</Head>
+
+<TwoCol>
+<Col label="Co widać w zakładce Styles">
+
+- Reguły od najmocniejszej u góry
+- Przekreślona deklaracja przegrała
+- Żółty trójkąt: literówka albo zła wartość
+- Obok nazwa pliku i numer linii
+
+</Col>
+<Col label="Jak z tego korzystać" panel>
+
+- Prawy przycisk → Zbadaj
+- Kliknij element, który wygląda źle
+- Szukaj przekreśleń i trójkątów
+- Kliknij wartość i zmień ją na próbę
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Nie trzeba zgadywać, która reguła wygrała. Przeglądarka to pokazuje.
+
+**Co widać:** Po lewej, co pokazuje zakładka Styles w narzędziach deweloperskich: reguły dla zaznaczonego elementu od najmocniejszej, przekreślone deklaracje, które przegrały, żółty trójkąt przy deklaracji, której przeglądarka nie rozumie, i miejsce w pliku. Po prawej, jak tego użyć krok po kroku.
+
+**W grze:** pytanie o żółty trójkąt przy `colr: red` miało 33% błędów. Trójkąt znaczy: nieznana właściwość albo wartość. Tu literówka w color.
+
+**Pojęcia:** Narzędzia deweloperskie, po angielsku DevTools, otwiera się klawiszem F12 albo przez Zbadaj. Zakładka Styles pokazuje reguły CSS, Computed pokazuje ostateczne wartości i rysunek pudełka.
+
+**Pokaz na żywo:** otwórz dowolny przykład z tego wykładu w piaskownicy, zbadaj cenę z poprzedniego slajdu i pokaż przekreślone color: crimson.
+
+**Czas:** około 57. minuty wykładu.
+
+</Notes>
+
+---
+
+<Section number="04" title="Tekst i kolory" note="Drobne błędy, które psują cały wygląd" />
+
+<Notes>
+
+**O czym mówisz:** Czwarty blok, krótki. „Fakt czy fejk” o tekście w CSS nie przeszło trzy czwarte osób. Większość błędów to drobiazgi, które przeglądarka po cichu ignoruje.
+
+**Czas:** około 9 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Tekst">Krój z zapasem i link w head</Head>
+
+<CodeDemo id="kroje" title="Google Fonts" small>
+
+```html
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+<h1>Kawiarnia BREW</h1>
+<p>Kawa z palarni w Łodzi, pieczona co tydzień.</p>
+```
+
+```css
+body {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+h1 { font-weight: 700; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Dwa fejki z gry. Pierwszy: „link do Google Fonts wklejasz w body, przy tekście, który ma mieć ten krój”. Wszystkie linki do arkuszy idą do head, a krój przypisuje się w CSS. Drugi dotyczył zapasu na końcu listy krojów.
+
+**Co widać:** Link do kroju Inter z Google Fonts. W prawdziwym pliku stoi w sekcji head, w piaskownicy wklejony na górze. W CSS font-family z listą: najpierw Inter, a jeśli się nie wczyta, dowolny krój bezszeryfowy. Rozmiar 18 pikseli, interlinia 1.6, nagłówek pogrubiony wagą 700.
+
+**Pojęcia:** Stos krojów, po angielsku font stack, to lista krojów po przecinku: przeglądarka bierze pierwszy dostępny. sans-serif i serif to rodziny ogólne, zawsze dostępne. font-weight: 700 to to samo co bold, a 400 to zwykły tekst.
+
+**Pokaz w piaskownicy:** zmień "Inter" na krój, którego nie ma, np. "Nieistniejacy". Tekst nadal jest bezszeryfowy, bo działa zapas. Usuń sans-serif: pojawia się domyślny krój przeglądarki, zwykle szeryfowy.
+
+</Notes>
+
+---
+
+<Head kicker="Tekst">Pięć drobnych błędów z gry</Head>
+
+| Zapis | Problem | Poprawnie |
+| --- | --- | --- |
+| `line-height: 1,6` | Przecinek: deklaracja przepada | `line-height: 1.6` |
+| `letter-spacing` na wiersze | To odstęp między literami | `line-height` |
+| `text-align: center` w akapitach | Oko gubi początek wiersza | Tylko w nagłówkach |
+| `text-transform: uppercase` | Myślisz, że zmienia tekst w HTML | Zmienia tylko wygląd |
+| `font-size: 12px` w tekście | Za mały, zwłaszcza na telefonie | 16–18 px |
+
+<Notes>
+
+**O czym mówisz:** Pięć błędów, które pojawiły się w „Fakt czy fejk” o tekście. Każdy jest drobny, a razem robią z dobrej strony nieczytelną.
+
+**Co widać, wiersz po wierszu:** Liczby dziesiętne w CSS pisze się z kropką. Z przecinkiem przeglądarka uznaje całą deklarację za błędną i ją pomija, bez komunikatu. letter-spacing to odstęp między literami, a nie wierszami. Wyśrodkowanie długiego tekstu utrudnia czytanie, bo każdy wiersz zaczyna się w innym miejscu. text-transform zmienia tylko wygląd: w HTML tekst zostaje bez zmian, a czytnik ekranu i wyszukiwarka widzą oryginał. Typowy tekst na stronie ma 16–18 pikseli.
+
+**Pojęcia:** Interlinia, po angielsku line-height, to wysokość wiersza. Wartość bez jednostki, np. 1.6, to wielokrotność rozmiaru tekstu. Kerning i światło między literami to pojęcia typograficzne, a w CSS letter-spacing.
+
+**Związek z polskim:** w Polsce piszemy ułamki z przecinkiem i to stąd bierze się pierwszy błąd. W kodzie zawsze kropka.
+
+**Jak sprawdzić:** błędną deklarację z przecinkiem narzędzia deweloperskie oznaczają żółtym trójkątem i przekreśleniem.
+
+</Notes>
+
+---
+
+<Head kicker="Kolory">Jak czytać rgb i hex</Head>
+
+<CodeDemo id="kolory" title="Ten sam pomarańczowy" small>
+
+```html
+<p class="a">rgb(255, 165, 0)</p>
+<p class="b">#ffa500</p>
+<p class="c">rgb(0, 165, 255)</p>
+```
+
+```css
+p { padding: 8px; color: white; font-weight: 700; }
+.a { background: rgb(255, 165, 0); }
+.b { background: #ffa500; }
+.c { background: rgb(0, 165, 255); }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Pytanie z gry: który kolor to rgb(255, 165, 0)? Połowa wybrała błękit, czyli kolor z zamienioną pierwszą i ostatnią liczbą.
+
+**Co widać:** Trzy paski. Pierwszy to rgb(255, 165, 0): pełny czerwony, trochę ponad połowę zielonego, zero niebieskiego, czyli pomarańczowy. Drugi to ten sam kolor zapisany szesnastkowo: ff to 255, a5 to 165, 00 to zero. Trzeci ma zamienioną pierwszą i ostatnią liczbę, więc jest błękitny.
+
+**Pojęcia:** rgb to trzy składowe: czerwony, zielony, niebieski, każda od 0 do 255. Zapis hex, czyli szesnastkowy, to te same trzy liczby zapisane po dwa znaki: od 00 do ff. Mieszanie światła działa inaczej niż mieszanie farb: czerwony i zielony dają żółty.
+
+**Jak czytać na szybko:** która liczba jest największa, tego koloru jest najwięcej. Trzy równe liczby to szarość: 0 to czerń, 255 to biel.
+
+**Pokaz w piaskownicy:** w Chrome kliknij kwadracik koloru przy deklaracji w narzędziach deweloperskich. Otwiera się próbnik, w którym widać rgb i hex tego samego koloru.
+
+</Notes>
+
+---
+
+<Section number="05" title="HTML z sensem" note="Znacznik dobiera się do znaczenia, nie do wyglądu" />
+
+<Notes>
+
+**O czym mówisz:** Piąty blok. Wracamy do HTML. Błędy w grze miały jedną wspólną przyczynę: wybór znacznika po tym, jak wygląda, a nie po tym, czym jest treść. Do tego dostępność, w której „Fakt czy fejk” nie przeszło 83% osób.
+
+**Czas:** około 17 minut.
+
+</Notes>
+
+---
+
+<Head kicker="HTML">Znacznik a element</Head>
+
+<Anatomy
+  lang="Element"
+  parts="<p>:znacznik otwierający|Kawa z Łodzi:treść|</p>:znacznik zamykający"
+/>
+
+<Caption>Element to całość: znacznik otwierający, treść i znacznik zamykający. Sam `<p>` to tylko znacznik.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Pytanie z pierwszego świata gry, które nadal sprawiło kłopot: co nazywamy elementem? Połowa wskazała sam znacznik w nawiasach ostrych.
+
+**Co widać:** Akapit rozłożony na części: znacznik otwierający, treść, znacznik zamykający. Razem to element.
+
+**Pojęcia:** Znacznik, po angielsku tag, to zapis w nawiasach ostrych. Element to znacznik otwierający, treść i znacznik zamykający razem. Atrybut to dodatkowa informacja w znaczniku otwierającym, np. href w linku. Elementy puste, np. `img`, `br`, `hr`, nie mają treści ani znacznika zamykającego.
+
+**Dlaczego to ważne:** w CSS stylujemy elementy, a w narzędziach deweloperskich drzewo pokazuje elementy. Kiedy mówimy „rodzic” i „dziecko” we flexboksie, chodzi o elementy.
+
+</Notes>
+
+---
+
+<Head kicker="HTML">Pary, które się mylą</Head>
+
+| Znacznik | Znaczy | Mylony z | A ten znaczy |
+| --- | --- | --- | --- |
+| `<hr>` | Pozioma linia, zmiana tematu | `<br>` | Nowa linia w tekście |
+| `<strong>` | To jest ważne | `<b>` | Tylko pogrubienie |
+| `<em>` | Akcent w zdaniu | `<i>` | Tylko kursywa |
+| `<ol>` | Lista numerowana, kolejność ma znaczenie | `<ul>` | Lista punktowana |
+| `<section>` | Część treści z nagłówkiem | `<div>` | Pudełko bez znaczenia |
+| `<aside>` | Treść poboczna, ramka | `<main>` | Główna treść, jedna na stronę |
+
+<Notes>
+
+**O czym mówisz:** Sześć par znaczników, które w grze myliły się najczęściej. Zasada jest jedna: najpierw zapytaj, czym jest treść, potem dobierz znacznik.
+
+**Co widać, wiersz po wierszu:** hr to pozioma linia oddzielająca części tekstu, a br to tylko przejście do nowej linii. strong mówi, że coś jest ważne, także czytnikowi ekranu, a b tylko pogrubia. em to akcent w zdaniu, a i to tylko kursywa. ol to lista numerowana, gdy kolejność ma znaczenie, np. instrukcja montażu, a ul to lista punktowana. section to część treści z własnym nagłówkiem, a div to pudełko bez znaczenia. aside to treść poboczna, np. ramka z ciekawostką, a main to główna treść strony.
+
+**Pojęcia:** Semantyka w HTML to znaczenie znaczników. Znacznik semantyczny mówi, czym jest treść. Wygląd można zawsze zmienić w CSS, znaczenia nie.
+
+**W grze:** hr i br 61% błędów, aside 56%, strong 46%, section 45%, ol 38%.
+
+**Pułapka:** div i span są w porządku, gdy żaden znacznik z nazwą nie pasuje, np. pudełko tylko do układu. Problem pojawia się, gdy cała strona to same divy.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Tekst alternatywny: opis albo nic</Head>
+
+| Obraz | Dobry alt | Dlaczego |
+| --- | --- | --- |
+| Zdjęcie produktu | `alt="Niebieska bluza z kapturem, przód"` | Opisuje to, co widać |
+| Wykres z danymi | `alt="Sprzedaż rosła od 10 do 40 tys. zł w 2026"` | Przekazuje wniosek |
+| Logo jako link | `alt="BREW, strona główna"` | Mówi, dokąd prowadzi |
+| Falista linia, ozdobnik | `alt=""` | Pusty: czytnik ekranu pomija |
+| Brak atrybutu | – | Czytnik może przeczytać nazwę pliku |
+
+<Notes>
+
+**O czym mówisz:** Pytanie z gry: falista linia, czysta dekoracja, jaki alt? Dwie trzecie odpowiedziało źle, najczęściej alt="fala" albo brak atrybutu. Ozdobnik dostaje pusty alt.
+
+**Co widać, wiersz po wierszu:** Zdjęcie produktu: opis tego, co widać. Wykres: wniosek z danych, a nie „wykres”. Logo, które jest linkiem: dokąd prowadzi. Ozdobnik: pusty alt, czyli atrybut jest, ale bez treści. Brak atrybutu to błąd, bo czytnik ekranu może przeczytać nazwę pliku, np. „fala-niebieska-final-2 png”.
+
+**Pojęcia:** Tekst alternatywny to atrybut alt w `img`. Czytnik ekranu to program, który czyta stronę na głos osobom niewidomym. Pusty alt, czyli `alt=""`, mówi czytnikowi: pomiń ten obraz.
+
+**Jak sprawdzić, czy alt jest dobry:** przeczytaj stronę z zamkniętymi oczami, tylko teksty alternatywne. Czy czegoś brakuje? Czy coś jest zbędne?
+
+**Związek z SEO:** opisowy alt pomaga też wyszukiwarce grafiki. Ozdobniki z pustym alt nie zaśmiecają opisu strony.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Kontrast: 4,5 do 1</Head>
+
+<CodeDemo id="kontrast" title="Szary na białym">
+
+```html
+<p class="a">#b0b0b0: za jasny</p>
+<p class="b">#999999: nadal za jasny</p>
+<p class="c">#767676: przechodzi</p>
+<p class="d">#333333: wygodnie</p>
+```
+
+```css
+p { font-size: 18px; margin: 4px 0; }
+.a { color: #b0b0b0; }
+.b { color: #999999; }
+.c { color: #767676; }
+.d { color: #333333; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** Pytanie z gry: tło białe, który kolor tekstu ma kontrast co najmniej 4,5 do 1? Połowa wybrała jaśniejszy szary albo błękit.
+
+**Co widać:** Cztery szarości na białym tle. #b0b0b0 ma kontrast około 2,2 do 1, #999999 około 2,8 do 1. #767676 to najjaśniejszy szary, który ma 4,5 do 1, czyli przechodzi. #333333 jest wygodny do czytania.
+
+**Pojęcia:** Kontrast to stosunek jasności tekstu i tła, od 1 do 1, czyli brak różnicy, do 21 do 1, czyli czerń na bieli. WCAG (Web Content Accessibility Guidelines) to międzynarodowe wytyczne dostępności. Poziom AA wymaga dla zwykłego tekstu co najmniej 4,5 do 1, a dla dużego tekstu 3 do 1.
+
+**Jak sprawdzić:** w Chrome zbadaj tekst, kliknij kwadracik koloru w zakładce Styles. Próbnik pokazuje kontrast i zaznacza, czy przechodzi AA.
+
+**Pułapka:** jasnoszary tekst wygląda na monitorze projektanta elegancko, a na rzutniku i w słońcu na telefonie znika.
+
+</Notes>
+
+---
+
+<Head kicker="Dostępność">Strona bez myszy</Head>
+
+<CodeDemo id="klawiatura" title="Tab, fokus, Enter" interactive small>
+
+```html
+<a href="#">Link</a>
+<button>Przycisk</button>
+<div class="udawany">Div udający przycisk</div>
+<label for="mail">E-mail</label>
+<input id="mail" type="email">
+```
+
+```css
+a:focus, button:focus, input:focus {
+  outline: 3px solid crimson;
+}
+.udawany {
+  display: inline-block;
+  border: 1px solid #888;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**O czym mówisz:** „Fakt czy fejk” o dostępności i prawie miał 83% nieudanych. Najczęstsze fejki: że ramkę fokusu można usunąć, że div z obsługą kliknięcia działa jak button i że placeholder wystarczy zamiast label.
+
+**Co widać:** Link, przycisk, div udający przycisk i pole e-mail z etykietą. Elementy, które mogą dostać fokus, mają wyraźny czerwony obrys.
+
+**Pokaz w podglądzie:** kliknij w podgląd i naciskaj Tab. Fokus przechodzi przez link, przycisk i pole, ale omija div. Div nie dostaje fokusu i nie reaguje na Enter. button robi to sam. Kliknij napis „E-mail”: kursor przeskakuje do pola, bo label jest powiązany z polem przez for i id.
+
+**Pojęcia:** Fokus to zaznaczenie elementu, który przyjmuje teraz klawiaturę. :focus to stan w CSS, gdy element ma fokus. label to etykieta pola formularza. placeholder to szary podpowiadający tekst w polu, który znika po wpisaniu pierwszej litery, więc nie zastępuje etykiety.
+
+**Prawo:** strony urzędów i uczelni muszą być dostępne od 2019 roku. Od 28 czerwca 2025 roku, na podstawie ustawy wdrażającej Europejski akt o dostępności, obowiązek objął m.in. sklepy internetowe i usługi bankowe, poza mikroprzedsiębiorcami. Standard to WCAG na poziomie AA.
+
+**Pułapka:** reguła outline: none bez zamiennika to jak zgaszenie kursora myszy osobie, która używa tylko klawiatury.
+
+</Notes>
+
+---
+
+<Section number="06" title="Ścieżki i title" note="Dwie kropki i reklama w Google" />
+
+<Notes>
+
+**O czym mówisz:** Ostatni krótki blok: dwie rzeczy, które przydadzą się przy publikacji projektu.
+
+**Czas:** około 4 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Ścieżki">Ścieżka liczy się od pliku, w którym piszesz</Head>
+
+```text title="Projekt"
+strona/
+├── index.html
+├── style.css
+└── blog/
+    └── wpis.html     ← piszesz tutaj
+```
+
+| Cel linku z blog/wpis.html | Wartość href |
+| --- | --- |
+| Strona główna, folder wyżej | `../index.html` |
+| Arkusz stylów, folder wyżej | `../style.css` |
+| Inny wpis w tym samym folderze | `drugi.html` |
+
+<Notes>
+
+**O czym mówisz:** Pytanie z gry: piszesz w pliku blog/wpis.html, link ma prowadzić do index.html folder wyżej. 46% błędów, najczęściej sama nazwa index.html.
+
+**Co widać:** Drzewo folderów projektu i tabela. Z pliku w folderze blog do strony głównej trzeba wyjść folder wyżej, czyli dwie kropki i ukośnik. Tak samo do arkusza stylów. Plik w tym samym folderze wskazuje się samą nazwą.
+
+**Pojęcia:** Ścieżka względna liczy się od położenia bieżącego pliku. `..` znaczy folder wyżej. Ścieżka bezwzględna z dysku, np. C:\strona\index.html, działa tylko na jednym komputerze i znika po publikacji.
+
+**Typowy objaw w projekcie:** podstrona w folderze traci wszystkie style. Przyczyna to `href="style.css"` zamiast `../style.css`.
+
+**Związek z walidatorem:** walidator W3C nie sprawdza, czy plik z linku istnieje. Błędną ścieżkę zobaczysz dopiero po kliknięciu albo w zakładce Network jako błąd 404.
+
+</Notes>
+
+---
+
+<Head kicker="Title">Title to Wasza reklama w Google</Head>
+
+| Title | Ocena |
+| --- | --- |
+| Strona główna | Nic nie mówi, w wynikach wygląda jak błąd |
+| Produkty | Pasuje do każdego sklepu |
+| Kaptur, bluzy, bluza, tanie bluzy, bluzy sklep, bluzy oversize | Upychanie słów, za długie |
+| **Bluzy damskie oversize – Kaptur** | Konkret, marka na końcu, do 60 znaków |
+
+<Notes>
+
+**O czym mówisz:** Pytanie z gry: który title dla podstrony z bluzami damskimi zadziała najlepiej w Google? Połowa wybrała tytuł z listą słów kluczowych albo ogólnik.
+
+**Co widać, wiersz po wierszu:** „Strona główna” nie mówi nic. „Produkty” pasuje do każdego sklepu na świecie. Lista słów po przecinku to upychanie fraz: Google ją utnie i często przepisze, a człowiek uzna za spam. Dobry tytuł mówi konkretnie, co jest na stronie, ma markę na końcu i mieści się w około 60 znakach.
+
+**Pojęcia:** Znacznik title w sekcji head to tytuł karty przeglądarki i niebieski nagłówek wyniku w Google. Każda podstrona powinna mieć inny title. Meta description to opis pod tytułem, do około 150 znaków.
+
+**Związek z projektem:** przed oddaniem projektu sprawdźcie title każdej podstrony. To było też na ćwiczeniach 7.
+
+**Czas:** około 87. minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">Dziesięć zdań na projekt i test</Head>
+
+<TwoCol>
+<Col label="Układ i pudełka">
+
+- `display: flex` dla rodzica, ustawiają się dzieci
+- `justify-content` wzdłuż osi, `align-items` w poprzek
+- `gap` między, `padding` w środku, `margin` na zewnątrz
+- Blok zaczyna nową linię, liniowy płynie w tekście
+- Spacja w selektorze to „w środku”, przecinek to „i”
+
+</Col>
+<Col label="Kaskada, tekst, HTML" panel>
+
+- Mocniejszy selektor wygrywa, przy remisie ten niżej
+- Liczby z kropką, krój z zapasem na końcu
+- Znacznik dobierasz do znaczenia
+- Ozdobnik ma pusty alt, kontrast co najmniej 4,5 do 1
+- `../` to folder wyżej, `title` inny na każdej stronie
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Podsumowanie całego wykładu w dziesięciu zdaniach, po jednym na najczęstszy błąd z gry. Dobra ściąga przed testem i przy oddawaniu projektu.
+
+**Co widać, zdanie po zdaniu:** Pierwsze dwa to flexbox: kto dostaje display: flex i co robią justify i align. Trzecie to trzy rodzaje odstępów. Czwarte to blok a element liniowy. Piąte i szóste to selektory i kaskada. Siódme to dwa najczęstsze błędy w tekście. Ósme to semantyka. Dziewiąte to dostępność. Dziesiąte to ścieżki i title.
+
+**Jak to powiedzieć:** każde z tych zdań odpowiada zadaniu, które w grze sprawiło najwięcej kłopotu. Kto je rozumie, przejdzie te zadania w rewanżu.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Błąd w grze to tani błąd"
+  lead="Lepiej pomylić justify z align w grze niż w projekcie u klienta. Sprawdźcie dziś swój projekt pod kątem tych dziesięciu zdań."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zamknięcie. Gra była po to, żeby błędy wyszły tam, gdzie nic nie kosztują. Teraz każdy wie, co poprawić.
+
+**Propozycja na koniec:** poproś, żeby każdy otworzył swój projekt i znalazł w nim jedną rzecz z dzisiejszej listy do poprawienia: menu bez align-items, karty bez flex: 1, brakujący alt, jasnoszary tekst, ścieżkę bez dwóch kropek albo title „Strona główna”.
+
+**Związek z kolejnymi zajęciami:** na ćwiczeniach 7 jest audyt walidatorem i Lighthouse oraz publikacja. Większość błędów z dzisiejszej listy Lighthouse też wyłapie.
+
+</Notes>

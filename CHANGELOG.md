@@ -2,6 +2,19 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.33.0] - 2026-11-08
+
+### Added
+- Wykład „HTML i CSS · Wykład · Powtórka po grze” (`/s/html-w-powtorka`, folder Podstawy HTML i CSS), 40 slajdów na 90 minut.
+  - Powtarza tematy, które w grze „Bitwa o <body>” z 7.11 poszły najsłabiej (zbiorcze wyniki 26 graczy):
+    - flexbox;
+    - pudełka;
+    - kaskada i selektory;
+    - tekst i kolory;
+    - semantyka i dostępność;
+    - ścieżki i title.
+  - 14 pokazów w piaskownicy i przełączniki FlexLab.
+
 ## [0.32.0] - 2026-11-07
 
 ### Added
