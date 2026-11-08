@@ -1,4 +1,8 @@
 import "server-only";
+import type { Lang } from "../i18n";
+import { localizeTask, type TasksTr } from "../i18n/content";
+import { SEO_TASKS_RU } from "../seo/i18n/ru/tasks";
+import { SEO_TASKS_UK } from "../seo/i18n/uk/tasks";
 import { SEO_TASKS } from "../seo/tasks";
 import { ALL_TASKS } from "../tasks";
 import type { Task } from "../types";
@@ -12,6 +16,14 @@ export function tasksOf(pack: PackId): Task[] {
   return TASKS[pack];
 }
 
-export function taskOf(pack: PackId, id: string): Task | undefined {
-  return BY_ID.get(pack)?.get(id);
+/** Przekłady zadań (nakładki tekstu, klucze odpowiedzi bez zmian). */
+export const TASKS_TR: Partial<Record<PackId, Partial<Record<Exclude<Lang, "pl">, TasksTr>>>> = {
+  seo: { uk: SEO_TASKS_UK, ru: SEO_TASKS_RU },
+};
+
+/** Zadanie w języku gracza (bez przekładu: po polsku). */
+export function taskOf(pack: PackId, id: string, lang: Lang = "pl"): Task | undefined {
+  const task = BY_ID.get(pack)?.get(id);
+  if (!task || lang === "pl") return task;
+  return localizeTask(task, TASKS_TR[pack]?.[lang]?.[id]);
 }

@@ -24,7 +24,7 @@ type Screen = {
 /** Widok na rzutnik: kod do dołączenia, wyścig drużyn, top 10, feed, a na koniec podium i nagrody. */
 export function Projector({ code, host, packId }: { code: string; host: string; packId: string }) {
   return (
-    <PackProvider packId={packId}>
+    <PackProvider packId={packId} lang="pl">
       <ProjectorInner code={code} host={host} />
     </PackProvider>
   );

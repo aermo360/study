@@ -507,3 +507,9 @@
   .gra-chat.is-open .gra-chat__list { max-height: 50dvh; }
   .gra-chat__close { display: block; }
 }
+
+/* ---- Przełącznik języka (PL / UA / RU) ---- */
+.gra-lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: 99px; background: var(--gra-bg); border: 1px solid var(--gra-line); }
+.gra-lang__btn { border: 0; background: transparent; font: inherit; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; padding: 0.25rem 0.6rem; border-radius: 99px; color: var(--gra-muted); cursor: pointer; }
+.gra-lang__btn.is-on { background: var(--gra-ink); color: #fff; }
+.gra-lang--corner { align-self: flex-end; }

@@ -11,6 +11,7 @@ import { applyClock, randomCode, type ClockAction } from "@/lib/game/clock";
 import { TEAM_EMOJIS } from "@/lib/game/copy";
 import { packMeta } from "@/lib/game/packs";
 import { PACK_IDS } from "@/lib/game/packs/types";
+import { CLOCK_MESSAGES } from "@/lib/game/i18n/dynamic";
 import { addEvent, invalidateStandings, sessionById } from "@/lib/game/data";
 
 const id = z.coerce.number().int().positive();
@@ -46,13 +47,7 @@ export async function createGame(form: FormData) {
   redirect(`/panel/gra/${gameId}`);
 }
 
-const CLOCK_MESSAGES: Record<ClockAction, string> = {
-  start: "▶️ Start!", // tekst z paczki gry (PackMeta.startMessage)
-  pause: "⏸️ Pauza. Słuchamy prowadzącego.",
-  resume: "▶️ Gramy dalej!",
-  extend: "⏱️ Dogrywka: +10 minut.",
-  finish: "🏁 Koniec gry! Wyniki na rzutniku.",
-};
+// Teksty w lib/game/i18n/dynamic.ts (feed u graczy jest tłumaczony); „start” bierze tekst z paczki gry.
 
 export async function clockAction(form: FormData) {
   await requireAuth();

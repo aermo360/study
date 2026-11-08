@@ -6,6 +6,7 @@ import type { CardInfo } from "@/lib/game/cards";
 import { formatClock } from "@/lib/game/clock";
 import { worldOf } from "@/lib/game/packs/types";
 import type { WorldId } from "@/lib/game/types";
+import { LangSwitch } from "./lang-context";
 import { PackLogo, PackProvider, usePack } from "./pack-context";
 import { secondsLeft, useNow } from "./hooks";
 import { CodeBlock, Rich } from "./Rich";
@@ -117,6 +118,7 @@ function Hud({
       )}
       {state.shielded && <span title="Tarcza drużyny">🛡️</span>}
       <span className="gra-push" />
+      <LangSwitch />
       {mode && (
         <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm" onClick={() => onMode(mode === "adventure" ? "list" : "adventure")}>
           {mode === "adventure" ? "📋 Tryb listy" : "🗺️ Tryb przygody"}
@@ -360,9 +362,9 @@ function Summary({ code, state }: { code: string; state: GameState }) {
   );
 }
 
-export function GameClient({ code, packId }: { code: string; packId: string }) {
+export function GameClient({ code, packId, lang }: { code: string; packId: string; lang: string }) {
   return (
-    <PackProvider packId={packId}>
+    <PackProvider packId={packId} code={code} lang={lang}>
       <GameInner code={code} />
     </PackProvider>
   );

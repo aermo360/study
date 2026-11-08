@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { joinGame, rejoinGame } from "@/app/gra/actions";
 import { PLAYER_EMOJIS } from "@/lib/game/copy";
+import { LangSwitch, useLang } from "./lang-context";
+import { PackLogo, PackProvider } from "./pack-context";
 
 export function CodeEntry() {
   const router = useRouter();
@@ -34,8 +36,29 @@ export function CodeEntry() {
 
 type TeamOption = { id: number; name: string; emoji: string; size: number };
 
+/** Ekran dołączania do gry: logo, wybór języka (gdy gra ma przekład), formularz. */
+export function JoinScreen({ packId, title, finished, code, teams, maxTeamSize }: { packId: string; title: string; finished: boolean; code: string; teams: TeamOption[]; maxTeamSize: number }) {
+  return (
+    <PackProvider packId={packId}>
+      <div className="gra-card gra-entry">
+        <LangSwitch className="gra-lang--corner" />
+        <p className="gra-logo gra-logo--big">
+          <PackLogo className="" />
+        </p>
+        <p className="gra-muted">{title}</p>
+        {finished ? <FinishedNote /> : <JoinForm code={code} teams={teams} maxTeamSize={maxTeamSize} />}
+      </div>
+    </PackProvider>
+  );
+}
+
+function FinishedNote() {
+  return <p>Ta gra już się skończyła.</p>;
+}
+
 export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: TeamOption[]; maxTeamSize: number }) {
   const router = useRouter();
+  const { lang } = useLang();
   const [mode, setMode] = useState<"join" | "rejoin">("join");
   const [nickname, setNickname] = useState("");
   const [emoji, setEmoji] = useState(PLAYER_EMOJIS[0]);
@@ -51,7 +74,7 @@ export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: Te
         onSubmit={(e) => {
           e.preventDefault();
           start(async () => {
-            const r = await rejoinGame({ code, nickname, pin });
+            const r = await rejoinGame({ code, nickname, pin, lang });
             if (!r.ok) return setError(r.error);
             router.refresh();
           });
@@ -82,7 +105,7 @@ export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: Te
         e.preventDefault();
         if (teamId === null) return setError("Wybierz drużynę.");
         start(async () => {
-          const r = await joinGame({ code, nickname, emoji, teamId });
+          const r = await joinGame({ code, nickname, emoji, teamId, lang });
           if (!r.ok) return setError(r.error);
           // Akcja ustawia ciasteczko, więc Next od razu przerysowuje stronę jako grę: PIN pokaże GameClient.
           sessionStorage.setItem(`gra-pin-${code}`, r.pin);

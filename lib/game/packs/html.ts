@@ -31,6 +31,7 @@ export const htmlPack: PackMeta = {
   bossMessage: "🏆 {who} pokonuje bossa! Zupa z divów wylana.",
   censorTheme: "html",
   duelLang: "css",
+  languages: ["pl"],
   sandbox: true,
   rules: { minMinutes: 90, codeEvery: 4, minMechanics: 7, testPool: "rozwiazania/html-css/test-pula.md" },
 };

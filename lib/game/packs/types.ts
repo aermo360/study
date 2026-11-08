@@ -4,6 +4,7 @@
  */
 import type { Region } from "../adventure/types";
 import type { Primer } from "../primers";
+import type { Lang } from "../i18n";
 import type { World } from "../types";
 
 export const PACK_IDS = ["html", "seo"] as const;
@@ -38,6 +39,8 @@ export type PackMeta = {
   duelLang: "css" | "html";
   /** Link do piaskownicy HTML/CSS w podsumowaniu po grze. */
   sandbox: boolean;
+  /** Języki z pełnym przekładem treści (przełącznik języka widać tylko, gdy jest więcej niż jeden). */
+  languages: Lang[];
   /** Wymagania testów banku zadań dla tej gry. */
   rules: {
     /** Suma minut zadań głównych co najmniej tyle. */

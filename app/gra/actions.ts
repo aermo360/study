@@ -45,6 +45,7 @@ import {
 import { publicTask, type PublicTask } from "@/lib/game/public";
 import { SOLUTION_AFTER_FAILS, computePoints, countsAsCorrect, currentStreak } from "@/lib/game/scoring";
 import { CODE_TYPES, SINGLE_SHOT, type Task, type WorldId } from "@/lib/game/types";
+import { isLang, type Lang } from "@/lib/game/i18n";
 import { packMeta } from "@/lib/game/packs";
 import { taskOf, tasksOf } from "@/lib/game/packs/tasks";
 import { worldOf, type PackMeta } from "@/lib/game/packs/types";
@@ -66,7 +67,20 @@ const nicknameSchema = z
   .regex(/^[\p{L}\p{N} ._-]+$/u, "Nick: litery, cyfry, spacja, kropka, myślnik.");
 
 /** Kontekst akcji: sesja, gracz i paczka gry tej sesji (światy, zadania, teksty). */
-type Ctx = { session: GameSessionRow; player: GamePlayerRow; pack: PackMeta; tasks: Task[]; task: (id: string) => Task | undefined };
+type Ctx = {
+  session: GameSessionRow;
+  player: GamePlayerRow;
+  pack: PackMeta;
+  /** Język gracza, jeśli gra ma przekład; inaczej polski. Zadania z `task()` są już w tym języku. */
+  lang: Lang;
+  tasks: Task[];
+  task: (id: string) => Task | undefined;
+};
+
+/** Język gracza w tej grze: tylko z listy języków paczki. */
+function langOf(pack: PackMeta, wanted: unknown): Lang {
+  return isLang(wanted) && pack.languages.includes(wanted) ? wanted : "pl";
+}
 
 async function context(code: string): Promise<Ctx | null> {
   const parsed = codeSchema.safeParse(code);
@@ -76,7 +90,8 @@ async function context(code: string): Promise<Ctx | null> {
   const player = await currentPlayer(session.id);
   if (!player) return null;
   const pack = packMeta(session.game);
-  return { session, player, pack, tasks: tasksOf(pack.id), task: (id) => taskOf(pack.id, id) };
+  const lang = langOf(pack, player.lang);
+  return { session, player, pack, lang, tasks: tasksOf(pack.id), task: (id) => taskOf(pack.id, id, lang) };
 }
 
 /** Odpowiedzi tylko w trakcie gry: lobby, pauza i koniec blokują zapis. */
@@ -99,7 +114,7 @@ const taskNumber = (ctx: Ctx, task: Task) => numberOf(ctx.tasks, task);
 
 // ---- Dołączanie ------------------------------------------------------------------
 
-export async function joinGame(input: { code: string; nickname: string; emoji: string; teamId: number }): Promise<Result<{ pin: string }>> {
+export async function joinGame(input: { code: string; nickname: string; emoji: string; teamId: number; lang?: string }): Promise<Result<{ pin: string }>> {
   if (!takeAttempt(`gra-join:${clientKey(await headers())}`, 100, 15 * 60_000)) return fail("Za dużo prób z tej sieci. Odczekaj chwilę.");
   const code = codeSchema.safeParse(input.code);
   const nick = nicknameSchema.safeParse(input.nickname);
@@ -129,7 +144,7 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
       if (n >= session.maxTeamSize) return null;
       const [row] = await tx
         .insert(gamePlayers)
-        .values({ sessionId: session.id, teamId: team.id, nickname: nick.data, emoji, tokenHash, pinHash: pinHash(session.id, nick.data, pin) })
+        .values({ sessionId: session.id, teamId: team.id, nickname: nick.data, emoji, tokenHash, pinHash: pinHash(session.id, nick.data, pin), lang: langOf(packMeta(session.game), input.lang) })
         .returning();
       return row;
     });
@@ -143,7 +158,7 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
   }
 }
 
-export async function rejoinGame(input: { code: string; nickname: string; pin: string }): Promise<Result<object>> {
+export async function rejoinGame(input: { code: string; nickname: string; pin: string; lang?: string }): Promise<Result<object>> {
   const code = codeSchema.safeParse(input.code);
   if (!code.success) return fail("Kod gry to 4 litery.");
   if (typeof input.nickname !== "string" || typeof input.pin !== "string") return fail("Nick albo PIN się nie zgadza.");
@@ -157,9 +172,19 @@ export async function rejoinGame(input: { code: string; nickname: string; pin: s
     .where(and(eq(gamePlayers.sessionId, session.id), sql`lower(${gamePlayers.nickname}) = ${nick.toLowerCase()}`));
   if (!player || player.kicked || !/^\d{4}$/.test(input.pin) || !pinMatches(player, input.pin)) return fail("Nick albo PIN się nie zgadza.");
   const { token, tokenHash } = newPlayerSecret();
-  await db.update(gamePlayers).set({ tokenHash }).where(eq(gamePlayers.id, player.id));
+  const lang = input.lang === undefined ? player.lang : langOf(packMeta(session.game), input.lang);
+  await db.update(gamePlayers).set({ tokenHash, lang }).where(eq(gamePlayers.id, player.id));
   await setPlayerCookie(player.id, token);
   return { ok: true };
+}
+
+/** Zmiana języka w trakcie gry (przełącznik PL/UA/RU). Następne zadania i komunikaty już w nowym języku. */
+export async function setLanguage(code: string, lang: string): Promise<Result<{ lang: Lang }>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const next = langOf(ctx.pack, lang);
+  await db.update(gamePlayers).set({ lang: next }).where(eq(gamePlayers.id, ctx.player.id));
+  return { ok: true, lang: next };
 }
 
 // ---- Mapa i zadania -----------------------------------------------------------------
