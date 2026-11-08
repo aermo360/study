@@ -81,7 +81,7 @@ export const seoWorld5: Task[] = [
       "PageRank to prawdopodobieństwo, że losowo klikający internauta trafi na stronę. Każda strona dzieli swój PR na wszystkie linki, a 15% ruchu to losowe skoki, stąd 0,15/3 dla każdej z trzech stron.",
     concepts: ["pagerank"],
     slide: { deck, index: 26 },
-    roasts: ["Losowy surfer w 15% przypadków skacze, gdzie chce. Ty w 100% zapomniałeś o skoku. 💀"],
+    roasts: ["Losowy surfer w 15% przypadków skacze, gdzie chce. Tu w 100% zapomniano o skoku. 💀"],
   },
   {
     id: "s5-quiz-linki",
@@ -91,7 +91,7 @@ export const seoWorld5: Task[] = [
     minutes: 0.6,
     prompt: "Serwis rowerowy z Wrocławia. Który link **najbardziej** pomoże jego stronie?",
     options: [
-      "Lokalny portal w artykule o trasach rowerowych poleca serwis w treści tekstu",
+      "Link w artykule lokalnego portalu o trasach rowerowych",
       "Wpis w 300 katalogach firm za 99 zł w pakiecie",
       "Link w stopce tysiąca stron zrobionych przez tę samą agencję",
       "Podpis z linkiem pod 50 komentarzami na forach",
@@ -120,7 +120,7 @@ export const seoWorld5: Task[] = [
     starter: {
       html: `<article>
   <h2>Jak przygotować rower na wiosnę</h2>
-  <p>Zacznij od przerzutki. Jeśli nie chcesz robić tego sam, <a href="/serwis/przerzutki">kliknij tutaj</a>.</p>
+  <p>Zacznij od przerzutki. Jeśli nie chcesz robić tego samodzielnie, <a href="/serwis/przerzutki">kliknij tutaj</a>.</p>
   <p>Artykuł sponsorowany. Smar do łańcucha polecamy ze <a href="https://smary-partner.pl">sklepu partnera</a>.</p>
   <h3>Komentarze</h3>
   <p class="komentarz">Bartek: a ja dętki kupuję tu <a href="https://tanie-detki.pl">tanie dętki</a></p>
@@ -129,7 +129,7 @@ export const seoWorld5: Task[] = [
     solution: {
       html: `<article>
   <h2>Jak przygotować rower na wiosnę</h2>
-  <p>Zacznij od przerzutki. Jeśli nie chcesz robić tego sam, zamów <a href="/serwis/przerzutki">regulację przerzutki od 49 zł</a>.</p>
+  <p>Zacznij od przerzutki. Jeśli nie chcesz robić tego samodzielnie, zamów <a href="/serwis/przerzutki">regulację przerzutki od 49 zł</a>.</p>
   <p>Artykuł sponsorowany. Smar do łańcucha polecamy ze <a href="https://smary-partner.pl" rel="sponsored">sklepu partnera</a>.</p>
   <h3>Komentarze</h3>
   <p class="komentarz">Bartek: a ja dętki kupuję tu <a href="https://tanie-detki.pl" rel="ugc">tanie dętki</a></p>
@@ -150,7 +150,26 @@ export const seoWorld5: Task[] = [
       "Anchor text mówi robotowi i człowiekowi, czego się spodziewać po kliknięciu. `rel=\"sponsored\"` oznacza link za pieniądze, a `rel=\"ugc\"` (user-generated content) link dodany przez użytkowników: oba mówią Google „nie ufaj w pełni”.",
     concepts: ["anchor", "rel-linki"],
     slide: { deck, index: 29 },
-    roasts: ["„Kliknij tutaj” to anchor z 2005 roku. Janusz Pozycjoner byłby dumny. Ty nie bądź."],
+    roasts: ["„Kliknij tutaj” to anchor z 2005 roku. Skansen SEO już dzwonił, chce go do kolekcji. 🏛️"],
+  },
+  {
+    id: "s5-match-zrodla",
+    world: 5,
+    type: "match",
+    difficulty: 1,
+    minutes: 1.5,
+    prompt: "Serwis rowerowy chce zdobywać linki uczciwie, bez kupowania. Połącz źródło dobrych linków z przykładem.",
+    pairs: [
+      { left: "Dane i badania", right: "Raport „Ile kosztuje serwis roweru w 10 miastach”, który cytują portale" },
+      { left: "Narzędzia", right: "Kalkulator rozmiaru roweru, do którego od lat linkują blogi i fora" },
+      { left: "Ekspert w mediach", right: "Komentarz mechanika dla dziennikarza przed sezonem rowerowym" },
+      { left: "Lokalne relacje", right: "Współpraca z klubem kolarskim i sponsoring osiedlowych zawodów" },
+    ],
+    explain:
+      "Linków się nie kupuje: daje się ludziom powód, żeby polecili stronę. Własne dane (digital PR), przydatne narzędzie, wiedza eksperta i lokalne relacje to treści warte linkowania (po angielsku linkable assets).",
+    concepts: ["link-building"],
+    slide: { deck, index: 81 },
+    roasts: ["Pakiet 5000 katalogów nie załapał się na tę listę. Sprawdzone dwa razy. 📋"],
   },
   {
     id: "s5-swipe-jakosc",
@@ -200,6 +219,32 @@ export const seoWorld5: Task[] = [
     slide: { deck, index: 84 },
   },
   {
+    id: "s5-quiz-aktualizacja",
+    world: 5,
+    type: "quiz",
+    difficulty: 2,
+    minutes: 1,
+    prompt:
+      "Ruch z Google spadł w marcu o 30%. W Search Console **nie ma** komunikatu o ręcznym działaniu, a Google ogłosił w tym czasie aktualizację główną. Technicznie wszystko działa. Co robicie?",
+    options: [
+      "Poprawiacie jakość stron i czekacie na kolejną aktualizację",
+      "Wysyłacie prośbę o ponowne rozpatrzenie w Search Console",
+      "Wysyłacie disavow na wszystkie linki z ostatniego roku",
+      "Przenosicie serwis na nową domenę, żeby zacząć od zera",
+    ],
+    answer: 0,
+    whyWrong: {
+      1: "Prośbę o ponowne rozpatrzenie składa się po karze ręcznej. Kary nie ma, więc nie ma czego rozpatrywać.",
+      2: "Aktualizacja główna to nowa ocena wszystkich stron, nie kara za linki. Disavow na wszystko może odciąć linki, które pomagały.",
+      3: "Nowa domena zaczyna bez linków i historii, a słabe treści przeniesiecie razem z problemem. Tracicie dużo, nie naprawiacie nic.",
+    },
+    explain:
+      "Aktualizacja główna (core update) to szeroka zmiana systemów rankingowych, kilka razy w roku (w 2026: marzec i maj, ok. 12 dni każda). Nie ma komunikatu dla strony, bo to nie kara: poprawia się jakość, a efekt widać zwykle przy kolejnej aktualizacji.",
+    concepts: ["core-update", "kara-reczna"],
+    slide: { deck, index: 88 },
+    roasts: ["Prośba o ponowne rozpatrzenie bez kary? Jak odwołanie od mandatu, którego nikt nie wystawił. 🚓"],
+  },
+  {
     id: "s5-match-spam",
     world: 5,
     type: "match",
@@ -227,7 +272,7 @@ export const seoWorld5: Task[] = [
     prompt:
       "Narzędzie SEO świeci na czerwono: 120 „toksycznych” linków z dziwnych katalogów. W Search Console **nie ma** żadnego komunikatu o karze. Co robisz?",
     options: [
-      "Nic pilnego: słabe linki Google zwykle ignoruje, a disavow ma sens po karze albo przy ataku",
+      "Nic pilnego: obserwujesz i nie wysyłasz disavow",
       "Od razu wysyłasz plik disavow ze wszystkimi 120 linkami",
       "Kupujesz 120 dobrych linków, żeby wyrównać bilans",
       "Przenosisz stronę na nową domenę, zanim kara przyjdzie",
@@ -255,9 +300,9 @@ export const seoWorld5: Task[] = [
     minutes: 0.7,
     prompt:
       "Ten sam układ: **A** → B i C, **B** → C, **C** → A, start po 0,33. Wzór: `0,15/3 + 0,85 × suma (PR linkującej / liczba jej linków)`. Ile wynosi **PR strony C po pierwszym kroku**? Podaj w setnych.",
-    answer: 0.48,
-    // 0,47 (liczone z 0,33) i 0,48 (z dokładną 1/3, jak na slajdzie) są oba poprawne.
-    tolerance: 0.011,
+    answer: 0.475,
+    // 0,47 (liczone z 0,33) i 0,48 (z dokładną 1/3, jak na slajdzie) są oba poprawne, nic więcej.
+    tolerance: 0.006,
     unit: "PR",
     whyWrong: {
       0.33: "To start. Na C głosują dwie strony naraz: połowa A i cała B.",
@@ -283,13 +328,13 @@ export const seoWorld5: Task[] = [
       "Blog dostaje 200 zł za link do sklepu i nigdzie tego nie oznacza",
       "Dziennikarz cytuje Twoje badanie cen serwisu i linkuje źródło",
       "Forum rowerowe linkuje do Twojego kalkulatora rozmiaru roweru",
-      "Klub kolarski dziękuje sponsorowi zawodów linkiem na stronie wydarzenia",
+      "Lokalny portal opisuje Twój serwis w artykule o nowych firmach na Nadodrzu",
     ],
     answer: 0,
     whyWrong: {
       1: "To digital PR: własne dane, które media chętnie cytują. Wzorowy link.",
       2: "Narzędzie, do którego ludzie linkują sami, to link zdobyty uczciwie i na lata.",
-      3: "Lokalne relacje i sponsoring wydarzeń to naturalne źródło linków.",
+      3: "Redakcja sama postanowiła Was opisać: to naturalny link lokalny.",
     },
     explain: "Kupowanie i sprzedawanie linków, masowe wymiany, farmy i linki z automatu to schematy linków. Płatny link jest w porządku tylko z `rel=\"sponsored\"`.",
     concepts: ["jakosc-linkow"],
@@ -333,7 +378,7 @@ export const seoWorld5: Task[] = [
   Polecam: <a href="https://forum-rowerowe.pl" rel="[[1]]">forum</a>
 </p>`,
     gaps: [
-      { accept: ["regulacja hamulców od 39 zł"], options: ["regulacja hamulców od 39 zł", "kliknij tutaj", "więcej", "link"], why: "Anchor opisuje cel: co jest po kliknięciu i za ile. „Kliknij tutaj” i „więcej” nic nie mówią." },
+      { accept: ["regulacja hamulców od 39 zł"], options: ["regulacja hamulców od 39 zł", "kliknij tutaj, żeby dowiedzieć się więcej", "sprawdź szczegóły naszej oferty", "rowery dziecięce 20 cali w promocji"], why: "Anchor opisuje cel: co jest po kliknięciu i za ile. „Kliknij tutaj” i „sprawdź szczegóły” nic nie mówią, a „rowery dziecięce” opisują zupełnie inną stronę niż cennik hamulców." },
       { accept: ["ugc"], options: ["ugc", "sponsored", "nofollow", "canonical"], why: "Link dodany przez użytkownika to `ugc` (user-generated content). `sponsored` jest dla płatnych, `canonical` w ogóle nie jest do linków w treści." },
     ],
     explain: "Tekst linku mówi robotowi i człowiekowi, czego się spodziewać. Link od użytkownika oznaczasz `rel=\"ugc\"`, płatny `rel=\"sponsored\"`, a niepolecany `rel=\"nofollow\"`.",
@@ -445,10 +490,58 @@ export const seoWorld5: Task[] = [
     whyWrong: {
       1: "Nagroda za pozytywną ocenę jest zakazana. Takie opinie znikają.",
       2: "Kupione opinie to fałszywe opinie: usunięcie przez Google i kara UOKiK.",
-      3: "Złej opinii sam nie usuniesz, a fałszywe od znajomych to też manipulacja.",
+      3: "Złej opinii nie da się tak po prostu usunąć, a fałszywe od znajomych to też manipulacja.",
     },
     explain: "W SEO lokalnym liczą się trafność, odległość i rozpoznawalność, a opinie budują tę ostatnią. Prosisz, nie kupujesz, odpowiadasz na każdą i nie nagradzasz za oceny.",
     concepts: ["opinie", "seo-lokalne"],
     slide: { deck, index: 84 },
+  },
+  {
+    id: "s5-r-zrodla",
+    world: 5,
+    rematch: true,
+    type: "quiz",
+    difficulty: 1,
+    minutes: 0.5,
+    prompt: "Serwis chce linków, które będą przychodzić latami, bez płacenia za każdy z osobna. Co najlepiej zbudować?",
+    options: [
+      "Darmowy kalkulator rozmiaru roweru dla rodziców",
+      "Pakiet wpisów w 300 katalogach firm z całej Polski",
+      "Wymianę linków z pięćdziesięcioma innymi serwisami",
+      "Artykuł sponsorowany na portalu, bez żadnego oznaczenia",
+    ],
+    answer: 0,
+    whyWrong: {
+      1: "Katalogi hurtem to linki, których nikt nie czyta, a Google zwykle je ignoruje.",
+      2: "Masowe wymiany linków to schemat linków. Nikt tu nikogo naprawdę nie poleca.",
+      3: "Artykuł sponsorowany jest dozwolony jako reklama, ale z oznaczeniem i `rel=\"sponsored\"`. Bez tego to schemat linków.",
+    },
+    explain: "Narzędzie, z którego ludzie korzystają, zdobywa linki samo i latami. To treść warta linkowania (linkable asset), obok własnych danych, komentarzy eksperta i lokalnych relacji.",
+    concepts: ["link-building"],
+    slide: { deck, index: 81 },
+  },
+  {
+    id: "s5-r-kara",
+    world: 5,
+    rematch: true,
+    type: "quiz",
+    difficulty: 2,
+    minutes: 0.5,
+    prompt: "Ruch spadł, a w Search Console jest komunikat o **ręcznym działaniu** za nienaturalne linki prowadzące do witryny. Co po kolei?",
+    options: [
+      "Usunąć złe linki albo zgłosić je w disavow, potem złożyć prośbę o ponowne rozpatrzenie",
+      "Nic nie robić i spokojnie czekać na kolejną aktualizację główną Google",
+      "Najpierw złożyć prośbę o ponowne rozpatrzenie, a linki posprzątać kiedyś później",
+      "Dopisać 50 nowych artykułów na blogu, a kara z czasem zniknie sama",
+    ],
+    answer: 0,
+    whyWrong: {
+      1: "Czekanie na aktualizację to recepta na core update. Kara ręczna nie minie sama, bo dotyczy konkretnego naruszenia.",
+      2: "Prośba bez naprawy zostanie odrzucona. Najpierw usuwa się problem, potem prosi o ponowne rozpatrzenie.",
+      3: "Nowe treści nie usuwają nienaturalnych linków. Kara zostaje, dopóki naruszenie nie zniknie.",
+    },
+    explain: "Kara ręczna to konkretne naruszenie z komunikatem w Search Console. Naprawia się je (tu: usunięcie linków albo disavow), a potem składa prośbę o ponowne rozpatrzenie (reconsideration request). Aktualizacja główna nie ma komunikatu i nie ma prośby.",
+    concepts: ["kara-reczna", "core-update"],
+    slide: { deck, index: 88 },
   },
 ];

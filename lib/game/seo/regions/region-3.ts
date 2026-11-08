@@ -46,7 +46,7 @@ export const seoRegion3: Region = {
     "Meta description nie podbije pozycji, ale podbije kliknięcia. Sos nie zmienia mięsa, a jednak bez sosu nikt nie je.",
     "Potwór pokonany źle wraca jako Zemsta Buga. Rewanż to drugie podejście do sufletu.",
     "W lesie przypraw na północnym zachodzie jedno drzewo pachnie inaczej. Sprawdź, bambiku.",
-    "Jeden `<h1>` na stronę. Dwa `<h1>` to jak dwóch szefów kuchni: ktoś w końcu rzuci patelnią.",
+    "Zwykle jeden `<h1>` na stronę, z tematem strony. Dwa krzyczące `<h1>` to jak dwóch szefów kuchni: ktoś w końcu rzuci patelnią.",
   ],
   quests: [
     {
@@ -82,6 +82,24 @@ export const seoRegion3: Region = {
         "Nie no, essa. Masz łyżkę od sosu. Mieszaj z głową.",
       ],
       reward: { hat: "🥄", title: "Mistrz sosu JSON-LD" },
+    },
+    {
+      id: "qs3-kelner",
+      giver: "kelner",
+      title: "Danie dnia: obrazy z własnej kuchni",
+      intro: [
+        "Dzień dobry, Kelner Lazy, do usług. Mam kłopot z zamówieniem.",
+        "Ktoś kazał podawać zdjęcie główne z `loading=\"lazy\"`. Goście czekają na przystawkę, a LCP rośnie jak rachunek.",
+        "A w karcie dań poradnik złożony z gotowców: tabela od producenta, zdjęcie z banku i wstęp, który zna każdy.",
+        "Po sali krążą dwa potwory od tego bałaganu. Proszę je obsłużyć. Napiwek gwarantowany.",
+      ],
+      taskIds: ["s3-code-obrazy", "s3-hotspot-gain"],
+      outro: [
+        "Zdjęcie główne podane od razu, galeria dowożona przy przewijaniu, każdy talerz z wymiarami.",
+        "A poradnik ma w końcu coś z własnej kuchni: test, kalkulator i zdjęcia z przymiarki.",
+        "Proszę, srebrna taca. Tylko jej nie ładujcie leniwie.",
+      ],
+      reward: { hat: "🍽️", title: "Kelner pierwszego ekranu" },
     },
   ],
   entities: [
@@ -119,7 +137,7 @@ export const seoRegion3: Region = {
       lines: [
         "Panie, ja mam sprawdzony przepis: `meta keywords`, sto fraz po przecinku, gęstość 3%.",
         "Że Google to ignoruje od 2009? Fake news. U mnie działało. W 2008.",
-        "Kup pan ode mnie pakiet „Title Max”: 200 znaków samych słów kluczowych. Sześć… siedem złotych za znak. 🤷",
+        "Kup pan ode mnie pakiet „Title Max”: 200 znaków samych słów kluczowych. Płatne od przecinka. 🤷",
       ],
     },
     {
@@ -130,6 +148,7 @@ export const seoRegion3: Region = {
       name: "Kelner Lazy",
       emoji: "🤵",
       role: "podaje obrazy z opóźnieniem",
+      questId: "qs3-kelner",
       lines: [
         "Dzień dobry. Ja podaję zdjęcia z `loading=\"lazy\"`. Danie przyniosę, jak pan do niego przewinie.",
         "Zdjęcie na samej górze? To podaję od razu, bez lazy. Inaczej LCP zje mnie żywcem.",
@@ -169,7 +188,7 @@ export const seoRegion3: Region = {
       x: 25,
       y: 13,
       title: "Etykieta na słoiku",
-      text: "Dane strukturalne w **JSON-LD** (`schema.org`), np. `Product` z ceną i oceną. FAQ i HowTo w 2026 prawie nie dają wyróżnień. Data ważności: 2023.",
+      text: "Dane strukturalne w **JSON-LD** (`schema.org`), np. `Product` z ceną i oceną. FAQ i HowTo nie dają wyróżnień (HowTo od 2023, FAQ od 2026). Data ważności: 2023 i 2026.",
     },
     {
       kind: "sign",
@@ -201,10 +220,10 @@ export const seoRegion3: Region = {
       x: 14,
       y: 3,
       taskId: "s3-quiz-title",
-      name: "Skibidi Clickbait",
+      name: "Wędkarz Kliknięć",
       emoji: "🎣",
       taunt: "Mój tytuł to „Kategoria 17”. Albo „Strona główna”. Albo sto fraz po przecinku. Który klikniesz, hę?",
-      defeat: "Clickbait złowiony. Teraz ma tytuł z frazą na początku i marką na końcu. Aura +100.",
+      defeat: "Wędkarz sam dał się złowić. Teraz ma tytuł z frazą na początku i marką na końcu. Aura +100.",
     },
     {
       kind: "monster",
@@ -214,7 +233,7 @@ export const seoRegion3: Region = {
       taskId: "s3-swipe-mity",
       name: "Licznik Słów 3000",
       emoji: "📏",
-      taunt: "Masz mniej niż 3000 słów? To nie przepis, to kartka z lodówki. Tak mówi stary poradnik z 2009.",
+      taunt: "Masz mniej niż 1000 słów? To nie przepis, to kartka z lodówki. Tak mówi stary poradnik z 2009.",
       defeat: "Licznik się przegrzał. Okazało się, że Google nigdy go nie używał. Press F.",
     },
     {
@@ -223,10 +242,10 @@ export const seoRegion3: Region = {
       x: 20,
       y: 7,
       taskId: "s3-code-head",
-      name: "Upychacz Słów",
+      name: "Tłusty Title",
       emoji: "🐷",
       taunt: "Rowery, rowery dziecięce, tanie rowery, rower 20 cali… i jeszcze Wrocław. Zmieszczę wszystko w jednym `<title>`!",
-      defeat: "Upychacz na diecie. Tytuł ma 60 znaków, a opis w końcu coś mówi.",
+      defeat: "Tłusty Title na diecie. Tytuł ma 60 znaków, a opis w końcu coś mówi.",
     },
     {
       kind: "monster",
@@ -273,6 +292,30 @@ export const seoRegion3: Region = {
       emoji: "🦑",
       taunt: "`{ \"@type\": \"???\", \"priceCurrency\": \"???\" }`. Moje macki to same luki. Zgadnij, co w nich było.",
       defeat: "Kraken zamknął ostatni nawias i odpłynął. Cena w PLN, gwiazdki na miejscu.",
+    },
+
+    // ---- Potwory: quest Kelnera (obrazy, information gain) ----
+    {
+      kind: "monster",
+      id: "m-leniwiec",
+      x: 31,
+      y: 14,
+      taskId: "s3-code-obrazy",
+      name: "Leniwiec Hero",
+      emoji: "🦥",
+      taunt: "Jestem zdjęciem z samej góry i mam `loading=\"lazy\"`. Wczytam się, jak mi się zechce. LCP? Nie znam pana.",
+      defeat: "Leniwiec wczytuje się od razu, galeria czeka na przewinięcie, a układ już nie skacze.",
+    },
+    {
+      kind: "monster",
+      id: "m-papuga",
+      x: 19,
+      y: 16,
+      taskId: "s3-hotspot-gain",
+      name: "Papuga z Pierwszej Dziesiątki",
+      emoji: "🦜",
+      taunt: "Wybór roweru to ważna decyzja! Wybór roweru to ważna decyzja! Mówię to samo co dziesięć innych stron. Krrra.",
+      defeat: "Papuga zamilkła. Własnego testu, kalkulatora i zdjęć z przymiarki nie umiała powtórzyć.",
     },
   ],
 };

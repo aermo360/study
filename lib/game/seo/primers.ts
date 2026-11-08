@@ -25,7 +25,7 @@ export const SEO_PRIMERS: Record<number, Primer> = {
       "**Title** ok. 50–60 znaków (ok. 600 px): słowo kluczowe na początku, marka na końcu. Google przepisuje nawet 61% tytułów.",
       "**Meta description** ok. 150–160 znaków. Nie zmienia pozycji, ale zmienia kliknięcia.",
       "Jeden `<h1>`, sekcje w `<h2>`, bez przeskakiwania poziomów. URL krótki, małymi literami, z myślnikami.",
-      "Dane strukturalne w **JSON-LD** (`schema.org`), np. `Product` z ceną i oceną. FAQ i HowTo w 2026 prawie nie dają wyróżnień.",
+      "Dane strukturalne w **JSON-LD** (`schema.org`), np. `Product` z ceną i oceną. FAQ i HowTo nie dają wyróżnień (HowTo od 2023, FAQ od 2026).",
     ],
     example: {
       lang: "html",

@@ -65,6 +65,68 @@ export const seoWorld2: Task[] = [
     slide: { deck, index: 18 },
   },
   {
+    id: "s2-cloze-zapytanie",
+    world: 2,
+    type: "cloze",
+    difficulty: 1,
+    minutes: 1.2,
+    prompt: "Zanim Google czegoś poszuka, rozbiera zapytanie na części. Co mówi mu każdy kawałek?",
+    code: `zapytanie: tani rower dla dziecka 6 lat wrocław
+
+tani               → [[0]]
+rower              → [[1]]
+dla dziecka 6 lat  → [[2]]
+wrocław            → [[3]]`,
+    gaps: [
+      {
+        accept: ["oczekiwanie ceny"],
+        options: ["oczekiwanie ceny", "rodzaj produktu", "dla kogo i jaki rozmiar", "miejsce, czyli wyniki lokalne"],
+        why: "„Tani” to oczekiwanie ceny: Google chętniej pokaże promocje, porównywarki i tańsze modele.",
+      },
+      {
+        accept: ["rodzaj produktu"],
+        options: ["rodzaj produktu", "oczekiwanie ceny", "dla kogo i jaki rozmiar", "miejsce, czyli wyniki lokalne"],
+        why: "„Rower” to sam produkt, czyli rdzeń zapytania. Reszta słów go zawęża.",
+      },
+      {
+        accept: ["dla kogo i jaki rozmiar"],
+        options: ["dla kogo i jaki rozmiar", "rodzaj produktu", "oczekiwanie ceny", "miejsce, czyli wyniki lokalne"],
+        why: "„Dla dziecka 6 lat” mówi, dla kogo, a pośrednio o rozmiarze: wiek dziecka podpowiada rozmiar koła.",
+      },
+      {
+        accept: ["miejsce, czyli wyniki lokalne"],
+        options: ["miejsce, czyli wyniki lokalne", "dla kogo i jaki rozmiar", "rodzaj produktu", "oczekiwanie ceny"],
+        why: "Nazwa miasta to intencja lokalna: Google pokaże mapę z firmami i sklepy we Wrocławiu.",
+      },
+    ],
+    explain:
+      "Google rozbiera zapytanie na części: produkt, cenę, odbiorcę z rozmiarem i miejsce. Do tego dokłada kontekst, którego w zapytaniu nie ma: miejsce, urządzenie, język, porę roku i poprzednie wyszukiwanie.",
+    concepts: ["anatomia-zapytania"],
+    slide: { deck, index: 19 },
+    roasts: ["„Wrocław” jako rodzaj produktu? Rower marki Wrocław, edycja limitowana z krasnalem."],
+  },
+  {
+    id: "s2-duel-temat",
+    world: 2,
+    type: "duel",
+    difficulty: 2,
+    minutes: 0.8,
+    prompt: "Sklep chce wygrać zapytania o rower dla sześciolatka. Który plan treści jest lepszy?",
+    html: `Zapytania o tę samą potrzebę:
+rower dla 6-latka · rower dla sześciolatka
+rowerek 6 lat · jaki rower dla 6 latka`,
+    a: "Plan A: 4 podstrony, po jednej na każdą odmianę frazy. Fraza w tytule, w nagłówku i w każdym akapicie.",
+    b: "Plan B: jedna strona. Odpowiedź w pierwszym zdaniu, tabela rozmiarów do wzrostu i odpowiedzi na kolejne pytania.",
+    answer: "b",
+    whyWrong:
+      "Cztery podstrony na odmiany jednej frazy to cztery słabe strony, które walczą ze sobą o te same wyniki. Google i tak rozumie, że to jedna potrzeba, więc wygrywa jedna mocna strona.",
+    explain:
+      "Pisz pod temat, a nie pod frazę: jedna mocna strona na jedną potrzebę, z odpowiedzią, konkretami (tabela, liczby, zdjęcia) i odpowiedziami na pytania, które padną za chwilę. Odmiany frazy Google łączy sam.",
+    concepts: ["trafnosc"],
+    slide: { deck, index: 23 },
+    roasts: ["Cztery podstrony o tym samym to nie strategia, to kanibal z abonamentem."],
+  },
+  {
     id: "s2-hotspot-serp",
     world: 2,
     type: "hotspot",
@@ -148,6 +210,116 @@ export const seoWorld2: Task[] = [
     slide: { deck, index: 45 },
   },
   {
+    id: "s2-code-klaster",
+    world: 2,
+    type: "code",
+    variant: "fix",
+    difficulty: 2,
+    minutes: 2.5,
+    edit: "html",
+    prompt:
+      "To strona filar „Rowery dziecięce: jak wybrać”. Zamień listę na linki do trzech stron szczegółowych klastra (adresy w komentarzu). Każdy link ma mówić, dokąd prowadzi: **bez** „kliknij tutaj” i bez `href=\"#\"`.",
+    starter: {
+      html: `<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Rowery dziecięce: jak wybrać – Szprycha</title>
+</head>
+<body>
+  <h1>Rowery dziecięce: jak wybrać</h1>
+  <p>Przewodnik po całym temacie. Szczegóły znajdziesz w poradnikach:</p>
+  <!-- Strony szczegółowe klastra:
+    /poradnik/rozmiar-roweru     Rozmiar roweru do wzrostu dziecka
+    /poradnik/rowerek-biegowy    Rowerek biegowy czy boczne kółka
+    /poradnik/kask-dla-dziecka   Kask dla dziecka: jak dobrać
+  -->
+  <ul>
+    <li>Rozmiar roweru do wzrostu dziecka</li>
+    <li>Rowerek biegowy czy boczne kółka? <a href="#">Kliknij tutaj</a></li>
+    <li>Kask dla dziecka: jak dobrać</li>
+  </ul>
+</body>
+</html>`,
+    },
+    solution: {
+      html: `<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Rowery dziecięce: jak wybrać – Szprycha</title>
+</head>
+<body>
+  <h1>Rowery dziecięce: jak wybrać</h1>
+  <p>Przewodnik po całym temacie. Szczegóły znajdziesz w poradnikach:</p>
+  <ul>
+    <li><a href="/poradnik/rozmiar-roweru">Rozmiar roweru do wzrostu dziecka</a></li>
+    <li><a href="/poradnik/rowerek-biegowy">Rowerek biegowy czy boczne kółka</a></li>
+    <li><a href="/poradnik/kask-dla-dziecka">Kask dla dziecka: jak dobrać</a></li>
+  </ul>
+</body>
+</html>`,
+    },
+    rules: [
+      {
+        id: "rozmiar",
+        kind: "text",
+        sel: 'a[href="/poradnik/rozmiar-roweru"]',
+        pattern: "rozmiar",
+        fail: "Link do `/poradnik/rozmiar-roweru`: {actual}. Potrzebny link z tekstem o rozmiarze roweru.",
+      },
+      {
+        id: "biegowy",
+        kind: "text",
+        sel: 'a[href="/poradnik/rowerek-biegowy"]',
+        pattern: "biegow",
+        fail: "Link do `/poradnik/rowerek-biegowy`: {actual}. Tekst linku ma mówić, że chodzi o rowerek biegowy.",
+      },
+      {
+        id: "kask",
+        kind: "text",
+        sel: 'a[href="/poradnik/kask-dla-dziecka"]',
+        pattern: "kask",
+        fail: "Link do `/poradnik/kask-dla-dziecka`: {actual}. Potrzebny link z tekstem o kasku.",
+      },
+      { id: "hash", kind: "absent", sel: 'a[href="#"]', fail: "Linków `href=\"#\"` jest {actual}. Taki link prowadzi donikąd: wpisz adres strony szczegółowej." },
+      { id: "tutaj", kind: "source", in: "html", pattern: "kliknij tutaj", negate: true, fail: "Na stronie wciąż jest „kliknij tutaj”. Ten tekst nie mówi ani robotowi, ani człowiekowi, dokąd prowadzi link." },
+    ],
+    hints: [
+      "Owiń każdy punkt listy w `<a href=\"…\">` z adresem z komentarza. Tekstem linku niech będzie sam tytuł poradnika.",
+      '<li><a href="/poradnik/___">Rozmiar roweru do wzrostu dziecka</a></li>',
+    ],
+    explain:
+      "Klaster tematyczny to filar i strony szczegółowe połączone linkami: filar linkuje do każdej strony szczegółowej, a każda z nich z powrotem do filaru. Opisowy tekst linku mówi robotowi i człowiekowi, o czym jest strona docelowa.",
+    concepts: ["klastry"],
+    slide: { deck, index: 50 },
+    roasts: ["Filar bez linków to kolumna w szczerym polu: stoi dumnie i nic nie podtrzymuje."],
+  },
+  {
+    id: "s2-numeric-ogon",
+    world: 2,
+    type: "numeric",
+    difficulty: 2,
+    minutes: 1.5,
+    prompt:
+      "Głowa: „rowery”, 60 000 wyszukiwań miesięcznie, sklep na pozycji 30 z CTR 0,2%, czyli 120 kliknięć. Długi ogon: **300 fraz** po **40 wyszukiwań** miesięcznie, każda na pozycji 1 z CTR **10%**. Ile kliknięć miesięcznie daje długi ogon?",
+    answer: 1200,
+    unit: "kliknięć",
+    whyWrong: {
+      120: "120 to kliknięcia z głowy (60 000 × 0,2%). Długi ogon: 300 × 40 × 10% = 1200.",
+      12000: "12 000 to wszystkie wyszukiwania fraz z ogona (300 × 40). Klika tylko 10% z nich.",
+      4: "4 kliknięcia daje jedna fraza (40 × 10%). Fraz jest 300.",
+      30: "300 × 10% = 30: zabrakło 40 wyszukiwań każdej frazy.",
+      1320: "To suma głowy i ogona. Pytanie dotyczy samego ogona.",
+    },
+    fallbackWhy: "300 fraz × 40 wyszukiwań = 12 000 wyszukiwań. 10% z nich to 1200 kliknięć, dziesięć razy więcej niż z „rowerów” na pozycji 30.",
+    explain:
+      "Każda fraza z długiego ogona jest rzadka, ale razem dają większość ruchu. Do tego mają jasną intencję, małą konkurencję i łatwiej o sprzedaż, więc mała firma wygrywa tam, gdzie na „rower” nie ma szans.",
+    concepts: ["long-tail"],
+    slide: { deck, index: 46 },
+    roasts: ["Pozycja 30 na „rowery” to jak koncert na stadionie, tylko z miejscem na parkingu."],
+  },
+  {
     id: "s2-quiz-liczby",
     world: 2,
     type: "quiz",
@@ -155,7 +327,7 @@ export const seoWorld2: Task[] = [
     minutes: 0.6,
     prompt: "Przy frazie są cztery liczby: wolumen, trudność, CPC i sezonowość. Co zwykle oznacza **wysoki CPC**?",
     options: [
-      "Że fraza dobrze sprzedaje, bo reklamodawcy płacą dużo za kliknięcie",
+      "Że fraza ma dużą wartość biznesową",
       "Że frazę wpisuje dużo osób w miesiącu",
       "Że trudno wejść do pierwszej dziesiątki bezpłatnych wyników",
       "Że ludzie szukają jej głównie wiosną",
@@ -194,7 +366,11 @@ potem:     strona [[3]] „Rowery dziecięce: jak wybrać”
         options: ["kanibalizacja", "duplikat techniczny", "kara ręczna", "noindex"],
         why: "Dwie własne strony walczą o tę samą frazę, Google skacze między nimi i żadna nie jest silna. To kanibalizacja.",
       },
-      { accept: ["301"], options: ["301", "302", "404", "200"], why: "301 to przekierowanie na stałe: przenosi sygnały na stronę, która zostaje. 302 jest tymczasowe." },
+      {
+        accept: ["301"],
+        options: ["301", "302", "404", "200"],
+        why: "301 to przekierowanie na stałe: przenosi sygnały na stronę, która zostaje. 302 jest tymczasowe. Drugie wyjście: zamiast łączyć, rozdziel intencje: poradnik odpowiada na pytanie i linkuje do kategorii.",
+      },
       {
         accept: ["podstrona"],
         options: ["podstrona", "fraza", "domena", "kategoria"],
@@ -237,6 +413,31 @@ potem:     strona [[3]] „Rowery dziecięce: jak wybrać”
     explain: "BERT (Bidirectional Encoder Representations from Transformers) czyta słowo razem z tym, co stoi przed nim i po nim. Dlatego rozumie „z”, „do”, „bez” i „dla”.",
     concepts: ["trafnosc"],
     slide: { deck, index: 22 },
+  },
+  {
+    id: "s2-r-kontekst",
+    world: 2,
+    rematch: true,
+    type: "quiz",
+    difficulty: 1,
+    minutes: 0.5,
+    prompt: "Dwie osoby wpisują to samo: „serwis rowerowy”. Jedna jest we Wrocławiu, druga w Gdańsku. Dlaczego widzą inne wyniki?",
+    options: [
+      "Google dokłada kontekst, którego nie ma w zapytaniu, np. miejsce",
+      "Google losuje kolejność wyników przy każdym wyszukiwaniu",
+      "Każde miasto ma osobny indeks z innymi stronami",
+      "Wyniki zależą od tego, kto szybciej kliknie pierwszy wynik",
+    ],
+    answer: 0,
+    whyWrong: {
+      1: "Wyniki nie są losowe. Różnią się, bo różni się kontekst wyszukiwania.",
+      2: "Indeks jest wspólny. Google wybiera z niego strony, biorąc pod uwagę miejsce osoby, która szuka.",
+      3: "Kolejność nie zależy od wyścigu na kliknięcia. „Serwis” to usługa lokalna, więc liczy się, gdzie jesteś.",
+    },
+    explain:
+      "Google rozbiera zapytanie na części (produkt, cena, odbiorca, miejsce) i dokłada kontekst: miejsce, urządzenie, język, porę roku i poprzednie wyszukiwanie. Przy usługach lokalnych miejsce zmienia wyniki najbardziej.",
+    concepts: ["anatomia-zapytania"],
+    slide: { deck, index: 19 },
   },
   {
     id: "s2-r-jaguar",
@@ -379,9 +580,9 @@ liczby wyszukiwań podane przez czat AI → [[3]]`,
         why: "Search Console pokazuje prawdziwe dane Twojej witryny. Ahrefs tylko je szacuje.",
       },
       {
-        accept: ["zmyślone"],
-        options: ["zmyślone", "dokładne", "z Google Ads", "z Trends"],
-        why: "Czaty AI nie znają wolumenów. Nadają się do burzy mózgów i grupowania fraz, a nie do liczb.",
+        accept: ["niewiarygodne"],
+        options: ["niewiarygodne", "dokładne", "z Google Ads", "z Trends"],
+        why: "Czaty AI nie mają danych o wolumenach: liczby bywają zmyślone. Nadają się do burzy mózgów i grupowania fraz, a nie do liczb.",
       },
     ],
     explain: "Wolumen i CPC z Planera, sezonowość z Trends, własne frazy z Search Console, a trudność z płatnych narzędzi (Ahrefs, Semrush, Senuto). Wszystkie wolumeny to szacunki.",

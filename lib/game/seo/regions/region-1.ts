@@ -1,6 +1,6 @@
 /**
  * Gra SEO, region 1 · Wioska Robotów (świat 1, seo-wyklad S1–S16).
- * NPC to parodie z przerobionymi imionami (Googlebot Gucio, Janusz Pozycjoner 2009, Kodziulo), teksty są własne.
+ * NPC to parodie z przerobionymi imionami (Googlebot Gucio, Janusz Pozycjoner 2009, Kodziulo, Sołtyska Kanonia), teksty są własne.
  */
 import type { Region } from "../../adventure/types";
 
@@ -56,10 +56,10 @@ export const seoRegion1: Region = {
       intro: [
         "BIP. Jestem Googlebot Gucio. Chodzę po linkach i ściągam strony. BIP BIP.",
         "Dziś pierwszy dzień w pracy i wszystko mi się pomieszało: kolejność etapów, puste divy, skorowidz do góry nogami.",
-        "A jedna strona udaje pięć różnych. Nie wiem, którą zapisać w indeksie.",
+        "A szef mówi, że mam jakiś budżet indeksowania. Sklep obok ma sto tysięcy adresów z sortowania i zjada mi cały dzień.",
         "Pomożesz? Przyniosę ci kawę z serwerowni. Tylko nie wylej jej na kable.",
       ],
-      taskIds: ["s1-order-etapy", "s1-quiz-js", "s1-cloze-indeks", "s1-code-canonical"],
+      taskIds: ["s1-order-etapy", "s1-swipe-budzet", "s1-quiz-js", "s1-cloze-indeks"],
       outro: [
         "BIP! Odkryte, pobrane, wyrenderowane, zaindeksowane. Ranking już nie mój problem.",
         "Masz antenkę robota. Teraz też słyszysz, jak strony szepczą swoje adresy.",
@@ -67,15 +67,31 @@ export const seoRegion1: Region = {
       reward: { hat: "🛰️", title: "Operator crawla" },
     },
     {
+      id: "qs1-soltyska",
+      giver: "soltyska",
+      title: "Spis mieszkańców",
+      intro: [
+        "Dzień dobry, Sołtyska Kanonia. Prowadzę spis mieszkańców wioski, każdy pod jednym adresem. Tak było od zawsze.",
+        "A teraz jedna strona melduje się pięć razy: z `www`, bez `www`, z `http`, z jakimś `?utm_source=fb`. Cztery klony i jeden oryginał.",
+        "Wskaż mi duplikaty i wpisz do księgi jeden główny adres. Za porządek w papierach dostaniesz pieczątkę.",
+      ],
+      taskIds: ["s1-code-canonical", "s1-hotspot-duplikaty"],
+      outro: [
+        "Klony wypisane, jeden adres kanoniczny w księdze. Wszystkie sygnały pod jednym dachem, jak należy.",
+        "Masz kartotekę sołectwa. Od dziś każdy duplikat musi się u ciebie wylegitymować.",
+      ],
+      reward: { hat: "📇", title: "Strażnik jednego adresu" },
+    },
+    {
       id: "qs1-janusz",
       giver: "janusz",
       title: "Gdzie się podziały moje triki",
       intro: [
         "Witam, Janusz Pozycjoner, w branży od 2009. Wtedy wystarczyło wpisać „rower” czterdzieści razy w stopce.",
-        "Teraz nic nie działa! Linki z farmy? Penguin. Sto podstron o tym samym? Panda. Skandal.",
+        "Teraz nic nie działa! Linki z farmy? Penguin. Sto podstron o tym samym? Panda. A potem jakiś BERT, Helpful Content i tryb AI. Już nie pamiętam, co było pierwsze.",
         "A w wiosce gadają, że z wycieku wiadomo, jak oszukać Google. Sprawdź, co jest prawdą, bo już się pogubiłem.",
       ],
-      taskIds: ["s1-quiz-sem", "s1-match-triki", "s1-swipe-wyciek"],
+      taskIds: ["s1-quiz-sem", "s1-order-algorytmy", "s1-match-triki", "s1-swipe-wyciek"],
       outro: [
         "Czyli… sztuczki działają krótko, a strona dla ludzi działa latami? Muszę to przemyśleć. Może nawet zdejmę ten kapelusz.",
         "Masz moją latarkę. Świeć nią na mity z internetu, niech uciekają jak karaluchy.",
@@ -133,6 +149,17 @@ export const seoRegion1: Region = {
     },
     {
       kind: "npc",
+      id: "soltyska",
+      x: 10,
+      y: 8,
+      name: "Sołtyska Kanonia",
+      emoji: "👩‍🌾",
+      role: "prowadzi spis mieszkańców",
+      questId: "qs1-soltyska",
+      lines: ["W księdze jeden mieszkaniec, jeden adres. Kto melduje się pięć razy, dostaje `canonical` i koniec dyskusji."],
+    },
+    {
+      kind: "npc",
       id: "straznik",
       x: 33,
       y: 9,
@@ -149,7 +176,7 @@ export const seoRegion1: Region = {
       x: 4,
       y: 19,
       title: "Rozkład dnia robota",
-      text: "**Odkrycie** (linki, mapa witryny), **pobranie**, **renderowanie**, **indeksowanie**, **ranking**. Przerwa na kawę nie przewidziana.",
+      text: "**Odkrycie** (linki, mapa witryny), **pobranie**, **renderowanie**, **indeksowanie**, **ranking**. Przerwa na kawę nieprzewidziana.",
     },
     {
       kind: "sign",
@@ -221,7 +248,7 @@ export const seoRegion1: Region = {
       taskId: "s1-cloze-indeks",
       name: "Skorowidz Do Góry Nogami",
       emoji: "🙃",
-      taunt: "Szukasz słowa? Przeczytam ci po kolei cały internet. Zajmie mi to sześć… siedem lat 🤷.",
+      taunt: "Szukasz słowa? Przeczytam ci po kolei cały internet. Zajmie mi to tylko kilka epok lodowcowych.",
       defeat: "Skorowidz przewrócił się na właściwą stronę: słowo → strony. Odpowiada w milisekundę.",
     },
     {
@@ -235,6 +262,30 @@ export const seoRegion1: Region = {
       taunt: "Jestem jedną stroną pod pięcioma adresami. Który jest prawdziwy? Nawet moja mama nie wie.",
       defeat: "Klony zlały się w jeden kanoniczny adres. Sygnały zebrane do kupy, aura razy pięć.",
     },
+    {
+      kind: "monster",
+      id: "m-budzet",
+      x: 27,
+      y: 20,
+      taskId: "s1-swipe-budzet",
+      name: "Pożeracz Budżetu",
+      emoji: "🐛",
+      taunt: "Mniam, `?sort=cena`, mniam, `?sort=nazwa&kolor=czerwony`. Sto tysięcy adresów na śniadanie, a robot na nowe produkty nie ma już czasu.",
+      defeat: "Pożeracz najedzony, ale ty wiesz, kto naprawdę musi liczyć budżet robota. Fryzjer z pięcioma podstronami może spać spokojnie.",
+    },
+
+    // ---- Potwory: quest Sołtyski ----
+    {
+      kind: "monster",
+      id: "m-duplikaty",
+      x: 3,
+      y: 8,
+      taskId: "s1-hotspot-duplikaty",
+      name: "Sobowtór z Parametrem",
+      emoji: "🪞",
+      taunt: "Jestem tobą, tylko z `?utm_source=fb`. A mój brat ma `www`. A kuzyn `http`. Rodzina na pięć adresów, wszyscy tacy sami.",
+      defeat: "Lustro pękło. Duplikaty wypisane, a rower 24 cale wreszcie uznany za osobnego mieszkańca.",
+    },
 
     // ---- Potwory: quest Janusza ----
     {
@@ -247,6 +298,17 @@ export const seoRegion1: Region = {
       emoji: "💸",
       taunt: "Tik, tak, kolejne kliknięcie. Płacisz, płacisz… a co będzie, jak przestaniesz?",
       defeat: "Taksometr się wyłączył. Ty wiesz, co zostaje po budżecie, a co nie.",
+    },
+    {
+      kind: "monster",
+      id: "m-algorytmy",
+      x: 17,
+      y: 3,
+      taskId: "s1-order-algorytmy",
+      name: "Kalendarz Bez Kartek",
+      emoji: "📆",
+      taunt: "BERT w 2025, tryb AI w 2015? Zgubiłem wszystkie kartki i teraz każdy rok to dla mnie ten sam poniedziałek.",
+      defeat: "Kalendarz odzyskał kartki po kolei: od RankBraina do trybu AI. Historia ułożona, poniedziałek przetrwany.",
     },
     {
       kind: "monster",
@@ -267,7 +329,7 @@ export const seoRegion1: Region = {
       taskId: "s1-swipe-wyciek",
       name: "Kran Przecieków",
       emoji: "🚰",
-      taunt: "Kap, kap. Słyszałem z wycieku, że… nie, nie powiem. Zgadnij sam, co jest faktem, a co plotką.",
+      taunt: "Kap, kap. Słyszałem z wycieku, że… nie, nie powiem. Zgadnij, co jest faktem, a co plotką.",
       defeat: "Kran dokręcony. Fakty osobno, plotki osobno, nikt nie zalał sąsiadów.",
     },
   ],

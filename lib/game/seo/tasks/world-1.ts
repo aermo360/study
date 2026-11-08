@@ -3,6 +3,25 @@ import type { Task } from "../../types";
 
 const deck = "seo-wyklad";
 
+const adresyCss = `body { font-family: Arial, sans-serif; margin: 12px; font-size: 13px; color: rgb(32, 33, 36); }
+h2 { font-size: 15px; margin: 0 0 4px; }
+.glowny { background: rgb(232, 240, 254); border-radius: 6px; padding: 6px 10px; margin-bottom: 8px; }
+.wiersz { display: grid; grid-template-columns: 310px 1fr; gap: 10px; border-bottom: 1px solid rgb(232, 234, 237); padding: 6px 4px; }
+.wiersz code { font-size: 12px; color: rgb(26, 13, 171); }
+.wiersz span { color: rgb(95, 99, 104); }
+.naglowek { font-weight: bold; color: rgb(95, 99, 104); border-bottom: 2px solid rgb(218, 220, 224); }`;
+
+const adresyHtml = `<h2>Search Console › Strony › pobrane adresy</h2>
+<div class="glowny">Główny adres: <code>https://sklep.pl/rower-dzieciecy</code> · tytuł „Rower dziecięcy 20 cali – Szprycha”</div>
+<div class="wiersz naglowek"><div>Adres</div><div>Tytuł strony</div></div>
+<div class="wiersz" data-hs="www"><code>https://www.sklep.pl/rower-dzieciecy</code><span>Rower dziecięcy 20 cali – Szprycha</span></div>
+<div class="wiersz" data-hs="kaski"><code>https://sklep.pl/kaski</code><span>Kaski rowerowe dla dzieci – Szprycha</span></div>
+<div class="wiersz" data-hs="http"><code>http://sklep.pl/rower-dzieciecy</code><span>Rower dziecięcy 20 cali – Szprycha</span></div>
+<div class="wiersz" data-hs="cale24"><code>https://sklep.pl/rower-dzieciecy-24-cale</code><span>Rower dziecięcy 24 cale – Szprycha</span></div>
+<div class="wiersz" data-hs="utm"><code>https://sklep.pl/rower-dzieciecy?utm_source=fb</code><span>Rower dziecięcy 20 cali – Szprycha</span></div>
+<div class="wiersz" data-hs="sciezka"><code>https://sklep.pl/rowery/dzieciece/rower-dzieciecy</code><span>Rower dziecięcy 20 cali – Szprycha</span></div>
+<div class="wiersz" data-hs="kategoria"><code>https://sklep.pl/rowery/dzieciece</code><span>Rowery dziecięce: 16, 20 i 24 cale – Szprycha</span></div>`;
+
 export const seoWorld1: Task[] = [
   {
     id: "s1-quiz-sem",
@@ -30,6 +49,27 @@ export const seoWorld1: Task[] = [
     roasts: ["Spokojnie, nawet dyrektor marketingu czasem myli SEO z SEM. Raz."],
   },
   {
+    id: "s1-order-algorytmy",
+    world: 1,
+    type: "order",
+    difficulty: 2,
+    minutes: 1.3,
+    prompt: "Od rozumienia języka do odpowiedzi AI. Ułóż zmiany w Google **od najstarszej do najnowszej**.",
+    lines: [
+      "RankBrain: uczenie maszynowe pomaga rozumieć nowe, nieznane zapytania",
+      "BERT: model językowy rozumie kontekst i małe słowa, jak „do” czy „bez”",
+      "Mobile-first i Page Experience: liczy się wersja na telefon i wygoda strony",
+      "Helpful Content: cios w treści pisane pod wyszukiwarkę, a nie dla ludzi",
+      "Polityki spamu i AI Overviews: koniec masowych treści, odpowiedzi AI nad wynikami",
+      "Tryb AI w Polsce: rozmowa z wyszukiwarką zamiast listy linków",
+    ],
+    explain:
+      "RankBrain (2015), BERT (2019), Mobile-first i Page Experience (2021), Helpful Content (2022), polityki spamu i AI Overviews (2024), tryb AI w Polsce (2025). Kierunek jest jeden: od dopasowania słów do rozumienia pytania i podawania gotowej odpowiedzi.",
+    concepts: ["historia"],
+    slide: { deck, index: 7 },
+    roasts: ["Tryb AI przed RankBrainem? Ktoś tu ma wehikuł czasu i zero historii przeglądania."],
+  },
+  {
     id: "s1-match-triki",
     world: 1,
     type: "match",
@@ -54,18 +94,60 @@ export const seoWorld1: Task[] = [
     type: "order",
     difficulty: 1,
     minutes: 1,
-    prompt: "Ułóż drogę strony od robota do wyniku w Google.",
+    prompt: "Ułóż drogę strony od robota do wyniku w Google. Nazw etapów tu nie ma: rozpoznaj każdy po opisie.",
     lines: [
-      "Odkrycie: robot dowiaduje się o adresie z linku albo z mapy witryny",
-      "Pobranie: Googlebot ściąga kod strony",
-      "Renderowanie: wykonuje JavaScript i widzi stronę jak przeglądarka",
-      "Indeksowanie: zapisuje treść w indeksie",
-      "Ranking: układa strony dla konkretnego zapytania",
+      "Robot dowiaduje się, że adres istnieje: z linku albo z mapy witryny",
+      "Googlebot wysyła zapytanie do serwera i ściąga kod HTML",
+      "Google wykonuje JavaScript i widzi stronę tak jak przeglądarka",
+      "Google analizuje treść i zapisuje stronę w swojej bazie stron",
+      "Na konkretne zapytanie Google wybiera pasujące strony i układa je w kolejności",
     ],
     explain:
-      "Każdy etap zależy od poprzedniego. Strona, której robot nie znalazł albo nie zaindeksował, w ogóle nie walczy o pozycję. Dlatego połowa problemów SEO siedzi w pierwszych etapach, a nie w rankingu.",
+      "Odkrycie, pobranie, renderowanie, indeksowanie, ranking. Każdy etap zależy od poprzedniego: strona, której robot nie znalazł albo nie zaindeksował, w ogóle nie walczy o pozycję. Dlatego połowa problemów SEO siedzi w pierwszych etapach, a nie w rankingu.",
     concepts: ["etapy"],
     slide: { deck, index: 10 },
+  },
+  {
+    id: "s1-swipe-budzet",
+    world: 1,
+    type: "swipe",
+    difficulty: 2,
+    minutes: 1.3,
+    seconds: 48,
+    prompt: "Skąd robot wie o stronie i ile stron pobierze? W prawo, jeśli prawda, w lewo, jeśli fejk.",
+    statements: [
+      {
+        text: "Firma z 50 podstronami musi walczyć o budżet indeksowania.",
+        fact: false,
+        why: "Budżet indeksowania to problem dużych sklepów z tysiącami adresów. 50 podstron robot pobierze bez trudu.",
+      },
+      { text: "Gdy serwer odpowiada wolno, robot przychodzi rzadziej.", fact: true, why: "Robot nie chce przeciążyć serwera, więc zwalnia. Wolny serwer = mniej pobranych stron." },
+      {
+        text: "Tysiące adresów z `?sort=` i filtrami zjadają budżet indeksowania.",
+        fact: true,
+        why: "Każda kombinacja sortowania i filtrów to osobny adres. Robot traci czas na kopie zamiast na nowe produkty.",
+      },
+      {
+        text: "Przekierowanie ze starego adresu to też droga, którą robot odkrywa stronę.",
+        fact: true,
+        why: "Drogi odkrycia: linki, mapa witryny, zgłoszenie w Search Console i przekierowania ze starych adresów.",
+      },
+      {
+        text: "Zgłoszenie adresu w Search Console gwarantuje, że strona trafi do indeksu.",
+        fact: false,
+        why: "Zgłoszenie przyspiesza odkrycie, ale o indeksowaniu decyduje Google, np. po ocenie jakości i duplikatów.",
+      },
+      {
+        text: "Robot pobiera całą witrynę naraz, gdy tylko ją znajdzie.",
+        fact: false,
+        why: "Robot nie pobiera wszystkiego naraz. Rozkłada pracę w czasie i częściej wraca tam, gdzie coś się zmienia.",
+      },
+    ],
+    explain:
+      "Robot odkrywa adresy z linków, mapy witryny, zgłoszeń w Search Console i przekierowań. Budżet indeksowania (crawl budget) to liczba adresów, które robot pobierze w danym czasie: zjadają go wolny serwer i tysiące zbędnych adresów, ale martwią się nim duże sklepy, nie małe firmy.",
+    concepts: ["budzet-indeksowania", "odkrycie"],
+    slide: { deck, index: 11 },
+    roasts: ["Wizytówka fryzjera z pięcioma podstronami boi się o crawl budget. Bro, robot zwiedzi ją szybciej niż kolejkę do kasy."],
   },
   {
     id: "s1-quiz-js",
@@ -129,29 +211,6 @@ o nowym adresie robot dowie się z linków albo z pliku [[3]]`,
     slide: { deck, index: 13 },
   },
   {
-    id: "s1-swipe-wyciek",
-    world: 1,
-    type: "swipe",
-    difficulty: 2,
-    minutes: 1.5,
-    seconds: 60,
-    prompt: "Proces Google w USA i wyciek dokumentów. W prawo, jeśli to **potwierdzony fakt**, w lewo, jeśli to tylko interpretacja albo mit.",
-    statements: [
-      { text: "Google używa sygnałów z zachowania użytkowników.", fact: true, why: "Potwierdzone w procesie antymonopolowym w USA." },
-      { text: "System Navboost uczy się z kliknięć w wynikach.", fact: true, why: "Navboost liczy kliknięcia z wielu miesięcy i na tej podstawie wzmacnia albo osłabia wyniki." },
-      { text: "Klikając swój wynik 100 razy dziennie, podbijesz pozycję.", fact: false, why: "Google filtruje ruch botów, a Navboost liczy dane z długiego okresu. Sztuczne klikanie nie działa." },
-      { text: "Każdy powrót użytkownika do wyników to kara dla strony.", fact: false, why: "To interpretacja, nie fakt. Ktoś mógł dostać odpowiedź i po prostu szukać dalej." },
-      { text: "Istnieje ocena jakości całej witryny, a nie tylko jednej strony.", fact: true, why: "Potwierdzone: ocena ogólnej jakości witryny istnieje." },
-      { text: "Z wycieku znamy wagi sygnałów rankingowych.", fact: false, why: "Wyciek opisuje atrybuty, ale nie ich wagi. Listy „200 czynników” to zgadywanki." },
-      { text: "Ranking to jeden algorytm z jedną formułą.", fact: false, why: "To wiele systemów: PageRank, BERT, RankBrain, treści pomocne, świeżość, doświadczenie na stronie, SpamBrain." },
-      { text: "Google trzyma dane o autorach i encjach.", fact: true, why: "Potwierdzone: w dokumentach są atrybuty o autorach i encjach." },
-    ],
-    explain:
-      "Proces i wyciek z 2024 roku potwierdziły sygnały z zachowania użytkowników, Navboost, ocenę całej witryny i dane o autorach. Nie potwierdziły kar za powrót do wyników, sensu sztucznego klikania ani wag sygnałów. A ranking to wiele systemów naraz.",
-    concepts: ["wyciek", "systemy-rankingowe"],
-    slide: { deck, index: 16 },
-  },
-  {
     id: "s1-code-canonical",
     world: 1,
     type: "code",
@@ -213,6 +272,55 @@ o nowym adresie robot dowie się z linków albo z pliku [[3]]`,
     concepts: ["kanonikalizacja"],
     slide: { deck, index: 14 },
     roasts: ["Pięć adresów, jedna strona. Googlebot właśnie dostał zawrotów głowy."],
+  },
+  {
+    id: "s1-hotspot-duplikaty",
+    world: 1,
+    type: "hotspot",
+    difficulty: 2,
+    minutes: 1.5,
+    prompt:
+      "Robot pobrał siedem adresów sklepu. Kliknij **wszystkie duplikaty** strony `https://sklep.pl/rower-dzieciecy`, czyli adresy z tą samą treścią, a potem „Sprawdź”.",
+    page: { html: adresyHtml, css: adresyCss },
+    spots: {
+      www: "Wersja z `www` pokazuje tę samą stronę. Sklep działa bez `www`, więc to duplikat.",
+      http: "`http` to ta sama strona bez szyfrowania. Główny adres ma być `https`.",
+      utm: "`?utm_source=fb` to dopisek dla analityki z linku na Facebooku. Treść jest identyczna, więc to duplikat.",
+      sciezka: "Ten sam produkt pod dłuższą ścieżką z kategorii. Ta sama treść, inny adres: duplikat.",
+    },
+    decoys: {
+      kaski: "Kaski to inna strona z inną treścią. Nie każdy adres sklepu jest duplikatem.",
+      cale24: "Rower 24 cale to inny produkt z innym tytułem i opisem. Podobny adres to jeszcze nie duplikat.",
+      kategoria: "Kategoria rowerów dziecięcych to osobna strona: lista modeli, a nie opis jednego roweru.",
+    },
+    explain:
+      "Duplikat to ta sama treść pod innym adresem: z `www`, z `http`, z parametrem albo inną ścieżką. Google wybiera z nich jedną wersję kanoniczną i to ona zbiera sygnały. Podobny adres z inną treścią (rower 24 cale, kategoria) to osobna strona.",
+    concepts: ["kanonikalizacja"],
+    slide: { deck, index: 14 },
+    roasts: ["Rower 24 cale jako klon roweru 20 cali? To jak uznać starszego brata za bliźniaka."],
+  },
+  {
+    id: "s1-swipe-wyciek",
+    world: 1,
+    type: "swipe",
+    difficulty: 2,
+    minutes: 1.5,
+    seconds: 60,
+    prompt: "Proces Google w USA i wyciek dokumentów. W prawo, jeśli to **potwierdzony fakt**, w lewo, jeśli to tylko interpretacja albo mit.",
+    statements: [
+      { text: "Google używa sygnałów z zachowania użytkowników.", fact: true, why: "Potwierdzone w procesie antymonopolowym w USA." },
+      { text: "System Navboost uczy się z kliknięć w wynikach.", fact: true, why: "Navboost liczy kliknięcia z wielu miesięcy i na tej podstawie wzmacnia albo osłabia wyniki." },
+      { text: "Klikając swój wynik 100 razy dziennie, podbijesz pozycję.", fact: false, why: "Google filtruje ruch botów, a Navboost liczy dane z długiego okresu. Sztuczne klikanie nie działa." },
+      { text: "Każdy powrót użytkownika do wyników to kara dla strony.", fact: false, why: "To interpretacja, nie fakt. Ktoś mógł dostać odpowiedź i po prostu szukać dalej." },
+      { text: "Istnieje ocena jakości całej witryny, a nie tylko jednej strony.", fact: true, why: "Potwierdzone: ocena ogólnej jakości witryny istnieje." },
+      { text: "Z wycieku znamy wagi sygnałów rankingowych.", fact: false, why: "Wyciek opisuje atrybuty, ale nie ich wagi. Listy „200 czynników” to zgadywanki." },
+      { text: "Ranking to jeden algorytm z jedną formułą.", fact: false, why: "To wiele systemów: PageRank, BERT, RankBrain, treści pomocne, świeżość, doświadczenie na stronie, SpamBrain." },
+      { text: "Google trzyma dane o autorach i encjach.", fact: true, why: "Potwierdzone: w dokumentach są atrybuty o autorach i encjach." },
+    ],
+    explain:
+      "Proces i wyciek z 2024 roku potwierdziły sygnały z zachowania użytkowników, Navboost, ocenę całej witryny i dane o autorach. Nie potwierdziły kar za powrót do wyników, sensu sztucznego klikania ani wag sygnałów. A ranking to wiele systemów naraz.",
+    concepts: ["wyciek", "systemy-rankingowe"],
+    slide: { deck, index: 16 },
   },
 
   // ---- Rewanże ------------------------------------------------------------------
@@ -322,6 +430,31 @@ o nowym adresie robot dowie się z linków albo z pliku [[3]]`,
     slide: { deck, index: 11 },
   },
   {
+    id: "s1-r-budzet",
+    world: 1,
+    rematch: true,
+    type: "quiz",
+    difficulty: 1,
+    minutes: 0.5,
+    prompt: "Kto najbardziej musi pilnować **budżetu indeksowania**?",
+    options: [
+      "Sklep z 200 tys. adresów z filtrów i sortowania",
+      "Salon fryzjerski z ośmioma podstronami usług",
+      "Blog podróżniczy z czterdziestoma wpisami",
+      "Kancelaria z jedną stroną i formularzem",
+    ],
+    answer: 0,
+    whyWrong: {
+      1: "Osiem podstron robot pobierze w chwilę. Budżet to problem dużych serwisów.",
+      2: "Czterdzieści wpisów to mało. Robot przejdzie je bez trudu, jeśli są podlinkowane.",
+      3: "Jedna strona nie wyczerpie żadnego budżetu. Tu ważniejsze, czy robot w ogóle ją odkryje.",
+    },
+    explain:
+      "Budżet indeksowania (crawl budget) to liczba adresów, które robot pobierze w danym czasie. Zjadają go tysiące zbędnych adresów z filtrów i sortowania oraz wolny serwer. Małej firmy to nie dotyczy.",
+    concepts: ["budzet-indeksowania"],
+    slide: { deck, index: 11 },
+  },
+  {
     id: "s1-r-wyciek",
     world: 1,
     rematch: true,
@@ -330,16 +463,16 @@ o nowym adresie robot dowie się z linków albo z pliku [[3]]`,
     minutes: 0.5,
     prompt: "Kolega z agencji: „Z wycieku wiemy, że kliknięcia się liczą. Postawmy bota, który klika nasz wynik”. Co odpowiesz?",
     options: [
-      "Nie zadziała: Google filtruje boty, a Navboost liczy kliknięcia z wielu miesięcy",
-      "Zadziała, wyciek to potwierdził",
-      "Zadziała, ale tylko na telefonach",
-      "Zadziała, jeśli bot klika dokładnie 67 razy dziennie",
+      "Nie zadziała: Google odsiewa boty i liczy kliknięcia z miesięcy",
+      "Zadziała, bo wyciek potwierdził, że kliknięcia się liczą",
+      "Zadziała, ale tylko w wynikach w wersji na telefon",
+      "Zadziała, jeśli bot klika wyłącznie w godzinach pracy",
     ],
     answer: 0,
     whyWrong: {
       1: "Wyciek potwierdził, że kliknięcia są sygnałem, a nie że da się je podrobić. To interpretacja, nie fakt.",
       2: "Urządzenie nic nie zmienia. Ruch botów jest odfiltrowany wszędzie.",
-      3: "Sześć… siedem 🤷 to mem, nie strategia. Liczba kliknięć bota nie ma znaczenia.",
+      3: "Pora kliknięć nic nie zmieni. Google odsiewa ruch botów o każdej godzinie, a Navboost patrzy na wiele miesięcy.",
     },
     explain: "Navboost uczy się z prawdziwych kliknięć w długim okresie. Sztuczne klikanie Google odsiewa, więc jedyny sposób na kliknięcia to wynik, który ludzie chcą kliknąć.",
     concepts: ["wyciek"],

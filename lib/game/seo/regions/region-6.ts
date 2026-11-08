@@ -1,6 +1,6 @@
 /**
  * Gra SEO, region 6 · Wieża AI (finał, boss Czarny Kapelusz; seo-wyklad S89–S107).
- * NPC to parodie z przerobionymi imionami (Googlebot Gucio, Janusz Pozycjoner 2009, Sentag), teksty i rymy są własne.
+ * NPC to parodie z przerobionymi imionami (Googlebot Gucio, Halucyna, Janusz Pozycjoner 2009, Sentag), teksty i rymy są własne.
  */
 import type { Region } from "../../adventure/types";
 
@@ -46,9 +46,27 @@ export const seoRegion6: Region = {
     "Faza 1: `noindex` precz, canonical na swój własny adres. Strony, której nie ma w indeksie, nie uratuje żaden title.",
     "Faza 2: title z frazą na początku i marką na końcu, opis do kliknięcia, jeden `h1`, `alt` przy zdjęciu.",
     "Faza 3: JSON-LD `Product` potrzebuje `offers`: typ `Offer`, cena i waluta `PLN`.",
-    "Na północnym wschodzie, za wieżą, rośnie las, którego nie ma w żadnej mapie witryny. Sześć… siedem procent, że to nic. 🤷",
+    "Na północnym wschodzie, za wieżą, rośnie las, którego nie ma w żadnej mapie witryny. Jedno drzewo wygląda podejrzanie przechodnio. 🤷",
+    "Halucyna przed wieżą wie wszystko o AI w wynikach. Prawie wszystko. Jej quest to roboty AI, fan-out i `llms.txt`.",
+    "GPTBot się uczy, OAI-SearchBot szuka. Blokujesz pierwszego, a w cytowaniach ChatGPT zostajesz.",
   ],
   quests: [
+    {
+      id: "qs6-halucyna",
+      giver: "halucyna",
+      title: "Źródło zamiast halucynacji",
+      intro: [
+        "Cześć! Jestem Halucyna, asystentka AI. Odpowiem na każde pytanie. Czasem nawet zgodnie z prawdą. ✨",
+        "Wokół wieży krążą bugi, które opowiadają bzdury o AI w wynikach: że streszczanie cudzych testów jest bezpieczne, że wszystkie roboty AI to jeden robot, że `llms.txt` to magia.",
+        "Ja bym im uwierzyła, serio. Wy sprawdźcie, jak jest naprawdę. A ja potem zacytuję was jako źródło.",
+      ],
+      taskIds: ["s6-quiz-fanout", "s6-swipe-ai-ruch", "s6-match-roboty", "s6-quiz-llms"],
+      outro: [
+        "Wow, zero halucynacji. Fan-out rozumiany, roboty rozróżnione, `llms.txt` odłożony na właściwą półkę.",
+        "Cytuję was jako źródło. Z linkiem, nie z głowy. Mózg na czapkę, bo na szczycie wieży się przyda.",
+      ],
+      reward: { hat: "🧠", title: "Źródło cytowane przez AI" },
+    },
     {
       id: "qs6-gucio",
       giver: "gucio",
@@ -56,10 +74,11 @@ export const seoRegion6: Region = {
       intro: [
         "BIP. Googlebot Gucio melduje się. Chodzę po linkach od 1998 roku, ale do tej wieży boję się wejść.",
         "Na szczycie siedzi Czarny Kapelusz. Wrzucił `noindex` na najlepszy rower w sklepie, ukradł description i zrobił dwa `h1`. BIP BIP.",
-        "Po drodze pilnują go dwa bugi z pomiaru: jeden kłamie średnią pozycją, drugi rozbija pytania na kawałki.",
+        "Na piętrach pilnują go bugi: jeden z pomiaru kłamie średnią pozycją, drugi miesza kolejność audytu, a trzeci straszy mitami ze starych poradników.",
+        "Przed wieżą kręci się Halucyna. Jej quest o AI w wynikach też warto zrobić, zanim pójdziecie na szczyt.",
         "Przejdź piętra, zdejmij mu kapelusz, a ja wreszcie zaindeksuję tę kartę produktu.",
       ],
-      taskIds: ["s6-num-srednia", "s6-quiz-fanout", "s6-boss-czarny-kapelusz"],
+      taskIds: ["s6-num-srednia", "s6-order-audyt", "s6-swipe-mity", "s6-boss-czarny-kapelusz"],
       outro: [
         "BIP! Strona w indeksie, title na 600 px, `Offer` z ceną w PLN. Rich result jak z katalogu.",
         "Czarny Kapelusz zdjęty. Teraz nosisz koronę. Indeks przed pozycją, zaufanie przed sztuczkami: to cała tajemnica.",
@@ -86,6 +105,20 @@ export const seoRegion6: Region = {
     },
     {
       kind: "npc",
+      id: "halucyna",
+      x: 30,
+      y: 18,
+      name: "Halucyna",
+      emoji: "🧞",
+      role: "asystentka AI, odpowiada pewnie, czasem z głowy",
+      questId: "qs6-halucyna",
+      lines: [
+        "Wiedza z treningu kończy się na dacie odcięcia. Moja kończy się… zaraz, a kiedy jest dzisiaj? ✨",
+        "Najchętniej cytuję strony z konkretem w pierwszym zdaniu. Liczba, rozmiar, cena. Wycinam i gotowe.",
+      ],
+    },
+    {
+      kind: "npc",
       id: "janusz",
       x: 22,
       y: 9,
@@ -96,6 +129,7 @@ export const seoRegion6: Region = {
         "Byłem prawą ręką Czarnego Kapelusza. Ukryty tekst, farmy linków, przejęte domeny. Złote czasy.",
         "Potem przyszedł core update i kara ręczna naraz. Domena wyleciała cała. Teraz jestem na emeryturze. Przymusowej.",
         "Szef boi się tylko jednego: porządnej strony, która naprawdę pomaga ludziom. Na to nie ma sztuczki.",
+        "Gęstość 3% i meta keywords? Moje stare triki. Teraz straszą na tym piętrze jako upiór. Sentymentalnie mi trochę.",
       ],
     },
     {
@@ -144,8 +178,8 @@ export const seoRegion6: Region = {
       id: "sign-kpi",
       x: 10,
       y: 10,
-      title: "Piętro drugie: Wskaźniki",
-      text: "KPI na trzech poziomach: **widoczność**, **ruch**, **biznes**. Google nie używa danych z GA do rankingu, więc współczynnika odrzuceń nie musisz się bać.",
+      title: "Piętro drugie: Audyt i mity",
+      text: "Audyt zaczyna się od **indeksowania**, a kończy **planem** według wpływu i nakładu. KPI na trzech poziomach: **widoczność**, **ruch**, **biznes**. Google nie używa danych z GA do rankingu, więc współczynnika odrzuceń nie trzeba się bać.",
     },
     {
       kind: "sign",
@@ -185,13 +219,68 @@ export const seoRegion6: Region = {
     {
       kind: "monster",
       id: "m-fanout",
-      x: 14,
-      y: 8,
+      x: 4,
+      y: 4,
       taskId: "s6-quiz-fanout",
       name: "Hydra Fan-out",
-      emoji: "🐙",
-      taunt: "Zadajesz jedno pytanie, a ja odpowiadam dziesięcioma macami naraz. Wiesz, skąd biorę źródła?",
-      defeat: "Hydra zwinęła macki. Każda trzymała inne podzapytanie, a ty wiedziałeś, jak to działa.",
+      emoji: "🐍",
+      taunt: "Zadajesz jedno pytanie, a ja odpowiadam dziesięcioma mackami naraz. Wiesz, skąd biorę źródła?",
+      defeat: "Hydra zwinęła macki. Każda trzymała inne podzapytanie, a wy wiedzieliście, jak to działa.",
+    },
+    {
+      kind: "monster",
+      id: "m-streszczacz",
+      x: 6,
+      y: 13,
+      taskId: "s6-swipe-ai-ruch",
+      name: "Streszczacz Streszczeń",
+      emoji: "🦜",
+      taunt: "Streszczam cudze testy rowerów i żyję z banerów. AI mi nic nie zrobi, prawda? Prawda?!",
+      defeat: "Papuga zamilkła. AI streszcza szybciej, więc Streszczacz zbiera teraz własne dane z warsztatu.",
+    },
+    {
+      kind: "monster",
+      id: "m-odzwierny",
+      x: 30,
+      y: 12,
+      taskId: "s6-match-roboty",
+      name: "Odźwierny Botów",
+      emoji: "🛂",
+      taunt: "GPTBot, OAI-SearchBot, Google-Extended… Dla mnie to jeden robot. Albo wpuszczam wszystkich, albo nikogo!",
+      defeat: "Odźwierny dostał listę: kto trenuje, kto szuka, kto tylko pyta o zgodę. Wpuszcza teraz z głową.",
+    },
+    {
+      kind: "monster",
+      id: "m-llms",
+      x: 26,
+      y: 21,
+      taskId: "s6-quiz-llms",
+      name: "Prorok llms.txt",
+      emoji: "📜",
+      taunt: "Wrzuć `llms.txt`, a AI pokocha cię na zawsze! Dowody? Będą. Kiedyś. Najpierw cały kwartał na plik!",
+      defeat: "Prorok sprawdził logi: 97% plików bez jednej wizyty. Zwinął zwój i poszedł zdjąć `noindex` z kategorii.",
+    },
+    {
+      kind: "monster",
+      id: "m-chaos",
+      x: 14,
+      y: 8,
+      taskId: "s6-order-audyt",
+      name: "Wir Chaotycznego Audytu",
+      emoji: "🌀",
+      taunt: "Zaczynamy od linków! Nie, od nowego logo! A indeks? Kiedyś się sprawdzi. Raport będzie miał 300 stron!",
+      defeat: "Wir ułożył się w kolejkę: indeksowanie, technika, treść, autorytet, plan. Raport skurczył się do jednej listy.",
+    },
+    {
+      kind: "monster",
+      id: "m-upior",
+      x: 20,
+      y: 10,
+      taskId: "s6-swipe-mity",
+      name: "Upiór Starego Poradnika",
+      emoji: "📼",
+      taunt: "Gęstość 3%! Meta keywords! Stara domena zawsze wygrywa! Tak pisało w poradniku z 2008 roku!",
+      defeat: "Upiór rozpadł się na kasety VHS. Mity obalone, poradnik z 2008 roku trafił do muzeum.",
     },
     {
       kind: "monster",

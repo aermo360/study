@@ -82,6 +82,92 @@ const auditHtml = `<h1>Szprycha Mini 20: karta produktu do sprawdzenia</h1>
   </div>
 </div>`;
 
+const gainCss = `body { font-family: Arial, sans-serif; margin: 12px; font-size: 13px; }
+h1 { font-size: 18px; margin: 0 0 8px; }
+.siatka { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.k { border: 1px solid rgb(221, 221, 221); border-radius: 8px; padding: 8px; }
+.k small { display: block; color: rgb(102, 102, 102); margin-bottom: 4px; }
+.k p { margin: 4px 0; }
+.k img { display: block; max-width: 100%; }
+.k table { border-collapse: collapse; font-size: 12px; }
+.k td { border: 1px solid rgb(221, 221, 221); padding: 2px 6px; }
+.pole { display: inline-block; border: 1px solid rgb(170, 170, 170); border-radius: 4px; padding: 1px 6px; margin: 2px 0; }
+.guzik { display: inline-block; background: rgb(37, 99, 235); color: rgb(255, 255, 255); border-radius: 4px; padding: 2px 8px; margin-top: 4px; }`;
+
+const gainHtml = `<h1>Jak dobrać rower do wzrostu dziecka</h1>
+<div class="siatka">
+  <div class="k" data-hs="wstep">
+    <small>Wstęp</small>
+    <p>Wybór roweru dla dziecka to ważna decyzja. Dobrze dobrany rower to komfort i bezpieczeństwo.</p>
+  </div>
+  <div class="k" data-hs="test">
+    <small>Sekcja „Nasz test”</small>
+    <p>Przymierzyliśmy 40 rowerów z 27 dziećmi (105–145 cm). Przy 115–135 cm rower 20 cali pasował w 9 na 10 przymiarek.</p>
+  </div>
+  <div class="k" data-hs="tabela">
+    <small>Tabela rozmiarów producenta</small>
+    <table><tr><td>16"</td><td>105–120 cm</td></tr><tr><td>20"</td><td>115–135 cm</td></tr><tr><td>24"</td><td>130–150 cm</td></tr></table>
+  </div>
+  <div class="k" data-hs="kalkulator">
+    <small>Kalkulator rozmiaru</small>
+    <p>Wzrost: <span class="pole">120</span> cm<br>Przekrok: <span class="pole">52</span> cm</p>
+    <span class="guzik">Dobierz rozmiar</span>
+  </div>
+  <div class="k" data-hs="zdjecia">
+    <small>Zdjęcia z naszej przymiarki</small>
+    <img src="${photo("rgb(251,146,60)")}" alt="">
+    <p>Dziecko 118 cm na rowerze 20 cali: siodełko nisko, obie stopy na ziemi.</p>
+  </div>
+  <div class="k" data-hs="stock">
+    <small>Zdjęcie z banku zdjęć</small>
+    <img src="${photo("rgb(167,139,250)")}" alt="">
+    <p>Uśmiechnięta rodzina na rowerach w parku.</p>
+  </div>
+  <div class="k" data-hs="podsumowanie">
+    <small>Podsumowanie</small>
+    <p>Podsumowując: warto wybrać dobry rower, dopasowany do potrzeb dziecka.</p>
+  </div>
+</div>`;
+
+const imgCss = `body { font-family: Arial, sans-serif; margin: 12px; }
+img { max-width: 100%; background: rgb(226, 232, 240); }`;
+
+const imgStarter = `<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Szprycha Mini 20: rower dziecięcy 20 cali – Szprycha</title>
+</head>
+<body>
+  <img class="hero" src="mini-20-niebieski.webp" alt="Niebieski rower dziecięcy Szprycha Mini 20 z boku" width="600" height="300" loading="lazy">
+  <h1>Szprycha Mini 20</h1>
+  <img class="ozdoba" src="falka.svg" alt="falka ozdobna grafika dekoracja" width="120" height="16">
+  <p>Lekki rower 20 cali dla dzieci od 115 do 135 cm wzrostu.</p>
+
+  <h2>Galeria</h2>
+  <img class="galeria" src="mini-20-kierownica.webp" alt="Kierownica roweru Mini 20 z dzwonkiem">
+  <img class="galeria" src="mini-20-hamulec.webp" width="280" height="180">
+</body>
+</html>`;
+
+const imgSolution = `<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Szprycha Mini 20: rower dziecięcy 20 cali – Szprycha</title>
+</head>
+<body>
+  <img class="hero" src="mini-20-niebieski.webp" alt="Niebieski rower dziecięcy Szprycha Mini 20 z boku" width="600" height="300">
+  <h1>Szprycha Mini 20</h1>
+  <img class="ozdoba" src="falka.svg" alt="" width="120" height="16">
+  <p>Lekki rower 20 cali dla dzieci od 115 do 135 cm wzrostu.</p>
+
+  <h2>Galeria</h2>
+  <img class="galeria" src="mini-20-kierownica.webp" alt="Kierownica roweru Mini 20 z dzwonkiem" width="280" height="180" loading="lazy">
+  <img class="galeria" src="mini-20-hamulec.webp" alt="Hamulec V-brake na przednim kole roweru Mini 20" width="280" height="180" loading="lazy">
+</body>
+</html>`;
+
 export const seoWorld3: Task[] = [
   {
     id: "s3-quiz-title",
@@ -122,10 +208,10 @@ export const seoWorld3: Task[] = [
       { text: "Świeżość ma znaczenie, gdy temat się zmienia: ceny, przepisy, „najlepsze 2026”.", fact: true, why: "Poradnik ponadczasowy aktualizujesz dopiero wtedy, gdy się zdezaktualizuje." },
       { text: "Information gain to potwierdzony przez Google czynnik rankingowy.", fact: false, why: "To patent Google, nie potwierdzony czynnik. Ale własne dane i testy i tak wyróżniają stronę." },
       { text: "Gdy Google przepisuje tytuł, najczęściej bierze tekst z H1.", fact: true, why: "Dlatego H1 też musi dobrze opisywać stronę." },
-      { text: "W 2026 rozwijane FAQ w wynikach dostanie każdy sklep z danymi `FAQPage`.", fact: false, why: "Od 2023 FAQ pokazuje się tylko stronom rządowym i medycznym." },
+      { text: "W 2026 rozwijane FAQ w wynikach dostanie każdy sklep z danymi `FAQPage`.", fact: false, why: "Od maja 2026 rozwijanych FAQ nie dostaje już nikt (od 2023 dostawały je tylko strony rządowe i medyczne). Znaczniki `FAQPage` mogą zostać, ale wyróżnienia nie dadzą." },
       { text: "Opis strony warto pisać tak, żeby nie powtarzał tytułu słowo w słowo.", fact: true, why: "Opis ma dodać konkret: cenę, czas, liczbę, powód, by wybrać właśnie Was." },
     ],
-    explain: "Opis wpływa na kliknięcia, nie na pozycję. Google nie liczy słów ani nie nagradza samej daty, a FAQ i HowTo w 2026 prawie nie dają wyróżnień.",
+    explain: "Opis wpływa na kliknięcia, nie na pozycję. Google nie liczy słów ani nie nagradza samej daty, a FAQ i HowTo nie dają wyróżnień (HowTo od 2023, FAQ od 2026).",
     concepts: ["meta-description", "tresc", "dane-strukturalne"],
     slide: { deck, index: 61 },
   },
@@ -163,7 +249,7 @@ export const seoWorld3: Task[] = [
       "Title to nagłówek Waszej reklamy w wynikach: fraza na początku, marka na końcu, ok. 600 px. Description nie zmienia pozycji, ale ok. 150–160 znaków konkretu zachęca do kliknięcia.",
     concepts: ["title", "meta-description"],
     slide: { deck, index: 56 },
-    roasts: ["Ten tytuł ma więcej przecinków niż lista zakupów Janusza Pozycjonera."],
+    roasts: ["Ten tytuł ma więcej przecinków niż paragon z hurtowni."],
   },
   {
     id: "s3-spot-naglowki",
@@ -171,7 +257,7 @@ export const seoWorld3: Task[] = [
     type: "spot",
     difficulty: 2,
     minutes: 1,
-    prompt: "Spis treści poradnika ma **3 błędy**. Kliknij linie, w których są.",
+    prompt: "Spis treści poradnika ma **3 błędy**. Temat strony: dobór roweru do wzrostu. Kliknij linie, w których są.",
     lines: [
       "<h1>Promocja! −20% na wszystko</h1>",
       "<h1>Jak dobrać rower do wzrostu dziecka</h1>",
@@ -183,13 +269,58 @@ export const seoWorld3: Task[] = [
       "  <h2>Najczęstsze błędy przy zakupie</h2>",
     ],
     bugs: {
-      0: "„Promocja!” jako `<h1>` z szablonu to klasyczna pułapka. Na stronie są teraz dwa H1, a główny nie mówi, o czym jest strona.",
+      0: "H1 z szablonu („Promocja!”) nie mówi, o czym jest strona. Tematem strony jest H1 w następnej linii, a baner to zwykły `<p>` albo `<div>`.",
       5: "Przeskok z `<h2>` od razu do `<h4>`. Podsekcja sekcji „20 cali” to `<h3>`.",
       6: "Tytuł sekcji udaje nagłówek klasą CSS. Dla robota to zwykły akapit, więc sekcja znika ze spisu treści. Ma być `<h2>`.",
     },
     explain: "Nagłówki to spis treści: jeden H1, sekcje w H2, podsekcje w H3, bez przeskakiwania poziomów. Wygląd zmienia CSS, a nie poziom nagłówka.",
     concepts: ["naglowki"],
     slide: { deck, index: 59 },
+  },
+  {
+    id: "s3-hotspot-gain",
+    world: 3,
+    type: "hotspot",
+    difficulty: 2,
+    minutes: 1.5,
+    prompt:
+      "Wasz poradnik walczy z dziesięcioma podobnymi w TOP 10. Kliknij **wszystkie** elementy, które dają **information gain**, czyli to, czego nie ma u konkurencji. Potem „Sprawdź”.",
+    page: { html: gainHtml, css: gainCss },
+    spots: {
+      test: "Własny test 40 rowerów z prawdziwymi dziećmi i wynik w liczbach. Tego nie ma w żadnym z dziesięciu wyników: to doświadczenie z pierwszej ręki.",
+      kalkulator: "Narzędzie: wpisujesz wzrost i przekrok, dostajesz rozmiar. Strony z kalkulatorem nie da się zastąpić streszczeniem cudzych tekstów.",
+      zdjecia: "Własne zdjęcia z przymiarki pokazują, jak rower naprawdę pasuje. To sygnał doświadczenia i wyróżnik w Grafice Google.",
+    },
+    decoys: {
+      wstep: "Ogólnik, który ma każdy z dziesięciu poradników. Zero nowej informacji.",
+      tabela: "Przydatna, ale ta sama tabela producenta stoi w każdym poradniku. Niczego nie dodaje.",
+      stock: "Zdjęcie z banku zdjęć widać na setkach stron i nic nie mówi o rowerach.",
+      podsumowanie: "„Warto wybrać dobry rower” to wata. Czytelnik nie dowiaduje się niczego nowego.",
+    },
+    explain:
+      "Information gain to to, co dokładacie ponad pierwszą dziesiątkę: własne dane, testy, zdjęcia i narzędzia. To pojęcie z patentu Google, a nie potwierdzony czynnik, ale strony z czymś własnym trudno zastąpić odpowiedzią AI.",
+    concepts: ["tresc", "information-gain"],
+    slide: { deck, index: 60 },
+    roasts: ["Wstęp, tabela producenta i zdjęcie z banku: poradnik złożony z części zamiennych."],
+  },
+  {
+    id: "s3-duel-tresc",
+    world: 3,
+    type: "duel",
+    difficulty: 2,
+    minutes: 0.7,
+    prompt: "Który początek poradnika lepiej trafia w intencję zapytania i daje **information gain**, czyli coś, czego nie ma w pierwszej dziesiątce?",
+    html: `Zapytanie w Google:
+jaki rower dla dziecka 120 cm`,
+    a: "Wybór roweru dla dziecka to ważna decyzja. Rower powinien być dobrze dopasowany, bo wpływa to na komfort i bezpieczeństwo. W tym artykule omówimy…",
+    b: "120 cm wzrostu → rower 20 cali. Sprawdziliśmy na 40 rowerach: dzieciom 115–135 cm 20 cali pasowało w 9 na 10 przymiarek. Tabela niżej.",
+    answer: "b",
+    whyWrong:
+      "Lewy to wata: zero odpowiedzi i zero nowych informacji, takie zdanie ma każdy z dziesięciu wyników. Prawy odpowiada w pierwszym zdaniu i dokłada własny test.",
+    explain: "Odpowiedź na początku, szczegóły niżej, a do tego coś własnego: dane, testy, zdjęcia, narzędzie. Information gain to patent Google, ale sama zasada dobrze opisuje, za co ludzie klikają.",
+    concepts: ["tresc", "information-gain"],
+    slide: { deck, index: 60 },
+    roasts: ["„W tym artykule omówimy…” to najdłuższa droga do nikąd w historii internetu."],
   },
   {
     id: "s3-hotspot-produkt",
@@ -206,7 +337,7 @@ export const seoWorld3: Task[] = [
       sierota: "Strona bez żadnego linku wewnętrznego to strona sierota. Robot i autorytet nie mają jak do niej dojść, sama mapa witryny to za mało.",
     },
     decoys: {
-      okruszki: "Okruszki to porządne linki wewnętrzne: produkt jest 2 kliknięcia od głównej, a limit to ok. 3.",
+      okruszki: "Okruszki to porządne linki wewnętrzne: kategoria 20 cali jest 2 kliknięcia od głównej, a produkt 3, czyli w limicie.",
       galeria: "Opisowy alt, nazwa pliku z treścią, WebP, wymiary w kodzie i `loading=\"lazy\"` poniżej pierwszego ekranu. Wzorowo.",
       ozdobnik: "Falka to czysta ozdoba, więc pusty `alt=\"\"` jest poprawny: czytnik ekranu ją pominie.",
     },
@@ -214,6 +345,72 @@ export const seoWorld3: Task[] = [
       "Adres krótki i czytelny, zdjęcia opisane i lekkie, z wymiarami w kodzie, linki z opisowym tekstem, a każda ważna strona najwyżej 3 kliknięcia od głównej. Zero stron sierot.",
     concepts: ["url", "obrazy", "linki-wewnetrzne"],
     slide: { deck, index: 64 },
+  },
+  {
+    id: "s3-code-obrazy",
+    world: 3,
+    type: "code",
+    variant: "fix",
+    difficulty: 2,
+    minutes: 2.5,
+    edit: "html",
+    prompt:
+      "Karta produktu wolno się ładuje, a układ skacze. Napraw obrazy: **zdjęcie główne** (`img.hero`, pierwszy ekran) ma się wczytać od razu, **galeria** (`img.galeria`) leniwie. Każdy obraz ma `width` i `height`, zdjęcia produktu opisowy `alt`, a falka (`img.ozdoba`) to czysta ozdoba.",
+    starter: { html: imgStarter, css: imgCss },
+    solution: { html: imgSolution, css: imgCss },
+    rules: [
+      {
+        id: "obrazy",
+        kind: "count",
+        sel: "img.hero, img.galeria, img.ozdoba",
+        min: 4,
+        fail: "Zostało {actual} z 4 obrazów. Napraw atrybuty, nie usuwaj zdjęć ani ich klas.",
+      },
+      {
+        id: "hero-od-razu",
+        kind: "absent",
+        sel: 'img.hero[loading="lazy" i]',
+        fail: "Zdjęcie główne ma `loading=\"lazy\"`. To element LCP na pierwszym ekranie: ma się ładować od razu.",
+      },
+      {
+        id: "galeria-lazy",
+        kind: "attr",
+        sel: "img.galeria",
+        attr: "loading",
+        pattern: "^lazy$",
+        fail: "Galeria jest daleko pod pierwszym ekranem. Każde jej zdjęcie potrzebuje `loading=\"lazy\"` (teraz: {actual}).",
+      },
+      {
+        id: "wymiary",
+        kind: "absent",
+        sel: "img:not([width]), img:not([height])",
+        fail: "Obrazów bez `width` albo `height`: {actual}. Wymiary w kodzie rezerwują miejsce, więc układ nie skacze (CLS).",
+      },
+      {
+        id: "alt",
+        kind: "attr",
+        sel: "img.hero, img.galeria",
+        attr: "alt",
+        fail: "Zdjęcia produktu potrzebują opisowego `alt` (teraz: {actual}). Opisz, co widać na zdjęciu.",
+      },
+      {
+        id: "ozdoba",
+        kind: "attr",
+        sel: "img.ozdoba",
+        attr: "alt",
+        pattern: "^$",
+        fail: "Falka to ozdoba: pusty `alt=\"\"`, żeby czytnik ekranu ją pominął (teraz: {actual}).",
+      },
+    ],
+    hints: [
+      "Na zdjęciu głównym usuń `loading`, w galerii dopisz `loading=\"lazy\"`. Brakujące `width`/`height` i `alt` dopisz, a falce daj `alt=\"\"`.",
+      '<img class="ozdoba" src="falka.svg" alt="" width="120" height="16">\n<img class="galeria" src="…" alt="___" width="280" height="180" loading="___">',
+    ],
+    explain:
+      "`loading=\"lazy\"` na zdjęciu z pierwszego ekranu opóźnia LCP, więc lazy dostają tylko obrazy, do których trzeba przewinąć. Wymiary w kodzie chronią przed skakaniem układu (CLS), opisowy alt pomaga wyszukiwarce i czytnikom, a ozdoba ma pusty `alt=\"\"`.",
+    concepts: ["obrazy", "lazy-lcp"],
+    slide: { deck, index: 64 },
+    roasts: ["Leniwe zdjęcie na samej górze to jak kelner, który przynosi przystawkę po deserze."],
   },
   {
     id: "s3-cloze-jsonld",
@@ -250,25 +447,6 @@ export const seoWorld3: Task[] = [
     explain: "Dane strukturalne opisują stronę dla maszyn. `Product` z `offers` (cena, waluta, dostępność) i `aggregateRating` może dać w wynikach cenę, dostępność i gwiazdki.",
     concepts: ["dane-strukturalne"],
     slide: { deck, index: 65 },
-  },
-  {
-    id: "s3-duel-tresc",
-    world: 3,
-    type: "duel",
-    difficulty: 2,
-    minutes: 0.7,
-    prompt: "Który początek poradnika lepiej trafia w intencję zapytania i daje **information gain**, czyli coś, czego nie ma w pierwszej dziesiątce?",
-    html: `Zapytanie w Google:
-jaki rower dla dziecka 120 cm`,
-    a: "Wybór roweru dla dziecka to ważna decyzja. Rower powinien być dobrze dopasowany, bo wpływa to na komfort i bezpieczeństwo. W tym artykule omówimy…",
-    b: "120 cm wzrostu → rower 20 cali. Sprawdziliśmy na 40 rowerach: dzieciom 115–135 cm 20 cali pasowało w 9 na 10 przymiarek. Tabela niżej.",
-    answer: "b",
-    whyWrong:
-      "Lewy to wata: zero odpowiedzi i zero nowych informacji, takie zdanie ma każdy z dziesięciu wyników. Prawy odpowiada w pierwszym zdaniu i dokłada własny test.",
-    explain: "Odpowiedź na początku, szczegóły niżej, a do tego coś własnego: dane, testy, zdjęcia, narzędzie. Information gain to patent Google, ale sama zasada dobrze opisuje, za co ludzie klikają.",
-    concepts: ["tresc"],
-    slide: { deck, index: 60 },
-    roasts: ["„W tym artykule omówimy…” to najdłuższa droga do nikąd w historii internetu."],
   },
 
   // ---- Rewanże ------------------------------------------------------------------
@@ -422,12 +600,55 @@ jaki rower dla dziecka 120 cm`,
     options: ["`Product` z ceną i dostępnością", "`FAQPage` z pytaniami o dostawę", "`HowTo` z instrukcją montażu", "`meta keywords` z listą fraz"],
     answer: 0,
     whyWrong: {
-      1: "Od 2023 rozwijane FAQ dostają tylko strony rządowe i medyczne.",
+      1: "Od 2026 Google nie pokazuje rozwijanych FAQ żadnej stronie (wcześniej tylko rządowym i medycznym).",
       2: "HowTo wycofano w 2023. Instrukcja może zostać, ale wyróżnienia nie da.",
       3: "To nie dane strukturalne, tylko relikt ignorowany przez Google od 2009.",
     },
-    explain: "W 2026 działają m.in. Product (cena, dostępność, oceny), firma lokalna, okruszki, przepis, wydarzenie i oferta pracy. FAQ i HowTo praktycznie zniknęły.",
+    explain: "W 2026 działają m.in. Product (cena, dostępność, oceny), firma lokalna, okruszki, przepis, wydarzenie i oferta pracy. FAQ i HowTo nie dają wyróżnień (HowTo od 2023, FAQ od 2026).",
     concepts: ["dane-strukturalne"],
     slide: { deck, index: 66 },
+  },
+  {
+    id: "s3-r-lazy",
+    world: 3,
+    rematch: true,
+    type: "quiz",
+    difficulty: 1,
+    minutes: 0.5,
+    prompt: "Które zdjęcie na karcie produktu **nie** powinno mieć `loading=\"lazy\"`?",
+    options: ["główne zdjęcie na pierwszym ekranie", "zdjęcia w galerii pod opisem", "miniatury w sekcji „Podobne rowery”", "zdjęcia klientów w opiniach na dole"],
+    answer: 0,
+    whyWrong: {
+      1: "Galeria jest pod opisem, czyli poniżej pierwszego ekranu. Lazy jest tu w sam raz.",
+      2: "Podobne produkty są nisko na stronie. Leniwe ładowanie oszczędza tu transfer.",
+      3: "Opinie są na samym dole. Do nich trzeba przewinąć, więc lazy pasuje idealnie.",
+    },
+    explain: "Główne zdjęcie to zwykle element LCP. Lazy opóźnia jego wczytanie i psuje Core Web Vitals, więc ładuje się od razu. Lazy jest dla obrazów, do których trzeba przewinąć.",
+    concepts: ["lazy-lcp"],
+    slide: { deck, index: 64 },
+  },
+  {
+    id: "s3-r-gain",
+    world: 3,
+    rematch: true,
+    type: "quiz",
+    difficulty: 1,
+    minutes: 0.5,
+    prompt: "Dziesięć poradników o rozmiarze roweru ma tę samą tabelę. Co da Waszemu poradnikowi **information gain**?",
+    options: [
+      "zdjęcia dzieci o różnym wzroście z Waszej przymiarki",
+      "ta sama tabela, tylko w kolorach Waszej marki",
+      "dłuższy wstęp o tym, jak ważny jest dobór roweru",
+      "tabela producenta przepisana własnymi słowami",
+    ],
+    answer: 0,
+    whyWrong: {
+      1: "Inny kolor to ta sama informacja. Czytelnik nie dostaje nic nowego.",
+      2: "Dłuższy wstęp to wata. Google nie liczy słów, a czytelnik szuka odpowiedzi.",
+      3: "Parafraza to wciąż ta sama treść. Information gain to nowe dane, testy, zdjęcia albo narzędzie.",
+    },
+    explain: "Information gain to nowa informacja ponad to, co już jest w wynikach: własne dane, testy, zdjęcia, narzędzia. Taką stronę trudno zastąpić streszczeniem.",
+    concepts: ["information-gain"],
+    slide: { deck, index: 60 },
   },
 ];

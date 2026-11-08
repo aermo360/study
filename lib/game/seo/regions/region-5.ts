@@ -46,6 +46,7 @@ export const seoRegion5: Region = {
     "PageRank liczysz krokami: każda strona dzieli swój PR na wszystkie swoje linki, a do każdej dochodzi 0,15 / liczba stron.",
     "Babcia mówi: kategoria, godziny, NAP i opinie. Jak coś się nie zgadza, klient idzie do konkurencji. A Google też.",
     "Potwór pokonany źle wraca jako Zemsta Buga. Rewanż to nie wstyd, to aura +100.",
+    "Spadek ruchu bez komunikatu w Search Console to zwykle aktualizacja główna, nie kara. Prośbę o ponowne rozpatrzenie pisze się tylko po karze ręcznej.",
     "Za rzeką, w lesie na północnym zachodzie, jedno drzewo wygląda jak `rel=\"nofollow\"`. Może da się przez nie przejść?",
   ],
   quests: [
@@ -56,13 +57,13 @@ export const seoRegion5: Region = {
       intro: [
         "Hejka, kochani! Linkata, digital PR i lifestyle. Link w bio, jak zawsze. 💅",
         "Mam kryzys wizerunkowy: po dzielnicy łażą bugi, które sprzedają linki z farm i piszą „kliknij tutaj”. Totalne Ohio.",
-        "Pomożesz? Najpierw policz, ile naprawdę waży głos jednej strony, potem posprzątaj linki w poradniku.",
+        "Pomożesz? Najpierw policz, ile naprawdę waży głos jednej strony, potem posprzątaj linki w poradniku i pokaż, skąd się biorą linki, za które nikt nie płaci.",
         "Jak skończysz, oznaczę cię w relacji. Z `rel=\"sponsored\"`, bo jestem uczciwa.",
       ],
-      taskIds: ["s5-num-pagerank", "s5-quiz-linki", "s5-code-linki", "s5-quiz-disavow"],
+      taskIds: ["s5-num-pagerank", "s5-quiz-linki", "s5-code-linki", "s5-match-zrodla", "s5-quiz-disavow"],
       outro: [
         "Omg, PageRank policzony, anchory opisowe, `rel` na miejscu. Aura do sufitu.",
-        "Pamiętaj: linków się nie kupuje, linki się zdobywa. Dane, narzędzia, eksperci. Masz urnę na głosy, zasłużyłeś.",
+        "Pamiętaj: linków się nie kupuje, linki się zdobywa. Dane, narzędzia, eksperci. Masz urnę na głosy, należy się.",
       ],
       reward: { hat: "🗳️", title: "Głos, który się liczy" },
     },
@@ -71,17 +72,19 @@ export const seoRegion5: Region = {
       giver: "babcia",
       title: "Babcia na mapie",
       intro: [
-        "Wnusiu, dobrze, że jesteś. Mam serwis rowerowy po dziadku, a w tych Mapach Google mnie nie ma.",
-        "Wizytówkę mi ktoś ustawił jako sklep z zabawkami. A godziny w święta, wnusiu? Nikt nie wpisał!",
+        "Dziecko drogie, dobrze, że jesteś. Mam serwis rowerowy po dziadku, a w Mapach Google nikt mnie nie znajduje.",
+        "Wizytówkę mi ktoś ustawił jako sklep z zabawkami. A godziny w święta, dziecko? Nikt nie wpisał!",
         "Do tego kuzyn Janusz nawymyślał mi stron dla każdego miasta w Polsce. I mówi, że to AI, więc się nie liczy.",
+        "A w marcu ruch spadł o 30%. Janusz krzyczy, że to kara i trzeba pisać do Google. Sama już nie wiem.",
         "Pomożesz babci? Zrobię ci kanapki. Z prawdziwym masłem, nie z jakimś AI slopem.",
       ],
-      taskIds: ["s5-swipe-jakosc", "s5-hotspot-wizytowka", "s5-match-spam"],
+      taskIds: ["s5-swipe-jakosc", "s5-hotspot-wizytowka", "s5-quiz-aktualizacja", "s5-match-spam"],
       outro: [
         "No i pięknie: kategoria dobra, numer telefonu ten sam wszędzie, opinie uczciwe. Jak u ludzi.",
+        "A ten marcowy spadek to aktualizacja, nie żadna kara. Poprawiamy strony i czekamy spokojnie, jak na pierogi.",
         "Masz pinezkę na drogę. Jak się zgubisz, to przynajmniej Google będzie wiedział, gdzie jesteś.",
       ],
-      reward: { hat: "📍", title: "Wnuczek z pierwszej trójki mapy" },
+      reward: { hat: "📍", title: "Wnuczę z pierwszej trójki mapy" },
     },
   ],
   entities: [
@@ -110,7 +113,7 @@ export const seoRegion5: Region = {
       role: "właścicielka serwisu rowerowego",
       questId: "qs5-babcia",
       lines: [
-        "A godziny w święta, wnusiu? Wpisałeś? Bo ja w Wigilię to tylko do 13.",
+        "A godziny w święta, dziecko? Wpisane? Bo ja w Wigilię to tylko do 13.",
         "Na każdą opinię odpowiadam. Nawet na tę od pana, co mu się rower nie podobał, bo był za szybki.",
       ],
     },
@@ -203,7 +206,7 @@ export const seoRegion5: Region = {
     // ---- Brama ----
     { kind: "gate", id: "gate-6", x: 34, y: 19, to: 6, name: "Brama do Wieży AI" },
 
-    // ---- Potwory: quest Linkaty (PageRank, jakość linków, anchor, rel, disavow) ----
+    // ---- Potwory: quest Linkaty (PageRank, jakość linków, anchor, rel, źródła linków, disavow) ----
     {
       kind: "monster",
       id: "m-surfer",
@@ -249,15 +252,27 @@ export const seoRegion5: Region = {
       defeat: "Glut wyparował. Okazało się, że to był tylko wskaźnik z narzędzia, a Google wzruszył ramionami.",
     },
 
-    // ---- Potwory: quest Babci (jakość, SEO lokalne, spam) ----
+    {
+      kind: "monster",
+      id: "m-zebrak",
+      x: 21,
+      y: 3,
+      taskId: "s5-match-zrodla",
+      name: "Linkożebrak",
+      emoji: "🥺",
+      taunt: "Dasz linka? No dasz? Nie mam danych, narzędzia ani eksperta, ale proszę ładnie. Link za lajka?",
+      defeat: "Linkożebrak zrozumiał: linki przychodzą same do raportu, kalkulatora i dobrej współpracy. Poszedł liczyć ceny serwisu w 10 miastach.",
+    },
+
+    // ---- Potwory: quest Babci (jakość, SEO lokalne, aktualizacja główna, spam) ----
     {
       kind: "monster",
       id: "m-slop",
       x: 10,
       y: 16,
       taskId: "s5-swipe-jakosc",
-      name: "AI Slop Golem",
-      emoji: "🗿",
+      name: "Golem Masowych Treści",
+      emoji: "🧱",
       taunt: "Jestem zrobiony z 500 tekstów, których nikt nie przeczytał. Doświadczenie? Mam. Z promptu.",
       defeat: "Golem rozsypał się na nieprzeczytane akapity. Zaufanie wygrało, jak zawsze.",
     },
@@ -271,6 +286,17 @@ export const seoRegion5: Region = {
       emoji: "📌",
       taunt: "Sklep z zabawkami, dwa różne telefony i rabat za pięć gwiazdek. Znajdziesz, co tu nie gra, bambiku?",
       defeat: "Pinezka wbita we właściwe miejsce. Kategoria się zgadza, NAP też. Babcia wraca na mapę.",
+    },
+    {
+      kind: "monster",
+      id: "m-panikarz",
+      x: 20,
+      y: 21,
+      taskId: "s5-quiz-aktualizacja",
+      name: "Panikarz Spadków",
+      emoji: "🎢",
+      taunt: "Ruch −30% w marcu! To kara! Pisz prośbę do Google, wysyłaj disavow, przeprowadzaj się na nową domenę! Szybko!",
+      defeat: "Panikarz zszedł z kolejki górskiej. Sprawdził daty aktualizacji, nie znalazł kary i poprawia treści. Bez krzyku.",
     },
     {
       kind: "monster",

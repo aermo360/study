@@ -22,7 +22,7 @@ export const seoPack: PackMeta = {
   subtitle: "Drużynowa gra z SEO",
   course: "SEO",
   defaultTitle: "Bitwa o TOP 1: powtórka z SEO",
-  defaultMinutes: 45,
+  defaultMinutes: 75,
   worlds,
   bossWorld: 6,
   primers: SEO_PRIMERS,
@@ -33,6 +33,7 @@ export const seoPack: PackMeta = {
   censorTheme: "seo",
   typeLabels: { duel: "Pojedynek", numeric: "Kalkulator", order: "Ułóż kolejność", spot: "Złap błąd", "code:fix": "Napraw kod strony" },
   duelLang: "html",
+  languages: ["pl", "uk", "ru"],
   sandbox: false,
-  rules: { minMinutes: 45, codeEvery: 7, minMechanics: 5 },
+  rules: { minMinutes: 75, codeEvery: 7, minMechanics: 5 },
 };

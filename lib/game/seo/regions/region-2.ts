@@ -55,15 +55,31 @@ export const seoRegion2: Region = {
       title: "Semantyczny flow na bagnach",
       intro: [
         "Yo. Sentag na bicie. Ja nie rymuję słów, ja rymuję znaczenia.",
-        "Na bagnach siedzą stwory, które czytają „jaguar” jak sześć liter i nie odróżniają reklamy od wyniku.",
+        "Na bagnach siedzą stwory, które czytają „jaguar” jak sześć liter, nie umieją rozebrać zapytania na części i nie odróżniają reklamy od wyniku.",
         "A jeden olbrzym stanął nad pierwszym wynikiem i zjada kliknięcia. Ogarnij ich, to nagram o tobie zwrotkę.",
       ],
-      taskIds: ["s2-swipe-trafnosc", "s2-hotspot-serp", "s2-numeric-aio"],
+      taskIds: ["s2-swipe-trafnosc", "s2-cloze-zapytanie", "s2-hotspot-serp", "s2-numeric-aio"],
       outro: [
         "🎤 „Encja, nie string, sens zamiast słów, SERP to mozaika, czytasz go znów…”",
         "Essa. Masz kompas, teraz ty prowadzisz ludzi do znaczeń.",
       ],
       reward: { hat: "🧭", title: "Nawigator znaczeń" },
+    },
+    {
+      id: "qs2-skrolim",
+      giver: "skrolim",
+      title: "Trasa długiego ogona",
+      intro: [
+        "Siema, Skrolim. Gram setki małych kawałków. Każdy ma wolumen zero, a razem robią milion odsłon. Długi ogon, essa.",
+        "Ale menadżer chce wydać ten sam hit cztery razy pod różnymi tytułami. A w sklepie rowerowym, gdzie dorabiam poza sezonem, przewodnik nie linkuje do żadnego poradnika.",
+        "Ogarnij to, a dostaniesz moje studyjne słuchawki.",
+      ],
+      taskIds: ["s2-duel-temat", "s2-numeric-ogon", "s2-code-klaster"],
+      outro: [
+        "🎶 „Jedna strona, jedna potrzeba, filar trzyma cały klaster, a długi ogon płaci czynsz…” 🎶",
+        "Masz moje słuchawki. Teraz słychać każdą frazę z długiego ogona, nawet tę z wolumenem zero.",
+      ],
+      reward: { hat: "🎧", title: "Hitmaker długiego ogona" },
     },
     {
       id: "qs2-frazula",
@@ -77,7 +93,7 @@ export const seoRegion2: Region = {
       taskIds: ["s2-quiz-intencja", "s2-match-serp-strona", "s2-quiz-liczby", "s2-cloze-kanibalizacja"],
       outro: [
         "Kum kum! Intencja rozpoznana, liczby policzone, kanibal przekierowany 301 do lepszego życia.",
-        "Masz moją żabią czapkę. Od dziś to ty jesteś królem tego bagna.",
+        "Masz moją żabią czapkę. Od dziś to ty rządzisz tym bagnem.",
       ],
       reward: { hat: "🐸", title: "Król bagna fraz" },
     },
@@ -104,7 +120,7 @@ export const seoRegion2: Region = {
       emoji: "🐸",
       role: "badaczka słów kluczowych",
       questId: "qs2-frazula",
-      lines: ["Kum. Czaty AI podały mi wolumen frazy „mucha na obiad”. 67 tysięcy. Zmyślone, jak zawsze. Sześć… siedem 🤷."],
+      lines: ["Kum. Czat AI podał mi wolumen frazy „mucha na obiad”: 12 tysięcy miesięcznie. Niewiarygodne, jak zawsze. Muchy nie mają nawet konta Google."],
     },
     {
       kind: "npc",
@@ -114,6 +130,7 @@ export const seoRegion2: Region = {
       name: "Skrolim",
       emoji: "🕺",
       role: "gwiazda bagiennej remizy",
+      questId: "qs2-skrolim",
       lines: [
         "🎶 „Długi ogon, długi ogon, piętnaście procent nowych fraz, długi ogon, długi ogon, mała firma wygra raz!” 🎶",
         "To mój nowy hit. Wolumen: zero. Ale razem z resztą moich hitów to już milion odsłon.",
@@ -225,6 +242,52 @@ export const seoRegion2: Region = {
       taunt: "Stanąłem nad pierwszym wynikiem i jem kliknięcia. Ile zostawię? Policz, jak umiesz.",
       defeat: "Przeglądozaur najedzony, ale ty wiesz, ile kliknięć zostaje i co robić z resztą.",
     },
+    {
+      kind: "monster",
+      id: "m-zapytanie",
+      x: 7,
+      y: 13,
+      taskId: "s2-cloze-zapytanie",
+      name: "Mielarka Zapytań",
+      emoji: "🌪️",
+      taunt: "„Tani rower dla dziecka 6 lat wrocław”? Mielę to w jedną papkę. Cena, rozmiar, miasto: wszystko jedno, byle szybko.",
+      defeat: "Mielarka stanęła. Zapytanie rozebrane na części: cena, produkt, dla kogo i gdzie.",
+    },
+
+    // ---- Potwory: quest Skrolima ----
+    {
+      kind: "monster",
+      id: "m-temat",
+      x: 16,
+      y: 6,
+      taskId: "s2-duel-temat",
+      name: "Remikser Fraz",
+      emoji: "🎛️",
+      taunt: "Ten sam kawałek, cztery tytuły: „rower dla 6-latka”, „…sześciolatka”, „rowerek 6 lat”… Cztery podstrony, zero hitów. Drop the bass!",
+      defeat: "Remikser wydał jeden porządny album zamiast czterech remiksów. Jedna strona, jedna potrzeba.",
+    },
+    {
+      kind: "monster",
+      id: "m-ogon",
+      x: 6,
+      y: 2,
+      taskId: "s2-numeric-ogon",
+      name: "Jaszczur Długiego Ogona",
+      emoji: "🦎",
+      taunt: "Gonisz za „rowerami” na trzydziestej pozycji? A ja mam trzysta małych fraz i każdą na pierwszym miejscu. Policz, kto wygrywa.",
+      defeat: "Jaszczur zwinął ogon w kłębek. Trzysta rzadkich fraz razem dało dziesięć razy więcej kliknięć niż jedna wielka.",
+    },
+    {
+      kind: "monster",
+      id: "m-klaster",
+      x: 12,
+      y: 8,
+      taskId: "s2-code-klaster",
+      name: "Samotny Filar",
+      emoji: "🏛️",
+      taunt: "Jestem wielkim przewodnikiem po rowerach dziecięcych. Do poradników? Nie linkuję. Mam tylko jedno „kliknij tutaj” i `href=\"#\"`.",
+      defeat: "Filar podał rękę stronom szczegółowym. Klaster połączony linkami, każdy wie, dokąd prowadzi.",
+    },
 
     // ---- Potwory: quest Frazuli ----
     {
@@ -257,7 +320,7 @@ export const seoRegion2: Region = {
       taskId: "s2-quiz-liczby",
       name: "Szacunkowy Szczur",
       emoji: "🐀",
-      taunt: "Wolumen, trudność, CPC, sezonowość… liczby mi się mieszają. Która co znaczy? Sześć… siedem 🤷.",
+      taunt: "Wolumen, trudność, CPC, sezonowość… liczby mi się mieszają. Która co znaczy? Rzucę monetą.",
       defeat: "Szczur poukładał liczby w szufladki. Wie już, która mówi o pieniądzach.",
     },
     {

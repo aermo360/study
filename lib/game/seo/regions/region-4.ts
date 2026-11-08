@@ -82,6 +82,38 @@ export const seoRegion4: Region = {
       ],
       reward: { hat: "🪔", title: "Latarnik Core Web Vitals" },
     },
+    {
+      id: "qs4-trasa",
+      giver: "skrolim",
+      title: "Trasa koncertowa: przeprowadzka i Niemcy",
+      intro: [
+        "Siema, tu Skrolim. Ruszam w trasę: fanklub przenosi się na nową stronę, a ja gram koncerty w Niemczech.",
+        "Tylko że nikt nie spisał starych adresów, a niemiecka strona twierdzi, że jest polska.",
+        "Ogarnij przeprowadzkę i plakaty w trzech wersjach, to wpiszę cię na listę gości.",
+      ],
+      taskIds: ["s4-order-migracja", "s4-code-hreflang"],
+      outro: [
+        "🎶 „Trzysta jeden, jeden do jednego, hreflang w obie strony, nie gubię niczego…” 🎶",
+        "Trasa uratowana. Masz moją gitarę. Tylko nie graj na niej migracji w piątek o 17:00.",
+      ],
+      reward: { hat: "🎸", title: "Menedżer trasy migracji" },
+    },
+    {
+      id: "qs4-filtry",
+      giver: "kanarek",
+      title: "Ćwir: liczenie filtrów",
+      intro: [
+        "Ćwir! Powietrze w tunelu gęstnieje. Ktoś dodał filtry kolorów, rozmiarów i sortowania.",
+        "Królik Kombinatoryczny rozmnaża adresy szybciej, niż robot zdąży je obejść.",
+        "Policz, ile ich jest, zanim zemdleję. Ćwir-ćwir.",
+      ],
+      taskIds: ["s4-num-filtry"],
+      outro: [
+        "Ćwir! Sześćdziesiąt adresów z jednej kategorii. Teraz wiadomo, czemu robot nie nadąża.",
+        "Indeksować tylko filtry z popytem, resztę zablokować. Masz moje piórko, lekkie jak dobra kategoria.",
+      ],
+      reward: { hat: "🪶", title: "Strażnik budżetu robota" },
+    },
   ],
   entities: [
     // ---- NPC ----
@@ -115,6 +147,7 @@ export const seoRegion4: Region = {
       name: "Skrolim",
       emoji: "🕺",
       role: "gwiazda kopalnianej remizy",
+      questId: "qs4-trasa",
       lines: [
         "🎶 „Trzysta jeden, przenoszę serce na stałe, nie trzysta dwa, bo by było za mało…” 🎶",
         "Mój nowy hit. Dedykowany wszystkim, co robią migrację w piątek o 17:00.",
@@ -128,6 +161,7 @@ export const seoRegion4: Region = {
       name: "Kanarek Crawl Budget",
       emoji: "🐤",
       role: "sprawdza powietrze w tunelach",
+      questId: "qs4-filtry",
       lines: [
         "Ćwir! Jak robot marnuje czas na milion filtrów `?sort=`, to pierwszy mdleję ja.",
         "Mały sklep? Spoko, crawl budget to problem gigantów. Ale filtry i tak ogarnij. Ćwir.",
@@ -187,7 +221,7 @@ export const seoRegion4: Region = {
       y: 2,
       hat: "💎",
       achievement: "secret",
-      text: "Ukryta polana nad kopalnią! Strona, do której nie prowadzi żaden link, a jednak ją znalazłeś. Googlebot by nie dał rady. W skrzyni diament 💎.",
+      text: "Ukryta polana nad kopalnią! Strona, do której nie prowadzi żaden link, a jednak tu jesteś. Googlebot by nie dał rady. W skrzyni diament 💎.",
     },
 
     // ---- Brama ----
@@ -272,6 +306,43 @@ export const seoRegion4: Region = {
       emoji: "🦘",
       taunt: "Hop! Klikasz „Kup”, a ja wskakuję pod palec i trafiasz w reklamę. Hop, hop!",
       defeat: "Baner dostał wymiary w kodzie i siedzi grzecznie. CLS 0,02. Sigma.",
+    },
+
+    // ---- Potwory: quest Skrolima (migracja, hreflang) ----
+    {
+      kind: "monster",
+      id: "m-tir",
+      x: 10,
+      y: 22,
+      taskId: "s4-order-migracja",
+      name: "Tir Przeprowadzkowy",
+      emoji: "🚚",
+      taunt: "Wiozę wszystkie stare adresy na stronę główną. Hurtem. Bez listy. Co może pójść nie tak?",
+      defeat: "Tir rozładowany według listy: każdy stary adres trafił pod swój nowy numer.",
+    },
+    {
+      kind: "monster",
+      id: "m-precel",
+      x: 16,
+      y: 19,
+      taskId: "s4-code-hreflang",
+      name: "Zaplątany Precel Hreflang",
+      emoji: "🥨",
+      taunt: "Jestem niemiecką stroną, ale mówię, że polską. A reszta świata? Niech sobie radzi. Alles klar?",
+      defeat: "Precel rozplątany: `pl`, `de` i `x-default`, każdy w obie strony. Wunderbar.",
+    },
+
+    // ---- Potwory: quest Kanarka (filtry) ----
+    {
+      kind: "monster",
+      id: "m-krolik",
+      x: 24,
+      y: 4,
+      taskId: "s4-num-filtry",
+      name: "Królik Kombinatoryczny",
+      emoji: "🐇",
+      taunt: "Pięć kolorów, cztery rozmiary, trzy sortowania. Ile nas jest? Za dużo, żeby robot zdążył. Kic, kic.",
+      defeat: "Policzone co do adresu. Królik schował się w norze z `Disallow` i canonical.",
     },
   ],
 };

@@ -30,6 +30,36 @@ const indexSolution = `<!DOCTYPE html>
 </body>
 </html>`;
 
+const hreflangStarter = `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Kinderfahrräder 20 Zoll für 6–9 Jahre – Szprycha</title>
+  <link rel="canonical" href="https://sklep.pl/de/fahrraeder/">
+  <link rel="alternate" hreflang="de" href="https://sklep.pl/rowery/">
+</head>
+<body>
+  <h1>Kinderfahrräder 20 Zoll</h1>
+  <p>Leichte Fahrräder für Kinder von 6 bis 9 Jahren. Versand nach Deutschland und Österreich.</p>
+</body>
+</html>`;
+
+const hreflangSolution = `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Kinderfahrräder 20 Zoll für 6–9 Jahre – Szprycha</title>
+  <link rel="canonical" href="https://sklep.pl/de/fahrraeder/">
+  <link rel="alternate" hreflang="pl" href="https://sklep.pl/rowery/">
+  <link rel="alternate" hreflang="de" href="https://sklep.pl/de/fahrraeder/">
+  <link rel="alternate" hreflang="x-default" href="https://sklep.pl/en/bikes/">
+</head>
+<body>
+  <h1>Kinderfahrräder 20 Zoll</h1>
+  <p>Leichte Fahrräder für Kinder von 6 bis 9 Jahren. Versand nach Deutschland und Österreich.</p>
+</body>
+</html>`;
+
 export const seoWorld4: Task[] = [
   {
     id: "s4-duel-noindex",
@@ -49,7 +79,7 @@ Cel: nie pokazywać jej w wynikach`,
     explain: "`noindex` to „nie pokazuj w wynikach”. Robot musi wejść na stronę, żeby go przeczytać, więc tej strony **nie** blokujesz w robots.txt. Disallow służy do oszczędzania budżetu robota.",
     concepts: ["robots-noindex"],
     slide: { deck, index: 68 },
-    roasts: ["Zamknąłeś drzwi na klucz, a wizytówka nadal wisi na ulicy. Klasyk."],
+    roasts: ["Drzwi zamknięte na klucz, a wizytówka nadal wisi na ulicy. Klasyk."],
   },
   {
     id: "s4-spot-robots",
@@ -58,7 +88,7 @@ Cel: nie pokazywać jej w wynikach`,
     difficulty: 2,
     minutes: 1.1,
     prompt:
-      "Plan sklepu: zablokować koszyk i wewnętrzną wyszukiwarkę, nie oddawać treści do treningu OpenAI, ale **zostać** w Google i w wyszukiwarce ChatGPT. Kliknij **3 linie**, które psują ten plan.",
+      "Plan sklepu: zablokować koszyk i wewnętrzną wyszukiwarkę, **ukryć promocje z wyników**, nie oddawać treści do treningu OpenAI, ale zostać w Google i w wyszukiwarce ChatGPT. Kliknij **3 linie**, które psują ten plan.",
     lines: [
       "User-agent: *",
       "Disallow: /koszyk/",
@@ -101,26 +131,24 @@ Cel: nie pokazywać jej w wynikach`,
     slide: { deck, index: 70 },
   },
   {
-    id: "s4-swipe-technika",
+    id: "s4-order-migracja",
     world: 4,
-    type: "swipe",
-    difficulty: 2,
-    minutes: 1.5,
-    seconds: 60,
-    prompt: "Fakt czy fejk? Plotki z głębi kopalni. Przesuń w prawo, jeśli prawda, w lewo, jeśli fejk.",
-    statements: [
-      { text: "Przy migracji każdy stary adres powinien mieć 301 na swój nowy odpowiednik, jeden do jednego.", fact: true, why: "Najpierw spis starych adresów i mapa stary → nowy, potem 301 i sprawdzenie łańcuchów i pętli." },
-      { text: "Przy migracji najprościej przekierować wszystkie stare adresy na stronę główną.", fact: false, why: "Strona główna to nie odpowiednik produktu. Google uzna takie przekierowania za soft 404." },
-      { text: "Hreflang musi działać w obie strony: wersja polska wskazuje niemiecką, a niemiecka polską.", fact: true, why: "Na każdej wersji językowej są wszystkie linie hreflang, łącznie z `x-default`." },
-      { text: "Przy CSR (renderowaniu w przeglądarce) roboty AI zawsze widzą całą treść.", fact: false, why: "Część botów AI nie uruchamia JavaScriptu. Przy CSR widzą pustą stronę." },
-      { text: "SSG, czyli strony statyczne generowane przy publikacji, to dla robota najlepsza opcja.", fact: true, why: "HTML jest gotowy od razu i szybki. SSR też jest dobry." },
-      { text: "Google ocenia wersję strony na telefon, także gdy większość klientów kupuje na komputerze.", fact: true, why: "Mobile-first od 2024 dotyczy wszystkich stron." },
-      { text: "HTTPS to najsilniejszy czynnik rankingowy.", fact: false, why: "To lekki sygnał od 2014. Ale bez niego Chrome pokazuje „Niezabezpieczona”, a certyfikat Let's Encrypt jest darmowy." },
-      { text: "Wynik Lighthouse 100/100 to warunek dobrego rankingu.", fact: false, why: "Lighthouse służy do diagnozy. Google bierze dane prawdziwych użytkowników z CrUX." },
+    type: "order",
+    difficulty: 1,
+    minutes: 1.3,
+    prompt: "Sklep przechodzi na nową platformę i zmieniają się adresy wszystkich produktów. Ułóż kroki migracji **od pierwszego do ostatniego**.",
+    lines: [
+      "Zebrać wszystkie stare adresy, zwłaszcza te z ruchem i linkami (Search Console, analityka, mapa witryny)",
+      "Rozpisać dla każdego starego adresu jego nowy odpowiednik",
+      "Wdrożyć przekierowania 301 jeden do jednego",
+      "Przeklikać nową stronę: łańcuchy przekierowań, pętle, błędy 404, przypadkowy noindex",
+      "Przez kilka miesięcy patrzeć na indeksowanie i ruch w Search Console",
     ],
-    explain: "Migracja to 301 jeden do jednego, hreflang w obie strony, HTML od serwera (SSR, SSG) zamiast składania w przeglądarce. Google ocenia wersję mobilną, a HTTPS to lekki, ale obowiązkowy standard.",
-    concepts: ["migracja", "hreflang", "renderowanie", "mobile-https"],
-    slide: { deck, index: 74 },
+    explain:
+      "Spis, mapa stary → nowy, 301 jeden do jednego, sprawdzenie po wdrożeniu i obserwacja. Bez spisu nie wiadomo, co przekierować, a bez mapy przekierowania lądują na stronie głównej, co Google traktuje jak soft 404.",
+    concepts: ["migracja"],
+    slide: { deck, index: 71 },
+    roasts: ["Migracja bez spisu adresów to przeprowadzka bez listy kartonów: połowa rzeczy zostaje u starego właściciela."],
   },
   {
     id: "s4-code-indeks",
@@ -157,6 +185,83 @@ Cel: nie pokazywać jej w wynikach`,
     roasts: ["Strona w Google nie istnieje, a szef pyta, czemu sprzedaż spadła. Zgadnij, kto zostawił `noindex`."],
   },
   {
+    id: "s4-swipe-technika",
+    world: 4,
+    type: "swipe",
+    difficulty: 2,
+    minutes: 1.5,
+    seconds: 60,
+    prompt: "Fakt czy fejk? Plotki z głębi kopalni. Przesuń w prawo, jeśli prawda, w lewo, jeśli fejk.",
+    statements: [
+      { text: "Przy migracji każdy stary adres powinien mieć 301 na swój nowy odpowiednik, jeden do jednego.", fact: true, why: "Najpierw spis starych adresów i mapa stary → nowy, potem 301 i sprawdzenie łańcuchów i pętli." },
+      { text: "Przy migracji najprościej przekierować wszystkie stare adresy na stronę główną.", fact: false, why: "Strona główna to nie odpowiednik produktu. Google uzna takie przekierowania za soft 404." },
+      { text: "Hreflang musi działać w obie strony: wersja polska wskazuje niemiecką, a niemiecka polską.", fact: true, why: "Na każdej wersji językowej są wszystkie linie hreflang, łącznie z `x-default`." },
+      { text: "Przy CSR (renderowaniu w przeglądarce) roboty AI zawsze widzą całą treść.", fact: false, why: "Część botów AI nie uruchamia JavaScriptu. Przy CSR widzą pustą stronę." },
+      { text: "SSG, czyli strony statyczne generowane przy publikacji, to dla robota najlepsza opcja.", fact: true, why: "HTML jest gotowy od razu i szybki. SSR też jest dobry." },
+      { text: "Google ocenia wersję strony na telefon, także gdy większość klientów kupuje na komputerze.", fact: true, why: "Mobile-first od 2024 dotyczy wszystkich stron." },
+      { text: "HTTPS to najsilniejszy czynnik rankingowy.", fact: false, why: "To lekki sygnał od 2014. Ale bez niego Chrome pokazuje „Niezabezpieczona”, a certyfikat Let's Encrypt jest darmowy." },
+      { text: "Wynik Lighthouse 100/100 to warunek dobrego rankingu.", fact: false, why: "Lighthouse służy do diagnozy. Google bierze dane prawdziwych użytkowników z CrUX." },
+    ],
+    explain: "Migracja to 301 jeden do jednego, hreflang w obie strony, HTML od serwera (SSR, SSG) zamiast składania w przeglądarce. Google ocenia wersję mobilną, a HTTPS to lekki, ale obowiązkowy standard.",
+    concepts: ["migracja", "hreflang", "renderowanie", "mobile-https"],
+    slide: { deck, index: 74 },
+  },
+  {
+    id: "s4-code-hreflang",
+    world: 4,
+    type: "code",
+    variant: "fix",
+    difficulty: 2,
+    minutes: 2.5,
+    edit: "html",
+    prompt:
+      "To niemiecka wersja kategorii: `https://sklep.pl/de/fahrraeder/`. Hreflang ma tu jedną linię i to błędną. Uzupełnij komplet: wersja **polska** `https://sklep.pl/rowery/`, **niemiecka** (ta strona) i **x-default** dla reszty świata: `https://sklep.pl/en/bikes/`.",
+    starter: { html: hreflangStarter },
+    solution: { html: hreflangSolution },
+    rules: [
+      {
+        id: "komplet",
+        kind: "count",
+        sel: 'link[rel="alternate"][hreflang]',
+        min: 3,
+        fail: "Linii hreflang: {actual}. Na każdej wersji językowej stoją wszystkie trzy: `pl`, `de` i `x-default`.",
+      },
+      {
+        id: "pl",
+        kind: "attr",
+        sel: 'link[rel="alternate"][hreflang="pl" i]',
+        attr: "href",
+        pattern: "^https://sklep\\.pl/rowery/?$",
+        fail: "Wersja polska: {actual}. Ma wskazywać `https://sklep.pl/rowery/`.",
+      },
+      {
+        id: "de",
+        kind: "attr",
+        sel: 'link[rel="alternate"][hreflang="de" i]',
+        attr: "href",
+        pattern: "^https://sklep\\.pl/de/fahrraeder/?$",
+        fail: "Wersja niemiecka wskazuje na {actual}. To ta strona: `https://sklep.pl/de/fahrraeder/`, więc wskazuje samą siebie.",
+      },
+      {
+        id: "x-default",
+        kind: "attr",
+        sel: 'link[rel="alternate"][hreflang="x-default" i]',
+        attr: "href",
+        pattern: "^https://sklep\\.pl/en/bikes/?$",
+        fail: "Wersja domyślna (`x-default`): {actual}. Ma wskazywać `https://sklep.pl/en/bikes/`.",
+      },
+    ],
+    hints: [
+      "Trzy linie `<link rel=\"alternate\" hreflang=\"…\" href=\"…\">`: `pl`, `de` i `x-default`. Niemiecka wskazuje samą siebie, a nie polską stronę.",
+      '<link rel="alternate" hreflang="pl" href="https://sklep.pl/___/">\n<link rel="alternate" hreflang="de" href="https://sklep.pl/de/___/">\n<link rel="alternate" hreflang="___" href="https://sklep.pl/en/bikes/">',
+    ],
+    explain:
+      "Na każdej wersji językowej stoi pełny komplet hreflang, łącznie ze wskazaniem na samą siebie i z `x-default`. Polska wskazuje niemiecką, a niemiecka polską: bez linków zwrotnych Google ignoruje wskazania.",
+    concepts: ["hreflang"],
+    slide: { deck, index: 73 },
+    roasts: ["Niemiecka strona, która twierdzi, że jest polska. Google też nie wie, co o tym myśleć."],
+  },
+  {
     id: "s4-cloze-cwv",
     world: 4,
     type: "cloze",
@@ -179,6 +284,28 @@ z danych prawdziwych użytkowników Chrome (CrUX), [[4]] dni`,
     explain: "Core Web Vitals to trzy pomiary wygody: LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1. Google bierze je z CrUX, z 28 dni i 75. percentyla, a nie z jednego testu w Lighthouse.",
     concepts: ["core-web-vitals"],
     slide: { deck, index: 75 },
+  },
+  {
+    id: "s4-num-filtry",
+    world: 4,
+    type: "numeric",
+    difficulty: 1,
+    minutes: 1.2,
+    prompt:
+      "Kategoria „Rowery dziecięce” ma filtry: **5 kolorów**, **4 rozmiary** i **3 sposoby sortowania**. Każda pełna kombinacja to osobny adres, np. `?kolor=niebieski&rozmiar=20&sort=cena`. Ile takich adresów powstaje z jednej kategorii?",
+    answer: 60,
+    unit: "adresów",
+    whyWrong: {
+      12: "Dodane zamiast pomnożone. Każdy kolor łączy się z każdym rozmiarem i z każdym sortowaniem: 5 × 4 × 3.",
+      20: "To tylko kolory × rozmiary. Każdą z tych par da się jeszcze posortować na 3 sposoby.",
+      15: "5 × 3 pomija rozmiary. Mnożysz wszystkie trzy filtry.",
+    },
+    fallbackWhy: "5 kolorów × 4 rozmiary × 3 sortowania = 60 adresów. I to tylko jedna kategoria i tylko pełne kombinacje.",
+    explain:
+      "Filtry mnożą adresy: 5 × 4 × 3 = 60 wersji jednej kategorii, a z kombinacjami częściowymi jeszcze więcej. Dlatego indeksuje się tylko filtry, których ludzie szukają, a resztę blokuje albo daje im canonical, żeby nie zjadały budżetu robota.",
+    concepts: ["sklep"],
+    slide: { deck, index: 78 },
+    roasts: ["Trzy filtry, a robot ma więcej adresów do obejścia niż kurier w grudniu."],
   },
   {
     id: "s4-quiz-sklep",
@@ -324,7 +451,7 @@ z danych prawdziwych użytkowników Chrome (CrUX), [[4]] dni`,
     minutes: 0.5,
     prompt: "Tabela rozmiarów jest widoczna na komputerze, a na telefonie schowana. Co z tego wynika dla Google?",
     options: [
-      "ukryta na telefonie treść liczy się słabiej, bo Google ocenia wersję mobilną",
+      "treść ukryta na telefonie liczy się słabiej",
       "nic, Google ocenia wersję na komputer",
       "strona dostanie karę za ukrywanie tekstu",
       "Google pokaże tabelę tylko użytkownikom komputerów",
@@ -362,5 +489,72 @@ z danych prawdziwych użytkowników Chrome (CrUX), [[4]] dni`,
     explain: "Filtr z popytem (np. „rower 20 cali niebieski”) może mieć własną stronę. Resztę blokujesz, a warianty produktu łączysz w jedną stronę albo canonical.",
     concepts: ["sklep"],
     slide: { deck, index: 78 },
+  },
+  {
+    id: "s4-r-migracja",
+    world: 4,
+    rematch: true,
+    type: "quiz",
+    difficulty: 1,
+    minutes: 0.5,
+    prompt: "Tydzień po migracji ruch z Google spadł o połowę. Wszystkie stare adresy produktów mają 301 na stronę główną. Co zrobić?",
+    options: [
+      "dać 301 z każdego starego adresu na jego nowy odpowiednik",
+      "zamienić 301 na 302, żeby Google poczekał na zmiany",
+      "zgłosić stronę główną do indeksowania w Search Console",
+      "dopisać stare adresy produktów do robots.txt jako Disallow",
+    ],
+    answer: 0,
+    whyWrong: {
+      1: "302 to „tymczasowo”. Sygnały dalej nie trafią do nowych produktów, a strona główna to wciąż nie odpowiednik.",
+      2: "Zgłoszenie niczego nie naprawi. Masowe przekierowania na główną Google traktuje jak soft 404.",
+      3: "Disallow zabroni robotowi pobierać stare adresy, więc nie zobaczy przekierowań i sygnały w ogóle nie przejdą.",
+    },
+    explain: "Przekierowanie wszystkiego na stronę główną Google traktuje jak soft 404 i sygnały przepadają. Każdy stary adres dostaje 301 na swój nowy odpowiednik, jeden do jednego.",
+    concepts: ["migracja"],
+    slide: { deck, index: 71 },
+  },
+  {
+    id: "s4-r-hreflang",
+    world: 4,
+    rematch: true,
+    type: "quiz",
+    difficulty: 1,
+    minutes: 0.5,
+    prompt: "Polska strona ma hreflang wskazujący wersję niemiecką, ale niemiecka **nie** wskazuje polskiej. Co zrobi Google?",
+    options: [
+      "zignoruje wskazanie, bo brak linku zwrotnego",
+      "pokaże w Niemczech tylko wersję polską",
+      "usunie z indeksu wersję niemiecką",
+      "da karę za niepełny zestaw tłumaczeń",
+    ],
+    answer: 0,
+    whyWrong: {
+      1: "Hreflang niczego nie przełącza na siłę. Wskazanie bez pary po prostu się nie liczy.",
+      2: "Nic nie wypada z indeksu. Obie wersje zostają, tylko bez powiązania.",
+      3: "Za błędy hreflang nie ma kar. Wskazania bez pary Google pomija.",
+    },
+    explain: "Hreflang działa w obie strony (linki zwrotne): jeśli polska wskazuje niemiecką, niemiecka musi wskazywać polską. Na każdej wersji stoi cały komplet, łącznie z nią samą i z `x-default`.",
+    concepts: ["hreflang"],
+    slide: { deck, index: 73 },
+  },
+  {
+    id: "s4-r-faseta",
+    world: 4,
+    rematch: true,
+    type: "numeric",
+    difficulty: 1,
+    minutes: 0.6,
+    prompt: "Sklep ma 2000 produktów, a filtry koloru, rozmiaru i ceny tworzą 400 000 adresów. Ile adresów z filtrów przypada **średnio na jeden produkt**?",
+    answer: 200,
+    unit: "adresów",
+    whyWrong: {
+      20: "O jedno zero za mało: 400 000 / 2000 = 200.",
+      2000: "To liczba produktów. Podziel adresy przez produkty: 400 000 / 2000.",
+    },
+    fallbackWhy: "400 000 / 2000 = 200 adresów filtrów na każdy produkt. Robot marnuje na nie czas, a nowe produkty czekają tygodniami.",
+    explain: "Filtry tworzą wielokrotnie więcej adresów niż produktów. Robot zjada na nie budżet indeksowania, dlatego indeksuje się tylko filtry z popytem, a resztę blokuje.",
+    concepts: ["sklep"],
+    slide: { deck, index: 11 },
   },
 ];
