@@ -13,11 +13,14 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 npm run check
 
+# Wykluczone foldery nie są też kasowane na serwerze (--delete nie rusza wykluczeń): materiały źródłowe
+# spoza gita (logosy/, Prezki/) zostają, nawet gdy wdrażamy z worktree, w którym ich nie ma.
 # --chmod: pliki czytelne dla użytkownika kontenera (node), niezależnie od uprawnień lokalnych.
 rsync -az --delete-after --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
   --exclude='.git' --exclude='node_modules' --exclude='.next' --exclude='.env*' --exclude='.claude' \
   --exclude='.pgdata' --exclude='scripts/.venv' --exclude='__pycache__' --exclude='.DS_Store' \
   --exclude='tsconfig.tsbuildinfo' --include='/public/materialy/**.csv' --exclude='*.[cC][sS][vV]' --exclude='rozwiazania' \
+  --exclude='/logosy' --exclude='/Prezki' --exclude='/.vitest' \
   ./ "$HOST:$DIR/"
 
 ssh "$HOST" REV="$REV" DIR="$DIR" 'sh -s' <<'REMOTE'
