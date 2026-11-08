@@ -17,7 +17,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/stan
 
   const now = new Date();
   const [standings, answers, teams, cards, effects, feed] = await Promise.all([
-    standingsOf(session.id),
+    standingsOf(session.id, session.game),
     answersOf(player.id),
     teamsOf(session.id),
     heldCards(player.teamId),

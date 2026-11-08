@@ -2,9 +2,9 @@
  * Ranking drużyn i graczy, bonusy drużynowe, nagrody na koniec i mapa ciepła pojęć dla prowadzącego.
  * Czyste funkcje: wszystko liczone z wierszy odpowiedzi jednej sesji.
  */
-import { answerClean, finished, mainTasks, type AnswerLite } from "./progress";
+import { answerClean, finished, mainTasks, worldIdsOf, type AnswerLite } from "./progress";
 import { BOSS_TEAM_BONUS, WORLD_FIRST_BONUS, longestStreak } from "./scoring";
-import { BOSS_WORLD, WORLDS, type Task, type WorldId } from "./types";
+import type { Task, WorldId } from "./types";
 
 export type PlayerLite = { id: number; teamId: number; nickname: string; emoji: string; kicked: boolean };
 export type TeamLite = { id: number; name: string; emoji: string; position: number };
@@ -68,14 +68,16 @@ export function computeStandings(
 ): { teams: TeamStanding[]; players: PlayerStanding[] } {
   const active = players.filter((p) => !p.kicked);
   const byPlayer = groupBy(answers, (a) => a.playerId);
-  const bossIds = new Set(tasks.filter((t) => t.world === BOSS_WORLD).map((t) => t.id));
+  const bossIds = new Set(tasks.filter((t) => t.boss).map((t) => t.id));
+  const bossWorlds = new Set(tasks.filter((t) => t.boss).map((t) => t.world));
+  const worldIds = worldIdsOf(tasks);
 
   const doneAt = new Map<number, Map<WorldId, Date | null>>();
   const playerRows: PlayerStanding[] = active.map((p) => {
     const list = byPlayer.get(p.id) ?? [];
     const map = new Map(list.map((a) => [a.taskId, a]));
     const worlds = new Map<WorldId, Date | null>();
-    for (const w of WORLDS) worlds.set(w.id, worldDoneAt(tasks, map, w.id));
+    for (const w of worldIds) worlds.set(w, worldDoneAt(tasks, map, w));
     doneAt.set(p.id, worlds);
     return {
       id: p.id,
@@ -84,7 +86,7 @@ export function computeStandings(
       emoji: p.emoji,
       points: list.reduce((s, a) => s + a.points, 0),
       solved: list.filter((a) => a.status === "solved").length,
-      worlds: WORLDS.filter((w) => w.id !== BOSS_WORLD && worlds.get(w.id)).length,
+      worlds: worldIds.filter((w) => !bossWorlds.has(w) && worlds.get(w)).length,
       bossBeaten: list.some((a) => bossIds.has(a.taskId) && a.status === "solved"),
     };
   });
@@ -93,8 +95,8 @@ export function computeStandings(
 
   // Pierwsza drużyna, w której wszyscy ukończyli świat: liczy się chwila ukończenia przez ostatniego członka.
   const firstIn = new Map<number, WorldId[]>();
-  for (const w of WORLDS) {
-    if (w.id === BOSS_WORLD) continue;
+  for (const w of worldIds.map((id) => ({ id }))) {
+    if (bossWorlds.has(w.id)) continue;
     let best: { team: number; at: number } | null = null;
     for (const t of teams) {
       const list = members.get(t.id) ?? [];

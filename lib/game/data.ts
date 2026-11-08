@@ -4,7 +4,8 @@ import { and, asc, desc, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { gameAnswers, gameCards, gameEvents, gamePlayers, gameSessions, gameTeams } from "@/db/schema";
 import { db } from "@/lib/db";
-import { allTasks } from "./bank";
+import { packMeta } from "./packs";
+import { tasksOf } from "./packs/tasks";
 import { effectiveClock } from "./clock";
 import type { AnswerLite } from "./progress";
 import { computeStandings, type SessionAnswer } from "./standings";
@@ -163,11 +164,12 @@ type Standings = ReturnType<typeof computeStandings>;
 const cache = new Map<number, { at: number; value: Standings }>();
 const CACHE_MS = 1000;
 
-export async function standingsOf(sessionId: number, now = Date.now()): Promise<Standings> {
+/** Ranking sesji (z zadaniami jej gry). `game` = GameSessionRow.game. */
+export async function standingsOf(sessionId: number, game: string, now = Date.now()): Promise<Standings> {
   const hit = cache.get(sessionId);
   if (hit && now - hit.at < CACHE_MS) return hit.value;
   const [teams, players, answers] = await Promise.all([teamsOf(sessionId), playersOf(sessionId), sessionAnswers(sessionId)]);
-  const value = computeStandings(allTasks(), teams, players, answers);
+  const value = computeStandings(tasksOf(packMeta(game).id), teams, players, answers);
   cache.set(sessionId, { at: now, value });
   return value;
 }

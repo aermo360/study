@@ -6,9 +6,9 @@ export default function GraStart() {
     <div className="gra-shell gra-shell--entry">
       <div className="gra-card gra-entry">
         <p className="gra-logo gra-logo--big">
-          Bitwa o <code>&lt;body&gt;</code>
+          Bitwa o <code>…</code>
         </p>
-        <p className="gra-muted">Drużynowa gra z HTML i CSS. Wpisz kod z rzutnika.</p>
+        <p className="gra-muted">Drużynowa gra z zajęć. Wpisz kod z rzutnika.</p>
         <CodeEntry />
       </div>
     </div>

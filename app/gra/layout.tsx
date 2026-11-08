@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./gra.css";
 
 export const metadata: Metadata = {
-  title: "Bitwa o <body> · gra z HTML i CSS",
+  title: "Bitwa · gra drużynowa z zajęć",
   robots: { index: false, follow: false },
 };
 

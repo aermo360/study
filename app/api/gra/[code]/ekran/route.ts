@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { CODE_RE } from "@/lib/game/clock";
-import { allTasks } from "@/lib/game/bank";
+import { packMeta } from "@/lib/game/packs";
+import { tasksOf } from "@/lib/game/packs/tasks";
 import { clockOf, feedOf, playersOf, sessionAnswers, sessionByCode, sessionCards, standingsOf } from "@/lib/game/data";
 import { positions } from "@/lib/game/presence";
 import { computeAwards } from "@/lib/game/standings";
@@ -14,11 +15,11 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/ekra
   const session = await sessionByCode(code);
   if (!session) return Response.json({ error: "Nie ma takiej gry." }, { status: 404 });
   const clock = clockOf(session);
-  const [standings, feed, players] = await Promise.all([standingsOf(session.id), feedOf(session.id, null, 14), playersOf(session.id)]);
+  const [standings, feed, players] = await Promise.all([standingsOf(session.id, session.game), feedOf(session.id, null, 14), playersOf(session.id)]);
   let awards = null;
   if (clock.status === "finished") {
     const [answers, cards] = await Promise.all([sessionAnswers(session.id), sessionCards(session.id)]);
-    awards = computeAwards(allTasks(), players, answers, cards.filter((c) => c.playedAt));
+    awards = computeAwards(tasksOf(packMeta(session.game).id), players, answers, cards.filter((c) => c.playedAt));
   }
   return Response.json(
     {

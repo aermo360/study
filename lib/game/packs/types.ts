@@ -1,0 +1,50 @@
+/**
+ * Paczka gry: wszystko, co odróżnia jedną grę od drugiej (światy, mapy, przypominajki, teksty), bez zadań.
+ * `meta` może trafić do przeglądarki (nie ma w niej kluczy odpowiedzi). Zadania są w packs/tasks.ts (server-only).
+ */
+import type { Region } from "../adventure/types";
+import type { Primer } from "../primers";
+import type { World } from "../types";
+
+export const PACK_IDS = ["html", "seo"] as const;
+export type PackId = (typeof PACK_IDS)[number];
+
+export type PackMeta = {
+  id: PackId;
+  /** Pełna nazwa gry, np. „Bitwa o <body>”. */
+  name: string;
+  /** Logo w dwóch częściach: zwykły tekst i wyróżnienie („Bitwa o ” + „<body>”). */
+  logo: [string, string];
+  subtitle: string;
+  /** Przedmiot (podpis w panelu). */
+  course: string;
+  defaultTitle: string;
+  defaultMinutes: number;
+  worlds: World[];
+  /** Świat bossa (zamek): tam karty chaosu nie działają. */
+  bossWorld: number;
+  primers: Record<number, Primer>;
+  regions: Record<number, Region>;
+  teamNames: string[];
+  /** Feed po starcie gry. */
+  startMessage: string;
+  /** Feed po pokonaniu bossa; {who} = gracz. */
+  bossMessage: string;
+  /** Motyw zamienników w cenzurze czatu (lib/game/censor.ts). */
+  censorTheme: PackId;
+  /** Wymagania testów banku zadań dla tej gry. */
+  rules: {
+    /** Suma minut zadań głównych co najmniej tyle. */
+    minMinutes: number;
+    /** Zadanie z kodem (code/selector) co najwyżej co tyle zadań. */
+    codeEvery: number;
+    /** Tyle różnych mechanik w świecie (poza bossem). */
+    minMechanics: number;
+    /** Pula testu zaliczeniowego: pytania z gry nie mogą jej powtarzać. */
+    testPool?: string;
+  };
+};
+
+export function worldOf(meta: PackMeta, id: number): World | undefined {
+  return meta.worlds.find((w) => w.id === id);
+}

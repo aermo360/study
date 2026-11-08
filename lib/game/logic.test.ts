@@ -46,7 +46,7 @@ function ans(taskId: string, over: Partial<AnswerLite> = {}): AnswerLite {
 }
 
 describe("scoring", () => {
-  const q = { type: "quiz", difficulty: 1, world: 1 } as const;
+  const q = { type: "quiz", difficulty: 1 } as const;
   const base = { correct: true, attempts: 1, hintsUsed: 0, solutionShown: false, isRematch: false, streak: 1, boost: false };
 
   it("daje pełne punkty za pierwszą próbę i zero za błąd w zadaniu jednokrotnym", () => {
@@ -70,7 +70,7 @@ describe("scoring", () => {
   });
 
   it("swipe płaci proporcjonalnie do trafień", () => {
-    expect(computePoints({ type: "swipe", difficulty: 2, world: 1 }, { ...base, correct: false, fraction: 0.5 })).toBe(75);
+    expect(computePoints({ type: "swipe", difficulty: 2 }, { ...base, correct: false, fraction: 0.5 })).toBe(75);
   });
 
   it("mnoży za serię, rewanż, kartę i bossa", () => {
@@ -80,7 +80,7 @@ describe("scoring", () => {
     expect(computePoints(q, { ...base, streak: 5 })).toBe(150);
     expect(computePoints(q, { ...base, isRematch: true })).toBe(50);
     expect(computePoints(q, { ...base, boost: true })).toBe(200);
-    expect(computePoints({ type: "code", difficulty: 3, world: 7 }, base)).toBe(1000);
+    expect(computePoints({ type: "code", difficulty: 3, boss: true }, base)).toBe(1000);
   });
 
   it("rozpoznaje czyste rozwiązanie", () => {
@@ -142,7 +142,7 @@ describe("progress", () => {
     expect(worldProgress(tasks, m)[1].unlocked).toBe(false);
     m.set("b", ans("b", { status: "failed" }));
     expect(worldProgress(tasks, m)[0]).toMatchObject({ total: 3, done: 2, solved: 1 });
-    expect(worldProgress(tasks, m)[1].unlocked).toBe(false); // 2 z 3 to mniej niż 70%
+    expect(worldProgress(tasks, m)[1].unlocked).toBe(false); // 2 z 3 to mniej niż 67%
     m.set("c", ans("c"));
     expect(worldProgress(tasks, m)[1].unlocked).toBe(true);
   });
@@ -245,7 +245,7 @@ describe("public", () => {
 });
 
 describe("standings", () => {
-  const tasks: Task[] = [quiz("a", 1), quiz("b", 1), quiz("boss", 7)];
+  const tasks: Task[] = [quiz("a", 1), quiz("b", 1), quiz("boss", 7, { boss: true })];
   const teams = [
     { id: 1, name: "A", emoji: "🅰️", position: 0 },
     { id: 2, name: "B", emoji: "🅱️", position: 1 },

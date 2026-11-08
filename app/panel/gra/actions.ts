@@ -9,6 +9,8 @@ import { requireAuth } from "@/lib/auth-guard";
 import { db } from "@/lib/db";
 import { applyClock, randomCode, type ClockAction } from "@/lib/game/clock";
 import { TEAM_EMOJIS } from "@/lib/game/copy";
+import { packMeta } from "@/lib/game/packs";
+import { PACK_IDS } from "@/lib/game/packs/types";
 import { addEvent, invalidateStandings, sessionById } from "@/lib/game/data";
 
 const id = z.coerce.number().int().positive();
@@ -22,6 +24,8 @@ export async function createGame(form: FormData) {
       durationMin: z.coerce.number().int().min(5).max(240),
       maxTeamSize: z.coerce.number().int().min(1).max(12),
       cardsEnabled: z.string().optional().transform((v) => v === "on"),
+      chatEnabled: z.string().optional().transform((v) => v === "on"),
+      game: z.enum(PACK_IDS),
     })
     .parse(Object.fromEntries(form));
   const teams = Array.from({ length: 8 }, (_, i) => String(form.get(`team${i}`) ?? "").trim().slice(0, 40)).filter(Boolean);
@@ -43,7 +47,7 @@ export async function createGame(form: FormData) {
 }
 
 const CLOCK_MESSAGES: Record<ClockAction, string> = {
-  start: "▶️ Start! Powodzenia, nie zapomnijcie zamykać tagów.",
+  start: "▶️ Start!", // tekst z paczki gry (PackMeta.startMessage)
   pause: "⏸️ Pauza. Słuchamy prowadzącego.",
   resume: "▶️ Gramy dalej!",
   extend: "⏱️ Dogrywka: +10 minut.",
@@ -59,7 +63,8 @@ export async function clockAction(form: FormData) {
   const change = applyClock(session, action, new Date());
   if (change) {
     await db.update(gameSessions).set(change).where(eq(gameSessions.id, gameId));
-    await addEvent({ sessionId: gameId, kind: "clock", message: CLOCK_MESSAGES[action] });
+    const message = action === "start" ? packMeta(session.game).startMessage : CLOCK_MESSAGES[action];
+    await addEvent({ sessionId: gameId, kind: "clock", message });
   }
   revalidatePath(`/panel/gra/${gameId}`);
 }

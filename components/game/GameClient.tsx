@@ -4,8 +4,9 @@ import { useCallback, useEffect, useState, useTransition } from "react";
 import { getMap, playCard, type MapWorld } from "@/app/gra/actions";
 import type { CardInfo } from "@/lib/game/cards";
 import { formatClock } from "@/lib/game/clock";
-import { PRIMERS } from "@/lib/game/primers";
-import { worldById, type WorldId } from "@/lib/game/types";
+import { worldOf } from "@/lib/game/packs/types";
+import type { WorldId } from "@/lib/game/types";
+import { PackLogo, PackProvider, usePack } from "./pack-context";
 import { secondsLeft, useNow } from "./hooks";
 import { CodeBlock, Rich } from "./Rich";
 import { Adventure, type Mate } from "./adventure/Adventure";
@@ -82,9 +83,7 @@ function Hud({
   const myTeam = state.teams.find((t) => t.id === state.me.teamId);
   return (
     <header className="gra-hud">
-      <span className="gra-logo">
-        Bitwa o <code>&lt;body&gt;</code>
-      </span>
+      <PackLogo />
       <span className="gra-hud__me">
         {state.me.emoji} {state.me.nickname}
       </span>
@@ -114,8 +113,9 @@ function Hud({
 }
 
 function PrimerCard({ world, onStart, onClose, cta }: { world: WorldId; onStart?: () => void; onClose?: () => void; cta: string }) {
-  const w = worldById(world)!;
-  const p = PRIMERS[world];
+  const pack = usePack();
+  const w = worldOf(pack, world)!;
+  const p = pack.primers[world];
   return (
     <div className="gra-card gra-primer">
       <p className="gra-eyebrow">Przypominajka · 30 sekund</p>
@@ -149,16 +149,17 @@ function PrimerCard({ world, onStart, onClose, cta }: { world: WorldId; onStart?
 const MASTERY_LABEL = { green: "opanowane", yellow: "po rewanżu", red: "do powtórki" } as const;
 
 function MapView({ worlds, onPick }: { worlds: MapWorld[]; onPick: (w: WorldId) => void }) {
+  const pack = usePack();
   return (
     <div className="gra-map">
       {worlds.map((p) => {
-        const w = worldById(p.world)!;
+        const w = worldOf(pack, p.world)!;
         const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
         return (
           <button key={p.world} type="button" className={`gra-world ${p.unlocked ? "" : "is-locked"} ${p.complete ? "is-done" : ""}`} onClick={() => onPick(p.world)} disabled={!p.unlocked || p.total === 0}>
             <span className="gra-world__emoji">{p.unlocked ? w.emoji : "🔒"}</span>
             <span className="gra-world__name">
-              {p.world === 7 ? "" : `${p.world}. `}
+              {p.world === pack.bossWorld ? "" : `${p.world}. `}
               {w.name}
             </span>
             <span className="gra-world__tag">{p.total === 0 ? "Wkrótce" : p.unlocked ? w.tagline : "Zalicz 67% poprzedniego świata (six seven 🤷)"}</span>
@@ -333,7 +334,16 @@ function Summary({ code, state }: { code: string; state: GameState }) {
   );
 }
 
-export function GameClient({ code }: { code: string }) {
+export function GameClient({ code, packId }: { code: string; packId: string }) {
+  return (
+    <PackProvider packId={packId}>
+      <GameInner code={code} />
+    </PackProvider>
+  );
+}
+
+function GameInner({ code }: { code: string }) {
+  const pack = usePack();
   const { state, lost, skew, base, refresh } = usePolledState(code);
   const [view, setView] = useState<{ kind: "map" } | { kind: "primer"; world: WorldId } | { kind: "play"; world: WorldId }>({ kind: "map" });
   // Tryb przygodowy (mapa, questy) albo tryb listy (dotychczasowe światy z kolejką zadań).
@@ -372,7 +382,7 @@ export function GameClient({ code }: { code: string }) {
   }, [toast]);
 
   const [advRegion, setAdvRegion] = useState<WorldId>(1);
-  const inBoss = mode === "list" ? view.kind === "play" && view.world === 7 : advRegion === 7;
+  const inBoss = mode === "list" ? view.kind === "play" && view.world === pack.bossWorld : advRegion === pack.bossWorld;
   const fx = useEffectsClass(state, inBoss, skew);
   const cookieEffect = state?.effects.find((e) => e.kind === "cookies");
   const showCookies = fx.cookies && cookieEffect !== undefined && cookieEffect.untilMs > cookiesClosedAt;

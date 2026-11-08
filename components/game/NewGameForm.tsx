@@ -1,0 +1,73 @@
+"use client";
+
+import { useState } from "react";
+import { Field, btnCls } from "@/components/panel/ui";
+
+export type PackChoice = { id: string; name: string; course: string; defaultTitle: string; defaultMinutes: number; teamNames: string[]; tasks: number; minutes: number };
+
+/** Formularz nowej gry: wybór gry podstawia domyślny tytuł, czas i nazwy drużyn. */
+export function NewGameForm({
+  packs,
+  groups,
+  action,
+}: {
+  packs: PackChoice[];
+  groups: { id: number; label: string }[];
+  action: (form: FormData) => void | Promise<void>;
+}) {
+  const [packId, setPackId] = useState(packs[0]?.id ?? "html");
+  const pack = packs.find((p) => p.id === packId) ?? packs[0];
+  return (
+    <form action={action} className="grid gap-4 sm:grid-cols-2" key={pack.id}>
+      <fieldset className="flex flex-wrap gap-2 sm:col-span-2">
+        <legend className="mb-2 text-xs font-semibold text-ink-2">Gra</legend>
+        {packs.map((p) => (
+          <label key={p.id} className={`flex cursor-pointer flex-col rounded-xl border px-4 py-3 text-sm ${p.id === pack.id ? "border-accent bg-accent-soft" : "border-line"}`}>
+            <span className="flex items-center gap-2 font-semibold">
+              <input type="radio" name="game" value={p.id} checked={p.id === pack.id} onChange={() => setPackId(p.id)} /> {p.name}
+            </span>
+            <span className="text-xs text-muted">
+              {p.course} · {p.tasks} zadań, ok. {p.minutes} min
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <Field label="Tytuł">
+        <input name="title" className="input" defaultValue={pack.defaultTitle} required maxLength={120} />
+      </Field>
+      <Field label="Grupa (opcjonalnie)">
+        <select name="groupId" className="input" defaultValue="">
+          <option value="">—</option>
+          {groups.map((g) => (
+            <option key={g.id} value={g.id}>
+              {g.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Czas gry (min)">
+        <input name="durationMin" type="number" min={5} max={240} defaultValue={pack.defaultMinutes} className="input" required />
+      </Field>
+      <Field label="Maks. osób w drużynie">
+        <input name="maxTeamSize" type="number" min={1} max={12} defaultValue={4} className="input" required />
+      </Field>
+      <label className="flex items-center gap-2 text-sm sm:col-span-2">
+        <input type="checkbox" name="cardsEnabled" defaultChecked /> Karty chaosu (łagodny sabotaż, bez odbierania punktów)
+      </label>
+      <label className="flex items-center gap-2 text-sm sm:col-span-2">
+        <input type="checkbox" name="chatEnabled" defaultChecked /> Czat (drużyna i wszyscy, z cenzurą przekleństw)
+      </label>
+      <fieldset className="grid gap-2 sm:col-span-2 sm:grid-cols-2">
+        <legend className="mb-2 text-xs font-semibold text-ink-2">Drużyny (puste pola pomijam, min. 2)</legend>
+        {pack.teamNames.map((name, i) => (
+          <input key={i} name={`team${i}`} className="input" defaultValue={i < 6 ? name : ""} placeholder={name} maxLength={40} />
+        ))}
+      </fieldset>
+      <div className="sm:col-span-2">
+        <button type="submit" className={btnCls}>
+          Załóż grę
+        </button>
+      </div>
+    </form>
+  );
+}

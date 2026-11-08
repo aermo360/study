@@ -40,17 +40,6 @@ export const STREAK_LINES: Record<number, string> = {
   10: "🔥🔥🔥 10 z rzędu. Aura +1000. Jesteś legendą selektorów.",
 };
 
-export const TEAM_NAME_IDEAS = [
-  "Skibidi Divy",
-  "Six Seven Squad",
-  "Margines Błędu",
-  "Sigma Selektory",
-  "404 Mózg Not Found",
-  "Flex Offenders",
-  "Divy bez klasy",
-  "Bambiki z Ohio",
-];
-
 export const TEAM_EMOJIS = ["🦊", "🐸", "🐙", "🦄", "🐝", "🦖", "🐧", "🦈"];
 
 export const PLAYER_EMOJIS = ["😎", "🤓", "👾", "🐱", "🐶", "🦉", "🐼", "🍕", "🌵", "🚀", "🎧", "🧃", "🍩", "⚡", "🌈", "🐢"];

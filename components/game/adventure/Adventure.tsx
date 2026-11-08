@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getAdventure, reportAchievement, type AdventureState } from "@/app/gra/actions";
 import { ACHIEVEMENTS, type AchievementKey } from "@/lib/game/adventure/achievements";
 import { findPath, key, parseMap, reveal, revealedShare, step, walkable } from "@/lib/game/adventure/grid";
-import { REGIONS } from "@/lib/game/adventure/index";
+import type { Region } from "@/lib/game/adventure/types";
+import { usePack } from "../pack-context";
 import { monsterVisible, questProgress } from "@/lib/game/adventure/quests";
 import type { Dir, Entity, MonsterEntity, NpcEntity, Pos } from "@/lib/game/adventure/types";
 import type { Feedback } from "@/lib/game/feedback";
@@ -53,7 +54,7 @@ function load(storeKey: string): Saved | null {
 }
 
 /** Stan z przeglądarki po zmianie mapy (wdrożenie) może wskazywać ścianę albo nieistniejący region: wtedy start regionu. */
-function sanitize(s: Saved | null): Saved | null {
+function sanitize(REGIONS: Record<number, Region>, s: Saved | null): Saved | null {
   if (!s) return null;
   const r = REGIONS[s.region];
   if (!r) return null;
@@ -61,7 +62,7 @@ function sanitize(s: Saved | null): Saved | null {
   return walkable(g, s.pos) ? s : { ...s, pos: r.spawn, dir: "down" };
 }
 
-function fresh(region: WorldId): Saved {
+function fresh(REGIONS: Record<number, Region>, region: WorldId): Saved {
   const r = REGIONS[region]!;
   return { region, pos: r.spawn, dir: "down", fog: [], accepted: [], acceptedAt: {}, talked: [], rewarded: [], hats: [], hat: "", steps: 0 };
 }
@@ -88,8 +89,11 @@ export function Adventure({
   onRegion?: (world: WorldId) => void;
 }) {
   const storeKey = `gra-adv-${code}-${me.id}`;
-  const [saved, setSaved] = useState<Saved>(() => sanitize(load(storeKey)) ?? fresh(1));
-  const region = REGIONS[saved.region] ?? REGIONS[1]!;
+  // Mapy regionów z paczki gry tej sesji (HTML albo SEO).
+  const REGIONS = usePack().regions;
+  const firstRegion = Number(Object.keys(REGIONS)[0] ?? 1);
+  const [saved, setSaved] = useState<Saved>(() => sanitize(REGIONS, load(storeKey)) ?? fresh(REGIONS, firstRegion));
+  const region = REGIONS[saved.region] ?? REGIONS[firstRegion]!;
   const grid = useMemo(() => parseMap(region.map), [region]);
   const fog = useMemo(() => reveal(new Set(saved.fog), grid, saved.pos), [saved.fog, grid, saved.pos]);
   const [adv, setAdv] = useState<AdventureState | null>(null);
@@ -216,7 +220,7 @@ export function Adventure({
       const back = others[String(to)];
       return { ...s, others, region: to, pos: back?.pos ?? REGIONS[to]!.spawn, fog: back?.fog ?? [], dir: "down" };
     });
-  }, []);
+  }, [REGIONS]);
 
   /** Krok na nowe pole: mgła, licznik kroków (osiągnięcie 67), pozycja dla drużyny. */
   const goTo = useCallback(
@@ -331,7 +335,7 @@ export function Adventure({
           return setFoe({ taskId: e.taskId, name: e.name, emoji: e.emoji, taunt: e.taunt, defeat: e.defeat });
       }
     },
-    [talk, saved.hats, achieve, adv, onListMode, travel, onToast],
+    [talk, saved.hats, achieve, adv, onListMode, travel, onToast, REGIONS],
   );
 
   const busy = paused || !!dialog || !!foe || log || worldMap;

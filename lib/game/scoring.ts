@@ -1,7 +1,7 @@
 /**
  * Punktacja gry: czyste funkcje, bez bazy i bez zegara (czas podawany z zewnątrz, w UTC).
  */
-import { BOSS_WORLD, CODE_TYPES, SINGLE_SHOT, type Task } from "./types";
+import { CODE_TYPES, SINGLE_SHOT, type Task } from "./types";
 
 export const BASE_POINTS = { 1: 100, 2: 150, 3: 250 } as const;
 export const BOSS_POINTS = 1000;
@@ -11,8 +11,8 @@ export const BOSS_TEAM_BONUS = 1000;
 /** Po tylu nieudanych „Sprawdź” w zadaniu z kodem można zobaczyć rozwiązanie. */
 export const SOLUTION_AFTER_FAILS = 5;
 
-export function basePoints(task: Pick<Task, "difficulty" | "world">): number {
-  return task.world === BOSS_WORLD ? BOSS_POINTS : BASE_POINTS[task.difficulty];
+export function basePoints(task: Pick<Task, "difficulty" | "boss">): number {
+  return task.boss ? BOSS_POINTS : BASE_POINTS[task.difficulty];
 }
 
 /** Mnożnik serii: 3 poprawne pod rząd ×1,2, 5 i więcej ×1,5. `streak` liczy także bieżące zadanie. */
@@ -51,7 +51,7 @@ export function attemptFactor(task: Pick<Task, "type">, o: Pick<Outcome, "correc
   return Math.max(0.3, 1 - 0.3 * fails);
 }
 
-export function computePoints(task: Pick<Task, "type" | "difficulty" | "world">, o: Outcome): number {
+export function computePoints(task: Pick<Task, "type" | "difficulty" | "boss">, o: Outcome): number {
   const factor = attemptFactor(task, o);
   if (factor === 0) return 0;
   let points = basePoints(task) * factor * streakMultiplier(o.streak);

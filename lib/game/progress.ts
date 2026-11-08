@@ -3,7 +3,7 @@
  * Czyste funkcje: dostają zadania i odpowiedzi, nic nie czytają z bazy.
  */
 import { isClean } from "./scoring";
-import { BOSS_WORLD, WORLDS, type Task, type WorldId } from "./types";
+import type { Task, WorldId } from "./types";
 
 /** Odpowiedź gracza w wersji potrzebnej logice postępu. */
 export type AnswerLite = {
@@ -41,6 +41,11 @@ export function answerClean(task: Task, a: AnswerLite): boolean {
   });
 }
 
+/** Numery światów gry, rosnąco (z samych zadań, więc działa dla każdej paczki). */
+export function worldIdsOf(tasks: Task[]): WorldId[] {
+  return [...new Set(tasks.map((t) => t.world))].sort((a, b) => a - b);
+}
+
 export function mainTasks(tasks: Task[], world: WorldId): Task[] {
   return tasks.filter((t) => t.world === world && !t.rematch);
 }
@@ -57,7 +62,8 @@ export type WorldProgress = {
 export function worldProgress(tasks: Task[], answers: Map<string, AnswerLite>): WorldProgress[] {
   const result: WorldProgress[] = [];
   let prevOk = true;
-  for (const w of WORLDS) {
+  for (const id of worldIdsOf(tasks)) {
+    const w = { id };
     const main = mainTasks(tasks, w.id);
     const done = main.filter((t) => finished(answers.get(t.id))).length;
     const solved = main.filter((t) => answers.get(t.id)?.status === "solved").length;
@@ -110,7 +116,7 @@ function hash(text: string): number {
 
 /** Rewanż po zadaniu: ten sam świat, wspólne pojęcie, jeszcze nieużyty; najlepiej innego typu. */
 export function pickRematch(task: Task, tasks: Task[], used: Set<string>): Task | null {
-  if (task.rematch || task.world === BOSS_WORLD) return null;
+  if (task.rematch || task.boss) return null;
   const candidates = tasks.filter(
     (t) => t.rematch && !used.has(t.id) && t.id !== task.id && t.concepts.some((c) => task.concepts.includes(c)),
   );

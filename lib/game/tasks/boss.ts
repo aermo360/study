@@ -7,6 +7,7 @@ export const boss: Task[] = [
   {
     id: "boss-zupa-z-divow",
     world: 7,
+    boss: true,
     type: "code",
     variant: "fix",
     difficulty: 3,

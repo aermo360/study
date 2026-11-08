@@ -2,11 +2,11 @@
  * Przypominajka przed światem i ściąga w trakcie: 3–4 najważniejsze fakty i jeden przykład kodu.
  * Nie jest tajna (bez odpowiedzi do zadań), więc może trafić do przeglądarki od razu.
  */
-import type { WorldId } from "./types";
 
 export type Primer = { facts: string[]; example: { lang: "html" | "css"; code: string } };
 
-export const PRIMERS: Record<WorldId, Primer> = {
+/** Przypominajki gry HTML (paczki mają własne: PackMeta.primers). */
+export const PRIMERS: Record<number, Primer> = {
   1: {
     facts: [
       "Strona to pliki: **HTML** (treść i struktura), **CSS** (wygląd), JavaScript (zachowanie).",

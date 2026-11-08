@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { openTask, type AdventureState, type TaskState } from "@/app/gra/actions";
 import { ACHIEVEMENTS } from "@/lib/game/adventure/achievements";
-import { REGIONS } from "@/lib/game/adventure/index";
 import type { QuestProgress } from "@/lib/game/adventure/quests";
 import type { Feedback } from "@/lib/game/feedback";
-import { WORLDS, type WorldId } from "@/lib/game/types";
+import type { WorldId } from "@/lib/game/types";
+import { usePack } from "../pack-context";
 import { Rich } from "../Rich";
 import { TaskPanel } from "../TaskRunner";
 
@@ -187,6 +187,7 @@ export function QuestLog({ progress, achievements, onClose }: { progress: QuestP
 }
 
 export function WorldMapModal({ adv, current, onTravel, onList, onClose }: { adv: AdventureState; current: WorldId; onTravel: (w: WorldId) => void; onList: (w: WorldId) => void; onClose: () => void }) {
+  const { worlds: WORLDS, regions: REGIONS } = usePack();
   return (
     <div className="gra-overlay" onClick={onClose}>
       <div className="gra-card adv-log" onClick={(e) => e.stopPropagation()}>

@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { mainTasks } from "../progress";
-import { ALL_TASKS } from "../tasks";
+import { availablePacks } from "../packs";
+import { tasksOf } from "../packs/tasks";
 import { findPath, key, parseMap, reachable, reveal, revealedShare, walkable } from "./grid";
-import { REGIONS } from "./index";
+import { HTML_REGIONS } from "./index";
 import { monsterVisible, questProgress } from "./quests";
 import type { Region } from "./types";
 
@@ -56,7 +57,10 @@ function check(region: Region) {
   return { g, blockers, fromSpawn, near };
 }
 
-describe.each(Object.values(REGIONS))("region $id: $name", (region) => {
+const allRegions = availablePacks().flatMap((pack) => Object.values(pack.regions).map((region) => ({ pack, region })));
+
+describe.each(allRegions)("$pack.id · region $region.id: $region.name", ({ pack, region }) => {
+  const ALL_TASKS = tasksOf(pack.id);
   it("ma poprawną mapę, start i encje na polach, do których da się dojść", () => {
     const { g, blockers, near } = check(region);
     expect(walkable(g, region.spawn)).toBe(true);
@@ -89,8 +93,8 @@ describe.each(Object.values(REGIONS))("region $id: $name", (region) => {
   });
 });
 
-describe("wszystkie regiony razem", () => {
-  const regions = Object.values(REGIONS);
+describe.each(availablePacks())("wszystkie regiony gry $name", (pack) => {
+  const regions = Object.values(pack.regions);
   it("mają unikalne id questów i unikalne czapki (skrzynie i nagrody)", () => {
     const quests = regions.flatMap((r) => r.quests.map((q) => q.id));
     expect(new Set(quests).size).toBe(quests.length);
@@ -104,7 +108,7 @@ describe("wszystkie regiony razem", () => {
 });
 
 describe("questy", () => {
-  const region = REGIONS[1]!;
+  const region = HTML_REGIONS[1]!;
   const quest = region.quests[0];
   it("liczy postęp z odpowiedzi i pokazuje potwory dopiero po przyjęciu questa", () => {
     const empty = {};

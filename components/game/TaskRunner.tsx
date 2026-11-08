@@ -5,7 +5,9 @@ import { askTeam, giveUp, nextTask, skipTask, submitAnswer, takeHint, type TaskS
 import type { Feedback } from "@/lib/game/feedback";
 import type { AnswerPayload } from "@/lib/game/judge";
 import { SOLUTION_AFTER_FAILS } from "@/lib/game/scoring";
-import { worldById, type WorldId } from "@/lib/game/types";
+import { worldOf } from "@/lib/game/packs/types";
+import type { WorldId } from "@/lib/game/types";
+import { usePack } from "./pack-context";
 import { ClozeView, ColorView, DuelView, HotspotView, MatchView, NumericView, OrderView, QuizView, RebusView, SpotView, SwipeView } from "./ClosedViews";
 import { CodeView, SelectorView } from "./CodeViews";
 import { FeedbackPanel } from "./FeedbackPanel";
@@ -32,6 +34,7 @@ const TYPE_LABEL: Record<string, string> = {
 };
 
 export function TaskRunner({ code, world, onExit, onToast }: { code: string; world: WorldId; onExit: () => void; onToast: (text: string) => void }) {
+  const pack = usePack();
   const [state, setState] = useState<TaskState | null>(null);
   const [empty, setEmpty] = useState(false);
   const [error, setError] = useState("");
@@ -61,7 +64,7 @@ export function TaskRunner({ code, world, onExit, onToast }: { code: string; wor
       </div>
     );
   if (empty) {
-    const w = worldById(world)!;
+    const w = worldOf(pack, world)!;
     return (
       <div className="gra-card gra-center gra-stack">
         <div className="gra-rebus">{w.emoji}</div>

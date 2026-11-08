@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatClock } from "@/lib/game/clock";
-import { WORLDS } from "@/lib/game/types";
+import { usePack, PackLogo, PackProvider } from "./pack-context";
 import type { Award, PlayerStanding, TeamStanding } from "@/lib/game/standings";
 import { secondsLeft, useNow } from "./hooks";
 import { Rich } from "./Rich";
@@ -22,7 +22,16 @@ type Screen = {
 };
 
 /** Widok na rzutnik: kod do dołączenia, wyścig drużyn, top 10, feed, a na koniec podium i nagrody. */
-export function Projector({ code, host }: { code: string; host: string }) {
+export function Projector({ code, host, packId }: { code: string; host: string; packId: string }) {
+  return (
+    <PackProvider packId={packId}>
+      <ProjectorInner code={code} host={host} />
+    </PackProvider>
+  );
+}
+
+function ProjectorInner({ code, host }: { code: string; host: string }) {
+  const pack = usePack();
   const [s, setS] = useState<Screen | null>(null);
   const [base, setBase] = useState({ at: 0, remaining: 0 });
   const now = useNow();
@@ -50,9 +59,7 @@ export function Projector({ code, host }: { code: string; host: string }) {
   return (
     <div className="gra-root gra-projector">
       <header className="gra-projector__head">
-        <span className="gra-logo gra-logo--big">
-          Bitwa o <code>&lt;body&gt;</code>
-        </span>
+        <PackLogo className="gra-logo gra-logo--big" />
         <span className="gra-projector__join">
           {host}/gra · kod <strong>{s.code}</strong>
         </span>
@@ -90,7 +97,7 @@ export function Projector({ code, host }: { code: string; host: string }) {
       {(s.status === "running" || s.status === "paused") && s.regions && Object.keys(s.regions).length > 0 && (
         <p className="gra-projector__where">
           🗺️ Gdzie jest grupa:{" "}
-          {WORLDS.filter((w) => s.regions![w.id]).map((w) => (
+          {pack.worlds.filter((w) => s.regions![w.id]).map((w) => (
             <span key={w.id} className="gra-badge">
               {w.emoji} {w.name}: {s.regions![w.id]}
             </span>

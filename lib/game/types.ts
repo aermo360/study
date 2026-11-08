@@ -6,9 +6,8 @@
  * i **pogrubienie**. Nic więcej (renderuje go components/game/Rich.tsx).
  */
 
-export const WORLD_IDS = [1, 2, 3, 4, 5, 6, 7] as const;
-export type WorldId = (typeof WORLD_IDS)[number];
-export const BOSS_WORLD: WorldId = 7;
+/** Numer świata w grze (paczce): 1, 2, 3… Ostatni świat to zwykle zamek bossa. */
+export type WorldId = number;
 
 /** Fragment strony do podglądu w ramce (jak CodeDemo na slajdach). */
 export type Snippet = { html: string; css?: string };
@@ -33,6 +32,8 @@ type Base = {
   live?: { good: Snippet; bad?: Snippet; goodLabel?: string; badLabel?: string };
   /** Zadanie tylko do puli rewanżów (nie w głównej kolejce świata). */
   rematch?: boolean;
+  /** Boss gry: 1000 pkt, bez rewanżu, liczy się do bonusu drużyny. */
+  boss?: boolean;
   /** Podgląd strony obok pytania (np. „wybierz najlepszy alt”). */
   preview?: Snippet;
 };
@@ -214,17 +215,3 @@ export type World = {
   deck: string;
   tagline: string;
 };
-
-export const WORLDS: World[] = [
-  { id: 1, name: "Szkielet", emoji: "🦴", deck: "html-cw-1", tagline: "Bez szkieletu strona to galareta." },
-  { id: 2, name: "Linki i obrazy", emoji: "🔗", deck: "html-cw-2", tagline: "Klikalne, widoczne, z alt-em." },
-  { id: 3, name: "Pierwszy CSS", emoji: "🎨", deck: "html-w-1", tagline: "Od gołego HTML do czegoś, co da się pokazać." },
-  { id: 4, name: "Pudełka", emoji: "📦", deck: "html-cw-5", tagline: "Wszystko jest pudełkiem. Wszystko." },
-  { id: 5, name: "Flex i telefon", emoji: "📱", deck: "html-cw-6", tagline: "Układ, który nie rozpada się na telefonie." },
-  { id: 6, name: "Dla ludzi i Google", emoji: "🧑‍🦯", deck: "html-w-3", tagline: "Strona dla czytnika ekranu, Google i człowieka." },
-  { id: 7, name: "Boss: Zupa z divów", emoji: "🍲", deck: "html-w-3", tagline: "Jedna strona, sto divów, zero litości." },
-];
-
-export function worldById(id: number): World | undefined {
-  return WORLDS.find((w) => w.id === id);
-}

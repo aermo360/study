@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { BankCheck, type CheckItem } from "@/components/game/BankCheck";
 import { Card, PageTitle } from "@/components/panel/ui";
-import { allTasks } from "@/lib/game/bank";
+import { availablePacks } from "@/lib/game/packs";
+import { tasksOf } from "@/lib/game/packs/tasks";
 import { extractTargets } from "@/lib/game/public";
 import "@/app/gra/gra.css";
 
@@ -12,7 +13,7 @@ export const metadata = { title: "Bank zadań · Gra · Study" };
  * reguł, a rozwiązanie wzorcowe ma przechodzić wszystkie. Selektor wzorcowy ma trafić dokładnie w cele.
  */
 export default function BankCheckPage() {
-  const items: CheckItem[] = allTasks().flatMap((t): CheckItem[] => {
+  const items: CheckItem[] = availablePacks().flatMap((pack) => tasksOf(pack.id)).flatMap((t): CheckItem[] => {
     if (t.type === "code")
       return [{ kind: "code", id: t.id, prompt: t.prompt, rules: t.rules, starter: t.starter, solution: t.solution, widths: t.widths ?? [] }];
     if (t.type === "selector") {

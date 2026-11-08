@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { GameClient } from "@/components/game/GameClient";
 import { JoinForm } from "@/components/game/JoinForms";
 import { CODE_RE } from "@/lib/game/clock";
+import { packMeta } from "@/lib/game/packs";
 import { clockOf, currentPlayer, sessionByCode, teamSizes, teamsOf } from "@/lib/game/data";
 
 export default async function GraSession({ params }: { params: Promise<{ code: string }> }) {
@@ -12,15 +13,17 @@ export default async function GraSession({ params }: { params: Promise<{ code: s
   const session = await sessionByCode(code);
   if (!session) notFound();
   const player = await currentPlayer(session.id);
-  if (player) return <GameClient code={code} />;
+  if (player) return <GameClient code={code} packId={session.game} />;
 
+  const pack = packMeta(session.game);
   const [teams, sizes] = await Promise.all([teamsOf(session.id), teamSizes(session.id)]);
   const finished = clockOf(session).status === "finished";
   return (
     <div className="gra-shell gra-shell--entry">
       <div className="gra-card gra-entry">
         <p className="gra-logo gra-logo--big">
-          Bitwa o <code>&lt;body&gt;</code>
+          {pack.logo[0]}
+          <code>{pack.logo[1]}</code>
         </p>
         <p className="gra-muted">{session.title}</p>
         {finished ? (

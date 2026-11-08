@@ -14,7 +14,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/panel/gra/[id]/csv"
   const id = Number((await ctx.params).id);
   const session = Number.isInteger(id) ? await sessionById(id) : null;
   if (!session) return new Response("Nie ma takiej gry", { status: 404 });
-  const [standings, teams] = await Promise.all([standingsOf(id), teamsOf(id)]);
+  const [standings, teams] = await Promise.all([standingsOf(id, session.game), teamsOf(id)]);
   const teamName = new Map(teams.map((t) => [t.id, t.name]));
   const rows = [
     ["miejsce", "nick", "drużyna", "punkty", "zadania zaliczone", "światy ukończone", "boss"],
