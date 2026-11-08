@@ -426,19 +426,31 @@ export function SwipeView({ task, busy, feedback, onSubmit }: ViewProps<"swipe">
 
 // ---- Audyt na makiecie ---------------------------------------------------------------
 
-const HS_STYLE = `[data-hs]{cursor:pointer;transition:outline-color .15s} [data-hs]:hover{outline:2px dashed #7c3aed;outline-offset:3px}
-.gra-hs-pick{outline:3px solid #7c3aed!important;outline-offset:3px;background-color:rgb(124 58 237 / .08)!important}
+// Wygląd zaznaczeń w makiecie. Same style (zapis do DOM ramki działa wszędzie, także w Safari).
+const HS_STYLE = `.gra-hs-pick{outline:3px solid #7c3aed!important;outline-offset:3px;background-color:rgb(124 58 237 / .08)!important}
 .gra-hs-bad{outline:3px solid #e11d48!important;outline-offset:3px}
 .gra-hs-ok{outline:3px solid #16a34a!important;outline-offset:3px}`;
 
+const HS_WIDTH = 720;
+type HsBox = { id: string; x: number; y: number; w: number; h: number; label: string };
+
+/**
+ * Audyt makiety. Kliknięcia łapią przezroczyste przyciski rysowane NAD ramką (jak w snajperze), a nie nasłuch
+ * w dokumencie ramki: Safari w ramce `sandbox` bez `allow-scripts` nie uruchamia żadnego JS, także obsługi
+ * podpiętej z zewnątrz, więc kliknięcia w makietę nic tam nie robiły. Przyciski działają też z klawiatury.
+ */
 export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotspot">) {
   const [picks, setPicks] = useState<string[]>([]);
   const [doc, setDoc] = useState<Document | null>(null);
+  const [boxes, setBoxes] = useState<HsBox[]>([]);
+  // Ramka rośnie do wysokości makiety: nad nakładką nie da się przewijać, więc nic nie może być ucięte.
+  const [frameH, setFrameH] = useState(420);
+  const wrap = useRef<HTMLDivElement>(null);
   const finished = done(feedback);
   const wrong = wrongSet(feedback);
   const spots = feedback?.reveal?.type === "spots" ? feedback.reveal.spots : null;
 
-  // Klik w makietę: nasłuch dokładamy z zewnątrz (ramka nie uruchamia własnych skryptów).
+  // Style zaznaczeń w ramce i położenie elementów [data-hs] (przeliczane przy zmianie rozmiaru).
   useEffect(() => {
     if (!doc) return;
     if (!doc.getElementById("gra-hs-style")) {
@@ -447,16 +459,28 @@ export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotsp
       style.textContent = HS_STYLE;
       doc.head.appendChild(style);
     }
-    const onClick = (e: MouseEvent) => {
-      e.preventDefault();
-      if (finished) return;
-      const el = (e.target as Element).closest?.("[data-hs]");
-      const id = el?.getAttribute("data-hs");
-      if (id) setPicks((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+    const measure = () => {
+      setFrameH(Math.max(420, Math.ceil(doc.documentElement.scrollHeight)));
+      const scale = Math.min(1, (wrap.current?.clientWidth ?? HS_WIDTH) / HS_WIDTH);
+      setBoxes(
+        Array.from(doc.querySelectorAll("[data-hs]")).map((el) => {
+          const r = el.getBoundingClientRect();
+          const label = (el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 80) || "element makiety";
+          return { id: el.getAttribute("data-hs")!, x: r.left * scale, y: r.top * scale, w: r.width * scale, h: r.height * scale, label };
+        }),
+      );
     };
-    doc.addEventListener("click", onClick);
-    return () => doc.removeEventListener("click", onClick);
-  }, [doc, finished]);
+    const first = setTimeout(measure, 0);
+    // Obrazy w makiecie mogą dociągnąć się później i przesunąć elementy.
+    const later = setTimeout(measure, 600);
+    const ro = new ResizeObserver(measure);
+    if (wrap.current) ro.observe(wrap.current);
+    return () => {
+      clearTimeout(first);
+      clearTimeout(later);
+      ro.disconnect();
+    };
+  }, [doc]);
 
   useEffect(() => {
     if (!doc) return;
@@ -471,9 +495,27 @@ export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotsp
     });
   });
 
+  const toggle = (id: string) => setPicks((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+
   return (
     <div className="gra-stack">
-      <GameFrame snippet={task.page} width={720} height={420} title="Makieta do audytu" onDoc={setDoc} />
+      <div ref={wrap} className="gra-sniper">
+        <GameFrame snippet={task.page} width={HS_WIDTH} height={frameH} title="Makieta do audytu" onDoc={setDoc} />
+        <div className="gra-hs-overlay">
+          {boxes.map((b) => (
+            <button
+              key={b.id}
+              type="button"
+              className={`gra-hs-btn ${picks.includes(b.id) ? "is-on" : ""}`}
+              style={{ left: b.x, top: b.y, width: b.w, height: b.h }}
+              aria-pressed={picks.includes(b.id)}
+              aria-label={`Fragment makiety: ${b.label}`}
+              disabled={finished}
+              onClick={() => toggle(b.id)}
+            />
+          ))}
+        </div>
+      </div>
       {feedback && !feedback.finished && feedback.missing ? <p className="gra-hint">Znalezione nie wszystko: brakuje jeszcze {feedback.missing}.</p> : null}
       {spots && (
         <ul className="gra-why">

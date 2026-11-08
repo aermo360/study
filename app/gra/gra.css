@@ -432,3 +432,9 @@
 @keyframes adv-flee { to { transform: translateX(160%) rotate(-20deg); opacity: 0; } }
 .gra-projector__where { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-weight: 700; }
 .gra-projector__where .gra-badge { font-size: 1rem; padding: 0.35rem 0.8rem; }
+
+/* Audyt: przyciski nad makietą (zamiast nasłuchu w ramce, którego Safari nie uruchamia). */
+.gra-hs-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.gra-hs-btn { position: absolute; pointer-events: auto; background: transparent; border: 0; border-radius: 6px; cursor: pointer; padding: 0; }
+.gra-hs-btn:hover:not(:disabled), .gra-hs-btn:focus-visible { outline: 2px dashed #7c3aed; outline-offset: 3px; }
+.gra-hs-btn:disabled { cursor: default; }
