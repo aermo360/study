@@ -37,6 +37,7 @@ export function DialogueBox({ dialog, onClose }: { dialog: Dialog; onClose: () =
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.closest?.("input, textarea, select")) return; // pisanie na czacie
       // Na linii z wyborami Enter/Spacja należą do przycisku z fokusem (np. „Przyjmuję questa”).
       if (last && !typing && dialog.choices?.length && (e.key === "Enter" || e.key === " ")) return;
       if (["Enter", " ", "e", "E"].includes(e.key)) {
@@ -144,7 +145,10 @@ export function Encounter({
 
 export function QuestLog({ progress, achievements, onClose }: { progress: QuestProgress[]; achievements: string[]; onClose: () => void }) {
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => (e.key === "Escape" || e.key === "q" || e.key === "Q") && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.closest?.("input, textarea, select")) return; // pisanie na czacie
+      if (e.key === "Escape" || e.key === "q" || e.key === "Q") onClose();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);

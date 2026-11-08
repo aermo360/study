@@ -438,3 +438,33 @@
 .gra-hs-btn { position: absolute; pointer-events: auto; background: transparent; border: 0; border-radius: 6px; cursor: pointer; padding: 0; }
 .gra-hs-btn:hover:not(:disabled), .gra-hs-btn:focus-visible { outline: 2px dashed #7c3aed; outline-offset: 3px; }
 .gra-hs-btn:disabled { cursor: default; }
+
+/* ---- Boczna kolumna: feed + czat ---- */
+.gra-side { align-self: start; position: sticky; top: 4.5rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.gra-side .gra-feed { position: static; max-height: 34vh; overflow-y: auto; }
+@media (max-width: 1000px) { .gra-side { position: static; } }
+
+/* ---- Czat ---- */
+.gra-chat { background: var(--gra-paper); border: 1px solid var(--gra-line); border-radius: var(--gra-radius); padding: 0.8rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.9rem; }
+.gra-chat__tabs { display: flex; gap: 0.3rem; align-items: center; }
+.gra-chat__tab { flex: 1; border: 1px solid var(--gra-line); background: var(--gra-bg); border-radius: 999px; padding: 0.35rem 0.6rem; font-weight: 700; font-size: 0.82rem; cursor: pointer; position: relative; }
+.gra-chat__tab.is-on { background: var(--gra-ink); color: #fff; border-color: var(--gra-ink); }
+.gra-chat__badge { position: absolute; top: -6px; right: -4px; min-width: 1.2rem; height: 1.2rem; border-radius: 99px; background: var(--gra-hot); color: #fff; font-size: 0.7rem; display: grid; place-items: center; padding: 0 0.25rem; }
+.gra-chat__close { display: none; border: 0; background: none; font-size: 1.1rem; cursor: pointer; }
+.gra-chat__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; max-height: 32vh; min-height: 6rem; overflow-y: auto; }
+.gra-chat__list li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.4rem 0.6rem; border-radius: 12px; background: var(--gra-bg); max-width: 92%; }
+.gra-chat__list li.is-me { align-self: flex-end; background: var(--gra-accent-soft); }
+.gra-chat__who { font-size: 0.74rem; font-weight: 800; color: var(--gra-ink-2); }
+.gra-chat__text { overflow-wrap: anywhere; white-space: pre-wrap; }
+.gra-chat__censored { font-size: 0.72rem; color: #9a5b00; }
+.gra-chat__form { display: flex; gap: 0.4rem; }
+.gra-chat__input { padding: 0.5rem 0.7rem; font-size: 0.92rem; }
+.gra-chat-fab { display: none; position: fixed; right: 1rem; bottom: 5.5rem; z-index: 40; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--gra-ink); color: #fff; font-size: 1.5rem; box-shadow: var(--gra-shadow); cursor: pointer; }
+.gra-chat-fab__n { position: absolute; top: -4px; right: -4px; min-width: 1.4rem; height: 1.4rem; border-radius: 99px; background: var(--gra-hot); font-size: 0.75rem; font-weight: 800; display: grid; place-items: center; }
+@media (max-width: 1000px) {
+  .gra-chat-fab { display: block; }
+  .gra-chat { display: none; }
+  .gra-chat.is-open { display: flex; position: fixed; inset: auto 0 0 0; z-index: 80; border-radius: 22px 22px 0 0; max-height: 75dvh; box-shadow: 0 -10px 40px rgb(0 0 0 / 0.25); }
+  .gra-chat.is-open .gra-chat__list { max-height: 50dvh; }
+  .gra-chat__close { display: block; }
+}

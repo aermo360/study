@@ -3,7 +3,7 @@
 import { and, eq, isNull, ne, sql } from "drizzle-orm";
 import { headers } from "next/headers";
 import { z } from "zod";
-import { gameAnswers, gameCards, gameEvents as gameEventsTable, gamePlayers, gameTeams } from "@/db/schema";
+import { gameAnswers, gameCards, gameEvents as gameEventsTable, gameMessages, gamePlayers, gameTeams } from "@/db/schema";
 import { db } from "@/lib/db";
 import { CARDS, MAX_CARDS_HELD, cooldownLeft, drawCard, earnsCard } from "@/lib/game/cards";
 import { CODE_RE } from "@/lib/game/clock";
@@ -50,6 +50,7 @@ import { worldOf, type PackMeta } from "@/lib/game/packs/types";
 import { clientKey, takeAttempt } from "@/lib/rate-limit";
 import { ACHIEVEMENTS, isAchievement } from "@/lib/game/adventure/achievements";
 import { markHelp } from "@/lib/game/presence";
+import { censor } from "@/lib/game/censor";
 
 export type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
 
@@ -590,4 +591,38 @@ export async function playCard(code: string, cardId: number, targetTeamId?: numb
   });
   if ("error" in result) return fail(result.error);
   return { ok: true, message: result.message };
+}
+
+// ---- Czat ---------------------------------------------------------------------------
+
+const chatInput = z.object({
+  channel: z.enum(["team", "all"]),
+  text: z
+    .string()
+    .trim()
+    .min(1, "Pusta wiadomość? Nawet NPC ma więcej do powiedzenia.")
+    .max(200, "Najwyżej 200 znaków. To czat, nie wypracowanie."),
+});
+
+/** Wiadomość na czacie drużyny albo „Wszyscy”, po zabawnej cenzurze (lib/game/censor.ts). */
+export async function sendMessage(code: string, channel: string, text: string): Promise<Result<{ id: number; text: string; censored: boolean }>> {
+  const ctx = await context(code);
+  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  if (!ctx.session.chatEnabled) return fail("Prowadzący wyłączył czat. 🤐");
+  if (ctx.player.muted) return fail("Masz wyciszony czat. Porozmawiaj z prowadzącym. 🤐");
+  const parsed = chatInput.safeParse({ channel, text });
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Zła wiadomość.");
+  if (!takeAttempt(`gra-chat:${ctx.player.id}`, 5, 15_000)) return fail("Wolniej, bo klawiatura się przegrzeje. 🔥");
+  const clean = censor(parsed.data.text.replace(/\s+/g, " "), ctx.pack.censorTheme);
+  const [row] = await db
+    .insert(gameMessages)
+    .values({
+      sessionId: ctx.session.id,
+      teamId: parsed.data.channel === "team" ? ctx.player.teamId : null,
+      playerId: ctx.player.id,
+      text: clean.text.slice(0, 400),
+      censored: clean.censored,
+    })
+    .returning({ id: gameMessages.id });
+  return { ok: true, id: row.id, text: clean.text, censored: clean.censored };
 }

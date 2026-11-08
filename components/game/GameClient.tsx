@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { getMap, playCard, type MapWorld } from "@/app/gra/actions";
 import type { CardInfo } from "@/lib/game/cards";
 import { formatClock } from "@/lib/game/clock";
@@ -9,7 +9,9 @@ import type { WorldId } from "@/lib/game/types";
 import { PackLogo, PackProvider, usePack } from "./pack-context";
 import { secondsLeft, useNow } from "./hooks";
 import { CodeBlock, Rich } from "./Rich";
+import type { ChatMessage } from "@/lib/game/data";
 import { Adventure, type Mate } from "./adventure/Adventure";
+import { Chat } from "./Chat";
 import { TaskRunner } from "./TaskRunner";
 
 export type GameState = {
@@ -26,6 +28,9 @@ export type GameState = {
   effects: { kind: string; untilMs: number }[];
   feed: { id: number; kind: string; message: string; teamOnly: boolean; at: string }[];
   serverNow: number;
+  chatEnabled: boolean;
+  muted: boolean;
+  chat: ChatMessage[];
 };
 
 const POLL_MS = 3000;
@@ -35,9 +40,12 @@ function usePolledState(code: string) {
   const [lost, setLost] = useState(false);
   const [skew, setSkew] = useState(0);
   const [base, setBase] = useState({ at: 0, remaining: 0 });
+  // Czat: zbierane wiadomości (polling dociąga tylko nowsze od ostatniej znanej).
+  const [chat, setChat] = useState<ChatMessage[]>([]);
+  const lastChat = useRef(0);
   const refresh = useCallback(async () => {
     try {
-      const r = await fetch(`/api/gra/${code}/stan`, { cache: "no-store" });
+      const r = await fetch(`/api/gra/${code}/stan${lastChat.current ? `?chat=${lastChat.current}` : ""}`, { cache: "no-store" });
       if (r.status === 401) return setLost(true);
       if (!r.ok) return;
       const s = (await r.json()) as GameState;
@@ -45,6 +53,13 @@ function usePolledState(code: string) {
       setSkew(now - s.serverNow);
       setBase({ at: now, remaining: s.remainingS });
       setState(s);
+      if (s.chat.length) {
+        lastChat.current = Math.max(lastChat.current, ...s.chat.map((m) => m.id));
+        setChat((old) => {
+          const ids = new Set(old.map((m) => m.id));
+          return [...old, ...s.chat.filter((m) => !ids.has(m.id))].slice(-150);
+        });
+      }
     } catch {
       /* chwilowy brak sieci: następne odpytanie spróbuje ponownie */
     }
@@ -57,7 +72,7 @@ function usePolledState(code: string) {
       clearInterval(t);
     };
   }, [refresh]);
-  return { state, lost, skew, base, refresh };
+  return { state, lost, skew, base, refresh, chat };
 }
 
 /** Zegar odliczający lokalnie między odpytaniami serwera. */
@@ -344,7 +359,7 @@ export function GameClient({ code, packId }: { code: string; packId: string }) {
 
 function GameInner({ code }: { code: string }) {
   const pack = usePack();
-  const { state, lost, skew, base, refresh } = usePolledState(code);
+  const { state, lost, skew, base, refresh, chat } = usePolledState(code);
   const [view, setView] = useState<{ kind: "map" } | { kind: "primer"; world: WorldId } | { kind: "play"; world: WorldId }>({ kind: "map" });
   // Tryb przygodowy (mapa, questy) albo tryb listy (dotychczasowe światy z kolejką zadań).
   const [mode, setMode] = useState<"adventure" | "list">("adventure");
@@ -456,7 +471,10 @@ function GameInner({ code }: { code: string }) {
             </>
           )}
         </main>
-        <Feed state={state} />
+        <div className="gra-side">
+          <Feed state={state} />
+          <Chat code={code} me={state.me.id} messages={chat} enabled={state.chatEnabled} muted={state.muted} onSent={refresh} onToast={setToast} />
+        </div>
       </div>
       <CardTray code={code} state={state} onToast={setToast} onPlayed={refresh} />
       {state.status === "paused" && (

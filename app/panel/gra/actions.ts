@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { gamePlayers, gameSessions, gameTeams } from "@/db/schema";
+import { gameMessages, gamePlayers, gameSessions, gameTeams } from "@/db/schema";
 import { requireAuth } from "@/lib/auth-guard";
 import { db } from "@/lib/db";
 import { applyClock, randomCode, type ClockAction } from "@/lib/game/clock";
@@ -87,6 +87,7 @@ export async function updatePlayer(form: FormData) {
       nickname: z.string().trim().min(2).max(20),
       teamId: id,
       kicked: z.string().optional().transform((v) => v === "on"),
+      muted: z.string().optional().transform((v) => v === "on"),
     })
     .parse(Object.fromEntries(form));
   // Drużyna musi należeć do tej samej gry.
@@ -94,7 +95,7 @@ export async function updatePlayer(form: FormData) {
   if (!team) return;
   await db
     .update(gamePlayers)
-    .set({ nickname: input.nickname, teamId: input.teamId, kicked: input.kicked })
+    .set({ nickname: input.nickname, teamId: input.teamId, kicked: input.kicked, muted: input.muted })
     .where(and(eq(gamePlayers.id, input.id), eq(gamePlayers.sessionId, input.gameId)));
   invalidateStandings(input.gameId);
   revalidatePath(`/panel/gra/${input.gameId}`);
@@ -106,4 +107,24 @@ export async function deleteGame(form: FormData) {
   await db.delete(gameSessions).where(eq(gameSessions.id, gameId));
   revalidatePath("/panel/gra");
   redirect("/panel/gra");
+}
+
+export async function toggleChat(form: FormData) {
+  await requireAuth();
+  const gameId = id.parse(form.get("id"));
+  const session = await sessionById(gameId);
+  if (!session) return;
+  await db.update(gameSessions).set({ chatEnabled: !session.chatEnabled }).where(eq(gameSessions.id, gameId));
+  revalidatePath(`/panel/gra/${gameId}`);
+}
+
+/** Ukrycie (albo przywrócenie) wiadomości z czatu. Nic nie jest kasowane. */
+export async function toggleMessage(form: FormData) {
+  await requireAuth();
+  const input = z.object({ id, gameId: id, hidden: z.enum(["0", "1"]) }).parse(Object.fromEntries(form));
+  await db
+    .update(gameMessages)
+    .set({ hidden: input.hidden === "1" })
+    .where(and(eq(gameMessages.id, input.id), eq(gameMessages.sessionId, input.gameId)));
+  revalidatePath(`/panel/gra/${input.gameId}`);
 }

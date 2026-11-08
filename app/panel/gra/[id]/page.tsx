@@ -7,10 +7,10 @@ import { Card, Empty, PageTitle } from "@/components/panel/ui";
 import { packMeta } from "@/lib/game/packs";
 import { tasksOf } from "@/lib/game/packs/tasks";
 import { formatClock } from "@/lib/game/clock";
-import { clockOf, playersOf, sessionAnswers, sessionById, standingsOf, teamsOf } from "@/lib/game/data";
+import { chatLog, clockOf, playersOf, sessionAnswers, sessionById, standingsOf, teamsOf } from "@/lib/game/data";
 import { taskNumber } from "@/lib/game/progress";
 import { classInsights } from "@/lib/game/standings";
-import { clockAction, deleteGame, toggleCards, updatePlayer } from "../actions";
+import { clockAction, deleteGame, toggleCards, toggleChat, toggleMessage, updatePlayer } from "../actions";
 
 export const metadata = { title: "Gra · Study" };
 
@@ -34,7 +34,13 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   if (!Number.isInteger(gameId)) notFound();
   const session = await sessionById(gameId);
   if (!session) notFound();
-  const [teams, players, standings, answers] = await Promise.all([teamsOf(gameId), playersOf(gameId), standingsOf(gameId, session.game), sessionAnswers(gameId)]);
+  const [teams, players, standings, answers, chat] = await Promise.all([
+    teamsOf(gameId),
+    playersOf(gameId),
+    standingsOf(gameId, session.game),
+    sessionAnswers(gameId),
+    chatLog(gameId),
+  ]);
   const clock = clockOf(session);
   const pack = packMeta(session.game);
   const tasks = tasksOf(pack.id);
@@ -77,6 +83,12 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
               Karty chaosu: {session.cardsEnabled ? "włączone" : "wyłączone"}
             </button>
           </form>
+          <form action={toggleChat}>
+            <input type="hidden" name="id" value={gameId} />
+            <button type="submit" className="btn btn-ghost">
+              Czat: {session.chatEnabled ? "włączony" : "wyłączony"}
+            </button>
+          </form>
         </div>
       </Card>
 
@@ -115,6 +127,9 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                           </select>
                           <label className="flex items-center gap-1 text-xs text-muted">
                             <input type="checkbox" name="kicked" defaultChecked={p.kicked} /> wyrzucony
+                          </label>
+                          <label className="flex items-center gap-1 text-xs text-muted">
+                            <input type="checkbox" name="muted" defaultChecked={p.muted} /> wyciszony
                           </label>
                           <span className="num text-xs text-muted">{points.get(p.id)?.points ?? 0} pkt</span>
                           <button type="submit" className="btn btn-ghost btn-sm">
@@ -163,6 +178,33 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
               </ol>
             </div>
           </div>
+        )}
+      </Card>
+
+      <Card title="Czat" i={4} aside="Oba kanały, od najnowszych. Przekleństwa są już zamienione na słowa z gry.">
+        {chat.length === 0 ? (
+          <Empty>Nikt jeszcze nie napisał.</Empty>
+        ) : (
+          <ul className="flex flex-col gap-1.5 text-sm">
+            {chat.map((m) => (
+              <li key={m.id} className={`flex flex-wrap items-baseline gap-2 ${m.hidden ? "opacity-40 line-through" : ""}`}>
+                <span className="text-xs text-muted">{m.channel === "all" ? "🌍 wszyscy" : `🛡️ ${m.teamName}`}</span>
+                <strong>
+                  {m.emoji} {m.nickname}
+                </strong>
+                <span className="min-w-0 break-words">{m.text}</span>
+                {m.censored && <span className="text-xs text-muted">🥙 ocenzurowane</span>}
+                <form action={toggleMessage} className="ml-auto">
+                  <input type="hidden" name="id" value={m.id} />
+                  <input type="hidden" name="gameId" value={gameId} />
+                  <input type="hidden" name="hidden" value={m.hidden ? "0" : "1"} />
+                  <button type="submit" className="btn btn-ghost btn-sm">
+                    {m.hidden ? "Przywróć" : "Ukryj"}
+                  </button>
+                </form>
+              </li>
+            ))}
+          </ul>
         )}
       </Card>
 

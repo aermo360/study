@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { and, asc, desc, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { cookies } from "next/headers";
-import { gameAnswers, gameCards, gameEvents, gamePlayers, gameSessions, gameTeams } from "@/db/schema";
+import { gameAnswers, gameCards, gameEvents, gameMessages, gamePlayers, gameSessions, gameTeams } from "@/db/schema";
 import { db } from "@/lib/db";
 import { packMeta } from "./packs";
 import { tasksOf } from "./packs/tasks";
@@ -195,4 +195,86 @@ export async function teamSizes(sessionId: number): Promise<Map<number, number>>
 export async function playersByIds(ids: number[]) {
   if (!ids.length) return [];
   return db.select().from(gamePlayers).where(inArray(gamePlayers.id, ids));
+}
+
+// ---- Czat ---------------------------------------------------------------------------
+
+export type ChatMessage = {
+  id: number;
+  channel: "team" | "all";
+  playerId: number;
+  nickname: string;
+  emoji: string;
+  teamName: string;
+  teamEmoji: string;
+  text: string;
+  censored: boolean;
+  hidden: boolean;
+  at: string;
+};
+
+const chatColumns = {
+  id: gameMessages.id,
+  teamId: gameMessages.teamId,
+  playerId: gameMessages.playerId,
+  text: gameMessages.text,
+  censored: gameMessages.censored,
+  hidden: gameMessages.hidden,
+  createdAt: gameMessages.createdAt,
+  nickname: gamePlayers.nickname,
+  emoji: gamePlayers.emoji,
+  teamName: gameTeams.name,
+  teamEmoji: gameTeams.emoji,
+};
+
+type ChatRow = { id: number; teamId: number | null; playerId: number; text: string; censored: boolean; hidden: boolean; createdAt: Date; nickname: string; emoji: string; teamName: string; teamEmoji: string };
+
+const toChat = (r: ChatRow): ChatMessage => ({
+  id: r.id,
+  channel: r.teamId === null ? "all" : "team",
+  playerId: r.playerId,
+  nickname: r.nickname,
+  emoji: r.emoji,
+  teamName: r.teamName,
+  teamEmoji: r.teamEmoji,
+  text: r.text,
+  censored: r.censored,
+  hidden: r.hidden,
+  at: r.createdAt.toISOString(),
+});
+
+/**
+ * Wiadomości dla gracza: kanał „Wszyscy” i kanał jego drużyny, bez ukrytych przez prowadzącego.
+ * `afterId` = ostatnia znana wiadomość (polling dociąga tylko nowe); bez niego 30 ostatnich.
+ */
+export async function chatFor(sessionId: number, teamId: number, afterId: number | null): Promise<ChatMessage[]> {
+  const rows = await db
+    .select(chatColumns)
+    .from(gameMessages)
+    .innerJoin(gamePlayers, eq(gamePlayers.id, gameMessages.playerId))
+    .innerJoin(gameTeams, eq(gameTeams.id, gamePlayers.teamId))
+    .where(
+      and(
+        eq(gameMessages.sessionId, sessionId),
+        eq(gameMessages.hidden, false),
+        or(isNull(gameMessages.teamId), eq(gameMessages.teamId, teamId)),
+        afterId ? gt(gameMessages.id, afterId) : undefined,
+      ),
+    )
+    .orderBy(desc(gameMessages.id))
+    .limit(afterId ? 100 : 30);
+  return rows.reverse().map(toChat);
+}
+
+/** Cały czat sesji dla prowadzącego (oba kanały, także ukryte), od najnowszych. */
+export async function chatLog(sessionId: number, limit = 150): Promise<ChatMessage[]> {
+  const rows = await db
+    .select(chatColumns)
+    .from(gameMessages)
+    .innerJoin(gamePlayers, eq(gamePlayers.id, gameMessages.playerId))
+    .innerJoin(gameTeams, eq(gameTeams.id, gamePlayers.teamId))
+    .where(eq(gameMessages.sessionId, sessionId))
+    .orderBy(desc(gameMessages.id))
+    .limit(limit);
+  return rows.map(toChat);
 }

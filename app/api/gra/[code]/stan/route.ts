@@ -1,12 +1,12 @@
 import { CARDS, cooldownLeft } from "@/lib/game/cards";
 import { CODE_RE } from "@/lib/game/clock";
-import { activeEffects, answersOf, clockOf, currentPlayer, feedOf, heldCards, sessionByCode, standingsOf, teamsOf } from "@/lib/game/data";
+import { activeEffects, chatFor, answersOf, clockOf, currentPlayer, feedOf, heldCards, sessionByCode, standingsOf, teamsOf } from "@/lib/game/data";
 import { positions } from "@/lib/game/presence";
 import { currentStreak } from "@/lib/game/scoring";
 import { takeAttempt } from "@/lib/rate-limit";
 
 /** Stan gry dla gracza, odpytywany co 3 s: czas, punkty, ranking drużyn, karty, efekty, feed. */
-export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/stan">) {
+export async function GET(req: Request, ctx: RouteContext<"/api/gra/[code]/stan">) {
   const { code } = await ctx.params;
   if (!CODE_RE.test(code)) return Response.json({ error: "Zły kod." }, { status: 404 });
   const session = await sessionByCode(code);
@@ -16,6 +16,9 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/stan
   if (!takeAttempt(`gra-stan:${player.id}`, 120, 60_000)) return Response.json({ error: "Za często." }, { status: 429 });
 
   const now = new Date();
+  // Czat: `?chat=<ostatnie id>` dociąga tylko nowe wiadomości (bez parametru: 30 ostatnich).
+  const after = Number(new URL(req.url).searchParams.get("chat")) || null;
+  const chat = await chatFor(session.id, player.teamId, after);
   const [standings, answers, teams, cards, effects, feed] = await Promise.all([
     standingsOf(session.id, session.game),
     answersOf(player.id),
@@ -59,6 +62,9 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/stan
       effects: effects.map((e) => ({ kind: e.kind, untilMs: e.effectUntil!.getTime() })),
       feed: feed.map((f) => ({ id: f.id, kind: f.kind, message: f.message, teamOnly: f.teamOnly, at: f.createdAt.toISOString() })),
       serverNow: now.getTime(),
+      chatEnabled: session.chatEnabled,
+      muted: player.muted,
+      chat,
     },
     { headers: { "Cache-Control": "no-store" } },
   );
