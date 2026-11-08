@@ -7,6 +7,7 @@ import type { Region } from "../types";
 export const region3: Region = {
   id: 3,
   name: "Kolorowe Bagna CSS",
+  theme: "swamp",
   spawn: { x: 2, y: 11 },
   map: [
     "######################################",

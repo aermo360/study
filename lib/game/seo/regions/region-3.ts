@@ -7,6 +7,7 @@ import type { Region } from "../../adventure/types";
 export const seoRegion3: Region = {
   id: 3,
   name: "Kuchnia On-page",
+  theme: "kitchen",
   spawn: { x: 2, y: 20 },
   map: [
     "####################################",

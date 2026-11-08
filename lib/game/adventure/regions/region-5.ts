@@ -8,6 +8,7 @@ import type { Region } from "../types";
 export const region5: Region = {
   id: 5,
   name: "Port Flex",
+  theme: "port",
   spawn: { x: 1, y: 7 },
   map: [
     "######################################",

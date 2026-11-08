@@ -7,6 +7,7 @@ import type { Region } from "../../adventure/types";
 export const seoRegion2: Region = {
   id: 2,
   name: "Bagna Intencji",
+  theme: "swamp",
   spawn: { x: 2, y: 11 },
   map: [
     "####################################",

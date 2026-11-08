@@ -89,7 +89,7 @@ export function reachable(g: Grid, start: Pos, blocked: Set<string>): Set<string
 }
 
 /** Odsłania mgłę w promieniu `r` (koło) wokół pozycji. Zwraca nowy zbiór, gdy coś się zmieniło. */
-export function reveal(fog: Set<string>, g: Grid, p: Pos, r = 4): Set<string> {
+export function reveal(fog: Set<string>, g: Grid, p: Pos, r = 5): Set<string> {
   let next: Set<string> | null = null;
   for (let y = p.y - r; y <= p.y + r; y++) {
     for (let x = p.x - r; x <= p.x + r; x++) {

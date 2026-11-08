@@ -7,6 +7,7 @@ import type { Region } from "../types";
 export const region2: Region = {
   id: 2,
   name: "Las Linków",
+  theme: "forest",
   spawn: { x: 3, y: 12 },
   map: [
     "######################################",

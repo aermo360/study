@@ -473,7 +473,7 @@ export function Adventure({
         </button>
       </div>
       <div className="adv-stage">
-        <WorldView grid={grid} fog={fog} player={saved.pos} dir={saved.dir} playerEmoji={me.emoji} hat={saved.hat} sprites={sprites} onTileClick={clickTile} />
+        <WorldView grid={grid} fog={fog} player={saved.pos} dir={saved.dir} playerEmoji={me.emoji} hat={saved.hat} sprites={sprites} theme={region.theme} onTileClick={clickTile} />
         <div className="adv-hud">
           <Minimap
             grid={grid}

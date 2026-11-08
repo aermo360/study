@@ -7,6 +7,7 @@ import type { Region } from "../types";
 export const region6: Region = {
   id: 6,
   name: "Biblioteka Dostępności",
+  theme: "library",
   spawn: { x: 2, y: 20 },
   map: [
     "######################################",

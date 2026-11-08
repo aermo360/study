@@ -7,6 +7,7 @@ import type { Region } from "../../adventure/types";
 export const seoRegion4: Region = {
   id: 4,
   name: "Kopalnia Techniczna",
+  theme: "mine",
   spawn: { x: 2, y: 4 },
   map: [
     "####################################",

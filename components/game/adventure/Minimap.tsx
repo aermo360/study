@@ -4,20 +4,30 @@ import { useEffect, useRef } from "react";
 import type { Grid } from "@/lib/game/adventure/grid";
 import type { Pos } from "@/lib/game/adventure/types";
 
-const COLORS: Record<string, string> = {
-  grass: "#7cc46a",
-  flowers: "#8fd17a",
-  path: "#d9b98a",
-  water: "#4aa3df",
-  rock: "#8b8f99",
-  tree: "#2f7d3b",
-  secret: "#2f7d3b",
-  house: "#c0563f",
-  bridge: "#a0703d",
-  sand: "#ecd8a3",
-  floor: "#b7834d",
-  fence: "#9c7a54",
+/** Kolory kafelków z motywu regionu (zmienne CSS na `.adv-view`), żeby minimapa wyglądała jak mapa. */
+const VARS: Record<string, [string, number]> = {
+  grass: ["--grass", 0],
+  flowers: ["--grass", 0.08],
+  path: ["--path", 0],
+  water: ["--water", 0],
+  rock: ["--rockbg", 0],
+  tree: ["--grass", -0.38],
+  secret: ["--grass", -0.38],
+  house: ["--roof", 0],
+  bridge: ["--floor", -0.1],
+  sand: ["--sand", 0],
+  floor: ["--floor", 0],
+  fence: ["--path-edge", 0],
 };
+
+/** Rozjaśnia (k > 0) albo przyciemnia (k < 0) kolor #rrggbb. */
+function shade(hex: string, k: number): string {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m || !k) return hex.trim() || "#999";
+  const n = parseInt(m[1], 16);
+  const ch = (v: number) => Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k));
+  return `rgb(${ch(n >> 16)} ${ch((n >> 8) & 255)} ${ch(n & 255)})`;
+}
 
 /** Minimapa z mgłą: ja (biała kropka), drużyna (żółte), potwory (czerwone), questy (fioletowe), rewanże (czerwone, także we mgle). */
 export function Minimap({ grid, fog, me, mates, dots, alerts = [] }: { grid: Grid; fog: Set<string>; me: Pos; mates: Pos[]; dots: { p: Pos; color: string }[]; alerts?: Pos[] }) {
@@ -26,12 +36,16 @@ export function Minimap({ grid, fog, me, mates, dots, alerts = [] }: { grid: Gri
   useEffect(() => {
     const c = ref.current?.getContext("2d");
     if (!c) return;
-    c.fillStyle = "#1b1530";
+    const view = ref.current?.closest(".adv-stage")?.querySelector(".adv-view");
+    const cs = view ? getComputedStyle(view) : null;
+    const colors: Record<string, string> = {};
+    for (const [t, [v, k]] of Object.entries(VARS)) colors[t] = shade(cs?.getPropertyValue(v) || "#999999", k);
+    c.fillStyle = `rgb(${cs?.getPropertyValue("--fog").trim() || "16 20 34"})`;
     c.fillRect(0, 0, grid.w * S, grid.h * S);
     for (let y = 0; y < grid.h; y++)
       for (let x = 0; x < grid.w; x++) {
         if (!fog.has(`${x},${y}`)) continue;
-        c.fillStyle = COLORS[grid.tiles[y][x]] ?? "#999";
+        c.fillStyle = colors[grid.tiles[y][x]] ?? "#999";
         c.fillRect(x * S, y * S, S, S);
       }
     const dot = (p: Pos, color: string, r = 2.6) => {

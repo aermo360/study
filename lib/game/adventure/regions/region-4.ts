@@ -8,6 +8,7 @@ import type { Region } from "../types";
 export const region4: Region = {
   id: 4,
   name: "Góry Pudełkowe",
+  theme: "mountain",
   spawn: { x: 1, y: 23 },
   map: [
     "######################################",

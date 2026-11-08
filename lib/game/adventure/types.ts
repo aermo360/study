@@ -80,9 +80,13 @@ export type Quest = {
   reward: { hat: string; title: string };
 };
 
+/** Motyw kolorystyczny mapy (app/gra/gra.css, `.adv-view[data-theme]`). */
+export type RegionTheme = "meadow" | "forest" | "swamp" | "kitchen" | "mine" | "city" | "tower" | "mountain" | "port" | "library" | "castle";
+
 export type Region = {
   id: WorldId;
   name: string;
+  theme?: RegionTheme;
   map: string[];
   spawn: Pos;
   /** Tu pojawiają się rewanże („Zemsta Buga”). */
