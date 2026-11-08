@@ -5,6 +5,7 @@ import type { Feedback } from "@/lib/game/feedback";
 import type { AnswerPayload } from "@/lib/game/judge";
 import type { PublicTask } from "@/lib/game/public";
 import { GameFrame } from "./GameFrame";
+import { useT } from "./lang-context";
 import { usePack } from "./pack-context";
 import { CodeBlock, CodeLine, Rich } from "./Rich";
 
@@ -21,10 +22,11 @@ export type ViewProps<T extends PublicTask["type"]> = {
 const done = (f: Feedback | null) => !!f?.finished;
 const wrongSet = (f: Feedback | null) => new Set((f && !f.finished ? f.wrong : undefined) ?? []);
 
-function SubmitButton({ disabled, busy, label = "Sprawdź" }: { disabled?: boolean; busy: boolean; label?: string }) {
+function SubmitButton({ disabled, busy, label }: { disabled?: boolean; busy: boolean; label?: string }) {
+  const t = useT();
   return (
     <button type="submit" className="gra-btn gra-btn--primary" disabled={disabled || busy}>
-      {busy ? "Sprawdzam…" : label}
+      {busy ? t("Sprawdzam…") : (label ?? t("Sprawdź"))}
     </button>
   );
 }
@@ -61,13 +63,14 @@ export function QuizView({ task, busy, feedback, onSubmit }: ViewProps<"quiz">) 
 }
 
 export function ColorView({ task, busy, feedback, onSubmit }: ViewProps<"color">) {
+  const t = useT();
   const [chosen, setChosen] = useState<number | null>(null);
   const reveal = feedback?.reveal?.type === "choice" ? feedback.reveal : null;
   const swatchFirst = task.mode === "swatch-to-code";
   return (
     <div className="gra-stack">
       {swatchFirst ? (
-        <div className="gra-swatch gra-swatch--big" style={{ background: task.color }} aria-label="Próbka koloru" />
+        <div className="gra-swatch gra-swatch--big" style={{ background: task.color }} aria-label={t("Próbka koloru")} />
       ) : (
         <p className="gra-bigcode">{task.color}</p>
       )}
@@ -86,7 +89,7 @@ export function ColorView({ task, busy, feedback, onSubmit }: ViewProps<"color">
               }}
             >
               <span className="gra-option__key">{"ABCD"[i]}</span>
-              {swatchFirst ? <code>{o.text}</code> : <span className="gra-swatch" style={{ background: o.text }} aria-label={`Próbka ${"ABCD"[i]}`} />}
+              {swatchFirst ? <code>{o.text}</code> : <span className="gra-swatch" style={{ background: o.text }} aria-label={t("Próbka {key}", { key: "ABCD"[i] })} />}
             </button>
           );
         })}
@@ -97,6 +100,7 @@ export function ColorView({ task, busy, feedback, onSubmit }: ViewProps<"color">
 
 export function DuelView({ task, busy, feedback, onSubmit }: ViewProps<"duel">) {
   const { duelLang } = usePack();
+  const t = useT();
   const [chosen, setChosen] = useState<"a" | "b" | null>(null);
   const answer = feedback?.reveal?.type === "duel" ? feedback.reveal.answer : null;
   return (
@@ -117,7 +121,7 @@ export function DuelView({ task, busy, feedback, onSubmit }: ViewProps<"duel">) 
                 onSubmit({ kind: "duel", choice: k });
               }}
             >
-              <span className="gra-duel__corner">{i === 0 ? "🥊 Lewy" : "Prawy 🥊"}</span>
+              <span className="gra-duel__corner">{i === 0 ? t("🥊 Lewy") : t("Prawy 🥊")}</span>
               <CodeBlock code={sel} lang={duelLang} className="gra-code--plain" />
             </button>
           );
@@ -130,6 +134,7 @@ export function DuelView({ task, busy, feedback, onSubmit }: ViewProps<"duel">) 
 // ---- Wpisywanie -----------------------------------------------------------------------
 
 export function RebusView({ task, busy, feedback, onSubmit }: ViewProps<"rebus">) {
+  const t = useT();
   const [text, setText] = useState("");
   return (
     <form
@@ -143,7 +148,7 @@ export function RebusView({ task, busy, feedback, onSubmit }: ViewProps<"rebus">
         {task.emoji}
       </div>
       <div className="gra-row">
-        <input className="gra-input gra-input--mono" value={text} onChange={(e) => setText(e.target.value)} placeholder="np. strong" disabled={done(feedback)} autoFocus aria-label="Odpowiedź" />
+        <input className="gra-input gra-input--mono" value={text} onChange={(e) => setText(e.target.value)} placeholder={t("np. strong")} disabled={done(feedback)} autoFocus aria-label={t("Odpowiedź")} />
         <SubmitButton busy={busy} disabled={!text.trim() || done(feedback)} />
       </div>
     </form>
@@ -151,6 +156,7 @@ export function RebusView({ task, busy, feedback, onSubmit }: ViewProps<"rebus">
 }
 
 export function NumericView({ task, busy, feedback, onSubmit }: ViewProps<"numeric">) {
+  const t = useT();
   const [text, setText] = useState("");
   // „15%”, „1 000”, „420 kliknięć” → liczba: zostają cyfry, przecinek/kropka i minus.
   const value = Number(text.replace(/\s/g, "").replace(",", ".").replace(/[^0-9.-]/g, ""));
@@ -162,7 +168,7 @@ export function NumericView({ task, busy, feedback, onSubmit }: ViewProps<"numer
         onSubmit({ kind: "number", value });
       }}
     >
-      <input className="gra-input gra-input--mono gra-input--short" inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} disabled={done(feedback)} autoFocus aria-label="Wynik" />
+      <input className="gra-input gra-input--mono gra-input--short" inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} disabled={done(feedback)} autoFocus aria-label={t("Wynik")} />
       <span className="gra-muted">{task.unit}</span>
       <SubmitButton busy={busy} disabled={!/\d/.test(text) || !Number.isFinite(value) || done(feedback)} />
     </form>
@@ -170,6 +176,7 @@ export function NumericView({ task, busy, feedback, onSubmit }: ViewProps<"numer
 }
 
 export function ClozeView({ task, busy, feedback, onSubmit }: ViewProps<"cloze">) {
+  const t = useT();
   const [values, setValues] = useState<string[]>(task.gaps.map(() => ""));
   const wrong = wrongSet(feedback);
   const reveal = feedback?.reveal?.type === "gaps" ? feedback.reveal : null;
@@ -190,7 +197,7 @@ export function ClozeView({ task, busy, feedback, onSubmit }: ViewProps<"cloze">
           const cls = `gra-gap ${wrong.has(g) ? "gra-gap--bad" : ""} ${reveal ? (reveal.gaps[g]?.ok ? "gra-gap--ok" : "gra-gap--bad") : ""}`;
           const set = (v: string) => setValues((old) => old.map((x, j) => (j === g ? v : x)));
           return gap.options ? (
-            <select key={i} className={cls} value={values[g]} onChange={(e) => set(e.target.value)} disabled={done(feedback)} aria-label={`Luka ${g + 1}`}>
+            <select key={i} className={cls} value={values[g]} onChange={(e) => set(e.target.value)} disabled={done(feedback)} aria-label={t("Luka {n}", { n: g + 1 })}>
               <option value="">…</option>
               {gap.options.map((o) => (
                 <option key={o} value={o}>
@@ -199,7 +206,7 @@ export function ClozeView({ task, busy, feedback, onSubmit }: ViewProps<"cloze">
               ))}
             </select>
           ) : (
-            <input key={i} className={cls} value={values[g]} size={Math.max(6, values[g].length + 1)} onChange={(e) => set(e.target.value)} disabled={done(feedback)} aria-label={`Luka ${g + 1}`} />
+            <input key={i} className={cls} value={values[g]} size={Math.max(6, values[g].length + 1)} onChange={(e) => set(e.target.value)} disabled={done(feedback)} aria-label={t("Luka {n}", { n: g + 1 })} />
           );
         })}
       </pre>
@@ -213,6 +220,7 @@ export function ClozeView({ task, busy, feedback, onSubmit }: ViewProps<"cloze">
 // ---- Klikanie w kod ------------------------------------------------------------------
 
 export function SpotView({ task, busy, feedback, onSubmit }: ViewProps<"spot">) {
+  const t = useT();
   const [picks, setPicks] = useState<number[]>([]);
   const wrong = wrongSet(feedback);
   const bugs = feedback?.reveal?.type === "bugs" ? new Set(feedback.reveal.bugs.map((b) => b.line)) : null;
@@ -238,10 +246,10 @@ export function SpotView({ task, busy, feedback, onSubmit }: ViewProps<"spot">) 
           );
         })}
       </ol>
-      {feedback && !feedback.finished && feedback.missing ? <p className="gra-hint">Brakuje jeszcze {feedback.missing} {feedback.missing === 1 ? "błędu" : "błędów"}.</p> : null}
+      {feedback && !feedback.finished && feedback.missing ? <p className="gra-hint">{feedback.missing === 1 ? t("Brakuje jeszcze {n} błędu.", { n: feedback.missing }) : t("Brakuje jeszcze {n} błędów.", { n: feedback.missing })}</p> : null}
       <div>
         <button type="button" className="gra-btn gra-btn--primary" disabled={busy || !picks.length || done(feedback)} onClick={() => onSubmit({ kind: "picks", picks: picks.map(String) })}>
-          {busy ? "Sprawdzam…" : `Sprawdź (${picks.length})`}
+          {busy ? t("Sprawdzam…") : t("Sprawdź ({n})", { n: picks.length })}
         </button>
       </div>
     </div>
@@ -249,6 +257,7 @@ export function SpotView({ task, busy, feedback, onSubmit }: ViewProps<"spot">) 
 }
 
 export function OrderView({ task, busy, feedback, onSubmit }: ViewProps<"order">) {
+  const t = useT();
   const [items, setItems] = useState(task.lines);
   const wrong = wrongSet(feedback);
   const move = (i: number, d: -1 | 1) =>
@@ -267,10 +276,10 @@ export function OrderView({ task, busy, feedback, onSubmit }: ViewProps<"order">
             <span className="gra-lines__no">{i + 1}</span>
             <CodeLine code={it.text} />
             <span className="gra-order__btns">
-              <button type="button" className="gra-icon" onClick={() => move(i, -1)} disabled={i === 0 || done(feedback)} aria-label="W górę">
+              <button type="button" className="gra-icon" onClick={() => move(i, -1)} disabled={i === 0 || done(feedback)} aria-label={t("W górę")}>
                 ▲
               </button>
-              <button type="button" className="gra-icon" onClick={() => move(i, 1)} disabled={i === items.length - 1 || done(feedback)} aria-label="W dół">
+              <button type="button" className="gra-icon" onClick={() => move(i, 1)} disabled={i === items.length - 1 || done(feedback)} aria-label={t("W dół")}>
                 ▼
               </button>
             </span>
@@ -279,7 +288,7 @@ export function OrderView({ task, busy, feedback, onSubmit }: ViewProps<"order">
       </ol>
       <div>
         <button type="button" className="gra-btn gra-btn--primary" disabled={busy || done(feedback)} onClick={() => onSubmit({ kind: "order", order: items.map((x) => x.id) })}>
-          {busy ? "Sprawdzam…" : "Sprawdź kolejność"}
+          {busy ? t("Sprawdzam…") : t("Sprawdź kolejność")}
         </button>
       </div>
     </div>
@@ -287,6 +296,7 @@ export function OrderView({ task, busy, feedback, onSubmit }: ViewProps<"order">
 }
 
 export function MatchView({ task, busy, feedback, onSubmit }: ViewProps<"match">) {
+  const t = useT();
   const [active, setActive] = useState(0);
   const [assigned, setAssigned] = useState<(number | null)[]>(task.left.map(() => null));
   const wrong = wrongSet(feedback);
@@ -316,7 +326,7 @@ export function MatchView({ task, busy, feedback, onSubmit }: ViewProps<"match">
                 <span className="gra-match__l">
                   <Rich text={l} />
                 </span>
-                <span className="gra-match__r">{pairs ? pairs[i].right : assigned[i] !== null ? textOf(assigned[i]) : "wybierz →"}</span>
+                <span className="gra-match__r">{pairs ? pairs[i].right : assigned[i] !== null ? textOf(assigned[i]) : t("wybierz →")}</span>
               </button>
             </li>
           ))}
@@ -338,7 +348,7 @@ export function MatchView({ task, busy, feedback, onSubmit }: ViewProps<"match">
           disabled={busy || assigned.some((a) => a === null) || done(feedback)}
           onClick={() => onSubmit({ kind: "order", order: assigned.map((a) => a ?? -1) })}
         >
-          {busy ? "Sprawdzam…" : "Sprawdź pary"}
+          {busy ? t("Sprawdzam…") : t("Sprawdź pary")}
         </button>
       </div>
     </div>
@@ -348,6 +358,7 @@ export function MatchView({ task, busy, feedback, onSubmit }: ViewProps<"match">
 // ---- Fakt czy fejk ---------------------------------------------------------------------
 
 export function SwipeView({ task, busy, feedback, onSubmit }: ViewProps<"swipe">) {
+  const t = useT();
   const [answers, setAnswers] = useState<(boolean | null)[]>(task.statements.map(() => null));
   const [i, setI] = useState(0);
   const [left, setLeft] = useState(task.seconds);
@@ -415,7 +426,7 @@ export function SwipeView({ task, busy, feedback, onSubmit }: ViewProps<"swipe">
           <li key={j} className={it.ok ? "is-ok" : "is-bad"}>
             <span className="gra-swipe-list__mark">{it.ok ? "✅" : "❌"}</span>
             <span>
-              <Rich text={it.text} /> <strong>{it.fact ? "Fakt." : "Fejk."}</strong> <span className="gra-muted"><Rich text={it.why} /></span>
+              <Rich text={it.text} /> <strong>{it.fact ? t("Fakt.") : t("Fejk.")}</strong> <span className="gra-muted"><Rich text={it.why} /></span>
             </span>
           </li>
         ))}
@@ -432,7 +443,7 @@ export function SwipeView({ task, busy, feedback, onSubmit }: ViewProps<"swipe">
         </span>
         <span className={left <= 10 ? "gra-hot" : ""}>⏱ {left} s</span>
       </div>
-      <div className={`gra-swipe__card ${fly ? `fly-${fly}` : ""}`}>{current ? <Rich text={current} /> : busy ? "Liczę…" : "Gotowe!"}</div>
+      <div className={`gra-swipe__card ${fly ? `fly-${fly}` : ""}`}>{current ? <Rich text={current} /> : busy ? t("Liczę…") : t("Gotowe!")}</div>
       {retry && !busy && !done(feedback) && (
         <button
           type="button"
@@ -442,18 +453,18 @@ export function SwipeView({ task, busy, feedback, onSubmit }: ViewProps<"swipe">
             send(answers);
           }}
         >
-          Wyślij odpowiedzi
+          {t("Wyślij odpowiedzi")}
         </button>
       )}
       <div className="gra-swipe__btns">
         <button type="button" className="gra-btn gra-btn--bad" onClick={() => answer(false)} disabled={!current || busy}>
-          👈 Fejk
+          {t("👈 Fejk")}
         </button>
         <button type="button" className="gra-btn gra-btn--ok" onClick={() => answer(true)} disabled={!current || busy}>
-          Fakt 👉
+          {t("Fakt 👉")}
         </button>
       </div>
-      <p className="gra-muted gra-small">Strzałki ← → też działają.</p>
+      <p className="gra-muted gra-small">{t("Strzałki ← → też działają.")}</p>
     </div>
   );
 }
@@ -474,6 +485,7 @@ type HsBox = { id: string; x: number; y: number; w: number; h: number; label: st
  * podpiętej z zewnątrz, więc kliknięcia w makietę nic tam nie robiły. Przyciski działają też z klawiatury.
  */
 export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotspot">) {
+  const t = useT();
   const [picks, setPicks] = useState<string[]>([]);
   const [doc, setDoc] = useState<Document | null>(null);
   const [boxes, setBoxes] = useState<HsBox[]>([]);
@@ -499,7 +511,7 @@ export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotsp
       setBoxes(
         Array.from(doc.querySelectorAll("[data-hs]")).map((el) => {
           const r = el.getBoundingClientRect();
-          const label = (el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 80) || "element makiety";
+          const label = (el.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 80) || t("element makiety");
           return { id: el.getAttribute("data-hs")!, x: r.left * scale, y: r.top * scale, w: r.width * scale, h: r.height * scale, label };
         }),
       );
@@ -514,7 +526,7 @@ export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotsp
       clearTimeout(later);
       ro.disconnect();
     };
-  }, [doc]);
+  }, [doc, t]);
 
   useEffect(() => {
     if (!doc) return;
@@ -534,7 +546,7 @@ export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotsp
   return (
     <div className="gra-stack">
       <div ref={wrap} className="gra-sniper">
-        <GameFrame snippet={task.page} width={HS_WIDTH} height={frameH} title="Makieta do audytu" onDoc={setDoc} />
+        <GameFrame snippet={task.page} width={HS_WIDTH} height={frameH} title={t("Makieta do audytu")} onDoc={setDoc} />
         <div className="gra-hs-overlay">
           {boxes.map((b) => (
             <button
@@ -543,14 +555,14 @@ export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotsp
               className={`gra-hs-btn ${picks.includes(b.id) ? "is-on" : ""}`}
               style={{ left: b.x, top: b.y, width: b.w, height: b.h }}
               aria-pressed={picks.includes(b.id)}
-              aria-label={`Fragment makiety: ${b.label}`}
+              aria-label={t("Fragment makiety: {label}", { label: b.label })}
               disabled={finished}
               onClick={() => toggle(b.id)}
             />
           ))}
         </div>
       </div>
-      {feedback && !feedback.finished && feedback.missing ? <p className="gra-hint">Znalezione nie wszystko: brakuje jeszcze {feedback.missing}.</p> : null}
+      {feedback && !feedback.finished && feedback.missing ? <p className="gra-hint">{t("Znalezione nie wszystko: brakuje jeszcze {n}.", { n: feedback.missing })}</p> : null}
       {spots && (
         <ul className="gra-why">
           {spots.map((s) => (
@@ -563,7 +575,7 @@ export function HotspotView({ task, busy, feedback, onSubmit }: ViewProps<"hotsp
       )}
       <div>
         <button type="button" className="gra-btn gra-btn--primary" disabled={busy || !picks.length || finished} onClick={() => onSubmit({ kind: "picks", picks })}>
-          {busy ? "Sprawdzam…" : `Sprawdź (${picks.length})`}
+          {busy ? t("Sprawdzam…") : t("Sprawdź ({n})", { n: picks.length })}
         </button>
       </div>
     </div>

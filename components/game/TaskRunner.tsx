@@ -7,6 +7,7 @@ import type { AnswerPayload } from "@/lib/game/judge";
 import { SOLUTION_AFTER_FAILS } from "@/lib/game/scoring";
 import { worldOf } from "@/lib/game/packs/types";
 import type { WorldId } from "@/lib/game/types";
+import { useT } from "./lang-context";
 import { usePack } from "./pack-context";
 import { ClozeView, ColorView, DuelView, HotspotView, MatchView, NumericView, OrderView, QuizView, RebusView, SpotView, SwipeView } from "./ClosedViews";
 import { CodeView, SelectorView } from "./CodeViews";
@@ -14,27 +15,28 @@ import { FeedbackPanel } from "./FeedbackPanel";
 import { GameFrame } from "./GameFrame";
 import { CodeBlock, Rich } from "./Rich";
 
-const TYPE_LABEL: Record<string, string> = {
-  quiz: "Pytanie",
-  color: "Zgadnij kolor",
-  duel: "Wojna selektorów",
-  swipe: "Fakt czy fejk",
-  match: "Pary",
-  order: "Ułóż kod",
-  cloze: "Luka",
-  spot: "Złap buga",
-  numeric: "Kalkulator pudełka",
-  rebus: "Emoji-rebus",
-  hotspot: "Audyt",
-  selector: "Snajper",
-  "code:fix": "Napraw stronę",
-  "code:mimic": "Odwzoruj",
-  "code:flex": "Ustaw pudełka",
-  "code:responsive": "Telefon",
-};
+const typeLabels = (t: (pl: string) => string): Record<string, string> => ({
+  quiz: t("Pytanie"),
+  color: t("Zgadnij kolor"),
+  duel: t("Wojna selektorów"),
+  swipe: t("Fakt czy fejk"),
+  match: t("Pary"),
+  order: t("Ułóż kod"),
+  cloze: t("Luka"),
+  spot: t("Złap buga"),
+  numeric: t("Kalkulator pudełka"),
+  rebus: t("Emoji-rebus"),
+  hotspot: t("Audyt"),
+  selector: t("Snajper"),
+  "code:fix": t("Napraw stronę"),
+  "code:mimic": t("Odwzoruj"),
+  "code:flex": t("Ustaw pudełka"),
+  "code:responsive": t("Telefon"),
+});
 
 export function TaskRunner({ code, world, onExit, onToast }: { code: string; world: WorldId; onExit: () => void; onToast: (text: string) => void }) {
   const pack = usePack();
+  const t = useT();
   const [state, setState] = useState<TaskState | null>(null);
   const [empty, setEmpty] = useState(false);
   const [error, setError] = useState("");
@@ -57,9 +59,9 @@ export function TaskRunner({ code, world, onExit, onToast }: { code: string; wor
   if (error)
     return (
       <div className="gra-card gra-center">
-        <p>{error}</p>
+        <p>{t(error)}</p>
         <button type="button" className="gra-btn" onClick={onExit}>
-          ← Mapa
+          {t("← Mapa")}
         </button>
       </div>
     );
@@ -68,15 +70,15 @@ export function TaskRunner({ code, world, onExit, onToast }: { code: string; wor
     return (
       <div className="gra-card gra-center gra-stack">
         <div className="gra-rebus">{w.emoji}</div>
-        <h2 className="gra-h2">Świat „{w.name}” zaliczony!</h2>
-        <p className="gra-muted">Wracaj na mapę po następny. Sprawdź też kolory pojęć: czerwone warto powtórzyć.</p>
+        <h2 className="gra-h2">{t("Świat „{world}” zaliczony!", { world: w.name })}</h2>
+        <p className="gra-muted">{t("Wracaj na mapę po następny. Sprawdź też kolory pojęć: czerwone warto powtórzyć.")}</p>
         <button type="button" className="gra-btn gra-btn--primary" onClick={onExit}>
-          Mapa światów →
+          {t("Mapa światów →")}
         </button>
       </div>
     );
   }
-  if (!state) return <div className="gra-card gra-center gra-muted">Ładuję zadanie…</div>;
+  if (!state) return <div className="gra-card gra-center gra-muted">{t("Ładuję zadanie…")}</div>;
   const skip = async () => {
     const r = await skipTask(code, state.task.id);
     if (!r.ok) return onToast(r.error);
@@ -97,7 +99,7 @@ export function TaskPanel({
   onExit,
   onSkip,
   onFinished,
-  exitLabel = "← Mapa",
+  exitLabel,
 }: {
   code: string;
   initial: TaskState;
@@ -109,6 +111,7 @@ export function TaskPanel({
   exitLabel?: string;
 }) {
   const pack = usePack();
+  const t = useT();
   const [state, setState] = useState<TaskState>(initial);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [busy, startBusy] = useTransition();
@@ -143,7 +146,7 @@ export function TaskPanel({
   const help = () =>
     startBusy(async () => {
       const r = await askTeam(code, task.id);
-      onToast(r.ok ? "Drużyna dostała Twoje 🆘. Pogadajcie!" : r.error);
+      onToast(r.ok ? t("Drużyna dostała Twoje 🆘. Pogadajcie!") : r.error);
     });
 
   const props = { busy, feedback, onSubmit: submit };
@@ -178,7 +181,7 @@ export function TaskPanel({
     }
   })();
   const typeKey = task.type === "code" ? `code:${task.variant}` : task.type;
-  const label = pack.typeLabels?.[typeKey] ?? TYPE_LABEL[typeKey];
+  const label = pack.typeLabels?.[typeKey] ?? typeLabels(t)[typeKey];
   const finished = !!feedback?.finished;
 
   return (
@@ -186,16 +189,16 @@ export function TaskPanel({
       <div className="gra-task__head">
         {onExit && (
           <button type="button" className="gra-link" onClick={onExit}>
-            {exitLabel}
+            {exitLabel ?? t("← Mapa")}
           </button>
         )}
         <span className="gra-badge">{state.number}</span>
         <span className="gra-badge gra-badge--type">{label}</span>
-        {state.isRematch && <span className="gra-badge gra-badge--rematch">🔁 Rewanż · 50% pkt</span>}
+        {state.isRematch && <span className="gra-badge gra-badge--rematch">{t("🔁 Rewanż · 50% pkt")}</span>}
         <span className="gra-badge gra-badge--diff">{"★".repeat(task.difficulty)}</span>
         {onSkip && !state.isRematch && !finished && (
           <button type="button" className="gra-link gra-push" onClick={onSkip} disabled={busy}>
-            Pomiń na później ⏭
+            {t("Pomiń na później ⏭")}
           </button>
         )}
       </div>
@@ -205,7 +208,7 @@ export function TaskPanel({
       {task.preview && (
         <div className="gra-preview">
           <CodeBlock code={task.preview.html} />
-          <GameFrame snippet={task.preview} width={560} height={200} title="Podgląd do pytania" />
+          <GameFrame snippet={task.preview} width={560} height={200} title={t("Podgląd do pytania")} />
         </div>
       )}
       {view}
@@ -213,22 +216,22 @@ export function TaskPanel({
         <div className="gra-hints">
           {state.hints.map((h, i) => (
             <div key={i} className="gra-hintbox">
-              <p className="gra-eyebrow">Podpowiedź {i + 1}</p>
+              <p className="gra-eyebrow">{t("Podpowiedź {n}", { n: i + 1 })}</p>
               {h.includes("\n") ? <CodeBlock code={h} lang={h.includes("{") ? "css" : "html"} /> : <p><Rich text={h} /></p>}
             </div>
           ))}
           <div className="gra-row">
             {state.hintsLeft > 0 && (
               <button type="button" className={`gra-btn gra-btn--ghost ${state.attempts >= 2 ? "gra-pulse" : ""}`} onClick={hint} disabled={busy}>
-                💡 Podpowiedź ({state.hintsLeft === 2 ? "−25%" : "−50%"})
+                {t("💡 Podpowiedź ({cost})", { cost: state.hintsLeft === 2 ? "−25%" : "−50%" })}
               </button>
             )}
             <button type="button" className="gra-btn gra-btn--ghost" onClick={help} disabled={busy}>
-              🆘 Zapytaj drużynę
+              {t("🆘 Zapytaj drużynę")}
             </button>
             {state.canGiveUp && (
               <button type="button" className="gra-btn gra-btn--ghost" onClick={surrender} disabled={busy}>
-                Pokaż rozwiązanie (0 pkt)
+                {t("Pokaż rozwiązanie (0 pkt)")}
               </button>
             )}
           </div>

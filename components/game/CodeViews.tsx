@@ -6,10 +6,12 @@ import type { Snippet } from "@/lib/game/types";
 import type { ViewProps } from "./ClosedViews";
 import { indentOnKey } from "@/components/playground/codeKeys";
 import { GameFrame } from "./GameFrame";
+import { useLang, useT } from "./lang-context";
 import { CodeBlock, Rich } from "./Rich";
 
 function Editor({ label, value, onChange, disabled, rows = 10 }: { label: string; value: string; onChange: (v: string) => void; disabled?: boolean; rows?: number }) {
   const escaped = useRef(false);
+  const t = useT();
   return (
     <label className="gra-editor">
       <span className="gra-editor__label">{label}</span>
@@ -32,7 +34,7 @@ function Editor({ label, value, onChange, disabled, rows = 10 }: { label: string
         autoCorrect="off"
         wrap="off"
         disabled={disabled}
-        aria-label={`Kod: ${label}`}
+        aria-label={t("Kod: {label}", { label })}
       />
     </label>
   );
@@ -52,6 +54,8 @@ const keyOf = (s: Snippet) => `${s.html}\u0000${s.css ?? ""}`;
 // ---- Napraw / Odwzoruj / Ustaw pudełka / Telefon ---------------------------------------------
 
 export function CodeView({ task, busy, feedback, onSubmit }: ViewProps<"code">) {
+  const t = useT();
+  const { lang } = useLang();
   const [code, setCode] = useState<Snippet>({ html: task.starter.html, css: task.starter.css ?? "" });
   const shown = useDebounced(code, 300);
   const docs = useRef(new Map<number, Document>());
@@ -64,7 +68,7 @@ export function CodeView({ task, busy, feedback, onSubmit }: ViewProps<"code">) 
   const ready = widths.every((w) => loaded[w] === keyOf(shown)) && keyOf(shown) === keyOf(code);
 
   const check = () => {
-    const r = runRules(task.rules, docs.current, { html: code.html, css: code.css ?? "" });
+    const r = runRules(task.rules, docs.current, { html: code.html, css: code.css ?? "" }, lang);
     setResults(r);
     onSubmit({
       kind: "code",
@@ -74,7 +78,7 @@ export function CodeView({ task, busy, feedback, onSubmit }: ViewProps<"code">) 
   };
 
   const failed = results?.filter((r) => !r.ok) ?? [];
-  const label = { fix: "Napraw stronę", mimic: "Odwzoruj cel", flex: "Ustaw pudełka", responsive: "Strona na telefonie" }[task.variant];
+  const label = { fix: t("Napraw stronę"), mimic: t("Odwzoruj cel"), flex: t("Ustaw pudełka"), responsive: t("Strona na telefonie") }[task.variant];
 
   return (
     <div className="gra-codetask">
@@ -84,7 +88,7 @@ export function CodeView({ task, busy, feedback, onSubmit }: ViewProps<"code">) 
         )}
         {task.edit === "css" && task.starter.html && (
           <details className="gra-fixed">
-            <summary>index.html (tylko do odczytu)</summary>
+            <summary>{t("index.html (tylko do odczytu)")}</summary>
             <CodeBlock code={task.starter.html} />
           </details>
         )}
@@ -93,17 +97,14 @@ export function CodeView({ task, busy, feedback, onSubmit }: ViewProps<"code">) 
         )}
         <div className="gra-row">
           <button type="button" className="gra-btn gra-btn--primary" onClick={check} disabled={busy || !ready || finished}>
-            {busy ? "Sprawdzam…" : ready ? "Sprawdź ✔" : "Odświeżam podgląd…"}
+            {busy ? t("Sprawdzam…") : ready ? t("Sprawdź ✔") : t("Odświeżam podgląd…")}
           </button>
           <span className="gra-muted gra-small">{label}</span>
         </div>
         {results && !finished && (
           <div className="gra-checks" aria-live="polite">
             <p>
-              <strong>
-                {results.length - failed.length} z {results.length}
-              </strong>{" "}
-              reguł zaliczonych.
+              <strong>{t("{done} z {total}", { done: results.length - failed.length, total: results.length })}</strong> {t("reguł zaliczonych.")}
             </p>
             <ul>
               {failed.map((f) => (
@@ -118,18 +119,18 @@ export function CodeView({ task, busy, feedback, onSubmit }: ViewProps<"code">) 
       <div className="gra-codetask__previews">
         {task.target && (
           <figure>
-            <figcaption>🎯 Cel</figcaption>
-            <GameFrame snippet={task.target} width={widths[widths.length - 1]} height={260} title="Cel" />
+            <figcaption>{t("🎯 Cel")}</figcaption>
+            <GameFrame snippet={task.target} width={widths[widths.length - 1]} height={260} title={t("Cel")} />
           </figure>
         )}
         {widths.map((w) => (
           <figure key={w}>
-            <figcaption>{widths.length > 1 ? `Twój podgląd · ${w} px${w < 500 ? " 📱" : " 💻"}` : "Twój podgląd"}</figcaption>
+            <figcaption>{widths.length > 1 ? `${t("Twój podgląd")} · ${w} px${w < 500 ? " 📱" : " 💻"}` : t("Twój podgląd")}</figcaption>
             <GameFrame
               snippet={shown}
               width={w}
               height={task.target ? 260 : 340}
-              title={`Podgląd ${w} px`}
+              title={t("Podgląd {w} px", { w })}
               onDoc={(doc) => {
                 docs.current.set(w, doc);
                 setLoaded((l) => ({ ...l, [w]: keyOf(shown) }));
@@ -139,7 +140,7 @@ export function CodeView({ task, busy, feedback, onSubmit }: ViewProps<"code">) 
         ))}
         {solution && (
           <figure>
-            <figcaption>Wzorzec</figcaption>
+            <figcaption>{t("Wzorzec")}</figcaption>
             <SolutionDiff mine={code} solution={solution} />
           </figure>
         )}
@@ -180,6 +181,8 @@ function SolutionDiff({ mine, solution }: { mine: Snippet; solution: Snippet }) 
 type Box = { x: number; y: number; w: number; h: number; kind: "target" | "hit" | "both" };
 
 export function SelectorView({ task, busy, feedback, onSubmit }: ViewProps<"selector">) {
+  const t = useT();
+  const { lang } = useLang();
   const [selector, setSelector] = useState("");
   const live = useDebounced(selector, 200);
   const [doc, setDoc] = useState<Document | null>(null);
@@ -192,7 +195,7 @@ export function SelectorView({ task, busy, feedback, onSubmit }: ViewProps<"sele
 
   useEffect(() => {
     if (!doc) return;
-    const res = live.trim() ? checkSelector(doc, live, task.targets, task.forbid) : null;
+    const res = live.trim() ? checkSelector(doc, live, task.targets, task.forbid, lang) : null;
     const all = Array.from(doc.body.querySelectorAll("*"));
     const scale = (wrap.current?.clientWidth ?? WIDTH) / WIDTH;
     const ids = new Set([...task.targets, ...(res?.hit ?? [])]);
@@ -205,11 +208,11 @@ export function SelectorView({ task, busy, feedback, onSubmit }: ViewProps<"sele
       }),
     );
     setMessage(res?.message ?? "");
-  }, [doc, live, task.targets, task.forbid]);
+  }, [doc, live, task.targets, task.forbid, lang]);
 
   const shoot = () => {
     if (!doc) return;
-    const res = checkSelector(doc, selector, task.targets, task.forbid);
+    const res = checkSelector(doc, selector, task.targets, task.forbid, lang);
     setMessage(res.message);
     onSubmit({ kind: "code", passed: res.ok ? ["match"] : [], code: selector.slice(0, 500) });
   };
@@ -225,10 +228,10 @@ export function SelectorView({ task, busy, feedback, onSubmit }: ViewProps<"sele
             shoot();
           }}
         >
-          <input className="gra-input gra-input--mono" value={selector} onChange={(e) => setSelector(e.target.value)} placeholder="np. .menu a" disabled={finished} autoFocus aria-label="Selektor" />
+          <input className="gra-input gra-input--mono" value={selector} onChange={(e) => setSelector(e.target.value)} placeholder={t("np. .menu a")} disabled={finished} autoFocus aria-label={t("Selektor")} />
           <span className="gra-code-brace">{"{ … }"}</span>
           <button type="submit" className="gra-btn gra-btn--primary" disabled={busy || !selector.trim() || !doc || finished}>
-            {busy ? "…" : "Strzel 🎯"}
+            {busy ? "…" : t("Strzel 🎯")}
           </button>
         </form>
         {message && !finished && (
@@ -238,16 +241,16 @@ export function SelectorView({ task, busy, feedback, onSubmit }: ViewProps<"sele
         )}
         {solution && (
           <p>
-            Przykładowe rozwiązanie: <code className="gra-inline">{solution}</code>
+            {t("Przykładowe rozwiązanie:")} <code className="gra-inline">{solution}</code>
           </p>
         )}
         <p className="gra-small gra-muted">
-          <span className="gra-legend gra-legend--target" /> cele · <span className="gra-legend gra-legend--hit" /> trafione przez Twój selektor
+          <span className="gra-legend gra-legend--target" /> {t("cele")} · <span className="gra-legend gra-legend--hit" /> {t("trafione przez Twój selektor")}
         </p>
       </div>
       <div className="gra-codetask__previews">
         <div ref={wrap} className="gra-sniper">
-          <GameFrame snippet={{ html: task.html, css: task.css }} width={WIDTH} height={360} title="Strzelnica" onDoc={setDoc} />
+          <GameFrame snippet={{ html: task.html, css: task.css }} width={WIDTH} height={360} title={t("Strzelnica")} onDoc={setDoc} />
           <div className="gra-sniper__overlay" aria-hidden>
             {boxes.map((b, i) => (
               <span key={i} className={`gra-sniper__box gra-sniper__box--${b.kind}`} style={{ left: b.x, top: b.y, width: b.w, height: b.h }} />

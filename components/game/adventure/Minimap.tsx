@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { Grid } from "@/lib/game/adventure/grid";
 import type { Pos } from "@/lib/game/adventure/types";
+import { useT } from "../lang-context";
 
 /** Kolory kafelków z motywu regionu (zmienne CSS na `.adv-view`), żeby minimapa wyglądała jak mapa. */
 const VARS: Record<string, [string, number]> = {
@@ -31,6 +32,7 @@ function shade(hex: string, k: number): string {
 
 /** Minimapa z mgłą: ja (biała kropka), drużyna (żółte), potwory (czerwone), questy (fioletowe), rewanże (czerwone, także we mgle). */
 export function Minimap({ grid, fog, me, mates, dots, alerts = [] }: { grid: Grid; fog: Set<string>; me: Pos; mates: Pos[]; dots: { p: Pos; color: string }[]; alerts?: Pos[] }) {
+  const t = useT();
   const ref = useRef<HTMLCanvasElement>(null);
   const S = 5;
   useEffect(() => {
@@ -60,5 +62,5 @@ export function Minimap({ grid, fog, me, mates, dots, alerts = [] }: { grid: Gri
     for (const m of mates) dot(m, "#ffd23f", 3);
     dot(me, "#ffffff", 3.2);
   }, [grid, fog, me, mates, dots, alerts]);
-  return <canvas ref={ref} className="adv-minimap" width={grid.w * S} height={grid.h * S} aria-label="Minimapa" />;
+  return <canvas ref={ref} className="adv-minimap" width={grid.w * S} height={grid.h * S} aria-label={t("Minimapa")} />;
 }

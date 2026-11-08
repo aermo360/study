@@ -6,6 +6,7 @@ import { ACHIEVEMENTS } from "@/lib/game/adventure/achievements";
 import type { QuestProgress } from "@/lib/game/adventure/quests";
 import type { Feedback } from "@/lib/game/feedback";
 import type { WorldId } from "@/lib/game/types";
+import { useT } from "../lang-context";
 import { usePack } from "../pack-context";
 import { Rich } from "../Rich";
 import { TaskPanel } from "../TaskRunner";
@@ -15,6 +16,7 @@ export type Dialog = { speaker: string; emoji: string; role?: string; lines: str
 
 /** Okno dialogu: portret, tekst pisany literka po literce, dalej Spacją/Enterem albo klikiem. */
 export function DialogueBox({ dialog, onClose }: { dialog: Dialog; onClose: () => void }) {
+  const t = useT();
   const [line, setLine] = useState(0);
   const [shown, setShown] = useState(0);
   const text = dialog.lines[line] ?? "";
@@ -23,8 +25,8 @@ export function DialogueBox({ dialog, onClose }: { dialog: Dialog; onClose: () =
 
   useEffect(() => {
     if (!typing) return;
-    const t = setTimeout(() => setShown((n) => Math.min(text.length, n + 2)), 16);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setShown((n) => Math.min(text.length, n + 2)), 16);
+    return () => clearTimeout(timer);
   }, [typing, shown, text.length]);
 
   const advance = () => {
@@ -51,7 +53,7 @@ export function DialogueBox({ dialog, onClose }: { dialog: Dialog; onClose: () =
   });
 
   return (
-    <div className="adv-dialog" role="dialog" aria-label={`Rozmowa: ${dialog.speaker}`} onClick={advance}>
+    <div className="adv-dialog" role="dialog" aria-label={t("Rozmowa: {who}", { who: dialog.speaker })} onClick={advance}>
       <div className="adv-dialog__portrait" aria-hidden>
         {dialog.emoji}
       </div>
@@ -72,7 +74,7 @@ export function DialogueBox({ dialog, onClose }: { dialog: Dialog; onClose: () =
             ))}
           </div>
         ) : (
-          <p className="adv-dialog__hint">{typing ? "…" : last ? "▶ Zamknij (Spacja)" : "▶ Dalej (Spacja)"}</p>
+          <p className="adv-dialog__hint">{typing ? "…" : last ? t("▶ Zamknij (Spacja)") : t("▶ Dalej (Spacja)")}</p>
         )}
       </div>
     </div>
@@ -91,8 +93,9 @@ export function Encounter({
   code: string;
   foe: Foe;
   onClose: (result: Feedback | null) => void;
-  onToast: (t: string) => void;
+  onToast: (text: string) => void;
 }) {
+  const t = useT();
   const [state, setState] = useState<TaskState | null>(null);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Feedback | null>(null);
@@ -110,33 +113,33 @@ export function Encounter({
 
   return (
     <div className="gra-overlay adv-encounter-wrap">
-      <div className="adv-encounter" role="dialog" aria-label={`Starcie: ${foe.name}`}>
+      <div className="adv-encounter" role="dialog" aria-label={t("Starcie: {foe}", { foe: foe.name })}>
         <div className={`adv-encounter__foe ${result ? (result.correct ? "is-defeated" : "is-fled") : ""}`}>
           <span className="adv-encounter__emoji" aria-hidden>
             {foe.emoji}
           </span>
           <div>
-            <p className="gra-eyebrow">Dziki bug się pojawił!</p>
+            <p className="gra-eyebrow">{t("Dziki bug się pojawił!")}</p>
             <p className="gra-h2">{foe.name}</p>
             <p className="adv-encounter__taunt">
-              „<Rich text={result ? (result.correct ? foe.defeat : "Hehe. Skill issue. Jeszcze się zobaczymy…") : foe.taunt}/>”
+              „<Rich text={result ? (result.correct ? foe.defeat : t("Hehe. Skill issue. Jeszcze się zobaczymy…")) : foe.taunt}/>”
             </p>
           </div>
           {!result && (
             <button type="button" className="gra-btn gra-btn--ghost gra-push" onClick={() => onClose(null)}>
-              🏃 Uciekam
+              {t("🏃 Uciekam")}
             </button>
           )}
         </div>
         {error && (
           <div className="gra-card gra-center">
-            <p>{error}</p>
+            <p>{t(error)}</p>
             <button type="button" className="gra-btn" onClick={() => onClose(null)}>
-              Wracam na mapę
+              {t("Wracam na mapę")}
             </button>
           </div>
         )}
-        {!state && !error && <p className="gra-muted gra-center">Bug się ładuje… (on też ma słaby internet)</p>}
+        {!state && !error && <p className="gra-muted gra-center">{t("Bug się ładuje… (on też ma słaby internet)")}</p>}
         {state && <TaskPanel code={code} initial={state} onToast={onToast} onFinished={setResult} onNext={() => onClose(result)} />}
       </div>
     </div>
@@ -144,6 +147,7 @@ export function Encounter({
 }
 
 export function QuestLog({ progress, achievements, onClose }: { progress: QuestProgress[]; achievements: string[]; onClose: () => void }) {
+  const t = useT();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement)?.closest?.("input, textarea, select")) return; // pisanie na czacie
@@ -156,9 +160,9 @@ export function QuestLog({ progress, achievements, onClose }: { progress: QuestP
     <div className="gra-overlay" onClick={onClose}>
       <div className="gra-card adv-log" onClick={(e) => e.stopPropagation()}>
         <div className="gra-row">
-          <h2 className="gra-h2">📜 Dziennik questów</h2>
+          <h2 className="gra-h2">{t("📜 Dziennik questów")}</h2>
           <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm gra-push" onClick={onClose}>
-            Zamknij (Q)
+            {t("Zamknij (Q)")}
           </button>
         </div>
         <ul className="adv-log__list">
@@ -168,8 +172,8 @@ export function QuestLog({ progress, achievements, onClose }: { progress: QuestP
                 {complete ? "✅" : started ? "⚔️" : "❗"} {quest.title}
               </span>
               <span className="gra-muted gra-small">
-                {started ? `${done}/${total} bugów` : "Pogadaj z NPC, żeby przyjąć"}
-                {complete && ` · nagroda: ${quest.reward.hat} ${quest.reward.title}`}
+                {started ? t("{done}/{total} bugów", { done, total }) : t("Pogadaj z NPC, żeby przyjąć")}
+                {complete && ` · ${t("nagroda: {hat} {title}", { hat: quest.reward.hat, title: quest.reward.title })}`}
               </span>
               <span className="gra-bar">
                 <span style={{ width: `${(done / total) * 100}%` }} />
@@ -177,11 +181,11 @@ export function QuestLog({ progress, achievements, onClose }: { progress: QuestP
             </li>
           ))}
         </ul>
-        <h3 className="gra-h3">🏆 Osiągnięcia</h3>
+        <h3 className="gra-h3">{t("🏆 Osiągnięcia")}</h3>
         <ul className="adv-ach">
           {Object.entries(ACHIEVEMENTS).map(([k, a]) => (
-            <li key={k} className={achievements.includes(k) ? "is-on" : ""} title={a.text}>
-              <span>{achievements.includes(k) ? a.emoji : "🔒"}</span> {a.title}
+            <li key={k} className={achievements.includes(k) ? "is-on" : ""} title={t(a.text)}>
+              <span>{achievements.includes(k) ? a.emoji : "🔒"}</span> {t(a.title)}
             </li>
           ))}
         </ul>
@@ -192,13 +196,14 @@ export function QuestLog({ progress, achievements, onClose }: { progress: QuestP
 
 export function WorldMapModal({ adv, current, onTravel, onList, onClose }: { adv: AdventureState; current: WorldId; onTravel: (w: WorldId) => void; onList: (w: WorldId) => void; onClose: () => void }) {
   const { worlds: WORLDS, regions: REGIONS } = usePack();
+  const t = useT();
   return (
     <div className="gra-overlay" onClick={onClose}>
       <div className="gra-card adv-log" onClick={(e) => e.stopPropagation()}>
         <div className="gra-row">
-          <h2 className="gra-h2">🗺️ Mapa świata</h2>
+          <h2 className="gra-h2">{t("🗺️ Mapa świata")}</h2>
           <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm gra-push" onClick={onClose}>
-            Zamknij (M)
+            {t("Zamknij (M)")}
           </button>
         </div>
         <ul className="adv-log__list">
@@ -208,21 +213,21 @@ export function WorldMapModal({ adv, current, onTravel, onList, onClose }: { adv
             return (
               <li key={w.id} className={p?.complete ? "is-done" : ""}>
                 <span className="adv-log__title">
-                  {p?.unlocked ? w.emoji : "🔒"} {REGIONS[w.id]?.name ?? w.name} {w.id === current && <span className="gra-badge">jesteś tu</span>}
-                  {REGIONS[w.id] && <span className="gra-muted gra-small"> · świat: {w.name}</span>}
+                  {p?.unlocked ? w.emoji : "🔒"} {REGIONS[w.id]?.name ?? w.name} {w.id === current && <span className="gra-badge">{t("jesteś tu")}</span>}
+                  {REGIONS[w.id] && <span className="gra-muted gra-small"> · {t("świat: {world}", { world: w.name })}</span>}
                 </span>
                 <span className="gra-muted gra-small">
-                  {p ? `${p.done}/${p.total} pokonanych` : ""} {p && !p.unlocked && "· brama otworzy się przy 67% poprzedniego"}
+                  {p ? t("{done}/{total} pokonanych", { done: p.done, total: p.total }) : ""} {p && !p.unlocked && t("· brama otworzy się przy 67% poprzedniego")}
                 </span>
                 {p?.unlocked && w.id !== current && (
                   <span className="gra-row">
                     {built ? (
                       <button type="button" className="gra-btn gra-btn--sm gra-btn--primary" onClick={() => onTravel(w.id)}>
-                        Teleport 🌀
+                        {t("Teleport 🌀")}
                       </button>
                     ) : (
                       <button type="button" className="gra-btn gra-btn--sm" onClick={() => onList(w.id)}>
-                        🚧 W budowie: zagraj w trybie listy
+                        {t("🚧 W budowie: zagraj w trybie listy")}
                       </button>
                     )}
                   </span>

@@ -46,6 +46,7 @@ import { publicTask, type PublicTask } from "@/lib/game/public";
 import { SOLUTION_AFTER_FAILS, computePoints, countsAsCorrect, currentStreak } from "@/lib/game/scoring";
 import { CODE_TYPES, SINGLE_SHOT, type Task, type WorldId } from "@/lib/game/types";
 import { isLang, type Lang } from "@/lib/game/i18n";
+import { tr } from "@/lib/game/i18n/ui";
 import { packMeta } from "@/lib/game/packs";
 import { taskOf, tasksOf } from "@/lib/game/packs/tasks";
 import { worldOf, type PackMeta } from "@/lib/game/packs/types";
@@ -57,14 +58,20 @@ import { censor } from "@/lib/game/censor";
 export type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
 
 const fail = (error: string) => ({ ok: false as const, error });
+/**
+ * Brak ważnej sesji gracza: jego języka nie znamy, więc komunikat idzie po polsku,
+ * a klient tłumaczy go słownikiem przy wyświetleniu (`t(error)`).
+ */
+const expired = () => fail(tr("pl", "Sesja gracza wygasła. Dołącz ponownie."));
 
 const codeSchema = z.string().trim().toUpperCase().regex(CODE_RE);
-const nicknameSchema = z
-  .string()
-  .trim()
-  .min(2, "Nick: co najmniej 2 znaki.")
-  .max(20, "Nick: najwyżej 20 znaków.")
-  .regex(/^[\p{L}\p{N} ._-]+$/u, "Nick: litery, cyfry, spacja, kropka, myślnik.");
+const nicknameSchema = (lang: Lang) =>
+  z
+    .string()
+    .trim()
+    .min(2, tr(lang, "Nick: co najmniej 2 znaki."))
+    .max(20, tr(lang, "Nick: najwyżej 20 znaków."))
+    .regex(/^[\p{L}\p{N} ._-]+$/u, tr(lang, "Nick: litery, cyfry, spacja, kropka, myślnik."));
 
 /** Kontekst akcji: sesja, gracz i paczka gry tej sesji (światy, zadania, teksty). */
 type Ctx = {
@@ -95,11 +102,11 @@ async function context(code: string): Promise<Ctx | null> {
 }
 
 /** Odpowiedzi tylko w trakcie gry: lobby, pauza i koniec blokują zapis. */
-function blocked(session: GameSessionRow): string | null {
+function blocked(session: GameSessionRow, lang: Lang): string | null {
   const { status } = clockOf(session);
-  if (status === "lobby") return "Gra jeszcze się nie zaczęła. Czekamy na start prowadzącego.";
-  if (status === "paused") return "Pauza. Ręce od klawiatury, słuchamy prowadzącego. ✋";
-  if (status === "finished") return "Koniec gry! Zobacz wyniki.";
+  if (status === "lobby") return tr(lang, "Gra jeszcze się nie zaczęła. Czekamy na start prowadzącego.");
+  if (status === "paused") return tr(lang, "Pauza. Ręce od klawiatury, słuchamy prowadzącego. ✋");
+  if (status === "finished") return tr(lang, "Koniec gry! Zobacz wyniki.");
   return null;
 }
 
@@ -115,21 +122,23 @@ const taskNumber = (ctx: Ctx, task: Task) => numberOf(ctx.tasks, task);
 // ---- Dołączanie ------------------------------------------------------------------
 
 export async function joinGame(input: { code: string; nickname: string; emoji: string; teamId: number; lang?: string }): Promise<Result<{ pin: string }>> {
-  if (!takeAttempt(`gra-join:${clientKey(await headers())}`, 100, 15 * 60_000)) return fail("Za dużo prób z tej sieci. Odczekaj chwilę.");
+  // Przed dołączeniem język z formularza (paczka zawęża go niżej, przy zapisie gracza).
+  const lang: Lang = isLang(input.lang) ? input.lang : "pl";
+  if (!takeAttempt(`gra-join:${clientKey(await headers())}`, 100, 15 * 60_000)) return fail(tr(lang, "Za dużo prób z tej sieci. Odczekaj chwilę."));
   const code = codeSchema.safeParse(input.code);
-  const nick = nicknameSchema.safeParse(input.nickname);
-  if (!code.success) return fail("Kod gry to 4 litery.");
-  if (!nick.success) return fail(nick.error.issues[0]?.message ?? "Zły nick.");
+  const nick = nicknameSchema(lang).safeParse(input.nickname);
+  if (!code.success) return fail(tr(lang, "Kod gry to 4 litery."));
+  if (!nick.success) return fail(nick.error.issues[0]?.message ?? tr(lang, "Zły nick."));
   const emoji = PLAYER_EMOJIS.includes(input.emoji) ? input.emoji : PLAYER_EMOJIS[0];
 
   const session = await sessionByCode(code.data);
-  if (!session) return fail("Nie ma gry o takim kodzie.");
-  if (clockOf(session).status === "finished") return fail("Ta gra już się skończyła.");
+  if (!session) return fail(tr(lang, "Nie ma gry o takim kodzie."));
+  if (clockOf(session).status === "finished") return fail(tr(lang, "Ta gra już się skończyła."));
   const [team] = await db
     .select()
     .from(gameTeams)
     .where(and(eq(gameTeams.id, Number(input.teamId) || 0), eq(gameTeams.sessionId, session.id)));
-  if (!team) return fail("Wybierz drużynę.");
+  if (!team) return fail(tr(lang, "Wybierz drużynę."));
 
   const pin = newPin();
   const { token, tokenHash } = newPlayerSecret();
@@ -148,29 +157,30 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
         .returning();
       return row;
     });
-    if (!player) return fail(`${team.name} ma już komplet. Wybierz inną drużynę.`);
+    if (!player) return fail(tr(lang, "{team} ma już komplet. Wybierz inną drużynę.", { team: team.name }));
     await setPlayerCookie(player.id, token);
     await addEvent({ sessionId: session.id, kind: "join", teamId: team.id, playerId: player.id, message: `${emoji} ${nick.data} dołącza do drużyny ${team.emoji} ${team.name}` });
     invalidateStandings(session.id);
     return { ok: true, pin };
   } catch {
-    return fail("Ten nick jest już zajęty. Jeśli to Ty, wróć do gry PIN-em.");
+    return fail(tr(lang, "Ten nick jest już zajęty. Jeśli to Ty, wróć do gry PIN-em."));
   }
 }
 
 export async function rejoinGame(input: { code: string; nickname: string; pin: string; lang?: string }): Promise<Result<object>> {
+  const shown: Lang = isLang(input.lang) ? input.lang : "pl";
   const code = codeSchema.safeParse(input.code);
-  if (!code.success) return fail("Kod gry to 4 litery.");
-  if (typeof input.nickname !== "string" || typeof input.pin !== "string") return fail("Nick albo PIN się nie zgadza.");
+  if (!code.success) return fail(tr(shown, "Kod gry to 4 litery."));
+  if (typeof input.nickname !== "string" || typeof input.pin !== "string") return fail(tr(shown, "Nick albo PIN się nie zgadza."));
   const nick = input.nickname.trim().slice(0, 20);
-  if (!takeAttempt(`gra-pin:${code.data}:${nick.toLowerCase()}`, 5, 15 * 60_000)) return fail("Za dużo prób PIN-u. Poproś prowadzącego o pomoc.");
+  if (!takeAttempt(`gra-pin:${code.data}:${nick.toLowerCase()}`, 5, 15 * 60_000)) return fail(tr(shown, "Za dużo prób PIN-u. Poproś prowadzącego o pomoc."));
   const session = await sessionByCode(code.data);
-  if (!session) return fail("Nie ma gry o takim kodzie.");
+  if (!session) return fail(tr(shown, "Nie ma gry o takim kodzie."));
   const [player] = await db
     .select()
     .from(gamePlayers)
     .where(and(eq(gamePlayers.sessionId, session.id), sql`lower(${gamePlayers.nickname}) = ${nick.toLowerCase()}`));
-  if (!player || player.kicked || !/^\d{4}$/.test(input.pin) || !pinMatches(player, input.pin)) return fail("Nick albo PIN się nie zgadza.");
+  if (!player || player.kicked || !/^\d{4}$/.test(input.pin) || !pinMatches(player, input.pin)) return fail(tr(shown, "Nick albo PIN się nie zgadza."));
   const { token, tokenHash } = newPlayerSecret();
   const lang = input.lang === undefined ? player.lang : langOf(packMeta(session.game), input.lang);
   await db.update(gamePlayers).set({ tokenHash, lang }).where(eq(gamePlayers.id, player.id));
@@ -181,7 +191,7 @@ export async function rejoinGame(input: { code: string; nickname: string; pin: s
 /** Zmiana języka w trakcie gry (przełącznik PL/UA/RU). Następne zadania i komunikaty już w nowym języku. */
 export async function setLanguage(code: string, lang: string): Promise<Result<{ lang: Lang }>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  if (!ctx) return expired();
   const next = langOf(ctx.pack, lang);
   await db.update(gamePlayers).set({ lang: next }).where(eq(gamePlayers.id, ctx.player.id));
   return { ok: true, lang: next };
@@ -193,7 +203,7 @@ export type MapWorld = WorldProgress & { concepts: { concept: string; mastery: M
 
 export async function getMap(code: string): Promise<Result<{ worlds: MapWorld[]; review: { concept: string; world: WorldId; deck: string; index: number }[] }>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  if (!ctx) return expired();
   const tasks = ctx.tasks;
   const answers = await answersOf(ctx.player.id);
   const mastery = conceptMastery(tasks, answers);
@@ -244,13 +254,13 @@ function canGiveUp(task: Task, attempts: number): boolean {
 
 export async function nextTask(code: string, world: number): Promise<Result<{ state: TaskState | null }>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  const why = blocked(ctx.session);
+  if (!ctx) return expired();
+  const why = blocked(ctx.session, ctx.lang);
   if (why) return fail(why);
   const w = worldOf(ctx.pack, world);
-  if (!w) return fail("Nie ma takiego świata.");
+  if (!w) return fail(tr(ctx.lang, "Nie ma takiego świata."));
   const answers = await answersOf(ctx.player.id);
-  if (!worldProgress(ctx.tasks, answers).find((p) => p.world === w.id)?.unlocked) return fail("Ten świat jest jeszcze zamknięty.");
+  if (!worldProgress(ctx.tasks, answers).find((p) => p.world === w.id)?.unlocked) return fail(tr(ctx.lang, "Ten świat jest jeszcze zamknięty."));
   const id = nextTaskId(ctx.tasks, answers, w.id);
   if (!id) return { ok: true, state: null };
   return { ok: true, state: stateOf(ctx, ctx.task(id)!, answers.get(id)) };
@@ -270,7 +280,7 @@ export type AdventureState = {
 
 export async function getAdventure(code: string): Promise<Result<AdventureState>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  if (!ctx) return expired();
   const tasks = ctx.tasks;
   const answers = await answersOf(ctx.player.id);
   const statuses: AdventureState["statuses"] = {};
@@ -294,27 +304,27 @@ export async function getAdventure(code: string): Promise<Result<AdventureState>
 /** Konkretne zadanie wybrane na mapie (potwór, Zemsta Buga), a nie następne z kolejki. */
 export async function openTask(code: string, taskId: string): Promise<Result<{ state: TaskState }>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  const why = blocked(ctx.session);
+  if (!ctx) return expired();
+  const why = blocked(ctx.session, ctx.lang);
   if (why) return fail(why);
   const task = ctx.task(taskId);
-  if (!task) return fail("Ten potwór nie istnieje. Albo istnieje tylko w Ohio.");
+  if (!task) return fail(tr(ctx.lang, "Ten potwór nie istnieje. Albo istnieje tylko w Ohio."));
   const answers = await answersOf(ctx.player.id);
-  if (!available(ctx, task, answers)) return fail("Ten region jest jeszcze zamknięty.");
+  if (!available(ctx, task, answers)) return fail(tr(ctx.lang, "Ten region jest jeszcze zamknięty."));
   const a = answers.get(task.id);
-  if (finished(a)) return fail("Ten bug już pokonany. GG.");
-  if (a?.isRematch && a.status === "open" && !rematchDue(ctx.tasks, answers, task.world, a.dueAfter)) return fail("Zemsta Buga jeszcze się nie odrodziła.");
+  if (finished(a)) return fail(tr(ctx.lang, "Ten bug już pokonany. GG."));
+  if (a?.isRematch && a.status === "open" && !rematchDue(ctx.tasks, answers, task.world, a.dueAfter)) return fail(tr(ctx.lang, "Zemsta Buga jeszcze się nie odrodziła."));
   return { ok: true, state: stateOf(ctx, task, a) };
 }
 
 export async function reportAchievement(code: string, key: string): Promise<Result<object>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  if (!isAchievement(key)) return fail("Nie ma takiego osiągnięcia.");
+  if (!ctx) return expired();
+  if (!isAchievement(key)) return fail(tr(ctx.lang, "Nie ma takiego osiągnięcia."));
   // Feed tylko w trakcie gry (nie w poczekalni ani po końcu).
   const status = clockOf(ctx.session).status;
   if (status === "lobby" || status === "finished") return { ok: true };
-  if (!takeAttempt(`gra-ach:${ctx.player.id}`, 20, 60_000)) return fail("Za dużo osiągnięć naraz. Szacun, ale zwolnij.");
+  if (!takeAttempt(`gra-ach:${ctx.player.id}`, 20, 60_000)) return fail(tr(ctx.lang, "Za dużo osiągnięć naraz. Szacun, ale zwolnij."));
   const kind = `ach:${key}`;
   const [exists] = await db
     .select({ id: gameEventsTable.id })
@@ -425,6 +435,7 @@ async function finishTask(
     solutionShown: f.solutionShown,
     chosen: f.chosen,
     values: f.values,
+    lang: ctx.lang,
   });
 }
 
@@ -448,15 +459,15 @@ async function lockedRow(tx: Parameters<Parameters<typeof db.transaction>[0]>[0]
 
 export async function submitAnswer(code: string, taskId: string, payload: unknown): Promise<Result<{ feedback: Feedback }>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  const why = blocked(ctx.session);
+  if (!ctx) return expired();
+  const why = blocked(ctx.session, ctx.lang);
   if (why) return fail(why);
-  if (!takeAttempt(`gra-answer:${ctx.player.id}`, 60, 60_000)) return fail("Wolniej, speedrunnerze. 🐢 Odczekaj chwilę.");
+  if (!takeAttempt(`gra-answer:${ctx.player.id}`, 60, 60_000)) return fail(tr(ctx.lang, "Wolniej, speedrunnerze. 🐢 Odczekaj chwilę."));
   const task = ctx.task(taskId);
   const parsed = answerPayload.safeParse(payload);
-  if (!task || !parsed.success) return fail("Nie rozumiem tej odpowiedzi.");
+  if (!task || !parsed.success) return fail(tr(ctx.lang, "Nie rozumiem tej odpowiedzi."));
   const answers = await answersOf(ctx.player.id);
-  if (!available(ctx, task, answers)) return fail("To zadanie nie jest teraz dostępne.");
+  if (!available(ctx, task, answers)) return fail(tr(ctx.lang, "To zadanie nie jest teraz dostępne."));
   const p = parsed.data;
 
   const feedback = await db.transaction(async (tx) => {
@@ -480,9 +491,9 @@ export async function submitAnswer(code: string, taskId: string, payload: unknow
       .update(gameAnswers)
       .set({ attempts, lastCode: code ?? row.lastCode })
       .where(eq(gameAnswers.id, row.id));
-    return buildFeedback(task, verdict, { finished: false, attempts, points: 0, streak: 0, card: null, rematchScheduled: false, solutionShown: false, chosen: chosenOf(p) });
+    return buildFeedback(task, verdict, { finished: false, attempts, points: 0, streak: 0, card: null, rematchScheduled: false, solutionShown: false, chosen: chosenOf(p), lang: ctx.lang });
   });
-  if (!feedback) return fail("To zadanie jest już zamknięte.");
+  if (!feedback) return fail(tr(ctx.lang, "To zadanie jest już zamknięte."));
   invalidateStandings(ctx.session.id);
   return { ok: true, feedback };
 }
@@ -490,32 +501,32 @@ export async function submitAnswer(code: string, taskId: string, payload: unknow
 /** Poddaję się (zamknięte, od 2. próby) albo pokaż rozwiązanie (kod, od 5. nieudanego sprawdzenia): 0 pkt, wyjaśnienie, rewanż. */
 export async function giveUp(code: string, taskId: string): Promise<Result<{ feedback: Feedback }>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  const why = blocked(ctx.session);
+  if (!ctx) return expired();
+  const why = blocked(ctx.session, ctx.lang);
   if (why) return fail(why);
   const task = ctx.task(taskId);
-  if (!task) return fail("Nie ma takiego zadania.");
+  if (!task) return fail(tr(ctx.lang, "Nie ma takiego zadania."));
   const answers = await answersOf(ctx.player.id);
-  if (!available(ctx, task, answers)) return fail("To zadanie nie jest teraz dostępne.");
+  if (!available(ctx, task, answers)) return fail(tr(ctx.lang, "To zadanie nie jest teraz dostępne."));
   const feedback = await db.transaction(async (tx) => {
     const row = await lockedRow(tx, ctx.player.id, task.id);
     if (row.status !== "open" || !canGiveUp(task, row.attempts)) return null;
     return finishTask(tx, ctx, task, row, row.attempts, { correct: false, verdict: { correct: false }, solutionShown: CODE_TYPES.has(task.type) });
   });
-  if (!feedback) return fail("Jeszcze nie: najpierw spróbuj kilka razy.");
+  if (!feedback) return fail(tr(ctx.lang, "Jeszcze nie: najpierw spróbuj kilka razy."));
   invalidateStandings(ctx.session.id);
   return { ok: true, feedback };
 }
 
 export async function takeHint(code: string, taskId: string): Promise<Result<{ hints: string[]; hintsLeft: number }>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  const why = blocked(ctx.session);
+  if (!ctx) return expired();
+  const why = blocked(ctx.session, ctx.lang);
   if (why) return fail(why);
   const task = ctx.task(taskId);
-  if (!task || !(task.type === "code" || task.type === "selector")) return fail("To zadanie nie ma podpowiedzi.");
+  if (!task || !(task.type === "code" || task.type === "selector")) return fail(tr(ctx.lang, "To zadanie nie ma podpowiedzi."));
   const answers = await answersOf(ctx.player.id);
-  if (!available(ctx, task, answers)) return fail("To zadanie nie jest teraz dostępne.");
+  if (!available(ctx, task, answers)) return fail(tr(ctx.lang, "To zadanie nie jest teraz dostępne."));
   const used = await db.transaction(async (tx) => {
     const row = await lockedRow(tx, ctx.player.id, task.id);
     if (row.status !== "open") return null;
@@ -523,18 +534,18 @@ export async function takeHint(code: string, taskId: string): Promise<Result<{ h
     await tx.update(gameAnswers).set({ hintsUsed: next }).where(eq(gameAnswers.id, row.id));
     return next;
   });
-  if (used === null) return fail("To zadanie jest już zamknięte.");
+  if (used === null) return fail(tr(ctx.lang, "To zadanie jest już zamknięte."));
   return { ok: true, hints: task.hints.slice(0, used), hintsLeft: 2 - used };
 }
 
 export async function skipTask(code: string, taskId: string): Promise<Result<object>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  const why = blocked(ctx.session);
+  if (!ctx) return expired();
+  const why = blocked(ctx.session, ctx.lang);
   if (why) return fail(why);
   const task = ctx.task(taskId);
-  if (!task || task.rematch) return fail("Rewanżu nie można pominąć. 🔁");
-  if (!available(ctx, task, await answersOf(ctx.player.id))) return fail("To zadanie nie jest teraz dostępne.");
+  if (!task || task.rematch) return fail(tr(ctx.lang, "Rewanżu nie można pominąć. 🔁"));
+  if (!available(ctx, task, await answersOf(ctx.player.id))) return fail(tr(ctx.lang, "To zadanie nie jest teraz dostępne."));
   await db
     .insert(gameAnswers)
     .values({ playerId: ctx.player.id, taskId: task.id, skippedAt: new Date() })
@@ -544,12 +555,12 @@ export async function skipTask(code: string, taskId: string): Promise<Result<obj
 
 export async function askTeam(code: string, taskId: string): Promise<Result<object>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  const why = blocked(ctx.session);
+  if (!ctx) return expired();
+  const why = blocked(ctx.session, ctx.lang);
   if (why) return fail(why);
   const task = ctx.task(taskId);
-  if (!task) return fail("Nie ma takiego zadania.");
-  if (!takeAttempt(`gra-help:${ctx.player.id}`, 1, 45_000)) return fail("Drużyna już wie. Daj im chwilę. 😉");
+  if (!task) return fail(tr(ctx.lang, "Nie ma takiego zadania."));
+  if (!takeAttempt(`gra-help:${ctx.player.id}`, 1, 45_000)) return fail(tr(ctx.lang, "Drużyna już wie. Daj im chwilę. 😉"));
   await addEvent({
     sessionId: ctx.session.id,
     kind: "help",
@@ -566,10 +577,10 @@ export async function askTeam(code: string, taskId: string): Promise<Result<obje
 
 export async function playCard(code: string, cardId: number, targetTeamId?: number): Promise<Result<{ message: string }>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  const why = blocked(ctx.session);
+  if (!ctx) return expired();
+  const why = blocked(ctx.session, ctx.lang);
   if (why) return fail(why);
-  if (!ctx.session.cardsEnabled) return fail("Prowadzący wyłączył karty chaosu.");
+  if (!ctx.session.cardsEnabled) return fail(tr(ctx.lang, "Prowadzący wyłączył karty chaosu."));
   const now = new Date();
   const result = await db.transaction(async (tx): Promise<{ error: string } | { message: string }> => {
     const [card] = await tx
@@ -577,7 +588,7 @@ export async function playCard(code: string, cardId: number, targetTeamId?: numb
       .from(gameCards)
       .where(and(eq(gameCards.id, Number(cardId) || 0), eq(gameCards.teamId, ctx.player.teamId), isNull(gameCards.playedAt)))
       .for("update");
-    if (!card) return { error: "Tej karty już nie ma. Ktoś z drużyny był szybszy." };
+    if (!card) return { error: tr(ctx.lang, "Tej karty już nie ma. Ktoś z drużyny był szybszy.") };
     const info = CARDS[card.kind];
     const [mine] = await tx.select().from(gameTeams).where(eq(gameTeams.id, ctx.player.teamId));
     const who = `${ctx.player.emoji} ${ctx.player.nickname}`;
@@ -587,14 +598,14 @@ export async function playCard(code: string, cardId: number, targetTeamId?: numb
       await tx.update(gameCards).set(played).where(eq(gameCards.id, card.id));
       await tx.update(gamePlayers).set({ boostPending: true }).where(eq(gamePlayers.id, ctx.player.id));
       await tx.insert(gameEventsTable).values({ sessionId: ctx.session.id, kind: "card", teamId: mine.id, playerId: ctx.player.id, message: `${info.emoji} ${who} gra ${info.name}: następne zadanie ×2`, teamOnly: true });
-      return { message: "Następne ukończone zadanie liczy się podwójnie." };
+      return { message: tr(ctx.lang, "Następne ukończone zadanie liczy się podwójnie.") };
     }
     if (info.target === "own") {
-      if (mine.shielded) return { error: "Drużyna już ma tarczę." };
+      if (mine.shielded) return { error: tr(ctx.lang, "Drużyna już ma tarczę.") };
       await tx.update(gameCards).set({ ...played, targetTeamId: mine.id }).where(eq(gameCards.id, card.id));
       await tx.update(gameTeams).set({ shielded: true }).where(eq(gameTeams.id, mine.id));
       await tx.insert(gameEventsTable).values({ sessionId: ctx.session.id, kind: "card", teamId: mine.id, playerId: ctx.player.id, message: `🛡️ ${mine.emoji} ${mine.name} stawia tarczę \`display: none\`` });
-      return { message: "Tarcza stoi. Następna karta na Waszą drużynę zniknie." };
+      return { message: tr(ctx.lang, "Tarcza stoi. Następna karta na Waszą drużynę zniknie.") };
     }
 
     const [target] = await tx
@@ -602,14 +613,14 @@ export async function playCard(code: string, cardId: number, targetTeamId?: numb
       .from(gameTeams)
       .where(and(eq(gameTeams.id, Number(targetTeamId) || 0), eq(gameTeams.sessionId, ctx.session.id)))
       .for("update");
-    if (!target || target.id === mine.id) return { error: "Wybierz drużynę rywali." };
+    if (!target || target.id === mine.id) return { error: tr(ctx.lang, "Wybierz drużynę rywali.") };
     const wait = cooldownLeft(target.lastHitAt, now);
-    if (wait > 0) return { error: `${target.name} ma jeszcze ${wait} s ochrony. Wybierz inną drużynę albo poczekaj.` };
+    if (wait > 0) return { error: tr(ctx.lang, "{team} ma jeszcze {wait} s ochrony. Wybierz inną drużynę albo poczekaj.", { team: target.name, wait }) };
     if (target.shielded) {
       await tx.update(gameCards).set({ ...played, targetTeamId: target.id, blocked: true }).where(eq(gameCards.id, card.id));
       await tx.update(gameTeams).set({ shielded: false, lastHitAt: now }).where(eq(gameTeams.id, target.id));
       await tx.insert(gameEventsTable).values({ sessionId: ctx.session.id, kind: "card", teamId: mine.id, playerId: ctx.player.id, message: `🛡️ Tarcza ${target.emoji} ${target.name} blokuje ${info.emoji} ${info.name} od ${mine.name}` });
-      return { message: `Pudło! ${target.name} miało tarczę.` };
+      return { message: tr(ctx.lang, "Pudło! {team} miało tarczę.", { team: target.name }) };
     }
     await tx
       .update(gameCards)
@@ -617,7 +628,7 @@ export async function playCard(code: string, cardId: number, targetTeamId?: numb
       .where(eq(gameCards.id, card.id));
     await tx.update(gameTeams).set({ lastHitAt: now }).where(eq(gameTeams.id, target.id));
     await tx.insert(gameEventsTable).values({ sessionId: ctx.session.id, kind: "card", teamId: mine.id, playerId: ctx.player.id, message: `${info.emoji} ${mine.emoji} ${mine.name} gra ${info.name} na ${target.emoji} ${target.name}` });
-    return { message: `${info.name} poleciało do ${target.name}. 😈` };
+    return { message: tr(ctx.lang, "{card} poleciało do {team}. 😈", { card: tr(ctx.lang, info.name), team: target.name }) };
   });
   if ("error" in result) return fail(result.error);
   return { ok: true, message: result.message };
@@ -625,24 +636,25 @@ export async function playCard(code: string, cardId: number, targetTeamId?: numb
 
 // ---- Czat ---------------------------------------------------------------------------
 
-const chatInput = z.object({
-  channel: z.enum(["team", "all"]),
-  text: z
-    .string()
-    .trim()
-    .min(1, "Pusta wiadomość? Nawet NPC ma więcej do powiedzenia.")
-    .max(200, "Najwyżej 200 znaków. To czat, nie wypracowanie."),
-});
+const chatInput = (lang: Lang) =>
+  z.object({
+    channel: z.enum(["team", "all"]),
+    text: z
+      .string()
+      .trim()
+      .min(1, tr(lang, "Pusta wiadomość? Nawet NPC ma więcej do powiedzenia."))
+      .max(200, tr(lang, "Najwyżej 200 znaków. To czat, nie wypracowanie.")),
+  });
 
 /** Wiadomość na czacie drużyny albo „Wszyscy”, po zabawnej cenzurze (lib/game/censor.ts). */
 export async function sendMessage(code: string, channel: string, text: string): Promise<Result<{ id: number; text: string; censored: boolean }>> {
   const ctx = await context(code);
-  if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
-  if (!ctx.session.chatEnabled) return fail("Prowadzący wyłączył czat. 🤐");
-  if (ctx.player.muted) return fail("Masz wyciszony czat. Porozmawiaj z prowadzącym. 🤐");
-  const parsed = chatInput.safeParse({ channel, text });
-  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Zła wiadomość.");
-  if (!takeAttempt(`gra-chat:${ctx.player.id}`, 5, 15_000)) return fail("Wolniej, bo klawiatura się przegrzeje. 🔥");
+  if (!ctx) return expired();
+  if (!ctx.session.chatEnabled) return fail(tr(ctx.lang, "Prowadzący wyłączył czat. 🤐"));
+  if (ctx.player.muted) return fail(tr(ctx.lang, "Masz wyciszony czat. Porozmawiaj z prowadzącym. 🤐"));
+  const parsed = chatInput(ctx.lang).safeParse({ channel, text });
+  if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? tr(ctx.lang, "Zła wiadomość."));
+  if (!takeAttempt(`gra-chat:${ctx.player.id}`, 5, 15_000)) return fail(tr(ctx.lang, "Wolniej, bo klawiatura się przegrzeje. 🔥"));
   const clean = censor(parsed.data.text.replace(/\s+/g, " "), ctx.pack.censorTheme);
   const [row] = await db
     .insert(gameMessages)

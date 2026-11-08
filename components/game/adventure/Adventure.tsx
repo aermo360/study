@@ -6,6 +6,7 @@ import { ACHIEVEMENTS, type AchievementKey } from "@/lib/game/adventure/achievem
 import { store } from "@/lib/game/storage";
 import { findPath, key, parseMap, reveal, revealedShare, step, walkable } from "@/lib/game/adventure/grid";
 import type { Region } from "@/lib/game/adventure/types";
+import { useT } from "../lang-context";
 import { usePack } from "../pack-context";
 import { monsterVisible, questProgress } from "@/lib/game/adventure/quests";
 import type { Dir, Entity, MonsterEntity, NpcEntity, Pos } from "@/lib/game/adventure/types";
@@ -38,12 +39,12 @@ type Saved = {
 const STEP_MS = 125;
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 const KEY_DIR: Record<string, Dir> = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" };
-const REMATCH_FOE = {
-  name: "Zemsta Buga",
+const rematchFoe = (t: (pl: string) => string) => ({
+  name: t("Zemsta Buga"),
   emoji: "😈",
-  taunt: "Pamiętasz mnie? Wróciłem z kuzynem z tego samego tematu. Rewanż, bambiku!",
-  defeat: "Zemsta odparta. Ten temat masz już w małym palcu. Aura +100.",
-};
+  taunt: t("Pamiętasz mnie? Wróciłem z kuzynem z tego samego tematu. Rewanż, bambiku!"),
+  defeat: t("Zemsta odparta. Ten temat masz już w małym palcu. Aura +100."),
+});
 
 function load(storeKey: string): Saved | null {
   try {
@@ -84,11 +85,12 @@ export function Adventure({
   reversed: boolean;
   /** Pauza prowadzącego: mapa stoi (bez ruchu i rozmów). */
   paused: boolean;
-  onToast: (t: string) => void;
+  onToast: (text: string) => void;
   onListMode: (world: WorldId) => void;
   /** Region, w którym jest gracz (np. w zamku bossa karty chaosu nie działają). */
   onRegion?: (world: WorldId) => void;
 }) {
+  const t = useT();
   const storeKey = `gra-adv-${code}-${me.id}`;
   // Mapy regionów z paczki gry tej sesji (HTML albo SEO).
   const REGIONS = usePack().regions;
@@ -109,8 +111,8 @@ export function Adventure({
   const lastSent = useRef(0);
 
   useEffect(() => {
-    const t = setTimeout(() => onRegion?.(region.id), 0);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => onRegion?.(region.id), 0);
+    return () => clearTimeout(timer);
   }, [region.id, onRegion]);
 
   // Zapis stanu (pozycja, mgła, questy) w przeglądarce gracza.
@@ -129,12 +131,12 @@ export function Adventure({
   }, [code]);
   useEffect(() => {
     const first = setTimeout(refresh, 0);
-    const t = setInterval(() => {
+    const timer = setInterval(() => {
       if (!document.hidden) void refresh();
     }, 15_000);
     return () => {
       clearTimeout(first);
-      clearInterval(t);
+      clearInterval(timer);
     };
   }, [refresh]);
 
@@ -146,11 +148,11 @@ export function Adventure({
     (k: AchievementKey) => {
       if (achievements.has(k)) return;
       const a = ACHIEVEMENTS[k];
-      onToast(`🏆 Osiągnięcie: ${a.emoji} ${a.title}`);
+      onToast(t("🏆 Osiągnięcie: {emoji} {title}", { emoji: a.emoji, title: t(a.title) }));
       setAdv((x) => (x ? { ...x, achievements: [...x.achievements, k] } : x));
       void reportAchievement(code, k);
     },
-    [achievements, code, onToast],
+    [achievements, code, onToast, t],
   );
 
   // Encje widoczne teraz: potwory dopiero po przyjęciu questa, rewanże po odrodzeniu.
@@ -162,10 +164,10 @@ export function Adventure({
       .filter((r) => r.world === region.id && r.due)
       .forEach((r, i) => {
         const p = saved.rematchAt?.[r.taskId] ?? region.rematchSpawns[i % region.rematchSpawns.length];
-        list.push({ kind: "monster", id: `rematch-${r.taskId}`, x: p.x, y: p.y, taskId: r.taskId, ...REMATCH_FOE, rematch: true });
+        list.push({ kind: "monster", id: `rematch-${r.taskId}`, x: p.x, y: p.y, taskId: r.taskId, ...rematchFoe(t), rematch: true });
       });
     return list;
-  }, [region, adv, statuses, accepted, saved.rematchAt]);
+  }, [region, adv, statuses, accepted, saved.rematchAt, t]);
   const at = useMemo(() => new Map(entities.map((e) => [key(e), e])), [entities]);
   const blockers = useMemo(() => new Set(at.keys()), [at]);
   const quests = useMemo(() => region.quests.map((q) => questProgress(q, statuses, accepted)), [region, statuses, accepted]);
@@ -192,10 +194,10 @@ export function Adventure({
       }).catch(() => undefined);
     };
     const first = setTimeout(tick, 0);
-    const t = setInterval(tick, 1000);
+    const timer = setInterval(tick, 1000);
     return () => {
       clearTimeout(first);
-      clearInterval(t);
+      clearInterval(timer);
     };
   }, [code]);
 
@@ -203,7 +205,7 @@ export function Adventure({
   useEffect(() => {
     const fresh = (adv?.rematches ?? []).filter((r) => r.world === region.id && r.due && !saved.rematchAt?.[r.taskId]);
     if (!fresh.length) return;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       const taken = new Set(Object.values(saved.rematchAt ?? {}).map(key));
       const spots = [...region.rematchSpawns, ...region.entities.filter((e) => e.kind === "monster").map((e) => ({ x: e.x, y: e.y }))]
         .filter((p) => !region.entities.some((e) => e.kind !== "monster" && e.x === p.x && e.y === p.y))
@@ -216,10 +218,10 @@ export function Adventure({
         assigned[r.taskId] = spot;
       }
       setSaved((x) => ({ ...x, rematchAt: assigned }));
-      onToast("😈 Zemsta Buga się odrodziła! Jest gdzieś blisko (czerwona kropka na minimapie).");
+      onToast(t("😈 Zemsta Buga się odrodziła! Jest gdzieś blisko (czerwona kropka na minimapie)."));
     }, 0);
-    return () => clearTimeout(t);
-  }, [adv, region, saved.rematchAt, saved.pos, blockers, onToast]);
+    return () => clearTimeout(timer);
+  }, [adv, region, saved.rematchAt, saved.pos, blockers, onToast, t]);
 
   /** Przejście do innego regionu: zapamiętuje mgłę i pozycję w obecnym, wczytuje zapamiętane w docelowym. */
   const travel = useCallback((to: WorldId) => {
@@ -261,8 +263,8 @@ export function Adventure({
         setDialog({
           ...base,
           lines: next?.unlocked
-            ? ["Sześć… siedem. 🤷", `Masz ${pct}% regionu. Przechodzisz, brama stoi otworem.`]
-            : [...npc.lines, `Na razie masz ${pct}%. Wróć z 67%, bambiku.`],
+            ? [t("Sześć… siedem. 🤷"), t("Masz {pct}% regionu. Przechodzisz, brama stoi otworem.", { pct })]
+            : [...npc.lines, t("Na razie masz {pct}%. Wróć z 67%, bambiku.", { pct })],
         });
         return;
       }
@@ -275,27 +277,27 @@ export function Adventure({
           lines: q.intro,
           choices: [
             {
-              label: "Przyjmuję questa ⚔️",
+              label: t("Przyjmuję questa ⚔️"),
               primary: true,
               onPick: () => {
                 setSaved((s) => ({ ...s, accepted: [...new Set([...s.accepted, q.id])], acceptedAt: { ...s.acceptedAt, [q.id]: Date.now() } }));
                 setDialog(null);
-                onToast(`📜 Nowy quest: ${q.title}. Bugi wyszły z krzaków!`);
+                onToast(t("📜 Nowy quest: {title}. Bugi wyszły z krzaków!", { title: q.title }));
               },
             },
-            { label: "Może później", onPick: () => setDialog(null) },
+            { label: t("Może później"), onPick: () => setDialog(null) },
           ],
         });
         return;
       }
       if (!qp.complete) {
         const left = region.entities.filter((e): e is MonsterEntity => e.kind === "monster" && q.taskIds.includes(e.taskId) && !["solved", "failed"].includes(statuses[e.taskId] ?? ""));
-        setDialog({ ...base, lines: [`Zostało ${qp.total - qp.done}: ${left.map((m) => `${m.emoji} ${m.name}`).join(", ")}.`, "Dasz radę. Fr."] });
+        setDialog({ ...base, lines: [t("Zostało {n}: {list}.", { n: qp.total - qp.done, list: left.map((m) => `${m.emoji} ${m.name}`).join(", ") }), t("Dasz radę. Fr.")] });
         return;
       }
       if (!saved.rewarded.includes(q.id)) {
         setSaved((s) => ({ ...s, rewarded: [...s.rewarded, q.id], hats: [...s.hats, q.reward.hat], hat: q.reward.hat }));
-        setDialog({ ...base, lines: [...q.outro, `🎁 Nagroda: ${q.reward.hat} „${q.reward.title}” (czapka nad Twoim ludzikiem).`] });
+        setDialog({ ...base, lines: [...q.outro, t("🎁 Nagroda: {hat} „{title}” (czapka nad Twoim ludzikiem).", { hat: q.reward.hat, title: q.reward.title })] });
         achieve("quest-done");
         const t0 = saved.acceptedAt[q.id];
         if (t0 && Date.now() - t0 < 4 * 60_000) achieve("speedrun");
@@ -303,7 +305,7 @@ export function Adventure({
       }
       setDialog({ ...base, lines: npc.lines });
     },
-    [saved, region, quests, adv, statuses, achieve, onToast],
+    [saved, region, quests, adv, statuses, achieve, onToast, t],
   );
 
   const interact = useCallback(
@@ -319,11 +321,11 @@ export function Adventure({
             setSaved((s) => ({ ...s, hats: [...s.hats, e.hat], hat: e.hat }));
             achieve(e.achievement as AchievementKey);
           }
-          return setDialog({ speaker: "Skrzynia", emoji: opened ? "📭" : "🎁", lines: [opened ? "Pusta. Ktoś tu był. Ty." : e.text] });
+          return setDialog({ speaker: t("Skrzynia"), emoji: opened ? "📭" : "🎁", lines: [opened ? t("Pusta. Ktoś tu był. Ty.") : e.text] });
         }
         case "gate": {
           const next = adv?.worlds.find((w) => w.world === e.to);
-          if (!next?.unlocked) return setDialog({ speaker: e.name, emoji: "🚪", lines: ["Zamknięte na cztery spusty. Strażnik obok mówi coś o 67%."] });
+          if (!next?.unlocked) return setDialog({ speaker: e.name, emoji: "🚪", lines: [t("Zamknięte na cztery spusty. Strażnik obok mówi coś o 67%.")] });
           if (REGIONS[e.to]) {
             travel(e.to);
             onToast(`🌀 ${REGIONS[e.to]!.name}`);
@@ -332,10 +334,10 @@ export function Adventure({
           return setDialog({
             speaker: e.name,
             emoji: "🚧",
-            lines: ["Brama otwarta, ale za nią… plac budowy. Ten region jeszcze się renderuje.", "Ten świat zagrasz w trybie listy. Punkty liczą się tak samo."],
+            lines: [t("Brama otwarta, ale za nią… plac budowy. Ten region jeszcze się renderuje."), t("Ten świat zagrasz w trybie listy. Punkty liczą się tak samo.")],
             choices: [
-              { label: "📋 Graj ten świat w trybie listy", primary: true, onPick: () => onListMode(e.to) },
-              { label: "Zostaję tutaj", onPick: () => setDialog(null) },
+              { label: t("📋 Graj ten świat w trybie listy"), primary: true, onPick: () => onListMode(e.to) },
+              { label: t("Zostaję tutaj"), onPick: () => setDialog(null) },
             ],
           });
         }
@@ -343,7 +345,7 @@ export function Adventure({
           return setFoe({ taskId: e.taskId, name: e.name, emoji: e.emoji, taunt: e.taunt, defeat: e.defeat });
       }
     },
-    [talk, saved.hats, achieve, adv, onListMode, travel, onToast, REGIONS],
+    [talk, saved.hats, achieve, adv, onListMode, travel, onToast, REGIONS, t],
   );
 
   const busy = paused || !!dialog || !!foe || log || worldMap;
@@ -398,13 +400,13 @@ export function Adventure({
   const clickTile = (p: Pos) => {
     if (busy) return;
     const path = findPath(grid, saved.pos, p, blockers);
-    if (!path) return onToast("Tam się nie dojdzie. Nawet Flexata by nie dała rady.");
+    if (!path) return onToast(t("Tam się nie dojdzie. Nawet Flexata by nie dała rady."));
     walking.current = path;
     const target = at.get(key(p));
     if (!path.length && target) interact(target);
   };
   useEffect(() => {
-    const t = setInterval(() => {
+    const timer = setInterval(() => {
       if (busy || !walking.current.length) return;
       const nextPos = walking.current.shift()!;
       const d: Dir = nextPos.x > saved.pos.x ? "right" : nextPos.x < saved.pos.x ? "left" : nextPos.y > saved.pos.y ? "down" : "up";
@@ -414,28 +416,28 @@ export function Adventure({
         if (ahead) interact(ahead);
       }
     }, STEP_MS + 15);
-    return () => clearInterval(t);
+    return () => clearInterval(timer);
   }, [busy, saved.pos, at, interact, goTo]);
 
   // Osiągnięcia odkrywcy i regionu.
   // (setTimeout: osiągnięcie zmienia stan, a nie wolno tego robić synchronicznie w efekcie)
   useEffect(() => {
     if (revealedShare(grid, fog) < 0.98) return;
-    const t = setTimeout(() => achieve("touch-grass"), 0);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => achieve("touch-grass"), 0);
+    return () => clearTimeout(timer);
   }, [fog, grid, achieve]);
   useEffect(() => {
     if (!adv?.worlds.find((x) => x.world === region.id)?.complete) return;
-    const t = setTimeout(() => achieve("region-done"), 0);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => achieve("region-done"), 0);
+    return () => clearTimeout(timer);
   }, [adv, region.id, achieve]);
 
   const closeEncounter = (result: Feedback | null) => {
     if (result) {
       if (result.correct) {
         achieve("first-kill");
-        onToast(`⚔️ ${foe?.defeat ?? "GG"} +${result.points} pkt`);
-      } else onToast(`💨 ${foe?.name} uciekł… ${result.rematchScheduled ? "Wróci jako Zemsta Buga." : "Press F."}`);
+        onToast(`⚔️ ${foe?.defeat ?? "GG"} ${t("{points} pkt", { points: `+${result.points}` })}`);
+      } else onToast(`💨 ${t("{foe} uciekł…", { foe: foe?.name ?? "" })} ${result.rematchScheduled ? t("Wróci jako Zemsta Buga.") : "Press F."}`);
     }
     setFoe(null);
     void refresh();
@@ -470,14 +472,14 @@ export function Adventure({
     <div className="adv">
       <div className="adv-top">
         <span className="adv-region">
-          📍 {region.name} · {done ? `${done.done}/${done.total} bugów` : "…"}
+          📍 {region.name} · {done ? t("{done}/{total} bugów", { done: done.done, total: done.total }) : "…"}
         </span>
         <span className="gra-push" />
         <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm" onClick={() => setLog(true)}>
-          📜 Questy (Q)
+          {t("📜 Questy (Q)")}
         </button>
         <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm" onClick={() => setWorldMap(true)}>
-          🗺️ Świat (M)
+          {t("🗺️ Świat (M)")}
         </button>
       </div>
       <div className="adv-stage">
@@ -528,6 +530,7 @@ export function Adventure({
 
 /** Krzyżyk i przyciski na telefonie. Przytrzymanie strzałki = bieg. */
 function DPad({ onMove, onAction, onLog, disabled }: { onMove: (d: Dir) => void; onAction: () => void; onLog: () => void; disabled: boolean }) {
+  const t = useT();
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const stop = () => {
     if (timer.current) clearInterval(timer.current);
@@ -546,18 +549,18 @@ function DPad({ onMove, onAction, onLog, disabled }: { onMove: (d: Dir) => void;
     </button>
   );
   return (
-    <div className="adv-pad" aria-label="Sterowanie">
+    <div className="adv-pad" aria-label={t("Sterowanie")}>
       <div className="adv-pad__cross">
-        {btn("up", "Do góry")}
-        {btn("left", "W lewo")}
-        {btn("right", "W prawo")}
-        {btn("down", "W dół")}
+        {btn("up", t("Do góry"))}
+        {btn("left", t("W lewo"))}
+        {btn("right", t("W prawo"))}
+        {btn("down", t("W dół"))}
       </div>
       <div className="adv-pad__actions">
-        <button type="button" className="adv-pad__a" onClick={onAction} disabled={disabled} aria-label="Akcja: rozmowa albo walka">
+        <button type="button" className="adv-pad__a" onClick={onAction} disabled={disabled} aria-label={t("Akcja: rozmowa albo walka")}>
           A
         </button>
-        <button type="button" className="adv-pad__b" onClick={onLog} disabled={disabled} aria-label="Dziennik questów">
+        <button type="button" className="adv-pad__b" onClick={onLog} disabled={disabled} aria-label={t("Dziennik questów")}>
           📜
         </button>
       </div>

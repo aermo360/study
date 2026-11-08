@@ -6,7 +6,9 @@ import type { CardInfo } from "@/lib/game/cards";
 import { formatClock } from "@/lib/game/clock";
 import { worldOf } from "@/lib/game/packs/types";
 import type { WorldId } from "@/lib/game/types";
-import { LangSwitch } from "./lang-context";
+import { packMeta } from "@/lib/game/packs";
+import { translateFeed } from "@/lib/game/i18n/feed";
+import { LangSwitch, useLang, useT } from "./lang-context";
 import { PackLogo, PackProvider, usePack } from "./pack-context";
 import { secondsLeft, useNow } from "./hooks";
 import { CodeBlock, Rich } from "./Rich";
@@ -101,14 +103,15 @@ function Hud({
   mode?: "adventure" | "list";
   onMode: (m: "adventure" | "list") => void;
 }) {
-  const myTeam = state.teams.find((t) => t.id === state.me.teamId);
+  const t = useT();
+  const myTeam = state.teams.find((x) => x.id === state.me.teamId);
   return (
     <header className="gra-hud">
       <PackLogo />
       <span className="gra-hud__me">
         {state.me.emoji} {state.me.nickname}
       </span>
-      <span className="gra-hud__pts">{state.me.points} pkt</span>
+      <span className="gra-hud__pts">{t("{points} pkt", { points: state.me.points })}</span>
       {state.me.streak >= 2 && <span className="gra-hud__streak">🔥 {state.me.streak}</span>}
       {state.me.boost && <span className="gra-badge gra-badge--boost">❗ ×2</span>}
       {myTeam && (
@@ -116,17 +119,17 @@ function Hud({
           {myTeam.emoji} {myTeam.name} · #{myTeam.rank}
         </span>
       )}
-      {state.shielded && <span title="Tarcza drużyny">🛡️</span>}
+      {state.shielded && <span title={t("Tarcza drużyny")}>🛡️</span>}
       <span className="gra-push" />
       <LangSwitch />
       {mode && (
         <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm" onClick={() => onMode(mode === "adventure" ? "list" : "adventure")}>
-          {mode === "adventure" ? "📋 Tryb listy" : "🗺️ Tryb przygody"}
+          {mode === "adventure" ? t("📋 Tryb listy") : t("🗺️ Tryb przygody")}
         </button>
       )}
       {onCheat && (
         <button type="button" className="gra-btn gra-btn--ghost gra-btn--sm" onClick={onCheat}>
-          📜 Ściąga
+          {t("📜 Ściąga")}
         </button>
       )}
       <Clock state={state} base={base} />
@@ -136,11 +139,12 @@ function Hud({
 
 function PrimerCard({ world, onStart, onClose, cta }: { world: WorldId; onStart?: () => void; onClose?: () => void; cta: string }) {
   const pack = usePack();
+  const t = useT();
   const w = worldOf(pack, world)!;
   const p = pack.primers[world];
   return (
     <div className="gra-card gra-primer">
-      <p className="gra-eyebrow">Przypominajka · 30 sekund</p>
+      <p className="gra-eyebrow">{t("Przypominajka · 30 sekund")}</p>
       <h2 className="gra-h2">
         {w.emoji} {w.name}
       </h2>
@@ -155,7 +159,7 @@ function PrimerCard({ world, onStart, onClose, cta }: { world: WorldId; onStart?
       <div className="gra-row">
         {onClose && (
           <button type="button" className="gra-btn gra-btn--ghost" onClick={onClose}>
-            Zamknij
+            {t("Zamknij")}
           </button>
         )}
         {onStart && (
@@ -168,10 +172,10 @@ function PrimerCard({ world, onStart, onClose, cta }: { world: WorldId; onStart?
   );
 }
 
-const MASTERY_LABEL = { green: "opanowane", yellow: "po rewanżu", red: "do powtórki" } as const;
-
 function MapView({ worlds, onPick }: { worlds: MapWorld[]; onPick: (w: WorldId) => void }) {
   const pack = usePack();
+  const t = useT();
+  const masteryLabel = { green: t("opanowane"), yellow: t("po rewanżu"), red: t("do powtórki") } as const;
   return (
     <div className="gra-map">
       {worlds.map((p) => {
@@ -184,7 +188,7 @@ function MapView({ worlds, onPick }: { worlds: MapWorld[]; onPick: (w: WorldId) 
               {p.world === pack.bossWorld ? "" : `${p.world}. `}
               {w.name}
             </span>
-            <span className="gra-world__tag">{p.total === 0 ? "Wkrótce" : p.unlocked ? w.tagline : "Zalicz 67% poprzedniego świata (six seven 🤷)"}</span>
+            <span className="gra-world__tag">{p.total === 0 ? t("Wkrótce") : p.unlocked ? w.tagline : t("Zalicz 67% poprzedniego świata (six seven 🤷)")}</span>
             <span className="gra-bar">
               <span style={{ width: `${pct}%` }} />
             </span>
@@ -194,7 +198,7 @@ function MapView({ worlds, onPick }: { worlds: MapWorld[]; onPick: (w: WorldId) 
             {p.concepts.some((c) => c.mastery) && (
               <span className="gra-world__concepts">
                 {p.concepts.map((c) => (
-                  <span key={c.concept} className={`gra-concept gra-concept--${c.mastery ?? "none"}`} title={c.mastery ? MASTERY_LABEL[c.mastery] : "jeszcze nie było"}>
+                  <span key={c.concept} className={`gra-concept gra-concept--${c.mastery ?? "none"}`} title={c.mastery ? masteryLabel[c.mastery] : t("jeszcze nie było")}>
                     {c.concept}
                   </span>
                 ))}
@@ -208,6 +212,7 @@ function MapView({ worlds, onPick }: { worlds: MapWorld[]; onPick: (w: WorldId) 
 }
 
 function CardTray({ code, state, onToast, onPlayed }: { code: string; state: GameState; onToast: (t: string) => void; onPlayed: () => void }) {
+  const t = useT();
   const [choosing, setChoosing] = useState<number | null>(null);
   const [busy, start] = useTransition();
   if (!state.cardsEnabled || !state.cards.length) return null;
@@ -220,24 +225,24 @@ function CardTray({ code, state, onToast, onPlayed }: { code: string; state: Gam
     });
   return (
     <div className="gra-tray">
-      <span className="gra-eyebrow">Karty drużyny</span>
+      <span className="gra-eyebrow">{t("Karty drużyny")}</span>
       {state.cards.map((c) => (
         <div key={c.id} className="gra-cardchip">
-          <button type="button" className="gra-cardchip__main" disabled={busy} onClick={() => (c.target === "enemy" ? setChoosing(choosing === c.id ? null : c.id) : play(c.id))} title={c.description}>
+          <button type="button" className="gra-cardchip__main" disabled={busy} onClick={() => (c.target === "enemy" ? setChoosing(choosing === c.id ? null : c.id) : play(c.id))} title={t(c.description)}>
             <span className="gra-cardchip__emoji">{c.emoji}</span>
             <span>
-              <strong>{c.name}</strong>
+              <strong>{t(c.name)}</strong>
               <span className="gra-small gra-muted gra-block">
-                <Rich text={c.description} />
+                <Rich text={t(c.description)} />
               </span>
             </span>
           </button>
           {choosing === c.id && (
             <div className="gra-targets">
-              {state.targets.map((t) => (
-                <button key={t.id} type="button" className="gra-btn gra-btn--sm" disabled={busy || t.cooldown > 0} onClick={() => play(c.id, t.id)}>
-                  {t.emoji} {t.name}
-                  {t.cooldown > 0 ? ` (${t.cooldown} s)` : ""}
+              {state.targets.map((x) => (
+                <button key={x.id} type="button" className="gra-btn gra-btn--sm" disabled={busy || x.cooldown > 0} onClick={() => play(c.id, x.id)}>
+                  {x.emoji} {x.name}
+                  {x.cooldown > 0 ? ` (${x.cooldown} s)` : ""}
                 </button>
               ))}
             </div>
@@ -249,14 +254,19 @@ function CardTray({ code, state, onToast, onPlayed }: { code: string; state: Gam
 }
 
 function Feed({ state }: { state: GameState }) {
+  const t = useT();
+  const { lang } = useLang();
+  const pack = usePack();
   if (!state.feed.length) return null;
+  // Wpisy są zapisane po polsku: szablony z polskiej paczki, nazwy z paczki w języku gracza.
+  const pl = packMeta(pack.id);
   return (
-    <aside className="gra-feed" aria-label="Co się dzieje">
-      <p className="gra-eyebrow">Na żywo</p>
+    <aside className="gra-feed" aria-label={t("Co się dzieje")}>
+      <p className="gra-eyebrow">{t("Na żywo")}</p>
       <ul>
         {state.feed.map((f) => (
           <li key={f.id} className={f.kind === "help" ? "is-help" : f.teamOnly ? "is-team" : ""}>
-            <Rich text={f.message} />
+            <Rich text={translateFeed(f.message, lang, pl, pack)} />
           </li>
         ))}
       </ul>
@@ -279,20 +289,21 @@ function useEffectsClass(state: GameState | null, inBoss: boolean, skew: number)
 }
 
 function CookieBanner({ onClose }: { onClose: () => void }) {
+  const t = useT();
   const [dodged, setDodged] = useState(false);
   return (
-    <div className="gra-cookies" role="dialog" aria-label="Baner cookies">
+    <div className="gra-cookies" role="dialog" aria-label={t("Baner cookies")}>
       <div className="gra-cookies__box">
-        <p className="gra-h2">🍪 Ta strona używa ciasteczek</p>
+        <p className="gra-h2">{t("🍪 Ta strona używa ciasteczek")}</p>
         <p>
-          Oraz <code className="gra-inline">z-index: 9999</code>, czego właśnie doświadczasz. Pozdrowienia od rywali. 😈
+          {t("Oraz")} <code className="gra-inline">z-index: 9999</code>{t(", czego właśnie doświadczasz. Pozdrowienia od rywali. 😈")}
         </p>
         <div className="gra-row">
           <button type="button" className="gra-btn gra-btn--primary" onClick={onClose}>
-            Akceptuję wszystko
+            {t("Akceptuję wszystko")}
           </button>
           <button type="button" className={`gra-btn ${dodged ? "" : "gra-cookies__dodge"}`} onMouseEnter={() => setDodged(true)} onClick={() => (dodged ? onClose() : setDodged(true))}>
-            Odrzuć
+            {t("Odrzuć")}
           </button>
         </div>
       </div>
@@ -302,52 +313,53 @@ function CookieBanner({ onClose }: { onClose: () => void }) {
 
 function Summary({ code, state }: { code: string; state: GameState }) {
   const pack = usePack();
+  const t = useT();
   const [map, setMap] = useState<Awaited<ReturnType<typeof getMap>> | null>(null);
   useEffect(() => {
     void getMap(code).then(setMap);
   }, [code]);
-  const myTeam = state.teams.find((t) => t.id === state.me.teamId);
+  const myTeam = state.teams.find((x) => x.id === state.me.teamId);
   return (
     <div className="gra-stack">
       <div className="gra-card gra-center">
-        <p className="gra-eyebrow">Koniec gry</p>
-        <h2 className="gra-h1">{myTeam?.rank === 1 ? "🏆 Wasza drużyna wygrywa!" : `Drużyna na miejscu #${myTeam?.rank ?? "?"}`}</h2>
+        <p className="gra-eyebrow">{t("Koniec gry")}</p>
+        <h2 className="gra-h1">{myTeam?.rank === 1 ? t("🏆 Wasza drużyna wygrywa!") : t("Drużyna na miejscu #{rank}", { rank: myTeam?.rank ?? "?" })}</h2>
         <p className="gra-muted">
-          Twoje punkty: <strong>{state.me.points}</strong>. Wyniki i nagrody są na rzutniku.
+          {t("Twoje punkty:")} <strong>{state.me.points}</strong>. {t("Wyniki i nagrody są na rzutniku.")}
         </p>
       </div>
       <div className="gra-card">
-        <h3 className="gra-h3">Ranking drużyn</h3>
+        <h3 className="gra-h3">{t("Ranking drużyn")}</h3>
         <ol className="gra-ranking">
-          {state.teams.map((t) => (
-            <li key={t.id} className={t.id === state.me.teamId ? "is-me" : ""}>
+          {state.teams.map((x) => (
+            <li key={x.id} className={x.id === state.me.teamId ? "is-me" : ""}>
               <span>
-                {t.emoji} {t.name}
+                {x.emoji} {x.name}
               </span>
-              <strong>{t.score}</strong>
+              <strong>{x.score}</strong>
             </li>
           ))}
         </ol>
       </div>
       {map?.ok && (
         <div className="gra-card">
-          <h3 className="gra-h3">Twoja lista do powtórki</h3>
+          <h3 className="gra-h3">{t("Twoja lista do powtórki")}</h3>
           {map.review.length === 0 ? (
-            <p>Nic na czerwono. Szacun. 🫡</p>
+            <p>{t("Nic na czerwono. Szacun. 🫡")}</p>
           ) : (
             <ul className="gra-why">
               {map.review.map((r) => (
                 <li key={r.concept}>
                   <span className="gra-concept gra-concept--red">{r.concept}</span> ·{" "}
                   <a className="gra-link" href={`/s/${r.deck}#${r.index}`} target="_blank" rel="noreferrer">
-                    slajd
+                    {t("slajd")}
                   </a>{" "}
                   {pack.sandbox && (
                     <>
                       {" "}
                       ·{" "}
                       <a className="gra-link" href="/piaskownica" target="_blank" rel="noreferrer">
-                        piaskownica
+                        {t("piaskownica")}
                       </a>
                     </>
                   )}
@@ -372,14 +384,15 @@ export function GameClient({ code, packId, lang }: { code: string; packId: strin
 
 function GameInner({ code }: { code: string }) {
   const pack = usePack();
+  const t = useT();
   const { state, lost, skew, base, refresh, chat } = usePolledState(code);
   const [view, setView] = useState<{ kind: "map" } | { kind: "primer"; world: WorldId } | { kind: "play"; world: WorldId }>({ kind: "map" });
   // Tryb przygodowy (mapa, questy) albo tryb listy (dotychczasowe światy z kolejką zadań).
   const [mode, setMode] = useState<"adventure" | "list">("adventure");
   useEffect(() => {
     // Klucz per gra: na komputerach w pracowni tryb listy z wcześniejszej gry nie może chować mapy w nowej.
-    const t = setTimeout(() => setMode(store.get(`gra-mode-${code}`) === "list" ? "list" : "adventure"), 0);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setMode(store.get(`gra-mode-${code}`) === "list" ? "list" : "adventure"), 0);
+    return () => clearTimeout(timer);
   }, [code]);
   const switchMode = (m: "adventure" | "list") => {
     store.set(`gra-mode-${code}`, m);
@@ -391,8 +404,8 @@ function GameInner({ code }: { code: string }) {
   const [cookiesClosedAt, setCookiesClosedAt] = useState(0);
   const [pin, setPin] = useState("");
   useEffect(() => {
-    const t = setTimeout(() => setPin(sessionStorage.getItem(`gra-pin-${code}`) ?? ""), 0);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setPin(sessionStorage.getItem(`gra-pin-${code}`) ?? ""), 0);
+    return () => clearTimeout(timer);
   }, [code]);
 
   const loadMap = useCallback(async () => {
@@ -401,13 +414,13 @@ function GameInner({ code }: { code: string }) {
   }, [code]);
   useEffect(() => {
     if (view.kind !== "map") return;
-    const t = setTimeout(loadMap, 0);
-    return () => clearTimeout(t);
+    const timer = setTimeout(loadMap, 0);
+    return () => clearTimeout(timer);
   }, [view, loadMap]);
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(""), 3500);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setToast(""), 3500);
+    return () => clearTimeout(timer);
   }, [toast]);
 
   const [advRegion, setAdvRegion] = useState<WorldId>(1);
@@ -420,14 +433,14 @@ function GameInner({ code }: { code: string }) {
     return (
       <div className="gra-shell">
         <div className="gra-card gra-center">
-          <p>Twoja sesja gracza wygasła albo prowadzący usunął Cię z gry.</p>
+          <p>{t("Twoja sesja gracza wygasła albo prowadzący usunął Cię z gry.")}</p>
           <a className="gra-btn gra-btn--primary" href={`/gra/${code}`}>
-            Dołącz ponownie
+            {t("Dołącz ponownie")}
           </a>
         </div>
       </div>
     );
-  if (!state) return <div className="gra-shell gra-center gra-muted">Łączę z grą…</div>;
+  if (!state) return <div className="gra-shell gra-center gra-muted">{t("Łączę z grą…")}</div>;
 
   const world = mode === "list" && view.kind !== "map" ? view.world : null;
   return (
@@ -444,8 +457,8 @@ function GameInner({ code }: { code: string }) {
           {state.status === "lobby" && (
             <div className="gra-card gra-center gra-stack">
               <div className="gra-rebus">⏳</div>
-              <h2 className="gra-h2">Czekamy na start</h2>
-              <p className="gra-muted">Prowadzący zaraz odpali grę. Twoja drużyna:</p>
+              <h2 className="gra-h2">{t("Czekamy na start")}</h2>
+              <p className="gra-muted">{t("Prowadzący zaraz odpali grę. Twoja drużyna:")}</p>
               <ul className="gra-team-list">
                 {state.teammates.map((p) => (
                   <li key={p.nickname}>
@@ -453,7 +466,7 @@ function GameInner({ code }: { code: string }) {
                   </li>
                 ))}
               </ul>
-              <p className="gra-small gra-muted">Zasada: każdy gra na swoim komputerze, a wynik drużyny to średnia punktów. Pomagajcie sobie na głos.</p>
+              <p className="gra-small gra-muted">{t("Zasada: każdy gra na swoim komputerze, a wynik drużyny to średnia punktów. Pomagajcie sobie na głos.")}</p>
             </div>
           )}
           {state.status === "finished" && <Summary code={code} state={state} />}
@@ -476,11 +489,11 @@ function GameInner({ code }: { code: string }) {
             <>
               {view.kind === "map" && (
                 <>
-                  <h1 className="gra-h1">Wybierz świat</h1>
-                  {worlds ? <MapView worlds={worlds} onPick={(w) => setView({ kind: "primer", world: w })} /> : <p className="gra-muted">Ładuję mapę…</p>}
+                  <h1 className="gra-h1">{t("Wybierz świat")}</h1>
+                  {worlds ? <MapView worlds={worlds} onPick={(w) => setView({ kind: "primer", world: w })} /> : <p className="gra-muted">{t("Ładuję mapę…")}</p>}
                 </>
               )}
-              {view.kind === "primer" && <PrimerCard world={view.world} cta="Jedziemy! →" onStart={() => setView({ kind: "play", world: view.world })} onClose={() => setView({ kind: "map" })} />}
+              {view.kind === "primer" && <PrimerCard world={view.world} cta={t("Jedziemy! →")} onStart={() => setView({ kind: "play", world: view.world })} onClose={() => setView({ kind: "map" })} />}
               {view.kind === "play" && <TaskRunner key={view.world} code={code} world={view.world} onExit={() => setView({ kind: "map" })} onToast={setToast} />}
             </>
           )}
@@ -495,8 +508,8 @@ function GameInner({ code }: { code: string }) {
         <div className="gra-overlay">
           <div className="gra-card gra-center">
             <div className="gra-rebus">✋</div>
-            <h2 className="gra-h2">Pauza</h2>
-            <p>Ręce od klawiatury, słuchamy prowadzącego.</p>
+            <h2 className="gra-h2">{t("Pauza")}</h2>
+            <p>{t("Ręce od klawiatury, słuchamy prowadzącego.")}</p>
           </div>
         </div>
       )}
@@ -510,9 +523,9 @@ function GameInner({ code }: { code: string }) {
       {pin && (
         <div className="gra-overlay">
           <div className="gra-card gra-center gra-stack">
-            <p>Jesteś w grze! Twój PIN do powrotu, gdy zamkniesz przeglądarkę:</p>
+            <p>{t("Jesteś w grze! Twój PIN do powrotu, gdy zamkniesz przeglądarkę:")}</p>
             <p className="gra-pin">{pin}</p>
-            <p className="gra-small gra-muted">Zapisz go albo zrób zdjęcie. Nikomu nie podawaj, to Twój klucz do punktów.</p>
+            <p className="gra-small gra-muted">{t("Zapisz go albo zrób zdjęcie. Nikomu nie podawaj, to Twój klucz do punktów.")}</p>
             <button
               type="button"
               className="gra-btn gra-btn--primary"
@@ -522,7 +535,7 @@ function GameInner({ code }: { code: string }) {
                 setPin("");
               }}
             >
-              Zapisałem, gramy →
+              {t("Zapisałem, gramy →")}
             </button>
           </div>
         </div>
@@ -530,7 +543,7 @@ function GameInner({ code }: { code: string }) {
       {showCookies && <CookieBanner onClose={() => setCookiesClosedAt(cookieEffect!.untilMs + 1)} />}
       {toast && (
         <div className="gra-toast" role="status">
-          {toast}
+          {t(toast)}
         </div>
       )}
     </div>

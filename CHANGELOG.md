@@ -2,6 +2,28 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.35.0] - 2026-11-08
+
+### Added
+- Gra SEO po ukraińsku i rosyjsku: każdy gracz wybiera język (PL / UA / RU) przy dołączaniu i może go zmienić w trakcie. Przetłumaczone są interfejs, zadania z wyjaśnieniami i podpowiedziami, questy, dialogi NPC, potwory, przypominajki i feed. Kod stron i terminy SEO zostają w oryginale, rzutnik i panel prowadzącego są po polsku. Odpowiedzi są sprawdzane tak samo w każdym języku.
+- Gra SEO: 19 nowych zadań (razem 57 głównych, ok. 75 minut; domyślny czas gry 75 min), w tym 4 nowe zadania z kodem (linkowanie klastra, obrazy i lazy loading, hreflang) oraz nowe questy, NPC i potwory na mapach.
+- Nowa grafika mapy w obu grach: rysowane drzewa, kamienie, płoty i budynki (wyglądają tak samo na Windowsie i Macu), brzegi wody i ścieżek, motyw kolorystyczny dla każdego regionu (wioska, bagna, kuchnia, kopalnia, miasto, wieża i in.), minimapa w kolorach regionu. Mgła przyciemnia teren zamiast zakrywać go na czarno.
+- Cenzura czatu rozpoznaje też ukraiński i rosyjski mat.
+
+### Fixed
+- Mapa znikała części graczy: tryb listy zapamiętany z wcześniejszej gry na tym samym komputerze włączał się w nowej grze. Teraz wybór trybu jest zapamiętywany osobno dla każdej gry.
+- Po wdrożeniu nowej wersji otwarte karty przeładowują się same (identyfikator wdrożenia w buildzie), a błąd w grze pokazuje ekran z przyciskiem „Odśwież” zamiast pustej strony.
+- Rewanże („Zemsta Buga”) pojawiają się także wtedy, gdy w świecie skończyły się zadania główne (wcześniej w krótkim świecie bossa nie pojawiały się nigdy).
+- Komunikat o pokonaniu bossa pojawia się od razu, niezależnie od kolejności zadań w świecie bossa.
+- Odpytywanie stanu mapy nie blokuje już wysyłania odpowiedzi (osobna trasa GET, wstrzymane w ukrytej karcie).
+- Klik w link w podglądzie zadania z kodem nie psuje sprawdzania.
+- Wiadomość ukryta przez prowadzącego znika z czatu także u graczy, którzy już ją pobrali.
+- „Fakt czy fejk” nie zawiesza się po nieudanej wysyłce (np. w pauzie). Wynik liczbowy można wpisać z jednostką („15%”, „1 000”).
+- Gra SEO: poprawki merytoryczne z audytu (m.in. FAQ rich results wycofane dla wszystkich od maja 2026, niejednoznaczne opcje, nazwy mechanik bez odniesień do CSS, teksty neutralne płciowo).
+
+### Changed
+- Migracja `0008_game_player_lang`: kolumna `game_players.lang` (domyślnie `pl`). Tylko dodanie kolumny.
+
 ## [0.34.0] - 2026-11-08
 
 ### Added

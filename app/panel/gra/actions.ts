@@ -7,7 +7,7 @@ import { z } from "zod";
 import { gameMessages, gamePlayers, gameSessions, gameTeams } from "@/db/schema";
 import { requireAuth } from "@/lib/auth-guard";
 import { db } from "@/lib/db";
-import { applyClock, randomCode, type ClockAction } from "@/lib/game/clock";
+import { applyClock, randomCode } from "@/lib/game/clock";
 import { TEAM_EMOJIS } from "@/lib/game/copy";
 import { packMeta } from "@/lib/game/packs";
 import { PACK_IDS } from "@/lib/game/packs/types";

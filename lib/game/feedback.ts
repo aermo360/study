@@ -4,6 +4,8 @@
  */
 import type { CardKind } from "./cards";
 import { LOSE_LINES, RETRY_LINES, STREAK_LINES, WIN_LINES, pick } from "./copy";
+import type { Lang } from "./i18n";
+import { tr } from "./i18n/ui";
 import type { Verdict } from "./judge";
 import type { SlideRef, Snippet, Task } from "./types";
 
@@ -54,6 +56,8 @@ export type FeedbackContext = {
   chosen?: number | string;
   /** Odpowiedź gracza na luki (cloze), żeby pokazać, które były dobre. */
   values?: string[];
+  /** Język gracza (żarty, seria, komunikaty); zadanie przychodzi już przetłumaczone. Domyślnie polski. */
+  lang?: Lang;
 };
 
 export function reveal(task: Task, verdict: Verdict, ctx: Pick<FeedbackContext, "values">): Reveal | undefined {
@@ -94,7 +98,7 @@ export function reveal(task: Task, verdict: Verdict, ctx: Pick<FeedbackContext, 
 }
 
 /** Wyjaśnienia dopasowane do błędu gracza. */
-function whyFor(task: Task, verdict: Verdict, chosen: number | string | undefined): string[] {
+function whyFor(task: Task, verdict: Verdict, chosen: number | string | undefined, lang: Lang): string[] {
   switch (task.type) {
     case "quiz":
     case "color":
@@ -108,7 +112,7 @@ function whyFor(task: Task, verdict: Verdict, chosen: number | string | undefine
       return [task.whyWrong[n] ?? task.fallbackWhy];
     }
     case "spot":
-      return (verdict.wrong ?? []).map((l) => `Linia ${Number(l) + 1} jest w porządku: \`${task.lines[Number(l)]?.trim()}\`.`);
+      return (verdict.wrong ?? []).map((l) => tr(lang, "Linia {n} jest w porządku: `{code}`.", { n: Number(l) + 1, code: task.lines[Number(l)]?.trim() ?? "undefined" }));
     case "hotspot":
       return (verdict.wrong ?? []).map((id) => task.decoys[String(id)]).filter(Boolean);
     default:
@@ -118,14 +122,17 @@ function whyFor(task: Task, verdict: Verdict, chosen: number | string | undefine
 
 export function buildFeedback(task: Task, verdict: Verdict, ctx: FeedbackContext): Feedback {
   const seed = `${task.id}:${ctx.attempts}`;
+  const lang = ctx.lang ?? "pl";
   const ok = verdict.correct && !ctx.solutionShown;
+  // Własne docinki zadania są już w języku gracza; wspólne rymy (copy.ts) tłumaczy słownik.
+  const line = ok ? tr(lang, pick(WIN_LINES, seed)) : ctx.finished ? (task.roasts?.length ? pick(task.roasts, seed) : tr(lang, pick(LOSE_LINES, seed))) : tr(lang, pick(RETRY_LINES, seed));
   const base: Feedback = {
     finished: ctx.finished,
     correct: ok,
     points: ctx.points,
     attempts: ctx.attempts,
-    line: ok ? pick(WIN_LINES, seed) : ctx.finished ? pick(task.roasts?.length ? task.roasts : LOSE_LINES, seed) : pick(RETRY_LINES, seed),
-    why: whyFor(task, verdict, ctx.chosen),
+    line,
+    why: whyFor(task, verdict, ctx.chosen, lang),
   };
   if (!ctx.finished) {
     // Podpowiedź „co jest jeszcze źle” dopiero od 2. próby: pierwszy błąd to szansa, żeby pomyśleć samemu.
@@ -138,7 +145,7 @@ export function buildFeedback(task: Task, verdict: Verdict, ctx: FeedbackContext
     live: task.live,
     slide: task.slide,
     streak: ctx.streak,
-    streakLine: STREAK_LINES[ctx.streak],
+    streakLine: STREAK_LINES[ctx.streak] === undefined ? undefined : tr(lang, STREAK_LINES[ctx.streak]),
     card: ctx.card,
     rematchScheduled: ctx.rematchScheduled,
   };
