@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.34.0] - 2026-11-08
+
+### Added
+- Gra „Bitwa o TOP 1” (SEO) na podstawie wykładu `seo-wyklad`: tryb przygodowy z 5 regionami i bossem (Wioska Robotów, Bagna Intencji, Kuchnia On-page, Kopalnia Techniczna, Miasto Linków i Map, Wieża AI), 38 zadań głównych na ok. 45 minut, rewanże dla każdego pojęcia, 5 zadań z kodem w `head` i HTML.
+- Paczki gier: jeden silnik obsługuje kilka gier. W panelu „Nowa gra” wybierasz grę (HTML/CSS albo SEO), domyślny tytuł i czas zależą od gry. Rzutnik, CSV, mapa i „Sprawdź bank zadań” biorą paczkę sesji.
+- Czat w obu grach: zakładki „Drużyna” i „Wszyscy”, limit 200 znaków i 5 wiadomości na 15 s. Przekleństwa i wyzwiska zamieniają się (z odmianą i wielkością liter) na słowa z gry albo komplementy, np. „z tą kurwą” → „z tą kaskadą”, „debilu” → „geniuszu”. Prowadzący widzi oba kanały, ukrywa wiadomości, wycisza gracza i wyłącza czat. Rzutnik nie pokazuje czatu.
+- Zadania liczbowe mogą mieć własną tolerancję odpowiedzi.
+
+### Fixed
+- Zadania „Audyt” (klikanie elementów w makiecie) działają w Safari. Wcześniej ramka bez skryptów blokowała w WebKit wszystkie kliknięcia.
+
+### Changed
+- Migracja `0007_game_packs_chat`: `game_sessions.game` (domyślnie `html`), `game_sessions.chat_enabled`, `game_players.muted`, nowa tabela `game_messages` (kasowana razem z grą). Tylko dodawanie kolumn i tabel.
+
 ## [0.33.0] - 2026-11-08
 
 ### Added

@@ -80,12 +80,12 @@ h1 { color: tomato; }
 Materiały dla studentów leżą w `public/materialy/` (serwowane publicznie). Po zmianie plików źródłowych paczek: `npm run materials:pack`.
 Rozwiązania zadań: `rozwiazania/` (poza obrazem Dockera i serwerem). Ilustracje strony przykładowej: `python3 scripts/materials/make-demo-images.py` (macOS).
 
-## Gra „Bitwa o <body>” (Podstawy HTML i CSS)
+## Gry drużynowe: „Bitwa o <body>” (HTML i CSS) i „Bitwa o TOP 1” (SEO)
 
-Drużynowa gra na zajęcia: 6 światów (decki `html-cw-1`, `html-cw-2`, `html-w-1`, `html-cw-5`, `html-cw-6`, `html-w-3`) i boss, 16 mechanik zadań, ok. 100 minut dla przeciętnego studenta.
+Jeden silnik, dwie paczki gier (`lib/game/packs/`): `html` i `seo`. Gra HTML: 6 światów (decki `html-cw-1`, `html-cw-2`, `html-w-1`, `html-cw-5`, `html-cw-6`, `html-w-3`) i boss, 16 mechanik zadań, ok. 100 minut dla przeciętnego studenta.
 
 **Jak poprowadzić:**
-1. Panel → **Gra** → „Nowa gra”: czas (domyślnie 90 min), maks. osób w drużynie, nazwy drużyn, karty chaosu.
+1. Panel → **Gra** → „Nowa gra”: wybór gry (HTML/CSS albo SEO), czas (domyślnie 90 albo 45 min), czat włączony lub nie, maks. osób w drużynie, nazwy drużyn, karty chaosu.
 2. „Otwórz rzutnik ↗” na projektor: duży kod, potem wyścig drużyn, top 10 i feed, na koniec podium i nagrody.
 3. Studenci wchodzą na `/gra`, wpisują kod, nick, emoji i wybierają drużynę. Dostają 4-cyfrowy PIN do powrotu po zamknięciu przeglądarki (nick + PIN).
 4. „▶ Start”, w razie potrzeby „⏸ Pauza” (odpowiedzi są wtedy odrzucane), „+10 min”, „🏁 Koniec”.
@@ -97,7 +97,11 @@ Drużynowa gra na zajęcia: 6 światów (decki `html-cw-1`, `html-cw-2`, `html-w
 
 **Tryb przygodowy** (domyślny): ludzik chodzi po mapie regionu (strzałki/WASD, klik, krzyżyk na telefonie), NPC dają questy, zadania to potwory odsłaniane z mgły. Mapy i questy: `lib/game/adventure/regions/*.ts` (mapa ASCII, encje, questy), testy w `lib/game/adventure/adventure.test.ts` pilnują, żeby każde zadanie główne świata miało potwora i quest, a każda encja była osiągalna. Pozycja, mgła i czapki są w `localStorage` gracza; punkty liczy serwer jak w trybie listy. Każdy świat ma swój region (zamek bossa to region 7); tryb listy zostaje jako przełącznik.
 
-**Technicznie:** stan na żywo przez odpytywanie co 2–3 s (`/api/gra/<kod>/stan`, `/api/gra/<kod>/ekran`), bez WebSocketów, więc działa za Cloudflare i nginx bez zmian. Limity zapytań liczone na gracza, bo cała pracownia wychodzi zwykle z jednego IP. Kod studenta sprawdza przeglądarka w ramce `sandbox="allow-same-origin"` bez skryptów.
+**Gra SEO** („Bitwa o TOP 1”, deck `seo-wyklad`): 5 regionów i boss (Wieża AI), 38 zadań głównych, ok. 45 minut. Metadane paczki (światy, regiony, przypominajki, nazwy drużyn, teksty) są w `lib/game/packs/seo.ts`, zadania w `lib/game/seo/tasks/`, mapy w `lib/game/seo/regions/`. Zadania obu gier ładuje tylko serwer (`lib/game/packs/tasks.ts`), więc klucze odpowiedzi nie trafiają do przeglądarki. Testy banku i trybu przygodowego uruchamiają się dla każdej paczki z jej zasadami (minimum minut, zadanie z kodem co N, liczba mechanik).
+
+**Czat:** zakładki „Drużyna” i „Wszyscy” (na telefonie przycisk 💬). Do 200 znaków, maks. 5 wiadomości na 15 s, tekst bez formatowania. Na stronie gry prowadzący widzi log obu kanałów, ukrywa wiadomości, wycisza gracza („wyciszony” w tabeli graczy) i wyłącza czat przyciskiem. Rzutnik czatu nie pokazuje. Cenzura (`lib/game/censor.ts`, testy w `censor.test.ts`) zamienia przekleństwa na słowa z gry, a wyzwiska na komplementy, z zachowaniem przypadka, liczby, osoby i wielkości liter. Rozpoznaje też leetspeak, powtórzone litery i gwiazdki. Formę spoza słownika ze znanym rdzeniem zamienia na 🥙. Nowe słowo dopisujesz jako pełny paradygmat z równoległymi formami zamiennika dla motywów `html` i `seo`.
+
+**Technicznie:** stan na żywo przez odpytywanie co 2–3 s (`/api/gra/<kod>/stan`, `/api/gra/<kod>/ekran`), bez WebSocketów, więc działa za Cloudflare i nginx bez zmian. Limity zapytań liczone na gracza, bo cała pracownia wychodzi zwykle z jednego IP. Kod studenta sprawdza przeglądarka w ramce `sandbox="allow-same-origin"` bez skryptów. Safari nie uruchamia w takiej ramce nawet nasłuchu podpiętego z zewnątrz, więc klikalne elementy (audyt) to przezroczyste przyciski rodzica nałożone na ramkę.
 
 ## Wdrożenie (Hetzner 157.180.18.130)
 

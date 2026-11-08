@@ -56,10 +56,25 @@ describe.skipIf(!url)("gra (Postgres)", () => {
     await db.insert(schema.gameAnswers).values({ playerId: p.id, taskId: "w1-warstwy" });
     await db.insert(schema.gameCards).values({ teamId: t.id, kind: "comic", earnedBy: p.id });
     await db.insert(schema.gameEvents).values({ sessionId: s.id, message: "hej", kind: "join" });
+    await db.insert(schema.gameMessages).values([
+      { sessionId: s.id, teamId: t.id, playerId: p.id, text: "do drużyny" },
+      { sessionId: s.id, teamId: null, playerId: p.id, text: "do wszystkich" },
+    ]);
     await db.delete(schema.gameSessions).where(eq(schema.gameSessions.id, s.id));
     expect(await db.select().from(schema.gamePlayers)).toHaveLength(0);
     expect(await db.select().from(schema.gameAnswers)).toHaveLength(0);
     expect(await db.select().from(schema.gameCards)).toHaveLength(0);
     expect(await db.select().from(schema.gameEvents)).toHaveLength(0);
+    expect(await db.select().from(schema.gameMessages)).toHaveLength(0);
+  });
+
+  it("nowa gra jest domyślnie grą HTML z włączonym czatem; nieznana gra jest odrzucana", async () => {
+    const { s, p } = await setup();
+    expect(s.game).toBe("html");
+    expect(s.chatEnabled).toBe(true);
+    expect(p.muted).toBe(false);
+    const [seo] = await dbMod.db.insert(schema.gameSessions).values({ code: "SEOO", title: "SEO", game: "seo" }).returning();
+    expect(seo.game).toBe("seo");
+    await expect(dbMod.db.insert(schema.gameSessions).values({ code: "QQQQ", title: "x", game: "php" })).rejects.toThrow();
   });
 });
