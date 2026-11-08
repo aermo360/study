@@ -2,6 +2,23 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.35.0] - 2026-11-08
+
+### Added
+- Prezentacja „SEO krok po kroku” (`/s/seo-krok-po-kroku`, folder Marketing internetowy): wykład na 90 minut, 52 slajdy, prowadzony na przykładzie jednej firmy (serwis rowerowy Szprycha).
+  - Osiem pytań właściciela po kolei:
+    - czym jest SEO;
+    - czego szukają klienci;
+    - czy Google zna stronę;
+    - dlaczego konkurencja jest wyżej (trafność, autorytet, jakość);
+    - co poprawić na stronie;
+    - technika;
+    - linki i profil firmy;
+    - AI.
+  - Do tego pomiar i plan na trzy miesiące.
+  - Po każdym kroku slajd „Mapa SEO” dopisuje kolejny punkt, a na końcu jest całe SEO w dziewięciu punktach.
+  - Każda notatka zaczyna się od „W skrócie”.
+
 ## [0.34.0] - 2026-11-08
 
 ### Added
