@@ -6,6 +6,9 @@ FROM base AS build
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# Wersja wdrożenia (commit): przy niezgodności klient przeładowuje stronę zamiast wołać nieistniejące akcje.
+ARG NEXT_DEPLOYMENT_ID
+ENV NEXT_DEPLOYMENT_ID=$NEXT_DEPLOYMENT_ID
 RUN npm run build
 
 FROM base AS runtime

@@ -30,5 +30,7 @@ export const htmlPack: PackMeta = {
   startMessage: "▶️ Start! Powodzenia, nie zapomnijcie zamykać tagów.",
   bossMessage: "🏆 {who} pokonuje bossa! Zupa z divów wylana.",
   censorTheme: "html",
+  duelLang: "css",
+  sandbox: true,
   rules: { minMinutes: 90, codeEvery: 4, minMechanics: 7, testPool: "rozwiazania/html-css/test-pula.md" },
 };

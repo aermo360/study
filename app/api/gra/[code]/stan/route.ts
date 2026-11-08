@@ -1,6 +1,6 @@
 import { CARDS, cooldownLeft } from "@/lib/game/cards";
 import { CODE_RE } from "@/lib/game/clock";
-import { activeEffects, chatFor, answersOf, clockOf, currentPlayer, feedOf, heldCards, sessionByCode, standingsOf, teamsOf } from "@/lib/game/data";
+import { activeEffects, chatFor, hiddenChatIds, answersOf, clockOf, currentPlayer, feedOf, heldCards, sessionByCode, standingsOf, teamsOf } from "@/lib/game/data";
 import { positions } from "@/lib/game/presence";
 import { currentStreak } from "@/lib/game/scoring";
 import { takeAttempt } from "@/lib/rate-limit";
@@ -18,7 +18,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/gra/[code]/stan"
   const now = new Date();
   // Czat: `?chat=<ostatnie id>` dociąga tylko nowe wiadomości (bez parametru: 30 ostatnich).
   const after = Number(new URL(req.url).searchParams.get("chat")) || null;
-  const chat = await chatFor(session.id, player.teamId, after);
+  const [chat, chatHidden] = await Promise.all([chatFor(session.id, player.teamId, after), hiddenChatIds(session.id)]);
   const [standings, answers, teams, cards, effects, feed] = await Promise.all([
     standingsOf(session.id, session.game),
     answersOf(player.id),
@@ -65,6 +65,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/gra/[code]/stan"
       chatEnabled: session.chatEnabled,
       muted: player.muted,
       chat,
+      chatHidden,
     },
     { headers: { "Cache-Control": "no-store" } },
   );

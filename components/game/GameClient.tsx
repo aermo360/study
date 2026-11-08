@@ -11,6 +11,7 @@ import { secondsLeft, useNow } from "./hooks";
 import { CodeBlock, Rich } from "./Rich";
 import type { ChatMessage } from "@/lib/game/data";
 import { Adventure, type Mate } from "./adventure/Adventure";
+import { store } from "@/lib/game/storage";
 import { Chat } from "./Chat";
 import { TaskRunner } from "./TaskRunner";
 
@@ -31,6 +32,8 @@ export type GameState = {
   chatEnabled: boolean;
   muted: boolean;
   chat: ChatMessage[];
+  /** Wiadomości ukryte przez prowadzącego (znikają też z już pobranych). */
+  chatHidden: number[];
 };
 
 const POLL_MS = 3000;
@@ -53,6 +56,8 @@ function usePolledState(code: string) {
       setSkew(now - s.serverNow);
       setBase({ at: now, remaining: s.remainingS });
       setState(s);
+      const hidden = new Set(s.chatHidden ?? []);
+      if (hidden.size) setChat((old) => (old.some((m) => hidden.has(m.id)) ? old.filter((m) => !hidden.has(m.id)) : old));
       if (s.chat.length) {
         lastChat.current = Math.max(lastChat.current, ...s.chat.map((m) => m.id));
         setChat((old) => {
@@ -294,6 +299,7 @@ function CookieBanner({ onClose }: { onClose: () => void }) {
 }
 
 function Summary({ code, state }: { code: string; state: GameState }) {
+  const pack = usePack();
   const [map, setMap] = useState<Awaited<ReturnType<typeof getMap>> | null>(null);
   useEffect(() => {
     void getMap(code).then(setMap);
@@ -334,10 +340,15 @@ function Summary({ code, state }: { code: string; state: GameState }) {
                   <a className="gra-link" href={`/s/${r.deck}#${r.index}`} target="_blank" rel="noreferrer">
                     slajd
                   </a>{" "}
-                  ·{" "}
-                  <a className="gra-link" href="/piaskownica" target="_blank" rel="noreferrer">
-                    piaskownica
-                  </a>
+                  {pack.sandbox && (
+                    <>
+                      {" "}
+                      ·{" "}
+                      <a className="gra-link" href="/piaskownica" target="_blank" rel="noreferrer">
+                        piaskownica
+                      </a>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
@@ -364,11 +375,12 @@ function GameInner({ code }: { code: string }) {
   // Tryb przygodowy (mapa, questy) albo tryb listy (dotychczasowe światy z kolejką zadań).
   const [mode, setMode] = useState<"adventure" | "list">("adventure");
   useEffect(() => {
-    const t = setTimeout(() => setMode(localStorage.getItem("gra-mode") === "list" ? "list" : "adventure"), 0);
+    // Klucz per gra: na komputerach w pracowni tryb listy z wcześniejszej gry nie może chować mapy w nowej.
+    const t = setTimeout(() => setMode(store.get(`gra-mode-${code}`) === "list" ? "list" : "adventure"), 0);
     return () => clearTimeout(t);
-  }, []);
+  }, [code]);
   const switchMode = (m: "adventure" | "list") => {
-    localStorage.setItem("gra-mode", m);
+    store.set(`gra-mode-${code}`, m);
     setMode(m);
   };
   const [worlds, setWorlds] = useState<MapWorld[] | null>(null);

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getAdventure, reportAchievement, type AdventureState } from "@/app/gra/actions";
 import { ACHIEVEMENTS, type AchievementKey } from "@/lib/game/adventure/achievements";
+import { store } from "@/lib/game/storage";
 import { findPath, key, parseMap, reveal, revealedShare, step, walkable } from "@/lib/game/adventure/grid";
 import type { Region } from "@/lib/game/adventure/types";
 import { usePack } from "../pack-context";
@@ -114,16 +115,23 @@ export function Adventure({
 
   // Zapis stanu (pozycja, mgła, questy) w przeglądarce gracza.
   useEffect(() => {
-    localStorage.setItem(storeKey, JSON.stringify(saved));
+    store.set(storeKey, JSON.stringify(saved));
   }, [saved, storeKey]);
 
   const refresh = useCallback(async () => {
-    const r = await getAdventure(code);
-    if (r.ok) setAdv(r);
+    try {
+      const res = await fetch(`/api/gra/${code}/przygoda`, { cache: "no-store" });
+      const r = (await res.json()) as Awaited<ReturnType<typeof getAdventure>>;
+      if (r.ok) setAdv(r);
+    } catch {
+      /* chwilowy brak sieci: następne odpytanie spróbuje ponownie */
+    }
   }, [code]);
   useEffect(() => {
     const first = setTimeout(refresh, 0);
-    const t = setInterval(refresh, 15_000);
+    const t = setInterval(() => {
+      if (!document.hidden) void refresh();
+    }, 15_000);
     return () => {
       clearTimeout(first);
       clearInterval(t);

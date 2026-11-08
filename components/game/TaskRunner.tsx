@@ -108,6 +108,7 @@ export function TaskPanel({
   onFinished?: (f: Feedback) => void;
   exitLabel?: string;
 }) {
+  const pack = usePack();
   const [state, setState] = useState<TaskState>(initial);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [busy, startBusy] = useTransition();
@@ -176,7 +177,8 @@ export function TaskPanel({
         return <SelectorView task={task} {...props} />;
     }
   })();
-  const label = TYPE_LABEL[task.type === "code" ? `code:${task.variant}` : task.type];
+  const typeKey = task.type === "code" ? `code:${task.variant}` : task.type;
+  const label = pack.typeLabels?.[typeKey] ?? TYPE_LABEL[typeKey];
   const finished = !!feedback?.finished;
 
   return (

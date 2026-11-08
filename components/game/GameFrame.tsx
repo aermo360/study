@@ -55,7 +55,14 @@ export function GameFrame({ snippet, width = 640, height = 360, title, onDoc, cl
         referrerPolicy="no-referrer"
         style={{ width, height, transform: `scale(${scale})` }}
         onLoad={(e) => {
-          const doc = e.currentTarget.contentDocument;
+          const el = e.currentTarget;
+          const doc = el.contentDocument;
+          // Klik w link (`?sort=…`, `/serwis/…`) wczytuje do ramki inną stronę, np. samą grę z `noindex`:
+          // takiego dokumentu nie sprawdzamy, tylko wracamy do kodu studenta.
+          if (doc && doc.URL !== "about:srcdoc") {
+            el.srcdoc = srcDoc;
+            return;
+          }
           if (doc && onDoc) onDoc(doc);
         }}
       />

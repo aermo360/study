@@ -26,7 +26,7 @@ cd "$DIR"
 df -h / | tail -1
 /opt/study/deploy/backup.sh
 PREV=$(docker inspect --format '{{.Image}}' study-app 2>/dev/null || true)
-docker compose build app
+docker compose build --build-arg NEXT_DEPLOYMENT_ID="$REV" app
 docker tag study-app:latest "study-app:$REV"
 docker compose up -d
 for i in $(seq 1 30); do

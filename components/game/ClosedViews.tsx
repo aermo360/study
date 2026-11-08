@@ -5,6 +5,7 @@ import type { Feedback } from "@/lib/game/feedback";
 import type { AnswerPayload } from "@/lib/game/judge";
 import type { PublicTask } from "@/lib/game/public";
 import { GameFrame } from "./GameFrame";
+import { usePack } from "./pack-context";
 import { CodeBlock, CodeLine, Rich } from "./Rich";
 
 type Of<T extends PublicTask["type"]> = Extract<PublicTask, { type: T }>;
@@ -95,6 +96,7 @@ export function ColorView({ task, busy, feedback, onSubmit }: ViewProps<"color">
 }
 
 export function DuelView({ task, busy, feedback, onSubmit }: ViewProps<"duel">) {
+  const { duelLang } = usePack();
   const [chosen, setChosen] = useState<"a" | "b" | null>(null);
   const answer = feedback?.reveal?.type === "duel" ? feedback.reveal.answer : null;
   return (
@@ -116,7 +118,7 @@ export function DuelView({ task, busy, feedback, onSubmit }: ViewProps<"duel">) 
               }}
             >
               <span className="gra-duel__corner">{i === 0 ? "🥊 Lewy" : "Prawy 🥊"}</span>
-              <CodeBlock code={sel} lang="css" className="gra-code--plain" />
+              <CodeBlock code={sel} lang={duelLang} className="gra-code--plain" />
             </button>
           );
         })}
@@ -150,7 +152,8 @@ export function RebusView({ task, busy, feedback, onSubmit }: ViewProps<"rebus">
 
 export function NumericView({ task, busy, feedback, onSubmit }: ViewProps<"numeric">) {
   const [text, setText] = useState("");
-  const value = Number(text.replace(",", "."));
+  // „15%”, „1 000”, „420 kliknięć” → liczba: zostają cyfry, przecinek/kropka i minus.
+  const value = Number(text.replace(/\s/g, "").replace(",", ".").replace(/[^0-9.-]/g, ""));
   return (
     <form
       className="gra-row"
@@ -161,7 +164,7 @@ export function NumericView({ task, busy, feedback, onSubmit }: ViewProps<"numer
     >
       <input className="gra-input gra-input--mono gra-input--short" inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} disabled={done(feedback)} autoFocus aria-label="Wynik" />
       <span className="gra-muted">{task.unit}</span>
-      <SubmitButton busy={busy} disabled={!text.trim() || !Number.isFinite(value) || done(feedback)} />
+      <SubmitButton busy={busy} disabled={!/\d/.test(text) || !Number.isFinite(value) || done(feedback)} />
     </form>
   );
 }
@@ -349,18 +352,25 @@ export function SwipeView({ task, busy, feedback, onSubmit }: ViewProps<"swipe">
   const [i, setI] = useState(0);
   const [left, setLeft] = useState(task.seconds);
   const [fly, setFly] = useState<"l" | "r" | null>(null);
+  // Wysyłka nie przeszła (pauza, brak sieci): zegar stoi, a gracz wysyła ręcznie, zamiast utknąć na „Gotowe!”.
+  const [retry, setRetry] = useState(false);
   const sent = useRef(false);
+  const moving = useRef(false);
+  const wasBusy = useRef(false);
   const send = (a: (boolean | null)[]) => {
     if (sent.current) return;
     sent.current = true;
     onSubmit({ kind: "swipe", answers: a });
   };
   const answer = (v: boolean) => {
-    if (i >= task.statements.length || done(feedback)) return;
+    // Dwa szybkie klawisze w trakcie animacji nie mogą przeskoczyć stwierdzenia.
+    if (moving.current || i >= task.statements.length || done(feedback)) return;
+    moving.current = true;
     const next = answers.map((x, j) => (j === i ? v : x));
     setAnswers(next);
     setFly(v ? "r" : "l");
     setTimeout(() => {
+      moving.current = false;
       setFly(null);
       setI(i + 1);
       if (i + 1 >= task.statements.length) send(next);
@@ -368,7 +378,19 @@ export function SwipeView({ task, busy, feedback, onSubmit }: ViewProps<"swipe">
   };
 
   useEffect(() => {
-    if (done(feedback) || sent.current) return;
+    if (busy) wasBusy.current = true;
+    else if (wasBusy.current) {
+      wasBusy.current = false;
+      if (sent.current && !feedback?.finished) {
+        sent.current = false;
+        const t = setTimeout(() => setRetry(true), 0);
+        return () => clearTimeout(t);
+      }
+    }
+  }, [busy, feedback]);
+
+  useEffect(() => {
+    if (done(feedback) || sent.current || retry) return;
     if (left <= 0) {
       send(answers);
       return;
@@ -411,6 +433,18 @@ export function SwipeView({ task, busy, feedback, onSubmit }: ViewProps<"swipe">
         <span className={left <= 10 ? "gra-hot" : ""}>⏱ {left} s</span>
       </div>
       <div className={`gra-swipe__card ${fly ? `fly-${fly}` : ""}`}>{current ? <Rich text={current} /> : busy ? "Liczę…" : "Gotowe!"}</div>
+      {retry && !busy && !done(feedback) && (
+        <button
+          type="button"
+          className="gra-btn gra-btn--primary"
+          onClick={() => {
+            setRetry(false);
+            send(answers);
+          }}
+        >
+          Wyślij odpowiedzi
+        </button>
+      )}
       <div className="gra-swipe__btns">
         <button type="button" className="gra-btn gra-btn--bad" onClick={() => answer(false)} disabled={!current || busy}>
           👈 Fejk

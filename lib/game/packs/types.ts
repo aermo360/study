@@ -32,6 +32,12 @@ export type PackMeta = {
   bossMessage: string;
   /** Motyw zamienników w cenzurze czatu (lib/game/censor.ts). */
   censorTheme: PackId;
+  /** Nazwy mechanik nad zadaniem, gdy inne niż w grze HTML (np. „Pojedynek” zamiast „Wojna selektorów”). */
+  typeLabels?: Partial<Record<string, string>>;
+  /** Kod w pojedynkach podświetlany jako CSS (gra HTML: selektory) albo HTML (gra SEO: znaczniki, robots.txt). */
+  duelLang: "css" | "html";
+  /** Link do piaskownicy HTML/CSS w podsumowaniu po grze. */
+  sandbox: boolean;
   /** Wymagania testów banku zadań dla tej gry. */
   rules: {
     /** Suma minut zadań głównych co najmniej tyle. */

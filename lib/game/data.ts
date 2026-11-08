@@ -266,6 +266,15 @@ export async function chatFor(sessionId: number, teamId: number, afterId: number
   return rows.reverse().map(toChat);
 }
 
+/** Id wiadomości ukrytych przez prowadzącego: gracz usuwa je z już pobranej listy. */
+export async function hiddenChatIds(sessionId: number): Promise<number[]> {
+  const rows = await db
+    .select({ id: gameMessages.id })
+    .from(gameMessages)
+    .where(and(eq(gameMessages.sessionId, sessionId), eq(gameMessages.hidden, true)));
+  return rows.map((r) => r.id);
+}
+
 /** Cały czat sesji dla prowadzącego (oba kanały, także ukryte), od najnowszych. */
 export async function chatLog(sessionId: number, limit = 150): Promise<ChatMessage[]> {
   const rows = await db

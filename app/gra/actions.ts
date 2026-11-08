@@ -31,6 +31,7 @@ import {
   conceptMastery,
   finished,
   finishedInWorld,
+  rematchDue,
   mainTasks,
   nextTaskId,
   pickRematch,
@@ -145,6 +146,7 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
 export async function rejoinGame(input: { code: string; nickname: string; pin: string }): Promise<Result<object>> {
   const code = codeSchema.safeParse(input.code);
   if (!code.success) return fail("Kod gry to 4 litery.");
+  if (typeof input.nickname !== "string" || typeof input.pin !== "string") return fail("Nick albo PIN się nie zgadza.");
   const nick = input.nickname.trim().slice(0, 20);
   if (!takeAttempt(`gra-pin:${code.data}:${nick.toLowerCase()}`, 5, 15 * 60_000)) return fail("Za dużo prób PIN-u. Poproś prowadzącego o pomoc.");
   const session = await sessionByCode(code.data);
@@ -252,7 +254,7 @@ export async function getAdventure(code: string): Promise<Result<AdventureState>
     const t = ctx.task(a.taskId);
     if (!t) continue;
     if (a.isRematch) {
-      if (a.status === "open") rematches.push({ taskId: t.id, world: t.world, due: finishedInWorld(tasks, answers, t.world) >= (a.dueAfter ?? 0) });
+      if (a.status === "open") rematches.push({ taskId: t.id, world: t.world, due: rematchDue(tasks, answers, t.world, a.dueAfter) });
     } else if (a.attempts > 0 || a.status !== "open") {
       statuses[t.id] = a.status;
     }
@@ -276,7 +278,7 @@ export async function openTask(code: string, taskId: string): Promise<Result<{ s
   if (!available(ctx, task, answers)) return fail("Ten region jest jeszcze zamknięty.");
   const a = answers.get(task.id);
   if (finished(a)) return fail("Ten bug już pokonany. GG.");
-  if (a?.isRematch && finishedInWorld(ctx.tasks, answers, task.world) < (a.dueAfter ?? 0)) return fail("Zemsta Buga jeszcze się nie odrodziła.");
+  if (a?.isRematch && a.status === "open" && !rematchDue(ctx.tasks, answers, task.world, a.dueAfter)) return fail("Zemsta Buga jeszcze się nie odrodziła.");
   return { ok: true, state: stateOf(ctx, task, a) };
 }
 
@@ -284,6 +286,9 @@ export async function reportAchievement(code: string, key: string): Promise<Resu
   const ctx = await context(code);
   if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
   if (!isAchievement(key)) return fail("Nie ma takiego osiągnięcia.");
+  // Feed tylko w trakcie gry (nie w poczekalni ani po końcu).
+  const status = clockOf(ctx.session).status;
+  if (status === "lobby" || status === "finished") return { ok: true };
   if (!takeAttempt(`gra-ach:${ctx.player.id}`, 20, 60_000)) return fail("Za dużo osiągnięć naraz. Szacun, ale zwolnij.");
   const kind = `ach:${key}`;
   const [exists] = await db
@@ -372,15 +377,13 @@ async function finishTask(
       }
     }
   }
+  // Boss: komunikat od razu po wygranej, niezależnie od kolejności zadań w świecie bossa (w grze SEO są tam też inne).
+  if (task.boss && correct) events.push({ kind: "boss", message: ctx.pack.bossMessage.replace("{who}", who) });
   if (!task.rematch && finished(answers.get(task.id))) {
     const main = mainTasks(tasks, task.world);
-    if (main.every((t) => finished(answers.get(t.id)))) {
+    if (main.every((t) => finished(answers.get(t.id))) && !(task.boss && correct)) {
       const w = worldOf(ctx.pack, task.world);
-      events.push(
-        task.boss
-          ? { kind: correct ? "boss" : "world", message: correct ? ctx.pack.bossMessage.replace("{who}", who) : `⚔️ ${who} kończy walkę z bossem.` }
-          : { kind: "world", message: `${w?.emoji ?? "🗺️"} ${who} kończy świat „${w?.name ?? task.world}”` },
-      );
+      events.push(task.boss ? { kind: "world", message: `⚔️ ${who} kończy walkę z bossem.` } : { kind: "world", message: `${w?.emoji ?? "🗺️"} ${who} kończy świat „${w?.name ?? task.world}”` });
     }
   }
   for (const e of events) {
@@ -517,6 +520,8 @@ export async function skipTask(code: string, taskId: string): Promise<Result<obj
 export async function askTeam(code: string, taskId: string): Promise<Result<object>> {
   const ctx = await context(code);
   if (!ctx) return fail("Sesja gracza wygasła. Dołącz ponownie.");
+  const why = blocked(ctx.session);
+  if (why) return fail(why);
   const task = ctx.task(taskId);
   if (!task) return fail("Nie ma takiego zadania.");
   if (!takeAttempt(`gra-help:${ctx.player.id}`, 1, 45_000)) return fail("Drużyna już wie. Daj im chwilę. 😉");

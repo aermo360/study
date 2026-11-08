@@ -31,5 +31,8 @@ export const seoPack: PackMeta = {
   startMessage: "▶️ Start! Googlebot właśnie wyszedł z domu. Gońcie go.",
   bossMessage: "🏆 {who} zdejmuje Czarny Kapelusz! TOP 1 jest wasze.",
   censorTheme: "seo",
+  typeLabels: { duel: "Pojedynek", numeric: "Kalkulator", order: "Ułóż kolejność", spot: "Złap błąd", "code:fix": "Napraw kod strony" },
+  duelLang: "html",
+  sandbox: false,
   rules: { minMinutes: 45, codeEvery: 7, minMechanics: 5 },
 };

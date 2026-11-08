@@ -74,6 +74,15 @@ export function worldProgress(tasks: Task[], answers: Map<string, AnswerLite>): 
   return result;
 }
 
+/**
+ * Czy rewanż już się „odrodził”: po N kolejnych ukończonych zadaniach w świecie albo gdy zadania główne
+ * świata się skończyły (inaczej rewanż za jedno z ostatnich zadań, np. w krótkim świecie bossa, nie pojawiłby się nigdy).
+ */
+export function rematchDue(tasks: Task[], answers: Map<string, AnswerLite>, world: WorldId, dueAfter: number | null | undefined): boolean {
+  if (finishedInWorld(tasks, answers, world) >= (dueAfter ?? 0)) return true;
+  return mainTasks(tasks, world).every((t) => finished(answers.get(t.id)));
+}
+
 /** Ile zadań (głównych i rewanżów) gracz ukończył w świecie: zegar dla rewanżów. */
 export function finishedInWorld(tasks: Task[], answers: Map<string, AnswerLite>, world: WorldId): number {
   return tasks.filter((t) => t.world === world && finished(answers.get(t.id))).length;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CARDS, CARD_KINDS, cooldownLeft, drawCard, earnsCard } from "./cards";
 import { accepts, judge, normalize } from "./judge";
-import { conceptMastery, nextTaskId, pickRematch, rematchDueAfter, worldProgress, type AnswerLite } from "./progress";
+import { conceptMastery, nextTaskId, pickRematch, rematchDue, rematchDueAfter, worldProgress, type AnswerLite } from "./progress";
 import { extractTargets, publicTask, shuffled } from "./public";
 import { attemptFactor, computePoints, currentStreak, isClean, longestStreak, streakMultiplier } from "./scoring";
 import { classInsights, computeAwards, computeStandings, type SessionAnswer } from "./standings";
@@ -164,6 +164,20 @@ describe("progress", () => {
     expect(conceptMastery(tasks, m).get("y")).toBe("green");
     m.set("r1", ans("r1", { isRematch: true, finishedAt: at(3) }));
     expect(conceptMastery(tasks, m).get("x")).toBe("yellow");
+  });
+});
+
+describe("rematchDue", () => {
+  // Krótki świat (jak świat bossa w grze SEO): 3 zadania główne i rewanż za pierwsze.
+  const tasks: Task[] = [quiz("a", 6), quiz("b", 6), quiz("c", 6), quiz("ra", 6, { rematch: true })];
+  it("odradza się po N ukończonych zadaniach świata", () => {
+    const answers = new Map([["a", ans("a", { status: "failed" })], ["ra", ans("ra", { status: "open", isRematch: true, dueAfter: 2 })], ["b", ans("b")]]);
+    expect(rematchDue(tasks, answers, 6, 2)).toBe(true);
+    expect(rematchDue(tasks, answers, 6, 3)).toBe(false);
+  });
+  it("odradza się, gdy zadania główne świata się skończyły, nawet przed terminem", () => {
+    const answers = new Map([["a", ans("a", { status: "failed" })], ["b", ans("b")], ["c", ans("c")], ["ra", ans("ra", { status: "open", isRematch: true, dueAfter: 6 })]]);
+    expect(rematchDue(tasks, answers, 6, 6)).toBe(true);
   });
 });
 
