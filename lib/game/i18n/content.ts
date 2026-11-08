@@ -59,7 +59,8 @@ export type TaskTr = {
 
 export type TasksTr = Record<string, TaskTr>;
 
-export type EntityTr = { name?: string; role?: string; lines?: string[]; taunt?: string; defeat?: string; title?: string; text?: string; achievement?: string };
+/** `achievement` skrzyni to klucz osiągnięcia (nie tekst), więc go nie tłumaczymy. */
+export type EntityTr = { name?: string; role?: string; lines?: string[]; taunt?: string; defeat?: string; title?: string; text?: string };
 export type QuestTr = { title?: string; intro?: string[]; outro?: string[]; reward?: { title?: string } };
 export type RegionTr = { name?: string; tips?: string[]; entities?: Record<string, EntityTr>; quests?: Record<string, QuestTr> };
 export type PrimerTr = { facts?: string[]; example?: { code?: string } };
@@ -165,7 +166,7 @@ function localizeEntity(e: Entity, t: EntityTr | undefined): Entity {
     case "sign":
       return { ...e, title: t.title ?? e.title, text: t.text ?? e.text };
     case "chest":
-      return { ...e, text: t.text ?? e.text, achievement: t.achievement ?? e.achievement };
+      return { ...e, text: t.text ?? e.text };
     case "gate":
       return { ...e, name: t.name ?? e.name };
   }
