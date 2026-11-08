@@ -1,0 +1,207 @@
+/**
+ * Gra SEO, region 6 · Wieża AI (finał, boss Czarny Kapelusz; seo-wyklad S89–S107).
+ * NPC to parodie z przerobionymi imionami (Googlebot Gucio, Janusz Pozycjoner 2009, Sentag), teksty i rymy są własne.
+ */
+import type { Region } from "../../adventure/types";
+
+export const seoRegion6: Region = {
+  id: 6,
+  name: "Wieża AI",
+  spawn: { x: 18, y: 22 },
+  map: [
+    "####################################",
+    "#.......####################TTTTTTT#",
+    "#.T.....##____,______,____##T.....T#",
+    "#....T..##_#____________#_##T.....T#",
+    "#..,....##________________##T.....T#",
+    "#.......##________________##T.....T#",
+    "#..T....#########__#########T.,.,.T#",
+    "#.......#__________________#TTT:TTT#",
+    "#.....T.#__#____________#__#TTT:TTT#",
+    "#...,...#__________________#.......#",
+    "#.T.....#__________________#.......#",
+    "#.....,.#########__#########..T....#",
+    "#.~~.T..#__________________#...,...#",
+    "#.~~~...#__#____________#__#.....T.#",
+    "#..T....#__________________#..,....#",
+    "#.....T.#__________________#.T.....#",
+    "#.......#########__#########.......#",
+    "#T...............==.............T..#",
+    "#...T........T...==...T............#",
+    "#................==................#",
+    "#.================================.#",
+    "#......T................,..........#",
+    "#.........,.T.............T.....,..#",
+    "####################################",
+  ],
+  rematchSpawns: [
+    { x: 5, y: 9 },
+    { x: 30, y: 10 },
+    { x: 24, y: 19 },
+    { x: 13, y: 13 },
+  ],
+  tips: [
+    "Wskazówka od Gucia: boss ma trzy fazy. Najpierw indeks, potem strona, na końcu dane strukturalne. BIP.",
+    "Faza 1: `noindex` precz, canonical na swój własny adres. Strony, której nie ma w indeksie, nie uratuje żaden title.",
+    "Faza 2: title z frazą na początku i marką na końcu, opis do kliknięcia, jeden `h1`, `alt` przy zdjęciu.",
+    "Faza 3: JSON-LD `Product` potrzebuje `offers`: typ `Offer`, cena i waluta `PLN`.",
+    "Na północnym wschodzie, za wieżą, rośnie las, którego nie ma w żadnej mapie witryny. Sześć… siedem procent, że to nic. 🤷",
+  ],
+  quests: [
+    {
+      id: "qs6-gucio",
+      giver: "gucio",
+      title: "Zdjąć Czarny Kapelusz",
+      intro: [
+        "BIP. Googlebot Gucio melduje się. Chodzę po linkach od 1998 roku, ale do tej wieży boję się wejść.",
+        "Na szczycie siedzi Czarny Kapelusz. Wrzucił `noindex` na najlepszy rower w sklepie, ukradł description i zrobił dwa `h1`. BIP BIP.",
+        "Po drodze pilnują go dwa bugi z pomiaru: jeden kłamie średnią pozycją, drugi rozbija pytania na kawałki.",
+        "Przejdź piętra, zdejmij mu kapelusz, a ja wreszcie zaindeksuję tę kartę produktu.",
+      ],
+      taskIds: ["s6-num-srednia", "s6-quiz-fanout", "s6-boss-czarny-kapelusz"],
+      outro: [
+        "BIP! Strona w indeksie, title na 600 px, `Offer` z ceną w PLN. Rich result jak z katalogu.",
+        "Czarny Kapelusz zdjęty. Teraz nosisz koronę. Indeks przed pozycją, zaufanie przed sztuczkami: to cała tajemnica.",
+        "Wracam do pracy. Mam jeszcze pół internetu do odwiedzenia. BIP.",
+      ],
+      reward: { hat: "👑", title: "Pogromca Czarnego Kapelusza" },
+    },
+  ],
+  entities: [
+    // ---- NPC ----
+    {
+      kind: "npc",
+      id: "gucio",
+      x: 15,
+      y: 18,
+      name: "Googlebot Gucio",
+      emoji: "🤖",
+      role: "robot, chodzi po linkach",
+      questId: "qs6-gucio",
+      lines: [
+        "BIP. Najpierw indeks, potem pozycja. To pierwsza zasada w moim kodzie źródłowym.",
+        "Plik `llms.txt`? BIP… nie, nie czytam. Nikt z moich kolegów też nie czyta. 97% plików bez jednej wizyty.",
+      ],
+    },
+    {
+      kind: "npc",
+      id: "janusz",
+      x: 22,
+      y: 9,
+      name: "Janusz Pozycjoner 2009",
+      emoji: "🕶️",
+      role: "była prawa ręka bossa",
+      lines: [
+        "Byłem prawą ręką Czarnego Kapelusza. Ukryty tekst, farmy linków, przejęte domeny. Złote czasy.",
+        "Potem przyszedł core update i kara ręczna naraz. Domena wyleciała cała. Teraz jestem na emeryturze. Przymusowej.",
+        "Szef boi się tylko jednego: porządnej strony, która naprawdę pomaga ludziom. Na to nie ma sztuczki.",
+      ],
+    },
+    {
+      kind: "npc",
+      id: "sentag",
+      x: 25,
+      y: 14,
+      name: "Sentag",
+      emoji: "🧢",
+      role: "raper od semantyki, gra support przed bossem",
+      lines: [
+        "Yo. Freestyle z pomiaru: 🎤 „Widoczność, ruch i biznes, trzy poziomy w grze, średnia pozycja kłamie, a ja filtruję frazę…”",
+        "🎤 „CTR to kliknięcia przez wyświetlenia, w GA4 nie znajdziesz fraz, sorry, takie życie…” Essa. Idź na szczyt.",
+      ],
+    },
+    {
+      kind: "npc",
+      id: "straznik",
+      x: 2,
+      y: 19,
+      name: "Strażnik Bramy",
+      emoji: "💂",
+      role: "pilnuje bramy",
+      lines: ["Ta brama prowadzi z powrotem do Wioski Robotów.", "Do wioski wpuszczam zawsze. Sześć… siedem. 🤷 Tradycja to tradycja."],
+    },
+
+    // ---- Tabliczki (lore) ----
+    {
+      kind: "sign",
+      id: "sign-wejscie",
+      x: 20,
+      y: 18,
+      title: "Tablica przy wejściu",
+      text: "AI Overviews i tryb AI rozbijają pytanie na wiele zapytań (**query fan-out**) i cytują źródła. Najwięcej tracą proste definicje. Ta tablica jest definicją, więc też trochę traci.",
+    },
+    {
+      kind: "sign",
+      id: "sign-pomiar",
+      x: 13,
+      y: 14,
+      title: "Piętro pierwsze: Pomiar",
+      text: "Search Console: wyświetlenia, kliknięcia, **CTR = kliknięcia / wyświetlenia** i średnia pozycja, która potrafi kłamać. Zawsze filtruj frazę albo stronę.",
+    },
+    {
+      kind: "sign",
+      id: "sign-kpi",
+      x: 10,
+      y: 10,
+      title: "Piętro drugie: Wskaźniki",
+      text: "KPI na trzech poziomach: **widoczność**, **ruch**, **biznes**. Google nie używa danych z GA do rankingu, więc współczynnika odrzuceń nie musisz się bać.",
+    },
+    {
+      kind: "sign",
+      id: "sign-szczyt",
+      x: 12,
+      y: 4,
+      title: "Sala tronowa",
+      text: "Boss sprawdza wszystko naraz: indeksowanie, on-page i dane strukturalne strony produktu. Czarny Kapelusz nie znosi trzech rzeczy: canonical, jednego `h1` i ceny w `Offer`.",
+    },
+
+    // ---- Sekret ----
+    {
+      kind: "chest",
+      id: "chest-las",
+      x: 31,
+      y: 4,
+      hat: "🔮",
+      achievement: "secret",
+      text: "Las poza mapą witryny! Żaden link tu nie prowadzi, więc Gucio nigdy tu nie był. W skrzyni kryształowa kula 🔮: przewiduje następny core update. Zero punktów, nieskończona aura.",
+    },
+
+    // ---- Brama ----
+    { kind: "gate", id: "gate-1", x: 1, y: 20, to: 1, name: "Powrót do Wioski Robotów" },
+
+    // ---- Potwory ----
+    {
+      kind: "monster",
+      id: "m-srednia",
+      x: 21,
+      y: 13,
+      taskId: "s6-num-srednia",
+      name: "Kłamliwa Średnia",
+      emoji: "📉",
+      taunt: "Średnia pozycja witryny: fatalna! Wszyscy w panice! Tylko nie patrz, które frazy mają wyświetlenia…",
+      defeat: "Średnia przyznała się do kłamstwa. Od dziś pokazuje się tylko z filtrem frazy.",
+    },
+    {
+      kind: "monster",
+      id: "m-fanout",
+      x: 14,
+      y: 8,
+      taskId: "s6-quiz-fanout",
+      name: "Hydra Fan-out",
+      emoji: "🐙",
+      taunt: "Zadajesz jedno pytanie, a ja odpowiadam dziesięcioma macami naraz. Wiesz, skąd biorę źródła?",
+      defeat: "Hydra zwinęła macki. Każda trzymała inne podzapytanie, a ty wiedziałeś, jak to działa.",
+    },
+    {
+      kind: "monster",
+      id: "m-boss",
+      x: 17,
+      y: 3,
+      taskId: "s6-boss-czarny-kapelusz",
+      name: "Czarny Kapelusz",
+      emoji: "🎩",
+      taunt: "Witaj na szczycie. `noindex` na rowerze, dwa `h1`, zero ceny w JSON-LD. Tę stronę zepsułem osobiście. Spróbuj ją naprawić w trzech fazach.",
+      defeat: "Kapelusz spada z głowy. Strona w indeksie, title na 600 px, cena w `Offer`. TOP 1 jest wasze. 🏆",
+    },
+  ],
+};
