@@ -86,6 +86,8 @@ export type NumericTask = Base & {
   type: "numeric";
   answer: number;
   unit: string;
+  /** Dopuszczalna różnica (domyślnie 0,005). Np. 0,011 przyjmie 0,47 i 0,48, gdy wynik zależy od zaokrągleń. */
+  tolerance?: number;
   /** Typowe złe wyniki i co poszło nie tak (klucz = wartość). */
   whyWrong: Record<number, string>;
   fallbackWhy: string;

@@ -99,7 +99,7 @@ export function judge(task: Task, p: AnswerPayload): Verdict {
     }
     case "numeric":
       if (p.kind !== "number") break;
-      return { correct: Math.abs(p.value - task.answer) < 0.01, chosen: p.value };
+      return { correct: Math.abs(p.value - task.answer) <= (task.tolerance ?? 0.005), chosen: p.value };
     case "rebus":
       if (p.kind !== "text") break;
       return { correct: accepts(task.accept, p.text), chosen: p.text };
