@@ -50,6 +50,13 @@
       "when": 1793999148298,
       "tag": "0006_game_fk_on_delete",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794129453921,
+      "tag": "0007_game_packs_chat",
+      "breakpoints": true
     }
   ]
 }

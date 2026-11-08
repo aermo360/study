@@ -121,6 +121,9 @@ export const gameSessions = pgTable(
     id: serial("id").primaryKey(),
     code: text("code").notNull(), // 4 litery do dołączenia, unikalne
     title: text("title").notNull(),
+    // Która gra (paczka treści): html = „Bitwa o <body>”, seo = „Bitwa o TOP 1”.
+    game: text("game").notNull().default("html"),
+    chatEnabled: boolean("chat_enabled").notNull().default(true),
     groupId: integer("group_id").references(() => groups.id),
     status: gameStatus("status").notNull().default("lobby"),
     durationMin: integer("duration_min").notNull().default(90),
@@ -136,6 +139,7 @@ export const gameSessions = pgTable(
     uniqueIndex("game_sessions_code_idx").on(t.code),
     check("game_sessions_duration", sql`${t.durationMin} BETWEEN 5 AND 240`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
+    check("game_sessions_game", sql`${t.game} IN ('html', 'seo')`),
   ],
 );
 
@@ -174,6 +178,8 @@ export const gamePlayers = pgTable(
     // Karta `!important`: podwójne punkty za następne ukończone zadanie.
     boostPending: boolean("boost_pending").notNull().default(false),
     kicked: boolean("kicked").notNull().default(false),
+    // Wyciszony przez prowadzącego: nie pisze na czacie (gra dalej normalnie).
+    muted: boolean("muted").notNull().default(false),
     createdAt: createdAt(),
   },
   (t) => [
@@ -249,4 +255,27 @@ export const gameEvents = pgTable(
     createdAt: createdAt(),
   },
   (t) => [index("game_events_session_idx").on(t.sessionId, t.id)],
+);
+
+/**
+ * Czat gry. `teamId` = kanał drużyny, null = kanał „Wszyscy”. `text` jest zapisany już po cenzurze
+ * (lib/game/censor.ts), `censored` mówi, że coś zamieniono. `hidden`: ukryta przez prowadzącego.
+ */
+export const gameMessages = pgTable(
+  "game_messages",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    teamId: integer("team_id").references(() => gameTeams.id, { onDelete: "cascade" }),
+    playerId: integer("player_id")
+      .notNull()
+      .references(() => gamePlayers.id, { onDelete: "cascade" }),
+    text: text("text").notNull(),
+    censored: boolean("censored").notNull().default(false),
+    hidden: boolean("hidden").notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [index("game_messages_session_idx").on(t.sessionId, t.id), check("game_messages_len", sql`char_length(${t.text}) BETWEEN 1 AND 400`)],
 );
