@@ -70,4 +70,18 @@ describe("cenzura czatu", () => {
     expect(censor("kurwa kurwa debil", "html").count).toBe(3);
     expect(foldKey("KURWĘ")).toBe("kurwe");
   });
+
+  it("czat po ukraińsku i rosyjsku: mat → 🥙, zwykłe słowa zostają", () => {
+    const c = (t: string) => censor(t, "seo").text;
+    expect(c("це хуйня якась")).toBe("це 🥙 якась");
+    expect(c("Блять, опять noindex")).toBe("🥙, опять noindex");
+    expect(c("ты дебил")).toBe("ты 🥙");
+    expect(c("сука")).toBe("🥙");
+    expect(c("заебал этот robots.txt")).toBe("🥙 этот robots.txt");
+    expect(c("пiзда")).toBe("🥙"); // латинская i
+    // без ложных срабатываний
+    expect(c("хлеб небо сукно бляха потребность")).toBe("хлеб небо сукно бляха потребность");
+    expect(c("Привіт, команда! Хутір і хуртовина")).toBe("Привіт, команда! Хутір і хуртовина");
+    expect(censor("це хуйня", "seo").censored).toBe(true);
+  });
 });

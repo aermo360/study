@@ -208,7 +208,38 @@ function matchCase(original: string, repl: string): string {
   return repl;
 }
 
+/**
+ * Czat po ukraińsku i rosyjsku: mat i wyzwiska rozpoznawane po rdzeniach (bez słownika odmian, więc całe słowo → 🥙).
+ * Klucz: małe litery, łacińskie „podróbki” liter (x, y, e, o, a, p, c) jako cyrylica, ё→е, bez powtórzeń i kropek.
+ */
+const LATIN_LOOKALIKE: Record<string, string> = { a: "а", c: "с", e: "е", o: "о", p: "р", x: "х", y: "у", k: "к", m: "м", t: "т", h: "н", b: "в", i: "і", "3": "з", "0": "о", "6": "б", "@": "а" };
+export function cyrKey(word: string): string {
+  const lower = word.toLowerCase().replace(/ё/g, "е");
+  if (!/[а-яіїєґ]/.test(lower)) return "";
+  return lower
+    .replace(/[a-z0-9@]/g, (c) => LATIN_LOOKALIKE[c] ?? c)
+    .replace(/[._-]/g, "")
+    .replace(/(\p{L})\1+/gu, "$1");
+}
+const CYR_ROOTS = [
+  /ху[йеяиюї]/, // хуй, хуево, хуйня, нахуя, похуй
+  /п[иі]зд/,
+  /(^|[ауеоияыієївзнд])еб(а|ан|ал|ат|ет|ну|л|ыв|уч|ош)/, // ебать, заебал, выебон, уебан, долбоеб
+  /^еб/,
+  /[йї]оба|їба|[йї]еб/,
+  /бл[яь]д|бл[яь]т|^бля$/,
+  /^сук(а|и|у|е|ой|ам|ами|ах)?$/,
+  /^сучк/,
+  /муда[кч]|мудил|мудл/,
+  /п[иіе]д[оа]р|п[иі]др|педик/,
+  /г[аo]ндон|гондон/,
+  /шлюх|залуп|курв/,
+  /дебил|дебіл|идиот|ідіот|придур|долбо|дол[б]ойоб/,
+];
+
 function lookup(token: string): Entry | "root" | null {
+  const cyr = cyrKey(token);
+  if (cyr) return CYR_ROOTS.some((r) => r.test(cyr)) ? "root" : null;
   const key = foldKey(token);
   const hit = EXACT.get(exactKey(token)) ?? FOLDED.get(key);
   if (hit) return hit;
