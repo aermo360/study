@@ -159,7 +159,7 @@ export const GOOGLE_CHECKS: Check[] = [
     run: (c) => {
       const ads = liveAds(c);
       if (ads.length === 0) return null;
-      const per = ads.map(({ ad }) => {
+      const per = ads.map(({ ad }): number => {
         const heads = ad.rsa!.headlines.filter((h) => h.text.trim());
         const pinned = heads.filter((h) => h.pin !== null).length;
         return allPinned(ad.rsa!) ? 0 : pinned / Math.max(1, heads.length) <= 0.34 ? 1 : 0.5;
@@ -262,7 +262,7 @@ export const GOOGLE_CHECKS: Check[] = [
       if (!m || !g) return null;
       const ads = liveAds(c);
       if (ads.length === 0) return null;
-      const lp = ads.map(({ set, ad }) => {
+      const lp = ads.map(({ set, ad }): number => {
         const l = landingLevel(ad.url, groupTheme(set, c, m), m);
         return l === "above" ? 1 : l === "average" ? 0.6 : 0;
       });

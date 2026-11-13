@@ -1,0 +1,434 @@
+"use client";
+
+import { useState } from "react";
+import { newId } from "@/lib/ads/draft";
+import { coverage, MATCH_LABEL, parseKeyword, parseKeywordList } from "@/lib/ads/keywords";
+import type { Ad, AdSet, Campaign, GoogleSettings, Issue, Rsa, RsaText, Sitelink } from "@/lib/ads/model";
+import { adStrength, emptyAdGroup, emptySearchAd, LIMITS, SNIPPET_HEADERS, STRENGTH_LABEL, type AdStrength } from "@/lib/ads/platforms/google";
+import type { PublicScenario } from "@/lib/ads/scenario-types";
+import { Icon, InfoTip, Toggle } from "../ui";
+import { SerpPreview } from "./AdPreview";
+import { Card, Counted, Money, Msgs } from "./parts";
+
+type Props = { draft: Campaign; g: GoogleSettings; setG: (patch: Partial<GoogleSettings>) => void; issues: Issue[]; scenario: PublicScenario; onChange: (c: Campaign) => void };
+
+/** Pole tekstowe listy słów: edytujesz swobodnie, a lista zapisuje się po wyjściu z pola (jak w panelu Google). */
+function KeywordBox({ value, onCommit, label, placeholder }: { value: string[]; onCommit: (v: string[]) => void; label: string; placeholder: string }) {
+  const [text, setText] = useState<string | null>(null);
+  return (
+    <textarea
+      className="gg-textarea"
+      aria-label={label}
+      placeholder={placeholder}
+      value={text ?? value.join("\n")}
+      onChange={(e) => setText(e.target.value)}
+      onBlur={() => {
+        if (text !== null) onCommit(parseKeywordList(text));
+        setText(null);
+      }}
+    />
+  );
+}
+
+function MatchSummary({ keywords }: { keywords: string[] }) {
+  const parsed = keywords.map(parseKeyword).filter((k): k is NonNullable<typeof k> => !!k);
+  const n = (m: string) => parsed.filter((k) => k.match === m).length;
+  return (
+    <div className="gg-kwsummary">
+      <span>
+        <b>{parsed.length}</b> słów kluczowych:
+      </span>
+      <span>
+        {MATCH_LABEL.broad}: <b>{n("broad")}</b>
+      </span>
+      <span>
+        {MATCH_LABEL.phrase}: <b>{n("phrase")}</b>
+      </span>
+      <span>
+        {MATCH_LABEL.exact}: <b>{n("exact")}</b>
+      </span>
+    </div>
+  );
+}
+
+/** Pierścień „Siła reklamy” z podpowiedziami. */
+export function StrengthBox({ strength }: { strength: AdStrength }) {
+  const pct = strength.level === "incomplete" ? 0 : Math.max(0.12, strength.score);
+  const color = strength.level === "excellent" || strength.level === "good" ? "var(--ads-google-green)" : strength.level === "average" ? "var(--ads-google-blue)" : "var(--ads-google-red)";
+  const r = 18;
+  const len = 2 * Math.PI * r;
+  return (
+    <div className="gg-strength">
+      <div className="gg-strength__ring">
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden>
+          <circle cx="24" cy="24" r={r} fill="none" stroke="#c6dafc" strokeWidth="6" />
+          <circle cx="24" cy="24" r={r} fill="none" stroke={color} strokeWidth="6" strokeDasharray={`${len * pct} ${len}`} transform="rotate(-90 24 24)" strokeLinecap="round" />
+        </svg>
+        <div>
+          <strong>
+            Siła reklamy{" "}
+            <InfoTip>Ocena Google, czy reklama ma wystarczająco dużo różnych nagłówków i tekstów, czy zawiera słowa kluczowe i czy nie jest za mocno przypięta. Nie wpływa wprost na aukcję, ale słaba reklama ma mniej kombinacji i zwykle niższy CTR.</InfoTip>
+          </strong>
+          <span>{STRENGTH_LABEL[strength.level]}</span>
+        </div>
+      </div>
+      <ul>
+        {strength.tips.length === 0 ? (
+          <li>
+            <Icon name="done" size={16} /> Reklama ma wszystko, czego potrzebuje.
+          </li>
+        ) : (
+          strength.tips.slice(0, 4).map((t) => (
+            <li key={t}>
+              <Icon name="info" size={16} /> {t}
+            </li>
+          ))
+        )}
+      </ul>
+    </div>
+  );
+}
+
+function PinButton({ pin, max, onChange }: { pin: number | null; max: number; onChange: (p: number | null) => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <span className="gg-pinwrap">
+      <button type="button" className={`gg-pin${pin ? " is-on" : ""}`} title={pin ? `Przypięty na pozycji ${pin}` : "Przypnij"} aria-label={pin ? `Przypięty na pozycji ${pin}` : "Przypnij"} onClick={() => setOpen((o) => !o)}>
+        <Icon name="pin" size={18} />
+      </button>
+      {open && (
+        <span className="gg-pinmenu" role="menu" onMouseLeave={() => setOpen(false)}>
+          <button type="button" role="menuitem" className={pin === null ? "is-on" : ""} onClick={() => (onChange(null), setOpen(false))}>
+            Nie przypinaj
+          </button>
+          {Array.from({ length: max }, (_, i) => i + 1).map((p) => (
+            <button key={p} type="button" role="menuitem" className={pin === p ? "is-on" : ""} onClick={() => (onChange(p), setOpen(false))}>
+              Wyświetlaj tylko na pozycji {p}
+            </button>
+          ))}
+        </span>
+      )}
+    </span>
+  );
+}
+
+function TextList({ kind, list, onChange, issues, base, limit, maxItems, pins }: { kind: "headlines" | "descriptions"; list: RsaText[]; onChange: (l: RsaText[]) => void; issues: Issue[]; base: string; limit: number; maxItems: number; pins: number }) {
+  const label = kind === "headlines" ? "Nagłówek" : "Tekst reklamy";
+  const min = kind === "headlines" ? 3 : 2;
+  const [added, setAdded] = useState(-1);
+  return (
+    <div className="gg-rsa__list">
+      {list.map((t, i) => (
+        <div key={i} className="gg-rsa__line">
+          <div>
+            <Counted autoFocus={i === added} value={t.text} limit={limit} label={`${label} ${i + 1}`} placeholder={label} onChange={(v) => onChange(list.map((x, j) => (j === i ? { ...x, text: v } : x)))} error={issues.some((x) => x.path === `${base}.${kind}.${i}` && x.level === "error")} />
+            {i < min && <span className="gg-help">Wymagany</span>}
+          </div>
+          <PinButton pin={t.pin} max={pins} onChange={(p) => onChange(list.map((x, j) => (j === i ? { ...x, pin: p } : x)))} />
+          <button type="button" className="gg-pin" aria-label={`Usuń: ${label} ${i + 1}`} disabled={list.length <= min} onClick={() => onChange(list.filter((_, j) => j !== i))}>
+            <Icon name="close" size={16} />
+          </button>
+        </div>
+      ))}
+      {list.length < maxItems && (
+        <button type="button" className="gg-btn" style={{ alignSelf: "flex-start" }} onClick={() => (setAdded(list.length), onChange([...list, { text: "", pin: null }]))}>
+          <Icon name="plus" size={16} /> {label}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function RsaEditor({ ad, set, base, issues, scenario, g, onChange }: { ad: Ad; set: AdSet; base: string; issues: Issue[]; scenario: PublicScenario; g: GoogleSettings; onChange: (a: Ad) => void }) {
+  const rsa = ad.rsa!;
+  const setRsa = (patch: Partial<Rsa>) => onChange({ ...ad, rsa: { ...rsa, ...patch } });
+  const kws = (set.keywords ?? []).map(parseKeyword).filter((k): k is NonNullable<typeof k> => !!k).slice(0, 6);
+  const heads = rsa.headlines.map((h) => h.text);
+  const domain = scenario.brief.domain;
+  const query = kws[0]?.text ?? set.name.toLowerCase();
+  return (
+    <div className="gg-rsa">
+      <div className="ads-stack" style={{ gap: 16 }}>
+        <StrengthBox strength={adStrength(rsa, set.keywords ?? [])} />
+        <div className="ads-stack">
+          <div className="gg-outlined">
+            <label htmlFor={`${base}-url`}>Końcowy URL</label>
+            <input id={`${base}-url`} className="gg-input" list={`${base}-pages`} placeholder={`https://${domain}/…`} value={ad.url} onChange={(e) => onChange({ ...ad, url: e.target.value })} />
+            <datalist id={`${base}-pages`}>
+              {(scenario.pages ?? ["/"]).map((p) => (
+                <option key={p} value={`https://${domain}${p}`} />
+              ))}
+            </datalist>
+          </div>
+          <Msgs issues={issues} path={`${base}.url`} />
+          <span className="gg-q">
+            Ścieżka wyświetlana <InfoTip>Dwie krótkie części adresu widoczne w reklamie (np. szybkikran.pl › pogotowie › wroclaw). Nie muszą istnieć na stronie, mają tylko podpowiedzieć, dokąd prowadzi reklama.</InfoTip>
+          </span>
+          <div className="gg-row">
+            <span className="gg-help">{domain} /</span>
+            <span style={{ width: 150 }}>
+              <Counted value={rsa.path1} limit={LIMITS.path} label="Ścieżka 1" placeholder="Ścieżka 1" onChange={(v) => setRsa({ path1: v })} />
+            </span>
+            <span className="gg-help">/</span>
+            <span style={{ width: 150 }}>
+              <Counted value={rsa.path2} limit={LIMITS.path} label="Ścieżka 2" placeholder="Ścieżka 2" onChange={(v) => setRsa({ path2: v })} />
+            </span>
+          </div>
+          <Msgs issues={issues} path={`${base}.path`} />
+        </div>
+
+        <div className="ads-stack">
+          <div className="gg-rsa__head">
+            <span>
+              Nagłówki {rsa.headlines.filter((h) => h.text.trim()).length}/{LIMITS.headlines}{" "}
+              <InfoTip>Do 15 nagłówków po 30 znaków. Google wyświetla 2–3 naraz i sam wybiera kombinację pod zapytanie. Pinezka przypina nagłówek do pozycji 1, 2 albo 3: przypinaj tylko to, co naprawdę musi być stałe.</InfoTip>
+            </span>
+          </div>
+          {kws.length > 0 && (
+            <>
+              <span className="gg-help">Aby reklama była skuteczniejsza, umieść te słowa kluczowe w nagłówkach</span>
+              <div className="gg-kwhints">
+                {[...new Set(kws.map((k) => k.text))].map((text) => {
+                  const on = heads.some((h) => coverage(text, h) >= 0.99);
+                  return (
+                    <span key={text} className={on ? "is-on" : ""}>
+                      {on && <Icon name="done" size={14} />}
+                      {text}
+                    </span>
+                  );
+                })}
+              </div>
+            </>
+          )}
+          <TextList kind="headlines" list={rsa.headlines} onChange={(l) => setRsa({ headlines: l })} issues={issues} base={base} limit={LIMITS.headline} maxItems={LIMITS.headlines} pins={3} />
+          <Msgs issues={issues} path={`${base}.headlines`} exact />
+        </div>
+
+        <div className="ads-stack">
+          <div className="gg-rsa__head">
+            <span>
+              Teksty reklamy {rsa.descriptions.filter((d) => d.text.trim()).length}/{LIMITS.descriptions} <InfoTip>Do 4 tekstów po 90 znaków. Google pokazuje 1–2 pod nagłówkami. Napisz, co klient dostaje i co ma zrobić (np. zadzwonić).</InfoTip>
+            </span>
+          </div>
+          <TextList kind="descriptions" list={rsa.descriptions} onChange={(l) => setRsa({ descriptions: l })} issues={issues} base={base} limit={LIMITS.description} maxItems={LIMITS.descriptions} pins={2} />
+          <Msgs issues={issues} path={`${base}.descriptions`} exact />
+        </div>
+      </div>
+      <SerpPreview ad={ad} settings={g} business={scenario.client.name} query={query} />
+    </div>
+  );
+}
+
+function AdGroupCard({ set, index, g, issues, scenario, onSet, onRemove, canRemove }: { set: AdSet; index: number; g: GoogleSettings; issues: Issue[]; scenario: PublicScenario; onSet: (s: AdSet) => void; onRemove: () => void; canRemove: boolean }) {
+  const [adIdx, setAdIdx] = useState(0);
+  const base = `adSets.${index}`;
+  const kws = set.keywords ?? [];
+  const ad = set.ads[Math.min(adIdx, set.ads.length - 1)];
+  const manual = g.focus === "clicks" || g.focus === "impression_share";
+  const has = new Set(kws.map((k) => parseKeyword(k)?.text));
+  return (
+    <section className="gg-adgroup">
+      <header className="gg-adgroup__head">
+        <Icon name="adset" size={18} />
+        <input className="gg-input" aria-label="Nazwa grupy reklam" value={set.name} onChange={(e) => onSet({ ...set, name: e.target.value })} />
+        <span className="ads-toolbar__spacer" />
+        <span className="gg-help">{set.on ? "Włączona" : "Wstrzymana"}</span>
+        <Toggle on={set.on} onChange={(v) => onSet({ ...set, on: v })} label={`Włącz/wstrzymaj grupę ${set.name}`} />
+        {canRemove && (
+          <button type="button" className="ads-iconbtn" aria-label={`Usuń grupę reklam ${set.name}`} onClick={onRemove}>
+            <Icon name="trash" size={16} />
+          </button>
+        )}
+      </header>
+      <div className="gg-adgroup__body">
+        <Msgs issues={issues} path={`${base}.name`} exact />
+        <div className="ads-stack">
+          <span className="gg-q">
+            Słowa kluczowe{" "}
+            <InfoTip>
+              Słowa kluczowe decydują, przy jakich zapytaniach reklama może się wyświetlić. Typ dopasowania zapisujesz znakami: <code>słowo</code> = przybliżone (także zapytania powiązane znaczeniowo), <code>&quot;słowo&quot;</code> = do wyrażenia (zapytanie zawiera to znaczenie), <code>[słowo]</code> = ścisłe (to samo znaczenie).
+            </InfoTip>
+          </span>
+          <span className="gg-help">Słowa kluczowe to słowa lub wyrażenia, które pozwalają dopasować reklamy do haseł wyszukiwanych przez użytkowników. Jedno w wierszu.</span>
+          {(scenario.ideas ?? []).length > 0 && (
+            <>
+              <span className="gg-help">Pomysły na słowa kluczowe ze strony {scenario.brief.domain} (kliknij, żeby dodać):</span>
+              <div className="gg-ideas">
+                {(scenario.ideas ?? []).map((i) => (
+                  <button key={i.text} type="button" className={`gg-idea${has.has(i.text) ? " is-on" : ""}`} onClick={() => !has.has(i.text) && onSet({ ...set, keywords: [...kws, i.text] })}>
+                    {has.has(i.text) ? <Icon name="check" size={13} /> : <Icon name="plus" size={13} />} {i.text} <small>{i.monthly.toLocaleString("pl-PL")}/mies.</small>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          <KeywordBox key={kws.join("|")} value={kws} onCommit={(v) => onSet({ ...set, keywords: v })} label={`Słowa kluczowe: ${set.name}`} placeholder={'Wpisz lub wklej słowa kluczowe, po jednym w wierszu\nhydraulik\n"hydraulik 24h"\n[pogotowie hydrauliczne]'} />
+          <MatchSummary keywords={kws} />
+          <Msgs issues={issues} path={`${base}.keywords`} />
+        </div>
+        {manual && (
+          <div className="ads-stack">
+            <span className="gg-q">
+              Domyślna maks. stawka CPC (opcjonalnie) <InfoTip>Najwyższa kwota, jaką chcesz zapłacić za kliknięcie w tej grupie reklam. Działa przy strategii „Kliknięcia” i „Udział w wyświetleniach”.</InfoTip>
+            </span>
+            <Money value={set.bidAmount} onChange={(v) => onSet({ ...set, bidAmount: v })} label="Domyślna maks. stawka CPC" />
+            <Msgs issues={issues} path={`${base}.bidAmount`} />
+          </div>
+        )}
+        <div className="gg-tabs" role="tablist" aria-label="Reklamy w grupie">
+          {set.ads.map((a, j) => (
+            <button key={a.id} type="button" role="tab" aria-selected={j === adIdx} className={j === adIdx ? "is-active" : ""} onClick={() => setAdIdx(j)}>
+              Reklama {j + 1}
+              {!a.on ? " (wstrzymana)" : ""}
+            </button>
+          ))}
+          {set.ads.length < 3 && (
+            <button type="button" onClick={() => (onSet({ ...set, ads: [...set.ads, emptySearchAd(newId("a"))] }), setAdIdx(set.ads.length))}>
+              + Reklama
+            </button>
+          )}
+        </div>
+        {ad && (
+          <>
+            <div className="gg-row" style={{ justifyContent: "space-between" }}>
+              <span className="gg-q">Elastyczna reklama w wyszukiwarce</span>
+              <span className="gg-row">
+                <Toggle on={ad.on} onChange={(v) => onSet({ ...set, ads: set.ads.map((x) => (x.id === ad.id ? { ...x, on: v } : x)) })} label="Włącz/wstrzymaj reklamę" />
+                {set.ads.length > 1 && (
+                  <button type="button" className="gg-btn gg-btn--small" onClick={() => (onSet({ ...set, ads: set.ads.filter((x) => x.id !== ad.id) }), setAdIdx(0))}>
+                    Usuń reklamę
+                  </button>
+                )}
+              </span>
+            </div>
+            <RsaEditor ad={ad} set={set} base={`${base}.ads.${set.ads.indexOf(ad)}`} issues={issues} scenario={scenario} g={g} onChange={(a) => onSet({ ...set, ads: set.ads.map((x) => (x.id === a.id ? a : x)) })} />
+          </>
+        )}
+        <Msgs issues={issues} path={`${base}.ads`} exact />
+      </div>
+    </section>
+  );
+}
+
+function Sitelinks({ list, onChange, domain }: { list: Sitelink[]; onChange: (l: Sitelink[]) => void; domain: string }) {
+  return (
+    <div className="gg-assets">
+      {list.map((s, i) => (
+        <div key={i} className="gg-asset">
+          <div className="gg-asset__head">
+            Link do podstrony {i + 1}
+            <button type="button" className="ads-iconbtn" aria-label={`Usuń link do podstrony ${i + 1}`} onClick={() => onChange(list.filter((_, j) => j !== i))}>
+              <Icon name="close" size={14} />
+            </button>
+          </div>
+          <Counted value={s.text} limit={LIMITS.sitelink} label="Tekst linku" placeholder="Tekst linku" onChange={(v) => onChange(list.map((x, j) => (j === i ? { ...x, text: v } : x)))} />
+          <Counted value={s.line1} limit={LIMITS.sitelinkLine} label="Wiersz opisu 1" placeholder="Wiersz opisu 1 (zalecany)" onChange={(v) => onChange(list.map((x, j) => (j === i ? { ...x, line1: v } : x)))} />
+          <Counted value={s.line2} limit={LIMITS.sitelinkLine} label="Wiersz opisu 2" placeholder="Wiersz opisu 2 (zalecany)" onChange={(v) => onChange(list.map((x, j) => (j === i ? { ...x, line2: v } : x)))} />
+          <input className="gg-input gg-input--sm" aria-label="Końcowy URL linku" placeholder={`https://${domain}/…`} value={s.url} onChange={(e) => onChange(list.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} />
+        </div>
+      ))}
+      {list.length < 8 && (
+        <button type="button" className="gg-asset gg-btn" style={{ height: "auto", minHeight: 120 }} onClick={() => onChange([...list, { text: "", line1: "", line2: "", url: `https://${domain}/` }])}>
+          <Icon name="plus" size={18} /> Link do podstrony
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function AdsStep({ draft, g, setG, issues, scenario, onChange }: Props) {
+  const updateSet = (i: number, s: AdSet) => onChange({ ...draft, adSets: draft.adSets.map((x, j) => (j === i ? s : x)) });
+  return (
+    <>
+      <h1 className="gg-h1">Słowa kluczowe i reklamy</h1>
+      <p className="gg-sub">Grupa reklam to jeden temat (jedna usługa): jej słowa kluczowe, reklama i strona docelowa.</p>
+      {draft.adSets.map((s, i) => (
+        <AdGroupCard key={s.id} set={s} index={i} g={g} issues={issues} scenario={scenario} onSet={(v) => updateSet(i, v)} onRemove={() => onChange({ ...draft, adSets: draft.adSets.filter((_, j) => j !== i) })} canRemove={draft.adSets.length > 1} />
+      ))}
+      <Msgs issues={issues} path="adSets" exact />
+      {draft.adSets.length < 10 && (
+        <button
+          type="button"
+          className="gg-btn gg-btn--outline"
+          style={{ alignSelf: "flex-start" }}
+          onClick={() => onChange({ ...draft, adSets: [...draft.adSets, emptyAdGroup(newId("s"), g.start, emptySearchAd(newId("a")), `Grupa reklam ${draft.adSets.length + 1}`)] })}
+        >
+          <Icon name="plus" size={16} /> Nowa grupa reklam
+        </button>
+      )}
+
+      <Card
+        title="Wykluczające słowa kluczowe"
+        sub="Na poziomie kampanii: reklamy nie wyświetlą się przy zapytaniach zawierających te słowa"
+        tip="Wykluczenia nie mają dopasowania znaczeniowego ani odmiany jak zwykłe słowa: praca (przybliżone) blokuje zapytania ze słowem praca, „jak samemu” w cudzysłowie blokuje to wyrażenie, [kurs hydraulika] blokuje tylko dokładnie to zapytanie."
+      >
+        <KeywordBox key={g.negatives.join("|")} value={g.negatives} onCommit={(v) => setG({ negatives: v })} label="Wykluczające słowa kluczowe" placeholder={'Po jednym w wierszu, np.\npraca\n"za darmo"\n[kurs hydraulika]'} />
+        <Msgs issues={issues} path="google.negatives" />
+      </Card>
+
+      <Card title="Zasoby" sub="Dodatkowe informacje pod reklamą: więcej miejsca, wyższy ranking, przycisk połączenia" tip="Zasoby (dawniej rozszerzenia) to linki do podstron, objaśnienia, rozszerzenia informacji i numer telefonu. Google wyświetla je, gdy przewiduje, że poprawią wyniki. Podnoszą ranking reklamy bez podnoszenia stawki.">
+        <span className="gg-q">
+          <Icon name="link" size={16} /> Linki do podstron
+        </span>
+        <Sitelinks list={g.sitelinks} onChange={(l) => setG({ sitelinks: l })} domain={scenario.brief.domain} />
+        <Msgs issues={issues} path="google.sitelinks" />
+        <span className="gg-q">
+          <Icon name="tag" size={16} /> Objaśnienia
+        </span>
+        <div className="gg-row">
+          {g.callouts.map((c, i) => (
+            <span key={i} className="gg-row" style={{ gap: 2 }}>
+              <span style={{ width: 230 }}>
+                <Counted value={c} limit={LIMITS.callout} label={`Objaśnienie ${i + 1}`} placeholder="np. Dojazd w 60 minut" onChange={(v) => setG({ callouts: g.callouts.map((x, j) => (j === i ? v : x)) })} />
+              </span>
+              <button type="button" className="ads-iconbtn" aria-label={`Usuń objaśnienie ${i + 1}`} onClick={() => setG({ callouts: g.callouts.filter((_, j) => j !== i) })}>
+                <Icon name="close" size={14} />
+              </button>
+            </span>
+          ))}
+          {g.callouts.length < 10 && (
+            <button type="button" className="gg-btn" onClick={() => setG({ callouts: [...g.callouts, ""] })}>
+              <Icon name="plus" size={16} /> Objaśnienie
+            </button>
+          )}
+        </div>
+        <Msgs issues={issues} path="google.callouts" />
+        <span className="gg-q">Rozszerzenie informacji</span>
+        {g.snippet ? (
+          <div className="ads-stack">
+            <div className="gg-row">
+              <select className="gg-select gg-input--sm" aria-label="Nagłówek rozszerzenia informacji" value={g.snippet.header} onChange={(e) => setG({ snippet: { ...g.snippet!, header: e.target.value } })}>
+                {SNIPPET_HEADERS.map((h) => (
+                  <option key={h}>{h}</option>
+                ))}
+              </select>
+              <button type="button" className="gg-btn gg-btn--small" onClick={() => setG({ snippet: null })}>
+                Usuń
+              </button>
+            </div>
+            <input
+              className="gg-input gg-input--sm"
+              aria-label="Wartości rozszerzenia informacji"
+              placeholder="Wartości oddzielone przecinkami (co najmniej 3)"
+              value={g.snippet.values.join(", ")}
+              onChange={(e) => setG({ snippet: { ...g.snippet!, values: e.target.value.split(",").map((v) => v.trimStart()) } })}
+            />
+          </div>
+        ) : (
+          <button type="button" className="gg-btn" style={{ alignSelf: "flex-start" }} onClick={() => setG({ snippet: { header: "Usługi", values: [] } })}>
+            <Icon name="plus" size={16} /> Rozszerzenie informacji
+          </button>
+        )}
+        <Msgs issues={issues} path="google.snippet" />
+        <span className="gg-q">
+          <Icon name="phone" size={16} /> Połączenie
+        </span>
+        <div className="gg-row">
+          <span className="gg-chip">Polska (+48)</span>
+          <input className="gg-input gg-input--sm" style={{ maxWidth: 240 }} aria-label="Numer telefonu" placeholder="Numer telefonu" value={g.phone} onChange={(e) => setG({ phone: e.target.value })} />
+        </div>
+        <Msgs issues={issues} path="google.phone" />
+      </Card>
+    </>
+  );
+}

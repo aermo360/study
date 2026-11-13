@@ -10,11 +10,14 @@ import type { SimResult } from "@/lib/ads/simulate";
 import { MediaThumb } from "../creative/CreativeArt";
 import { CampaignTable } from "../meta/CampaignTable";
 import { TikTokTable } from "../tiktok/CampaignTable";
+import { CampaignsTable, KeywordsTable, ShareCards, TermsTable } from "../google/Tables";
+import { summaryRows } from "../google/Wizard";
 import { DailyBreakdown, GradeView, StoreReport } from "../Report";
 
 /** Kampania studenta w panelu: ocena, tabela, wyniki i streszczenie ustawień. */
 export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisions }: { campaign: Campaign; draftOnly: boolean; sim: SimResult | null; grade: Grade | null; scenario: PublicScenario; decisions: Decision[] }) {
   const p = PLATFORMS[scenario.platform] ?? metaPlatform;
+  if (p.id === "google") return <GoogleReadonly campaign={c} draftOnly={draftOnly} sim={sim} grade={grade} scenario={scenario} decisions={decisions} />;
   const tiktok = p.id === "tiktok";
   const auto = tiktok ? "automatyczne" : "Advantage+";
   return (
@@ -98,4 +101,64 @@ function decisionText(d: Decision): string {
     case "bid":
       return `stawka ${d.target} → ${d.amount} zł`;
   }
+}
+
+/** Kampania Google w panelu: tabela kampanii, udział w wyświetleniach, słowa z Wynikiem jakości, wyszukiwane hasła i ustawienia. */
+function GoogleReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisions }: { campaign: Campaign; draftOnly: boolean; sim: SimResult | null; grade: Grade | null; scenario: PublicScenario; decisions: Decision[] }) {
+  return (
+    <div className="ads-root" style={{ minHeight: 0, background: "transparent" }}>
+      <div className="ads-gg" style={{ background: "transparent" }}>
+        <div className="ads-stack" style={{ gap: 16 }}>
+          <CampaignsTable c={c.google ? c : null} sim={sim} draftOnly={draftOnly} />
+          {sim && <ShareCards sim={sim} />}
+          <div className="ads-grid">
+            {grade ? <GradeView grade={grade} maxPoints={scenario.maxPoints} /> : <section className="ads-card">Brak oceny (szkic albo rundy jeszcze trwają).</section>}
+            <div className="ads-stack">
+              {sim && <StoreReport sim={sim} scenario={scenario} />}
+              <section className="ads-card">
+                <h3>Ustawienia</h3>
+                {summaryRows(c).map((sec) => (
+                  <div key={sec.section} style={{ marginTop: 8 }}>
+                    <strong>{sec.section}</strong>
+                    {sec.rows.map(([k, v]) => (
+                      <p key={k} className="ads-muted">
+                        {k}: {v}
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </section>
+              {decisions.length > 0 && (
+                <section className="ads-card">
+                  <h3>Decyzje w rundach</h3>
+                  <ul>
+                    {decisions.map((d, i) => (
+                      <li key={i}>
+                        dzień {d.day}: {decisionText(d)}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+          </div>
+          {c.google && <KeywordsTable c={c} sim={sim} draftOnly={draftOnly} />}
+          {c.google && sim && <TermsTable c={c} sim={sim} />}
+          {c.adSets.map((s) => (
+            <section key={s.id} className="ads-card">
+              <strong>{s.name}</strong> <span className="ads-muted">{(s.keywords ?? []).join(", ")}</span>
+              {s.ads.map((a) => (
+                <div key={a.id} style={{ marginTop: 8 }}>
+                  <p className="ads-muted">{a.url}</p>
+                  <p style={{ fontSize: 13 }}>{a.rsa?.headlines.map((h) => `${h.text}${h.pin ? ` [poz. ${h.pin}]` : ""}`).join(" | ")}</p>
+                  <p className="ads-muted">{a.rsa?.descriptions.map((d) => d.text).join(" · ")}</p>
+                </div>
+              ))}
+            </section>
+          ))}
+          {sim && <DailyBreakdown sim={sim} />}
+        </div>
+      </div>
+    </div>
+  );
 }

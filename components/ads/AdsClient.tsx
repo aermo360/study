@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { adsHome, openScenario, type AdsHome, type OpenedScenario } from "@/app/gra/ads-actions";
+import { GoogleWorkspace } from "./google/GoogleWorkspace";
 import { MetaWorkspace } from "./meta/MetaWorkspace";
 import { TikTokWorkspace } from "./tiktok/TikTokWorkspace";
 import { Icon } from "./ui";
@@ -89,7 +90,7 @@ export function AdsClient({ code }: { code: string }) {
   return (
     <div className="ads-root">
       <div className="ads-ribbon" role="note">
-        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta czy TikToka. Budżety są wirtualne. Stan interfejsu: listopad 2026.
+        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka czy Google. Budżety są wirtualne. Stan interfejsu: listopad 2026.
       </div>
       {STATUS[status] && <div className={`ads-banner ads-banner--${status === "finished" ? "info" : "warn"}`}>{STATUS[status]}</div>}
       {error && (
@@ -101,9 +102,9 @@ export function AdsClient({ code }: { code: string }) {
         </div>
       )}
       {opened ? (
-        opened.scenario.platform === "meta" || opened.scenario.platform === "tiktok" ? (
+        opened.scenario.platform !== "reddit" ? (
           (() => {
-            const Workspace = opened.scenario.platform === "tiktok" ? TikTokWorkspace : MetaWorkspace;
+            const Workspace = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace }[opened.scenario.platform];
             return (
               <Workspace
                 key={opened.scenario.id}

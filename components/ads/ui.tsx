@@ -28,7 +28,18 @@ type IconName =
   | "swap"
   | "calendar"
   | "done"
-  | "spark";
+  | "spark"
+  | "phone"
+  | "pin"
+  | "megaphone"
+  | "goal"
+  | "tools"
+  | "billing"
+  | "tag"
+  | "lead"
+  | "cursor"
+  | "link"
+  | "menu";
 
 const PATHS: Record<IconName, string> = {
   campaign: "M3 6h6l2 2h10v11H3z",
@@ -55,6 +66,17 @@ const PATHS: Record<IconName, string> = {
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
   done: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M8 12l3 3 5-6",
   spark: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z",
+  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
+  pin: "M9 3h6l-1 6 3 3v2H7v-2l3-3zM12 14v7",
+  megaphone: "M3 10v4h3l7 4V6L6 10zM16 9a3 3 0 0 1 0 6M19 7a6 6 0 0 1 0 10",
+  goal: "M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8",
+  tools: "M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 1-2-2M4 4l5 5",
+  billing: "M3 6h18v12H3zM3 10h18M7 15h4",
+  tag: "M3 12V4h8l10 10-8 8zM7.5 7.5v.5",
+  lead: "M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M2 21c0-4 3-7 7-7s7 3 7 7M18 8v6M15 11h6",
+  cursor: "M5 3l14 7-6 2-2 6zM13 13l6 6",
+  link: "M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1",
+  menu: "M4 6h16M4 12h16M4 18h16",
 };
 
 export function Icon({ name, size = 16, className }: { name: IconName; size?: number; className?: string }) {

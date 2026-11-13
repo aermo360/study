@@ -45,7 +45,7 @@ export function StoreReport({ sim, scenario }: { sim: SimResult; scenario: Publi
           <dd>{zl(profit)}</dd>
         </div>
       </dl>
-      {blind && <p className="ads-field__msg ads-field__msg--warn">Menedżer reklam pokazuje dużo mniej zakupów niż sklep: piksel nie mierzy zdarzenia, na którym zarabiasz. System optymalizuje „na ślepo”.</p>}
+      {blind && <p className="ads-field__msg ads-field__msg--warn">Panel reklamowy pokazuje dużo mniej wyników niż klient: śledzenie (piksel albo cele konwersji) nie mierzy tego, na czym klient zarabia. System optymalizuje „na ślepo”.</p>}
     </section>
   );
 }
