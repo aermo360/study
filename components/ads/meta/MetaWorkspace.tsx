@@ -1,112 +1,31 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { decide, nextRound, openScenario, publishCampaign, resetScenario, saveDraft, type OpenedScenario, type ResultsView } from "@/app/gra/ads-actions";
+import { useMemo, useState } from "react";
+import type { OpenedScenario } from "@/app/gra/ads-actions";
 import { libraryAspect } from "@/lib/ads/creatives/library";
 import { changeObjective, createWithObjective, newId } from "@/lib/ads/draft";
 import { zl } from "@/lib/ads/format";
-import type { Campaign, Decision, Grade, Issue } from "@/lib/ads/model";
+import type { Campaign, Decision } from "@/lib/ads/model";
 import { metaPlatform } from "@/lib/ads/platforms/meta";
 import { BriefPanel, DailyBreakdown, GradeView, PolicyReport, StoreReport } from "../Report";
 import { Icon } from "../ui";
+import { useWorkspace } from "../useWorkspace";
 import { CampaignTable } from "./CampaignTable";
-import { Editor, selectionOf, type SaveState, type Selection } from "./Editor";
+import { Editor, selectionOf, type Selection } from "./Editor";
 import { ObjectiveDialog } from "./ObjectiveDialog";
 import { ReviewDialog } from "./ReviewDialog";
-
-const AUTOSAVE_MS = 1500;
 
 /** Menedżer reklam Meta dla jednego scenariusza: tabela kampanii, edytor, publikacja, wyniki i rundy. */
 export function MetaWorkspace({ code, opened, rev, onBack, onChanged }: { code: string; opened: OpenedScenario; rev: number; onBack: () => void; onChanged: () => void }) {
   const platform = metaPlatform;
-  const s = opened.scenario;
-  const rounds = s.kind === "rounds";
+  const w = useWorkspace({ code, opened, rev, onChanged });
+  const { scenario: s, rounds, draft, setDraft, saveState, flush, busy, published, publishes, grade, results, message, setMessage, serverIssues, setServerIssues } = w;
 
-  const [draft, setDraftState] = useState<Campaign>(opened.draft);
-  const [saveState, setSaveState] = useState<SaveState>("saved");
   const [mode, setMode] = useState<"table" | "editor">(!rounds && !opened.published && opened.draft.objective ? "editor" : "table");
   const [selection, setSelection] = useState<Selection>({ level: "campaign" });
   const [objective, setObjective] = useState<null | "create" | "change">(null);
   const [review, setReview] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [published, setPublished] = useState(opened.published);
-  const [publishes, setPublishes] = useState(opened.publishes);
-  const [grade, setGrade] = useState<Grade | null>(opened.grade);
-  const [results, setResults] = useState<ResultsView | null>(opened.results);
   const [brief, setBrief] = useState(!opened.published);
-  const [message, setMessage] = useState<{ kind: "error" | "info"; text: string } | null>(null);
-  const [serverIssues, setServerIssues] = useState<Issue[] | null>(null);
-
-  // ── Autozapis: jedno żądanie naraz, po 1,5 s od ostatniej zmiany ─────────────
-  const draftRef = useRef(draft);
-  const savedRef = useRef(draft);
-  const revRef = useRef(opened.revision);
-  const inflight = useRef<Promise<void> | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const flushRef = useRef<() => Promise<void>>(async () => {});
-  useEffect(() => {
-    flushRef.current = async function flush(): Promise<void> {
-      if (timer.current) clearTimeout(timer.current);
-      timer.current = null;
-      if (inflight.current) {
-        await inflight.current;
-        if (draftRef.current !== savedRef.current) return flush();
-        return;
-      }
-      const snapshot = draftRef.current;
-      if (snapshot === savedRef.current) return;
-      setSaveState("saving");
-      let ok = true;
-      const run = (async () => {
-        const r = await saveDraft(code, s.id, revRef.current, snapshot);
-        if (r.ok) {
-          revRef.current = r.revision;
-          savedRef.current = snapshot;
-          setSaveState(draftRef.current === snapshot ? "saved" : "dirty");
-        } else if ("conflict" in r) {
-          revRef.current = r.revision;
-          savedRef.current = r.draft;
-          draftRef.current = r.draft;
-          setDraftState(r.draft);
-          setSaveState("saved");
-          setMessage({ kind: "info", text: r.error });
-        } else {
-          ok = false;
-          setSaveState("error");
-          setMessage({ kind: "error", text: r.error });
-        }
-      })();
-      inflight.current = run;
-      await run;
-      inflight.current = null;
-      if (ok && draftRef.current !== savedRef.current) timer.current = setTimeout(() => void flush(), AUTOSAVE_MS);
-    };
-  });
-  const flush = useCallback(() => flushRef.current(), []);
-
-  const setDraft = useCallback(
-    (c: Campaign) => {
-      draftRef.current = c;
-      setDraftState(c);
-      setSaveState("dirty");
-      if (timer.current) clearTimeout(timer.current);
-      timer.current = setTimeout(() => void flush(), AUTOSAVE_MS);
-    },
-    [flush],
-  );
-
-  useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
-
-  // Prowadzący przewinął czas albo zmienił ustawienia: w rundach dociągamy wyniki.
-  const lastRev = useRef(rev);
-  useEffect(() => {
-    if (!rounds || lastRev.current === rev) return;
-    lastRev.current = rev;
-    void openScenario(code, s.id).then((r) => {
-      if (r.ok) setResults(r.opened.results);
-    });
-  }, [rev, rounds, code, s.id]);
 
   const issues = useMemo(() => platform.validate(draft, s.today, (id) => libraryAspect(id)), [draft, platform, s.today]);
 
@@ -119,56 +38,19 @@ export function MetaWorkspace({ code, opened, rev, onBack, onChanged }: { code: 
   };
 
   const doPublish = async () => {
-    setBusy(true);
-    setMessage(null);
-    if (timer.current) clearTimeout(timer.current);
-    if (inflight.current) await inflight.current;
-    const r = await publishCampaign(code, s.id, draftRef.current);
-    setBusy(false);
-    if (!r.ok) return setMessage({ kind: "error", text: r.error });
-    if ("issues" in r.outcome) {
-      setServerIssues(r.outcome.issues);
-      return;
-    }
-    revRef.current = r.outcome.revision;
-    savedRef.current = draftRef.current;
-    setSaveState("saved");
-    setPublished(true);
-    setPublishes(r.outcome.publishes);
-    setGrade(r.outcome.grade);
-    setResults(r.outcome.results);
+    if (!(await w.publish())) return;
     setReview(false);
     setMode("table");
     setBrief(false);
-    onChanged();
-    window.scrollTo({ top: 0 });
   };
 
-  const doDecide = async (d: Decision) => {
-    setMessage(null);
-    const r = await decide(code, s.id, d);
-    if (!r.ok) return setMessage({ kind: "error", text: r.error });
-    setResults(r.results);
-    setMessage({ kind: "info", text: `Zmiana zapisana: działa od dnia ${d.day}.` });
-  };
-
-  const doNext = async () => {
-    const r = await nextRound(code, s.id);
-    if (!r.ok) return setMessage({ kind: "error", text: r.error });
-    setResults(r.results);
-    onChanged();
-  };
+  const doDecide = w.decide;
+  const doNext = w.next;
 
   const doReset = async () => {
-    if (!window.confirm("Zacząć od nowa? Szkic wróci do stanu początkowego (opublikowana wersja i punkty zostają).")) return;
-    const r = await resetScenario(code, s.id);
-    if (!r.ok) return setMessage({ kind: "error", text: r.error });
-    revRef.current = r.revision;
-    savedRef.current = r.draft;
-    draftRef.current = r.draft;
-    setDraftState(r.draft);
-    setSaveState("saved");
-    setMode(r.draft.objective ? "editor" : "table");
+    const d = await w.reset();
+    if (!d) return;
+    setMode(d.objective ? "editor" : "table");
     setSelection({ level: "campaign" });
   };
 
