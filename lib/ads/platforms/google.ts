@@ -310,10 +310,8 @@ function validate(c: Campaign, today: string): Issue[] {
   if (g.maxCpc !== null && !(g.maxCpc >= 0.1)) err("google.maxCpc", "Limit stawki CPC musi wynosić co najmniej 0,10 zł.");
 
   // Ustawienia kampanii
-  if (g.display) warn("google.display", "Sieć reklamowa jest włączona: część budżetu pójdzie na banery na stronach partnerów, a nie na wyszukiwania.");
   if (g.locations.length === 0) err("google.locations", "Wybierz co najmniej jedną lokalizację.");
   for (const l of g.locations) if (!geoOf(l.id)) err("google.locations", "Nieznana lokalizacja.");
-  if (g.locationMode === "interest") warn("google.locationMode", "„Obecność lub zainteresowanie”: reklama wyświetli się też osobom spoza wybranych lokalizacji.");
   if (g.languages.length === 0) err("google.languages", "Wybierz co najmniej jeden język.");
   if (g.audienceMode === "targeting" && g.audiences.length > 0) warn("google.audiences", "Kierowanie na segmenty zawęża zasięg w sieci wyszukiwania. Zwykle wystarczy obserwacja.");
   if (g.schedule && (g.schedule.days.length === 0 || g.schedule.from >= g.schedule.to)) err("google.schedule", "Harmonogram nie obejmuje żadnej godziny.");
@@ -356,10 +354,8 @@ function validate(c: Campaign, today: string): Issue[] {
 
   // Grupy reklam
   if (c.adSets.length === 0) err("adSets", "Dodaj co najmniej jedną grupę reklam.");
-  const allKeywords = c.adSets.filter((s) => s.on).flatMap((s) => s.keywords ?? []);
-  if (allKeywords.length > 0 && negatives.length === 0 && allKeywords.every((k) => parseKeyword(k)?.match === "broad") && !g.aiMax) {
-    warn("google.negatives", "Same słowa w dopasowaniu przybliżonym i żadnych wykluczeń: reklama wyświetli się na wiele niepowiązanych zapytań.");
-  }
+  // Sieci, „zainteresowanie” i same dopasowania przybliżone bez wykluczeń to pułapki, przed którymi Google NIE ostrzega
+  // (oznacza je nawet jako „zalecane”), więc walidacja też milczy: wyłapuje je dopiero ocena.
   c.adSets.forEach((s, i) => {
     const p = `adSets.${i}`;
     if (!s.name.trim()) err(`${p}.name`, "Wpisz nazwę grupy reklam.");

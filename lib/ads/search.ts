@@ -175,7 +175,9 @@ export function termMatches(c: Campaign, m: Market, info = keywordInfo(c, m)): T
   return m.search.queries.map((q) => {
     const blocked = blockedBy(c, q.text);
     const candidates = info.filter((k) => live.has(k.adSetId) && matches(aiMax ? { ...k.keyword, match: "broad" } : k.keyword, q.text, q.related));
-    const best = candidates.sort((a, b) => Number(identical(b.keyword, q.text)) - Number(identical(a.keyword, q.text)) || b.qs - a.qs)[0] ?? null;
+    // Google woli słowo identyczne z zapytaniem (a z identycznych: ścisłe), dopiero potem wyższy ranking.
+    const prio = (k: KeywordInfo) => (identical(k.keyword, q.text) ? (k.keyword.match === "exact" ? 2 : 1) : 0);
+    const best = candidates.sort((a, b) => prio(b) - prio(a) || b.qs - a.qs)[0] ?? null;
     return { query: q, keyword: blocked ? null : best, blocked: best ? blocked : null };
   });
 }
