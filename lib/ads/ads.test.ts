@@ -18,6 +18,7 @@ import { actualCpc, keywordInfo, qualityScore, termMatches } from "./search";
 import { applyAll } from "./draft";
 import { decisionSchema } from "./schema";
 import { reviewAd } from "./policy";
+import { BRIEF_DAYS, clampRoundsDay, resultsView } from "./results";
 import { hashSeed, mulberry32, noise } from "./rng";
 import { campaignSchema } from "./schema";
 import { publicScenario } from "./scenario-types";
@@ -577,5 +578,33 @@ describe("Google Ads", () => {
     expect(roundsFor(s, s.start, [], 3, 11).result.search!.terms.some((t) => /praca|jak samemu/.test(t.text))).toBe(true);
     expect(validDecision({ day: 4, kind: "negative", target: s.start.id, text: '"praca"' }, s.start, 3, 12)).toBeNull();
     expect(validDecision({ day: 4, kind: "negative", target: s.start.id, text: "  " }, s.start, 3, 12)).not.toBeNull();
+  });
+});
+
+describe("widok wyników (wspólny dla gry i piaskownicy)", () => {
+  it("brief: 7 dni symulacji, ocena z publikacji, bez punktów odniesienia", () => {
+    const s = scenarioFor("meta-brief-szprycha", 0)!;
+    const grade = gradeFor(s, s.reference, 1);
+    const v = resultsView(s, s.reference, { seed: 5, grade });
+    expect(v.day).toBe(BRIEF_DAYS);
+    expect(v.final).toBe(true);
+    expect(v.grade).toEqual(grade);
+    expect(v.passiveProfit).toBeNull();
+    expect(v.sim).toEqual(simulateFor(s, s.reference, 5, BRIEF_DAYS));
+  });
+
+  it("rundy: dzień przycięty do zakresu, ocena i lekcje dopiero w ostatnim dniu", () => {
+    const s = scenarioFor("meta-rounds-szprycha", 0)!;
+    const r = s.rounds!;
+    expect(clampRoundsDay(s, 0)).toBe(r.firstDay);
+    expect(clampRoundsDay(s, 99)).toBe(r.lastDay);
+    const mid = resultsView(s, s.start, { seed: 5, grade: null, day: r.firstDay });
+    expect(mid.final).toBe(false);
+    expect(mid.grade).toBeNull();
+    const end = resultsView(s, s.start, { seed: 5, grade: null, day: r.lastDay });
+    expect(end.final).toBe(true);
+    expect(end.grade).toEqual(roundsFor(s, s.start, [], r.lastDay, 5).grade);
+    expect(end.oracleProfit).not.toBeNull();
+    expect(end.lessons).toEqual(r.lessons);
   });
 });

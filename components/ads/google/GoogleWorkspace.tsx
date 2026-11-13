@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { OpenedScenario } from "@/app/gra/ads-actions";
+import type { AdsBackend } from "../backend";
 import { newId } from "@/lib/ads/draft";
 import { day as dayLabel, zl } from "@/lib/ads/format";
 import { parseKeyword } from "@/lib/ads/keywords";
@@ -34,8 +35,8 @@ const RAIL = [
 ] as const;
 
 /** Panel Google Ads dla jednego scenariusza: szyna z „Utwórz”, menu strony, tabele, kreator i wyniki. */
-export function GoogleWorkspace({ code, opened, rev, onBack, onChanged }: { code: string; opened: OpenedScenario; rev: number; onBack: () => void; onChanged: () => void }) {
-  const w = useWorkspace({ code, opened, rev, onChanged });
+export function GoogleWorkspace({ backend, opened, rev, onBack, onChanged }: { backend: AdsBackend; opened: OpenedScenario; rev: number; onBack: () => void; onChanged: () => void }) {
+  const w = useWorkspace({ backend, opened, rev, onChanged });
   const { scenario: s, rounds, draft, setDraft, saveState, flush, busy, published, publishes, grade, results, message, setMessage, serverIssues, setServerIssues } = w;
   const [mode, setMode] = useState<"table" | "new" | "wizard">(!opened.published && opened.draft.google && s.kind === "brief" ? "wizard" : "table");
   const [view, setView] = useState<View>(opened.published ? "overview" : "campaigns");

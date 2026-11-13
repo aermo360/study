@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { OpenedScenario } from "@/app/gra/ads-actions";
+import type { AdsBackend } from "../backend";
 import { libraryAspect } from "@/lib/ads/creatives/library";
 import { changeObjective, createWithObjective, newId } from "@/lib/ads/draft";
 import { zl } from "@/lib/ads/format";
@@ -16,9 +17,9 @@ import { ObjectiveDialog } from "./ObjectiveDialog";
 import { ReviewDialog } from "./ReviewDialog";
 
 /** Menedżer reklam Meta dla jednego scenariusza: tabela kampanii, edytor, publikacja, wyniki i rundy. */
-export function MetaWorkspace({ code, opened, rev, onBack, onChanged }: { code: string; opened: OpenedScenario; rev: number; onBack: () => void; onChanged: () => void }) {
+export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { backend: AdsBackend; opened: OpenedScenario; rev: number; onBack: () => void; onChanged: () => void }) {
   const platform = metaPlatform;
-  const w = useWorkspace({ code, opened, rev, onChanged });
+  const w = useWorkspace({ backend, opened, rev, onChanged });
   const { scenario: s, rounds, draft, setDraft, saveState, flush, busy, published, publishes, grade, results, message, setMessage, serverIssues, setServerIssues } = w;
 
   const [mode, setMode] = useState<"table" | "editor">(!rounds && !opened.published && opened.draft.objective ? "editor" : "table");

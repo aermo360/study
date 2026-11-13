@@ -7,24 +7,19 @@
 import { z } from "zod";
 import { CODE_RE } from "@/lib/game/clock";
 import { addEvent, clockOf, currentPlayer, sessionByCode, type GamePlayerRow, type GameSessionRow } from "@/lib/game/data";
-import { applyAll } from "@/lib/ads/draft";
 import * as data from "@/lib/ads/data";
-import { gradeFor, policyFor, roundsFor, simulateFor, validateFor } from "@/lib/ads/engine";
-import type { Campaign, Decision, Grade, Issue } from "@/lib/ads/model";
-import type { PolicyFinding } from "@/lib/ads/policy";
+import { gradeFor, validateFor } from "@/lib/ads/engine";
+import { clampRoundsDay, resultsView, type ResultsView } from "@/lib/ads/results";
+import type { Campaign, Grade, Issue } from "@/lib/ads/model";
 import { validDecision } from "@/lib/ads/rounds";
 import { campaignSchema, decisionSchema } from "@/lib/ads/schema";
 import { publicScenario, type PublicScenario, type Scenario } from "@/lib/ads/scenario-types";
 import { SCENARIO_LIST, scenarioFor, type ScenarioSummary } from "@/lib/ads/scenarios";
-import type { SimResult } from "@/lib/ads/simulate";
 import { hashSeed } from "@/lib/ads/rng";
 import { takeAttempt } from "@/lib/rate-limit";
 
 export type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
 const fail = (error: string) => ({ ok: false as const, error });
-
-/** Ile dni symulujemy po publikacji w briefie i „napraw konto”. */
-const BRIEF_DAYS = 7;
 
 type Ctx = { session: GameSessionRow; player: GamePlayerRow; config: data.AdConfigRow };
 
@@ -58,33 +53,17 @@ const simSeed = (ctx: Ctx, scenarioId: string) => hashSeed(ctx.session.id, ctx.p
 
 /** Dzień rund: przy tempie prowadzącego wspólny dla sesji, przy tempie własnym zapisany w kampanii. */
 function roundsDay(s: Scenario, ctx: Ctx, row: data.AdCampaignRow): number {
-  const r = s.rounds!;
-  const raw = ctx.config.pacing === "lecturer" ? ctx.config.simDay : row.day;
-  return Math.min(r.lastDay, Math.max(r.firstDay, raw));
+  return clampRoundsDay(s, ctx.config.pacing === "lecturer" ? ctx.config.simDay : row.day);
 }
 
 // ── Typy dla klienta ────────────────────────────────────────────────────────────
+
+export type { ResultsView };
 
 export type ScenarioCard = ScenarioSummary & { state: "new" | "draft" | "published"; pct: number | null; points: number | null; publishes: number };
 
 export type AdsHome = { nickname: string; emoji: string; status: string; pacing: "self" | "lecturer"; rev: number; scenarios: ScenarioCard[] };
 
-export type ResultsView = {
-  sim: SimResult;
-  /** Ostatni pokazany dzień i (w rundach) ostatni dzień kampanii. */
-  day: number;
-  lastDay: number;
-  /** Kampania po decyzjach do dziś (aktualne budżety i statusy). */
-  current: Campaign;
-  decisions: Decision[];
-  policy: Record<string, PolicyFinding[]>;
-  grade: Grade | null;
-  final: boolean;
-  /** Po zakończeniu rund: punkty odniesienia. */
-  passiveProfit: number | null;
-  oracleProfit: number | null;
-  lessons: string[];
-};
 
 export type OpenedScenario = {
   scenario: PublicScenario;
@@ -141,43 +120,15 @@ export async function openScenario(code: string, scenarioId: string): Promise<Re
 async function resultsOf(ctx: Ctx, s: Scenario, row: data.AdCampaignRow): Promise<ResultsView | null> {
   const published = data.parseCampaign(row.published);
   if (!published) return null;
-  const policy = policyFor(s, published);
-  if (s.kind !== "rounds" || !s.rounds) {
-    return {
-      sim: simulateFor(s, published, simSeed(ctx, s.id), BRIEF_DAYS),
-      day: BRIEF_DAYS,
-      lastDay: BRIEF_DAYS,
-      current: published,
-      decisions: [],
-      policy,
-      grade: row.grade ?? null,
-      final: true,
-      passiveProfit: null,
-      oracleProfit: null,
-      lessons: [],
-    };
+  const rounds = s.kind === "rounds" && !!s.rounds;
+  const decisions = rounds ? await data.decisionsOf(row.id) : [];
+  const view = resultsView(s, published, { seed: simSeed(ctx, s.id), grade: row.grade ?? null, decisions, day: rounds ? roundsDay(s, ctx, row) : undefined });
+  // Koniec rund: ocena trafia do kampanii i do punktów sesji (raz, albo gdy się zmieniła).
+  if (rounds && view.final && view.grade && (!row.grade || row.grade.pct !== view.grade.pct)) {
+    await data.setGrade(row.id, view.grade);
+    await data.recordPoints(ctx.session.id, ctx.player.id, s.id, view.grade, 1);
   }
-  const day = roundsDay(s, ctx, row);
-  const decisions = await data.decisionsOf(row.id);
-  const r = roundsFor(s, published, decisions, day, simSeed(ctx, s.id));
-  const final = day >= s.rounds.lastDay;
-  if (final && (!row.grade || row.grade.pct !== r.grade.pct)) {
-    await data.setGrade(row.id, r.grade);
-    await data.recordPoints(ctx.session.id, ctx.player.id, s.id, r.grade, 1);
-  }
-  return {
-    sim: r.result,
-    day,
-    lastDay: s.rounds.lastDay,
-    current: applyAll(published, decisions, day + 1),
-    decisions,
-    policy,
-    grade: final ? r.grade : null,
-    final,
-    passiveProfit: final ? r.passiveProfit : null,
-    oracleProfit: final ? r.oracleProfit : null,
-    lessons: final ? s.rounds.lessons : [],
-  };
+  return view;
 }
 
 // ── Zapisy ──────────────────────────────────────────────────────────────────────

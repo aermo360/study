@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { OpenedScenario } from "@/app/gra/ads-actions";
+import type { AdsBackend } from "../backend";
 import { libraryAspect } from "@/lib/ads/creatives/library";
 import { changeObjective, createWithObjective, newId } from "@/lib/ads/draft";
 import type { Campaign } from "@/lib/ads/model";
@@ -35,9 +36,9 @@ function createTikTok(objective: string, start: string, identity: string): Campa
 }
 
 /** TikTok Ads Manager dla jednego scenariusza: czarny pasek, tabela, kreator celu, edytor, publikacja i wyniki. */
-export function TikTokWorkspace({ code, opened, rev, onBack, onChanged }: { code: string; opened: OpenedScenario; rev: number; onBack: () => void; onChanged: () => void }) {
+export function TikTokWorkspace({ backend, opened, rev, onBack, onChanged }: { backend: AdsBackend; opened: OpenedScenario; rev: number; onBack: () => void; onChanged: () => void }) {
   const platform = tiktokPlatform;
-  const w = useWorkspace({ code, opened, rev, onChanged });
+  const w = useWorkspace({ backend, opened, rev, onChanged });
   const { scenario: s, rounds, draft, setDraft, saveState, flush, busy, published, publishes, grade, results, message, setMessage, serverIssues, setServerIssues } = w;
 
   const [mode, setMode] = useState<"table" | "editor" | "objective">(!opened.published && opened.draft.objective ? "editor" : "table");

@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { adsHome, openScenario, type AdsHome, type OpenedScenario } from "@/app/gra/ads-actions";
+import { gameBackend } from "./backend";
 import { GoogleWorkspace } from "./google/GoogleWorkspace";
 import { MetaWorkspace } from "./meta/MetaWorkspace";
 import { TikTokWorkspace } from "./tiktok/TikTokWorkspace";
@@ -21,6 +22,7 @@ export function AdsClient({ code }: { code: string }) {
   const [home, setHome] = useState<AdsHome | null>(null);
   const [opened, setOpened] = useState<OpenedScenario | null>(null);
   const [error, setError] = useState("");
+  const backend = useMemo(() => gameBackend(code), [code]);
   const [state, setState] = useState<{ status: string; rev: number } | null>(null);
 
   const loadHome = useCallback(async () => {
@@ -108,7 +110,7 @@ export function AdsClient({ code }: { code: string }) {
             return (
               <Workspace
                 key={opened.scenario.id}
-                code={code}
+                backend={backend}
                 opened={opened}
                 rev={state?.rev ?? 0}
                 onBack={() => {

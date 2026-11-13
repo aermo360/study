@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { decide, nextRound, openScenario, publishCampaign, resetScenario, saveDraft, type OpenedScenario, type ResultsView } from "@/app/gra/ads-actions";
+import type { OpenedScenario, ResultsView } from "@/app/gra/ads-actions";
+import type { AdsBackend } from "./backend";
 import type { Campaign, Decision, Grade, Issue } from "@/lib/ads/model";
 
 const AUTOSAVE_MS = 1500;
@@ -13,7 +14,7 @@ export type Message = { kind: "error" | "info"; text: string } | null;
  * Stan konta reklamowego jednego scenariusza, wspólny dla platform: szkic z autozapisem (jedno żądanie naraz,
  * 1,5 s po ostatniej zmianie), publikacja, ocena, wyniki i decyzje w rundach. Wygląd robi workspace platformy.
  */
-export function useWorkspace({ code, opened, rev, onChanged }: { code: string; opened: OpenedScenario; rev: number; onChanged: () => void }) {
+export function useWorkspace({ backend, opened, rev, onChanged }: { backend: AdsBackend; opened: OpenedScenario; rev: number; onChanged: () => void }) {
   const s = opened.scenario;
   const rounds = s.kind === "rounds";
 
@@ -48,7 +49,7 @@ export function useWorkspace({ code, opened, rev, onChanged }: { code: string; o
       setSaveState("saving");
       let ok = true;
       const run = (async () => {
-        const r = await saveDraft(code, s.id, revRef.current, snapshot);
+        const r = await backend.save(s.id, revRef.current, snapshot);
         if (r.ok) {
           revRef.current = r.revision;
           savedRef.current = snapshot;
@@ -92,10 +93,10 @@ export function useWorkspace({ code, opened, rev, onChanged }: { code: string; o
   useEffect(() => {
     if (!rounds || lastRev.current === rev) return;
     lastRev.current = rev;
-    void openScenario(code, s.id).then((r) => {
+    void backend.open(s.id).then((r) => {
       if (r.ok) setResults(r.opened.results);
     });
-  }, [rev, rounds, code, s.id]);
+  }, [rev, rounds, backend, s.id]);
 
   /** Publikacja; zwraca true, gdy się udała (wtedy workspace przechodzi do tabeli z wynikami). */
   const publish = async (): Promise<boolean> => {
@@ -103,7 +104,7 @@ export function useWorkspace({ code, opened, rev, onChanged }: { code: string; o
     setMessage(null);
     if (timer.current) clearTimeout(timer.current);
     if (inflight.current) await inflight.current;
-    const r = await publishCampaign(code, s.id, draftRef.current);
+    const r = await backend.publish(s.id, draftRef.current);
     setBusy(false);
     if (!r.ok) {
       setMessage({ kind: "error", text: r.error });
@@ -127,14 +128,14 @@ export function useWorkspace({ code, opened, rev, onChanged }: { code: string; o
 
   const decideNow = async (d: Decision) => {
     setMessage(null);
-    const r = await decide(code, s.id, d);
+    const r = await backend.decide(s.id, d);
     if (!r.ok) return setMessage({ kind: "error", text: r.error });
     setResults(r.results);
     setMessage({ kind: "info", text: `Zmiana zapisana: działa od dnia ${d.day}.` });
   };
 
   const next = async () => {
-    const r = await nextRound(code, s.id);
+    const r = await backend.next(s.id);
     if (!r.ok) return setMessage({ kind: "error", text: r.error });
     setResults(r.results);
     onChanged();
@@ -143,7 +144,7 @@ export function useWorkspace({ code, opened, rev, onChanged }: { code: string; o
   /** Szkic wraca do stanu początkowego; zwraca nowy szkic albo null (anulowano / błąd). */
   const reset = async (): Promise<Campaign | null> => {
     if (!window.confirm("Zacząć od nowa? Szkic wróci do stanu początkowego (opublikowana wersja i punkty zostają).")) return null;
-    const r = await resetScenario(code, s.id);
+    const r = await backend.reset(s.id);
     if (!r.ok) {
       setMessage({ kind: "error", text: r.error });
       return null;
