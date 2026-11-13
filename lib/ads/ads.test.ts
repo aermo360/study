@@ -11,6 +11,11 @@ import { commonErrors, gradeCampaign, gradeFix, publishFactor, SLIDES } from "./
 import type { Campaign } from "./model";
 import { metaPlatform } from "./platforms/meta";
 import { ALL_HOURS, tiktokPlatform } from "./platforms/tiktok";
+import { adStrength, createGoogleCampaign, googlePlatform } from "./platforms/google";
+import { excludes, formatKeyword, matches, parseKeyword, parseKeywordList } from "./keywords";
+import { actualCpc, keywordInfo, qualityScore, termMatches } from "./search";
+import { applyAll } from "./draft";
+import { decisionSchema } from "./schema";
 import { reviewAd } from "./policy";
 import { hashSeed, mulberry32, noise } from "./rng";
 import { campaignSchema } from "./schema";
@@ -102,6 +107,7 @@ describe("scenariusze", () => {
     const refs = [
       ...Object.values(SLIDES),
       ...Object.values(tiktokPlatform.slides ?? {}),
+      ...Object.values(googlePlatform.slides ?? {}),
       ...scenarios.flatMap((s) => (s.seeds ?? []).flatMap((x) => (x.slide ? [x.slide] : []))),
     ];
     for (const r of refs) {
@@ -395,5 +401,166 @@ describe("TikTok", () => {
   it("kreacje TikToka w bibliotece są pionowe tam, gdzie powinny", () => {
     for (const id of ["kr-creator-spark", "kr-drop-test", "sn-unbox", "sn-legit"]) expect(creativeOf(id)?.aspect, id).toBe("9:16");
     expect(creativeOf("kr-banner")?.aspect).toBe("16:9");
+  });
+});
+
+describe("Google Ads", () => {
+  const brief = scenarioFor("google-brief-hydraulik", 0)!;
+  const fix = scenarioFor("google-fix-agd", 0)!;
+  const market = { brief: brief.brief, search: brief.search! };
+  const pool = brief.search!.queries;
+  const matched = (raw: string) => pool.filter((q) => matches(parseKeyword(raw)!, q.text, q.related)).length;
+
+  it("wzorzec: co najmniej 90 pkt, 0 błędów walidacji i zysk (każdy wariant miasta)", () => {
+    for (const v of [0, 1, 2]) {
+      const s = scenarioFor("google-brief-hydraulik", v)!;
+      const g = gradeFor(s, s.reference, 1);
+      expect(g.points).toBeGreaterThanOrEqual(90);
+      expect(validateFor(s, s.reference).filter((i) => i.level === "error")).toEqual([]);
+      expect(simulateFor(s, s.reference, 7, 7).profit).toBeGreaterThan(0);
+    }
+    expect(scenarioFor("google-brief-hydraulik", 1)!.brief.budget.amount).not.toBe(scenarioFor("google-brief-hydraulik", 0)!.brief.budget.amount);
+    expect(simulateFor(fix, fix.reference, 7, 7).profit).toBeGreaterThan(simulateFor(fix, fix.start, 7, 7).profit);
+  });
+
+  it("zapis słów kluczowych jak w panelu", () => {
+    expect(parseKeyword("[Hydraulik Wrocław]")).toEqual({ text: "hydraulik wrocław", match: "exact" });
+    expect(parseKeyword('"hydraulik 24h"')).toEqual({ text: "hydraulik 24h", match: "phrase" });
+    expect(parseKeyword("hydraulik")).toEqual({ text: "hydraulik", match: "broad" });
+    expect(formatKeyword({ text: "a b", match: "phrase" })).toBe('"a b"');
+    expect(parseKeywordList("hydraulik\n[hydraulik]\nhydraulik\n\n")).toEqual(["hydraulik", "[hydraulik]"]);
+  });
+
+  it("dopasowanie ścisłe łapie mniej zapytań niż do wyrażenia, a to mniej niż przybliżone", () => {
+    const exact = matched("[hydraulik wrocław]");
+    const phrase = matched('"hydraulik wrocław"');
+    const broad = matched("hydraulik wrocław");
+    expect(exact).toBeGreaterThan(0);
+    expect(exact).toBeLessThan(phrase);
+    expect(phrase).toBeLessThan(broad);
+    // Przybliżone łapie też pracę i „zrób to sam”, ścisłe nie.
+    expect(matches(parseKeyword("hydraulik wrocław")!, "praca hydraulik wrocław")).toBe(true);
+    expect(matches(parseKeyword("[hydraulik wrocław]")!, "praca hydraulik wrocław")).toBe(false);
+    expect(matches(parseKeyword("[hydraulik wrocław]")!, "wrocław hydraulik")).toBe(true);
+  });
+
+  it("wykluczające słowo kluczowe usuwa zapytanie z kampanii", () => {
+    const c = clone(brief.reference);
+    c.google!.negatives = [];
+    const before = termMatches(c, market).find((t) => t.query.text === "praca hydraulik wrocław");
+    expect(before?.keyword).not.toBeNull();
+    c.google!.negatives = ['"praca"'];
+    const after = termMatches(c, market).find((t) => t.query.text === "praca hydraulik wrocław");
+    expect(after?.keyword).toBeNull();
+    expect(after?.blocked?.text).toBe("praca");
+    expect(excludes(parseKeyword("[praca]")!, "praca hydraulik wrocław")).toBe(false);
+    // Po wykluczeniu zapytanie nie kosztuje nic w symulacji.
+    const r = simulateFor(brief, c, 3, 7);
+    expect(r.search!.terms.find((t) => t.text === "praca hydraulik wrocław")).toBeUndefined();
+  });
+
+  it("wyższy Wynik jakości obniża CPC przy tym samym rankingu", () => {
+    const rank = 60;
+    const competitor = 56;
+    const high = actualCpc(rank, 8, competitor, rank / 8);
+    const low = actualCpc(rank, 4, competitor, rank / 4);
+    expect(high).toBeLessThan(low);
+    expect(qualityScore({ ctr: "above", relevance: "above", landing: "above" })).toBe(10);
+    expect(qualityScore({ ctr: "below", relevance: "below", landing: "below" })).toBe(1);
+  });
+
+  it("składowe Wyniku jakości: słowo w nagłówkach i właściwa podstrona", () => {
+    const good = keywordInfo(brief.reference, market).find((k) => k.raw === '"udrażnianie rur"')!;
+    expect(good.relevance).toBe("above");
+    expect(good.landing).toBe("above");
+    const c = clone(brief.reference);
+    c.adSets[1].ads[0].rsa!.headlines = c.adSets[1].ads[0].rsa!.headlines.map((h) => ({ ...h, text: "Szybko i tanio" }));
+    c.adSets[1].ads[0].url = "https://szybkikran.pl/kariera";
+    const bad = keywordInfo(c, market).find((k) => k.raw === '"udrażnianie rur"')!;
+    expect(bad.relevance).toBe("below");
+    expect(bad.landing).toBe("below");
+    expect(bad.qs).toBeLessThan(good.qs);
+  });
+
+  it("za mały budżet obniża udział w wyświetleniach (utracony z powodu budżetu)", () => {
+    const full = simulateFor(brief, brief.reference, 5, 7).search!.share;
+    const c = clone(brief.reference);
+    c.budget = { kind: "daily", amount: 20 };
+    const poor = simulateFor(brief, c, 5, 7).search!.share;
+    expect(poor.won).toBeLessThan(full.won * 0.5);
+    expect(poor.lostBudget).toBeGreaterThan(0.4);
+    expect(simulateFor(brief, c, 5, 7).campaign.total.spend).toBeLessThanOrEqual(20 * 7 + 0.01);
+  });
+
+  it("sieć reklamowa i „zainteresowanie” zjadają budżet bez klientów", () => {
+    const base = simulateFor(brief, brief.reference, 5, 7);
+    const c = clone(brief.reference);
+    c.google!.display = true;
+    c.google!.locationMode = "interest";
+    const worse = simulateFor(brief, c, 5, 7);
+    expect(worse.search!.display!.cost).toBeGreaterThan(0);
+    expect(worse.campaign.total.outcomes).toBeLessThan(base.campaign.total.outcomes);
+    expect(gradeFor(brief, c, 1).pct).toBeLessThan(gradeFor(brief, brief.reference, 1).pct);
+  });
+
+  it("same przybliżone bez wykluczeń: ocena i walidacja to wyłapują", () => {
+    const c = clone(brief.reference);
+    c.google!.negatives = [];
+    for (const s of c.adSets) s.keywords = (s.keywords ?? []).map((k) => parseKeyword(k)!.text);
+    const g = gradeFor(brief, c, 1);
+    expect(g.items.find((i) => i.id === "matching")!.ok).toBe(false);
+    expect(validateFor(brief, c).some((i) => i.path === "google.negatives" && i.level === "warning")).toBe(true);
+    expect(simulateFor(brief, c, 5, 7).search!.terms.some((t) => t.text.includes("praca"))).toBe(true);
+  });
+
+  it("walidacja: limity znaków RSA, brak celów konwersji, za mało nagłówków", () => {
+    const c = clone(brief.reference);
+    c.adSets[0].ads[0].rsa!.headlines[0].text = "x".repeat(31);
+    c.adSets[0].ads[0].rsa!.descriptions[0].text = "y".repeat(91);
+    c.google!.conversionGoals = [];
+    const errors = validateFor(brief, c).filter((i) => i.level === "error").map((i) => i.path);
+    expect(errors).toContain("adSets.0.ads.0.headlines.0");
+    expect(errors).toContain("adSets.0.ads.0.descriptions.0");
+    expect(errors).toContain("google.conversionGoals");
+    const fresh = createGoogleCampaign("leads", "2027-01-11", { campaign: "c", adSet: "s", ad: "a" });
+    const freshErrors = validateFor(brief, fresh).filter((i) => i.level === "error").map((i) => i.path);
+    expect(freshErrors).toEqual(expect.arrayContaining(["budget", "adSets.0.keywords", "adSets.0.ads.0.headlines", "adSets.0.ads.0.url"]));
+    // Domyślnie Google włącza sieć reklamową i „zainteresowanie”: to pułapki, które student ma wyłączyć.
+    expect(fresh.google!.display).toBe(true);
+    expect(fresh.google!.locationMode).toBe("interest");
+  });
+
+  it("siła reklamy: niekompletna, słaba i doskonała", () => {
+    expect(adStrength(undefined, []).level).toBe("incomplete");
+    const ref = brief.reference.adSets[0];
+    expect(["good", "excellent"]).toContain(adStrength(ref.ads[0].rsa, ref.keywords ?? []).level);
+    const broken = fix.start.adSets[0];
+    expect(adStrength(broken.ads[0].rsa, broken.keywords ?? []).level).toBe("poor");
+  });
+
+  it("schemat przyjmuje kampanię Google, publiczny scenariusz nie zdradza puli zapytań", () => {
+    expect(campaignSchema.safeParse(brief.reference).success).toBe(true);
+    const p = publicScenario(brief) as Record<string, unknown>;
+    expect(p.search).toBeUndefined();
+    expect(JSON.stringify(p)).not.toContain("intent");
+    expect((p.ideas as unknown[]).length).toBeGreaterThan(5);
+  });
+
+  it("decyzje Google: wykluczenie, słowo kluczowe i stawka", () => {
+    for (const d of [
+      { day: 4, kind: "negative", target: "c-gh", text: '"praca"' },
+      { day: 4, kind: "keyword", target: "g-gh-1", text: "[hydraulik 24h]" },
+      { day: 4, kind: "bid", target: "c-gh", amount: 40 },
+    ]) expect(decisionSchema.safeParse(d).success).toBe(true);
+    const c = clone(brief.reference);
+    c.google!.negatives = [];
+    const after = applyAll(c, [
+      { day: 4, kind: "negative", target: "c-gh", text: '"praca"' },
+      { day: 4, kind: "keyword", target: "g-gh-1", text: "[hydraulik 24h]" },
+      { day: 4, kind: "bid", target: "c-gh", amount: 40 },
+    ], 4);
+    expect(after.google!.negatives).toEqual(['"praca"']);
+    expect(after.adSets[0].keywords).toContain("[hydraulik 24h]");
+    expect(after.google!.target).toBe(40);
   });
 });
