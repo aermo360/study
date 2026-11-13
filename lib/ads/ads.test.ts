@@ -4,6 +4,7 @@ import { hasHidden } from "./creatives/hidden";
 import { CREATIVES, creativeOf } from "./creatives/library";
 import { changeObjective, createWithObjective } from "./draft";
 import { ctxFor, gradeFor, policyFor, roundsFor, simulateFor, validateFor } from "./engine";
+import { validDecision } from "./rounds";
 import { estimateAudience } from "./estimate";
 import { creativeQualityFor, daypartFactor, fatigue, learningState, seasonality, sparkFactor } from "./factors";
 import { ageShare, overlapUsers, usersIn } from "./geo";
@@ -503,13 +504,14 @@ describe("Google Ads", () => {
     expect(gradeFor(brief, c, 1).pct).toBeLessThan(gradeFor(brief, brief.reference, 1).pct);
   });
 
-  it("same przybliżone bez wykluczeń: ocena i walidacja to wyłapują", () => {
+  it("same przybliżone bez wykluczeń: wyłapuje to ocena (Google nie ostrzega)", () => {
     const c = clone(brief.reference);
     c.google!.negatives = [];
     for (const s of c.adSets) s.keywords = (s.keywords ?? []).map((k) => parseKeyword(k)!.text);
     const g = gradeFor(brief, c, 1);
     expect(g.items.find((i) => i.id === "matching")!.ok).toBe(false);
-    expect(validateFor(brief, c).some((i) => i.path === "google.negatives" && i.level === "warning")).toBe(true);
+    // Google nie ostrzega przed dopasowaniem przybliżonym bez wykluczeń: wyłapuje to dopiero ocena.
+    expect(validateFor(brief, c).some((i) => i.path === "google.negatives")).toBe(false);
     expect(simulateFor(brief, c, 5, 7).search!.terms.some((t) => t.text.includes("praca"))).toBe(true);
   });
 
@@ -562,5 +564,18 @@ describe("Google Ads", () => {
     expect(after.google!.negatives).toEqual(['"praca"']);
     expect(after.adSets[0].keywords).toContain("[hydraulik 24h]");
     expect(after.google!.target).toBe(40);
+  });
+
+  it("rundy: wykluczenia z raportu haseł dają wyraźnie więcej zysku niż brak decyzji", () => {
+    const s = scenarioFor("google-rounds-hydraulik", 0)!;
+    const none = roundsFor(s, s.start, [], 12, 11);
+    const ideal = roundsFor(s, s.start, s.rounds!.ideal, 12, 11);
+    expect(none.oracleProfit).toBeGreaterThan(none.passiveProfit * 1.2);
+    expect(ideal.grade.pct).toBeGreaterThanOrEqual(90);
+    expect(none.grade.pct).toBeLessThanOrEqual(40);
+    // Po 3 dniach raport haseł pokazuje śmieciowe zapytania, które student może wykluczyć.
+    expect(roundsFor(s, s.start, [], 3, 11).result.search!.terms.some((t) => /praca|jak samemu/.test(t.text))).toBe(true);
+    expect(validDecision({ day: 4, kind: "negative", target: s.start.id, text: '"praca"' }, s.start, 3, 12)).toBeNull();
+    expect(validDecision({ day: 4, kind: "negative", target: s.start.id, text: "  " }, s.start, 3, 12)).not.toBeNull();
   });
 });

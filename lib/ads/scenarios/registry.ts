@@ -6,6 +6,7 @@ import type { PlatformId } from "../model";
 import type { Scenario } from "../scenario-types";
 import { hydraulikBrief } from "./google-brief-hydraulik";
 import { agdFix } from "./google-fix-agd";
+import { hydraulikRounds } from "./google-rounds-hydraulik";
 import { kawiarniaBrief } from "./meta-brief-kawiarnia";
 import { szprychaBrief } from "./meta-brief-szprycha";
 import { kwiaciarniaFix } from "./meta-fix-kwiaciarnia";
@@ -24,6 +25,7 @@ const DEFS: Def[] = [
   { id: "tiktok-fix-sznurowka", variants: 1, build: () => sznurowkaFix() },
   { id: "google-brief-hydraulik", variants: 3, build: hydraulikBrief },
   { id: "google-fix-agd", variants: 1, build: () => agdFix() },
+  { id: "google-rounds-hydraulik", variants: 1, build: () => hydraulikRounds() },
 ];
 
 export type ScenarioSummary = { id: string; title: string; lead: string; kind: Scenario["kind"]; platform: PlatformId; minutes: number; maxPoints: number };
@@ -48,4 +50,5 @@ export const presets: { id: string; label: string; scenarios: string[] }[] = [
   { id: "zajecia-2", label: "Zajęcia 2: rundy optymalizacji + brief", scenarios: ["meta-rounds-szprycha", "meta-brief-kawiarnia"] },
   { id: "zajecia-2027-01-10", label: "Zajęcia 10.01.2027: TikTok (brief + napraw konto)", scenarios: ["tiktok-brief-kropka", "tiktok-fix-sznurowka"] },
   { id: "zajecia-2027-01-10-google", label: "Zajęcia 10.01.2027: Google Ads (brief + napraw konto)", scenarios: ["google-brief-hydraulik", "google-fix-agd"] },
+  { id: "google-rundy", label: "Google Ads: rundy optymalizacji (raport wyszukiwanych haseł)", scenarios: ["google-rounds-hydraulik", "google-brief-hydraulik"] },
 ];
