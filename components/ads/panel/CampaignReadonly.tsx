@@ -69,7 +69,7 @@ export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario,
                 <ul>
                   {decisions.map((d, i) => (
                     <li key={i}>
-                      dzień {d.day}: {d.kind === "toggle" ? `${d.on ? "włącz" : "wyłącz"} ${d.target}` : d.kind === "budget" ? `budżet ${d.target} → ${d.amount} zł` : `kreacja ${d.target} → ${d.mediaId}`}
+                      dzień {d.day}: {decisionText(d)}
                     </li>
                   ))}
                 </ul>
@@ -81,4 +81,21 @@ export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario,
       </div>
     </div>
   );
+}
+
+function decisionText(d: Decision): string {
+  switch (d.kind) {
+    case "toggle":
+      return `${d.on ? "włącz" : "wyłącz"} ${d.target}`;
+    case "budget":
+      return `budżet ${d.target} → ${d.amount} zł`;
+    case "swap":
+      return `kreacja ${d.target} → ${d.mediaId}`;
+    case "negative":
+      return `wykluczające słowo kluczowe ${d.text}`;
+    case "keyword":
+      return `słowo kluczowe ${d.text} w grupie ${d.target}`;
+    case "bid":
+      return `stawka ${d.target} → ${d.amount} zł`;
+  }
 }

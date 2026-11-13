@@ -27,6 +27,7 @@ import {
 import { addDays, scheduleDays, type Ad, type Aspect, type Campaign, type Decision, type MediaRef } from "./model";
 import { goalOf, type PlatformDef, type ResultKind } from "./platforms/types";
 import { hashSeed, mulberry32, noise } from "./rng";
+import type { SearchReport } from "./search";
 import type { Scenario } from "./scenario-types";
 
 export type CreativeTraits = { hook: number; native: number; text: number; relevance: number };
@@ -83,6 +84,8 @@ export type SimResult = {
   adSets: EntityResult[];
   ads: EntityResult[];
   profit: number;
+  /** Google: słowa kluczowe z Wynikiem jakości, wyszukiwane hasła i udział w wyświetleniach. */
+  search?: SearchReport;
 };
 
 const ZERO: Metrics = { spend: 0, impressions: 0, reach: 0, clicks: 0, lpv: 0, outcomes: 0, revenue: 0, tracked: 0, trackedValue: 0, results: 0 };

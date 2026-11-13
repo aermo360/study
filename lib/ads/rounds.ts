@@ -3,6 +3,7 @@
  * Ocena porównuje zysk z dwoma punktami odniesienia: „nic nie rób” i „decyzje wzorcowe”.
  */
 import { finish } from "./grade";
+import { parseKeyword } from "./keywords";
 import type { Campaign, Decision, Grade, GradeItem } from "./model";
 import type { Scenario } from "./scenario-types";
 import { simulate, type SimInput, type SimResult } from "./simulate";
@@ -10,12 +11,15 @@ import { simulate, type SimInput, type SimResult } from "./simulate";
 export type RoundsBase = Omit<SimInput, "campaign" | "decisions" | "days">;
 
 /** Wyniki ucznia, bierne i wzorcowe do tego samego dnia. */
-export function roundsComparison(base: RoundsBase, campaign: Campaign, decisions: Decision[], ideal: Decision[], day: number): { student: SimResult; passive: SimResult; oracle: SimResult } {
-  return {
-    student: simulate({ ...base, campaign, decisions, days: day }),
-    passive: simulate({ ...base, campaign, decisions: [], days: day }),
-    oracle: simulate({ ...base, campaign, decisions: ideal, days: day }),
-  };
+export function roundsComparison(
+  base: RoundsBase,
+  campaign: Campaign,
+  decisions: Decision[],
+  ideal: Decision[],
+  day: number,
+  run: (c: Campaign, d: Decision[], days: number) => SimResult = (c, d, days) => simulate({ ...base, campaign: c, decisions: d, days }),
+): { student: SimResult; passive: SimResult; oracle: SimResult } {
+  return { student: run(campaign, decisions, day), passive: run(campaign, [], day), oracle: run(campaign, ideal, day) };
 }
 
 /** Czy decyzja nie łamie zasad (np. dzień w przyszłości przy tempie prowadzącego jest dozwolony, w przeszłości nie). */
@@ -25,6 +29,8 @@ export function validDecision(d: Decision, campaign: Campaign, currentDay: numbe
   const ids = new Set([campaign.id, ...campaign.adSets.flatMap((s) => [s.id, ...s.ads.map((a) => a.id)])]);
   if (!ids.has(d.target)) return "Nie ma takiego elementu kampanii.";
   if (d.kind === "budget" && !(d.amount >= 5 && d.amount <= 10_000)) return "Budżet musi mieć od 5 do 10 000 zł.";
+  if (d.kind === "bid" && !(d.amount >= 0.1 && d.amount <= 1000)) return "Stawka musi mieć od 0,10 do 1000 zł.";
+  if ((d.kind === "negative" || d.kind === "keyword") && !parseKeyword(d.text)) return "Nieprawidłowe słowo kluczowe.";
   return null;
 }
 
@@ -70,6 +76,8 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
   const setOf = (target: string) => campaign.adSets.find((x) => x.id === target || x.ads.some((a) => a.id === target))?.id ?? target;
   for (const d of decisions) {
     if (d.kind === "toggle" && !campaign.adSets.some((x) => x.id === d.target)) continue;
+    // Słowa kluczowe i wykluczenia z raportu wyszukiwanych haseł to porządki, nie „nerwowe klikanie”.
+    if (d.kind === "negative" || d.kind === "keyword") continue;
     const key = `${setOf(d.target)}:${d.day}`;
     perSetDay.set(key, (perSetDay.get(key) ?? 0) + 1);
   }

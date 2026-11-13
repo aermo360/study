@@ -43,7 +43,8 @@ function hostOf(url: string): string | null {
 /** Wszystkie uwagi do jednej reklamy. */
 export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "brief" | "truth">): PolicyFinding[] {
   const out: PolicyFinding[] = [];
-  const text = [ad.primaryText, ad.headline, ad.description].join(" ");
+  const rsa = ad.rsa ? [...ad.rsa.headlines, ...ad.rsa.descriptions].map((x) => x.text) : [];
+  const text = [ad.primaryText, ad.headline, ad.description, ...rsa].join(" ");
 
   if (HEALTH.test(text) || GUARANTEE.test(text)) {
     out.push({

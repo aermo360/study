@@ -86,8 +86,15 @@ export function applyAll(c: Campaign, decisions: Decision[], upToDay: number): C
     } else if (d.kind === "budget") {
       if (out.id === d.target && out.budget) out.budget = { ...out.budget, amount: d.amount };
       for (const s of out.adSets) if (s.id === d.target && s.budget) s.budget = { ...s.budget, amount: d.amount };
-    } else {
+    } else if (d.kind === "swap") {
       for (const s of out.adSets) for (const a of s.ads) if (a.id === d.target) a.media = [{ kind: "library", id: d.mediaId }];
+    } else if (d.kind === "negative") {
+      if (out.id === d.target && out.google && !out.google.negatives.includes(d.text)) out.google.negatives = [...out.google.negatives, d.text];
+    } else if (d.kind === "keyword") {
+      for (const s of out.adSets) if (s.id === d.target && !(s.keywords ?? []).includes(d.text)) s.keywords = [...(s.keywords ?? []), d.text];
+    } else {
+      if (out.id === d.target && out.google) out.google.target = d.amount;
+      for (const s of out.adSets) if (s.id === d.target) s.bidAmount = d.amount;
     }
   }
   return out;

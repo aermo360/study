@@ -11,6 +11,7 @@ import { platformOf } from "./platforms";
 import { rejectedAds, reviewAd, type PolicyFinding } from "./policy";
 import { gradeRounds, roundsComparison } from "./rounds";
 import type { Scenario } from "./scenario-types";
+import { simulateSearch } from "./search";
 import { simulate, type SimResult } from "./simulate";
 
 export function aspectOfMedia(m: MediaRef): Aspect {
@@ -33,6 +34,7 @@ export function policyFor(s: Scenario, c: Campaign): Record<string, PolicyFindin
 }
 
 export function simulateFor(s: Scenario, c: Campaign, seed: number, days: number, decisions: Decision[] = []): SimResult {
+  if (s.search) return simulateSearch({ scenario: { brief: s.brief, truth: s.truth, search: s.search }, campaign: c, decisions, days, seed, rejected: rejectedAds(c, s) });
   return simulate({
     platform: platformOf(s.platform),
     scenario: s,
@@ -57,6 +59,7 @@ export function gradeFor(s: Scenario, c: Campaign, publishes: number): Grade {
 export function roundsFor(s: Scenario, c: Campaign, decisions: Decision[], day: number, seed: number): { result: SimResult; grade: Grade; passiveProfit: number; oracleProfit: number } {
   if (!s.rounds) throw new Error("To nie jest scenariusz z rundami");
   const base = { platform: platformOf(s.platform), scenario: s, seed, traits: hiddenOf, aspectOf: aspectOfMedia, rejected: rejectedAds(c, s) };
-  const cmp = roundsComparison(base, c, decisions, s.rounds.ideal, day);
+  const run = s.search ? (campaign: Campaign, d: Decision[], days: number) => simulateFor(s, campaign, seed, days, d) : undefined;
+  const cmp = roundsComparison(base, c, decisions, s.rounds.ideal, day, run);
   return { result: cmp.student, grade: gradeRounds(s, cmp, decisions, c), passiveProfit: cmp.passive.profit, oracleProfit: cmp.oracle.profit };
 }

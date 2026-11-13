@@ -55,6 +55,38 @@ export type FixSeed = {
   slide?: SlideRef;
 };
 
+/** Intencja zapytania w wyszukiwarce: kto to wpisuje i czy może zostać klientem. */
+export type SearchIntent = "buy" | "price" | "research" | "diy" | "job" | "free" | "shop" | "elsewhere";
+
+/** Jedno zapytanie z puli scenariusza (dzienna liczba wyszukiwań w obszarze działania klienta). */
+export type SearchQuery = {
+  text: string;
+  volume: number;
+  intent: SearchIntent;
+  /** Typowy koszt kliknięcia konkurencji na górze strony (zł): wyznacza poziom aukcji. */
+  cpc: number;
+  /** Temat (grupa usług) albo null dla zapytań bez wartości. */
+  theme: string | null;
+  /** Zapytanie z nazwą miasta klienta (inaczej szukają go też ludzie spoza obszaru działania). */
+  local: boolean;
+  /** Słowa, z którymi Google wiąże zapytanie znaczeniowo (dopasowanie przybliżone). */
+  related?: string[];
+};
+
+export type SearchTheme = { id: string; label: string; page: string };
+
+/** Rynek wyszukiwania w scenariuszu Google: pula zapytań, tematy usług i strony klienta. */
+export type SearchMarket = {
+  queries: SearchQuery[];
+  themes: SearchTheme[];
+  /** Ścieżki w domenie klienta, które są złą stroną docelową (kariera, blog). */
+  badPages: string[];
+  /** Jak dzielą się konwersje między działania (np. telefon 0,6, formularz 0,4). */
+  conversionSplit: Record<string, number>;
+  /** Typowy CPC w branży (do oceny budżetu wobec stawki). */
+  typicalCpc: number;
+};
+
 export type RoundsSpec = {
   /** Od którego dnia uczeń widzi wyniki (np. 3) i ile dni trwa całość (np. 12). */
   firstDay: number;
@@ -93,13 +125,19 @@ export type Scenario = {
   reference: Campaign;
   seeds?: FixSeed[];
   rounds?: RoundsSpec;
+  /** Google: rynek wyszukiwania (zapytania z intencją i kosztem). Nigdy do przeglądarki. */
+  search?: SearchMarket;
 };
 
 /** Scenariusz bez kluczy: to widzi uczeń. */
-export type PublicScenario = Omit<Scenario, "truth" | "reference" | "seeds" | "rounds"> & {
+export type PublicScenario = Omit<Scenario, "truth" | "reference" | "seeds" | "rounds" | "search"> & {
   rounds?: Pick<RoundsSpec, "firstDay" | "lastDay" | "step">;
   /** „Napraw konto”: ile błędów jest do znalezienia. */
   seedCount?: number;
+  /** Google: pomysły na słowa kluczowe ze strony klienta (jak w kreatorze), z szacunkiem wyszukiwań miesięcznie. */
+  ideas?: { text: string; monthly: number }[];
+  /** Google: strony w witrynie klienta (do wyboru końcowego URL i linków do podstron). */
+  pages?: string[];
 };
 
 export function publicScenario(s: Scenario): PublicScenario {
@@ -108,10 +146,22 @@ export function publicScenario(s: Scenario): PublicScenario {
   delete rest.reference;
   delete rest.seeds;
   delete rest.rounds;
-  const { seeds, rounds } = s;
+  delete rest.search;
+  const { seeds, rounds, search } = s;
   return {
-    ...(rest as Omit<Scenario, "truth" | "reference" | "seeds" | "rounds">),
+    ...(rest as Omit<Scenario, "truth" | "reference" | "seeds" | "rounds" | "search">),
     ...(rounds ? { rounds: { firstDay: rounds.firstDay, lastDay: rounds.lastDay, step: rounds.step } } : {}),
     ...(seeds ? { seedCount: seeds.length } : {}),
+    ...(search
+      ? {
+          // Kreator Google podpowiada frazy związane z usługami ze strony (bez intencji i kosztów, a więc bez rozwiązania).
+          ideas: search.queries
+            .filter((q) => q.theme !== null || q.intent === "free")
+            .sort((a, b) => b.volume - a.volume)
+            .slice(0, 14)
+            .map((q) => ({ text: q.text, monthly: Math.round((q.volume * 30.4) / 10) * 10 })),
+          pages: ["/", ...search.themes.map((t) => t.page), ...search.badPages],
+        }
+      : {}),
   };
 }

@@ -5,6 +5,7 @@
 import { estimateAudience } from "./estimate";
 import { ageShare, overlapUsers, usersIn } from "./geo";
 import { daypartFactor } from "./factors";
+import { GOOGLE_CHECKS } from "./grade-google";
 import type { Aspect, Campaign, Grade, GradeItem, MediaRef, PlatformId, SlideRef } from "./model";
 import { allAds, scheduleDays } from "./model";
 import { reviewAd } from "./policy";
@@ -32,7 +33,7 @@ const S = {
 
 export const SLIDES = S;
 
-type Check = {
+export type Check = {
   id: string;
   /** Etykieta albo funkcja platformy (różne nazwy poziomów: zestaw reklam / grupa reklam). */
   label: string | ((p: PlatformDef) => string);
@@ -364,7 +365,7 @@ const CHECKS: Check[] = [
 /** Ocena kampanii w scenariuszu „brief”. */
 export function gradeCampaign(c: Campaign, ctx: GradeCtx): Grade {
   const items: GradeItem[] = [];
-  for (const check of CHECKS) {
+  for (const check of ctx.platform.id === "google" ? GOOGLE_CHECKS : CHECKS) {
     if (check.only && !check.only.includes(ctx.platform.id)) continue;
     const r = check.run(c, ctx);
     if (!r) continue;

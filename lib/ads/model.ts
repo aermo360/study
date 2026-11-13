@@ -59,6 +59,60 @@ export type Ad = {
   urlParams: string;
   /** TikTok: reklama Spark Ads (post z konta TikTok marki lub twórcy zamiast „własnej tożsamości”). */
   spark?: boolean;
+  /** Google: elastyczna reklama w wyszukiwarce (RSA). Adres strony docelowej to `url`. */
+  rsa?: Rsa;
+};
+
+/** Google: typ dopasowania słowa kluczowego. W szkicu słowo jest zapisane jak w panelu: `słowo`, `"słowo"`, `[słowo]`. */
+export type MatchType = "broad" | "phrase" | "exact";
+
+/** Nagłówek lub tekst reklamy RSA; `pin` = przypięcie do pozycji (nagłówki 1–3, teksty 1–2), null = bez przypięcia. */
+export type RsaText = { text: string; pin: number | null };
+
+export type Rsa = { headlines: RsaText[]; descriptions: RsaText[]; path1: string; path2: string };
+
+/** Zasób „Link do podstrony”: tekst linku (25 znaków), dwa wiersze opisu (35 znaków), adres. */
+export type Sitelink = { text: string; line1: string; line2: string; url: string };
+
+/** Harmonogram reklam: dni tygodnia (0 = poniedziałek) i godziny od–do (0–24, czas konta). */
+export type AdSchedule = { days: number[]; from: number; to: number };
+
+/** Na czym kampania w sieci wyszukiwania ma się skupić (strategia ustalania stawek). */
+export type GoogleFocus = "conversions" | "conversion_value" | "clicks" | "impression_share";
+
+/** Ustawienia kampanii w sieci wyszukiwania Google (w Google lokalizacja, daty i budżet są na poziomie kampanii). */
+export type GoogleSettings = {
+  focus: GoogleFocus;
+  /** Docelowy CPA w zł (konwersje), docelowy ROAS w % (wartość konwersji) albo docelowy udział w wyświetleniach w %. */
+  target: number | null;
+  /** Limit maksymalnej stawki CPC (kliknięcia, udział w wyświetleniach). */
+  maxCpc: number | null;
+  /** Cele konwersji kampanii (id działań z definicji platformy). */
+  conversionGoals: string[];
+  searchPartners: boolean;
+  display: boolean;
+  locations: LocationTarget[];
+  /** Opcje lokalizacji: obecność albo obecność lub zainteresowanie. */
+  locationMode: "presence" | "interest";
+  languages: string[];
+  /** Segmenty odbiorców i tryb: obserwacja (tylko raport) albo kierowanie (zawęża). */
+  audiences: string[];
+  audienceMode: "observation" | "targeting";
+  schedule: AdSchedule | null;
+  start: string;
+  end: string | null;
+  /** Automatyczne tagowanie (gclid) i opcje adresu URL kampanii. */
+  autoTagging: boolean;
+  trackingTemplate: string;
+  urlSuffix: string;
+  aiMax: boolean;
+  /** Wykluczające słowa kluczowe kampanii (zapis jak słowa kluczowe). */
+  negatives: string[];
+  sitelinks: Sitelink[];
+  callouts: string[];
+  snippet: { header: string; values: string[] } | null;
+  /** Zasób „Połączenie”: numer telefonu (pusty = brak). */
+  phone: string;
 };
 
 /** System operacyjny w kierowaniu na urządzenia (TikTok). */
@@ -90,6 +144,8 @@ export type AdSet = {
    * Brak lub null = cały dzień.
    */
   dayparting?: number[] | null;
+  /** Google: słowa kluczowe grupy reklam (`słowo`, `"słowo"`, `[słowo]`). Domyślna maks. stawka CPC grupy to `bidAmount`. */
+  keywords?: string[];
 };
 
 export type Campaign = {
@@ -103,6 +159,8 @@ export type Campaign = {
   budget: Budget | null;
   bidStrategy: string;
   adSets: AdSet[];
+  /** Google: ustawienia kampanii w sieci wyszukiwania. */
+  google?: GoogleSettings;
 };
 
 /** Problem w konfiguracji: błąd blokuje publikację, ostrzeżenie nie. `path` wskazuje pole („adSets.0.audience”). */
@@ -112,7 +170,13 @@ export type Issue = { level: "error" | "warning"; path: string; message: string 
 export type Decision =
   | { day: number; kind: "toggle"; target: string; on: boolean }
   | { day: number; kind: "budget"; target: string; amount: number }
-  | { day: number; kind: "swap"; target: string; mediaId: string };
+  | { day: number; kind: "swap"; target: string; mediaId: string }
+  /** Google: wykluczające słowo kluczowe w kampanii (target = id kampanii). */
+  | { day: number; kind: "negative"; target: string; text: string }
+  /** Google: nowe słowo kluczowe w grupie reklam (target = id grupy). */
+  | { day: number; kind: "keyword"; target: string; text: string }
+  /** Google: maks. stawka CPC grupy reklam albo docelowy CPA kampanii (target = id grupy albo kampanii). */
+  | { day: number; kind: "bid"; target: string; amount: number };
 
 /** Pierwszy element listy albo undefined (skrót dla czytelności). */
 export function first<T>(list: readonly T[]): T | undefined {
