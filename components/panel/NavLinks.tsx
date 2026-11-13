@@ -9,6 +9,7 @@ export const NAV = [
   { href: "/panel/courses", label: "Przedmioty", icon: "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11" },
   { href: "/panel/decks", label: "Prezentacje", icon: "M3 5h18v11H3zM12 16v4M8 20h8" },
   { href: "/panel/gra", label: "Gra", icon: "M6 9h4M8 7v4M15 10h.01M18 8h.01M7 4h10a5 5 0 0 1 5 5v2a6 6 0 0 1-10.2 4.3L11 14.5l-.8.8A6 6 0 0 1 2 11V9a5 5 0 0 1 5-5" },
+  { href: "/symulator", label: "Symulator", icon: "M3 6h6l2 2h10v11H3zM8 13h3M8 16h6" },
   { href: "/panel/earnings", label: "Zarobki", icon: "M4 19V9M10 19V5M16 19v-7M22 19H2" },
   { href: "/panel/rates", label: "Stawki", icon: "M12 3v18M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H6" },
 ];

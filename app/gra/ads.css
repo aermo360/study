@@ -397,6 +397,15 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .ads-home { width: min(1100px, 100%); margin: 0 auto; padding: 28px 16px 60px; display: flex; flex-direction: column; gap: 18px; }
 .ads-home__head h1 { font-size: 28px; }
 .ads-home__head p { color: var(--ads-muted); margin-top: 4px; }
+
+/* Piaskownica prowadzącego (/symulator): pasek pod wstęgą i grupy platform na liście. */
+.ads-sandbox { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 16px; border-bottom: 1px solid var(--ads-line-2); background: var(--ads-paper); font-size: 13px; }
+.ads-sandbox__tag { padding: 2px 10px; border-radius: 999px; background: var(--ads-blue-soft); color: var(--ads-blue-2); font-weight: 700; }
+.ads-sandbox__text { color: var(--ads-muted); }
+.ads-sandbox__tools { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.ads-sandbox__group { display: flex; flex-direction: column; gap: 10px; }
+.ads-sandbox__group h2 { font-size: 18px; }
+.ads-btn--small { padding: 4px 10px; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 .ads-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .ads-scenario { position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px; border: 1px solid var(--ads-line-2); border-radius: 10px; background: var(--ads-paper); box-shadow: var(--ads-shadow); text-decoration: none; color: inherit; }
 .ads-scenario:hover { border-color: var(--ads-blue); }
