@@ -8,6 +8,9 @@
 import { dailyAmount, estimateAudience } from "./estimate";
 import {
   audienceFit,
+  creativeQualityFor,
+  daypartFactor,
+  deviceShare,
   fatigue,
   GOAL_CTR,
   GOAL_CVR,
@@ -18,6 +21,7 @@ import {
   placementFit,
   placementQuality,
   seasonality,
+  sparkFactor,
   type LearningState,
 } from "./factors";
 import { addDays, scheduleDays, type Ad, type Aspect, type Campaign, type Decision, type MediaRef } from "./model";
@@ -201,7 +205,8 @@ export function simulate(input: SimInput): SimResult {
       }
 
       const budget = c.campaignBudget ? (weightSum > 0 ? (campaignDaily * liveWeights[i]) / weightSum : 0) : dailyAmount(s.budget, scheduleDays(s.start, s.end));
-      const users = Math.max(estimateAudience(s.audience).users * (s.audience.advantagePlus ? 1.25 : 1), 50);
+      const users = Math.max(estimateAudience(s.audience).users * (s.audience.advantagePlus ? 1.25 : 1) * deviceShare(s.devices), 50);
+      const daypart = daypartFactor(s.dayparting);
       const freq = st.impressions / Math.max(users * (1 - Math.exp(-st.impressions / users)), 1);
       const goal = goalOf(platform, c.objective, s.conversionLocation, s.performanceGoal);
       const kind = goal?.result ?? "link_click";
@@ -216,10 +221,11 @@ export function simulate(input: SimInput): SimResult {
         placementCpm(plan.ids, s.placements.advantage) *
         (1.25 - 0.5 * Math.min(plan.quality, 1)) *
         LEARNING_EFFECT[learning].cpm *
+        daypart.cpm *
         (1 + 0.06 * Math.max(0, freq - 3)) *
         noise(rand, 0.08);
       let impressions = (budget / cpm) * 1000;
-      const cap = users * 1.2;
+      const cap = users * 1.2 * daypart.volume;
       const limited = impressions > cap;
       if (limited) impressions = cap;
       const spend = (impressions * cpm) / 1000;
@@ -239,11 +245,11 @@ export function simulate(input: SimInput): SimResult {
         const share = shares[j] / shareSum;
         const imp = impressions * share;
         const adFreq = 1 + as.impressions / users;
-        const ctr = platform.bench.ctr * plan.scores[j] * (0.6 + 0.4 * Math.min(plan.fit, 1)) * GOAL_CTR[kind] * fatigue(adFreq) * noise(rand, 0.1);
+        const ctr = platform.bench.ctr * plan.scores[j] * (0.6 + 0.4 * Math.min(plan.fit, 1)) * GOAL_CTR[kind] * fatigue(adFreq, platform.bench.fatigue) * noise(rand, 0.1);
         const clicks = imp * ctr;
         const landingOk = landingWorks(ad, scenario.brief.domain);
         const lpv = landingOk ? clicks * 0.78 * pq : 0;
-        const outcomes = lpv * scenario.truth.cvr * plan.fit * Math.min(1.05, GOAL_CVR[kind] / bestCvr) * eventFit(kind, s.event, scenario.truth.event) * LEARNING_EFFECT[learning].cvr * noise(rand, 0.12);
+        const outcomes = lpv * scenario.truth.cvr * plan.fit * daypart.cvr * Math.min(1.05, GOAL_CVR[kind] / bestCvr) * eventFit(kind, s.event, scenario.truth.event) * LEARNING_EFFECT[learning].cvr * noise(rand, 0.12);
         const revenue = outcomes * scenario.brief.aov;
         const tracked = pixelOk ? trackedEvents(s.event, outcomes, lpv) : 0;
         const trackedValue = pixelOk && s.event === "purchase" ? revenue : 0;
@@ -308,17 +314,17 @@ function adScore(ad: Ad, input: SimInput, placements: PlatformDef["placements"],
   if (ad.media.length === 0) return 0.2;
   const per = ad.media.map((m) => {
     const t = input.traits(m);
-    const quality = 0.4 * t.hook + 0.25 * t.native + 0.25 * t.relevance + 0.1 * (1 - t.text);
-    return (0.55 + quality) * placementFit(input.aspectOf(m), placements, advantage);
+    const quality = creativeQualityFor(t, input.platform.bench.creative);
+    return (0.55 + quality) * placementFit(input.aspectOf(m), placements, advantage) * sparkFactor(!!ad.spark, t.native);
   });
   // Karuzela: średnia kart z małym bonusem za wybór; pojedyncza kreacja: ona sama.
   const avg = per.reduce((a, b) => a + b, 0) / per.length;
-  const copy = copyScore(ad);
+  const copy = copyScore(ad, input.platform);
   return Math.max(0.2, avg * copy * (ad.format === "carousel" && per.length > 1 ? 1.05 : 1));
 }
 
 /** Tekst: pusty, ucięty albo krzyczący obniża skuteczność. */
-function copyScore(ad: Ad): number {
+function copyScore(ad: Ad, platform: PlatformDef): number {
   let s = 1;
   if (ad.primaryText.trim().length < 10) s *= 0.85;
   if (ad.primaryText.length > 300) s *= 0.92;
@@ -326,7 +332,7 @@ function copyScore(ad: Ad): number {
   const letters = (ad.primaryText.match(/\p{L}/gu) ?? []).length;
   const upper = (ad.primaryText.match(/\p{Lu}/gu) ?? []).length;
   if (letters > 15 && upper / letters > 0.5) s *= 0.85;
-  if (!ad.headline.trim()) s *= 0.95;
+  if (platform.limits.headline > 0 && !ad.headline.trim()) s *= 0.95;
   if (ad.cta === "none") s *= 0.9;
   return s;
 }

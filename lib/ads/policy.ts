@@ -1,5 +1,5 @@
 /**
- * Weryfikacja reklamy (uproszczone zasady reklamowe Meta). Odrzucona reklama nie emituje się w symulacji.
+ * Weryfikacja reklamy (uproszczone zasady reklamowe Meta i TikToka, w tych punktach zgodne). Odrzucona reklama nie emituje się w symulacji.
  * Reguły są po polsku i celowo wyłapują typowe błędy studentów, a nie wszystkie przypadki z regulaminu.
  */
 import type { Ad, Campaign, SlideRef } from "./model";
@@ -50,7 +50,7 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
       code: "health",
       level: "reject",
       title: "Obietnice zdrowotne lub nierealne efekty",
-      why: "Reklama nie może obiecywać efektów zdrowotnych ani „gwarantowanych” rezultatów. Meta odrzuca takie teksty automatycznie.",
+      why: "Reklama nie może obiecywać efektów zdrowotnych ani „gwarantowanych” rezultatów. Platformy odrzucają takie teksty automatycznie.",
       slide: POLICY_SLIDE,
     });
   }

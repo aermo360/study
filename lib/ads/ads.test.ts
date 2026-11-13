@@ -5,11 +5,12 @@ import { CREATIVES, creativeOf } from "./creatives/library";
 import { changeObjective, createWithObjective } from "./draft";
 import { ctxFor, gradeFor, policyFor, roundsFor, simulateFor, validateFor } from "./engine";
 import { estimateAudience } from "./estimate";
-import { fatigue, learningState, seasonality } from "./factors";
+import { creativeQualityFor, daypartFactor, fatigue, learningState, seasonality, sparkFactor } from "./factors";
 import { ageShare, overlapUsers, usersIn } from "./geo";
 import { commonErrors, gradeCampaign, gradeFix, publishFactor, SLIDES } from "./grade";
 import type { Campaign } from "./model";
 import { metaPlatform } from "./platforms/meta";
+import { ALL_HOURS, tiktokPlatform } from "./platforms/tiktok";
 import { reviewAd } from "./policy";
 import { hashSeed, mulberry32, noise } from "./rng";
 import { campaignSchema } from "./schema";
@@ -98,7 +99,11 @@ describe("scenariusze", () => {
   });
 
   it("odnośniki do slajdów istnieją", async () => {
-    const refs = [...Object.values(SLIDES), ...scenarios.flatMap((s) => (s.seeds ?? []).flatMap((x) => (x.slide ? [x.slide] : [])))];
+    const refs = [
+      ...Object.values(SLIDES),
+      ...Object.values(tiktokPlatform.slides ?? {}),
+      ...scenarios.flatMap((s) => (s.seeds ?? []).flatMap((x) => (x.slide ? [x.slide] : []))),
+    ];
     for (const r of refs) {
       const deck = await getDeck(r.deck);
       expect(deck, r.deck).not.toBeNull();
@@ -107,9 +112,7 @@ describe("scenariusze", () => {
   });
 });
 
-describe("napraw konto", () => {
-  const s = scenarioFor("meta-fix-kwiaciarnia", 0)!;
-
+describe.each(all().filter((x) => x.kind === "fix").map((x) => [x.id, x] as const))("napraw konto: %s", (_, s) => {
   it("każdy błąd jest w zepsutym koncie i nie ma go we wzorcu", () => {
     for (const seed of s.seeds!) {
       expect(seed.present(s.start), seed.id).toBe(true);
@@ -117,10 +120,22 @@ describe("napraw konto", () => {
     }
   });
 
-  it("zepsute konto dostaje mało punktów, naprawione dużo", () => {
+  it("zepsute konto dostaje mało punktów, naprawione dużo i 0 błędów walidacji", () => {
     expect(gradeFix(s.start, ctxFor(s)).pct).toBeLessThanOrEqual(40);
     expect(gradeFix(s.reference, ctxFor(s)).pct).toBeGreaterThanOrEqual(90);
+    expect(validateFor(s, s.reference).filter((i) => i.level === "error")).toEqual([]);
   });
+
+  it("każdy błąd jest wykrywany osobno: naprawa jednego nie naprawia pozostałych", () => {
+    for (const seed of s.seeds!) {
+      const others = s.seeds!.filter((x) => x.id !== seed.id && x.present(s.start));
+      expect(others.length, seed.id).toBe(s.seeds!.length - 1);
+    }
+  });
+});
+
+describe("napraw konto Meta", () => {
+  const s = scenarioFor("meta-fix-kwiaciarnia", 0)!;
 
   it("walidacja blokuje publikację zepsutego konta (data końca w przeszłości)", () => {
     expect(validateFor(s, s.start).some((i) => i.level === "error" && i.message.includes("przeszłości"))).toBe(true);
@@ -267,5 +282,118 @@ describe("edytor i ocena", () => {
     c.adSets[0].ads[0].primaryText = "x".repeat(3000);
     expect(campaignSchema.safeParse(c).success).toBe(false);
     expect(creativeOf("sz-ugc-reel")?.aspect).toBe("9:16");
+  });
+});
+
+describe("TikTok", () => {
+  const brief = scenarioFor("tiktok-brief-kropka", 0)!;
+  const fix = scenarioFor("tiktok-fix-sznurowka", 0)!;
+  const ctx = ctxFor(brief);
+
+  it("wzorzec briefu: co najmniej 90 pkt, 0 błędów walidacji i zysk", () => {
+    for (const v of [0, 1, 2]) {
+      const s = scenarioFor("tiktok-brief-kropka", v)!;
+      expect(gradeFor(s, s.reference, 1).points).toBeGreaterThanOrEqual(90);
+      expect(validateFor(s, s.reference).filter((i) => i.level === "error")).toEqual([]);
+      expect(simulateFor(s, s.reference, 7, 7).profit).toBeGreaterThan(0);
+    }
+    expect(simulateFor(fix, fix.reference, 7, 7).profit).toBeGreaterThan(0);
+  });
+
+  it("warianty gracza mają różne budżety", () => {
+    expect(scenarioFor("tiktok-brief-kropka", 0)!.brief.budget.amount).not.toBe(scenarioFor("tiktok-brief-kropka", 1)!.brief.budget.amount);
+  });
+
+  it("kreacja bez hooka wypada gorzej niż z hookiem, a na TikToku kara jest większa niż w Meta", () => {
+    const hook = { hook: 0.9, native: 0.85, text: 0.1, relevance: 0.9 };
+    const noHook = { ...hook, hook: 0.15 };
+    const tt = tiktokPlatform.bench.creative;
+    expect(creativeQualityFor(noHook, tt)).toBeLessThan(creativeQualityFor(hook, tt) * 0.6);
+    const ttDrop = creativeQualityFor(noHook, tt) / creativeQualityFor(hook, tt);
+    const metaDrop = creativeQualityFor(noHook) / creativeQualityFor(hook);
+    expect(ttDrop).toBeLessThan(metaDrop);
+  });
+
+  it("w symulacji spot bez hooka i kreacja niepionowa dają mniej zamówień niż UGC 9:16", () => {
+    const one = (media: string) => {
+      const c = clone(brief.reference);
+      c.adSets[0].ads = [{ ...c.adSets[0].ads[1], media: [{ kind: "library", id: media }] }];
+      return simulateFor(brief, c, 11, 7).campaign.total;
+    };
+    const ugc = one("kr-drop-test");
+    const spot = one("kr-spot");
+    const square = one("kr-product-sq");
+    const landscape = one("kr-banner");
+    expect(spot.outcomes).toBeLessThan(ugc.outcomes * 0.75);
+    expect(square.outcomes).toBeLessThan(ugc.outcomes * 0.75);
+    expect(landscape.outcomes).toBeLessThan(ugc.outcomes * 0.6);
+    expect(spot.clicks / spot.impressions).toBeLessThan(ugc.clicks / ugc.impressions);
+  });
+
+  it("ocena: brak hooka, niepionowa kreacja i brak Spark Ads obniżają punkty", () => {
+    const c = clone(brief.reference);
+    c.adSets[0].ads = [{ ...c.adSets[0].ads[1], spark: false, media: [{ kind: "library", id: "kr-banner" }] }];
+    const g = gradeFor(brief, c, 1);
+    const bad = g.items.filter((i) => !i.ok).map((i) => i.id);
+    expect(bad).toEqual(expect.arrayContaining(["hook", "spark", "placements"]));
+    expect(g.pct).toBeLessThan(85);
+  });
+
+  it("TikTok ma niższy CPM niż Meta, ale kreacje męczą się szybciej", () => {
+    expect(tiktokPlatform.bench.cpm).toBeLessThan(metaPlatform.bench.cpm);
+    expect(fatigue(3, tiktokPlatform.bench.fatigue)).toBeLessThan(fatigue(3));
+  });
+
+  it("Spark Ads daje premię natywnej kreacji, a nie „spotowi”", () => {
+    expect(sparkFactor(true, 0.9)).toBeGreaterThan(1.1);
+    expect(sparkFactor(true, 0.1)).toBe(1);
+    expect(sparkFactor(false, 0.9)).toBe(1);
+  });
+
+  it("dayparting: noc to mały ruch, droższe wyświetlenia i słabsza konwersja; cały tydzień = bez zmian", () => {
+    const night = Array.from({ length: 7 }, (_, d) => [1, 2, 3, 4, 5].map((h) => d * 24 + h)).flat();
+    const f = daypartFactor(night);
+    expect(f.volume).toBeLessThan(0.1);
+    expect(f.cpm).toBeGreaterThan(1.5);
+    expect(f.cvr).toBeLessThan(0.7);
+    expect(daypartFactor(ALL_HOURS)).toEqual({ volume: expect.closeTo(1, 5), cpm: expect.closeTo(1, 5), cvr: expect.closeTo(1, 5) });
+    expect(daypartFactor(null)).toEqual({ volume: 1, cpm: 1, cvr: 1 });
+  });
+
+  it("walidacja: tekst ponad 100 znaków i budżet poniżej minimum blokują publikację, Spark wymaga filmu", () => {
+    const c = clone(brief.reference);
+    c.adSets[0].budget = { kind: "daily", amount: 30 };
+    c.adSets[0].end = null;
+    c.adSets[0].ads[1].primaryText = "x".repeat(101);
+    c.adSets[0].ads[0].format = "carousel";
+    const errors = validateFor(brief, c).filter((i) => i.level === "error").map((i) => i.path);
+    expect(errors).toEqual(expect.arrayContaining(["adSets.0.budget", "adSets.0.ads.1.primaryText", "adSets.0.ads.0.media"]));
+  });
+
+  it("Pangle przy sprzedaży obniża jakość ruchu i ocenę", () => {
+    const c = clone(fix.reference);
+    c.adSets[0].placements = { advantage: false, selected: ["tiktok", "pangle"] };
+    expect(gradeCampaign(c, ctxFor(fix)).items.find((i) => i.id === "network")!.ok).toBe(false);
+    expect(simulateFor(fix, c, 3, 7).campaign.total.outcomes).toBeLessThan(simulateFor(fix, fix.reference, 3, 7).campaign.total.outcomes);
+  });
+
+  it("schemat przyjmuje pola TikToka i odrzuca złe godziny", () => {
+    const c = clone(fix.start);
+    expect(campaignSchema.safeParse(c).success).toBe(true);
+    c.adSets[0].dayparting = [200];
+    expect(campaignSchema.safeParse(c).success).toBe(false);
+  });
+
+  it("nowa kampania TikTok: cele i lokalizacja optymalizacji z definicji platformy", () => {
+    const c = createWithObjective(tiktokPlatform, "sales", "2027-01-11", "Kropka", { campaign: "c", adSet: "s", ad: "a" });
+    expect(c.adSets[0].conversionLocation).toBe("website");
+    expect(c.adSets[0].performanceGoal).toBe("conversions");
+    expect(tiktokPlatform.objectives.map((o) => o.id)).toEqual(["reach", "traffic", "video_views", "community", "leads", "sales"]);
+    expect(ctx.platform.id).toBe("tiktok");
+  });
+
+  it("kreacje TikToka w bibliotece są pionowe tam, gdzie powinny", () => {
+    for (const id of ["kr-creator-spark", "kr-drop-test", "sn-unbox", "sn-legit"]) expect(creativeOf(id)?.aspect, id).toBe("9:16");
+    expect(creativeOf("kr-banner")?.aspect).toBe("16:9");
   });
 });

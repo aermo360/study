@@ -1,10 +1,10 @@
 /**
  * Czynniki symulacji: każdy efekt to osobna, testowana funkcja. Wartości są dydaktyczne (pokazują kierunek
- * i skalę zjawisk z wykładu), a nie odtworzeniem algorytmu Meta.
+ * i skalę zjawisk z wykładu), a nie odtworzeniem algorytmu Meta czy TikToka.
  */
 import { ageShare, genderShare, overlapUsers, usersIn } from "./geo";
-import type { Aspect, Audience } from "./model";
-import type { PlacementDef, ResultKind } from "./platforms/types";
+import type { Aspect, Audience, DeviceOs } from "./model";
+import type { CreativeBias, PlacementDef, ResultKind } from "./platforms/types";
 import type { Truth } from "./scenario-types";
 
 /** Mnożnik CTR zależny od celu skuteczności: optymalizacja pod kliknięcia przyprowadza „klikaczy”. */
@@ -70,9 +70,60 @@ export function placementFit(aspect: Aspect, placements: PlacementDef[], advanta
   return advantage ? 0.6 * Math.max(...fits) + 0.4 * avg : avg;
 }
 
-/** Wypalenie kreacji: powyżej częstotliwości ~2,5 CTR spada wykładniczo. */
-export function fatigue(frequency: number): number {
-  return Math.exp(-0.22 * Math.max(0, frequency - 2.5));
+/** Wypalenie kreacji: powyżej częstotliwości ~2,5 CTR spada wykładniczo. TikTok męczy szybciej (start i tempo z platformy). */
+export function fatigue(frequency: number, p: { start: number; rate: number } = { start: 2.5, rate: 0.22 }): number {
+  return Math.exp(-p.rate * Math.max(0, frequency - p.start));
+}
+
+/** Wagi Meta: hook, natywność, trafność, mało tekstu; bez dodatkowych kar. */
+export const DEFAULT_BIAS: CreativeBias = { hook: 0.4, native: 0.25, relevance: 0.25, text: 0.1, hookCut: 0, nativeCut: 0 };
+
+/**
+ * Jakość kreacji 0..1 według wag platformy. TikTok mocniej karze brak hooka w pierwszych 2 s (kciuk przewija dalej)
+ * i „spot” telewizyjny zamiast natywnej treści (UGC).
+ */
+export function creativeQualityFor(t: { hook: number; native: number; text: number; relevance: number }, b: CreativeBias = DEFAULT_BIAS): number {
+  const q = b.hook * t.hook + b.native * t.native + b.relevance * t.relevance + b.text * (1 - t.text);
+  const hookPenalty = t.hook < 0.5 ? 1 - (b.hookCut * (0.5 - t.hook)) / 0.5 : 1;
+  const nativePenalty = t.native < 0.3 ? 1 - (b.nativeCut * (0.3 - t.native)) / 0.3 : 1;
+  return q * hookPenalty * nativePenalty;
+}
+
+/** Spark Ads: post z prawdziwego konta wygląda jak treść, więc natywna kreacja dostaje premię; „spot” nie zyskuje. */
+export function sparkFactor(spark: boolean, native: number): number {
+  return spark ? 1 + 0.15 * Math.max(0, Math.min(1, (native - 0.3) / 0.6)) : 1;
+}
+
+/** Udział ruchu w ciągu doby (czas konta), od północy: noc cicha, szczyt wieczorem. Suma = 1. */
+const HOUR_WEIGHT = [1.2, 0.8, 0.5, 0.35, 0.3, 0.4, 0.9, 1.8, 2.6, 3, 3.2, 3.5, 4.2, 4.3, 4, 4, 4.3, 4.8, 5.5, 6.3, 6.8, 6.6, 5.3, 3];
+const HOUR_SUM = HOUR_WEIGHT.reduce((a, b) => a + b, 0);
+/** Jakość ruchu w godzinach nocnych (0–5) jest niższa: przypadkowe przewijanie przed snem. */
+const HOUR_QUALITY = (h: number) => (h <= 5 ? 0.55 : 1);
+/** Średnia jakość ruchu przy emisji przez całą dobę (punkt odniesienia: „Cały dzień” = 1). */
+const DAY_QUALITY = HOUR_WEIGHT.reduce((s, w, h) => s + w * HOUR_QUALITY(h), 0) / HOUR_SUM;
+
+/**
+ * Dayparting (godziny emisji w tygodniu): `volume` = jaka część ruchu zostaje (0..1), `cpm` = drożej, gdy cały
+ * budżet trzeba wydać w kilku godzinach, `cvr` = jakość ruchu w wybranych godzinach.
+ */
+export function daypartFactor(hours: number[] | null | undefined): { volume: number; cpm: number; cvr: number } {
+  if (!hours) return { volume: 1, cpm: 1, cvr: 1 };
+  const set = new Set(hours.filter((h) => h >= 0 && h < 168));
+  if (set.size === 0) return { volume: 0, cpm: 1, cvr: 1 };
+  let w = 0;
+  let q = 0;
+  for (const h of set) {
+    const weight = HOUR_WEIGHT[h % 24] / HOUR_SUM / 7;
+    w += weight;
+    q += weight * HOUR_QUALITY(h % 24);
+  }
+  const volume = Math.min(1, w);
+  return { volume, cpm: 1 + 0.9 * (1 - volume), cvr: q / Math.max(w, 1e-9) / DAY_QUALITY };
+}
+
+/** Część użytkowników z wybranym systemem (TikTok w Polsce: więcej Androida). */
+export function deviceShare(os: DeviceOs | undefined): number {
+  return os === "android" ? 0.62 : os === "ios" ? 0.38 : 1;
 }
 
 /** Im mniejsza grupa, tym drożej (konkurencja o tych samych ludzi). */
@@ -102,6 +153,10 @@ export const PLACEMENT_CPM: Record<string, number> = {
   ig_reels: 0.9,
   messenger_inbox: 0.8,
   an_native: 0.45,
+  // TikTok: kanał Dla Ciebie to bazowa cena; Pangle (sieć aplikacji partnerskich) i Global App Bundle są tańsze.
+  tiktok: 1,
+  pangle: 0.45,
+  global_app_bundle: 0.6,
 };
 
 export function placementCpm(ids: string[], advantage: boolean): number {
@@ -110,10 +165,10 @@ export function placementCpm(ids: string[], advantage: boolean): number {
   return ids.reduce((s, id) => s + (PLACEMENT_CPM[id] ?? 1), 0) / ids.length;
 }
 
-/** Jakość ruchu z umiejscowień: Audience Network i prawa kolumna dają przypadkowe kliknięcia. */
+/** Jakość ruchu z umiejscowień: Audience Network, Pangle i prawa kolumna dają przypadkowe kliknięcia. */
 export function placementQuality(ids: string[], advantage: boolean): number {
   if (advantage || ids.length === 0) return 1;
-  const q = (id: string) => (id === "an_native" ? 0.45 : id === "fb_right" ? 0.7 : 1);
+  const q = (id: string) => (id === "an_native" || id === "pangle" ? 0.45 : id === "fb_right" ? 0.7 : id === "global_app_bundle" ? 0.6 : 1);
   return ids.reduce((s, id) => s + q(id), 0) / ids.length;
 }
 

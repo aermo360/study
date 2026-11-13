@@ -35,3 +35,5 @@ export function campaign(p: Partial<Campaign> & Pick<Campaign, "id" | "name">): 
 }
 
 export const UTM = (campaignName: string) => `utm_source=facebook&utm_medium=paid_social&utm_campaign=${campaignName}`;
+
+export const UTM_TT = (campaignName: string) => `utm_source=tiktok&utm_medium=paid_social&utm_campaign=${campaignName}`;

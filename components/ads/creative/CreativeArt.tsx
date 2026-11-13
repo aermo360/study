@@ -10,7 +10,7 @@ import { creativeOf } from "@/lib/ads/creatives/library";
  * Film to storyboard z 3 kadrów przełączanych co 1,6 s, gdy `play`.
  */
 
-const SIZE: Record<Aspect, [number, number]> = { "1:1": [100, 100], "4:5": [100, 125], "9:16": [100, 178], "1.91:1": [191, 100] };
+const SIZE: Record<Aspect, [number, number]> = { "1:1": [100, 100], "4:5": [100, 125], "9:16": [100, 178], "1.91:1": [191, 100], "16:9": [178, 100] };
 
 export function aspectBox(a: Aspect): [number, number] {
   return SIZE[a];
@@ -106,6 +106,14 @@ function Icon({ name, x, y, s, color, accent }: { name: CreativeIcon; x: number;
       return (
         <g transform={t}>
           <path d="M6 13 L20 6 L34 13 V29 L20 36 L6 29 z M6 13 L20 20 L34 13 M20 20 V36" {...stroke} />
+        </g>
+      );
+    case "shoe":
+      return (
+        <g transform={t}>
+          <path d="M4 28 V20 q4 -1 7 -6 l4 1 q2 5 9 7 l10 2 q4 1 4 5 V30 H4 z M4 30 h34" {...stroke} />
+          <path d="M14 18 l3 -1 M16 21 l3 -1" {...stroke} />
+          <rect x="4" y="30" width="34" height="3" rx="1.5" fill={accent} />
         </g>
       );
   }

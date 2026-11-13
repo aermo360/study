@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Field, Modal } from "../ui";
 
 /** Kreator parametrów UTM (jak „Utwórz parametr adresu URL” w menedżerze reklam). */
-export function UrlParamsDialog({ value, campaignName, onClose, onDone }: { value: string; campaignName: string; onClose: () => void; onDone: (v: string) => void }) {
+export function UrlParamsDialog({ value, campaignName, onClose, onDone, source = "facebook" }: { value: string; campaignName: string; onClose: () => void; onDone: (v: string) => void; source?: string }) {
   const current = new URLSearchParams(value);
   const slug = (s: string) =>
     s
@@ -15,7 +15,7 @@ export function UrlParamsDialog({ value, campaignName, onClose, onDone }: { valu
       .replace(/[^a-z0-9]+/g, "_")
       .replace(/^_|_$/g, "");
   const [p, setP] = useState({
-    utm_source: current.get("utm_source") ?? "facebook",
+    utm_source: current.get("utm_source") ?? source,
     utm_medium: current.get("utm_medium") ?? "paid_social",
     utm_campaign: current.get("utm_campaign") ?? slug(campaignName),
     utm_content: current.get("utm_content") ?? "",
@@ -44,7 +44,7 @@ export function UrlParamsDialog({ value, campaignName, onClose, onDone }: { valu
         </>
       }
     >
-      {row("utm_source", "Źródło kampanii (utm_source)", "Skąd przychodzi ruch, np. facebook, instagram.")}
+      {row("utm_source", "Źródło kampanii (utm_source)", `Skąd przychodzi ruch, np. ${source}.`)}
       {row("utm_medium", "Medium kampanii (utm_medium)", "Rodzaj ruchu, np. paid_social, cpc.")}
       {row("utm_campaign", "Nazwa kampanii (utm_campaign)", "Krótko, bez spacji i polskich znaków.")}
       {row("utm_content", "Treść kampanii (utm_content)", "Opcjonalnie: wariant reklamy, np. film_mechanik.")}

@@ -115,7 +115,7 @@ export function GradeView({ grade, publishes, maxPoints, title = "Ocena kampanii
               <div className="ads-grade__label">
                 <strong>{i.label}</strong>
                 <span>
-                  {dec(i.earned, i.earned % 1 ? 1 : 0)}/{i.max}
+                  {dec(i.earned, i.earned % 1 ? 1 : 0)}/{dec(i.max, i.max % 1 ? 1 : 0)}
                 </span>
               </div>
               <p>{i.why}</p>

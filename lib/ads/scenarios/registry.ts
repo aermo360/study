@@ -8,6 +8,8 @@ import { kawiarniaBrief } from "./meta-brief-kawiarnia";
 import { szprychaBrief } from "./meta-brief-szprycha";
 import { kwiaciarniaFix } from "./meta-fix-kwiaciarnia";
 import { szprychaRounds } from "./meta-rounds-szprycha";
+import { kropkaBrief } from "./tiktok-brief-kropka";
+import { sznurowkaFix } from "./tiktok-fix-sznurowka";
 
 type Def = { id: string; variants: number; build: (variant: number) => Scenario };
 
@@ -16,6 +18,8 @@ const DEFS: Def[] = [
   { id: "meta-brief-kawiarnia", variants: 3, build: kawiarniaBrief },
   { id: "meta-fix-kwiaciarnia", variants: 1, build: () => kwiaciarniaFix() },
   { id: "meta-rounds-szprycha", variants: 1, build: () => szprychaRounds() },
+  { id: "tiktok-brief-kropka", variants: 3, build: kropkaBrief },
+  { id: "tiktok-fix-sznurowka", variants: 1, build: () => sznurowkaFix() },
 ];
 
 export type ScenarioSummary = { id: string; title: string; lead: string; kind: Scenario["kind"]; platform: PlatformId; minutes: number; maxPoints: number };
@@ -38,4 +42,5 @@ export function all(): Scenario[] {
 export const presets: { id: string; label: string; scenarios: string[] }[] = [
   { id: "zajecia-1", label: "Zajęcia 1: brief + napraw konto", scenarios: ["meta-brief-szprycha", "meta-fix-kwiaciarnia", "meta-brief-kawiarnia"] },
   { id: "zajecia-2", label: "Zajęcia 2: rundy optymalizacji + brief", scenarios: ["meta-rounds-szprycha", "meta-brief-kawiarnia"] },
+  { id: "zajecia-2027-01-10", label: "Zajęcia 10.01.2027: TikTok (brief + napraw konto)", scenarios: ["tiktok-brief-kropka", "tiktok-fix-sznurowka"] },
 ];

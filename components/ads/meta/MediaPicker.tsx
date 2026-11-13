@@ -11,6 +11,7 @@ const ASPECTS: [Aspect, number][] = [
   ["4:5", 0.8],
   ["9:16", 9 / 16],
   ["1.91:1", 1.91],
+  ["16:9", 16 / 9],
 ];
 
 function nearestAspect(w: number, h: number): Aspect {
@@ -63,7 +64,26 @@ const STYLES: [CreativeStyle, string][] = [
   ["beforeAfter", "Przed i po"],
 ];
 
-export function MediaPicker({ available, selected, multiple, onClose, onDone }: { available: string[]; selected: MediaRef[]; multiple: boolean; onClose: () => void; onDone: (m: MediaRef[]) => void }) {
+export function MediaPicker({
+  available,
+  selected,
+  multiple,
+  onClose,
+  onDone,
+  title = "Wybierz multimedia",
+  libraryLabel = "Konto (biblioteka)",
+  allowUpload = true,
+}: {
+  available: string[];
+  selected: MediaRef[];
+  multiple: boolean;
+  onClose: () => void;
+  onDone: (m: MediaRef[]) => void;
+  title?: string;
+  libraryLabel?: string;
+  /** Spark Ads: tylko istniejące posty z konta, bez przesyłania plików. */
+  allowUpload?: boolean;
+}) {
   const [tab, setTab] = useState<"library" | "upload">("library");
   const [picked, setPicked] = useState<MediaRef[]>(selected);
   const [upload, setUpload] = useState<{ thumb: string; aspect: Aspect; video: boolean; name: string } | null>(null);
@@ -80,7 +100,7 @@ export function MediaPicker({ available, selected, multiple, onClose, onDone }: 
   return (
     <Modal
       wide
-      title="Wybierz multimedia"
+      title={title}
       onClose={onClose}
       footer={
         <>
@@ -96,11 +116,13 @@ export function MediaPicker({ available, selected, multiple, onClose, onDone }: 
     >
       <div className="ads-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={tab === "library"} className={tab === "library" ? "is-active" : ""} onClick={() => setTab("library")}>
-          Konto (biblioteka)
+          {libraryLabel}
         </button>
-        <button type="button" role="tab" aria-selected={tab === "upload"} className={tab === "upload" ? "is-active" : ""} onClick={() => setTab("upload")}>
-          Prześlij własny plik
-        </button>
+        {allowUpload && (
+          <button type="button" role="tab" aria-selected={tab === "upload"} className={tab === "upload" ? "is-active" : ""} onClick={() => setTab("upload")}>
+            Prześlij własny plik
+          </button>
+        )}
       </div>
       {tab === "library" ? (
         <div className="ads-library">

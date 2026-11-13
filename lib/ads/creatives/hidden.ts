@@ -5,6 +5,7 @@
  */
 import "server-only";
 import type { CreativeStyle, MediaRef } from "../model";
+import { creativeQualityFor } from "../factors";
 import { creativeOf } from "./library";
 
 export type Hidden = { hook: number; native: number; text: number; relevance: number };
@@ -26,6 +27,17 @@ const HIDDEN: Record<string, Hidden> = {
   "kf-unboxing": { hook: 0.85, native: 0.85, text: 0.05, relevance: 0.95 },
   "kf-bouquet-45": { hook: 0.6, native: 0.5, text: 0.1, relevance: 1 },
   "kf-sale": { hook: 0.35, native: 0.1, text: 0.8, relevance: 0.6 },
+  "kr-creator-spark": { hook: 0.92, native: 0.95, text: 0.1, relevance: 0.9 },
+  "kr-drop-test": { hook: 0.88, native: 0.85, text: 0.1, relevance: 0.95 },
+  "kr-spot": { hook: 0.15, native: 0.1, text: 0.15, relevance: 0.6 },
+  "kr-lifestyle": { hook: 0.35, native: 0.5, text: 0, relevance: 0.55 },
+  "kr-product-sq": { hook: 0.5, native: 0.3, text: 0.15, relevance: 0.9 },
+  "kr-banner": { hook: 0.3, native: 0.1, text: 0.55, relevance: 0.6 },
+  "sn-unbox": { hook: 0.9, native: 0.9, text: 0.1, relevance: 1 },
+  "sn-legit": { hook: 0.8, native: 0.85, text: 0.1, relevance: 0.9 },
+  "sn-yt": { hook: 0.4, native: 0.3, text: 0.05, relevance: 0.75 },
+  "sn-square": { hook: 0.5, native: 0.3, text: 0.15, relevance: 0.9 },
+  "sn-logo": { hook: 0.15, native: 0.1, text: 0.2, relevance: 0.55 },
 };
 
 const DECLARED: Record<CreativeStyle, Omit<Hidden, "hook">> = {
@@ -48,7 +60,7 @@ export function hasHidden(id: string): boolean {
   return id in HIDDEN && !!creativeOf(id);
 }
 
-/** Jakość kreacji 0..1 (bez dopasowania do umiejscowienia). */
+/** Jakość kreacji 0..1 (wagi Meta, bez dopasowania do umiejscowienia). */
 export function creativeQuality(h: Hidden): number {
-  return 0.4 * h.hook + 0.25 * h.native + 0.25 * h.relevance + 0.1 * (1 - h.text);
+  return creativeQualityFor(h);
 }

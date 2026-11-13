@@ -10,7 +10,7 @@ import { MediaThumb } from "../creative/CreativeArt";
 type Where = "feed" | "stories" | "reels";
 
 /** W kanale pion 9:16 jest przycinany do 4:5. */
-const FEED_RATIO: Record<Aspect, string> = { "1:1": "1 / 1", "4:5": "4 / 5", "9:16": "4 / 5", "1.91:1": "1.91 / 1" };
+const FEED_RATIO: Record<Aspect, string> = { "1:1": "1 / 1", "4:5": "4 / 5", "9:16": "4 / 5", "1.91:1": "1.91 / 1", "16:9": "16 / 9" };
 
 /** Podgląd reklamy w ramce telefonu: kanał, relacje, rolki. Pokazuje ucięcie tekstu i pasy przy złych proporcjach. */
 export function AdPreview({ ad, platform, page }: { ad: Ad; platform: PlatformDef; page: string }) {

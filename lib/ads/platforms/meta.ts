@@ -138,17 +138,17 @@ const objectives: ObjectiveDef[] = [
 const WEBSITE_LOCATIONS = new Set(["website"]);
 
 export const META_PLACEMENTS: PlatformDef["placements"] = [
-  { id: "fb_feed", label: "Kanał Facebooka", group: "Kanały", aspects: { "4:5": 1, "1:1": 0.95, "1.91:1": 0.8, "9:16": 0.75 } },
-  { id: "ig_feed", label: "Kanał Instagrama", group: "Kanały", aspects: { "4:5": 1, "1:1": 0.95, "1.91:1": 0.7, "9:16": 0.75 } },
-  { id: "fb_marketplace", label: "Facebook Marketplace", group: "Kanały", aspects: { "1:1": 1, "4:5": 0.95, "1.91:1": 0.85, "9:16": 0.7 } },
-  { id: "ig_explore", label: "Eksploruj na Instagramie", group: "Kanały", aspects: { "4:5": 1, "1:1": 0.95, "9:16": 0.8, "1.91:1": 0.7 } },
-  { id: "fb_right", label: "Prawa kolumna Facebooka", group: "Kanały", aspects: { "1.91:1": 1, "1:1": 0.9, "4:5": 0.6, "9:16": 0.4 } },
-  { id: "fb_stories", label: "Relacje na Facebooku", group: "Relacje, status i rolki", aspects: { "9:16": 1, "4:5": 0.6, "1:1": 0.5, "1.91:1": 0.35 } },
-  { id: "ig_stories", label: "Relacje na Instagramie", group: "Relacje, status i rolki", aspects: { "9:16": 1, "4:5": 0.6, "1:1": 0.5, "1.91:1": 0.35 } },
-  { id: "fb_reels", label: "Rolki na Facebooku", group: "Relacje, status i rolki", aspects: { "9:16": 1, "4:5": 0.55, "1:1": 0.45, "1.91:1": 0.3 } },
-  { id: "ig_reels", label: "Rolki na Instagramie", group: "Relacje, status i rolki", aspects: { "9:16": 1, "4:5": 0.55, "1:1": 0.45, "1.91:1": 0.3 } },
-  { id: "messenger_inbox", label: "Skrzynka odbiorcza Messengera", group: "Wiadomości", aspects: { "1:1": 0.8, "1.91:1": 0.8, "4:5": 0.7, "9:16": 0.6 } },
-  { id: "an_native", label: "Audience Network: natywne, banerowe i pełnoekranowe", group: "Aplikacje i witryny", aspects: { "1:1": 0.7, "4:5": 0.7, "9:16": 0.7, "1.91:1": 0.7 } },
+  { id: "fb_feed", label: "Kanał Facebooka", group: "Kanały", aspects: { "4:5": 1, "1:1": 0.95, "1.91:1": 0.8, "9:16": 0.75, "16:9": 0.75 } },
+  { id: "ig_feed", label: "Kanał Instagrama", group: "Kanały", aspects: { "4:5": 1, "1:1": 0.95, "1.91:1": 0.7, "9:16": 0.75, "16:9": 0.65 } },
+  { id: "fb_marketplace", label: "Facebook Marketplace", group: "Kanały", aspects: { "1:1": 1, "4:5": 0.95, "1.91:1": 0.85, "9:16": 0.7, "16:9": 0.8 } },
+  { id: "ig_explore", label: "Eksploruj na Instagramie", group: "Kanały", aspects: { "4:5": 1, "1:1": 0.95, "9:16": 0.8, "1.91:1": 0.7, "16:9": 0.65 } },
+  { id: "fb_right", label: "Prawa kolumna Facebooka", group: "Kanały", aspects: { "1.91:1": 1, "1:1": 0.9, "4:5": 0.6, "9:16": 0.4, "16:9": 0.95 } },
+  { id: "fb_stories", label: "Relacje na Facebooku", group: "Relacje, status i rolki", aspects: { "9:16": 1, "4:5": 0.6, "1:1": 0.5, "1.91:1": 0.35, "16:9": 0.35 } },
+  { id: "ig_stories", label: "Relacje na Instagramie", group: "Relacje, status i rolki", aspects: { "9:16": 1, "4:5": 0.6, "1:1": 0.5, "1.91:1": 0.35, "16:9": 0.35 } },
+  { id: "fb_reels", label: "Rolki na Facebooku", group: "Relacje, status i rolki", aspects: { "9:16": 1, "4:5": 0.55, "1:1": 0.45, "1.91:1": 0.3, "16:9": 0.3 } },
+  { id: "ig_reels", label: "Rolki na Instagramie", group: "Relacje, status i rolki", aspects: { "9:16": 1, "4:5": 0.55, "1:1": 0.45, "1.91:1": 0.3, "16:9": 0.3 } },
+  { id: "messenger_inbox", label: "Skrzynka odbiorcza Messengera", group: "Wiadomości", aspects: { "1:1": 0.8, "1.91:1": 0.8, "4:5": 0.7, "9:16": 0.6, "16:9": 0.75 } },
+  { id: "an_native", label: "Audience Network: natywne, banerowe i pełnoekranowe", group: "Aplikacje i witryny", aspects: { "1:1": 0.7, "4:5": 0.7, "9:16": 0.7, "1.91:1": 0.7, "16:9": 0.7 } },
 ];
 
 /** Umiejscowienia, w których kreacja jest na cały ekran (pion 9:16). */
@@ -322,5 +322,13 @@ export const metaPlatform: PlatformDef = {
   events,
   limits: LIMITS,
   bench: { cpm: 18, ctr: 0.009, learningEvents: 50, minDaily: MIN_DAILY },
+  terms: {
+    autoAudience: "grupę odbiorców Advantage+",
+    autoPlacements: "umiejscowienia Advantage+",
+    verticalPlaces: "relacjach i rolkach",
+    pixel: "zbiór danych klienta",
+    purchase: "Zakup",
+    utmSource: "facebook",
+  },
   validate,
 };

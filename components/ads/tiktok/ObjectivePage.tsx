@@ -1,0 +1,85 @@
+"use client";
+
+import { useState } from "react";
+import type { PlatformDef } from "@/lib/ads/platforms/types";
+import { Icon } from "../ui";
+
+const GROUPS: { label: string; ids: string[] }[] = [
+  { label: "Świadomość", ids: ["reach"] },
+  { label: "Rozważanie", ids: ["traffic", "video_views", "community"] },
+  { label: "Konwersja", ids: ["leads", "sales"] },
+];
+
+/** Krok „Cel reklamowy”: cele pogrupowane w Świadomość / Rozważanie / Konwersja, opis po prawej. */
+export function ObjectivePage({ platform, current, change, onExit, onPick }: { platform: PlatformDef; current: string | null; change: boolean; onExit: () => void; onPick: (id: string) => void }) {
+  const [sel, setSel] = useState<string | null>(current);
+  const [hover, setHover] = useState<string | null>(null);
+  const shown = platform.objectives.find((o) => o.id === (hover ?? sel));
+  return (
+    <div className="tt-objective">
+      <div className="tt-objective__tabs">
+        <span className="is-active">{change ? "Zmień cel" : "Utwórz nową"}</span>
+        <span>Użyj istniejącej</span>
+      </div>
+      <div className="tt-card tt-objective__card">
+        <div className="tt-objective__list">
+          <h2>
+            Cel reklamowy
+          </h2>
+          {GROUPS.map((g) => (
+            <div key={g.label} className="tt-objective__group">
+              <h4>{g.label}</h4>
+              {g.ids.map((id) => {
+                const o = platform.objectives.find((x) => x.id === id);
+                if (!o) return null;
+                return (
+                  <label key={id} className={`tt-objective__item${sel === id ? " is-on" : ""}`} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover(null)}>
+                    <input type="radio" name="tt-objective" checked={sel === id} onChange={() => setSel(id)} />
+                    <span className="tt-radio" />
+                    <span>{o.label}</span>
+                    {g.label === "Konwersja" && <Icon name="chevron" size={14} />}
+                  </label>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+        <div className="tt-objective__info">
+          {shown ? (
+            <>
+              <h3>{shown.label}</h3>
+              <p>{shown.help}</p>
+              <p className="ads-muted">Dobre do:</p>
+              <ul>
+                {shown.goodFor.map((g) => (
+                  <li key={g}>{g}</li>
+                ))}
+              </ul>
+              {change && <p className="ads-field__msg ads-field__msg--warn">Zmiana celu przestawi lokalizację i cel optymalizacji w grupach reklam.</p>}
+            </>
+          ) : (
+            <>
+              <svg viewBox="0 0 120 90" width="160" aria-hidden className="tt-objective__art">
+                <rect x="22" y="14" width="56" height="62" rx="6" fill="var(--ads-tiktok-teal-soft)" />
+                <circle cx="78" cy="52" r="20" fill="none" stroke="var(--ads-tiktok-pink)" strokeWidth="6" />
+                <path d="M92 66 l14 14" stroke="var(--ads-tiktok-pink)" strokeWidth="7" strokeLinecap="round" />
+                <circle cx="30" cy="20" r="5" fill="var(--ads-tiktok-pink)" />
+              </svg>
+              <h3>Wybierz cel reklamowy, który najlepiej pasuje do celu biznesowego</h3>
+              <p className="ads-muted">Najedź na cel, żeby zobaczyć opis.</p>
+            </>
+          )}
+        </div>
+      </div>
+      <footer className="tt-bar">
+        <button type="button" className="tt-btn tt-btn--grey" onClick={onExit}>
+          Wyjdź
+        </button>
+        <span className="ads-toolbar__spacer" />
+        <button type="button" className="tt-btn tt-btn--primary" disabled={!sel} onClick={() => sel && onPick(sel)}>
+          {change ? "Zmień cel" : "Kontynuuj"}
+        </button>
+      </footer>
+    </div>
+  );
+}

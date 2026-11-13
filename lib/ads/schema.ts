@@ -6,7 +6,7 @@ const id = z.string().min(1).max(40);
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const text = (max: number) => z.string().max(max);
 const budget = z.object({ kind: z.enum(["daily", "lifetime"]), amount: z.number().min(0).max(1_000_000) }).nullable();
-const aspect = z.enum(["1:1", "4:5", "9:16", "1.91:1"]);
+const aspect = z.enum(["1:1", "4:5", "9:16", "1.91:1", "16:9"]);
 
 const media = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("library"), id }),
@@ -33,6 +33,7 @@ const ad = z.object({
   cta: text(40),
   url: text(500),
   urlParams: text(500),
+  spark: z.boolean().optional(),
 });
 
 const adSet = z.object({
@@ -57,6 +58,8 @@ const adSet = z.object({
   }),
   placements: z.object({ advantage: z.boolean(), selected: z.array(text(40)).max(30) }),
   ads: z.array(ad).max(10),
+  devices: z.enum(["all", "android", "ios"]).optional(),
+  dayparting: z.array(z.number().int().min(0).max(167)).max(168).nullable().optional(),
 });
 
 export const campaignSchema: z.ZodType<Campaign> = z.object({

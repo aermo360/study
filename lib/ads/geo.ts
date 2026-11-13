@@ -100,7 +100,14 @@ export function genderShare(g: "all" | "male" | "female"): number {
   return g === "all" ? 1 : g === "female" ? 0.52 : 0.48;
 }
 
-export type Interest = { id: string; label: string; path: string; share: number };
+export type Interest = {
+  id: string;
+  label: string;
+  path: string;
+  share: number;
+  /** Tylko na tej platformie (np. zachowania TikToka: interakcje z filmami i twórcami). */
+  only?: "tiktok";
+};
 
 /** Szczegółowe opcje targetowania (udział użytkowników z tym zainteresowaniem). */
 export const INTERESTS: Interest[] = [
@@ -124,6 +131,14 @@ export const INTERESTS: Interest[] = [
   { id: "tech", label: "Technologia", path: "Zainteresowania › Technologia", share: 0.3 },
   { id: "travel", label: "Podróże", path: "Zainteresowania › Podróże", share: 0.38 },
   { id: "job-search", label: "Poszukiwanie pracy", path: "Zainteresowania › Biznes i branże", share: 0.08 },
+  { id: "sneakers", label: "Sneakersy", path: "Zainteresowania › Moda i akcesoria", share: 0.03 },
+  { id: "streetwear", label: "Streetwear", path: "Zainteresowania › Moda i akcesoria", share: 0.08 },
+  { id: "phone-accessories", label: "Akcesoria do telefonów", path: "Zainteresowania › Technologia", share: 0.09 },
+  { id: "gaming", label: "Gry", path: "Zainteresowania › Gry", share: 0.3 },
+  { id: "music", label: "Muzyka", path: "Zainteresowania › Muzyka", share: 0.5 },
+  { id: "video-tech", label: "Technologia", path: "Zachowania › Interakcje z filmami (15 dni)", share: 0.12, only: "tiktok" },
+  { id: "video-fashion", label: "Moda", path: "Zachowania › Interakcje z filmami (15 dni)", share: 0.15, only: "tiktok" },
+  { id: "creator-unboxing", label: "Unboxing i recenzje", path: "Zachowania › Interakcje z twórcami (30 dni)", share: 0.06, only: "tiktok" },
 ];
 
 const INTEREST_BY_ID = new Map(INTERESTS.map((i) => [i.id, i]));

@@ -7,7 +7,7 @@
 export type PlatformId = "meta" | "tiktok" | "google" | "reddit";
 
 /** Proporcje kreacji. */
-export type Aspect = "1:1" | "4:5" | "9:16" | "1.91:1";
+export type Aspect = "1:1" | "4:5" | "9:16" | "1.91:1" | "16:9";
 
 export type Budget = { kind: "daily" | "lifetime"; amount: number };
 
@@ -57,7 +57,12 @@ export type Ad = {
   url: string;
   /** Parametry adresu URL, np. utm_source=facebook&utm_medium=paid_social. */
   urlParams: string;
+  /** TikTok: reklama Spark Ads (post z konta TikTok marki lub twórcy zamiast „własnej tożsamości”). */
+  spark?: boolean;
 };
+
+/** System operacyjny w kierowaniu na urządzenia (TikTok). */
+export type DeviceOs = "all" | "android" | "ios";
 
 export type AdSet = {
   id: string;
@@ -78,6 +83,13 @@ export type AdSet = {
   audience: Audience;
   placements: { advantage: boolean; selected: string[] };
   ads: Ad[];
+  /** TikTok: urządzenia (system operacyjny). Brak = wszystkie. */
+  devices?: DeviceOs;
+  /**
+   * TikTok: dayparting, czyli godziny emisji w tygodniu (0 = poniedziałek 0:00, 167 = niedziela 23:00, czas konta).
+   * Brak lub null = cały dzień.
+   */
+  dayparting?: number[] | null;
 };
 
 export type Campaign = {

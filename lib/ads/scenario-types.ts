@@ -41,6 +41,8 @@ export type Truth = {
   special: string[];
   /** Najlepsze kreacje (do oceny doboru). */
   bestCreatives: string[];
+  /** TikTok: klient ma autoryzację Spark Ads (post twórcy), więc oceniamy, czy jej użyto. */
+  spark?: boolean;
 };
 
 export type FixSeed = {
@@ -73,7 +75,12 @@ export type Scenario = {
   minutes: number;
   maxPoints: number;
   ready: boolean;
-  client: { name: string; industry: string; page: string; about: string };
+  /**
+   * `page` = strona na Facebooku (Meta) albo własna tożsamość (TikTok). `accounts` = konta TikTok dostępne w Spark Ads
+   * (konto marki i twórcy, którzy dali kod autoryzacji); brak = tylko konto marki. `posts` = posty twórców
+   * (konto → kreacje z biblioteki); pozostałe filmy 9:16 są postami konta marki.
+   */
+  client: { name: string; industry: string; page: string; about: string; accounts?: string[]; posts?: Record<string, string[]> };
   /** Dzisiejsza data w kalendarzu scenariusza. */
   today: string;
   brief: Brief;

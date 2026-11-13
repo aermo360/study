@@ -1,9 +1,10 @@
-/** Platformy symulatora. TikTok, Google i Reddit dochodzą w kolejnych wydaniach. */
+/** Platformy symulatora. Google i Reddit dochodzą w kolejnych wydaniach. */
 import type { PlatformId } from "../model";
 import { metaPlatform } from "./meta";
+import { tiktokPlatform } from "./tiktok";
 import type { PlatformDef } from "./types";
 
-export const PLATFORMS: Partial<Record<PlatformId, PlatformDef>> = { meta: metaPlatform };
+export const PLATFORMS: Partial<Record<PlatformId, PlatformDef>> = { meta: metaPlatform, tiktok: tiktokPlatform };
 
 export function platformOf(id: PlatformId): PlatformDef {
   const p = PLATFORMS[id];

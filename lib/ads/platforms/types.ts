@@ -2,7 +2,7 @@
  * Definicja platformy reklamowej: wszystko, co widać w jej kreatorze (cele, pola, opcje, polskie etykiety, limity)
  * i jej reguły walidacji. Ten moduł trafia do przeglądarki: nie importuj tu scenariuszy ani ukrytych cech kreacji.
  */
-import type { Aspect, Campaign, Issue, PlatformId } from "../model";
+import type { Aspect, Campaign, Issue, PlatformId, SlideRef } from "../model";
 
 /** Co liczy kolumna „Wyniki” dla danego celu skuteczności. */
 export type ResultKind =
@@ -56,6 +56,32 @@ export type Bench = {
   learningEvents: number;
   /** Minimalny budżet dzienny w zł. */
   minDaily: number;
+  /** Jak platforma waży cechy kreacji (brak = wagi Meta, bez dodatkowych kar). */
+  creative?: CreativeBias;
+  /** Wypalenie kreacji: od jakiej częstotliwości i jak szybko spada CTR (brak = 2,5 i 0,22). */
+  fatigue?: { start: number; rate: number };
+};
+
+/**
+ * Wagi cech kreacji w jakości reklamy oraz kary: `hookCut` za słaby początek (hook < 0,5),
+ * `nativeCut` za „spot” zamiast natywnej treści (native < 0,3). 0 = bez kary.
+ */
+export type CreativeBias = { hook: number; native: number; relevance: number; text: number; hookCut: number; nativeCut: number };
+
+/** Słowa, które różnią się między platformami (w ocenie i podpowiedziach). */
+export type PlatformTerms = {
+  /** „grupę odbiorców Advantage+” / „automatyczne targetowanie” (biernik). */
+  autoAudience: string;
+  /** „umiejscowienia Advantage+” / „automatyczne umiejscowienie”. */
+  autoPlacements: string;
+  /** Gdzie kreacja jest pionowa: „relacjach i rolkach” / „kanale Dla Ciebie”. */
+  verticalPlaces: string;
+  /** „zbiór danych klienta” / „piksel TikTok klienta”. */
+  pixel: string;
+  /** Nazwa zdarzenia zakupu: „Zakup” / „Ukończona płatność”. */
+  purchase: string;
+  /** Zalecana wartość utm_source. */
+  utmSource: string;
 };
 
 export type PlatformDef = {
@@ -71,6 +97,9 @@ export type PlatformDef = {
   events: Option[];
   limits: { primaryText: number; headline: number; description: number };
   bench: Bench;
+  terms: PlatformTerms;
+  /** Slajdy z wyjaśnieniami dla pozycji oceny (id pozycji → slajd); brak = slajdy z decku o Meta. */
+  slides?: Record<string, SlideRef>;
   /** Problemy konfiguracji (błędy blokują publikację). `today` = dzisiejsza data w kalendarzu scenariusza. */
   validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined): Issue[];
 };

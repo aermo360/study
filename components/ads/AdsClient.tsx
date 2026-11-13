@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { adsHome, openScenario, type AdsHome, type OpenedScenario } from "@/app/gra/ads-actions";
 import { MetaWorkspace } from "./meta/MetaWorkspace";
+import { TikTokWorkspace } from "./tiktok/TikTokWorkspace";
 import { Icon } from "./ui";
 
 const KIND: Record<string, string> = { brief: "Brief → kampania", fix: "Napraw konto", rounds: "Rundy optymalizacji" };
+const PLATFORM: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google Ads", reddit: "Reddit" };
 const STATUS: Record<string, string> = { lobby: "Czekamy na start prowadzącego", running: "", paused: "Pauza: słuchamy prowadzącego", finished: "Zajęcia zakończone, wyniki zapisane" };
 
 function hashScenario(): string | null {
@@ -87,7 +89,7 @@ export function AdsClient({ code }: { code: string }) {
   return (
     <div className="ads-root">
       <div className="ads-ribbon" role="note">
-        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta. Budżety są wirtualne. Stan interfejsu: listopad 2026.
+        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta czy TikToka. Budżety są wirtualne. Stan interfejsu: listopad 2026.
       </div>
       {STATUS[status] && <div className={`ads-banner ads-banner--${status === "finished" ? "info" : "warn"}`}>{STATUS[status]}</div>}
       {error && (
@@ -99,19 +101,24 @@ export function AdsClient({ code }: { code: string }) {
         </div>
       )}
       {opened ? (
-        opened.scenario.platform === "meta" ? (
-          <MetaWorkspace
-            key={opened.scenario.id}
-            code={code}
-            opened={opened}
-            rev={state?.rev ?? 0}
-            onBack={() => {
-              history.pushState(null, "", window.location.pathname);
-              setOpened(null);
-              void loadHome();
-            }}
-            onChanged={() => void loadHome()}
-          />
+        opened.scenario.platform === "meta" || opened.scenario.platform === "tiktok" ? (
+          (() => {
+            const Workspace = opened.scenario.platform === "tiktok" ? TikTokWorkspace : MetaWorkspace;
+            return (
+              <Workspace
+                key={opened.scenario.id}
+                code={code}
+                opened={opened}
+                rev={state?.rev ?? 0}
+                onBack={() => {
+                  history.pushState(null, "", window.location.pathname);
+                  setOpened(null);
+                  void loadHome();
+                }}
+                onChanged={() => void loadHome()}
+              />
+            );
+          })()
         ) : (
           <p className="ads-page">Ta platforma będzie dostępna wkrótce.</p>
         )
@@ -135,7 +142,7 @@ export function AdsClient({ code }: { code: string }) {
                 <li key={sc.id}>
                   <a className="ads-scenario" href={`#s=${sc.id}`}>
                     <span className={`ads-pill ads-pill--${sc.kind}`}>{KIND[sc.kind]}</span>
-                    <span className="ads-scenario__platform">Meta</span>
+                    <span className={`ads-scenario__platform ads-scenario__platform--${sc.platform}`}>{PLATFORM[sc.platform] ?? sc.platform}</span>
                     <strong>{sc.title}</strong>
                     <span>{sc.lead}</span>
                     <span className="ads-scenario__foot">

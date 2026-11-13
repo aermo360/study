@@ -242,7 +242,7 @@ function Locations({ value, onChange, error, warning }: { value: Audience["locat
 
 function Interests({ value, onChange, label }: { value: string[]; onChange: (v: string[]) => void; label: string }) {
   const [q, setQ] = useState("");
-  const found = INTERESTS.filter((i) => !value.includes(i.id) && (q.trim() === "" ? false : i.label.toLowerCase().includes(q.trim().toLowerCase()))).slice(0, 8);
+  const found = INTERESTS.filter((i) => !i.only && !value.includes(i.id) && (q.trim() === "" ? false : i.label.toLowerCase().includes(q.trim().toLowerCase()))).slice(0, 8);
   return (
     <Field label={label} tip="Zainteresowania, dane demograficzne i zachowania. Każde dodane zainteresowanie poszerza grupę (LUB), a nie zawęża.">
       <div className="ads-chips">
