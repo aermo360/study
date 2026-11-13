@@ -2,6 +2,28 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.38.0] - 2026-11-13
+
+### Added
+- Symulator kampanii: druga platforma, TikTok Ads Manager (po polsku, bez logotypów, z paskiem „Symulator do nauki”). Czarny pasek nawigacji, tabela kampanii z zakładkami Kampania / Grupa reklam / Reklama, stanem z fazą nauki (postęp „x/50”), kosztem całkowitym, CPC, CPM, CTR, wynikami i ROAS. Kreator jak w TikToku: cel reklamowy w grupach Świadomość / Rozważanie / Konwersja (Zasięg, Ruch, Wyświetlenia wideo, Interakcje z kontem, Generowanie kontaktów, Sprzedaż), kampania (kategorie specjalne, optymalizacja budżetu kampanii), grupa reklam (lokalizacja optymalizacji, umiejscowienia TikTok / Global App Bundle / Pangle z automatycznym umiejscowieniem, automatyczne albo własne targetowanie: lokalizacja, pasma wieku, płeć, zainteresowania i zachowania, system operacyjny; budżet, harmonogram i dayparting na siatce 7 × 24; cel optymalizacji, piksel TikTok, zdarzenie, strategia stawek), reklama (tożsamość z przełącznikiem Spark Ads i postami konta marki lub twórcy, pojedyncze wideo albo karuzela, tekst do 100 znaków, wezwanie do działania, URL i parametry UTM) oraz podgląd in-feed w ramce telefonu (pasy przy kreacji innej niż 9:16, widok aplikacji partnerskiej).
+- Model TikToka w symulacji: niższy CPM niż w Meta, większa waga i kara za brak hooka w pierwszych 2 s, kara za „spot” zamiast natywnej treści, ostrzejsza kara za kreacje niepionowe w kanale, szybsze zmęczenie kreacji, premia Spark Ads dla natywnych filmów, dayparting (mniej ruchu, drożej, słabsza noc), filtr systemu operacyjnego. Nowe pozycje oceny tylko dla TikToka: hook w 2 sekundy, Spark Ads z postem twórcy, umiejscowienia przy sprzedaży (Pangle), godziny emisji.
+- Zadania TikToka: brief „Kropka: premiera na TikToku” (marka etui dla 18–34, Spark Ads z postem twórczyni, 3 warianty budżetu i kodu) i „Sznurówka: napraw konto TikTok” (9 ukrytych błędów: film 16:9, intro z logo bez hooka, Pangle przy sprzedaży, za wąskie targetowanie, budżet poniżej minimum, optymalizacja pod kliknięcia bez piksela, brak UTM, za długi tekst łamiący zasady, emisja tylko w nocy). 11 nowych kreacji (9:16, 1:1, 16:9) z ukrytymi cechami. Preset „Zajęcia 10.01.2027: TikTok”.
+- Prezentacja „Social media Ads · Ćw. 3” (`/s/sma-cw-3`): TikTok Ads Manager w symulatorze, z notatkami prowadzącego; slajdy są podpięte pod pozycje oceny zadań TikToka.
+
+### Changed
+- Wspólny stan konta reklamowego (autozapis, publikacja, rundy) wydzielony do `components/ads/useWorkspace.ts`; menedżer Meta działa bez zmian.
+- Model kampanii: proporcje 16:9 oraz opcjonalne pola TikToka (`spark`, `devices`, `dayparting`). Szkice Meta pozostają zgodne, bez migracji bazy.
+- Ocena używa nazw z platformy (zestaw/grupa reklam, Advantage+/automatyczne), a slajdy z wyjaśnieniami mogą być osobne dla każdej platformy. Teksty weryfikacji reklam nie odwołują się już tylko do Meta.
+- Podgląd kampanii w panelu prowadzącego pokazuje tabelę i ustawienia TikToka dla zadań TikToka.
+
+### Fixed
+- Ocena: maksimum punktów z częścią ułamkową wyświetla się z przecinkiem („7,8/7,8” zamiast „7,8/7.8”).
+
+### Do potwierdzenia (TikTok)
+- Polskie etykiety TikTok Ads Manager to tłumaczenia z angielskiego interfejsu (zrzuty z 2024–2025); prowadzący nie ma konta, więc nazwy wymagają sprawdzenia na polskiej wersji panelu, m.in.: „Cel reklamowy”, „Lokalizacja optymalizacji”, „Cel optymalizacji”, „Automatyczne umiejscowienie”, „Automatyczne targetowanie”, „Optymalizacja budżetu kampanii”, „Dayparting”, „Maksymalne dostarczanie”, „Limit kosztów”, „Ukończona płatność”, „Użyj konta TikTok do wyświetlania reklam Spark Ads”, „Ustaw własną tożsamość”, stany „W fazie nauki” i „Ograniczona faza nauki”.
+- Minimalne budżety (80 zł dziennie na grupę reklam, 200 zł na kampanię z optymalizacją budżetu) to przeliczenie 20 i 50 USD; do sprawdzenia na koncie rozliczanym w złotych.
+- Nie odtworzono: sekcji „Optimization & bidding” w wersji z 2026 r., nowego przepływu „udoskonalonego Smart+” (2026) ani autoryzacji Spark Ads kodem; rund optymalizacji na TikToku.
+
 ## [0.37.0] - 2026-11-13
 
 ### Added
