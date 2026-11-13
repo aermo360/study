@@ -83,7 +83,7 @@ export function hydraulikBrief(variant: number): Scenario {
     id: "google-brief-hydraulik",
     platform: "google",
     kind: "brief",
-    title: `Szybki Kran: hydraulik w wyszukiwarce (${city.name})`,
+    title: "Szybki Kran: hydraulik w wyszukiwarce",
     lead: "Pogotowie hydrauliczne chce telefonów od ludzi, którzy właśnie szukają hydraulika. Zbuduj kampanię w sieci wyszukiwania.",
     minutes: 40,
     maxPoints: 100,

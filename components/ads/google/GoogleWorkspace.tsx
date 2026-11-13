@@ -303,7 +303,7 @@ function RoundsControls({ c, onBudget, onTarget }: { c: Campaign; onBudget: (v: 
   return (
     <section className="gg-card">
       <div className="gg-card__head">Zmiany od jutra</div>
-      <div className="gg-card__body gg-row" style={{ alignItems: "flex-end" }}>
+      <div className="gg-card__body" style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "flex-end" }}>
         <label className="ads-stack">
           <span className="gg-q">Budżet dzienny</span>
           <input className="gg-input gg-input--money" type="number" min={5} value={budget} onChange={(e) => setBudget(Number(e.target.value))} />
