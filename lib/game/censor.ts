@@ -9,9 +9,9 @@
  *
  * Czysta funkcja, bez stanu. Słownik jest celowo krótki i obejmuje najczęstsze słowa; da się go łatwo rozszerzyć.
  */
-import type { PackId } from "./packs/types";
 
-export type CensorTheme = PackId;
+/** Motyw zamienników (każda paczka wybiera jeden w `censorTheme`). */
+export type CensorTheme = "html" | "seo";
 
 /** Formy rzeczownika: lp. M D C B N Ms W, lm. M D C B N Ms W. */
 type Noun14 = [string, string, string, string, string, string, string, string, string, string, string, string, string, string];

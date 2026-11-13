@@ -4,14 +4,20 @@
  */
 import type { Region } from "../adventure/types";
 import type { Primer } from "../primers";
+import type { CensorTheme } from "../censor";
 import type { Lang } from "../i18n";
 import type { World } from "../types";
 
-export const PACK_IDS = ["html", "seo"] as const;
+export const PACK_IDS = ["html", "seo", "ads"] as const;
 export type PackId = (typeof PACK_IDS)[number];
 
 export type PackMeta = {
   id: PackId;
+  /**
+   * „quest”: gra z zadaniami w światach (html, seo).
+   * „sim”: symulator (reklamy): własny klient, bez zadań z banku, bez rankingu.
+   */
+  kind: "quest" | "sim";
   /** Pełna nazwa gry, np. „Bitwa o <body>”. */
   name: string;
   /** Logo w dwóch częściach: zwykły tekst i wyróżnienie („Bitwa o ” + „<body>”). */
@@ -32,7 +38,7 @@ export type PackMeta = {
   /** Feed po pokonaniu bossa; {who} = gracz. */
   bossMessage: string;
   /** Motyw zamienników w cenzurze czatu (lib/game/censor.ts). */
-  censorTheme: PackId;
+  censorTheme: CensorTheme;
   /** Nazwy mechanik nad zadaniem, gdy inne niż w grze HTML (np. „Pojedynek” zamiast „Wojna selektorów”). */
   typeLabels?: Partial<Record<string, string>>;
   /** Kod w pojedynkach podświetlany jako CSS (gra HTML: selektory) albo HTML (gra SEO: znaczniki, robots.txt). */

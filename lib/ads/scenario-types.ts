@@ -1,0 +1,110 @@
+/**
+ * Typy scenariuszy. Same scenariusze (z wzorcowymi rozwiązaniami) są w lib/ads/scenarios, tylko na serwerze;
+ * do przeglądarki trafia PublicScenario.
+ */
+import type { Budget, Campaign, Decision, Gender, LocationTarget, PlatformId, SlideRef } from "./model";
+
+export type BusinessGoal = "sales" | "visits" | "leads";
+
+export type Brief = {
+  goal: BusinessGoal;
+  /** Treść briefu od klienta (akapity). */
+  paragraphs: string[];
+  /** Najważniejsze liczby w tabelce obok briefu. */
+  facts: { label: string; value: string }[];
+  domain: string;
+  /** Średnia wartość zamówienia (lub wizyty) w zł i marża brutto (0..1). */
+  aov: number;
+  margin: number;
+  budget: Budget;
+  start: string;
+  end: string | null;
+  /** Koszt wyniku z poprzednich kampanii (zł), jeśli klient go zna: do oceny budżetu wobec fazy nauki. */
+  cpa?: number;
+  /** Jak nazywamy prawdziwy efekt biznesowy w wynikach („Zakupy”, „Wizyty w kawiarni (szacunek)”). */
+  outcome: string;
+};
+
+/** Prawda o rynku: kto naprawdę kupuje. Uczeń jej nie widzi, wynika z briefu. */
+export type Truth = {
+  geo: LocationTarget[];
+  ageMin: number;
+  ageMax: number;
+  gender: Gender;
+  interests: string[];
+  /** Prawdziwa konwersja z wejścia na stronę przy idealnym celu i odbiorcach. */
+  cvr: number;
+  objectives: string[];
+  goals: string[];
+  event?: string;
+  ctas: string[];
+  special: string[];
+  /** Najlepsze kreacje (do oceny doboru). */
+  bestCreatives: string[];
+};
+
+export type FixSeed = {
+  id: string;
+  label: string;
+  /** true = błąd wciąż jest w kampanii. */
+  present: (c: Campaign) => boolean;
+  why: string;
+  fix: string;
+  slide?: SlideRef;
+};
+
+export type RoundsSpec = {
+  /** Od którego dnia uczeń widzi wyniki (np. 3) i ile dni trwa całość (np. 12). */
+  firstDay: number;
+  lastDay: number;
+  step: number;
+  /** Decyzje wzorcowe (punkt odniesienia „optymalnie”). */
+  ideal: Decision[];
+  /** Na co zwrócić uwagę po rundzie (podpowiedzi po fakcie). */
+  lessons: string[];
+};
+
+export type Scenario = {
+  id: string;
+  platform: PlatformId;
+  kind: "brief" | "fix" | "rounds";
+  title: string;
+  lead: string;
+  minutes: number;
+  maxPoints: number;
+  ready: boolean;
+  client: { name: string; industry: string; page: string; about: string };
+  /** Dzisiejsza data w kalendarzu scenariusza. */
+  today: string;
+  brief: Brief;
+  truth: Truth;
+  /** Kreacje z biblioteki dostępne w tym koncie. */
+  creatives: string[];
+  /** Szkic startowy (pusta kampania albo zepsute konto). */
+  start: Campaign;
+  /** Rozwiązanie wzorcowe (nigdy do przeglądarki). */
+  reference: Campaign;
+  seeds?: FixSeed[];
+  rounds?: RoundsSpec;
+};
+
+/** Scenariusz bez kluczy: to widzi uczeń. */
+export type PublicScenario = Omit<Scenario, "truth" | "reference" | "seeds" | "rounds"> & {
+  rounds?: Pick<RoundsSpec, "firstDay" | "lastDay" | "step">;
+  /** „Napraw konto”: ile błędów jest do znalezienia. */
+  seedCount?: number;
+};
+
+export function publicScenario(s: Scenario): PublicScenario {
+  const rest: Partial<Scenario> = { ...s };
+  delete rest.truth;
+  delete rest.reference;
+  delete rest.seeds;
+  delete rest.rounds;
+  const { seeds, rounds } = s;
+  return {
+    ...(rest as Omit<Scenario, "truth" | "reference" | "seeds" | "rounds">),
+    ...(rounds ? { rounds: { firstDay: rounds.firstDay, lastDay: rounds.lastDay, step: rounds.step } } : {}),
+    ...(seeds ? { seedCount: seeds.length } : {}),
+  };
+}

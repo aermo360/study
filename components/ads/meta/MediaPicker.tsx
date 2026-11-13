@@ -1,0 +1,188 @@
+"use client";
+
+import { useState } from "react";
+import { creativeOf } from "@/lib/ads/creatives/library";
+import type { Aspect, CreativeStyle, MediaRef } from "@/lib/ads/model";
+import { CreativeArt } from "../creative/CreativeArt";
+import { Check, Field, Icon, Modal } from "../ui";
+
+const ASPECTS: [Aspect, number][] = [
+  ["1:1", 1],
+  ["4:5", 0.8],
+  ["9:16", 9 / 16],
+  ["1.91:1", 1.91],
+];
+
+function nearestAspect(w: number, h: number): Aspect {
+  const r = w / h;
+  return ASPECTS.reduce((best, cur) => (Math.abs(cur[1] - r) < Math.abs(best[1] - r) ? cur : best))[0];
+}
+
+/** Miniatura pliku w przeglądarce: oryginał nigdy nie trafia na serwer. */
+async function thumbnail(file: File): Promise<{ thumb: string; aspect: Aspect; video: boolean }> {
+  const video = file.type.startsWith("video/");
+  const url = URL.createObjectURL(file);
+  try {
+    const source: { el: CanvasImageSource; w: number; h: number } = video
+      ? await new Promise((resolve, reject) => {
+          const v = document.createElement("video");
+          v.muted = true;
+          v.preload = "auto";
+          v.onloadeddata = () => {
+            v.currentTime = Math.min(0.5, v.duration / 2 || 0);
+          };
+          v.onseeked = () => resolve({ el: v, w: v.videoWidth, h: v.videoHeight });
+          v.onerror = () => reject(new Error("Nie udało się odczytać filmu."));
+          v.src = url;
+        })
+      : await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve({ el: img, w: img.naturalWidth, h: img.naturalHeight });
+          img.onerror = () => reject(new Error("Nie udało się odczytać obrazu."));
+          img.src = url;
+        });
+    const scale = Math.min(1, 360 / Math.max(source.w, source.h));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(source.w * scale));
+    canvas.height = Math.max(1, Math.round(source.h * scale));
+    canvas.getContext("2d")!.drawImage(source.el, 0, 0, canvas.width, canvas.height);
+    let thumb = canvas.toDataURL("image/webp", 0.72);
+    if (!thumb.startsWith("data:image/webp")) thumb = canvas.toDataURL("image/jpeg", 0.72);
+    return { thumb, aspect: nearestAspect(source.w, source.h), video };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+const STYLES: [CreativeStyle, string][] = [
+  ["product", "Zdjęcie produktu"],
+  ["ugc", "Nagranie/zdjęcie telefonem (UGC)"],
+  ["lifestyle", "Lifestyle"],
+  ["text", "Grafika z tekstem"],
+  ["spot", "Spot studyjny"],
+  ["beforeAfter", "Przed i po"],
+];
+
+export function MediaPicker({ available, selected, multiple, onClose, onDone }: { available: string[]; selected: MediaRef[]; multiple: boolean; onClose: () => void; onDone: (m: MediaRef[]) => void }) {
+  const [tab, setTab] = useState<"library" | "upload">("library");
+  const [picked, setPicked] = useState<MediaRef[]>(selected);
+  const [upload, setUpload] = useState<{ thumb: string; aspect: Aspect; video: boolean; name: string } | null>(null);
+  const [style, setStyle] = useState<CreativeStyle>("product");
+  const [hook, setHook] = useState(false);
+  const [error, setError] = useState("");
+
+  const toggle = (m: MediaRef) => {
+    const has = picked.some((p) => p.id === m.id);
+    if (has) setPicked(picked.filter((p) => p.id !== m.id));
+    else setPicked(multiple ? [...picked, m].slice(0, 10) : [m]);
+  };
+
+  return (
+    <Modal
+      wide
+      title="Wybierz multimedia"
+      onClose={onClose}
+      footer={
+        <>
+          <span className="ads-muted">{picked.length ? `Wybrano: ${picked.length}` : "Nic nie wybrano"}</span>
+          <button type="button" className="ads-btn" onClick={onClose}>
+            Anuluj
+          </button>
+          <button type="button" className="ads-btn ads-btn--primary" disabled={!picked.length} onClick={() => onDone(picked)}>
+            Gotowe
+          </button>
+        </>
+      }
+    >
+      <div className="ads-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === "library"} className={tab === "library" ? "is-active" : ""} onClick={() => setTab("library")}>
+          Konto (biblioteka)
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "upload"} className={tab === "upload" ? "is-active" : ""} onClick={() => setTab("upload")}>
+          Prześlij własny plik
+        </button>
+      </div>
+      {tab === "library" ? (
+        <div className="ads-library">
+          {available.map((id) => {
+            const c = creativeOf(id);
+            if (!c) return null;
+            const on = picked.some((p) => p.id === id);
+            return (
+              <button key={id} type="button" className={`ads-library__item${on ? " is-on" : ""}`} onClick={() => toggle({ kind: "library", id })} aria-pressed={on}>
+                <span className="ads-library__img">
+                  <CreativeArt creative={c} />
+                </span>
+                <span className="ads-library__name">{c.file}</span>
+                <span className="ads-library__meta">
+                  {c.kind === "video" ? `Film · ${c.seconds} s` : "Obraz"} · {c.aspect}
+                </span>
+                {on && (
+                  <span className="ads-library__check">
+                    <Icon name="check" size={14} />
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="ads-upload">
+          <p className="ads-muted">Plik zostaje na Twoim komputerze: do symulatora trafia tylko mała miniatura. Symulator nie widzi treści pliku, więc opisz go poniżej.</p>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              setError("");
+              try {
+                const t = await thumbnail(f);
+                setUpload({ ...t, name: f.name.slice(0, 100) });
+              } catch (err) {
+                setError(err instanceof Error ? err.message : "Nie udało się odczytać pliku.");
+              }
+            }}
+          />
+          {error && <p className="ads-field__msg ads-field__msg--error">{error}</p>}
+          {upload && (
+            <div className="ads-upload__card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={upload.thumb} alt={upload.name} />
+              <div>
+                <p>
+                  <strong>{upload.name}</strong>
+                  <br />
+                  {upload.video ? "Film" : "Obraz"} · proporcje {upload.aspect}
+                </p>
+                <Field label="Co jest na kreacji?">
+                  <select className="ads-select" value={style} onChange={(e) => setStyle(e.target.value as CreativeStyle)}>
+                    {STYLES.map(([v, l]) => (
+                      <option key={v} value={v}>
+                        {l}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <Check label={upload.video ? "Mocny początek: coś się dzieje w 1. sekundzie" : "Przyciąga wzrok od razu (hook)"} checked={hook} onChange={setHook} />
+                <button
+                  type="button"
+                  className="ads-btn ads-btn--primary"
+                  onClick={() => {
+                    const m: MediaRef = { kind: "upload", id: `u${Date.now().toString(36)}`, aspect: upload.aspect, thumb: upload.thumb, name: upload.name, declared: { style, video: upload.video, hook } };
+                    setPicked(multiple ? [...picked, m].slice(0, 10) : [m]);
+                    setUpload(null);
+                    setTab("library");
+                  }}
+                >
+                  Dodaj do reklamy
+                </button>
+              </div>
+            </div>
+          )}
+          {picked.filter((p) => p.kind === "upload").length > 0 && <p className="ads-muted">Dodane pliki: {picked.filter((p) => p.kind === "upload").map((p) => (p.kind === "upload" ? p.name : "")).join(", ")}</p>}
+        </div>
+      )}
+    </Modal>
+  );
+}

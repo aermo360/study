@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.37.0] - 2026-11-13
+
+### Added
+- Symulator kampanii (Social media Ads): nowa „gra” w panelu, w której studenci konfigurują kampanie w odtworzonym menedżerze reklam Meta (po polsku, bez karty płatniczej). Pełna ścieżka: okno wyboru celu, kampania (kategorie specjalne, budżet kampanii Advantage+, strategia stawek), zestaw reklam (lokalizacja konwersji, cel skuteczności, piksel i zdarzenie, budżet i daty, odbiorcy z Advantage+, wskaźnik wielkości grupy, umiejscowienia) i reklama (biblioteka kreacji albo własny plik, tekst z licznikami, przycisk, adres i parametry UTM, podgląd w kanale, relacjach i rolkach). Autozapis szkicu.
+- Po publikacji: weryfikacja reklam (odrzucenia za obietnice zdrowotne, cechy osobiste, złą domenę), wyniki z 7 dni jak w tabeli menedżera (dostarczanie z fazą nauki, wyniki, koszt na wynik, zasięg, częstotliwość, CPM, CTR, ROAS), „Dane od klienta” z prawdziwą sprzedażą i zyskiem po marży oraz ocena z wyjaśnieniem każdej pozycji i linkiem do slajdu.
+- Trzy rodzaje zadań: brief → kampania („Szprycha: Black Friday”, „Ziarno: kawiarnia w okolicy”), napraw konto („Bukiecik”, 10 ukrytych błędów) i rundy optymalizacji („Szprycha na święta”: decyzje co kilka dni, czas przewija prowadzący albo każdy sam). Każdy student dostaje wariant briefu (inny budżet albo miasto).
+- Panel prowadzącego dla symulatora: presety „Zajęcia 1/2”, wybór zadań, tempo rund i „Przewiń +1/+3 dni”, postępy studentów, podgląd kampanii każdej osoby, najczęstsze błędy z linkami do slajdów, CSV z wynikami za każde zadanie. Rzutnik symulatora pokazuje kod i najczęstsze błędy, bez rankingu.
+- Wygląd i układ kreatora odwzorowane na podstawie zrzutów Meta z 2025–2026 (znaczniki ukończenia sekcji, „Wynik kampanii”, strategia budżetu, „Kontrola grupy odbiorców” i „Grupa odbiorców Advantage+” z sugestią, nowe grupy umiejscowień z komunikatem o wycofaniu wykluczeń, „Skonfiguruj kreację”, postęp fazy nauki w tabeli). Polskie etykiety to tłumaczenia z angielskiego interfejsu do sprawdzenia na prawdziwym koncie.
+- Prezentacja „Social media Ads · Ćw. 2” (`/s/sma-cw-2`): instrukcja do zajęć z symulatorem.
+
+### Changed
+- Migracja `0009_ads_sim`: tabele `ad_session_config`, `ad_campaigns`, `ad_decisions` i nowa wartość `ads` w `game_sessions.game`. Tylko dodanie tabel i poszerzenie warunku.
+- Paczki gier mają rodzaj (`quest` albo `sim`); testy banku zadań i map sprawdzają tylko gry z zadaniami.
+
 ## [0.36.0] - 2026-11-08
 
 ### Added

@@ -1,0 +1,54 @@
+/**
+ * Ukryte cechy kreacji: od nich zależy CTR w symulacji i ocena doboru kreacji. Tylko serwer: uczeń ma to ocenić sam.
+ * hook = czy pierwsza sekunda zatrzymuje kciuk; native = czy wygląda jak treść, a nie reklama;
+ * text = ile kadru zajmuje tekst; relevance = czy pokazuje to, co sprzedajemy w briefie.
+ */
+import "server-only";
+import type { CreativeStyle, MediaRef } from "../model";
+import { creativeOf } from "./library";
+
+export type Hidden = { hook: number; native: number; text: number; relevance: number };
+
+const HIDDEN: Record<string, Hidden> = {
+  "sz-bf-product": { hook: 0.6, native: 0.35, text: 0.2, relevance: 1 },
+  "sz-ugc-reel": { hook: 0.9, native: 0.9, text: 0.1, relevance: 0.85 },
+  "sz-bf-text": { hook: 0.35, native: 0.1, text: 0.85, relevance: 0.6 },
+  "sz-lifestyle": { hook: 0.45, native: 0.5, text: 0, relevance: 0.5 },
+  "sz-spot": { hook: 0.3, native: 0.15, text: 0.15, relevance: 0.6 },
+  "sz-catalog": { hook: 0.5, native: 0.3, text: 0.15, relevance: 0.95 },
+  "sz-ugc-photo": { hook: 0.65, native: 0.85, text: 0.05, relevance: 0.85 },
+  "kw-latte": { hook: 0.55, native: 0.55, text: 0, relevance: 0.95 },
+  "kw-barista": { hook: 0.85, native: 0.9, text: 0.1, relevance: 1 },
+  "kw-menu": { hook: 0.25, native: 0.2, text: 0.75, relevance: 0.7 },
+  "kw-interior": { hook: 0.4, native: 0.5, text: 0, relevance: 0.75 },
+  "kw-stock": { hook: 0.2, native: 0.1, text: 0, relevance: 0.35 },
+  "kf-bouquet-sq": { hook: 0.55, native: 0.45, text: 0, relevance: 1 },
+  "kf-unboxing": { hook: 0.85, native: 0.85, text: 0.05, relevance: 0.95 },
+  "kf-bouquet-45": { hook: 0.6, native: 0.5, text: 0.1, relevance: 1 },
+  "kf-sale": { hook: 0.35, native: 0.1, text: 0.8, relevance: 0.6 },
+};
+
+const DECLARED: Record<CreativeStyle, Omit<Hidden, "hook">> = {
+  product: { native: 0.4, text: 0.1, relevance: 0.75 },
+  ugc: { native: 0.85, text: 0.05, relevance: 0.7 },
+  lifestyle: { native: 0.5, text: 0, relevance: 0.55 },
+  text: { native: 0.15, text: 0.75, relevance: 0.6 },
+  spot: { native: 0.2, text: 0.1, relevance: 0.6 },
+  beforeAfter: { native: 0.5, text: 0.1, relevance: 0.7 },
+};
+
+/** Cechy kreacji z biblioteki albo wyliczone z deklaracji ucznia przy własnym pliku. */
+export function hiddenOf(m: MediaRef): Hidden {
+  if (m.kind === "upload") return { hook: m.declared.hook ? 0.7 : 0.4, ...DECLARED[m.declared.style] };
+  return HIDDEN[m.id] ?? { hook: 0.4, native: 0.3, text: 0.2, relevance: 0.5 };
+}
+
+/** Czy wszystkie kreacje z biblioteki mają cechy (test spójności). */
+export function hasHidden(id: string): boolean {
+  return id in HIDDEN && !!creativeOf(id);
+}
+
+/** Jakość kreacji 0..1 (bez dopasowania do umiejscowienia). */
+export function creativeQuality(h: Hidden): number {
+  return 0.4 * h.hook + 0.25 * h.native + 0.25 * h.relevance + 0.1 * (1 - h.text);
+}

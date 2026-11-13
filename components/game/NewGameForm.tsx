@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Field, btnCls } from "@/components/panel/ui";
 
-export type PackChoice = { id: string; name: string; course: string; defaultTitle: string; defaultMinutes: number; teamNames: string[]; tasks: number; minutes: number };
+export type PackChoice = { id: string; kind: "quest" | "sim"; name: string; course: string; defaultTitle: string; defaultMinutes: number; teamNames: string[]; tasks: number; minutes: number };
 
 /** Formularz nowej gry: wybór gry podstawia domyślny tytuł, czas i nazwy drużyn. */
 export function NewGameForm({
@@ -27,7 +27,7 @@ export function NewGameForm({
               <input type="radio" name="game" value={p.id} checked={p.id === pack.id} onChange={() => setPackId(p.id)} /> {p.name}
             </span>
             <span className="text-xs text-muted">
-              {p.course} · {p.tasks} zadań, ok. {p.minutes} min
+              {p.course} · {p.tasks} {p.kind === "sim" ? "scenariuszy" : "zadań"}, ok. {p.minutes} min
             </span>
           </label>
         ))}
@@ -49,16 +49,20 @@ export function NewGameForm({
         <input name="durationMin" type="number" min={5} max={240} defaultValue={pack.defaultMinutes} className="input" required />
       </Field>
       <Field label="Maks. osób w drużynie">
-        <input name="maxTeamSize" type="number" min={1} max={12} defaultValue={4} className="input" required />
+        <input name="maxTeamSize" type="number" min={1} max={12} defaultValue={pack.kind === "sim" ? 12 : 4} className="input" required />
       </Field>
-      <label className="flex items-center gap-2 text-sm sm:col-span-2">
-        <input type="checkbox" name="cardsEnabled" defaultChecked /> Karty chaosu (łagodny sabotaż, bez odbierania punktów)
-      </label>
+      {pack.kind === "quest" && (
+        <label className="flex items-center gap-2 text-sm sm:col-span-2">
+          <input type="checkbox" name="cardsEnabled" defaultChecked /> Karty chaosu (łagodny sabotaż, bez odbierania punktów)
+        </label>
+      )}
       <label className="flex items-center gap-2 text-sm sm:col-span-2">
         <input type="checkbox" name="chatEnabled" defaultChecked /> Czat (drużyna i wszyscy, z cenzurą przekleństw)
       </label>
       <fieldset className="grid gap-2 sm:col-span-2 sm:grid-cols-2">
-        <legend className="mb-2 text-xs font-semibold text-ink-2">Drużyny (puste pola pomijam, min. 2)</legend>
+        <legend className="mb-2 text-xs font-semibold text-ink-2">
+          {pack.kind === "sim" ? "Grupy (symulator nie ma rankingu drużyn; min. 2 grupy po maks. 12 osób)" : "Drużyny (puste pola pomijam, min. 2)"}
+        </legend>
         {pack.teamNames.map((name, i) => (
           <input key={i} name={`team${i}`} className="input" defaultValue={i < 6 ? name : ""} placeholder={name} maxLength={40} />
         ))}

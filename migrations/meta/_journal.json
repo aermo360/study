@@ -64,6 +64,13 @@
       "when": 1794166010675,
       "tag": "0008_game_player_lang",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794588910725,
+      "tag": "0009_ads_sim",
+      "breakpoints": true
     }
   ]
 }

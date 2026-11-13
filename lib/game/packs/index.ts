@@ -1,9 +1,10 @@
 /** Paczki gier dostępne w aplikacji (bez zadań: te są w packs/tasks.ts, tylko na serwerze). */
+import { adsPack } from "./ads";
 import { htmlPack } from "./html";
 import { seoPack } from "./seo";
 import { PACK_IDS, type PackId, type PackMeta } from "./types";
 
-export const PACKS: Partial<Record<PackId, PackMeta>> = { html: htmlPack, seo: seoPack };
+export const PACKS: Partial<Record<PackId, PackMeta>> = { html: htmlPack, seo: seoPack, ads: adsPack };
 
 export function isPackId(id: string): id is PackId {
   return (PACK_IDS as readonly string[]).includes(id);
@@ -16,4 +17,9 @@ export function packMeta(id: string | null | undefined): PackMeta {
 
 export function availablePacks(): PackMeta[] {
   return PACK_IDS.flatMap((id) => (PACKS[id] ? [PACKS[id]] : []));
+}
+
+/** Gry z zadaniami w światach (bez symulatorów): tylko je sprawdzają testy banku i map. */
+export function questPacks(): PackMeta[] {
+  return availablePacks().filter((p) => p.kind === "quest");
 }

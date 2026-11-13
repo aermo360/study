@@ -1,0 +1,143 @@
+/** Napraw konto: kwiaciarnia „Bukiecik” (Poznań). Poprzednia agencja zostawiła kampanię pełną błędów. */
+import { within } from "../geo";
+import { libraryAspect } from "../creatives/library";
+import type { Campaign } from "../model";
+import { allAds } from "../model";
+import { VERTICAL_PLACEMENTS } from "../platforms/meta";
+import { reviewAd } from "../policy";
+import type { Scenario } from "../scenario-types";
+import { ad, adSet, audience, campaign, lib, UTM } from "./build";
+
+const page = "Bukiecik Kwiaciarnia";
+const DOMAIN = "bukiecik.pl";
+const TODAY = "2026-11-20";
+
+const brief: Scenario["brief"] = {
+  goal: "sales",
+  paragraphs: [
+    "Prowadzimy kwiaciarnię w Poznaniu i sprzedajemy bukiety przez sklep bukiecik.pl z dostawą tylko na terenie Poznania i okolic (do 15 km).",
+    "Poprzednia agencja ustawiła nam kampanię, ale od miesiąca wydajemy pieniądze i nie ma ani jednego zamówienia. Kupują głównie osoby 22–60 lat, kobiety i mężczyźni (mężczyźni częściej na prezent).",
+    "Budżet: 50 zł dziennie, kampania ma ruszyć od poniedziałku i trwać bez daty końca. Piksel jest zainstalowany i mierzy zakupy.",
+    "Znajdźcie i poprawcie wszystko, co jest nie tak. Opublikujcie poprawioną kampanię.",
+  ],
+  facts: [
+    { label: "Cel", value: "Zamówienia w sklepie bukiecik.pl" },
+    { label: "Budżet", value: "50 zł dziennie" },
+    { label: "Start", value: "23 listopada 2026, bez daty końca" },
+    { label: "Dostawa", value: "Poznań + 15 km" },
+    { label: "Średni koszyk", value: "180 zł" },
+    { label: "Marża", value: "45%" },
+    { label: "Strona", value: "https://bukiecik.pl" },
+  ],
+  domain: DOMAIN,
+  aov: 180,
+  margin: 0.45,
+  budget: { kind: "daily", amount: 50 },
+  start: "2026-11-23",
+  end: null,
+  cpa: 35,
+  outcome: "Zamówienia",
+};
+
+const truth: Scenario["truth"] = {
+  geo: [{ id: "PL-POZ" }],
+  ageMin: 22,
+  ageMax: 60,
+  gender: "all",
+  interests: ["flowers", "gifts", "weddings", "gardening"],
+  cvr: 0.045,
+  objectives: ["sales"],
+  goals: ["conversions", "value"],
+  event: "purchase",
+  ctas: ["shop_now", "order_now"],
+  special: [],
+  bestCreatives: ["kf-unboxing", "kf-bouquet-45", "kf-bouquet-sq"],
+};
+
+const BAD_TEXT = "Masz depresję? Nasze kwiaty działają lepiej niż leki! ZAMÓW JUŻ DZIŚ!!!";
+const names = ["Poznań 18-24", "Poznań 25-34", "Kobiety", "Mężczyźni", "Prezenty", "Śluby"];
+
+const broken: Campaign = campaign({
+  id: "c-fix",
+  name: "Kampania kwiaty",
+  objective: "awareness",
+  adSets: names.map((name, i) =>
+    adSet({
+      id: `s-fix-${i + 1}`,
+      name,
+      start: "2026-11-23",
+      end: "2026-11-10",
+      conversionLocation: "none",
+      performanceGoal: "reach",
+      pixel: false,
+      event: "",
+      budget: { kind: "daily", amount: 8 },
+      audience: audience({ locations: [{ id: "WORLD" }], ageMin: 13, ageMax: 65 }),
+      placements: { advantage: false, selected: ["ig_stories", "fb_stories"] },
+      ads: [
+        ad({
+          id: `a-fix-${i + 1}`,
+          name: `Reklama ${i + 1}`,
+          identity: page,
+          media: [lib(i % 2 ? "kf-sale" : "kf-bouquet-sq")],
+          primaryText: BAD_TEXT,
+          headline: "Kwiaty",
+          cta: "learn_more",
+          url: "https://bukeicik.pl",
+          urlParams: "",
+        }),
+      ],
+    }),
+  ),
+});
+
+const on = (c: Campaign) => c.adSets.filter((s) => s.on);
+
+export function kwiaciarniaFix(): Scenario {
+  return {
+    id: "meta-fix-kwiaciarnia",
+    platform: "meta",
+    kind: "fix",
+    title: "Bukiecik: napraw konto",
+    lead: "Kwiaciarnia wydaje pieniądze i nie ma zamówień. Znajdź błędy poprzedniej agencji.",
+    minutes: 25,
+    maxPoints: 100,
+    ready: true,
+    client: { name: "Bukiecik", industry: "Kwiaciarnia z dostawą", page, about: "Kwiaciarnia w Poznaniu ze sklepem internetowym i dostawą w mieście." },
+    today: TODAY,
+    brief,
+    truth,
+    creatives: ["kf-bouquet-sq", "kf-unboxing", "kf-bouquet-45", "kf-sale"],
+    start: broken,
+    reference: campaign({
+      id: "c-fix",
+      name: "Bukiecik | Sprzedaż | Poznań",
+      objective: "sales",
+      adSets: [
+        adSet({
+          id: "s-fix-1",
+          name: "Poznań +15 km | 22–60 | Advantage+",
+          start: "2026-11-23",
+          budget: { kind: "daily", amount: 50 },
+          audience: audience({ advantagePlus: true, locations: [{ id: "PL-POZ" }], ageMin: 22, ageMax: 60 }),
+          ads: [
+            ad({ id: "a-fix-1", name: "Dostawa | 9:16", identity: page, format: "video", media: [lib("kf-unboxing")], primaryText: "Bukiety z dostawą w Poznaniu nawet w 3 godziny. Zamów do 15:00, dostarczymy dziś.", headline: "Kwiaty z dostawą dziś", cta: "shop_now", url: "https://bukiecik.pl", urlParams: UTM("poznan_dostawa") }),
+            ad({ id: "a-fix-2", name: "Bukiet | 4:5", identity: page, media: [lib("kf-bouquet-45")], primaryText: "Świeże bukiety prosto z pracowni. Dostawa w Poznaniu i okolicach.", headline: "Bukiecik: kwiaty na prezent", cta: "order_now", url: "https://bukiecik.pl", urlParams: UTM("poznan_dostawa") }),
+          ],
+        }),
+      ],
+    }),
+    seeds: [
+      { id: "objective", label: "Cel „Rozpoznawalność” przy sprzedaży", present: (c) => c.objective !== "sales", why: "Rozpoznawalność każe systemowi szukać ludzi, którzy zobaczą reklamę najtaniej, a nie tych, którzy kupią.", fix: "Zmień cel kampanii na „Sprzedaż”.", slide: { deck: "sma-cw-1", slide: 15 } },
+      { id: "pixel", label: "Brak piksela i zdarzenia „Zakup”", present: (c) => on(c).some((s) => !s.pixel || s.event !== "purchase"), why: "Bez zdarzenia konwersji system nie wie, kto kupuje, a Wy nie widzicie zamówień w wynikach.", fix: "Lokalizacja konwersji: Witryna, cel: konwersje, zbiór danych klienta, zdarzenie „Zakup”.", slide: { deck: "paid-ads", slide: 31 } },
+      { id: "geo", label: "Lokalizacja „Cały świat” przy dostawie w Poznaniu", present: (c) => on(c).some((s) => s.audience.locations.some((l) => !within(l.id, "PL-WP"))), why: "Większość budżetu szła do ludzi, którzy nie mogą zamówić dostawy.", fix: "Ustaw Poznań (z promieniem do ok. 15 km).", slide: { deck: "sma-cw-1", slide: 19 } },
+      { id: "age", label: "Wiek od 13 lat", present: (c) => on(c).some((s) => s.audience.ageMin < 18), why: "Nastolatki nie kupują bukietów z dostawą, a część produktów reklamuje się tylko pełnoletnim.", fix: "Ustaw wiek od 18 (najlepiej ok. 22–60) albo Advantage+ z sugestią wieku.", slide: { deck: "sma-cw-1", slide: 19 } },
+      { id: "split", label: "6 zestawów po 8 zł", present: (c) => on(c).length > 2, why: "Rozdrobniony budżet: żaden zestaw nie zbierze danych i wszystkie utkną w fazie nauki.", fix: "Zostaw 1–2 zestawy, resztę wyłącz albo usuń.", slide: { deck: "sma-cw-1", slide: 26 } },
+      { id: "stories", label: "Kwadratowe kreacje tylko w relacjach", present: (c) => on(c).some((s) => !s.placements.advantage && s.placements.selected.length > 0 && s.placements.selected.every((p) => VERTICAL_PLACEMENTS.has(p)) && s.ads.some((a) => a.on && a.media.some((m) => (m.kind === "upload" ? m.aspect : libraryAspect(m.id)) !== "9:16"))), why: "Relacje są pionowe: kwadrat wyświetla się z pasami i wygląda jak reklama.", fix: "Włącz umiejscowienia Advantage+ albo dodaj kreację 9:16.", slide: { deck: "sma-cw-1", slide: 20 } },
+      { id: "domain", label: "Literówka w domenie (bukeicik.pl)", present: (c) => allAds(c).some(({ ad: a, adSet: s }) => s.on && a.on && !/^https?:\/\/(www\.)?bukiecik\.pl(\/|$)/.test(a.url)), why: "Kliknięcia prowadziły na nieistniejącą stronę: płaciliście za błąd 404.", fix: "Popraw adres na https://bukiecik.pl." },
+      { id: "utm", label: "Brak parametrów UTM", present: (c) => allAds(c).some(({ ad: a, adSet: s }) => s.on && a.on && !a.urlParams.includes("utm_source=")), why: "Bez UTM-ów klient nie odróżni w analityce ruchu z reklam.", fix: "Dodaj utm_source, utm_medium i utm_campaign.", slide: { deck: "paid-ads", slide: 32 } },
+      { id: "policy", label: "Tekst łamiący zasady („Masz depresję?”)", present: (c) => allAds(c).some(({ ad: a, adSet: s }) => s.on && a.on && reviewAd(a, c, { brief, truth }).some((f) => f.level === "reject")), why: "Sugerowanie choroby odbiorcy i obietnice zdrowotne = odrzucona reklama.", fix: "Napisz tekst o produkcie i dostawie, bez pytań o zdrowie i bez krzyku.", slide: { deck: "sma-cw-1", slide: 28 } },
+      { id: "end", label: "Data końca w przeszłości", present: (c) => on(c).some((s) => s.end !== null && s.end < TODAY), why: "Zestawy z datą końca w przeszłości w ogóle się nie wyświetlą (a klient chciał kampanii bez końca).", fix: "Usuń datę zakończenia." },
+    ],
+  };
+}

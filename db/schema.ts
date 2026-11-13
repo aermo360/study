@@ -5,6 +5,7 @@ import {
   date,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   serial,
@@ -12,6 +13,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import type { Campaign, Decision, Grade } from "../lib/ads/model";
 
 /** Wszystkie znaczniki czasu w UTC (timestamptz). Konwersja na Europe/Warsaw tylko w UI. */
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -121,7 +123,7 @@ export const gameSessions = pgTable(
     id: serial("id").primaryKey(),
     code: text("code").notNull(), // 4 litery do dołączenia, unikalne
     title: text("title").notNull(),
-    // Która gra (paczka treści): html = „Bitwa o <body>”, seo = „Bitwa o TOP 1”.
+    // Która gra (paczka treści): html = „Bitwa o <body>”, seo = „Bitwa o TOP 1”, ads = „Symulator kampanii”.
     game: text("game").notNull().default("html"),
     chatEnabled: boolean("chat_enabled").notNull().default(true),
     groupId: integer("group_id").references(() => groups.id),
@@ -139,7 +141,7 @@ export const gameSessions = pgTable(
     uniqueIndex("game_sessions_code_idx").on(t.code),
     check("game_sessions_duration", sql`${t.durationMin} BETWEEN 5 AND 240`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
-    check("game_sessions_game", sql`${t.game} IN ('html', 'seo')`),
+    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads')`),
   ],
 );
 
@@ -281,4 +283,76 @@ export const gameMessages = pgTable(
     createdAt: createdAt(),
   },
   (t) => [index("game_messages_session_idx").on(t.sessionId, t.id), check("game_messages_len", sql`char_length(${t.text}) BETWEEN 1 AND 400`)],
+);
+
+// ── Symulator kampanii (paczka „ads”) ────────────────────────────────────────
+
+/** Ustawienia symulatora w sesji: scenariusze, tempo i dzień symulacji (rundy optymalizacji). */
+export const adSessionConfig = pgTable(
+  "ad_session_config",
+  {
+    sessionId: integer("session_id")
+      .primaryKey()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    // Id scenariuszy z lib/ads/scenarios w kolejności na liście ucznia.
+    scenarios: text("scenarios").array().notNull().default(sql`'{}'::text[]`),
+    // self = uczeń sam przechodzi do kolejnych dni, lecturer = dni przewija prowadzący.
+    pacing: text("pacing").notNull().default("lecturer"),
+    simDay: integer("sim_day").notNull().default(0),
+    // Podbijane przy każdej zmianie prowadzącego: klienci odświeżają wtedy wyniki.
+    rev: integer("rev").notNull().default(0),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check("ad_session_config_pacing", sql`${t.pacing} IN ('self', 'lecturer')`),
+    check("ad_session_config_day", sql`${t.simDay} BETWEEN 0 AND 30`),
+  ],
+);
+
+/** Kampania ucznia w jednym scenariuszu: szkic (autozapis), opublikowana wersja i ocena. */
+export const adCampaigns = pgTable(
+  "ad_campaigns",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    playerId: integer("player_id")
+      .notNull()
+      .references(() => gamePlayers.id, { onDelete: "cascade" }),
+    scenarioId: text("scenario_id").notNull(),
+    platform: text("platform").notNull(),
+    draft: jsonb("draft").$type<Campaign>().notNull(),
+    // Optymistyczna blokada autozapisu: zapis z nieaktualną rewizją jest odrzucany.
+    revision: integer("revision").notNull().default(0),
+    published: jsonb("published").$type<Campaign>(),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    publishes: integer("publishes").notNull().default(0),
+    grade: jsonb("grade").$type<Grade>(),
+    // Dzień symulacji przy tempie „self” (przy „lecturer” liczy się ad_session_config.sim_day).
+    day: integer("day").notNull().default(0),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("ad_campaigns_player_scenario_idx").on(t.playerId, t.scenarioId),
+    index("ad_campaigns_session_idx").on(t.sessionId),
+    check("ad_campaigns_platform", sql`${t.platform} IN ('meta', 'tiktok', 'google', 'reddit')`),
+    check("ad_campaigns_day", sql`${t.day} BETWEEN 0 AND 30`),
+  ],
+);
+
+/** Decyzje w rundach optymalizacji: tylko dopisywane (historia jest częścią oceny). */
+export const adDecisions = pgTable(
+  "ad_decisions",
+  {
+    id: serial("id").primaryKey(),
+    campaignId: integer("campaign_id")
+      .notNull()
+      .references(() => adCampaigns.id, { onDelete: "cascade" }),
+    day: integer("day").notNull(),
+    payload: jsonb("payload").$type<Decision>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("ad_decisions_campaign_idx").on(t.campaignId, t.day)],
 );

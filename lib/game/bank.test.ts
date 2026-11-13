@@ -4,14 +4,14 @@ import { describe, expect, it } from "vitest";
 import { getDeck } from "@/lib/decks";
 import { mainTasks } from "./progress";
 import { extractTargets } from "./public";
-import { availablePacks } from "./packs";
+import { questPacks } from "./packs";
 import { tasksOf } from "./packs/tasks";
 import { mechanic, type Task } from "./types";
 
 /** Tekst bez formatowania, do porównań z pulą testu. */
 const plain = (s: string) => s.replace(/[`*„”"]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 
-describe.each(availablePacks())("bank zadań: $name", (pack) => {
+describe.each(questPacks())("bank zadań: $name", (pack) => {
   const ALL_TASKS = tasksOf(pack.id);
   const bossWorld = pack.bossWorld;
   const complete = pack.worlds.every((w) => mainTasks(ALL_TASKS, w.id).length > 0);
@@ -99,7 +99,7 @@ describe.each(availablePacks())("bank zadań: $name", (pack) => {
   });
 });
 
-describe.each(availablePacks())("paczka: $name", (pack) => {
+describe.each(questPacks())("paczka: $name", (pack) => {
   const tasks = tasksOf(pack.id);
   it("ma świat, przypominajkę i region dla każdego świata z zadaniami oraz dokładnie jednego bossa w świecie bossa", () => {
     const ids = [...new Set(tasks.map((t) => t.world))];

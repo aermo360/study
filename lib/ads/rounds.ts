@@ -1,0 +1,87 @@
+/**
+ * Rundy optymalizacji: uczeń widzi wyniki po kilku dniach i decyduje (wyłącz, budżet, podmień kreację).
+ * Ocena porównuje zysk z dwoma punktami odniesienia: „nic nie rób” i „decyzje wzorcowe”.
+ */
+import { finish } from "./grade";
+import type { Campaign, Decision, Grade, GradeItem } from "./model";
+import type { Scenario } from "./scenario-types";
+import { simulate, type SimInput, type SimResult } from "./simulate";
+
+export type RoundsBase = Omit<SimInput, "campaign" | "decisions" | "days">;
+
+/** Wyniki ucznia, bierne i wzorcowe do tego samego dnia. */
+export function roundsComparison(base: RoundsBase, campaign: Campaign, decisions: Decision[], ideal: Decision[], day: number): { student: SimResult; passive: SimResult; oracle: SimResult } {
+  return {
+    student: simulate({ ...base, campaign, decisions, days: day }),
+    passive: simulate({ ...base, campaign, decisions: [], days: day }),
+    oracle: simulate({ ...base, campaign, decisions: ideal, days: day }),
+  };
+}
+
+/** Czy decyzja nie łamie zasad (np. dzień w przyszłości przy tempie prowadzącego jest dozwolony, w przeszłości nie). */
+export function validDecision(d: Decision, campaign: Campaign, currentDay: number, lastDay: number): string | null {
+  if (d.day !== currentDay + 1) return "Decyzja działa od następnego dnia.";
+  if (d.day > lastDay) return "Kampania już się skończyła.";
+  const ids = new Set([campaign.id, ...campaign.adSets.flatMap((s) => [s.id, ...s.ads.map((a) => a.id)])]);
+  if (!ids.has(d.target)) return "Nie ma takiego elementu kampanii.";
+  if (d.kind === "budget" && !(d.amount >= 5 && d.amount <= 10_000)) return "Budżet musi mieć od 5 do 10 000 zł.";
+  return null;
+}
+
+export function gradeRounds(s: Scenario, results: { student: SimResult; passive: SimResult; oracle: SimResult }, decisions: Decision[], campaign: Campaign): Grade {
+  const { student, passive, oracle } = results;
+  const span = Math.max(oracle.profit - passive.profit, 50);
+  const rel = Math.max(0, Math.min(1, (student.profit - passive.profit) / span));
+  const items: GradeItem[] = [
+    {
+      id: "profit",
+      label: "Zysk z kampanii po decyzjach",
+      earned: Math.round(rel * 70 * 10) / 10,
+      max: 70,
+      ok: rel >= 0.8,
+      why: `Zysk po marży: ${Math.round(student.profit)} zł. Bez żadnych decyzji byłoby ${Math.round(passive.profit)} zł, z decyzjami wzorcowymi ${Math.round(oracle.profit)} zł.`,
+      fix: rel >= 0.8 ? undefined : "Szukaj zestawów, które wydają budżet bez wyników, i reklam, którym spada CTR przy rosnącej częstotliwości.",
+    },
+  ];
+
+  // Higiena: skoki budżetu i zbyt częste zmiany w jednym zestawie restartują fazę nauki.
+  const budgetOf = new Map<string, number>();
+  budgetOf.set(campaign.id, campaign.budget?.amount ?? 0);
+  for (const set of campaign.adSets) budgetOf.set(set.id, set.budget?.amount ?? 0);
+  let jumps = 0;
+  for (const d of [...decisions].sort((a, b) => a.day - b.day)) {
+    if (d.kind !== "budget") continue;
+    const old = budgetOf.get(d.target) ?? d.amount;
+    if (old > 0 && Math.abs(d.amount - old) / old > 0.5) jumps++;
+    budgetOf.set(d.target, d.amount);
+  }
+  items.push({
+    id: "jumps",
+    label: "Budżet zmieniany stopniowo",
+    earned: jumps === 0 ? 15 : 0,
+    max: 15,
+    ok: jumps === 0,
+    why: jumps === 0 ? "Zmiany budżetu nie wywróciły nauki algorytmu." : `${jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.`,
+    fix: jumps === 0 ? undefined : "Zwiększaj budżet o 20–30% co kilka dni.",
+    slide: { deck: "sma-cw-1", slide: 26 },
+  });
+
+  const perSetDay = new Map<string, number>();
+  const setOf = (target: string) => campaign.adSets.find((x) => x.id === target || x.ads.some((a) => a.id === target))?.id ?? target;
+  for (const d of decisions) {
+    if (d.kind === "toggle" && !campaign.adSets.some((x) => x.id === d.target)) continue;
+    const key = `${setOf(d.target)}:${d.day}`;
+    perSetDay.set(key, (perSetDay.get(key) ?? 0) + 1);
+  }
+  const busy = [...perSetDay.values()].filter((n) => n > 2).length;
+  items.push({
+    id: "calm",
+    label: "Bez nerwowego klikania",
+    earned: busy === 0 ? 15 : 5,
+    max: 15,
+    ok: busy === 0,
+    why: busy === 0 ? "Decyzje były przemyślane, nie kilka zmian naraz w jednym zestawie." : "W tym samym zestawie było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało.",
+    fix: busy === 0 ? undefined : "Jedna zmiana na zestaw na rundę, potem obserwacja.",
+  });
+  return finish(items, s.maxPoints);
+}

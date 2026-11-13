@@ -105,6 +105,17 @@ Jeden silnik, dwie paczki gier (`lib/game/packs/`): `html` i `seo`. Gra HTML: 6 
 
 **Technicznie:** stan na żywo przez odpytywanie co 2–3 s (`/api/gra/<kod>/stan`, `/api/gra/<kod>/ekran`), bez WebSocketów, więc działa za Cloudflare i nginx bez zmian. Limity zapytań liczone na gracza, bo cała pracownia wychodzi zwykle z jednego IP. Kod studenta sprawdza przeglądarka w ramce `sandbox="allow-same-origin"` bez skryptów. Safari nie uruchamia w takiej ramce nawet nasłuchu podpiętego z zewnątrz, więc klikalne elementy (audyt) to przezroczyste przyciski rodzica nałożone na ramkę.
 
+## Symulator kampanii (paczka `ads`, Social media Ads)
+
+Odtworzony menedżer reklam Meta do ćwiczeń bez karty płatniczej. Technicznie to paczka gry `ads` (`lib/game/packs/ads.ts`, `kind: "sim"`): korzysta z sesji, kodu, PIN-u, zegara i panelu gier, ale uczeń dostaje własnego klienta (`components/ads/AdsClient.tsx`) zamiast mapy.
+
+- Logika w `lib/ads/` (czyste funkcje z testami w `lib/ads/ads.test.ts`): model kampanii (`model.ts`), definicja platformy z polskimi etykietami i walidacją (`platforms/meta.ts`; zmiana nazw w menedżerze = zmiana tylko tego pliku), szacowanie odbiorców (`estimate.ts`, dane rynku w `geo.ts`), symulacja dzień po dniu (`simulate.ts`, czynniki w `factors.ts`, deterministyczna), weryfikacja reklam (`policy.ts`), ocena (`grade.ts`, rundy w `rounds.ts`). Ocena liczy się wyłącznie z konfiguracji, nie z losowych wyników.
+- Scenariusze w `lib/ads/scenarios/` (tylko serwer: zawierają wzorcowe rozwiązania, ukryte błędy i decyzje wzorcowe). Nowy scenariusz: plik z funkcją `(wariant) => Scenario`, wpis w `scenarios/registry.ts`, flaga `ready`. Testy wymagają, żeby wzorzec przechodził walidację i dostawał ≥ 90%, a w „napraw konto” każdy błąd był wykrywany w zepsutym koncie i nieobecny we wzorcu.
+- Kreacje: `lib/ads/creatives/library.ts` (widoczne cechy, rysunek SVG w `components/ads/creative/CreativeArt.tsx`) i `hidden.ts` (siła hooka, natywność: tylko serwer). Własny plik studenta nie trafia na serwer: zapisujemy miniaturę (data URL, do ~120 KB) i jego deklaracje.
+- Zapis: `ad_session_config` (scenariusze, tempo, dzień rund, `rev`), `ad_campaigns` (szkic z autozapisem i blokadą rewizji, opublikowana wersja, ocena), `ad_decisions` (decyzje w rundach, tylko dopisywane). Punkty trafiają do `game_answers` jako `ads:<scenariusz>`, więc działają panel i CSV.
+- Akcje ucznia: `app/gra/ads-actions.ts` (bez `t("…")`: symulator jest tylko po polsku, a test przekładów gry sprawdza literały w `app/gra`). Lekki stan: `GET /api/gra/[code]/reklamy` co 5 s.
+- Panel: `components/ads/panel/*`, akcje `app/panel/gra/ads-actions.ts`, podgląd kampanii `/panel/gra/[id]/kampania/[campaignId]`. Style: `app/gra/ads.css` (zakres `.ads-root`, tokeny `--ads-*`).
+
 ## Wdrożenie (Hetzner 157.180.18.130)
 
 Aplikacja: `/opt/study` (docker compose), kontener `study-app` na `127.0.0.1:4370`, przed nim nginx

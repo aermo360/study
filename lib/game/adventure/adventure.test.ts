@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mainTasks } from "../progress";
-import { availablePacks } from "../packs";
+import { questPacks } from "../packs";
 import { tasksOf } from "../packs/tasks";
 import { findPath, key, parseMap, reachable, reveal, revealedShare, walkable } from "./grid";
 import { HTML_REGIONS } from "./index";
@@ -57,7 +57,7 @@ function check(region: Region) {
   return { g, blockers, fromSpawn, near };
 }
 
-const allRegions = availablePacks().flatMap((pack) => Object.values(pack.regions).map((region) => ({ pack, region })));
+const allRegions = questPacks().flatMap((pack) => Object.values(pack.regions).map((region) => ({ pack, region })));
 
 describe.each(allRegions)("$pack.id · region $region.id: $region.name", ({ pack, region }) => {
   const ALL_TASKS = tasksOf(pack.id);
@@ -93,7 +93,7 @@ describe.each(allRegions)("$pack.id · region $region.id: $region.name", ({ pack
   });
 });
 
-describe.each(availablePacks())("wszystkie regiony gry $name", (pack) => {
+describe.each(questPacks())("wszystkie regiony gry $name", (pack) => {
   const regions = Object.values(pack.regions);
   it("mają unikalne id questów i unikalne czapki (skrzynie i nagrody)", () => {
     const quests = regions.flatMap((r) => r.quests.map((q) => q.id));

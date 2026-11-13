@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { AdsPanel } from "@/components/ads/panel/AdsPanel";
 import { ConfirmButton } from "@/components/panel/ConfirmButton";
 import { CopyLink } from "@/components/panel/CopyLink";
 import { Card, Empty, PageTitle } from "@/components/panel/ui";
@@ -77,12 +78,14 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
           {clock.status === "paused" && <ClockButton id={gameId} action="resume" label="▶ Wznów" primary />}
           {clock.status !== "lobby" && <ClockButton id={gameId} action="extend" label="+10 min" />}
           {clock.status !== "finished" && <ClockButton id={gameId} action="finish" label="🏁 Koniec" />}
-          <form action={toggleCards}>
-            <input type="hidden" name="id" value={gameId} />
-            <button type="submit" className="btn btn-ghost">
-              Karty chaosu: {session.cardsEnabled ? "włączone" : "wyłączone"}
-            </button>
-          </form>
+          {pack.kind === "quest" && (
+            <form action={toggleCards}>
+              <input type="hidden" name="id" value={gameId} />
+              <button type="submit" className="btn btn-ghost">
+                Karty chaosu: {session.cardsEnabled ? "włączone" : "wyłączone"}
+              </button>
+            </form>
+          )}
           <form action={toggleChat}>
             <input type="hidden" name="id" value={gameId} />
             <button type="submit" className="btn btn-ghost">
@@ -145,41 +148,46 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         )}
       </Card>
 
-      <Card title="Co sprawia problem" i={3} aside="Odsetek błędów, kilku prób i podpowiedzi">
-        {insights.concepts.length === 0 ? (
-          <Empty>Dane pojawią się, gdy gracze zaczną odpowiadać.</Empty>
-        ) : (
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div>
-              <h3 className="mb-2 text-sm font-semibold">Pojęcia</h3>
-              <ul className="flex flex-col gap-1.5">
-                {insights.concepts.slice(0, 15).map((c) => (
-                  <li key={c.concept} className="flex items-center gap-3 text-sm">
-                    <span className="w-32 shrink-0 truncate">{c.concept}</span>
-                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-paper-3">
-                      <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.round(c.rate * 100)}%` }} />
-                    </span>
-                    <span className="num w-20 text-right text-xs text-muted">
-                      {Math.round(c.rate * 100)}% z {c.attempts}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+      {pack.kind === "sim" && <AdsPanel gameId={gameId} players={players} />}
+
+      {pack.kind === "quest" && (
+        <Card title="Co sprawia problem" i={3} aside="Odsetek błędów, kilku prób i podpowiedzi">
+          {insights.concepts.length === 0 ? (
+            <Empty>Dane pojawią się, gdy gracze zaczną odpowiadać.</Empty>
+          ) : (
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div>
+                <h3 className="mb-2 text-sm font-semibold">Pojęcia</h3>
+                <ul className="flex flex-col gap-1.5">
+                  {insights.concepts.slice(0, 15).map((c) => (
+                    <li key={c.concept} className="flex items-center gap-3 text-sm">
+                      <span className="w-32 shrink-0 truncate">{c.concept}</span>
+                      <span className="h-2 flex-1 overflow-hidden rounded-full bg-paper-3">
+                        <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.round(c.rate * 100)}%` }} />
+                      </span>
+                      <span className="num w-20 text-right text-xs text-muted">
+                        {Math.round(c.rate * 100)}% z {c.attempts}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="mb-2 text-sm font-semibold">Najtrudniejsze zadania</h3>
+                <ol className="flex flex-col gap-2 text-sm">
+                  {insights.hardest.map((h) => (
+                    <li key={h.taskId}>
+                      <span className="num font-semibold">{taskNumber(tasks, byId.get(h.taskId)!)}</span> {h.prompt.replace(/[`*]/g, "").slice(0, 110)}
+                      <span className="num text-xs text-muted"> · {Math.round(h.rate * 100)}% problemów</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
-            <div>
-              <h3 className="mb-2 text-sm font-semibold">Najtrudniejsze zadania</h3>
-              <ol className="flex flex-col gap-2 text-sm">
-                {insights.hardest.map((h) => (
-                  <li key={h.taskId}>
-                    <span className="num font-semibold">{taskNumber(tasks, byId.get(h.taskId)!)}</span> {h.prompt.replace(/[`*]/g, "").slice(0, 110)}
-                    <span className="num text-xs text-muted"> · {Math.round(h.rate * 100)}% problemów</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        )}
-      </Card>
+          )}
+        </Card>
+
+      )}
 
       <Card title="Czat" i={4} aside="Oba kanały, od najnowszych. Przekleństwa są już zamienione na słowa z gry.">
         {chat.length === 0 ? (

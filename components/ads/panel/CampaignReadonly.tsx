@@ -1,0 +1,79 @@
+"use client";
+
+import { geoOf, interestOf } from "@/lib/ads/geo";
+import type { Campaign, Decision, Grade } from "@/lib/ads/model";
+import { metaPlatform } from "@/lib/ads/platforms/meta";
+import { goalOf, labelOf, objectiveOf } from "@/lib/ads/platforms/types";
+import type { PublicScenario } from "@/lib/ads/scenario-types";
+import type { SimResult } from "@/lib/ads/simulate";
+import { MediaThumb } from "../creative/CreativeArt";
+import { CampaignTable } from "../meta/CampaignTable";
+import { DailyBreakdown, GradeView, StoreReport } from "../Report";
+
+/** Kampania studenta w panelu: ocena, tabela, wyniki i streszczenie ustawień. */
+export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisions }: { campaign: Campaign; draftOnly: boolean; sim: SimResult | null; grade: Grade | null; scenario: PublicScenario; decisions: Decision[] }) {
+  const p = metaPlatform;
+  return (
+    <div className="ads-root" style={{ minHeight: 0, background: "transparent" }}>
+      <div className="ads-page" style={{ padding: 0 }}>
+        <CampaignTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
+        <div className="ads-grid">
+          {grade ? <GradeView grade={grade} maxPoints={scenario.maxPoints} /> : <section className="ads-card">Brak oceny (szkic albo rundy jeszcze trwają).</section>}
+          <div className="ads-stack">
+            {sim && <StoreReport sim={sim} scenario={scenario} />}
+            <section className="ads-card">
+              <h3>Ustawienia</h3>
+              <p>
+                Cel: <strong>{objectiveOf(p, c.objective)?.label ?? "—"}</strong> · kategorie specjalne: {c.specialCategories.length ? c.specialCategories.map((x) => labelOf(p.specialCategories, x)).join(", ") : "brak"} · budżet kampanii Advantage+:{" "}
+                {c.campaignBudget ? `tak (${c.budget?.amount} zł, ${c.budget?.kind === "daily" ? "dziennie" : "całkowity"})` : "nie"}
+              </p>
+              {c.adSets.map((s) => (
+                <div key={s.id} style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--ads-line-2)" }}>
+                  <strong>{s.name}</strong> {!s.on && <span className="ads-muted">(wyłączony)</span>}
+                  <p className="ads-muted">
+                    {goalOf(p, c.objective, s.conversionLocation, s.performanceGoal)?.label ?? s.performanceGoal} · piksel: {s.pixel ? `tak, ${labelOf(p.events, s.event)}` : "nie"} · budżet: {c.campaignBudget ? "kampanii" : `${s.budget?.amount ?? "—"} zł ${s.budget?.kind === "daily" ? "dziennie" : "całkowity"}`} · {s.start} → {s.end ?? "bez końca"}
+                  </p>
+                  <p className="ads-muted">
+                    {s.audience.advantagePlus ? "Advantage+ · " : ""}
+                    {s.audience.locations.map((l) => `${geoOf(l.id)?.label ?? l.id}${l.radiusKm ? ` +${l.radiusKm} km` : ""}`).join(", ")} · {s.audience.ageMin}–{s.audience.ageMax === 65 ? "65+" : s.audience.ageMax} · {s.audience.gender === "all" ? "wszyscy" : s.audience.gender === "male" ? "mężczyźni" : "kobiety"}
+                    {s.audience.interests.length ? ` · ${s.audience.interests.map((i) => interestOf(i)?.label ?? i).join(", ")}` : ""} · umiejscowienia: {s.placements.advantage ? "Advantage+" : s.placements.selected.map((x) => p.placements.find((pl) => pl.id === x)?.label ?? x).join(", ")}
+                  </p>
+                  {s.ads.map((a) => (
+                    <div key={a.id} style={{ display: "flex", gap: 10, marginTop: 8 }}>
+                      <div style={{ display: "flex", gap: 4 }}>
+                        {a.media.map((m, i) => (
+                          <MediaThumb key={i} media={m} className="ads-table__thumb" />
+                        ))}
+                      </div>
+                      <div>
+                        <strong>{a.name}</strong>
+                        <p style={{ fontSize: 13 }}>{a.primaryText}</p>
+                        <p className="ads-muted">
+                          {a.headline} · {labelOf(p.ctas, a.cta)} · {a.url}
+                          {a.urlParams ? `?${a.urlParams}` : ""}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </section>
+            {decisions.length > 0 && (
+              <section className="ads-card">
+                <h3>Decyzje w rundach</h3>
+                <ul>
+                  {decisions.map((d, i) => (
+                    <li key={i}>
+                      dzień {d.day}: {d.kind === "toggle" ? `${d.on ? "włącz" : "wyłącz"} ${d.target}` : d.kind === "budget" ? `budżet ${d.target} → ${d.amount} zł` : `kreacja ${d.target} → ${d.mediaId}`}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        </div>
+        {sim && <DailyBreakdown sim={sim} />}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,363 @@
+/**
+ * Ocena kampanii. Liczona WYŁĄCZNIE z konfiguracji (nie z wyników symulacji), żeby nie było w niej losowości:
+ * dobra kampania dostaje punkty, nawet jeśli w symulacji miała „pecha”.
+ */
+import { estimateAudience } from "./estimate";
+import { ageShare, overlapUsers, usersIn } from "./geo";
+import type { Aspect, Campaign, Grade, GradeItem, MediaRef, SlideRef } from "./model";
+import { allAds, scheduleDays } from "./model";
+import { reviewAd } from "./policy";
+import { goalOf, type PlatformDef } from "./platforms/types";
+import type { Scenario } from "./scenario-types";
+import type { CreativeTraits } from "./simulate";
+
+export type GradeCtx = {
+  platform: PlatformDef;
+  scenario: Scenario;
+  traits: (m: MediaRef) => CreativeTraits;
+  aspectOf: (m: MediaRef) => Aspect;
+};
+
+const S = {
+  structure: { deck: "sma-cw-1", slide: 14 },
+  objective: { deck: "sma-cw-1", slide: 15 },
+  audience: { deck: "sma-cw-1", slide: 19 },
+  creative: { deck: "sma-cw-1", slide: 20 },
+  budget: { deck: "sma-cw-1", slide: 26 },
+  policy: { deck: "sma-cw-1", slide: 28 },
+  pixel: { deck: "paid-ads", slide: 31 },
+  utm: { deck: "paid-ads", slide: 32 },
+} satisfies Record<string, SlideRef>;
+
+export const SLIDES = S;
+
+type Check = { id: string; label: string; max: number; slide?: SlideRef; run: (c: Campaign, ctx: GradeCtx) => { score: number; why: string; fix?: string } | null };
+
+const share = (n: number, d: number) => (d === 0 ? 1 : n / d);
+
+/** Dzienny budżet kampanii (suma zestawów albo budżet kampanii), budżet całkowity dzielony przez dni. */
+export function totalDaily(c: Campaign): number {
+  const daily = (b: Campaign["budget"], start: string, end: string | null) => {
+    if (!b) return 0;
+    if (b.kind === "daily") return b.amount;
+    const days = scheduleDays(start, end);
+    return days ? b.amount / days : 0;
+  };
+  if (c.campaignBudget) {
+    const start = c.adSets.map((s) => s.start).sort()[0] ?? "";
+    const ends = c.adSets.map((s) => s.end);
+    const end = ends.every(Boolean) ? (ends as string[]).sort().at(-1)! : null;
+    return daily(c.budget, start, end);
+  }
+  return c.adSets.filter((s) => s.on).reduce((sum, s) => sum + daily(s.budget, s.start, s.end), 0);
+}
+
+function briefDaily(s: Scenario): number {
+  const b = s.brief.budget;
+  if (b.kind === "daily") return b.amount;
+  return b.amount / (scheduleDays(s.brief.start, s.brief.end) ?? 1);
+}
+
+const CHECKS: Check[] = [
+  {
+    id: "objective",
+    label: "Cel kampanii pasuje do celu biznesowego",
+    max: 15,
+    slide: S.objective,
+    run: (c, { scenario, platform }) => {
+      const ok = !!c.objective && scenario.truth.objectives.includes(c.objective);
+      const chosen = platform.objectives.find((o) => o.id === c.objective)?.label ?? "brak";
+      const wanted = scenario.truth.objectives.map((id) => platform.objectives.find((o) => o.id === id)?.label ?? id).join(" albo ");
+      return ok
+        ? { score: 1, why: `„${chosen}” to instrukcja dla systemu zgodna z tym, czego chce klient.` }
+        : { score: 0, why: `Wybrany cel „${chosen}” każe systemowi szukać innych ludzi niż ci, na których zarabia klient. System przyprowadza dokładnie to, o co go poprosisz.`, fix: `Wybierz cel: ${wanted}.` };
+    },
+  },
+  {
+    id: "goal",
+    label: "Cel skuteczności w zestawach reklam",
+    max: 10,
+    slide: S.objective,
+    run: (c, { scenario, platform }) => {
+      const sets = c.adSets.filter((s) => s.on);
+      const good = sets.filter((s) => scenario.truth.goals.includes(s.performanceGoal)).length;
+      const sample = sets.find((s) => !scenario.truth.goals.includes(s.performanceGoal));
+      const label = sample ? goalOf(platform, c.objective, sample.conversionLocation, sample.performanceGoal)?.label ?? "brak" : "";
+      return good === sets.length && sets.length > 0
+        ? { score: 1, why: "Zestawy optymalizują pod wynik, który ma dla klienta wartość." }
+        : { score: share(good, sets.length), why: `„${label}” to tańsze, ale słabsze wyniki: system znajdzie ludzi, którzy klikają, a nie kupują.`, fix: "Ustaw cel skuteczności pod konwersje (albo pod to, co klient mierzy)." };
+    },
+  },
+  {
+    id: "tracking",
+    label: "Piksel i zdarzenie konwersji",
+    max: 10,
+    slide: S.pixel,
+    run: (c, { scenario }) => {
+      if (!scenario.truth.event) return null;
+      const sets = c.adSets.filter((s) => s.on);
+      const good = sets.filter((s) => s.pixel && s.event === scenario.truth.event).length;
+      return good === sets.length && sets.length > 0
+        ? { score: 1, why: "Piksel mierzy zakupy, więc system wie, kogo szukać, a Ty widzisz prawdziwy koszt zakupu." }
+        : { score: share(good, sets.length), why: "Bez piksela (albo z innym zdarzeniem) system optymalizuje „na ślepo”, a kolumna „Wyniki” nie pokaże sprzedaży.", fix: "Wybierz zbiór danych klienta i zdarzenie „Zakup”." };
+    },
+  },
+  {
+    id: "utm",
+    label: "Parametry UTM w adresie",
+    max: 5,
+    slide: S.utm,
+    run: (c) => {
+      const ads = allAds(c).filter((x) => x.ad.on && x.ad.url);
+      if (ads.length === 0) return null;
+      const good = ads.filter(({ ad }) => ["utm_source", "utm_medium", "utm_campaign"].every((k) => ad.urlParams.includes(`${k}=`))).length;
+      return good === ads.length
+        ? { score: 1, why: "W Google Analytics ruch z kampanii będzie podpisany." }
+        : { score: share(good, ads.length), why: "Bez utm_source, utm_medium i utm_campaign ruch z reklam zleje się z innym w analityce.", fix: "W „Parametrach adresu URL” dodaj utm_source, utm_medium i utm_campaign." };
+    },
+  },
+  {
+    id: "special",
+    label: "Kategoria reklam specjalnych",
+    max: 5,
+    slide: S.policy,
+    run: (c, { scenario }) => {
+      const need = scenario.truth.special;
+      const missing = need.filter((x) => !c.specialCategories.includes(x));
+      const extra = c.specialCategories.filter((x) => !need.includes(x));
+      if (missing.length) return { score: 0, why: "Ta oferta należy do kategorii specjalnej. Bez jej zaznaczenia reklamy zostaną odrzucone.", fix: "Zaznacz właściwą kategorię reklam specjalnych." };
+      if (extra.length) return { score: 0.4, why: "Zaznaczona kategoria specjalna niepotrzebnie blokuje targetowanie wieku, płci i promienia.", fix: "Odznacz kategorię, która nie dotyczy oferty." };
+      return { score: 1, why: need.length ? "Kategoria zaznaczona, reklamy przejdą weryfikację." : "Oferta nie wymaga kategorii specjalnej i słusznie jej nie zaznaczono." };
+    },
+  },
+  {
+    id: "budget",
+    label: "Budżet zgodny z briefem i z fazą nauki",
+    max: 10,
+    slide: S.budget,
+    run: (c, { scenario, platform }) => {
+      const want = briefDaily(scenario);
+      const have = totalDaily(c);
+      const match = Math.abs(have - want) <= want * 0.1;
+      const sets = c.adSets.filter((s) => s.on).length;
+      const cpa = scenario.brief.cpa;
+      const perSetNeeded = cpa ? (cpa * platform.bench.learningEvents) / 7 : 0;
+      const maxSets = cpa ? Math.max(1, Math.floor(want / perSetNeeded)) : 2;
+      const consolidated = sets <= Math.max(maxSets, 1) || (c.campaignBudget && sets <= 2);
+      const score = (match ? 0.5 : 0) + (consolidated ? 0.5 : 0);
+      const why = [
+        match ? `Budżet ok. ${Math.round(have)} zł dziennie, tak jak w briefie.` : `Budżet to ok. ${Math.round(have)} zł dziennie, a klient przeznaczył ok. ${Math.round(want)} zł.`,
+        consolidated ? "Budżet nie jest rozdrobniony." : `${sets} zestawy dzielą mały budżet: żaden nie zbierze ~${platform.bench.learningEvents} konwersji w tydzień, więc wszystkie utkną w fazie nauki.`,
+      ].join(" ");
+      return { score, why, fix: score < 1 ? "Trzymaj się budżetu z briefu i połącz zestawy (mniej zestawów = szybsze wyjście z fazy nauki)." : undefined };
+    },
+  },
+  {
+    id: "schedule",
+    label: "Daty emisji z briefu",
+    max: 5,
+    run: (c, { scenario }) => {
+      const sets = c.adSets.filter((s) => s.on);
+      const good = sets.filter((s) => s.start >= scenario.brief.start && (!scenario.brief.end || (s.end !== null && s.end <= scenario.brief.end))).length;
+      return good === sets.length && sets.length > 0
+        ? { score: 1, why: "Kampania startuje i kończy się wtedy, kiedy chce klient." }
+        : { score: share(good, sets.length), why: "Daty emisji wychodzą poza okres z briefu (np. brak daty końca przy akcji, która się kończy).", fix: `Ustaw start od ${scenario.brief.start}${scenario.brief.end ? ` i koniec najpóźniej ${scenario.brief.end}` : ""}.` };
+    },
+  },
+  {
+    id: "geo",
+    label: "Lokalizacja: tam, gdzie są klienci",
+    max: 10,
+    slide: S.audience,
+    run: (c, { scenario }) => {
+      const sets = c.adSets.filter((s) => s.on);
+      let sum = 0;
+      for (const s of sets) {
+        const total = s.audience.locations.reduce((a, l) => a + usersIn(l), 0);
+        const inside = s.audience.locations.reduce((a, l) => a + Math.max(0, ...scenario.truth.geo.map((g) => overlapUsers(l, g))), 0);
+        const truthUsers = scenario.truth.geo.reduce((a, g) => a + usersIn(g), 0);
+        const precision = total ? inside / total : 0;
+        const coverage = truthUsers ? Math.min(1, inside / truthUsers) : 0;
+        sum += (precision >= 0.85 ? 0.6 : precision * 0.6) + (coverage >= 0.5 ? 0.4 : coverage * 0.4);
+      }
+      const score = sets.length ? sum / sets.length : 0;
+      return score >= 0.95
+        ? { score: 1, why: "Reklama trafia tam, gdzie klient może kupić." }
+        : { score, why: "Część budżetu idzie do ludzi, którzy nie mogą zostać klientami (za szeroko), albo pomijasz dużą część rynku (za wąsko).", fix: "Ustaw lokalizację zgodnie z zasięgiem działania firmy z briefu." };
+    },
+  },
+  {
+    id: "demo",
+    label: "Wiek i płeć",
+    max: 5,
+    slide: S.audience,
+    run: (c, { scenario }) => {
+      const t = scenario.truth;
+      const sets = c.adSets.filter((s) => s.on);
+      let sum = 0;
+      for (const s of sets) {
+        const a = s.audience;
+        if (a.ageMin < 18 && t.ageMin >= 18) continue;
+        const lo = Math.max(a.ageMin, t.ageMin);
+        const hi = Math.min(a.ageMax, t.ageMax);
+        const covered = hi >= lo ? ageShare(lo, hi) / ageShare(t.ageMin, t.ageMax) : 0;
+        const gender = t.gender === "all" ? (a.gender === "all" ? 1 : 0.4) : a.gender === t.gender || a.gender === "all" ? 1 : 0;
+        sum += (a.advantagePlus ? 1 : Math.min(1, covered / 0.8)) * gender;
+      }
+      const score = sets.length ? sum / sets.length : 0;
+      return score >= 0.95
+        ? { score: 1, why: "Wiek i płeć nie odcinają prawdziwych klientów (a Advantage+ i tak traktuje je jako sugestie)." }
+        : { score, why: "Ustawienia wieku lub płci wycinają klientów z briefu albo obejmują niepełnoletnich.", fix: "Zostaw szerzej (od 18 lat) albo włącz grupę odbiorców Advantage+ i podaj wiek jako sugestię." };
+    },
+  },
+  {
+    id: "breadth",
+    label: "Grupa nie jest zawężona na siłę",
+    max: 5,
+    slide: S.audience,
+    run: (c) => {
+      const sets = c.adSets.filter((s) => s.on);
+      const good = sets.filter((s) => estimateAudience(s.audience).users >= 30_000).length;
+      return good === sets.length && sets.length > 0
+        ? { score: 1, why: "System ma wystarczająco dużo ludzi, wśród których szuka kupujących." }
+        : { score: share(good, sets.length), why: "Bardzo mała grupa: drogie wyświetlenia, szybkie wypalenie reklamy, mało danych dla algorytmu.", fix: "Usuń zawężające zainteresowania albo poszerz lokalizację." };
+    },
+  },
+  {
+    id: "placements",
+    label: "Kreacje pasują do umiejscowień",
+    max: 5,
+    slide: S.creative,
+    run: (c, { platform, aspectOf }) => {
+      const items = allAds(c).filter((x) => x.ad.on && x.adSet.on);
+      if (items.length === 0) return { score: 0, why: "Brak reklam.", fix: "Dodaj reklamę." };
+      let sum = 0;
+      for (const { adSet, ad } of items) {
+        const ids = adSet.placements.advantage ? platform.placements.map((p) => p.id) : adSet.placements.selected;
+        const list = platform.placements.filter((p) => ids.includes(p.id));
+        const fits = ad.media.map((m) => {
+          const vals = list.map((p) => p.aspects[aspectOf(m)] ?? 0.5);
+          return vals.length ? (adSet.placements.advantage ? Math.max(...vals) : vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+        });
+        sum += fits.length ? fits.reduce((a, b) => a + b, 0) / fits.length : 0;
+      }
+      const avg = sum / items.length;
+      return avg >= 0.85
+        ? { score: 1, why: "Format kreacji pasuje do miejsc, w których się wyświetli." }
+        : { score: Math.max(0, (avg - 0.4) / 0.45), why: "Kreacja kwadratowa lub pozioma w pionowych relacjach i rolkach wyświetla się z pasami: wygląda jak reklama i gorzej działa.", fix: "Dodaj kreację 9:16 do relacji i rolek albo zostaw umiejscowienia Advantage+." };
+    },
+  },
+  {
+    id: "creative",
+    label: "Dobór kreacji",
+    max: 10,
+    slide: S.creative,
+    run: (c, { scenario, traits }) => {
+      const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
+      const media = ads.flatMap((a) => a.media);
+      if (media.length === 0) return { score: 0, why: "Brak kreacji.", fix: "Dodaj kreację z biblioteki." };
+      const best = media.some((m) => m.kind === "library" && scenario.truth.bestCreatives.includes(m.id));
+      const q = Math.max(...media.map((m) => {
+        const t = traits(m);
+        return 0.45 * t.hook + 0.25 * t.native + 0.3 * t.relevance;
+      }));
+      const variety = ads.length >= 2 || media.length >= 2;
+      const score = Math.min(1, (best ? 0.6 : q * 0.6) + (variety ? 0.2 : 0) + (q >= 0.7 ? 0.2 : q * 0.2));
+      return score >= 0.95
+        ? { score: 1, why: "Mocny pierwszy kadr, natywny styl i kilka wariantów: system ma z czego wybierać." }
+        : { score, why: `${best ? "" : "Wybrane kreacje słabo zatrzymują kciuk albo nie pokazują tego, co sprzedajemy. "}${variety ? "" : "Jedna kreacja to brak wyboru dla systemu."}`.trim(), fix: "Wybierz kreację z mocnym początkiem i natywnym stylem, dodaj drugi wariant." };
+    },
+  },
+  {
+    id: "copy",
+    label: "Tekst i przycisk przechodzą weryfikację",
+    max: 5,
+    slide: S.policy,
+    run: (c, { scenario }) => {
+      const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
+      if (ads.length === 0) return null;
+      let sum = 0;
+      const problems = new Set<string>();
+      for (const ad of ads) {
+        const findings = reviewAd(ad, c, scenario);
+        let s = 1;
+        if (findings.some((f) => f.level === "reject")) s = 0;
+        else if (findings.length) s = 0.5;
+        if (s > 0 && !scenario.truth.ctas.includes(ad.cta)) s -= 0.3;
+        if (ad.primaryText.length > 125) s -= 0.2;
+        findings.forEach((f) => problems.add(f.title));
+        sum += Math.max(0, s);
+      }
+      const score = sum / ads.length;
+      return score >= 0.95
+        ? { score: 1, why: "Tekst jest czytelny, przycisk pasuje do celu, reklama przejdzie weryfikację." }
+        : { score, why: problems.size ? `Uwagi z weryfikacji: ${[...problems].join(", ")}.` : "Przycisk nie pasuje do celu albo tekst główny jest za długi i zostanie ucięty.", fix: "Popraw tekst (bez obietnic i krzyku), dobierz przycisk do tego, co ma zrobić odbiorca." };
+    },
+  },
+];
+
+/** Ocena kampanii w scenariuszu „brief”. */
+export function gradeCampaign(c: Campaign, ctx: GradeCtx): Grade {
+  const items: GradeItem[] = [];
+  for (const check of CHECKS) {
+    const r = check.run(c, ctx);
+    if (!r) continue;
+    const score = Math.max(0, Math.min(1, r.score));
+    const earned = Math.round(score * check.max * 10) / 10;
+    items.push({ id: check.id, label: check.label, earned, max: check.max, ok: score >= 0.95, why: r.why, fix: score >= 0.95 ? undefined : r.fix, slide: check.slide });
+  }
+  return finish(items, ctx.scenario.maxPoints);
+}
+
+export function finish(items: GradeItem[], maxPoints: number): Grade {
+  const max = items.reduce((s, i) => s + i.max, 0);
+  const earned = items.reduce((s, i) => s + i.earned, 0);
+  const pct = max ? Math.round((earned / max) * 100) : 0;
+  return { pct, points: Math.round((pct / 100) * maxPoints), items };
+}
+
+/** Ocena „napraw konto”: 70% za wykryte błędy, 30% za ogólną jakość (nowe błędy obniżają tę część). */
+export function gradeFix(c: Campaign, ctx: GradeCtx): Grade {
+  const seeds = ctx.scenario.seeds ?? [];
+  const per = seeds.length ? 70 / seeds.length : 0;
+  const items: GradeItem[] = seeds.map((s) => {
+    const fixed = !s.present(c);
+    return { id: `seed:${s.id}`, label: s.label, earned: fixed ? Math.round(per * 10) / 10 : 0, max: Math.round(per * 10) / 10, ok: fixed, why: s.why, fix: fixed ? undefined : s.fix, slide: s.slide };
+  });
+  const general = gradeCampaign(c, ctx);
+  items.push({
+    id: "general",
+    label: "Jakość całej kampanii po poprawkach",
+    earned: Math.round(general.pct * 0.3 * 10) / 10,
+    max: 30,
+    ok: general.pct >= 90,
+    why: general.pct >= 90 ? "Po poprawkach kampania jest zgodna z dobrymi praktykami." : `Ogólna ocena konfiguracji: ${general.pct}%. ${general.items.filter((i) => !i.ok).map((i) => i.label).slice(0, 3).join(", ")}.`,
+  });
+  return finish(items, ctx.scenario.maxPoints);
+}
+
+/** Kara za kolejne publikacje: od drugiej −10% za każdą, nie mniej niż 70% punktów. */
+export function publishFactor(publishes: number): number {
+  return Math.max(0.7, 1 - 0.1 * Math.max(0, publishes - 1));
+}
+
+export function withPublishPenalty(g: Grade, publishes: number, maxPoints: number): Grade {
+  return { ...g, points: Math.round((g.pct / 100) * maxPoints * publishFactor(publishes)) };
+}
+
+/** Najczęstsze błędy w grupie (do omówienia): pozycje oceny, które nie przeszły, od najczęstszych. */
+export function commonErrors(grades: Grade[]): { id: string; label: string; failPct: number; slide?: SlideRef }[] {
+  const stats = new Map<string, { label: string; fail: number; total: number; slide?: SlideRef }>();
+  for (const g of grades) {
+    for (const i of g.items) {
+      const s = stats.get(i.id) ?? { label: i.label, fail: 0, total: 0, slide: i.slide };
+      s.total++;
+      if (!i.ok) s.fail++;
+      stats.set(i.id, s);
+    }
+  }
+  return [...stats.entries()]
+    .map(([id, s]) => ({ id, label: s.label, failPct: Math.round((s.fail / s.total) * 100), slide: s.slide }))
+    .filter((x) => x.failPct > 0)
+    .sort((a, b) => b.failPct - a.failPct);
+}

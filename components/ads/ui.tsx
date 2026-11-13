@@ -1,0 +1,190 @@
+"use client";
+
+import { useId, useState, type ReactNode } from "react";
+
+/** Proste kontrolki w stylu menedżerów reklam (klasy w app/gra/ads.css, zakres .ads-root). */
+
+type IconName =
+  | "campaign"
+  | "adset"
+  | "ad"
+  | "chevron"
+  | "check"
+  | "warn"
+  | "error"
+  | "info"
+  | "close"
+  | "search"
+  | "plus"
+  | "copy"
+  | "trash"
+  | "home"
+  | "chart"
+  | "people"
+  | "gear"
+  | "brief"
+  | "back"
+  | "pencil"
+  | "swap"
+  | "calendar"
+  | "done"
+  | "spark";
+
+const PATHS: Record<IconName, string> = {
+  campaign: "M3 6h6l2 2h10v11H3z",
+  adset: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  ad: "M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4",
+  chevron: "M9 6l6 6-6 6",
+  check: "M5 12l5 5 9-10",
+  warn: "M12 3l10 18H2zM12 10v5M12 18v.5",
+  error: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v6M12 16v.5",
+  info: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v6M12 7.5v.5",
+  close: "M6 6l12 12M18 6L6 18",
+  search: "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L21 21",
+  plus: "M12 5v14M5 12h14",
+  copy: "M8 8h11v11H8zM5 5h11v3M5 5v11h3",
+  trash: "M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13",
+  home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+  chart: "M4 20V10M10 20V4M16 20v-8M22 20H2",
+  people: "M9 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M2 21c0-4 3-7 7-7s7 3 7 7M17 11a3 3 0 1 0 0-6M22 20c0-3-2-5-5-6",
+  gear: "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2",
+  brief: "M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7M9 8h3",
+  back: "M15 6l-6 6 6 6",
+  pencil: "M4 20h4L19 9l-4-4L4 16zM14 6l4 4",
+  swap: "M4 8h13l-3-3M20 16H7l3 3",
+  calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  done: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M8 12l3 3 5-6",
+  spark: "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z",
+};
+
+export function Icon({ name, size = 16, className }: { name: IconName; size?: number; className?: string }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={PATHS[name]} />
+    </svg>
+  );
+}
+
+export function Toggle({ on, onChange, label, disabled }: { on: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} aria-label={label} className={`ads-toggle${on ? " is-on" : ""}`} disabled={disabled} onClick={() => onChange(!on)}>
+      <span />
+    </button>
+  );
+}
+
+/** Ikonka „i”: wyjaśnienie pojęcia po polsku (główna warstwa nauki w symulatorze). */
+export function InfoTip({ children, label = "Co to znaczy?" }: { children: ReactNode; label?: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <span className="ads-tip" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button type="button" className="ads-tip__btn" aria-label={label} aria-describedby={open ? id : undefined} onClick={() => setOpen((o) => !o)} onBlur={() => setOpen(false)}>
+        <Icon name="info" size={14} />
+      </button>
+      {open && (
+        <span role="tooltip" id={id} className="ads-tip__box">
+          {children}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Plakietka „Advantage+ włączone” jak w kreatorze Meta. */
+export function AdvantagePill({ on = true }: { on?: boolean }) {
+  return on ? (
+    <span className="ads-adv">
+      <Icon name="spark" size={12} /> Advantage+ włączone
+    </span>
+  ) : (
+    <span className="ads-adv ads-adv--off">Advantage+ wyłączone</span>
+  );
+}
+
+export function Section({ title, tip, children, id, aside, done }: { title: string; tip?: ReactNode; children: ReactNode; id?: string; aside?: ReactNode; done?: boolean }) {
+  return (
+    <section className="ads-section" id={id}>
+      <header className="ads-section__head">
+        <h3>
+          {done !== undefined && <Icon name="done" size={18} className={`ads-done${done ? " is-done" : ""}`} />}
+          {title}
+          {tip && <InfoTip>{tip}</InfoTip>}
+        </h3>
+        {aside}
+      </header>
+      <div className="ads-section__body">{children}</div>
+    </section>
+  );
+}
+
+export function Field({ label, tip, children, error, warning, hint }: { label: string; tip?: ReactNode; children: ReactNode; error?: string; warning?: string; hint?: ReactNode }) {
+  return (
+    <div className={`ads-field${error ? " has-error" : ""}`}>
+      <div className="ads-field__label">
+        <span>{label}</span>
+        {tip && <InfoTip>{tip}</InfoTip>}
+      </div>
+      {children}
+      {hint && <div className="ads-field__hint">{hint}</div>}
+      {error && (
+        <div className="ads-field__msg ads-field__msg--error">
+          <Icon name="error" size={14} /> {error}
+        </div>
+      )}
+      {warning && !error && (
+        <div className="ads-field__msg ads-field__msg--warn">
+          <Icon name="warn" size={14} /> {warning}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Counter({ value, limit }: { value: string; limit: number }) {
+  return <span className={`ads-counter${value.length > limit ? " is-over" : ""}`}>{value.length}/{limit}</span>;
+}
+
+export function Radio({ name, checked, onChange, label, help, disabled }: { name: string; checked: boolean; onChange: () => void; label: string; help?: string; disabled?: boolean }) {
+  return (
+    <label className={`ads-radio${checked ? " is-checked" : ""}${disabled ? " is-disabled" : ""}`}>
+      <input type="radio" name={name} checked={checked} onChange={onChange} disabled={disabled} />
+      <span className="ads-radio__dot" />
+      <span>
+        <span className="ads-radio__label">{label}</span>
+        {help && <span className="ads-radio__help">{help}</span>}
+      </span>
+    </label>
+  );
+}
+
+export function Check({ checked, onChange, label, help }: { checked: boolean; onChange: (v: boolean) => void; label: string; help?: string }) {
+  return (
+    <label className={`ads-check${checked ? " is-checked" : ""}`}>
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span className="ads-check__box">{checked && <Icon name="check" size={12} />}</span>
+      <span>
+        <span className="ads-radio__label">{label}</span>
+        {help && <span className="ads-radio__help">{help}</span>}
+      </span>
+    </label>
+  );
+}
+
+export function Modal({ title, onClose, children, footer, wide }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
+  return (
+    <div className="ads-modal" role="dialog" aria-modal="true" aria-label={title} onKeyDown={(e) => e.key === "Escape" && onClose()}>
+      <div className="ads-modal__backdrop" onClick={onClose} />
+      <div className={`ads-modal__card${wide ? " is-wide" : ""}`}>
+        <header className="ads-modal__head">
+          <h2>{title}</h2>
+          <button type="button" className="ads-iconbtn" aria-label="Zamknij" onClick={onClose}>
+            <Icon name="close" />
+          </button>
+        </header>
+        <div className="ads-modal__body">{children}</div>
+        {footer && <footer className="ads-modal__foot">{footer}</footer>}
+      </div>
+    </div>
+  );
+}

@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { AdsClient } from "@/components/ads/AdsClient";
 import { GameClient } from "@/components/game/GameClient";
 import { JoinScreen } from "@/components/game/JoinForms";
 import { CODE_RE } from "@/lib/game/clock";
 import { clockOf, currentPlayer, sessionByCode, teamSizes, teamsOf } from "@/lib/game/data";
+import { packMeta } from "@/lib/game/packs";
 
 export default async function GraSession({ params }: { params: Promise<{ code: string }> }) {
   await connection();
@@ -12,7 +14,11 @@ export default async function GraSession({ params }: { params: Promise<{ code: s
   const session = await sessionByCode(code);
   if (!session) notFound();
   const player = await currentPlayer(session.id);
-  if (player) return <GameClient code={code} packId={session.game} lang={player.lang} />;
+  if (player) {
+    // Symulator kampanii ma własnego klienta (menedżer reklam zamiast mapy i zadań).
+    if (packMeta(session.game).kind === "sim") return <AdsClient code={code} />;
+    return <GameClient code={code} packId={session.game} lang={player.lang} />;
+  }
 
   const [teams, sizes] = await Promise.all([teamsOf(session.id), teamSizes(session.id)]);
   return (

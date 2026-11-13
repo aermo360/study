@@ -16,6 +16,7 @@ const worlds: World[] = [
 
 export const htmlPack: PackMeta = {
   id: "html",
+  kind: "quest",
   name: "Bitwa o <body>",
   logo: ["Bitwa o ", "<body>"],
   subtitle: "Drużynowa gra z HTML i CSS",

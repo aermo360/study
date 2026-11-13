@@ -6,6 +6,7 @@ import { clockOf, listSessions, playersOf } from "@/lib/game/data";
 import { NewGameForm, type PackChoice } from "@/components/game/NewGameForm";
 import { availablePacks, packMeta } from "@/lib/game/packs";
 import { tasksOf } from "@/lib/game/packs/tasks";
+import { SCENARIO_LIST } from "@/lib/ads/scenarios";
 import { formatWarsaw } from "@/lib/time";
 import { createGame } from "./actions";
 
@@ -18,15 +19,18 @@ export default async function GamesPage() {
   const [sessions, groups] = await Promise.all([listSessions(), listGroupsOverview(new Date())]);
   const counts = await Promise.all(sessions.map((s) => playersOf(s.id).then((p) => p.filter((x) => !x.kicked).length)));
   const packs: PackChoice[] = availablePacks().map((p) => {
+    if (p.kind === "sim") {
+      return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: SCENARIO_LIST.length, minutes: SCENARIO_LIST.reduce((s, x) => s + x.minutes, 0) };
+    }
     const main = tasksOf(p.id).filter((t) => !t.rematch);
-    return { id: p.id, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: main.length, minutes: Math.round(main.reduce((s, t) => s + t.minutes, 0)) };
+    return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: main.length, minutes: Math.round(main.reduce((s, t) => s + t.minutes, 0)) };
   });
 
   return (
     <>
       <PageTitle
         eyebrow="Gry na zajęcia"
-        sub={packs.map((p) => `${p.name}: ${p.tasks} zadań, ok. ${p.minutes} min`).join(" · ")}
+        sub={packs.map((p) => `${p.name}: ${p.tasks} ${p.kind === "sim" ? "scenariusze" : "zadań"}, ok. ${p.minutes} min`).join(" · ")}
         actions={
           <Link href="/panel/gra/sprawdz" className="btn btn-ghost">
             Sprawdź bank zadań

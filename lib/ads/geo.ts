@@ -1,0 +1,140 @@
+/**
+ * Dane rynku dla symulatora: lokalizacje, rozkład wieku i zainteresowania.
+ * Liczby są przybliżeniami dydaktycznymi (rzędy wielkości jak w Polsce), nie danymi platform.
+ * `users` = szacowana liczba użytkowników platform Meta w wieku 13+ w danej lokalizacji.
+ */
+
+export type Geo = {
+  id: string;
+  label: string;
+  /** Podpis w wyszukiwarce lokalizacji („Miasto · dolnośląskie, Polska”). */
+  hint: string;
+  kind: "world" | "country" | "region" | "city";
+  parent: string | null;
+  users: number;
+  /** Powierzchnia w km² (miasta: do liczenia promienia). */
+  areaKm2?: number;
+};
+
+export const GEOS: Geo[] = [
+  { id: "WORLD", label: "Cały świat", hint: "Wszystkie kraje", kind: "world", parent: null, users: 3_000_000_000 },
+  { id: "PL", label: "Polska", hint: "Kraj", kind: "country", parent: "WORLD", users: 24_000_000 },
+  { id: "DE", label: "Niemcy", hint: "Kraj", kind: "country", parent: "WORLD", users: 52_000_000 },
+  { id: "CZ", label: "Czechy", hint: "Kraj", kind: "country", parent: "WORLD", users: 7_000_000 },
+  { id: "UA", label: "Ukraina", hint: "Kraj", kind: "country", parent: "WORLD", users: 24_000_000 },
+  { id: "PL-DS", label: "Dolnośląskie", hint: "Województwo · Polska", kind: "region", parent: "PL", users: 1_850_000 },
+  { id: "PL-MZ", label: "Mazowieckie", hint: "Województwo · Polska", kind: "region", parent: "PL", users: 3_500_000 },
+  { id: "PL-MA", label: "Małopolskie", hint: "Województwo · Polska", kind: "region", parent: "PL", users: 2_100_000 },
+  { id: "PL-WP", label: "Wielkopolskie", hint: "Województwo · Polska", kind: "region", parent: "PL", users: 2_200_000 },
+  { id: "PL-PM", label: "Pomorskie", hint: "Województwo · Polska", kind: "region", parent: "PL", users: 1_450_000 },
+  { id: "PL-SL", label: "Śląskie", hint: "Województwo · Polska", kind: "region", parent: "PL", users: 2_800_000 },
+  { id: "PL-LD", label: "Łódzkie", hint: "Województwo · Polska", kind: "region", parent: "PL", users: 1_500_000 },
+  { id: "PL-WAW", label: "Warszawa", hint: "Miasto · mazowieckie, Polska", kind: "city", parent: "PL-MZ", users: 1_500_000, areaKm2: 517 },
+  { id: "PL-KRK", label: "Kraków", hint: "Miasto · małopolskie, Polska", kind: "city", parent: "PL-MA", users: 680_000, areaKm2: 327 },
+  { id: "PL-WRO", label: "Wrocław", hint: "Miasto · dolnośląskie, Polska", kind: "city", parent: "PL-DS", users: 560_000, areaKm2: 293 },
+  { id: "PL-POZ", label: "Poznań", hint: "Miasto · wielkopolskie, Polska", kind: "city", parent: "PL-WP", users: 440_000, areaKm2: 262 },
+  { id: "PL-GDA", label: "Gdańsk", hint: "Miasto · pomorskie, Polska", kind: "city", parent: "PL-PM", users: 400_000, areaKm2: 262 },
+  { id: "PL-LDZ", label: "Łódź", hint: "Miasto · łódzkie, Polska", kind: "city", parent: "PL-LD", users: 520_000, areaKm2: 293 },
+  { id: "PL-KAT", label: "Katowice", hint: "Miasto · śląskie, Polska", kind: "city", parent: "PL-SL", users: 230_000, areaKm2: 165 },
+];
+
+const BY_ID = new Map(GEOS.map((g) => [g.id, g]));
+
+export function geoOf(id: string): Geo | undefined {
+  return BY_ID.get(id);
+}
+
+/** Czy lokalizacja `inner` leży w `outer` (lub to ta sama). */
+export function within(inner: string, outer: string): boolean {
+  for (let g = BY_ID.get(inner); g; g = g.parent ? BY_ID.get(g.parent) : undefined) {
+    if (g.id === outer) return true;
+  }
+  return false;
+}
+
+/** Użytkownicy w lokalizacji z promieniem (miasto + km: gęstość × πr², nie więcej niż całe miasto). */
+export function usersIn(t: { id: string; radiusKm?: number }): number {
+  const g = BY_ID.get(t.id);
+  if (!g) return 0;
+  if (g.kind === "city" && t.radiusKm && g.areaKm2) {
+    const share = Math.min(1, (Math.PI * t.radiusKm * t.radiusKm) / g.areaKm2);
+    return Math.round(g.users * share);
+  }
+  return g.users;
+}
+
+/** Wspólna część dwóch lokalizacji w użytkownikach (hierarchia: świat ⊃ kraj ⊃ województwo ⊃ miasto ⊃ promień). */
+export function overlapUsers(a: { id: string; radiusKm?: number }, b: { id: string; radiusKm?: number }): number {
+  if (within(a.id, b.id)) {
+    if (a.id === b.id) return Math.min(usersIn(a), usersIn(b));
+    return usersIn(a);
+  }
+  if (within(b.id, a.id)) return usersIn(b);
+  return 0;
+}
+
+/** Przedziały wieku i ich udział wśród użytkowników 13+. */
+export const AGE_BANDS: { min: number; max: number; share: number }[] = [
+  { min: 13, max: 17, share: 0.05 },
+  { min: 18, max: 24, share: 0.12 },
+  { min: 25, max: 34, share: 0.21 },
+  { min: 35, max: 44, share: 0.22 },
+  { min: 45, max: 54, share: 0.17 },
+  { min: 55, max: 64, share: 0.12 },
+  { min: 65, max: 120, share: 0.11 },
+];
+
+/** Udział użytkowników w wieku [min, max] (65 = „65+”). Przedziały liczone proporcjonalnie do lat. */
+export function ageShare(min: number, max: number): number {
+  const hi = max >= 65 ? 120 : max;
+  let sum = 0;
+  for (const b of AGE_BANDS) {
+    const lo = Math.max(min, b.min);
+    const up = Math.min(hi, b.max);
+    if (up >= lo) sum += (b.share * (up - lo + 1)) / (b.max - b.min + 1);
+  }
+  return Math.min(1, sum);
+}
+
+export function genderShare(g: "all" | "male" | "female"): number {
+  return g === "all" ? 1 : g === "female" ? 0.52 : 0.48;
+}
+
+export type Interest = { id: string; label: string; path: string; share: number };
+
+/** Szczegółowe opcje targetowania (udział użytkowników z tym zainteresowaniem). */
+export const INTERESTS: Interest[] = [
+  { id: "cycling", label: "Kolarstwo", path: "Zainteresowania › Sport i rekreacja", share: 0.1 },
+  { id: "mtb", label: "Kolarstwo górskie", path: "Zainteresowania › Sport i rekreacja", share: 0.035 },
+  { id: "bike-touring", label: "Turystyka rowerowa", path: "Zainteresowania › Podróże", share: 0.04 },
+  { id: "outdoor", label: "Rekreacja na świeżym powietrzu", path: "Zainteresowania › Sport i rekreacja", share: 0.22 },
+  { id: "fitness", label: "Fitness i wellness", path: "Zainteresowania › Fitness i wellness", share: 0.25 },
+  { id: "sport", label: "Sport", path: "Zainteresowania › Sport i rekreacja", share: 0.4 },
+  { id: "coffee", label: "Kawa", path: "Zainteresowania › Jedzenie i napoje", share: 0.3 },
+  { id: "cafes", label: "Kawiarnie", path: "Zainteresowania › Jedzenie i napoje", share: 0.14 },
+  { id: "breakfast", label: "Śniadanie", path: "Zainteresowania › Jedzenie i napoje", share: 0.12 },
+  { id: "flowers", label: "Kwiaty", path: "Zainteresowania › Dom i ogród", share: 0.12 },
+  { id: "gardening", label: "Ogrodnictwo", path: "Zainteresowania › Dom i ogród", share: 0.15 },
+  { id: "weddings", label: "Śluby", path: "Zainteresowania › Rodzina i związki", share: 0.07 },
+  { id: "gifts", label: "Prezenty", path: "Zainteresowania › Zakupy i moda", share: 0.24 },
+  { id: "online-shopping", label: "Zakupy online", path: "Zachowania › Aktywność zakupowa", share: 0.45 },
+  { id: "parents", label: "Rodzice", path: "Dane demograficzne › Rodzice", share: 0.2 },
+  { id: "students", label: "Studenci", path: "Dane demograficzne › Wykształcenie", share: 0.07 },
+  { id: "fashion", label: "Moda", path: "Zainteresowania › Zakupy i moda", share: 0.33 },
+  { id: "tech", label: "Technologia", path: "Zainteresowania › Technologia", share: 0.3 },
+  { id: "travel", label: "Podróże", path: "Zainteresowania › Podróże", share: 0.38 },
+  { id: "job-search", label: "Poszukiwanie pracy", path: "Zainteresowania › Biznes i branże", share: 0.08 },
+];
+
+const INTEREST_BY_ID = new Map(INTERESTS.map((i) => [i.id, i]));
+
+export function interestOf(id: string): Interest | undefined {
+  return INTEREST_BY_ID.get(id);
+}
+
+/** Udział osób z co najmniej jednym z zainteresowań (OR, zakładamy niezależność). Puste = 1. */
+export function interestShare(ids: string[]): number {
+  const known = ids.map((id) => INTEREST_BY_ID.get(id)?.share).filter((s): s is number => s !== undefined);
+  if (known.length === 0) return 1;
+  return 1 - known.reduce((acc, s) => acc * (1 - s), 1);
+}

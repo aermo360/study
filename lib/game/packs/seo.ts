@@ -17,6 +17,7 @@ const worlds: World[] = [
 
 export const seoPack: PackMeta = {
   id: "seo",
+  kind: "quest",
   name: "Bitwa o TOP 1",
   logo: ["Bitwa o ", "TOP 1"],
   subtitle: "Drużynowa gra z SEO",
