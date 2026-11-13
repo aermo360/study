@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.40.0] - 2026-11-13
+
+### Added
+- Piaskownica symulatora dla prowadzącego: zakładka „Symulator” w panelu otwiera `/symulator` z wszystkimi konfiguratorami (Meta, TikTok, Google Ads) i zadaniami do samodzielnego przejrzenia, bez zakładania gry i bez punktów. Można budować i publikować kampanie, przechodzić rundy optymalizacji, wczytać wzorcowe rozwiązanie scenariusza i wyczyścić scenariusz albo całą piaskownicę. Stan zostaje w przeglądarce prowadzącego; strona wymaga zalogowania.
+
+### Changed
+- Wyniki kampanii (brief, napraw konto, rundy) liczy jedna funkcja `lib/ads/results.ts`, wspólna dla gry i piaskownicy; workspace platform rozmawia z serwerem przez wymienny „backend” (`components/ads/backend.ts`). Bez zmian w zachowaniu gry i bez migracji.
+
 ## [0.39.0] - 2026-11-13
 
 ### Added
