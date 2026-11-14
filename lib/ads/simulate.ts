@@ -208,7 +208,7 @@ export function simulate(input: SimInput): SimResult {
       }
 
       const budget = c.campaignBudget ? (weightSum > 0 ? (campaignDaily * liveWeights[i]) / weightSum : 0) : dailyAmount(s.budget, scheduleDays(s.start, s.end));
-      const users = Math.max(estimateAudience(s.audience).users * (s.audience.advantagePlus ? 1.25 : 1) * deviceShare(s.devices), 50);
+      const users = Math.max(estimateAudience(s.audience).users * (s.audience.advantagePlus ? 1.25 : deviceShare(s.devices)), 50);
       const daypart = daypartFactor(s.dayparting);
       const freq = st.impressions / Math.max(users * (1 - Math.exp(-st.impressions / users)), 1);
       const goal = goalOf(platform, c.objective, s.conversionLocation, s.performanceGoal);

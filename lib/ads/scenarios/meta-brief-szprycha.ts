@@ -24,14 +24,14 @@ export function szprychaBrief(variant: number): Scenario {
       goal: "sales",
       paragraphs: [
         "Cześć! Na Black Friday robimy -30% na akcesoria i -15% na rowery w sklepie internetowym szprycha.pl. Wysyłamy w całej Polsce.",
-        `Mamy ${zl(total)} na cały tydzień akcji (od poniedziałku 23 do poniedziałku 30 listopada). Chodzi nam o sprzedaż w sklepie, nie o polubienia.`,
+        `Mamy ${zl(total)} na całą akcję, czyli 8 dni (od poniedziałku 23 do poniedziałku 30 listopada włącznie). Chodzi nam o sprzedaż w sklepie, nie o polubienia.`,
         "Piksel mamy założony od dawna i mierzy zakupy. Najwięcej kupują osoby, które jeżdżą rekreacyjnie i dojeżdżają rowerem do pracy, w wieku mniej więcej 25–54 lata, kobiety i mężczyźni.",
         "W bibliotece są nasze materiały: zdjęcia, grafiki i nagranie, które mechanik zrobił telefonem. Wybierzcie, co zadziała najlepiej.",
       ],
       facts: [
         { label: "Cel", value: "Sprzedaż w sklepie internetowym" },
         { label: "Budżet", value: `${zl(total)} na cały okres` },
-        { label: "Termin", value: "23–30 listopada 2026" },
+        { label: "Termin", value: "23–30 listopada 2026 (8 dni)" },
         { label: "Rynek", value: "Cała Polska (wysyłka)" },
         { label: "Średni koszyk", value: "260 zł" },
         { label: "Marża", value: "35%" },

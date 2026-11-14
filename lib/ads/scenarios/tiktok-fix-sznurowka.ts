@@ -154,9 +154,10 @@ export function sznurowkaFix(): Scenario {
       {
         id: "narrow",
         label: "Za wąskie targetowanie (18–24, mężczyźni, „Sneakersy”, tylko iOS)",
-        present: (c) => on(c).some((s) => !s.audience.advantagePlus && estimateAudience(s.audience).users * deviceShare(s.devices) < 300_000),
+        // Ten sam próg co etykieta „Wąska” w panelu grupy odbiorców (poniżej 200 tys. osób).
+        present: (c) => on(c).some((s) => !s.audience.advantagePlus && estimateAudience(s.audience).users * deviceShare(s.devices) < 200_000),
         why: "Grupa ma kilkanaście tysięcy osób. Na TikToku algorytm sam szuka kupujących po tym, co ludzie oglądają; wąska grupa to drogie wyświetlenia i szybkie zmęczenie kreacji. Do tego klient sprzedaje też kobietom i osobom do 34 lat.",
-        fix: "Włącz automatyczne targetowanie albo poszerz: 18–34, wszyscy, bez zawężania do iOS.",
+        fix: "Włącz automatyczne targetowanie albo poszerz grupę tak, żeby panel po prawej nie pokazywał „Wąska”: 18–34, wszyscy, wszystkie systemy (zainteresowanie „Sneakersy” może zostać).",
         slide: SLIDE(6),
       },
       {

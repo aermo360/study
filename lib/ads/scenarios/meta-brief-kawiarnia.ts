@@ -28,7 +28,7 @@ export function kawiarniaBrief(variant: number): Scenario {
       paragraphs: [
         `Otworzyliśmy kawiarnię przy ${city.address} (${city.name}, blisko ${city.near}). Do 10:00 pierwsza kawa jest gratis.`,
         "Chcemy, żeby przyszli ludzie, którzy mieszkają albo pracują w promieniu kilku kilometrów. Z innego końca Polski nikt do nas na kawę nie przyjedzie.",
-        "Budżet: 30 zł dziennie przez tydzień od poniedziałku. Sklepu internetowego nie mamy, piksela też nie. Mamy stronę z mapą i menu.",
+        "Budżet: 30 zł dziennie przez tydzień od poniedziałku. Sklepu internetowego nie mamy, więc nic nie sprzedajemy online. Mamy stronę z mapą i menu, a na niej piksel Meta (mierzy tylko odwiedziny).",
       ],
       facts: [
         { label: "Cel", value: "Wizyty w kawiarni" },
@@ -71,7 +71,7 @@ export function kawiarniaBrief(variant: number): Scenario {
           start: "2026-11-23",
           end: "2026-11-29",
           performanceGoal: "lpv",
-          pixel: false,
+          pixel: true,
           event: "",
           budget: { kind: "daily", amount: 30 },
           audience: audience({ locations: [{ id: city.id, radiusKm: 3 }], ageMin: 18, ageMax: 54 }),
