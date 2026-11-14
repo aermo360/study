@@ -90,7 +90,7 @@ const brief: Scenario["brief"] = {
 const broken: Campaign = searchCampaign({
   id: "c-gf",
   name: "Kampania 1",
-  objective: "traffic",
+  objective: "leads",
   budget: 25,
   google: {
     start: START,
@@ -240,8 +240,8 @@ export function agdFix(): Scenario {
         id: "broad",
         label: "Same słowa w dopasowaniu przybliżonym, bez wykluczeń",
         present: (c) => termMatches(c, m).some((x) => x.keyword && ["job", "free", "diy"].includes(x.query.intent)),
-        why: "Słowa w dopasowaniu przybliżonym i zero wykluczeń: reklama wyświetla się na „praca serwisant agd”, „naprawa pralki za darmo” i „jak samemu naprawić pralkę”. Każde takie kliknięcie to stracone pieniądze.",
-        fix: "Zmień główne słowa na dopasowanie do wyrażenia lub ścisłe i dodaj wykluczające słowa kluczowe: praca, darmo, jak samemu, kurs.",
+        why: "Słowa w dopasowaniu przybliżonym i zero wykluczeń: reklama wyświetla się na „praca serwisant agd kraków”, „naprawa pralki za darmo” i „jak samemu naprawić pralkę”. Każde takie kliknięcie to stracone pieniądze.",
+        fix: "Zmień główne słowa na dopasowanie do wyrażenia lub ścisłe i dodaj wykluczające słowa kluczowe: praca, darmo, darmowa, jak samemu, kurs (wykluczenia nie obejmują odmian, więc „darmo” nie zablokuje „darmowa”).",
         slide: SLIDE("rec-2", 30),
       },
       {

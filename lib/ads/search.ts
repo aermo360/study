@@ -26,7 +26,7 @@ import type { DayRow, Delivery, EntityResult, Metrics, SimResult } from "./simul
 
 export type Level = "above" | "average" | "below";
 
-export const LEVEL_LABEL: Record<Level, string> = { above: "Powyżej średniej", average: "Średni", below: "Poniżej średniej" };
+export const LEVEL_LABEL: Record<Level, string> = { above: "Powyżej średniej", average: "Średnia", below: "Poniżej średniej" };
 
 /** Bazowy CTR reklamy na górze strony według intencji zapytania. */
 export const INTENT_CTR: Record<SearchIntent, number> = { buy: 0.1, price: 0.08, research: 0.065, diy: 0.035, job: 0.05, free: 0.06, shop: 0.025, elsewhere: 0.04 };

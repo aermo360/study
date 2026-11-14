@@ -101,7 +101,7 @@ export const GOOGLE_CHECKS: Check[] = [
         ]
           .filter(Boolean)
           .join(" "),
-        fix: "Używaj dopasowania do wyrażenia i ścisłego dla głównych fraz, a do kampanii dodaj wykluczenia, np. praca, za darmo, jak samemu, kurs.",
+        fix: "Używaj dopasowania do wyrażenia i ścisłego dla głównych fraz, a do kampanii dodaj wykluczenia, np. praca, darmo, darmowa, jak samemu, kurs (wykluczenia nie obejmują odmian).",
       };
     },
   },

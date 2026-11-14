@@ -30,11 +30,31 @@ export function tokens(s: string): string[] {
     .filter((t) => t && !STOP.has(t));
 }
 
-/** Ten sam wyraz w innej formie: zgodne pierwsze 4 litery (albo cały krótszy wyraz, min. 3 litery). */
+/**
+ * Ten sam wyraz w innej formie: zgodne pierwsze 4 litery (albo cały krótszy wyraz, min. 3 litery) i długość różna
+ * najwyżej o 2 (pralek/pralki, hydraulik/hydraulika; ale nie serwis/serwisant ani hydraulik/hydrauliczne).
+ */
 export function sameWord(a: string, b: string): boolean {
   if (a === b) return true;
   const n = Math.min(4, a.length, b.length);
-  return n >= 3 && a.slice(0, n) === b.slice(0, n);
+  return n >= 3 && Math.abs(a.length - b.length) <= 2 && a.slice(0, n) === b.slice(0, n);
+}
+
+/** Czy każdy wyraz z `need` występuje w `have` dokładnie (wykluczenia nie obejmują odmian). */
+function allExact(need: string[], have: string[]): boolean {
+  const pool = [...have];
+  for (const w of need) {
+    const i = pool.indexOf(w);
+    if (i < 0) return false;
+    pool.splice(i, 1);
+  }
+  return true;
+}
+
+function inOrderExact(need: string[], have: string[]): boolean {
+  if (need.length === 0 || need.length > have.length) return false;
+  for (let i = 0; i + need.length <= have.length; i++) if (need.every((w, j) => w === have[i + j])) return true;
+  return false;
 }
 
 /** Odczyt zapisu z panelu: `[a b]` → ścisłe, `"a b"` → do wyrażenia, reszta → przybliżone. */
@@ -116,16 +136,17 @@ export function matches(k: Keyword, query: string, related: string[] = []): bool
 }
 
 /**
- * Czy wykluczające słowo blokuje zapytanie. Wykluczenia nie mają dopasowania „znaczeniowego”:
- * przybliżone = wszystkie wyrazy w zapytaniu (dowolna kolejność), do wyrażenia = w tej kolejności, ścisłe = dokładnie to.
+ * Czy wykluczające słowo blokuje zapytanie. Jak w Google wykluczenia nie mają dopasowania znaczeniowego ani odmian
+ * (`darmo` nie blokuje „darmowa”, `hydraulika` nie blokuje „hydraulik”): przybliżone = wszystkie wyrazy w zapytaniu
+ * (dowolna kolejność), do wyrażenia = w tej kolejności, ścisłe = dokładnie to. Wielkość liter i polskie znaki bez znaczenia.
  */
 export function excludes(k: Keyword, query: string): boolean {
   const kw = tokens(k.text);
   const q = tokens(query);
   if (kw.length === 0) return false;
-  if (k.match === "exact") return kw.length === q.length && allIn(kw, q);
-  if (k.match === "phrase") return inOrder(kw, q);
-  return allIn(kw, q);
+  if (k.match === "exact") return kw.length === q.length && allExact(kw, q);
+  if (k.match === "phrase") return inOrderExact(kw, q);
+  return allExact(kw, q);
 }
 
 /** Czy zapytanie jest identyczne ze słowem (ten priorytet Google stosuje przy wyborze słowa kluczowego). */
