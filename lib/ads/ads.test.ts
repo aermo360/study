@@ -15,6 +15,7 @@ import { ALL_HOURS, tiktokPlatform } from "./platforms/tiktok";
 import { adStrength, createGoogleCampaign, googlePlatform } from "./platforms/google";
 import { excludes, formatKeyword, matches, parseKeyword, parseKeywordList } from "./keywords";
 import { actualCpc, keywordInfo, qualityScore, termMatches } from "./search";
+import { plural } from "./format";
 import { applyAll } from "./draft";
 import { decisionSchema } from "./schema";
 import { reviewAd } from "./policy";
@@ -608,3 +609,75 @@ describe("widok wyników (wspólny dla gry i piaskownicy)", () => {
     expect(end.lessons).toEqual(r.lessons);
   });
 });
+
+describe("audyt 2026-11-13: luki w ocenie", () => {
+  it("kampania, w której nic się nie wyświetla, nie przechodzi walidacji i dostaje 0%", () => {
+    for (const s of all().filter((x) => x.kind !== "rounds")) {
+      for (const base of [s.reference, s.start]) {
+        if (base.adSets.length === 0) continue;
+        for (const off of [
+          (c: Campaign) => void (c.on = false),
+          (c: Campaign) => c.adSets.forEach((x) => (x.on = false)),
+          (c: Campaign) => c.adSets.forEach((x) => x.ads.forEach((a) => (a.on = false))),
+        ]) {
+          const c = clone(base);
+          off(c);
+          expect(validateFor(s, c).some((i) => i.level === "error" && i.path === "adSets"), s.id).toBe(true);
+          expect(gradeFor(s, c, 1).pct, s.id).toBe(0);
+        }
+      }
+    }
+  });
+
+  it("wykluczenia Google nie obejmują odmian, a dopasowanie nie łączy różnych słów", () => {
+    expect(excludes(parseKeyword("hydraulika")!, "hydraulik wrocław")).toBe(false);
+    expect(excludes(parseKeyword("hydraulika")!, "kurs hydraulika")).toBe(true);
+    expect(excludes(parseKeyword("darmo")!, "darmowa diagnoza lodówki")).toBe(false);
+    expect(excludes(parseKeyword("narzędzia")!, "narzedzia hydrauliczne")).toBe(true);
+    expect(matches(parseKeyword('"serwis agd"')!, "serwisant agd praca")).toBe(false);
+    expect(matches(parseKeyword('"naprawa pralek"')!, "naprawa pralki samsung")).toBe(true);
+    expect(matches(parseKeyword('"hydraulik wrocław"')!, "pogotowie hydrauliczne wrocław")).toBe(false);
+  });
+
+  it("AGD: cel kampanii nie jest błędem nie do naprawienia", () => {
+    const s = scenarioFor("google-fix-agd", 0)!;
+    expect(s.start.objective).toBe(s.reference.objective);
+  });
+
+  it("Sznurówka: poprawka według wskazówki usuwa błąd „za wąskie targetowanie”", () => {
+    const s = scenarioFor("tiktok-fix-sznurowka", 0)!;
+    const c = clone(s.start);
+    Object.assign(c.adSets[0].audience, { ageMin: 18, ageMax: 34, gender: "all" });
+    c.adSets[0].devices = "all";
+    expect(s.seeds!.find((x) => x.id === "narrow")!.present(c)).toBe(false);
+  });
+
+  it("Szprycha: kwota z briefu rozłożona na mniej dni albo budżet dzienny na 8 dni to dobry budżet", () => {
+    for (const v of [0, 1, 2]) {
+      const s = scenarioFor("meta-brief-szprycha", v)!;
+      const total = s.brief.budget.amount;
+      const week = clone(s.reference);
+      week.adSets.forEach((x) => ((x.budget = { kind: "lifetime", amount: total / week.adSets.length }), (x.end = "2026-11-29")));
+      week.campaignBudget = false;
+      const daily = clone(s.reference);
+      daily.campaignBudget = false;
+      daily.adSets.forEach((x) => ((x.budget = { kind: "daily", amount: total / 8 / daily.adSets.length }), (x.end = "2026-11-30")));
+      for (const c of [week, daily]) expect(gradeFor(s, c, 1).items.find((i) => i.id === "budget")!.why).toContain("tak jak w briefie");
+    }
+  });
+
+  it("Ziarno: wzorzec ma piksel, a wyświetlenia strony bez piksela dają ostrzeżenie", () => {
+    const s = scenarioFor("meta-brief-kawiarnia", 0)!;
+    expect(s.reference.adSets[0].pixel).toBe(true);
+    const c = clone(s.reference);
+    c.adSets[0].pixel = false;
+    expect(validateFor(s, c).some((i) => i.level === "warning" && i.path.endsWith(".pixel"))).toBe(true);
+  });
+
+  it("odmiana po liczebniku", () => {
+    expect([1, 2, 5, 12, 22, 25].map((n) => plural(n, "zestaw", "zestawy", "zestawów"))).toEqual(["zestaw", "zestawy", "zestawów", "zestawów", "zestawy", "zestawów"]);
+    const s = scenarioFor("meta-fix-kwiaciarnia", 0)!;
+    expect(gradeFor(s, s.start, 1).items.find((i) => i.id === "general")).toBeDefined();
+  });
+});
+

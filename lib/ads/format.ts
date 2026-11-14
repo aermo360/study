@@ -33,3 +33,12 @@ export function day(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
+
+/** Polska odmiana po liczebniku: 1 zestaw, 2–4 zestawy, 5+ zestawów (12–14 też „zestawów”). */
+export function plural(n: number, one: string, few: string, many: string): string {
+  const abs = Math.abs(Math.trunc(n));
+  if (abs === 1) return one;
+  const d = abs % 10;
+  const dd = abs % 100;
+  return d >= 2 && d <= 4 && !(dd >= 12 && dd <= 14) ? few : many;
+}

@@ -4,7 +4,7 @@
  */
 import { geoOf, usersIn } from "../geo";
 import type { Aspect, Campaign, Issue } from "../model";
-import { allAds, scheduleDays } from "../model";
+import { allAds, scheduleDays, isLive } from "../model";
 import type { GoalDef, LocationDef, ObjectiveDef, PlatformDef } from "./types";
 
 const conversions: GoalDef = {
@@ -229,6 +229,7 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
     err("bidStrategy", "Ta strategia działa tylko z celem skuteczności „Maksymalizuj wartość konwersji”.");
   }
   if (c.adSets.length === 0) err("adSets", "Kampania musi mieć co najmniej jeden zestaw reklam.");
+  else if (!isLive(c)) err("adSets", "Nic się nie wyświetli: włącz kampanię, co najmniej jeden zestaw reklam i reklamę w nim.");
   const special = c.specialCategories.length > 0;
 
   c.adSets.forEach((s, i) => {
@@ -240,6 +241,7 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
     if (location && !goal) err(`${p}.performanceGoal`, "Wybierz cel skuteczności.");
     if (goal?.needsPixel && !s.pixel) err(`${p}.pixel`, "Wybierz zbiór danych (piksel), żeby optymalizować pod konwersje.");
     if (goal?.needsPixel && s.pixel && !s.event) err(`${p}.event`, "Wybierz zdarzenie konwersji.");
+    if (goal?.result === "lpv" && !s.pixel) warn(`${p}.pixel`, "Wyświetlenia strony docelowej mierzy piksel Meta: bez zbioru danych system nie wie, kto doczekał załadowania strony.");
     if (objective?.id === "app") err(`${p}.conversionLocation`, "To konto nie ma połączonej aplikacji.");
 
     if (!c.campaignBudget) {

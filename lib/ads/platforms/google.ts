@@ -13,6 +13,7 @@
 import { geoOf } from "../geo";
 import { coverage, parseKeyword, tokens } from "../keywords";
 import type { Ad, AdSet, Campaign, GoogleSettings, Issue, Rsa } from "../model";
+import { isLive } from "../model";
 import type { GoalDef, ObjectiveDef, Option, PlatformDef } from "./types";
 
 const goal = (id: string, label: string, help: string): GoalDef => ({ id, label, help, result: "conversion" });
@@ -354,6 +355,7 @@ function validate(c: Campaign, today: string): Issue[] {
 
   // Grupy reklam
   if (c.adSets.length === 0) err("adSets", "Dodaj co najmniej jedną grupę reklam.");
+  else if (!isLive(c)) err("adSets", "Nic się nie wyświetli: włącz kampanię, co najmniej jedną grupę reklam i reklamę w niej.");
   // Sieci, „zainteresowanie” i same dopasowania przybliżone bez wykluczeń to pułapki, przed którymi Google NIE ostrzega
   // (oznacza je nawet jako „zalecane”), więc walidacja też milczy: wyłapuje je dopiero ocena.
   c.adSets.forEach((s, i) => {

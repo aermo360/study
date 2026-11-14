@@ -46,7 +46,7 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
       max: 70,
       ok: rel >= 0.8,
       why: `Zysk po marży: ${Math.round(student.profit)} zł. Bez żadnych decyzji byłoby ${Math.round(passive.profit)} zł, z decyzjami wzorcowymi ${Math.round(oracle.profit)} zł.`,
-      fix: rel >= 0.8 ? undefined : "Szukaj zestawów, które wydają budżet bez wyników, i reklam, którym spada CTR przy rosnącej częstotliwości.",
+      fix: rel >= 0.8 ? undefined : s.platform === "google" ? "W „Wyszukiwanych hasłach” wykluczaj zapytania, które kosztują i nie dają konwersji (praca, porady, „jak samemu”), a te z konwersjami dodawaj jako słowa w dopasowaniu ścisłym." : "Szukaj zestawów, które wydają budżet bez wyników, i reklam, którym spada CTR przy rosnącej częstotliwości.",
     },
   ];
 
@@ -69,7 +69,7 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
     ok: jumps === 0,
     why: jumps === 0 ? "Zmiany budżetu nie wywróciły nauki algorytmu." : `${jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.`,
     fix: jumps === 0 ? undefined : "Zwiększaj budżet o 20–30% co kilka dni.",
-    slide: { deck: "sma-cw-1", slide: 26 },
+    slide: s.platform === "google" ? { deck: "rec-2", slide: 36 } : { deck: "sma-cw-1", slide: 26 },
   });
 
   const perSetDay = new Map<string, number>();
@@ -82,14 +82,16 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
     perSetDay.set(key, (perSetDay.get(key) ?? 0) + 1);
   }
   const busy = [...perSetDay.values()].filter((n) => n > 2).length;
+  const unit = s.platform === "meta" ? "jednym zestawie" : "jednej grupie reklam";
+  const unitAcc = s.platform === "meta" ? "zestaw" : "grupę reklam";
   items.push({
     id: "calm",
     label: "Bez nerwowego klikania",
     earned: busy === 0 ? 15 : 5,
     max: 15,
     ok: busy === 0,
-    why: busy === 0 ? "Decyzje były przemyślane, nie kilka zmian naraz w jednym zestawie." : "W tym samym zestawie było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało.",
-    fix: busy === 0 ? undefined : "Jedna zmiana na zestaw na rundę, potem obserwacja.",
+    why: busy === 0 ? `Decyzje były przemyślane, nie kilka zmian naraz w ${unit}.` : `W ${unit} było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało.`,
+    fix: busy === 0 ? undefined : `Jedna zmiana budżetu albo stawki na ${unitAcc} na rundę, potem obserwacja.`,
   });
   return finish(items, s.maxPoints);
 }

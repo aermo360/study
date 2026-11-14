@@ -3,11 +3,12 @@
  * dobra kampania dostaje punkty, nawet jeśli w symulacji miała „pecha”.
  */
 import { estimateAudience } from "./estimate";
+import { plural } from "./format";
 import { ageShare, overlapUsers, usersIn } from "./geo";
 import { daypartFactor } from "./factors";
 import { GOOGLE_CHECKS } from "./grade-google";
 import type { Aspect, Campaign, Grade, GradeItem, MediaRef, PlatformId, SlideRef } from "./model";
-import { allAds, scheduleDays } from "./model";
+import { allAds, isLive, scheduleDays } from "./model";
 import { reviewAd } from "./policy";
 import { goalOf, type PlatformDef } from "./platforms/types";
 import type { Scenario } from "./scenario-types";
@@ -63,6 +64,36 @@ export function totalDaily(c: Campaign): number {
   return c.adSets.filter((s) => s.on).reduce((sum, s) => sum + daily(s.budget, s.start, s.end), 0);
 }
 
+/**
+ * Ile kampania wyda w okresie z briefu: budżet całkowity liczy się w całości, dzienny razy liczba dni emisji
+ * (bez daty końca: do końca briefu). Do oceny briefów z budżetem całkowitym, gdzie liczy się suma, a nie stawka dzienna.
+ */
+export function totalInBrief(c: Campaign, s: Scenario): number {
+  const days = (start: string, end: string | null) => scheduleDays(start < s.brief.start ? s.brief.start : start, end ?? s.brief.end) ?? 0;
+  const amount = (b: Campaign["budget"], start: string, end: string | null) => (!b ? 0 : b.kind === "lifetime" ? b.amount : b.amount * Math.max(0, days(start, end)));
+  if (c.campaignBudget) {
+    const start = c.adSets.map((x) => x.start).sort()[0] ?? s.brief.start;
+    const ends = c.adSets.map((x) => x.end);
+    const end = ends.every(Boolean) ? (ends as string[]).sort().at(-1)! : null;
+    return amount(c.budget, start, end);
+  }
+  return c.adSets.filter((x) => x.on).reduce((sum, x) => sum + amount(x.budget, x.start, x.end), 0);
+}
+
+/** Nazwy celów skuteczności/optymalizacji, które pasują do briefu (w ramach wybranego celu kampanii, jeśli to możliwe). */
+function wantedGoals(p: PlatformDef, c: Campaign, goals: string[]): string {
+  const all = p.objectives.flatMap((o) => o.locations.flatMap((l) => l.goals.map((g) => ({ o: o.id, g }))));
+  const pick = all.filter((x) => goals.includes(x.g.id));
+  const inObjective = pick.filter((x) => x.o === c.objective);
+  const labels = [...new Set((inObjective.length ? inObjective : pick).map((x) => `„${x.g.label}”`))];
+  return labels.join(" albo ") || "pod to, co klient mierzy";
+}
+
+/** Zestaw reklam (Meta) albo grupa reklam (TikTok, Google) w odmianie po liczebniku. */
+function setNoun(p: PlatformDef): { one: string; few: string; many: string; none: string } {
+  return p.id === "meta" ? { one: "zestaw reklam", few: "zestawy reklam", many: "zestawów reklam", none: "żaden" } : { one: "grupa reklam", few: "grupy reklam", many: "grup reklam", none: "żadna" };
+}
+
 function briefDaily(s: Scenario): number {
   const b = s.brief.budget;
   if (b.kind === "daily") return b.amount;
@@ -96,7 +127,11 @@ const CHECKS: Check[] = [
       const label = sample ? goalOf(platform, c.objective, sample.conversionLocation, sample.performanceGoal)?.label ?? "brak" : "";
       return good === sets.length && sets.length > 0
         ? { score: 1, why: `${platform.levels.adSets} optymalizują pod wynik, który ma dla klienta wartość.` }
-        : { score: share(good, sets.length), why: `„${label}” to tańsze, ale słabsze wyniki: system znajdzie ludzi, którzy klikają, a nie kupują.`, fix: "Ustaw cel skuteczności pod konwersje (albo pod to, co klient mierzy)." };
+        : {
+            score: share(good, sets.length),
+            why: `„${label}” każe systemowi szukać innego wyniku niż ten, który ma dla klienta wartość: ${scenario.brief.goal === "sales" ? "znajdzie ludzi, którzy klikają albo oglądają, a nie kupują" : "wyniki będą tańsze, ale nie przełożą się na to, czego chce klient"}.`,
+            fix: `Ustaw ${platform.id === "tiktok" ? "cel optymalizacji" : "cel skuteczności"}: ${wantedGoals(platform, c, scenario.truth.goals)}.`,
+          };
     },
   },
   {
@@ -132,12 +167,12 @@ const CHECKS: Check[] = [
     label: "Kategoria reklam specjalnych",
     max: 5,
     slide: S.policy,
-    run: (c, { scenario }) => {
+    run: (c, { scenario, platform }) => {
       const need = scenario.truth.special;
       const missing = need.filter((x) => !c.specialCategories.includes(x));
       const extra = c.specialCategories.filter((x) => !need.includes(x));
       if (missing.length) return { score: 0, why: "Ta oferta należy do kategorii specjalnej. Bez jej zaznaczenia reklamy zostaną odrzucone.", fix: "Zaznacz właściwą kategorię reklam specjalnych." };
-      if (extra.length) return { score: 0.4, why: "Zaznaczona kategoria specjalna niepotrzebnie blokuje targetowanie wieku, płci i promienia.", fix: "Odznacz kategorię, która nie dotyczy oferty." };
+      if (extra.length) return { score: 0.4, why: `Zaznaczona kategoria specjalna niepotrzebnie blokuje targetowanie wieku i płci${platform.id === "meta" ? " oraz zawęża promień" : ""}.`, fix: "Odznacz kategorię, która nie dotyczy oferty." };
       return { score: 1, why: need.length ? "Kategoria zaznaczona, reklamy przejdą weryfikację." : "Oferta nie wymaga kategorii specjalnej i słusznie jej nie zaznaczono." };
     },
   },
@@ -149,18 +184,29 @@ const CHECKS: Check[] = [
     run: (c, { scenario, platform }) => {
       const want = briefDaily(scenario);
       const have = totalDaily(c);
-      const match = Math.abs(have - want) <= want * 0.1;
+      // Budżet całkowity w briefie: porównujemy sumę w okresie akcji (rozłożenie kwoty na inną liczbę dni to też dobra odpowiedź).
+      const lifetime = scenario.brief.budget.kind === "lifetime" && scenario.brief.end;
+      const total = lifetime ? totalInBrief(c, scenario) : 0;
+      const match = lifetime ? Math.abs(total - scenario.brief.budget.amount) <= scenario.brief.budget.amount * 0.1 : Math.abs(have - want) <= want * 0.1;
       const sets = c.adSets.filter((s) => s.on).length;
       const cpa = scenario.brief.cpa;
       const perSetNeeded = cpa ? (cpa * platform.bench.learningEvents) / 7 : 0;
       const maxSets = cpa ? Math.max(1, Math.floor(want / perSetNeeded)) : 2;
       const consolidated = sets <= Math.max(maxSets, 1) || (c.campaignBudget && sets <= 2);
       const score = (match ? 0.5 : 0) + (consolidated ? 0.5 : 0);
+      const n = setNoun(platform);
+      const budgetWhy = lifetime
+        ? match
+          ? `Budżet na całą akcję: ok. ${Math.round(total)} zł, tak jak w briefie.`
+          : `W okresie akcji kampania wyda ok. ${Math.round(total)} zł, a klient przeznaczył ${Math.round(scenario.brief.budget.amount)} zł na całość.`
+        : match
+          ? `Budżet ok. ${Math.round(have)} zł dziennie, tak jak w briefie.`
+          : `Budżet to ok. ${Math.round(have)} zł dziennie, a klient przeznaczył ok. ${Math.round(want)} zł.`;
       const why = [
-        match ? `Budżet ok. ${Math.round(have)} zł dziennie, tak jak w briefie.` : `Budżet to ok. ${Math.round(have)} zł dziennie, a klient przeznaczył ok. ${Math.round(want)} zł.`,
-        consolidated ? "Budżet nie jest rozdrobniony." : `${sets} ${platform.levels.adSets.toLowerCase()} dzielą mały budżet: żaden nie zbierze ~${platform.bench.learningEvents} konwersji w tydzień, więc wszystkie utkną w fazie nauki.`,
+        budgetWhy,
+        consolidated ? "Budżet nie jest rozdrobniony." : `${sets} ${plural(sets, n.one, n.few, n.many)} ${sets >= 2 && sets <= 4 ? "dzielą" : "dzieli"} mały budżet: ${n.none} nie zbierze ~${platform.bench.learningEvents} konwersji w tydzień, więc wszystkie utkną w fazie nauki.`,
       ].join(" ");
-      return { score, why, fix: score < 1 ? `Trzymaj się budżetu z briefu i połącz ${platform.levels.adSets.toLowerCase()} (mniej = szybsze wyjście z fazy nauki).` : undefined };
+      return { score, why, fix: score < 1 ? `Trzymaj się budżetu z briefu i połącz ${n.few} (mniej = szybsze wyjście z fazy nauki).` : undefined };
     },
   },
   {
@@ -255,7 +301,7 @@ const CHECKS: Check[] = [
       const avg = sum / items.length;
       return avg >= 0.85
         ? { score: 1, why: "Format kreacji pasuje do miejsc, w których się wyświetli." }
-        : { score: Math.max(0, (avg - 0.4) / 0.45), why: `Kreacja kwadratowa lub pozioma w ${platform.terms.verticalPlaces} wyświetla się z pasami: wygląda jak reklama i gorzej działa.`, fix: `Dodaj kreację 9:16 albo zostaw ${platform.terms.autoPlacements}.` };
+        : { score: Math.max(0, (avg - 0.4) / 0.45), why: `Kreacja kwadratowa lub pozioma w ${platform.terms.verticalPlaces} wyświetla się z pasami: wygląda jak reklama i gorzej działa.`, fix: `Zostaw ${platform.terms.autoPlacements} albo w pionowych miejscach używaj tylko kreacji 9:16 (podmień kwadrat, a nie tylko dodaj pion).` };
     },
   },
   {
@@ -362,8 +408,17 @@ const CHECKS: Check[] = [
   },
 ];
 
+/** Kampania, w której nic się nie wyświetla, nie dostaje punktów (inaczej „wyłącz wszystko” zaliczałoby błędy). */
+function notLive(maxPoints: number): Grade {
+  return finish(
+    [{ id: "live", label: "Kampania się wyświetla", earned: 0, max: 100, ok: false, why: "Kampania, wszystkie zestawy albo wszystkie reklamy są wyłączone: nic się nie wyświetli i nic nie sprzeda.", fix: "Włącz kampanię oraz co najmniej jeden zestaw (grupę) i reklamę." }],
+    maxPoints,
+  );
+}
+
 /** Ocena kampanii w scenariuszu „brief”. */
 export function gradeCampaign(c: Campaign, ctx: GradeCtx): Grade {
+  if (!isLive(c)) return notLive(ctx.scenario.maxPoints);
   const items: GradeItem[] = [];
   for (const check of ctx.platform.id === "google" ? GOOGLE_CHECKS : CHECKS) {
     if (check.only && !check.only.includes(ctx.platform.id)) continue;
@@ -387,6 +442,7 @@ export function finish(items: GradeItem[], maxPoints: number): Grade {
 
 /** Ocena „napraw konto”: 70% za wykryte błędy, 30% za ogólną jakość (nowe błędy obniżają tę część). */
 export function gradeFix(c: Campaign, ctx: GradeCtx): Grade {
+  if (!isLive(c)) return notLive(ctx.scenario.maxPoints);
   const seeds = ctx.scenario.seeds ?? [];
   const per = seeds.length ? 70 / seeds.length : 0;
   const items: GradeItem[] = seeds.map((s) => {

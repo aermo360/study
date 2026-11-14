@@ -183,6 +183,11 @@ export function first<T>(list: readonly T[]): T | undefined {
   return list[0];
 }
 
+/** Czy coś się w ogóle wyświetli: kampania włączona i co najmniej jeden włączony zestaw z włączoną reklamą. */
+export function isLive(c: Campaign): boolean {
+  return c.on && c.adSets.some((s) => s.on && s.ads.some((a) => a.on));
+}
+
 /** Wszystkie reklamy kampanii z ich zestawami. */
 export function allAds(c: Campaign): { adSet: AdSet; ad: Ad; setIndex: number; adIndex: number }[] {
   return c.adSets.flatMap((adSet, setIndex) => adSet.ads.map((ad, adIndex) => ({ adSet, ad, setIndex, adIndex })));

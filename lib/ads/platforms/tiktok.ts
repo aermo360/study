@@ -9,7 +9,7 @@
  */
 import { geoOf, usersIn } from "../geo";
 import type { Aspect, Campaign, Issue } from "../model";
-import { allAds, scheduleDays } from "../model";
+import { allAds, scheduleDays, isLive } from "../model";
 import type { GoalDef, LocationDef, ObjectiveDef, PlatformDef } from "./types";
 
 const conversions: GoalDef = {
@@ -208,6 +208,7 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
     else if (c.budget.kind === "daily" && c.budget.amount < TIKTOK_MIN_CAMPAIGN_DAILY) err("budget", `Dzienny budżet kampanii musi wynosić co najmniej ${TIKTOK_MIN_CAMPAIGN_DAILY} zł.`);
   }
   if (c.adSets.length === 0) err("adSets", "Kampania musi mieć co najmniej jedną grupę reklam.");
+  else if (!isLive(c)) err("adSets", "Nic się nie wyświetli: włącz kampanię, co najmniej jedną grupę reklam i reklamę w niej.");
   const special = c.specialCategories.length > 0;
 
   c.adSets.forEach((s, i) => {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { creativeOf } from "@/lib/ads/creatives/library";
-import { dec, num, pct, zl } from "@/lib/ads/format";
+import { dec, num, pct, plural, zl } from "@/lib/ads/format";
 import { resultLabel } from "@/lib/ads/labels";
 import type { Budget, Campaign, Decision } from "@/lib/ads/model";
 import { labelOf, type PlatformDef } from "@/lib/ads/platforms/types";
@@ -263,7 +263,7 @@ export function CampaignTable({
             <tfoot>
               <tr>
                 <td />
-                <td>Wyniki z {entities.length} elementów</td>
+                <td>Wyniki z {entities.length} {plural(entities.length, "elementu", "elementów", "elementów")}</td>
                 <td />
                 {level !== "ad" && <td />}
                 {level !== "ad" && <td />}

@@ -1,5 +1,6 @@
 "use client";
 
+import { plural } from "@/lib/ads/format";
 import type { Issue } from "@/lib/ads/model";
 import { Icon, Modal } from "../ui";
 
@@ -24,7 +25,7 @@ export function ReviewDialog({ issues, busy, publishes, onClose, onGo, onPublish
     >
       {errors.length > 0 ? (
         <p className="ads-review__lead ads-review__lead--error">
-          <Icon name="error" /> {errors.length === 1 ? "1 błąd blokuje publikację." : `${errors.length} błędy blokują publikację.`}
+          <Icon name="error" /> {errors.length === 1 ? "1 błąd blokuje publikację." : `${errors.length} ${plural(errors.length, "błąd blokuje", "błędy blokują", "błędów blokuje")} publikację.`}
         </p>
       ) : (
         <p className="ads-review__lead">
