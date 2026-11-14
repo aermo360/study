@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.40.1] - 2026-11-14
+
+Poprawki po audycie symulatora kampanii (pełny raport: `AUDYT-symulatora-2026-11-13.md` w głównym katalogu, poza repo).
+
+### Fixed
+- Kampanii, w której nic się nie wyświetla (wyłączona kampania, wszystkie zestawy/grupy albo wszystkie reklamy), nie da się opublikować, a ocena takiej kampanii to 0%. Wcześniej wyłączenie zepsutego zestawu w „napraw konto” zaliczało większość błędów, a wyłączona kampania mogła dostać 100%.
+- Google: wykluczające słowa kluczowe działają jak w Google, bez odmian (`hydraulika` nie blokuje już „hydraulik wrocław”, a `darmo` nie blokuje „darmowa”). Dopasowanie słów kluczowych nie łączy już różnych wyrazów o wspólnym początku (`"serwis agd"` nie łapie „serwisant agd praca”).
+- Google, „AGD Medyk”: zepsute konto ma cel „Potencjalni klienci” (celu nie da się zmienić w kreatorze, więc ta pozycja zawsze przepadała); błędem zostaje strategia „Kliknięcia” bez celów konwersji. Wskazówka do wykluczeń wymienia „darmo” i „darmowa”.
+- TikTok, „Sznurówka”: błąd „za wąskie targetowanie” ma ten sam próg co etykieta „Wąska” w panelu (200 tys.), więc poprawka według wskazówki go usuwa. Przy automatycznym targetowaniu system operacyjny nie zawęża już grupy w symulacji (pole jest wtedy ukryte).
+- Meta, „Szprycha”: brief mówi o 8 dniach akcji, a przy budżecie całkowitym ocena porównuje sumę w okresie akcji (rozłożenie kwoty na 7 dni albo budżet dzienny na 8 dni to dobra odpowiedź).
+- Meta, „Ziarno”: klient ma piksel na stronie (cel „Wyświetlenia strony docelowej” wymaga piksela), wzorzec go używa; bez piksela przy tym celu jest ostrzeżenie.
+- Meta, „Bukiecik”: wskazówki do błędów „relacje” i „6 zestawów” prowadzą do poprawki, która faktycznie usuwa błąd (podmiana kwadratu na 9:16, jeden zestaw z budżetem 50 zł).
+- Teksty oceny: cel skuteczności/optymalizacji podpowiada cele pasujące do briefu i platformy, kategoria specjalna nie wspomina promienia poza Meta, rundy Google mówią o wyszukiwanych hasłach i grupach reklam (slajd o budżecie z rec-2). Poprawna odmiana: „6 zestawów reklam dzieli”, „żadna grupa”, „5 błędów blokuje”, „Wyniki z 1 elementu”, „Trafność reklamy: Średnia”.
+
 ## [0.40.0] - 2026-11-13
 
 ### Added
