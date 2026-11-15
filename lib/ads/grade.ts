@@ -19,6 +19,8 @@ export type GradeCtx = {
   scenario: Scenario;
   traits: (m: MediaRef) => CreativeTraits;
   aspectOf: (m: MediaRef) => Aspect;
+  /** Zaostrzona weryfikacja tekstów (zdarzenie rynkowe „nalot moderacji”); jedyny element rynku, który wpływa na ocenę. */
+  strictPolicy?: boolean;
 };
 
 const S = {
@@ -330,13 +332,13 @@ const CHECKS: Check[] = [
     label: "Tekst i przycisk przechodzą weryfikację",
     max: 5,
     slide: S.policy,
-    run: (c, { scenario, platform }) => {
+    run: (c, { scenario, platform, strictPolicy }) => {
       const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
       if (ads.length === 0) return null;
       let sum = 0;
       const problems = new Set<string>();
       for (const ad of ads) {
-        const findings = reviewAd(ad, c, scenario);
+        const findings = reviewAd(ad, c, scenario, { strict: strictPolicy });
         let s = 1;
         if (findings.some((f) => f.level === "reject")) s = 0;
         else if (findings.length) s = 0.5;

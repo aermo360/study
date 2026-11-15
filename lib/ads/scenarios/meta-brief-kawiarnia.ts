@@ -57,6 +57,7 @@ export function kawiarniaBrief(variant: number): Scenario {
       ctas: ["get_directions", "see_menu", "learn_more"],
       special: [],
       bestCreatives: ["kw-barista", "kw-latte"],
+      free: true,
     },
     creatives: ["kw-latte", "kw-barista", "kw-menu", "kw-interior", "kw-stock"],
     start: emptyCampaign("c-start"),
