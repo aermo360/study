@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.47.0] - 2026-11-15
+
+### Added
+- Reddit Ads jako czwarta platforma symulatora: menedżer (tabela kampanii, wybór celu, edytor kampania → grupa reklam → reklama, panel wielkości odbiorców, podgląd posta w feedzie i w wątku z komentarzami), kierowanie na społeczności, zainteresowania i słowa kluczowe, posty tekstowe, komentarze pod reklamą, Reddit Pixel. Ocena: trafność społeczności, autentyczny ton, decyzja o komentarzach; polityki Reddita (prośby o upvote, udawanie, że reklama nie jest reklamą). Scenariusze: „KlawiszLab” (brief, 25 min), „Filamentownia” (napraw konto, 6 błędów, 20 min) i „Smocza Kość” (krótki brief, 10 min); zestaw „Reddit Ads: brief + napraw konto”. Działa w grze „ads”, w piaskownicy `/symulator` i w podglądzie kampanii w panelu. Deck `sma-cw-5` (Reddit Ads w symulatorze).
+- „Wojna agencji”: klient Reddit „Smocza Kość” na mapie (honorarium 1000 zł).
+- Menedżery Meta, TikTok i Google po ukraińsku i rosyjsku w grze agencji: etykiety, podpowiedzi, okna, komunikaty walidacji, raport i podgląd kampanii. Nazwy produktów (Advantage+, Spark Ads, Reddit Pixel) i waluta „zł” bez zmian. Briefy klientów i ocena są jeszcze po polsku.
+
+### Changed
+- Polska odmiana liczebników w symulatorze: „1 błąd / 2 błędy”, „1 dzień”, „1 słowo kluczowe”.
+- Deck `gra-agencje`: Reddit wśród platform, notatka o językach gry.
+
+### Note
+- Etykiety Reddit Ads Managera (nazwy celów, „Expand targeting”, „Automatic placement”, lista CTA, minimum 20 zł) są z opisów w sieci, bez dostępu do konta: do potwierdzenia na prawdziwym koncie. Wielkości społeczności i wskaźniki to przybliżenia do nauki.
+
 ## [0.46.0] - 2026-11-15
 
 ### Added
