@@ -60,9 +60,13 @@ describe("Wojna agencji: zlecenia", () => {
     expect(places(22)).toBe("22 miejsca");
   });
 
-  it("klient z przyszłej rundy, finał i premium", () => {
-    expect(takeProblem({ id: "x", round: 2 }, 1, 1, [])).toMatch(/jeszcze nie przyszedł/);
-    expect(takeProblem(ziarno, 1, 4, [])).toMatch(/finał/);
+  it("klienci od startu, finał dopiero w rundzie 4, premium", () => {
+    // Klient „z rundy 3” jest do wzięcia od startu, a zwykli klienci także w finale.
+    expect(takeProblem({ id: "x", round: 3 }, 1, 1, [])).toBeNull();
+    expect(takeProblem(ziarno, 1, 4, [])).toBeNull();
+    // Finał widać od startu, ale bierze się go dopiero w rundzie 4.
+    expect(takeProblem({ id: "zamknieci", round: 4 }, 1, 3, [])).toMatch(/Finał otwiera się w ostatniej rundzie/);
+    expect(takeProblem({ id: "zamknieci", round: 4 }, 1, 4, [])).toBeNull();
     expect(takeProblem({ id: "p", round: 1, premium: true }, 1, 1, [c(1, "a", "published", 90)])).toMatch(/premium/);
     expect(takeProblem({ id: "p", round: 1, premium: true }, 1, 1, [c(1, "a", "published", 90), c(1, "b", "published", 70)])).toBeNull();
     expect(stars([c(1, "a", "published", 69), c(1, "b", "published", 70), c(2, "c", "published", 100)], 1)).toBe(1);
@@ -120,7 +124,9 @@ describe("Wojna agencji: klienci", () => {
       expect(cl.x).toBeGreaterThanOrEqual(5);
       expect(cl.x).toBeLessThanOrEqual(95);
     }
-    expect(clientsFor(1).every((x) => x.round === 1)).toBe(true);
-    expect(clientsFor(3).length).toBeGreaterThan(clientsFor(1).length);
+    // Wszyscy klienci na mapie od startu (także finał, choć do wzięcia dopiero w rundzie 4).
+    expect(clientsFor()).toHaveLength(CLIENTS.length);
+    // Piny nie nachodzą na siebie: różne pozycje w siatce mapy.
+    expect(new Set(CLIENTS.map((x) => `${x.x}:${x.y}`)).size).toBe(CLIENTS.length);
   });
 });

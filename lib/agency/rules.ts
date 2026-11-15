@@ -8,14 +8,14 @@ export type RoundId = 1 | 2 | 3 | 4;
 export type RoundInfo = { id: RoundId; name: string; lead: string; /** Udział czasu gry, w którym runda się zaczyna (0–1). */ from: number; event: string | null };
 
 /**
- * Rundy jako ułamki czasu gry (70 min: 0–18, 18–36, 36–53, 53–70). Wydarzenie rundy 3 wybiera prowadzący
- * (domyślnie losowe dla sesji), finał to „Wielki przetarg”.
+ * Rundy jako ułamki czasu gry (70 min: 0–18, 18–36, 36–53, 53–70). Wszyscy klienci są na mapie od startu;
+ * rundy niosą wydarzenia rynkowe (2: Black Friday, 3: kryzys wybrany przez prowadzącego) i otwierają finał (4).
  */
 export const ROUNDS: RoundInfo[] = [
-  { id: 1, name: "Otwarcie", lead: "Pierwsi klienci w mieście. Przyjmijcie zlecenie i pokażcie, co umiecie.", from: 0, event: null },
+  { id: 1, name: "Otwarcie", lead: "Wszyscy klienci są już w mieście. Czytajcie briefy, bierzcie zlecenia i pokażcie, co umiecie.", from: 0, event: null },
   { id: 2, name: "Gorący sezon", lead: "Black Friday: reklamy są droższe, ale ludzie kupują chętniej.", from: 0.26, event: "black-friday" },
   { id: 3, name: "Kryzys", lead: "Rynek się zmienia. Sprawdźcie wydarzenie i dostosujcie kampanie.", from: 0.52, event: null },
-  { id: 4, name: "Wielki przetarg", lead: "Finał: jeden duży klient, trzy platformy, wspólny budżet.", from: 0.76, event: null },
+  { id: 4, name: "Wielki przetarg", lead: "Finał otwarty: jeden duży klient, trzy platformy, wspólny budżet. Pozostali klienci nadal czekają.", from: 0.76, event: null },
 ];
 
 /** Wydarzenia, które prowadzący może wybrać na rundę 3. */
@@ -69,8 +69,7 @@ export function takeProblem(
   contracts: ContractLite[],
   limits: Limits = DEFAULT_LIMITS,
 ): string | null {
-  if (client.round > round) return "Ten klient jeszcze nie przyszedł do miasta.";
-  if (round === 4 && client.round !== 4) return "Trwa finał: wszystkie agencje walczą o Wielki przetarg.";
+  if (client.round === 4 && round < 4) return "Finał otwiera się w ostatniej rundzie. Przeczytajcie brief i zaplanujcie podział budżetu.";
   if (contracts.some((c) => c.teamId === teamId && c.clientId === client.id && c.status !== "dropped")) return "Już obsługujecie tego klienta.";
   const takers = new Set(contracts.filter((c) => c.clientId === client.id && c.status !== "dropped").map((c) => c.teamId));
   if (client.round !== 4 && takers.size >= limits.perClient) return `Klient ma już komplet agencji (${limits.perClient}). Szukajcie innego.`;

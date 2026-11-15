@@ -124,6 +124,9 @@
 .agency-client header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .agency-client header .agency-x { margin-left: auto; }
 .agency-client h3 { margin: 0; font-size: 1.25rem; }
+.agency-client { max-height: calc(100% - 5.5rem); overflow: auto; }
+.agency-client .agency-brief { font-size: 0.9rem; }
+.agency-lobby .agency-office__map { position: relative; }
 .agency-client p { margin: 0; }
 .agency-facts { display: grid; gap: 0.35rem; margin: 0; }
 .agency-facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; font-size: 0.9rem; }

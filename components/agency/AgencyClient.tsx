@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { switchTeam } from "@/app/gra/actions";
-import { agencyOpen, buyService, claimHelm, dropContract, releaseHelm, setSplit, takeClient, viewCampaign, type AgencyHome, type ClientPin, type ContractView } from "@/app/gra/agency-actions";
+import { agencyOpen, buyService, claimHelm, clientBrief, dropContract, releaseHelm, setSplit, takeClient, viewCampaign, type AgencyHome, type ClientPin, type ContractView } from "@/app/gra/agency-actions";
 import type { OpenedScenario } from "@/app/gra/ads-actions";
 import { GoogleWorkspace } from "@/components/ads/google/GoogleWorkspace";
 import { MetaWorkspace } from "@/components/ads/meta/MetaWorkspace";
@@ -16,6 +16,7 @@ import { CityMap, PLATFORM_LABEL } from "./CityMap";
 import { teamBackend } from "./teamBackend";
 
 type Home = AgencyHome & { serverNow: number };
+type BriefView = { title: string; lead: string; paragraphs: string[]; facts: { label: string; value: string }[] };
 
 const zl = (n: number) => `${Math.round(n).toLocaleString("pl-PL")} zł`;
 const WORKSPACES = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace } as const;
@@ -193,6 +194,8 @@ export function AgencyClient({ code }: { code: string }) {
 // ── Lobby ────────────────────────────────────────────────────────────────────────
 
 function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () => void }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const pickedClient = home.clients.find((c) => c.id === picked) ?? null;
   const [newTeam, setNewTeam] = useState<{ name: string; emoji: string } | null>(null);
   const [error, setError] = useState("");
   const [busy, start] = useTransition();
@@ -208,7 +211,7 @@ function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () =>
     <main className="agency-page agency-lobby">
       <section className="agency-card">
         <h1>Czekamy na start</h1>
-        <p className="agency-lead">Jesteście agencją reklamową. Klienci pojawią się na mapie miasta, a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka i Google.</p>
+        <p className="agency-lead">Jesteście agencją reklamową. Wszyscy klienci są już na mapie miasta (kliknijcie, żeby przeczytać brief), a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka i Google.</p>
         <ol className="agency-rules">
           <li>
             <strong>Bierzcie zlecenia.</strong> Klient przyjmuje najwyżej {home.limits.perClient === 1 ? "jedną agencję" : `${home.limits.perClient} agencje`}, więc liczy się refleks. Najlepsza ocena u klienta daje premię „klient poleca”.
@@ -220,7 +223,7 @@ function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () =>
             <strong>Zarabiacie na wyniku.</strong> Honorarium × ocena kampanii + 10% zysku klienta. Za gotówkę kupicie pomoc stratega albo drugą szansę.
           </li>
           <li>
-            <strong>Uważajcie na rynek.</strong> W rundach 2 i 3 przychodzą wydarzenia, które zmieniają koszty i zasady. Finał to klient na trzy platformy.
+            <strong>Uważajcie na rynek.</strong> W rundach 2 i 3 przychodzą wydarzenia, które zmieniają koszty i zasady. Finał to klient na trzy platformy: jego brief już jest, a zlecenie otwiera się w ostatniej rundzie.
           </li>
         </ol>
         <h2>Wasza agencja</h2>
@@ -246,7 +249,11 @@ function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () =>
       </section>
       <section className="agency-card">
         <h2>Miasto przed otwarciem</h2>
-        <CityMap clients={home.clients} />
+        <p className="agency-muted">Wszyscy klienci są już na mapie. Kliknijcie klienta i przeczytajcie brief, zanim gra się zacznie.</p>
+        <div className="agency-office__map">
+          <CityMap clients={home.clients} myTeam={home.me.teamId} selected={picked} onPick={setPicked} />
+          {pickedClient && <ClientCard code={code} client={pickedClient} myTeam={home.me.teamId} onClose={() => setPicked(null)} onTaken={() => setPicked(null)} say={() => undefined} readOnly />}
+        </div>
       </section>
     </main>
   );
@@ -285,9 +292,15 @@ function Office({ code, home, picked, onPick, onOpen, onChanged, say }: { code: 
   );
 }
 
-function ClientCard({ code, client, myTeam, onClose, onTaken, say }: { code: string; client: ClientPin; myTeam: number; onClose: () => void; onTaken: (campaignId: number | null) => void; say: (k: "ok" | "error", t: string) => void }) {
+function ClientCard({ code, client, myTeam, onClose, onTaken, say, readOnly }: { code: string; client: ClientPin; myTeam: number; onClose: () => void; onTaken: (campaignId: number | null) => void; say: (k: "ok" | "error", t: string) => void; readOnly?: boolean }) {
   const [busy, start] = useTransition();
   const mine = client.takers.some((t) => t.teamId === myTeam);
+  const [brief, setBrief] = useState<BriefView | "loading" | "error" | null>(null);
+  const loadBrief = () => {
+    if (brief && brief !== "error") return;
+    setBrief("loading");
+    void clientBrief(code, client.id).then((r) => setBrief(r.ok ? r.brief : "error"));
+  };
   return (
     <div className="agency-client" role="dialog" aria-label={`Klient ${client.name}`}>
       <header>
@@ -314,7 +327,34 @@ function ClientCard({ code, client, myTeam, onClose, onTaken, say }: { code: str
           <dd>{client.round === 4 ? "Finał: każda agencja dostaje to zlecenie" : [client.takers.map((t) => `${t.emoji} ${t.name}${t.pct !== null ? ` (${t.pct}%)` : ""}`).join(", "), `wolne: ${places(Math.max(0, (client.slots ?? 0) - client.takers.length))}`].filter(Boolean).join(" · ")}</dd>
         </div>
       </dl>
-      {mine ? (
+      <details className="agency-brief" onToggle={(e) => (e.currentTarget as HTMLDetailsElement).open && loadBrief()}>
+        <summary>Brief klienta</summary>
+        {brief === "loading" || brief === null ? (
+          <p className="agency-muted">Wczytuję brief…</p>
+        ) : brief === "error" ? (
+          <p className="agency-error">Nie udało się wczytać briefu. Zamknij i otwórz ponownie.</p>
+        ) : (
+          <>
+            <p>
+              <strong>{brief.title}</strong>
+            </p>
+            {brief.paragraphs.map((t, i) => (
+              <p key={i}>{t}</p>
+            ))}
+            <dl className="agency-facts">
+              {brief.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
+        )}
+      </details>
+      {readOnly ? (
+        <p className="agency-muted">{client.round === 4 ? "Finał otwiera się w ostatniej rundzie." : "Zlecenia bierzecie po starcie gry."}</p>
+      ) : mine ? (
         <p className="agency-muted">To Wasz klient. Kampanię znajdziecie w „Wasze zlecenia”.</p>
       ) : client.problem ? (
         <p className="agency-warn">{client.problem}</p>

@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.45.0] - 2026-11-16
+
+### Changed
+- „Wojna agencji”: wszyscy klienci są na mapie od startu gry (także w lobby) i można ich brać przez całą grę, również w finale. Rundy niosą wydarzenia rynkowe (2: Black Friday, 3: kryzys) i otwierają finał. Finał „Zamknięci” widać od początku, ale zlecenie przyjmuje się dopiero w rundzie 4.
+- Karta klienta ma rozwijany „Brief klienta” (akapity i fakty, w wariancie drużyny; w finale wspólny brief), więc drużyny czytają briefy, zanim wezmą zlecenie, już w lobby. Nowy układ mapy: trzy rzędy, finał w środku, piny nie nachodzą na siebie.
+
 ## [0.44.1] - 2026-11-15
 
 Poprawki ze zgłoszeń studentów po grze „Wojna agencji”.

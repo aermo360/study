@@ -13,6 +13,7 @@ import type { Campaign, Grade } from "@/lib/ads/model";
 import { campaignSchema } from "@/lib/ads/schema";
 import { publicScenario, type Scenario } from "@/lib/ads/scenario-types";
 import { creativeOf } from "@/lib/ads/creatives/library";
+import { scenarioFor } from "@/lib/ads/scenarios";
 import { BOSS, belowMinimum, bossScenario, splitAmounts, splitScore } from "@/lib/ads/scenarios/boss";
 import { marketOf } from "@/lib/ads/market-events";
 import { hashSeed } from "@/lib/ads/rng";
@@ -136,7 +137,7 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
   const lite = rank.contracts.map(data.liteOf);
   const clock = clockOf(session);
   const limits = data.limitsOf(ctx.state);
-  const clients: ClientPin[] = clientsFor(round).map((c) => ({
+  const clients: ClientPin[] = clientsFor().map((c) => ({
     id: c.id,
     name: c.name,
     pitch: c.pitch,
@@ -214,6 +215,21 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
           : null,
     },
   };
+}
+
+/** Brief klienta do przeczytania przed wzięciem zlecenia (wariant drużyny; w finale wspólny brief bez kwot kanałów). */
+export async function clientBrief(code: string, clientId: string): Promise<Result<{ brief: { title: string; lead: string; paragraphs: string[]; facts: { label: string; value: string }[] } }>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const client = clientById(String(clientId));
+  if (!client) return fail("Nie ma takiego klienta.");
+  if (client.round === 4) {
+    const b = bossInfo().brief;
+    return { ok: true, brief: { title: client.name, lead: client.pitch, paragraphs: b.paragraphs, facts: b.facts } };
+  }
+  const s = scenarioFor(client.scenarios[0], ctx.player.teamId);
+  if (!s) return fail("Brief tego klienta jest niedostępny.");
+  return { ok: true, brief: { title: s.title, lead: s.lead, paragraphs: s.brief.paragraphs, facts: s.brief.facts } };
 }
 
 // ── Zlecenia ─────────────────────────────────────────────────────────────────────

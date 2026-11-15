@@ -30,7 +30,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/agen
       remainingS: clock.remainingS,
       round: { id: info.id, name: info.name, lead: info.lead },
       event: clock.status !== "lobby" ? agencyEvent(event) : null,
-      clients: clientsFor(round).map((c) => ({
+      clients: clientsFor().map((c) => ({
         id: c.id,
         name: c.name,
         pitch: c.pitch,
