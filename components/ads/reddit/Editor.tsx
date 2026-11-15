@@ -5,6 +5,7 @@ import { duplicateAd, duplicateAdSet, emptyAd, newId } from "@/lib/ads/draft";
 import type { Campaign, Issue } from "@/lib/ads/model";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
+import { useTx } from "../i18n";
 import type { Selection } from "../meta/Editor";
 import { Icon, Unavailable } from "../ui";
 import type { SaveState } from "../useWorkspace";
@@ -52,6 +53,7 @@ export function RedditEditor({
   onReview: () => void;
   onChangeObjective: () => void;
 }) {
+  const t = useTx();
   const go = (next: Selection) => {
     onSelect(next);
     window.scrollTo({ top: 0 });
@@ -82,11 +84,11 @@ export function RedditEditor({
 
   return (
     <div className="ads-editor rd-editor">
-      <nav className="ads-tree rd-steps" aria-label="Struktura kampanii">
+      <nav className="ads-tree rd-steps" aria-label={t("Struktura kampanii")}>
         <button type="button" className={`ads-tree__item${sel.level === "campaign" ? " is-active" : ""}`} onClick={() => onSelect({ level: "campaign" })}>
           <Icon name="campaign" />
           <span className="ads-tree__name">{draft.name || "Campaign"}</span>
-          {hasIssue("") && <span className="ads-dot" aria-label="Błędy" />}
+          {hasIssue("") && <span className="ads-dot" aria-label={t("Błędy")} />}
         </button>
         {draft.adSets.map((s, i) => (
           <div key={s.id} className="ads-tree__group">
@@ -95,20 +97,20 @@ export function RedditEditor({
                 <Icon name="adset" />
                 <span className="ads-tree__name">{s.name || "Ad group"}</span>
                 {!s.on && <small className="ads-muted">off</small>}
-                {hasIssue(`adSets.${i}`) && <span className="ads-dot" aria-label="Błędy" />}
+                {hasIssue(`adSets.${i}`) && <span className="ads-dot" aria-label={t("Błędy")} />}
               </button>
               <span className="ads-tree__tools">
                 {setsFull ? (
-                  <Unavailable className="ads-iconbtn" label="Duplikuj grupę reklam" why={`Kampania może mieć najwyżej ${RD_MAX_SETS} grup reklam.`}>
+                  <Unavailable className="ads-iconbtn" label={t("Duplikuj grupę reklam")} why={t("Kampania może mieć najwyżej {max} grup reklam.", { max: RD_MAX_SETS })}>
                     <Icon name="copy" size={14} />
                   </Unavailable>
                 ) : (
-                  <button type="button" className="ads-iconbtn" title="Duplikuj grupę reklam" aria-label="Duplikuj grupę reklam" onClick={() => (onChange({ ...draft, adSets: [...draft.adSets.slice(0, i + 1), duplicateAdSet(s, newId), ...draft.adSets.slice(i + 1)] }), onSelect({ level: "adSet", s: i + 1 }))}>
+                  <button type="button" className="ads-iconbtn" title={t("Duplikuj grupę reklam")} aria-label={t("Duplikuj grupę reklam")} onClick={() => (onChange({ ...draft, adSets: [...draft.adSets.slice(0, i + 1), duplicateAdSet(s, newId), ...draft.adSets.slice(i + 1)] }), onSelect({ level: "adSet", s: i + 1 }))}>
                     <Icon name="copy" size={14} />
                   </button>
                 )}
                 {draft.adSets.length > 1 && (
-                  <button type="button" className="ads-iconbtn" title="Usuń grupę reklam" aria-label="Usuń grupę reklam" onClick={() => window.confirm(`Usunąć grupę reklam „${s.name || "bez nazwy"}” razem z reklamami?`) && (onChange({ ...draft, adSets: draft.adSets.filter((_, j) => j !== i) }), onSelect({ level: "campaign" }))}>
+                  <button type="button" className="ads-iconbtn" title={t("Usuń grupę reklam")} aria-label={t("Usuń grupę reklam")} onClick={() => window.confirm(t("Usunąć grupę reklam „{name}” razem z reklamami?", { name: s.name || t("bez nazwy") })) && (onChange({ ...draft, adSets: draft.adSets.filter((_, j) => j !== i) }), onSelect({ level: "campaign" }))}>
                     <Icon name="trash" size={14} />
                   </button>
                 )}
@@ -120,20 +122,20 @@ export function RedditEditor({
                   <Icon name="ad" />
                   <span className="ads-tree__name">{a.name || "Ad"}</span>
                   {!a.on && <small className="ads-muted">off</small>}
-                  {hasIssue(`adSets.${i}.ads.${j}`) && <span className="ads-dot" aria-label="Błędy" />}
+                  {hasIssue(`adSets.${i}.ads.${j}`) && <span className="ads-dot" aria-label={t("Błędy")} />}
                 </button>
                 <span className="ads-tree__tools">
                   {s.ads.length >= RD_MAX_ADS ? (
-                    <Unavailable className="ads-iconbtn" label="Duplikuj reklamę" why={`Grupa reklam może mieć najwyżej ${RD_MAX_ADS} reklam.`}>
+                    <Unavailable className="ads-iconbtn" label={t("Duplikuj reklamę")} why={t("Grupa reklam może mieć najwyżej {max} reklam.", { max: RD_MAX_ADS })}>
                       <Icon name="copy" size={14} />
                     </Unavailable>
                   ) : (
-                    <button type="button" className="ads-iconbtn" title="Duplikuj reklamę" aria-label="Duplikuj reklamę" onClick={() => (updateSet(i, { ...s, ads: [...s.ads.slice(0, j + 1), duplicateAd(a, newId), ...s.ads.slice(j + 1)] }), onSelect({ level: "ad", s: i, a: j + 1 }))}>
+                    <button type="button" className="ads-iconbtn" title={t("Duplikuj reklamę")} aria-label={t("Duplikuj reklamę")} onClick={() => (updateSet(i, { ...s, ads: [...s.ads.slice(0, j + 1), duplicateAd(a, newId), ...s.ads.slice(j + 1)] }), onSelect({ level: "ad", s: i, a: j + 1 }))}>
                       <Icon name="copy" size={14} />
                     </button>
                   )}
                   {s.ads.length > 1 && (
-                    <button type="button" className="ads-iconbtn" title="Usuń reklamę" aria-label="Usuń reklamę" onClick={() => (updateSet(i, { ...s, ads: s.ads.filter((_, k) => k !== j) }), onSelect({ level: "adSet", s: i }))}>
+                    <button type="button" className="ads-iconbtn" title={t("Usuń reklamę")} aria-label={t("Usuń reklamę")} onClick={() => (updateSet(i, { ...s, ads: s.ads.filter((_, k) => k !== j) }), onSelect({ level: "adSet", s: i }))}>
                       <Icon name="trash" size={14} />
                     </button>
                   )}
@@ -141,7 +143,7 @@ export function RedditEditor({
               </div>
             ))}
             {s.ads.length >= RD_MAX_ADS ? (
-              <Unavailable className="ads-tree__add" why={`Grupa reklam może mieć najwyżej ${RD_MAX_ADS} reklam. Usuń albo wyłącz którąś z istniejących.`}>
+              <Unavailable className="ads-tree__add" why={t("Grupa reklam może mieć najwyżej {max} reklam. Usuń albo wyłącz którąś z istniejących.", { max: RD_MAX_ADS })}>
                 <Icon name="plus" size={13} /> New ad
               </Unavailable>
             ) : (
@@ -152,14 +154,14 @@ export function RedditEditor({
           </div>
         ))}
         {setsFull ? (
-          <Unavailable className="ads-tree__add" why={`Kampania może mieć najwyżej ${RD_MAX_SETS} grup reklam. Usuń albo wyłącz którąś z istniejących.`}>
+          <Unavailable className="ads-tree__add" why={t("Kampania może mieć najwyżej {max} grup reklam. Usuń albo wyłącz którąś z istniejących.", { max: RD_MAX_SETS })}>
             <Icon name="plus" size={13} /> New ad group
           </Unavailable>
         ) : (
           <button
             type="button"
             className="ads-tree__add"
-            title="Nowa grupa powstaje jako kopia ostatniej: zmień w niej to, co ma się różnić."
+            title={t("Nowa grupa powstaje jako kopia ostatniej: zmień w niej to, co ma się różnić.")}
             onClick={() => {
               const src = draft.adSets[draft.adSets.length - 1];
               if (!src) return;
@@ -177,7 +179,7 @@ export function RedditEditor({
           {sel.level === "campaign" ? "Campaign" : sel.level === "adSet" ? "Ad group" : "Ad"}
           <label className="ads-form__onoff">
             <span>{isOn ? "On" : "Off"}</span>
-            <input type="checkbox" checked={isOn} onChange={(e) => setOn(e.target.checked)} aria-label="Włączone" />
+            <input type="checkbox" checked={isOn} onChange={(e) => setOn(e.target.checked)} aria-label={t("Włączone")} />
           </label>
         </div>
         {sel.level === "campaign" && <CampaignForm value={draft} onChange={onChange} issues={issues} base="" platform={platform} scenario={scenario} campaign={draft} onChangeObjective={onChangeObjective} />}
@@ -191,11 +193,11 @@ export function RedditEditor({
         {sel.level === "campaign" && (
           <aside className="ads-side">
             <div className="rd-card rd-side">
-              <h4>Zanim przejdziesz dalej</h4>
+              <h4>{t("Zanim przejdziesz dalej")}</h4>
               <ul className="ads-tips">
-                <li>Na Reddicie kupujesz rozmowę: wybierz społeczności, w których ludzie mówią o tym, co sprzedajesz.</li>
-                <li>Reklama to post z etykietą „Promoted”. Pisz jak człowiek z firmy, bez krzyku i haseł z ulotki.</li>
-                <li>Komentarze włączaj, gdy ktoś będzie na nie odpowiadał.</li>
+                <li>{t("Na Reddicie kupujesz rozmowę: wybierz społeczności, w których ludzie mówią o tym, co sprzedajesz.")}</li>
+                <li>{t("Reklama to post z etykietą „Promoted”. Pisz jak człowiek z firmy, bez krzyku i haseł z ulotki.")}</li>
+                <li>{t("Komentarze włączaj, gdy ktoś będzie na nie odpowiadał.")}</li>
               </ul>
             </div>
           </aside>
@@ -207,7 +209,7 @@ export function RedditEditor({
           Exit
         </button>
         <span className={`ads-save ads-save--${saveState}`}>
-          {saveState === "saved" ? "Wersja robocza zapisana" : saveState === "saving" ? "Zapisywanie…" : saveState === "dirty" ? "Niezapisane zmiany" : "Nie udało się zapisać"}
+          {saveState === "saved" ? t("Wersja robocza zapisana") : saveState === "saving" ? t("Zapisywanie…") : saveState === "dirty" ? t("Niezapisane zmiany") : t("Nie udało się zapisać")}
         </span>
         <span className="ads-editor__nav">
           <button type="button" className="rd-btn rd-btn--ghost" disabled={at === 0} onClick={() => go(steps[at - 1])}>

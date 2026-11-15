@@ -11,10 +11,12 @@ import { objectiveOf, type PlatformDef } from "@/lib/ads/platforms/types";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
 import { REDDIT_LOCATION_KINDS } from "@/lib/ads/ui-options";
 import { MediaThumb } from "../creative/CreativeArt";
+import { useTx } from "../i18n";
 import { MediaPicker } from "../meta/MediaPicker";
 import { UrlParamsDialog } from "../meta/UrlParamsDialog";
 import { useEscape } from "../tiktok/menu";
 import { Check, Field, Icon, InfoTip, Radio, Toggle, Unavailable } from "../ui";
+import type { T } from "./labels";
 
 export type FormProps<T> = { value: T; onChange: (v: T) => void; issues: Issue[]; base: string; platform: PlatformDef; scenario: PublicScenario; campaign: Campaign };
 
@@ -81,6 +83,7 @@ function BudgetInput({ value, onChange, id }: { value: Budget | null; onChange: 
 
 /** Wyszukiwarka z listą podpowiedzi (lokalizacje, społeczności, zainteresowania). Enter dodaje pierwszą pozycję. */
 function SearchPick<T extends { id: string }>({ label, placeholder, search, onPick, render, full }: { label: string; placeholder: string; search: (q: string) => T[]; onPick: (x: T) => void; render: (x: T) => ReactNode; full?: string }) {
+  const t = useTx();
   const list = useId();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
@@ -134,19 +137,20 @@ function SearchPick<T extends { id: string }>({ label, placeholder, search, onPi
           ))}
         </ul>
       )}
-      {open && q.trim() && found.length === 0 && <p className="ads-dropdown rd-pick__empty">Brak wyników dla „{q.trim()}”.</p>}
+      {open && q.trim() && found.length === 0 && <p className="ads-dropdown rd-pick__empty">{t("Brak wyników dla „{q}”.", { q: q.trim() })}</p>}
     </div>
   );
 }
 
 function Chips({ items, onRemove, empty, onClear }: { items: { id: string; label: ReactNode; aria: string }[]; onRemove: (id: string) => void; empty: string; onClear?: () => void }) {
+  const t = useTx();
   return (
     <div className="rd-chipbox">
       {items.length === 0 && <span className="ads-muted">{empty}</span>}
       {items.map((x) => (
         <span key={x.id} className="rd-chip">
           {x.label}
-          <button type="button" className="rd-chip__x" aria-label={`Usuń: ${x.aria}`} onClick={() => onRemove(x.id)}>
+          <button type="button" className="rd-chip__x" aria-label={t("Usuń: {name}", { name: x.aria })} onClick={() => onRemove(x.id)}>
             <Icon name="close" size={11} />
           </button>
         </span>
@@ -163,6 +167,7 @@ function Chips({ items, onRemove, empty, onClear }: { items: { id: string; label
 // ── Kampania ─────────────────────────────────────────────────────────────────
 
 export function CampaignForm({ value: c, onChange, issues, platform, onChangeObjective }: FormProps<Campaign> & { onChangeObjective: () => void }) {
+  const t = useTx();
   const objective = objectiveOf(platform, c.objective);
   return (
     <>
@@ -171,12 +176,12 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
           <Msg issues={issues} path="adSets" />
           {!c.on && (
             <button type="button" className="rd-btn rd-btn--ghost" onClick={() => onChange({ ...c, on: true })}>
-              Włącz kampanię
+              {t("Włącz kampanię")}
             </button>
           )}
         </Card>
       )}
-      <Card title="Objective" tip="Cel kampanii to instrukcja dla systemu: przyprowadzi to, o co poprosisz. Sprzedaż w sklepie = „Conversions”.">
+      <Card title="Objective" tip={t("Cel kampanii to instrukcja dla systemu: przyprowadzi to, o co poprosisz. Sprzedaż w sklepie = „Conversions”.")}>
         <div className="ads-row ads-row--between">
           <strong>{objective?.label ?? "Not selected"}</strong>
           <button type="button" className="rd-link" onClick={onChangeObjective}>
@@ -187,15 +192,15 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
       </Card>
       <Card title="Campaign name">
         <Field label="" error={errOf(issues, "name")}>
-          <input className="rd-input" value={c.name} maxLength={200} placeholder="Np. KlawiszLab | Conversions | 01.2027" onChange={(e) => onChange({ ...c, name: e.target.value })} aria-label="Campaign name" />
+          <input className="rd-input" value={c.name} maxLength={200} placeholder={t("Np. KlawiszLab | Conversions | 01.2027")} onChange={(e) => onChange({ ...c, name: e.target.value })} aria-label="Campaign name" />
         </Field>
       </Card>
-      <Card title="Budget" tip="Na Reddicie budżet ustawiasz zwykle w grupach reklam. Campaign budget optimization (CBO) to jeden budżet kampanii, który system sam przesuwa do lepszych grup.">
+      <Card title="Budget" tip={t("Na Reddicie budżet ustawiasz zwykle w grupach reklam. Campaign budget optimization (CBO) to jeden budżet kampanii, który system sam przesuwa do lepszych grup.")}>
         <div className="rd-switchrow">
           <Toggle label="Campaign budget optimization" on={c.campaignBudget} onChange={(on) => onChange({ ...c, campaignBudget: on, budget: on ? (c.budget ?? { kind: "daily", amount: 0 }) : c.budget })} />
           <span>
             <strong>Campaign budget optimization</strong>
-            <InfoTip>Jeden budżet na całą kampanię: system sam dzieli go między grupy reklam, które działają najlepiej. Minimum {REDDIT_MIN_DAILY} zł dziennie.</InfoTip>
+            <InfoTip>{t("Jeden budżet na całą kampanię: system sam dzieli go między grupy reklam, które działają najlepiej. Minimum {min} zł dziennie.", { min: REDDIT_MIN_DAILY })}</InfoTip>
           </span>
         </div>
         {c.campaignBudget && (
@@ -203,7 +208,7 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
             <BudgetInput id="rd-campaign-budget" value={c.budget} onChange={(b) => onChange({ ...c, budget: b })} />
           </Field>
         )}
-        <p className="ads-muted">Reddit nie ma kategorii reklam specjalnych jak Meta: ograniczenia branż (np. finanse, alkohol) są w zasadach reklamowych.</p>
+        <p className="ads-muted">{t("Reddit nie ma kategorii reklam specjalnych jak Meta: ograniczenia branż (np. finanse, alkohol) są w zasadach reklamowych.")}</p>
       </Card>
     </>
   );
@@ -212,6 +217,7 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
 // ── Grupa reklam ─────────────────────────────────────────────────────────────
 
 function Keywords({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+  const t = useTx();
   const [text, setText] = useState("");
   const add = () => {
     const words = text
@@ -222,21 +228,22 @@ function Keywords({ value, onChange }: { value: string[]; onChange: (v: string[]
     setText("");
   };
   return (
-    <Field label="Keywords" tip="Słowa, które ludzie wpisują i czytają w postach. Reklama trafia do osób, które oglądają posty z tymi słowami (w kanale i w wątkach). Pisz tak, jak piszą użytkownicy, także po angielsku.">
-      <Chips items={value.map((k) => ({ id: k, label: k, aria: k }))} empty="Brak słów kluczowych" onRemove={(k) => onChange(value.filter((x) => x !== k))} onClear={() => onChange([])} />
+    <Field label="Keywords" tip={t("Słowa, które ludzie wpisują i czytają w postach. Reklama trafia do osób, które oglądają posty z tymi słowami (w kanale i w wątkach). Pisz tak, jak piszą użytkownicy, także po angielsku.")}>
+      <Chips items={value.map((k) => ({ id: k, label: k, aria: k }))} empty={t("Brak słów kluczowych")} onRemove={(k) => onChange(value.filter((x) => x !== k))} onClear={() => onChange([])} />
       <div className="ads-row">
-        <input className="rd-input" value={text} maxLength={300} placeholder="Np. mechanical keyboard, przełączniki" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), add())} aria-label="Dodaj słowa kluczowe" />
+        <input className="rd-input" value={text} maxLength={300} placeholder={t("Np. mechanical keyboard, przełączniki")} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), add())} aria-label={t("Dodaj słowa kluczowe")} />
         <button type="button" className="rd-btn rd-btn--ghost" onClick={add} disabled={!text.trim()}>
           Add
         </button>
       </div>
-      <span className="ads-field__hint">Kilka słów naraz: rozdziel przecinkami. Enter dodaje.</span>
+      <span className="ads-field__hint">{t("Kilka słów naraz: rozdziel przecinkami. Enter dodaje.")}</span>
     </Field>
   );
 }
 
 /** `onBidStrategy`: strategia stawek jest w modelu na kampanii, a w Reddicie ustawia się ją w grupie reklam. */
 export function AdGroupForm({ value: s, onChange, issues, base, platform, scenario, campaign, onBidStrategy }: FormProps<AdSet> & { onBidStrategy: (id: string) => void }) {
+  const t = useTx();
   const objective = objectiveOf(platform, campaign.objective);
   const location = objective?.locations.find((l) => l.id === s.conversionLocation);
   const goal = location?.goals.find((g) => g.id === s.performanceGoal);
@@ -255,19 +262,19 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
         <Msg issues={issues} path={`${base}.ads`} />
       </Card>
 
-      <Card title="Optimization" tip="Cel optymalizacji mówi systemowi, kogo szukać w ramach celu kampanii. Przy sprzedaży: „Conversion events” i zdarzenie Purchase z Reddit Pixel.">
+      <Card title="Optimization" tip={t("Cel optymalizacji mówi systemowi, kogo szukać w ramach celu kampanii. Przy sprzedaży: „Conversion events” i zdarzenie Purchase z Reddit Pixel.")}>
         {objective && !objective.hiddenLocation && (
           <Field label="Conversion location" error={errOf(issues, `${base}.conversionLocation`)}>
             <div className="ads-stack">
               {objective.locations.map((l) => (
-                <Radio key={l.id} name={`${s.id}-loc`} label={l.label} help={l.help} checked={s.conversionLocation === l.id} onChange={() => onChange({ ...s, conversionLocation: l.id, performanceGoal: l.goals[0]?.id ?? "", pixel: s.pixel || !!l.goals[0]?.needsPixel })} />
+                <Radio key={l.id} name={`${s.id}-loc`} label={l.label} help={t(l.help)} checked={s.conversionLocation === l.id} onChange={() => onChange({ ...s, conversionLocation: l.id, performanceGoal: l.goals[0]?.id ?? "", pixel: s.pixel || !!l.goals[0]?.needsPixel })} />
               ))}
             </div>
           </Field>
         )}
         {objective?.hiddenLocation && <Msg issues={issues} path={`${base}.conversionLocation`} />}
         {location && (
-          <Field label="Optimization goal" error={errOf(issues, `${base}.performanceGoal`)} hint={goal?.help}>
+          <Field label="Optimization goal" error={errOf(issues, `${base}.performanceGoal`)} hint={goal ? t(goal.help) : undefined}>
             <select className="rd-select rd-select--wide" aria-label="Optimization goal" value={s.performanceGoal} onChange={(e) => onChange({ ...s, performanceGoal: e.target.value })}>
               {!goal && <option value="">Select a goal</option>}
               {location.goals.map((g) => (
@@ -280,7 +287,7 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
         )}
         {showPixel && (
           <>
-            <Field label={goal?.needsPixel ? "Reddit Pixel" : "Reddit Pixel (optional)"} tip="Reddit Pixel to kod na stronie klienta; Conversions API (CAPI) wysyła te same zdarzenia z serwera, więc mniej ginie przez blokery i zgody na cookies. Bez nich system nie wie, kto kupił." error={errOf(issues, `${base}.pixel`)}>
+            <Field label={goal?.needsPixel ? "Reddit Pixel" : "Reddit Pixel (optional)"} tip={t("Reddit Pixel to kod na stronie klienta; Conversions API (CAPI) wysyła te same zdarzenia z serwera, więc mniej ginie przez blokery i zgody na cookies. Bez nich system nie wie, kto kupił.")} error={errOf(issues, `${base}.pixel`)}>
               <select className="rd-select rd-select--wide" aria-label="Reddit Pixel" value={s.pixel ? "pixel" : ""} onChange={(e) => onChange({ ...s, pixel: e.target.value === "pixel" })}>
                 <option value="">Select a pixel</option>
                 <option value="pixel">{scenario.client.name} Pixel (+ Conversions API)</option>
@@ -302,36 +309,36 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
         )}
       </Card>
 
-      <Card title="Targeting" tip="Na Reddicie najważniejsze są społeczności (subreddity): tam ludzie rozmawiają o konkretnych tematach. Społeczności, zainteresowania i słowa kluczowe łączą się przez LUB: każde poszerza grupę.">
-        <Field label="Communities" tip="Subreddity, w których ma się pojawiać reklama (i ich użytkownicy). Wybieraj tematyczne, w których mówi się o produkcie; ogromne ogólne (r/memes, r/funny) dają zasięg bez intencji zakupu." error={errOf(issues, `${base}.communities`)} warning={warnOf(issues, `${base}.communities`)}>
+      <Card title="Targeting" tip={t("Na Reddicie najważniejsze są społeczności (subreddity): tam ludzie rozmawiają o konkretnych tematach. Społeczności, zainteresowania i słowa kluczowe łączą się przez LUB: każde poszerza grupę.")}>
+        <Field label="Communities" tip={t("Subreddity, w których ma się pojawiać reklama (i ich użytkownicy). Wybieraj tematyczne, w których mówi się o produkcie; ogromne ogólne (r/memes, r/funny) dają zasięg bez intencji zakupu.")} error={errOf(issues, `${base}.communities`)} warning={warnOf(issues, `${base}.communities`)}>
           <Chips
             items={communities.map((id) => {
               const c = communityOf(id);
               return { id, aria: id, label: <>{c?.id ?? id}<small> · {c ? short(c.members) : "?"}</small></> };
             })}
-            empty="Brak społeczności"
+            empty={t("Brak społeczności")}
             onRemove={(id) => onChange({ ...s, communities: communities.filter((x) => x !== id) })}
             onClear={() => onChange({ ...s, communities: [] })}
           />
           <SearchPick<Community>
-            label="Szukaj społeczności"
-            placeholder="Search communities (np. keyboards, 3d, rpg)"
-            full={communities.length >= REDDIT_MAX_COMMUNITIES ? `Limit ${REDDIT_MAX_COMMUNITIES} społeczności` : undefined}
+            label={t("Szukaj społeczności")}
+            placeholder={t("Search communities (np. keyboards, 3d, rpg)")}
+            full={communities.length >= REDDIT_MAX_COMMUNITIES ? t("Limit {max} społeczności", { max: REDDIT_MAX_COMMUNITIES }) : undefined}
             search={(q) => searchCommunities(q, communities)}
             onPick={(c) => onChange({ ...s, communities: [...communities, c.id] })}
             render={(c) => (
               <>
-                <strong>{c.id}</strong> <small>{short(c.members)} members · ok. {short(c.pl)} w Polsce · {c.about}</small>
+                <strong>{c.id}</strong> <small>{short(c.members)} members · {t("ok. {n} w Polsce", { n: short(c.pl) })} · {t(c.about)}</small>
               </>
             )}
           />
         </Field>
-        <Field label="Interests" tip="Kategorie zainteresowań Reddita: na podstawie tego, jakie społeczności ktoś odwiedza. Szersze niż społeczności.">
-          <Chips items={a.interests.map((id) => ({ id, label: interestOf(id)?.label ?? id, aria: interestOf(id)?.label ?? id }))} empty="Brak zainteresowań" onRemove={(id) => setA({ interests: a.interests.filter((x) => x !== id) })} onClear={() => setA({ interests: [] })} />
+        <Field label="Interests" tip={t("Kategorie zainteresowań Reddita: na podstawie tego, jakie społeczności ktoś odwiedza. Szersze niż społeczności.")}>
+          <Chips items={a.interests.map((id) => ({ id, label: t(interestOf(id)?.label ?? id), aria: t(interestOf(id)?.label ?? id) }))} empty={t("Brak zainteresowań")} onRemove={(id) => setA({ interests: a.interests.filter((x) => x !== id) })} onClear={() => setA({ interests: [] })} />
           <SearchPick<Interest>
-            label="Szukaj zainteresowań"
+            label={t("Szukaj zainteresowań")}
             placeholder="Search interests"
-            full={a.interests.length >= 30 ? "Limit 30 zainteresowań" : undefined}
+            full={a.interests.length >= 30 ? t("Limit {max} zainteresowań", { max: 30 }) : undefined}
             search={(q) => INTERESTS.filter((i) => i.only === "reddit" && !a.interests.includes(i.id) && (!q || i.label.toLowerCase().includes(q) || i.path.toLowerCase().includes(q)))}
             onPick={(i) => setA({ interests: [...a.interests, i.id] })}
             render={(i) => (
@@ -346,23 +353,23 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
           <Toggle label="Expand targeting" on={a.advantagePlus} onChange={(advantagePlus) => setA({ advantagePlus })} />
           <span>
             <strong>Expand targeting</strong>
-            <InfoTip>Reddit może pokazać reklamę także osobom spoza Twojego wyboru, które zachowują się podobnie. Więcej zasięgu, ale trafna lista społeczności się rozmywa.</InfoTip>
+            <InfoTip>{t("Reddit może pokazać reklamę także osobom spoza Twojego wyboru, które zachowują się podobnie. Więcej zasięgu, ale trafna lista społeczności się rozmywa.")}</InfoTip>
           </span>
         </div>
       </Card>
 
-      <Card title="Audience" tip="Reddit nie kieruje po wieku (wszyscy reklamobiorcy są pełnoletni) ani na adres z promieniem. Lokalizacja: kraj, region albo miasto.">
+      <Card title="Audience" tip={t("Reddit nie kieruje po wieku (wszyscy reklamobiorcy są pełnoletni) ani na adres z promieniem. Lokalizacja: kraj, region albo miasto.")}>
         <Field label="Location" error={errOf(issues, `${base}.audience.locations`)} warning={warnOf(issues, `${base}.audience.locations`)}>
-          <Chips items={a.locations.map((l) => ({ id: l.id, label: geoOf(l.id)?.label ?? l.id, aria: geoOf(l.id)?.label ?? l.id }))} empty="Brak lokalizacji" onRemove={(id) => setA({ locations: a.locations.filter((x) => x.id !== id) })} onClear={() => setA({ locations: [] })} />
+          <Chips items={a.locations.map((l) => ({ id: l.id, label: t(geoOf(l.id)?.label ?? l.id), aria: t(geoOf(l.id)?.label ?? l.id) }))} empty={t("Brak lokalizacji")} onRemove={(id) => setA({ locations: a.locations.filter((x) => x.id !== id) })} onClear={() => setA({ locations: [] })} />
           <SearchPick<Geo>
-            label="Szukaj lokalizacji"
+            label={t("Szukaj lokalizacji")}
             placeholder="Search locations"
-            full={a.locations.length >= 25 ? "Limit 25 lokalizacji" : undefined}
-            search={(q) => GEOS.filter((g) => REDDIT_LOCATION_KINDS.includes(g.kind) && !a.locations.some((v) => v.id === g.id) && (!q || g.label.toLowerCase().includes(q)))}
+            full={a.locations.length >= 25 ? t("Limit {max} lokalizacji", { max: 25 }) : undefined}
+            search={(q) => GEOS.filter((g) => REDDIT_LOCATION_KINDS.includes(g.kind) && !a.locations.some((v) => v.id === g.id) && (!q || g.label.toLowerCase().includes(q) || t(g.label).toLowerCase().includes(q)))}
             onPick={(g) => setA({ locations: [...a.locations, { id: g.id }] })}
             render={(g) => (
               <>
-                <strong>{g.label}</strong> <small>{g.hint}</small>
+                <strong>{t(g.label)}</strong> <small>{t(g.hint)}</small>
               </>
             )}
           />
@@ -379,7 +386,7 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
             ]}
           />
         </Field>
-        <Field label="Devices" hint="Na Reddicie dużo osób czyta z komputera; ten wybór zawęża tylko do systemu telefonu.">
+        <Field label="Devices" hint={t("Na Reddicie dużo osób czyta z komputera; ten wybór zawęża tylko do systemu telefonu.")}>
           <Segmented<DeviceOs>
             label="Devices"
             value={s.devices ?? "all"}
@@ -393,15 +400,15 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
         </Field>
       </Card>
 
-      <Card title="Placements" tip="Feed: między postami w kanale Home, Popular i w subredditach. Conversation: na stronie wątku, pod postem i między komentarzami.">
+      <Card title="Placements" tip={t("Feed: między postami w kanale Home, Popular i w subredditach. Conversation: na stronie wątku, pod postem i między komentarzami.")}>
         <div className="ads-stack">
-          <Radio name={`${s.id}-pl`} label="Automatic placement (Recommended)" help="Reddit sam wybiera, gdzie reklama działa najlepiej." checked={s.placements.advantage} onChange={() => onChange({ ...s, placements: { ...s.placements, advantage: true } })} />
-          <Radio name={`${s.id}-pl`} label="Manual placement" help="Wybierasz Feed, Conversation albo oba." checked={!s.placements.advantage} onChange={() => onChange({ ...s, placements: { advantage: false, selected: s.placements.selected.length ? s.placements.selected : ["feed"] } })} />
+          <Radio name={`${s.id}-pl`} label="Automatic placement (Recommended)" help={t("Reddit sam wybiera, gdzie reklama działa najlepiej.")} checked={s.placements.advantage} onChange={() => onChange({ ...s, placements: { ...s.placements, advantage: true } })} />
+          <Radio name={`${s.id}-pl`} label="Manual placement" help={t("Wybierasz Feed, Conversation albo oba.")} checked={!s.placements.advantage} onChange={() => onChange({ ...s, placements: { advantage: false, selected: s.placements.selected.length ? s.placements.selected : ["feed"] } })} />
         </div>
         {!s.placements.advantage && (
           <div className="ads-stack rd-indent">
             {platform.placements.map((p) => (
-              <Check key={p.id} label={p.label} help={REDDIT_PLACEMENT_HELP[p.id]} checked={s.placements.selected.includes(p.id)} onChange={(v) => onChange({ ...s, placements: { ...s.placements, selected: v ? [...s.placements.selected, p.id] : s.placements.selected.filter((x) => x !== p.id) } })} />
+              <Check key={p.id} label={p.label} help={t(REDDIT_PLACEMENT_HELP[p.id] ?? "")} checked={s.placements.selected.includes(p.id)} onChange={(v) => onChange({ ...s, placements: { ...s.placements, selected: v ? [...s.placements.selected, p.id] : s.placements.selected.filter((x) => x !== p.id) } })} />
             ))}
             <Msg issues={issues} path={`${base}.placements`} />
           </div>
@@ -416,7 +423,7 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
             </span>
           </Field>
         ) : (
-          <Field label="Budget" error={errOf(issues, `${base}.budget`)} hint={`Minimalny budżet dzienny grupy reklam: ${REDDIT_MIN_DAILY} PLN (ok. 5 USD).`}>
+          <Field label="Budget" error={errOf(issues, `${base}.budget`)} hint={t("Minimalny budżet dzienny grupy reklam: {min} PLN (ok. 5 USD).", { min: REDDIT_MIN_DAILY })}>
             <BudgetInput id={`${s.id}-budget`} value={s.budget} onChange={(b) => onChange({ ...s, budget: b })} />
           </Field>
         )}
@@ -434,15 +441,15 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
             )}
           </div>
           <Check label="Set an end date" checked={s.end !== null} onChange={(v) => onChange({ ...s, end: v ? (s.end ?? s.start) : null })} />
-          <span className="ads-field__hint">Czas konta: Europe/Warsaw. Dziś w kalendarzu zadania: {scenario.today}.</span>
+          <span className="ads-field__hint">{t("Czas konta: Europe/Warsaw. Dziś w kalendarzu zadania: {today}.", { today: scenario.today })}</span>
         </Field>
       </Card>
 
-      <Card title="Bidding" tip="Strategia stawek mówi, ile system może zapłacić w aukcji. Na start zostaw „Lowest cost”: Reddit sam dobiera stawki pod budżet.">
-        <Field label="Bid strategy" error={errOf(issues, `${base}.bidStrategy`)} hint="W symulatorze strategia jest wspólna dla wszystkich grup reklam w kampanii.">
+      <Card title="Bidding" tip={t("Strategia stawek mówi, ile system może zapłacić w aukcji. Na start zostaw „Lowest cost”: Reddit sam dobiera stawki pod budżet.")}>
+        <Field label="Bid strategy" error={errOf(issues, `${base}.bidStrategy`)} hint={t("W symulatorze strategia jest wspólna dla wszystkich grup reklam w kampanii.")}>
           <div className="ads-stack">
             {platform.bidStrategies.map((b) => (
-              <Radio key={b.id} name={`${s.id}-bid`} label={b.label} help={b.help} checked={campaign.bidStrategy === b.id} onChange={() => onBidStrategy(b.id)} />
+              <Radio key={b.id} name={`${s.id}-bid`} label={b.label} help={b.help ? t(b.help) : undefined} checked={campaign.bidStrategy === b.id} onChange={() => onBidStrategy(b.id)} />
             ))}
           </div>
         </Field>
@@ -461,14 +468,29 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
 
 // ── Reklama ──────────────────────────────────────────────────────────────────
 
-const POST_TYPES: { id: Ad["format"]; label: string; help: string }[] = [
-  { id: "single", label: "Image", help: "Jedno zdjęcie: najlepiej 1:1 albo 4:5." },
-  { id: "video", label: "Video", help: "Film: 5–30 s, najlepiej kwadrat albo 4:5; dźwięk włącza widz." },
-  { id: "carousel", label: "Carousel", help: `Od 2 do ${REDDIT_CAROUSEL_MAX} obrazów, każdy z podpisem.` },
-  { id: "text", label: "Text", help: "Post tekstowy (free-form): nagłówek i treść, jak zwykły post na Reddicie." },
+const POST_TYPES: { id: Ad["format"]; label: string }[] = [
+  { id: "single", label: "Image" },
+  { id: "video", label: "Video" },
+  { id: "carousel", label: "Carousel" },
+  { id: "text", label: "Text" },
 ];
 
+/** Opis typu posta w języku gracza (podpowiedź pod przełącznikiem i w dymku przycisku). */
+function postTypeHelp(t: T, id: Ad["format"]): string {
+  switch (id) {
+    case "video":
+      return t("Film: 5–30 s, najlepiej kwadrat albo 4:5; dźwięk włącza widz.");
+    case "carousel":
+      return t("Od 2 do {max} obrazów, każdy z podpisem.", { max: REDDIT_CAROUSEL_MAX });
+    case "text":
+      return t("Post tekstowy (free-form): nagłówek i treść, jak zwykły post na Reddicie.");
+    default:
+      return t("Jedno zdjęcie: najlepiej 1:1 albo 4:5.");
+  }
+}
+
 export function AdForm({ value: ad, onChange, issues, base, platform, scenario, campaign, adSet }: FormProps<Ad> & { adSet: AdSet }) {
+  const t = useTx();
   const [picker, setPicker] = useState(false);
   const [params, setParams] = useState(false);
   useEscape(picker, () => setPicker(false));
@@ -494,8 +516,8 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
         </Field>
       </Card>
 
-      <Card title="Post" tip="Reklama na Reddicie to post z profilu marki z etykietą „Promoted”. Wygląda jak zwykły post, więc działa, gdy brzmi jak post, a nie jak ulotka.">
-        <Field label="Post as" error={errOf(issues, `${base}.identity`)} hint="Profil marki na Reddicie (u/…), z którego publikujesz reklamę.">
+      <Card title="Post" tip={t("Reklama na Reddicie to post z profilu marki z etykietą „Promoted”. Wygląda jak zwykły post, więc działa, gdy brzmi jak post, a nie jak ulotka.")}>
+        <Field label="Post as" error={errOf(issues, `${base}.identity`)} hint={t("Profil marki na Reddicie (u/…), z którego publikujesz reklamę.")}>
           <select className="rd-select rd-select--wide" aria-label="Post as" value={ad.identity} onChange={(e) => set({ identity: e.target.value })}>
             <option value="">Select a profile</option>
             <option value={scenario.client.page}>{scenario.client.page}</option>
@@ -504,12 +526,12 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
         <Field label="Post type">
           <div className="rd-seg" role="radiogroup" aria-label="Post type">
             {POST_TYPES.map((p) => (
-              <button key={p.id} type="button" role="radio" aria-checked={ad.format === p.id} className={ad.format === p.id ? "is-on" : ""} onClick={() => setFormat(p.id)} title={p.help}>
+              <button key={p.id} type="button" role="radio" aria-checked={ad.format === p.id} className={ad.format === p.id ? "is-on" : ""} onClick={() => setFormat(p.id)} title={postTypeHelp(t, p.id)}>
                 {p.label}
               </button>
             ))}
           </div>
-          <span className="ads-field__hint">{POST_TYPES.find((p) => p.id === ad.format)?.help}</span>
+          <span className="ads-field__hint">{postTypeHelp(t, ad.format)}</span>
         </Field>
         {ad.format !== "text" && (
           <Field label={ad.format === "video" ? "Video" : ad.format === "carousel" ? "Images" : "Image"} error={errOf(issues, `${base}.media`)} warning={warnOf(issues, `${base}.media`)}>
@@ -517,7 +539,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
               {ad.media.map((m, i) => (
                 <div key={`${m.id}-${i}`} className="ads-media-item">
                   <MediaThumb media={m} className="ads-media-item__img" />
-                  <button type="button" className="ads-chip__x" aria-label={`Usuń: ${m.kind === "upload" ? m.name : creativeOf(m.id)?.file ?? m.id}`} onClick={() => set({ media: ad.media.filter((_, j) => j !== i) })}>
+                  <button type="button" className="ads-chip__x" aria-label={t("Usuń: {name}", { name: m.kind === "upload" ? m.name : creativeOf(m.id)?.file ?? m.id })} onClick={() => set({ media: ad.media.filter((_, j) => j !== i) })}>
                     <Icon name="close" size={12} />
                   </button>
                 </div>
@@ -527,17 +549,17 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
               <button type="button" className="rd-btn rd-btn--ghost" onClick={() => setPicker(true)}>
                 <Icon name="plus" size={14} /> {ad.media.length ? "Change media" : "Upload media"}
               </button>
-              <span className="ads-muted">Z biblioteki zasobów albo z komputera (zakładka „Prześlij własny plik”).</span>
+              <span className="ads-muted">{t("Z biblioteki zasobów albo z komputera (zakładka „Prześlij własny plik”).")}</span>
             </div>
           </Field>
         )}
-        <Field label="Headline" tip="Nagłówek posta: najważniejszy tekst reklamy, najwyżej 300 znaków. Pisz jak człowiek z firmy: konkret, pierwsza osoba, bez haseł sprzedażowych." error={errOf(issues, `${base}.primaryText`)} warning={warnOf(issues, `${base}.primaryText`)}>
-          <textarea className="rd-input rd-textarea" rows={2} value={ad.primaryText} maxLength={600} placeholder="Np. Składamy klawiatury w Krakowie. Posłuchajcie sound testu i pytajcie o szczegóły." onChange={(e) => set({ primaryText: e.target.value })} aria-label="Headline" />
+        <Field label="Headline" tip={t("Nagłówek posta: najważniejszy tekst reklamy, najwyżej 300 znaków. Pisz jak człowiek z firmy: konkret, pierwsza osoba, bez haseł sprzedażowych.")} error={errOf(issues, `${base}.primaryText`)} warning={warnOf(issues, `${base}.primaryText`)}>
+          <textarea className="rd-input rd-textarea" rows={2} value={ad.primaryText} maxLength={600} placeholder={t("Np. Składamy klawiatury w Krakowie. Posłuchajcie sound testu i pytajcie o szczegóły.")} onChange={(e) => set({ primaryText: e.target.value })} aria-label="Headline" />
           <span className={`ads-counter${ad.primaryText.length > platform.limits.primaryText ? " is-over" : ""}`}>
             {ad.primaryText.length}/{platform.limits.primaryText}
           </span>
         </Field>
-        <Field label={ad.format === "text" ? "Body text" : "Body text (optional)"} tip="Treść posta pod nagłówkiem. W poście tekstowym to cała treść: można opisać historię firmy, specyfikację, zaprosić do pytań." error={errOf(issues, `${base}.body`)}>
+        <Field label={ad.format === "text" ? "Body text" : "Body text (optional)"} tip={t("Treść posta pod nagłówkiem. W poście tekstowym to cała treść: można opisać historię firmy, specyfikację, zaprosić do pytań.")} error={errOf(issues, `${base}.body`)}>
           <textarea className="rd-input rd-textarea" rows={4} value={body} maxLength={REDDIT_BODY_LIMIT} onChange={(e) => set({ body: e.target.value || undefined })} aria-label="Body text" />
           <span className="ads-counter">
             {body.length}/{REDDIT_BODY_LIMIT}
@@ -545,17 +567,17 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
         </Field>
         {(tone.salesy.length > 0 || tone.caps) && (
           <p className="ads-field__msg ads-field__msg--warn">
-            <Icon name="warn" size={14} /> Ton jak z ulotki ({[...tone.salesy, ...(tone.caps ? ["WIELKIE LITERY"] : [])].map((w) => `„${w}”`).join(", ")}). Na Reddicie to zbiera minusy.
+            <Icon name="warn" size={14} /> {t("Ton jak z ulotki ({words}). Na Reddicie to zbiera minusy.", { words: [...tone.salesy, ...(tone.caps ? [t("WIELKIE LITERY")] : [])].map((w) => `„${w}”`).join(", ") })}
           </p>
         )}
         <div className="rd-switchrow">
           <Toggle label="Allow comments" on={!!ad.allowComments} onChange={(allowComments) => set({ allowComments })} />
           <span>
             <strong>Allow comments</strong>
-            <InfoTip>Komentarze pod reklamą to szansa i ryzyko. Gdy marka odpowiada na pytania, rozmowa działa jak opinie i podnosi zaufanie. Pod nachalnym postem pierwsze, co widać, to drwiny. Włączaj, gdy ktoś w firmie będzie odpowiadał.</InfoTip>
+            <InfoTip>{t("Komentarze pod reklamą to szansa i ryzyko. Gdy marka odpowiada na pytania, rozmowa działa jak opinie i podnosi zaufanie. Pod nachalnym postem pierwsze, co widać, to drwiny. Włączaj, gdy ktoś w firmie będzie odpowiadał.")}</InfoTip>
           </span>
         </div>
-        <Field label="Call to action" tip="Przycisk w pasku linku pod postem. Ma pasować do tego, co odbiorca ma zrobić.">
+        <Field label="Call to action" tip={t("Przycisk w pasku linku pod postem. Ma pasować do tego, co odbiorca ma zrobić.")}>
           <select className="rd-select rd-select--wide" aria-label="Call to action" value={ad.cta} onChange={(e) => set({ cta: e.target.value })}>
             {platform.ctas.map((o) => (
               <option key={o.id} value={o.id}>
@@ -572,7 +594,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
             <Field label="Destination URL" error={errOf(issues, `${base}.url`)}>
               <input className="rd-input" type="url" maxLength={500} aria-label="Destination URL" value={ad.url} placeholder="https://www.example.com" onChange={(e) => set({ url: e.target.value.trim() })} />
             </Field>
-            <Field label="URL parameters" tip="Parametry UTM dopisywane do adresu: dzięki nim Google Analytics wie, że wizyta przyszła z tej reklamy na Reddicie." warning={warnOf(issues, `${base}.urlParams`)}>
+            <Field label="URL parameters" tip={t("Parametry UTM dopisywane do adresu: dzięki nim Google Analytics wie, że wizyta przyszła z tej reklamy na Reddicie.")} warning={warnOf(issues, `${base}.urlParams`)}>
               <input className="rd-input" maxLength={500} aria-label="URL parameters" value={ad.urlParams} placeholder="utm_source=reddit&utm_medium=paid_social" onChange={(e) => set({ urlParams: e.target.value.trim() })} />
               <button type="button" className="rd-link" onClick={() => setParams(true)}>
                 Create URL parameters
@@ -581,22 +603,22 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
           </>
         ) : (
           <>
-            <p className="ads-muted">Ta grupa reklam nie kieruje do witryny{ad.url ? `, ale w reklamie został zapisany adres ${ad.url}.` : "."}</p>
+            <p className="ads-muted">{ad.url ? t("Ta grupa reklam nie kieruje do witryny, ale w reklamie został zapisany adres {url}.", { url: ad.url }) : t("Ta grupa reklam nie kieruje do witryny.")}</p>
             {ad.url && (
               <button type="button" className="rd-link" onClick={() => set({ url: "", urlParams: "" })}>
-                Usuń zapisany adres
+                {t("Usuń zapisany adres")}
               </button>
             )}
             <Msg issues={issues} path={`${base}.urlParams`} />
           </>
         )}
-        <Unavailable className="rd-link" why="Własne linki śledzące firm zewnętrznych (third-party tracking) nie są odtworzone w symulatorze. Pomiar robią Reddit Pixel i UTM.">
+        <Unavailable className="rd-link" why={t("Własne linki śledzące firm zewnętrznych (third-party tracking) nie są odtworzone w symulatorze. Pomiar robią Reddit Pixel i UTM.")}>
           Third-party tracking
         </Unavailable>
       </Card>
 
       <Card title="Tracking">
-        <p className="ads-muted">{adSet.pixel ? `Reddit Pixel: ${scenario.client.name} (ustawiony w grupie reklam).` : "Brak Reddit Pixel w grupie reklam: zdarzenia na stronie nie są mierzone."}</p>
+        <p className="ads-muted">{adSet.pixel ? t("Reddit Pixel: {client} (ustawiony w grupie reklam).", { client: scenario.client.name }) : t("Brak Reddit Pixel w grupie reklam: zdarzenia na stronie nie są mierzone.")}</p>
       </Card>
 
       {picker && (

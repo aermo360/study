@@ -6,9 +6,10 @@ import type { Budget, Campaign } from "@/lib/ads/model";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
 import type { Delivery, EntityResult, Metrics, SimResult } from "@/lib/ads/simulate";
 import { MediaThumb } from "../creative/CreativeArt";
+import { useFmt, useTx } from "../i18n";
 import type { Selection } from "../meta/Editor";
 import { Icon, InfoTip, Toggle, Unavailable } from "../ui";
-import { RD_DELIVERY, RD_DELIVERY_HELP, RD_DOT, rdResultLabel } from "./labels";
+import { RD_COLUMNS, RD_DELIVERY, RD_DOT, rdDeliveryHelp, rdResultLabel } from "./labels";
 
 type Level = "campaign" | "adSet" | "ad";
 type Range = "all" | "last3" | "last1";
@@ -52,19 +53,6 @@ function setOn(c: Campaign, id: string, on: boolean): Campaign {
   };
 }
 
-const COLUMNS: { key: string; label: string; tip?: string }[] = [
-  { key: "budget", label: "Budget" },
-  { key: "spend", label: "Spend" },
-  { key: "impressions", label: "Impressions" },
-  { key: "ecpm", label: "eCPM", tip: "Efektywny koszt tysiąca wyświetleń (effective cost per mille)." },
-  { key: "clicks", label: "Clicks" },
-  { key: "ctr", label: "CTR", tip: "Współczynnik kliknięć: kliknięcia / wyświetlenia. Na Reddicie typowo 0,2–0,8%." },
-  { key: "ecpc", label: "eCPC", tip: "Efektywny koszt kliknięcia (effective cost per click)." },
-  { key: "results", label: "Results", tip: "To, pod co optymalizuje grupa reklam (np. Purchase). Bez piksela kolumna jest pusta, choć zakupy mogły być." },
-  { key: "cpr", label: "Cost per result" },
-  { key: "roas", label: "ROAS", tip: "Zwrot z wydatków na reklamę: wartość zakupów zmierzona przez piksel / wydatki." },
-];
-
 /**
  * Tabela kampanii jak w Reddit Ads Manager: zakładki Campaigns / Ad groups / Ads, wyszukiwarka, filtr statusu,
  * zakres dat, włącznik w wierszu i link do edycji. Wiersze to wersja robocza, metryki z opublikowanej (`sim`).
@@ -92,6 +80,8 @@ export function RedditTable({
   const [q, setQ] = useState("");
   const [status, setStatus] = useState<"all" | "on" | "off">("all");
   const [note, setNote] = useState("");
+  const t = useTx();
+  const fmt = useFmt();
 
   const rows: Row[] = [];
   if (c && c.objective) {
@@ -116,7 +106,7 @@ export function RedditTable({
   const shown = rows.filter((r) => (!query || r.name.toLowerCase().includes(query)) && (status === "all" || r.on === (status === "on")));
   const editable = !!onChange && !!c?.objective;
   const readOnly = !onChange && !onEdit && !onCreate;
-  const cols = COLUMNS.filter((col) => !(col.key === "budget" && level === "ad"));
+  const cols = RD_COLUMNS.filter((col) => !(col.key === "budget" && level === "ad"));
 
   const cells = (e: Row): Record<string, ReactNode> => {
     const m = e.result ? sumRange(e.result, range) : null;
@@ -148,7 +138,7 @@ export function RedditTable({
 
   return (
     <div className="rd-table">
-      <div className="rd-tabs" role="tablist" aria-label="Poziom">
+      <div className="rd-tabs" role="tablist" aria-label={t("Poziom")}>
         {(
           [
             ["campaign", "campaign", "Campaigns"],
@@ -169,7 +159,7 @@ export function RedditTable({
               <Icon name="plus" size={14} /> Create campaign
             </button>
           ) : (
-            <Unavailable className="rd-btn rd-btn--primary" why="W zadaniu pracujesz na jednej kampanii. Żeby zacząć od zera, użyj „Zacznij od nowa” na górnym pasku.">
+            <Unavailable className="rd-btn rd-btn--primary" why={t("W zadaniu pracujesz na jednej kampanii. Żeby zacząć od zera, użyj „Zacznij od nowa” na górnym pasku.")}>
               <Icon name="plus" size={14} /> Create campaign
             </Unavailable>
           ))}
@@ -179,13 +169,13 @@ export function RedditTable({
               <Icon name="pencil" size={14} /> Edit
             </button>
           ) : (
-            <Unavailable className="rd-btn rd-btn--ghost" why="Najpierw utwórz kampanię przyciskiem „Create campaign”.">
+            <Unavailable className="rd-btn rd-btn--ghost" why={t("Najpierw utwórz kampanię przyciskiem „Create campaign”.")}>
               <Icon name="pencil" size={14} /> Edit
             </Unavailable>
           ))}
         <span className="rd-search">
           <Icon name="search" size={14} />
-          <input className="rd-input rd-input--bare" placeholder="Search by name" aria-label="Szukaj po nazwie" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQ("")} />
+          <input className="rd-input rd-input--bare" placeholder="Search by name" aria-label={t("Szukaj po nazwie")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Escape" && setQ("")} />
         </span>
         <select className="rd-select" aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
           <option value="all">All statuses</option>
@@ -196,16 +186,16 @@ export function RedditTable({
         {sim ? (
           <label className="rd-range">
             <Icon name="calendar" size={14} />
-            <select className="rd-select rd-select--bare" value={range} onChange={(e) => setRange(e.target.value as Range)} aria-label="Zakres dat">
+            <select className="rd-select rd-select--bare" value={range} onChange={(e) => setRange(e.target.value as Range)} aria-label={t("Zakres dat")}>
               <option value="all">
-                {sim.campaign.days[0]?.date} – {sim.campaign.days.at(-1)?.date} ({sim.days} dni)
+                {sim.campaign.days[0]?.date} – {sim.campaign.days.at(-1)?.date} ({fmt.plural(sim.days, "{n} dzień", "{n} dni", "{n} dni")})
               </option>
               <option value="last3">Last 3 days</option>
               <option value="last1">Last day ({sim.campaign.days.at(-1)?.date})</option>
             </select>
           </label>
         ) : (
-          <Unavailable className="rd-range" why="Zakres dat zadziała po publikacji: symulator pokaże wtedy wyniki z 7 dni.">
+          <Unavailable className="rd-range" why={t("Zakres dat zadziała po publikacji: symulator pokaże wtedy wyniki z 7 dni.")}>
             <Icon name="calendar" size={14} /> No data yet
           </Unavailable>
         )}
@@ -226,7 +216,7 @@ export function RedditTable({
                 <th key={col.key} className="num">
                   <span className="rd-th">
                     {col.label}
-                    {col.tip && <InfoTip label={`Co to jest ${col.label}?`}>{col.tip}</InfoTip>}
+                    {col.tip && <InfoTip label={t("Co to jest {name}?", { name: col.label })}>{t(col.tip)}</InfoTip>}
                   </span>
                 </th>
               ))}
@@ -236,7 +226,7 @@ export function RedditTable({
             {shown.length === 0 && (
               <tr>
                 <td colSpan={3 + cols.length} className="ads-table__empty">
-                  {rows.length === 0 ? (readOnly ? "Brak kampanii." : "Nie masz jeszcze kampanii. Kliknij „Create campaign”, żeby zacząć.") : "Nic nie pasuje do wyszukiwania i filtra statusu."}
+                  {rows.length === 0 ? (readOnly ? t("Brak kampanii.") : t("Nie masz jeszcze kampanii. Kliknij „Create campaign”, żeby zacząć.")) : t("Nic nie pasuje do wyszukiwania i filtra statusu.")}
                 </td>
               </tr>
             )}
@@ -246,12 +236,12 @@ export function RedditTable({
                 <tr key={e.id} className={e.on ? "" : "is-off"}>
                   <td className="rd-grid__toggle">
                     <Toggle
-                      label={`Włącz/wyłącz: ${e.name}`}
+                      label={t("Włącz/wyłącz: {name}", { name: e.name })}
                       on={e.on}
                       disabled={!editable}
                       onChange={(on) => {
                         onChange?.(setOn(c!, e.id, on));
-                        setNote(draftOnly ? "" : "Zmiana trafiła do wersji roboczej. Wyniki w tabeli dotyczą opublikowanej wersji: opublikuj ponownie, żeby zobaczyć efekt.");
+                        setNote(draftOnly ? "" : t("Zmiana trafiła do wersji roboczej. Wyniki w tabeli dotyczą opublikowanej wersji: opublikuj ponownie, żeby zobaczyć efekt."));
                       }}
                     />
                   </td>
@@ -273,7 +263,7 @@ export function RedditTable({
                     {e.delivery ? (
                       <span className="ads-status">
                         <span className={`ads-status__dot ads-status__dot--${RD_DOT[e.delivery]}`} /> {RD_DELIVERY[e.delivery]}
-                        <InfoTip label="Co znaczy ten status?">{RD_DELIVERY_HELP[e.delivery]}</InfoTip>
+                        <InfoTip label={t("Co znaczy ten status?")}>{rdDeliveryHelp(t, e.delivery)}</InfoTip>
                       </span>
                     ) : (
                       <span className="ads-status">
