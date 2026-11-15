@@ -75,4 +75,9 @@ describe("modyfikatory rynku: zgodność wsteczna", () => {
     expect(Object.keys(now).length).toBeGreaterThan(100);
     expect(now).toEqual(saved);
   });
+
+  it("neutralny rynek ({}) daje to samo co brak rynku", () => {
+    const saved = JSON.parse(readFileSync(FIXTURE, "utf8")) as Record<string, string>;
+    expect(hashes(baselineRuns({}))).toEqual(saved);
+  });
 });
