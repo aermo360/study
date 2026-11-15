@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  type AnyPgColumn,
   boolean,
   check,
   date,
@@ -144,7 +145,7 @@ export const gameSessions = pgTable(
     uniqueIndex("game_sessions_code_idx").on(t.code),
     check("game_sessions_duration", sql`${t.durationMin} BETWEEN 5 AND 240`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
-    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads')`),
+    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje')`),
     check("game_sessions_team_mode", sql`${t.teamMode} IN ('fixed', 'open')`),
     check("game_sessions_max_teams", sql`${t.maxTeams} BETWEEN 1 AND 12`),
   ],
@@ -338,11 +339,16 @@ export const adCampaigns = pgTable(
     grade: jsonb("grade").$type<Grade>(),
     // Dzień symulacji przy tempie „self” (przy „lecturer” liczy się ad_session_config.sim_day).
     day: integer("day").notNull().default(0),
+    // „Wojna agencji”: kampania należy do zlecenia drużyny; edytuje ją naraz jedna osoba („stery”).
+    contractId: integer("contract_id").references((): AnyPgColumn => agencyContracts.id, { onDelete: "cascade" }),
+    holderPlayerId: integer("holder_player_id").references(() => gamePlayers.id, { onDelete: "set null" }),
+    holderSeenAt: timestamp("holder_seen_at", { withTimezone: true }),
     createdAt: createdAt(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     uniqueIndex("ad_campaigns_player_scenario_idx").on(t.playerId, t.scenarioId),
+    uniqueIndex("ad_campaigns_contract_scenario_idx").on(t.contractId, t.scenarioId),
     index("ad_campaigns_session_idx").on(t.sessionId),
     check("ad_campaigns_platform", sql`${t.platform} IN ('meta', 'tiktok', 'google', 'reddit')`),
     check("ad_campaigns_day", sql`${t.day} BETWEEN 0 AND 30`),
@@ -362,4 +368,76 @@ export const adDecisions = pgTable(
     createdAt: createdAt(),
   },
   (t) => [index("ad_decisions_campaign_idx").on(t.campaignId, t.day)],
+);
+
+// ── „Wojna agencji” (paczka „agencje”) ──────────────────────────────────────
+
+/** Stan gry agencji w sesji: przyspieszona runda i wybrane wydarzenie kryzysu (reszta wynika z zegara). */
+export const agencyState = pgTable(
+  "agency_state",
+  {
+    sessionId: integer("session_id")
+      .primaryKey()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    forcedRound: integer("forced_round"),
+    crisisEvent: text("crisis_event"),
+    // Podbijane przy zmianie prowadzącego: klienci odświeżają widok.
+    rev: integer("rev").notNull().default(0),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [check("agency_state_round", sql`${t.forcedRound} IS NULL OR ${t.forcedRound} BETWEEN 1 AND 4`)],
+);
+
+/** Zlecenie agencji (drużyny) od klienta z mapy; wynik liczony przy publikacji kampanii. */
+export const agencyContracts = pgTable(
+  "agency_contracts",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    teamId: integer("team_id")
+      .notNull()
+      .references(() => gameTeams.id, { onDelete: "cascade" }),
+    clientId: text("client_id").notNull(),
+    status: text("status").notNull().default("active"),
+    fee: integer("fee").notNull(),
+    earned: integer("earned").notNull().default(0),
+    pct: integer("pct"),
+    profit: integer("profit").notNull().default(0),
+    rejected: integer("rejected").notNull().default(0),
+    // Finał: podział budżetu między platformy (ułamki).
+    split: jsonb("split").$type<{ meta: number; tiktok: number; google: number }>(),
+    // Usługa „Druga szansa”: następna publikacja bez kary.
+    retryReady: boolean("retry_ready").notNull().default(false),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("agency_contracts_team_client_idx").on(t.teamId, t.clientId),
+    index("agency_contracts_session_idx").on(t.sessionId),
+    check("agency_contracts_status", sql`${t.status} IN ('active', 'published', 'dropped')`),
+    check("agency_contracts_fee", sql`${t.fee} BETWEEN 0 AND 100000`),
+  ],
+);
+
+/** Kupione usługi agencji (koszt odejmowany od gotówki). */
+export const agencyPurchases = pgTable(
+  "agency_purchases",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    teamId: integer("team_id")
+      .notNull()
+      .references(() => gameTeams.id, { onDelete: "cascade" }),
+    contractId: integer("contract_id").references(() => agencyContracts.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull(),
+    cost: integer("cost").notNull(),
+    // Wynik usługi (np. podpowiedź stratega), żeby drużyna mogła do niego wrócić.
+    note: text("note"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("agency_purchases_team_idx").on(t.teamId), check("agency_purchases_kind", sql`${t.kind} IN ('strategist', 'retry', 'research')`)],
 );
