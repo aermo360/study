@@ -1,0 +1,116 @@
+import { describe, expect, it } from "vitest";
+import { CLIENTS, clientsFor } from "./clients";
+import { SCENARIO_LIST } from "@/lib/ads/scenarios";
+import {
+  agencyAwards,
+  agencyStandings,
+  bossEarnings,
+  earningsOf,
+  eventOf,
+  normalizeSplit,
+  recommendBonuses,
+  roundAt,
+  splitCloseness,
+  stars,
+  takeProblem,
+  type ContractFull,
+  type ContractLite,
+} from "./rules";
+
+const c = (teamId: number, clientId: string, status: ContractLite["status"], pct: number | null = null): ContractLite => ({ teamId, clientId, status, pct });
+
+describe("Wojna agencji: rundy i wydarzenia", () => {
+  it("rundy według czasu gry, przyspieszenie prowadzącego tylko do przodu", () => {
+    const d = 70 * 60;
+    expect(roundAt(0, d, null)).toBe(1);
+    expect(roundAt(19 * 60, d, null)).toBe(2);
+    expect(roundAt(37 * 60, d, null)).toBe(3);
+    expect(roundAt(54 * 60, d, null)).toBe(4);
+    expect(roundAt(5 * 60, d, 3)).toBe(3);
+    expect(roundAt(40 * 60, d, 2)).toBe(3);
+  });
+
+  it("Black Friday w rundzie 2, kryzys z wyboru albo z ziarna sesji", () => {
+    expect(eventOf(1, null, 5)).toBeNull();
+    expect(eventOf(2, "vertical-trend", 5)).toBe("black-friday");
+    expect(eventOf(3, "moderation-raid", 5)).toBe("moderation-raid");
+    expect(eventOf(3, "zle", 0)).toBe("google-bidding-war");
+    expect(eventOf(4, null, 5)).toBeNull();
+  });
+});
+
+describe("Wojna agencji: zlecenia", () => {
+  const ziarno = { id: "ziarno", round: 1 as const };
+  it("przetarg: najwyżej dwie agencje na klienta i dwa otwarte zlecenia na agencję", () => {
+    expect(takeProblem(ziarno, 1, 1, [])).toBeNull();
+    expect(takeProblem(ziarno, 3, 1, [c(1, "ziarno", "active"), c(2, "ziarno", "published", 80)])).toMatch(/dwie agencje/);
+    expect(takeProblem(ziarno, 3, 1, [c(1, "ziarno", "active"), c(2, "ziarno", "dropped")])).toBeNull();
+    expect(takeProblem(ziarno, 1, 1, [c(1, "ziarno", "active")])).toMatch(/Już obsługujecie/);
+    expect(takeProblem(ziarno, 1, 1, [c(1, "a", "active"), c(1, "b", "active")])).toMatch(/dwa otwarte/);
+  });
+  it("klient z przyszłej rundy, finał i premium", () => {
+    expect(takeProblem({ id: "x", round: 2 }, 1, 1, [])).toMatch(/jeszcze nie przyszedł/);
+    expect(takeProblem(ziarno, 1, 4, [])).toMatch(/finał/);
+    expect(takeProblem({ id: "p", round: 1, premium: true }, 1, 1, [c(1, "a", "published", 90)])).toMatch(/premium/);
+    expect(takeProblem({ id: "p", round: 1, premium: true }, 1, 1, [c(1, "a", "published", 90), c(1, "b", "published", 70)])).toBeNull();
+    expect(stars([c(1, "a", "published", 69), c(1, "b", "published", 70), c(2, "c", "published", 100)], 1)).toBe(1);
+  });
+  it("przychód: honorarium × ocena + 10% dodatniego zysku; premia „poleca” dla najlepszej z dwóch", () => {
+    expect(earningsOf(1000, 80, 2000)).toBe(1000);
+    expect(earningsOf(1000, 50, -500)).toBe(500);
+    const b = recommendBonuses([{ ...c(1, "z", "published", 90), fee: 1000 }, { ...c(2, "z", "published", 70), fee: 1000 }, { ...c(3, "k", "published", 100), fee: 1000 }]);
+    expect(b.get("1:z")).toBe(200);
+    expect(b.has("2:z")).toBe(false);
+    expect(b.has("3:k")).toBe(false);
+  });
+});
+
+describe("Wojna agencji: finał i ranking", () => {
+  it("podział budżetu: normalizacja i bliskość optimum", () => {
+    expect(normalizeSplit({ meta: 2, tiktok: 1, google: 1 })).toEqual({ meta: 0.5, tiktok: 0.25, google: 0.25 });
+    expect(normalizeSplit({})).toEqual({ meta: 1 / 3, tiktok: 1 / 3, google: 1 / 3 });
+    expect(splitCloseness({ meta: 0.5, tiktok: 0.25, google: 0.25 }, { meta: 0.5, tiktok: 0.25, google: 0.25 })).toBe(1);
+    expect(splitCloseness({ meta: 1, tiktok: 0, google: 0 }, { meta: 0, tiktok: 0, google: 1 })).toBe(0);
+    expect(bossEarnings(3000, [null, null, null], 1, 0)).toBe(0);
+    expect(bossEarnings(3000, [100, 50, null], 1, 1000)).toBe(1000 + 500 + 750 + 100);
+  });
+
+  it("ranking po gotówce (przychód + premie − usługi), puste drużyny pominięte, remis dzieli miejsce", () => {
+    const full = (teamId: number, clientId: string, pct: number, earned: number): ContractFull => ({ ...c(teamId, clientId, "published", pct), fee: 1000, earned, profit: 0, rejected: 0, publishes: 1 });
+    const teams = [
+      { id: 1, name: "A", emoji: "🦊", members: 2 },
+      { id: 2, name: "B", emoji: "🐸", members: 2 },
+      { id: 3, name: "Pusta", emoji: "🐙", members: 0 },
+    ];
+    const s = agencyStandings(teams, [full(1, "z", 90, 900), full(2, "z", 80, 800), full(2, "k", 100, 1000)], new Map([[2, 300]]));
+    // B: 800 + 1000 − 300 usług; A: 900 + 200 premii „poleca” (lepsza ocena u klienta „z”).
+    expect(s.map((x) => [x.name, x.cash, x.rank])).toEqual([
+      ["B", 1500, 1],
+      ["A", 1100, 2],
+    ]);
+    const tie = agencyStandings(teams.slice(0, 2), [full(1, "a", 90, 500), full(2, "b", 90, 500)], new Map());
+    expect(tie.map((x) => x.rank)).toEqual([1, 1]);
+    expect(s.find((x) => x.name === "B")!.stars).toBe(2);
+    expect(agencyAwards(teams, [{ ...full(1, "z", 90, 900), kind: "fix" }]).map((a) => a.title)).toContain("Ratownik kont");
+  });
+});
+
+describe("Wojna agencji: klienci", () => {
+  it("każdy klient wskazuje istniejący scenariusz właściwej platformy, id i miejsca na mapie są unikalne", () => {
+    const ids = new Set<string>();
+    for (const cl of CLIENTS) {
+      expect(ids.has(cl.id)).toBe(false);
+      ids.add(cl.id);
+      for (const sid of cl.scenarios) {
+        const s = SCENARIO_LIST.find((x) => x.id === sid);
+        expect(s, sid).toBeDefined();
+        if (cl.platform !== "multi") expect(s!.platform).toBe(cl.platform);
+        expect(s!.kind).not.toBe("rounds");
+      }
+      expect(cl.x).toBeGreaterThanOrEqual(5);
+      expect(cl.x).toBeLessThanOrEqual(95);
+    }
+    expect(clientsFor(1).every((x) => x.round === 1)).toBe(true);
+    expect(clientsFor(3).length).toBeGreaterThan(clientsFor(1).length);
+  });
+});
