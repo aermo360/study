@@ -13,6 +13,7 @@ import type { Campaign, Grade } from "@/lib/ads/model";
 import { campaignSchema } from "@/lib/ads/schema";
 import { publicScenario, type Scenario } from "@/lib/ads/scenario-types";
 import { creativeOf } from "@/lib/ads/creatives/library";
+import { BOSS, belowMinimum, splitAmounts, splitScore } from "@/lib/ads/scenarios/boss";
 import { marketOf } from "@/lib/ads/market-events";
 import { hashSeed } from "@/lib/ads/rng";
 import { takeAttempt } from "@/lib/rate-limit";
@@ -28,7 +29,6 @@ import {
   bossEarnings,
   earningsOf,
   normalizeSplit,
-  splitCloseness,
   takeProblem,
   type Award,
   type RoundId,
@@ -97,6 +97,8 @@ export type ContractView = {
   final: boolean;
   split: Split | null;
   retryReady: boolean;
+  /** Finał: budżet klienta i minimum na platformę (do suwaków); null w zwykłych zleceniach. */
+  boss: { total: number; min: Split } | null;
   campaigns: { id: number; scenarioId: string; title: string; platform: string; holder: { id: number; nickname: string; emoji: string } | null; mine: boolean; published: boolean; pct: number | null; publishes: number }[];
   notes: { kind: string; note: string }[];
 };
@@ -163,6 +165,7 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
         final: cl?.round === 4,
         split: k.split ?? null,
         retryReady: k.retryReady,
+        boss: cl?.round === 4 ? { total: BOSS.totalBudget, min: { ...BOSS.minAmount } } : null,
         campaigns: campaigns
           .filter((c) => c.contractId === k.id)
           .map((c) => {
@@ -170,7 +173,7 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
             return {
               id: c.id,
               scenarioId: c.scenarioId,
-              title: data.scenarioOfCampaign(c, k.teamId)?.title ?? c.scenarioId,
+              title: data.scenarioOfCampaign(c, k)?.title ?? c.scenarioId,
               platform: c.platform,
               holder: h ? { id: h.id, nickname: h.nickname, emoji: h.emoji } : null,
               mine: h?.id === player.id,
@@ -241,7 +244,7 @@ async function ownCampaign(ctx: Ctx, campaignId: number): Promise<{ row: data.Ca
   if (!row?.contractId || row.sessionId !== ctx.session.id) return null;
   const contract = await data.contractById(row.contractId);
   if (!contract || contract.teamId !== ctx.player.teamId || contract.status === "dropped") return null;
-  const s = data.scenarioOfCampaign(row, contract.teamId);
+  const s = data.scenarioOfCampaign(row, contract);
   return s ? { row, contract, s } : null;
 }
 
@@ -374,7 +377,7 @@ async function settleContract(ctx: Ctx, contract: data.ContractRow): Promise<voi
   let rejected = 0;
   const pcts: (number | null)[] = [];
   for (const row of rows) {
-    const s = data.scenarioOfCampaign(row, contract.teamId);
+    const s = data.scenarioOfCampaign(row, contract);
     const published = campaignSchema.safeParse(row.published);
     if (!s || !published.success || !row.grade) {
       pcts.push(null);
@@ -390,25 +393,33 @@ async function settleContract(ctx: Ctx, contract: data.ContractRow): Promise<voi
   const pct = Math.round(done.reduce((a, b) => a + b, 0) / done.length);
   const earned =
     client?.round === 4
-      ? bossEarnings(contract.fee, pcts, splitCloseness(normalizeSplit(contract.split ?? {}), BOSS_OPTIMAL), profit)
+      ? bossEarnings(contract.fee, pcts, splitScore(contract.split ?? {}), profit)
       : earningsOf(contract.fee, pct, profit);
   await data.updateContract(contract.id, { status: "published", pct, profit: Math.round(profit), rejected, earned, retryReady: false });
 }
 
-/** Ukryte optimum podziału budżetu w finale (zastąpione danymi klienta-bossa, gdy będzie gotowy). */
-const BOSS_OPTIMAL: Split = { meta: 0.45, tiktok: 0.3, google: 0.25 };
-
-/** Finał: podział budżetu między platformy (zapisywany, liczy się przy publikacji). */
+/**
+ * Finał: drużyna zatwierdza podział budżetu klienta (raz). Wtedy powstają trzy kampanie z kwotami z podziału;
+ * kanał poniżej minimum platformy blokuje zatwierdzenie (kampanii nie dałoby się opublikować).
+ */
 export async function setSplit(code: string, contractId: number, split: Partial<Split>): Promise<Result<{ split: Split }>> {
   const ctx = await agencyContext(code);
   if (!ctx) return expired();
+  const stop = blocked(ctx.session);
+  if (stop) return fail(stop);
   const k = await data.contractById(Number(contractId));
   if (!k || k.teamId !== ctx.player.teamId || clientById(k.clientId)?.round !== 4) return fail("Podział budżetu ustawiacie tylko w finale.");
+  if ((await data.campaignsOfContract(k.id)).length > 0) return fail("Podział jest już zatwierdzony. Teraz konfigurujcie kampanie.");
   const next = normalizeSplit(split);
+  const amounts = splitAmounts(next);
+  const low = belowMinimum(amounts);
+  if (low.length) return fail(`Za mało na ${low.map((p) => `${PLATFORM_NAME[p]} (minimum ${BOSS.minAmount[p]} zł)`).join(", ")}. Platforma nie przyjmie tak małej kampanii.`);
   await data.updateContract(k.id, { split: next });
-  if (k.status === "published") await settleContract(ctx, { ...k, split: next });
+  await data.createBossCampaigns({ ...k, split: next }, ctx.player.id);
   return { ok: true, split: next };
 }
+
+const PLATFORM_NAME: Record<string, string> = { meta: "Meta", tiktok: "TikToka", google: "Google" };
 
 // ── Usługi agencji ───────────────────────────────────────────────────────────────
 
@@ -423,7 +434,7 @@ export async function buyService(code: string, contractId: number, kind: string)
   if (!k || k.teamId !== ctx.player.teamId || k.status === "dropped") return fail("Wybierz zlecenie Waszej agencji.");
   const rows = await data.campaignsOfContract(k.id);
   const row = rows.find((r) => r.holderPlayerId === ctx.player.id) ?? rows[0];
-  const s = row ? data.scenarioOfCampaign(row, k.teamId) : null;
+  const s = row ? data.scenarioOfCampaign(row, k) : null;
   if (!row || !s) return fail("To zlecenie nie ma kampanii.");
 
   let note = "";

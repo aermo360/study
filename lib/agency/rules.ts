@@ -103,13 +103,7 @@ export function normalizeSplit(s: Partial<Split>): Split {
   return { meta: raw.meta / sum, tiktok: raw.tiktok / sum, google: raw.google / sum };
 }
 
-/** Jak blisko optimum (0–1): 1 − połowa sumy różnic bezwzględnych. */
-export function splitCloseness(split: Split, optimal: Split): number {
-  const d = Math.abs(split.meta - optimal.meta) + Math.abs(split.tiktok - optimal.tiktok) + Math.abs(split.google - optimal.google);
-  return Math.max(0, 1 - d / 2);
-}
-
-/** Finał: honorarium dzielone na platformy po równo × ocena każdej kampanii + premia za podział + udział w zysku. */
+/** Finał: honorarium dzielone na platformy po równo × ocena każdej kampanii + premia za podział (`closeness` 0–1, splitScore z lib/ads/scenarios/boss.ts) + udział w zysku. */
 export function bossEarnings(fee: number, pcts: (number | null)[], closeness: number, totalProfit: number): number {
   const perPlatform = fee / 3;
   const base = pcts.reduce<number>((sum, p) => sum + (p === null ? 0 : (perPlatform * p) / 100), 0);

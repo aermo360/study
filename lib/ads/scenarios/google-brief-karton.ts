@@ -104,7 +104,8 @@ export function kartonBrief(variant: number): Scenario {
       cpa: 60,
       outcome: "Zlecenia (formularze i telefony)",
     },
-    truth: searchTruth({ geo: [{ id: city.geo }], cvr: 0.07, objectives: ["leads"] }),
+    // Wycena jest naprawdę bezpłatna (brief), więc „Bezpłatna wycena” przechodzi też zaostrzoną moderację.
+    truth: { ...searchTruth({ geo: [{ id: city.geo }], cvr: 0.07, objectives: ["leads"] }), free: true },
     creatives: [],
     start: { id: "c-gk", name: "", on: true, objective: null, specialCategories: [], campaignBudget: true, budget: null, bidStrategy: "conversions", adSets: [] },
     reference: searchCampaign({

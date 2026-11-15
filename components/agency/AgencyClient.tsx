@@ -416,38 +416,57 @@ function ContractCard({ code, k, services, cash, onOpen, onChanged, say }: { cod
   );
 }
 
-/** Finał: suwaki podziału budżetu Meta / TikTok / Google (procenty, suma 100). */
+/**
+ * Finał: suwaki podziału budżetu klienta na Meta / TikTok / Google (kwoty w zł, minimum platformy).
+ * Podział zatwierdza się raz; wtedy powstają trzy kampanie z tymi kwotami.
+ */
 function SplitEditor({ code, k, onSaved, say }: { code: string; k: ContractView; onSaved: () => void; say: (k: "ok" | "error", t: string) => void }) {
   const initial = k.split ?? { meta: 1 / 3, tiktok: 1 / 3, google: 1 / 3 };
   const [pct, setPct] = useState({ meta: Math.round(initial.meta * 100), tiktok: Math.round(initial.tiktok * 100), google: Math.round(initial.google * 100) });
   const [busy, start] = useTransition();
+  const total = k.boss?.total ?? 0;
   const sum = pct.meta + pct.tiktok + pct.google;
+  const amount = (p: keyof typeof pct) => (sum ? Math.round((pct[p] / sum) * total) : 0);
+  const locked = k.campaigns.length > 0;
+  if (locked && k.split)
+    return (
+      <p className="agency-split">
+        <span>
+          <strong>Podział budżetu ({zl(total)}):</strong> {(["meta", "tiktok", "google"] as const).map((p) => `${PLATFORM_LABEL[p]} ${zl(Math.round(k.split![p] * total))}`).join(" · ")}. Każdy z Was bierze stery jednej platformy.
+        </span>
+      </p>
+    );
   return (
     <div className="agency-split">
       <p>
-        <strong>Podział budżetu klienta.</strong> Zdecydujcie, ile z budżetu idzie na każdą platformę. Premia za podział bliski temu, co naprawdę działa u tego klienta.
+        <strong>Najpierw podzielcie budżet klienta ({zl(total)} na tydzień).</strong> Przeczytajcie brief: gdzie rezerwacja jest najtańsza i ile da się tam wydać? Premia za podział bliski temu, co naprawdę działa. Po zatwierdzeniu podziału nie zmienicie.
       </p>
-      {(["meta", "tiktok", "google"] as const).map((p) => (
-        <label key={p} className="agency-split__row">
-          <span>{PLATFORM_LABEL[p]}</span>
-          <input type="range" min={0} max={100} step={5} value={pct[p]} onChange={(e) => setPct({ ...pct, [p]: Number(e.target.value) })} />
-          <span className="agency-split__val">{sum ? Math.round((pct[p] / sum) * 100) : 0}%</span>
-        </label>
-      ))}
+      {(["meta", "tiktok", "google"] as const).map((p) => {
+        const low = k.boss && amount(p) < k.boss.min[p];
+        return (
+          <label key={p} className="agency-split__row">
+            <span>{PLATFORM_LABEL[p]}</span>
+            <input type="range" min={0} max={100} step={5} value={pct[p]} onChange={(e) => setPct({ ...pct, [p]: Number(e.target.value) })} aria-label={`Udział ${PLATFORM_LABEL[p]}`} />
+            <span className={`agency-split__val${low ? " is-low" : ""}`} title={low ? `Minimum platformy: ${zl(k.boss!.min[p])}` : undefined}>
+              {zl(amount(p))}
+            </span>
+          </label>
+        );
+      })}
       <button
         type="button"
-        className="agency-btn agency-btn--small"
-        disabled={busy}
+        className="agency-btn agency-btn--primary agency-btn--small"
+        disabled={busy || sum === 0}
         onClick={() =>
           start(async () => {
             const r = await setSplit(code, k.id, pct);
             if (!r.ok) return say("error", r.error);
-            say("ok", "Podział budżetu zapisany.");
+            say("ok", "Podział zatwierdzony. Przejmijcie stery: jedna osoba na platformę.");
             onSaved();
           })
         }
       >
-        Zapisz podział
+        Zatwierdź podział
       </button>
     </div>
   );

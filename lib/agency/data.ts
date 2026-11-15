@@ -5,6 +5,7 @@ import { adCampaigns, agencyContracts, agencyPurchases, agencyState, gameSession
 import { db } from "@/lib/db";
 import type { Campaign, Grade } from "@/lib/ads/model";
 import { scenarioFor } from "@/lib/ads/scenarios";
+import { BOSS, bossScenario, splitAmounts, type BossPlatform } from "@/lib/ads/scenarios/boss";
 import type { Scenario } from "@/lib/ads/scenario-types";
 import type { AgencyClient } from "./clients";
 import { takeProblem, type ContractLite, type RoundId } from "./rules";
@@ -50,9 +51,28 @@ export async function purchasesOf(sessionId: number): Promise<PurchaseRow[]> {
 
 export const liteOf = (c: ContractRow): ContractLite => ({ teamId: c.teamId, clientId: c.clientId, status: c.status as ContractLite["status"], pct: c.pct });
 
-/** Scenariusz kampanii zlecenia w wariancie drużyny (różne drużyny mogą dostać inne liczby w briefie). */
-export function scenarioOfCampaign(row: CampaignRow, teamId: number): Scenario | null {
-  return scenarioFor(row.scenarioId, teamId) ?? null;
+/** Platforma finału, jeśli to kampania klienta-bossa. */
+export function bossPlatform(scenarioId: string): BossPlatform | null {
+  return (Object.keys(BOSS.scenarioIds) as BossPlatform[]).find((p) => BOSS.scenarioIds[p] === scenarioId) ?? null;
+}
+
+/**
+ * Scenariusz kampanii zlecenia: w wariancie drużyny (różne drużyny mogą dostać inne liczby w briefie),
+ * a w finale z kwotą, którą drużyna przydzieliła tej platformie.
+ */
+export function scenarioOfCampaign(row: Pick<CampaignRow, "scenarioId">, contract: Pick<ContractRow, "teamId" | "split">): Scenario | null {
+  const p = bossPlatform(row.scenarioId);
+  if (p) return bossScenario(p, splitAmounts(contract.split ?? {})[p]);
+  return scenarioFor(row.scenarioId, contract.teamId) ?? null;
+}
+
+/** Finał: po zatwierdzeniu podziału budżetu powstają trzy kampanie (stery wolne: każdy bierze swoją platformę). */
+export async function createBossCampaigns(contract: ContractRow, playerId: number): Promise<void> {
+  for (const p of Object.keys(BOSS.scenarioIds) as BossPlatform[]) {
+    const s = scenarioOfCampaign({ scenarioId: BOSS.scenarioIds[p] }, contract);
+    if (!s) continue;
+    await db.insert(adCampaigns).values({ sessionId: contract.sessionId, playerId, scenarioId: s.id, platform: s.platform, draft: s.start, contractId: contract.id }).onConflictDoNothing();
+  }
 }
 
 /**
@@ -72,6 +92,8 @@ export async function takeContract(sessionId: number, teamId: number, playerId: 
       ? await tx.update(agencyContracts).set({ status: "active", updatedAt: new Date() }).where(eq(agencyContracts.id, old.id)).returning()
       : await tx.insert(agencyContracts).values({ sessionId, teamId, clientId: client.id, fee: client.fee }).returning();
     const now = new Date();
+    // Finał: kampanie powstają dopiero po zatwierdzeniu podziału budżetu (createBossCampaigns).
+    if (client.round === 4) return { contract };
     for (const id of client.scenarios) {
       const s = scenarioFor(id, teamId);
       if (!s) continue;

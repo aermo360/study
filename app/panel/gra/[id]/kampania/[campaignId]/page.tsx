@@ -12,7 +12,7 @@ import { marketOf } from "@/lib/ads/market-events";
 import { publicScenario } from "@/lib/ads/scenario-types";
 import { scenarioFor } from "@/lib/ads/scenarios";
 import { playersByIds, sessionById } from "@/lib/game/data";
-import { contractById } from "@/lib/agency/data";
+import { contractById, scenarioOfCampaign } from "@/lib/agency/data";
 import "@/app/gra/ads.css";
 
 export const metadata = { title: "Kampania studenta · Study" };
@@ -29,7 +29,7 @@ export default async function CampaignView({ params }: { params: Promise<{ id: s
   // „Wojna agencji”: kampania należy do zlecenia drużyny (wariant i ziarno symulacji z drużyny, nie z gracza).
   const contract = row.contractId ? await contractById(row.contractId) : null;
   const owner = contract ? contract.teamId : row.playerId;
-  const s = scenarioFor(row.scenarioId, owner);
+  const s = contract ? scenarioOfCampaign(row, contract) : scenarioFor(row.scenarioId, owner);
   if (!session || !s) notFound();
   const published = parseCampaign(row.published);
   const draft = parseCampaign(row.draft) ?? s.start;

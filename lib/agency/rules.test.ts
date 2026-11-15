@@ -10,7 +10,6 @@ import {
   normalizeSplit,
   recommendBonuses,
   roundAt,
-  splitCloseness,
   stars,
   takeProblem,
   type ContractFull,
@@ -66,11 +65,9 @@ describe("Wojna agencji: zlecenia", () => {
 });
 
 describe("Wojna agencji: finał i ranking", () => {
-  it("podział budżetu: normalizacja i bliskość optimum", () => {
+  it("podział budżetu: normalizacja i przychód z finału", () => {
     expect(normalizeSplit({ meta: 2, tiktok: 1, google: 1 })).toEqual({ meta: 0.5, tiktok: 0.25, google: 0.25 });
     expect(normalizeSplit({})).toEqual({ meta: 1 / 3, tiktok: 1 / 3, google: 1 / 3 });
-    expect(splitCloseness({ meta: 0.5, tiktok: 0.25, google: 0.25 }, { meta: 0.5, tiktok: 0.25, google: 0.25 })).toBe(1);
-    expect(splitCloseness({ meta: 1, tiktok: 0, google: 0 }, { meta: 0, tiktok: 0, google: 1 })).toBe(0);
     expect(bossEarnings(3000, [null, null, null], 1, 0)).toBe(0);
     expect(bossEarnings(3000, [100, 50, null], 1, 1000)).toBe(1000 + 500 + 750 + 100);
   });

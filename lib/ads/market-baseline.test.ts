@@ -73,11 +73,14 @@ describe("modyfikatory rynku: zgodność wsteczna", () => {
     }
     const saved = JSON.parse(readFileSync(FIXTURE, "utf8")) as Record<string, string>;
     expect(Object.keys(now).length).toBeGreaterThan(100);
-    expect(now).toEqual(saved);
+    // Wzorzec obejmuje scenariusze z 0.41.0; nowsze scenariusze nie mają z czym się porównać.
+    expect(Object.fromEntries(Object.keys(saved).map((k) => [k, now[k]]))).toEqual(saved);
   });
 
   it("neutralny rynek ({}) daje to samo co brak rynku", () => {
     const saved = JSON.parse(readFileSync(FIXTURE, "utf8")) as Record<string, string>;
-    expect(hashes(baselineRuns({}))).toEqual(saved);
+    const neutral = hashes(baselineRuns({}));
+    expect(Object.fromEntries(Object.keys(saved).map((k) => [k, neutral[k]]))).toEqual(saved);
+    expect(neutral).toEqual(hashes(baselineRuns()));
   });
 });
