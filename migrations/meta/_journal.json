@@ -71,6 +71,13 @@
       "when": 1794588910725,
       "tag": "0009_ads_sim",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794733197426,
+      "tag": "0010_team_mode",
+      "breakpoints": true
     }
   ]
 }

@@ -130,6 +130,9 @@ export const gameSessions = pgTable(
     status: gameStatus("status").notNull().default("lobby"),
     durationMin: integer("duration_min").notNull().default(90),
     maxTeamSize: integer("max_team_size").notNull().default(4),
+    // Drużyny: fixed = tylko prowadzący je zakłada, open = studenci mogą zakładać własne (do maxTeams).
+    teamMode: text("team_mode").notNull().default("fixed"),
+    maxTeams: integer("max_teams").notNull().default(8),
     cardsEnabled: boolean("cards_enabled").notNull().default(true),
     startedAt: timestamp("started_at", { withTimezone: true }),
     endsAt: timestamp("ends_at", { withTimezone: true }),
@@ -142,6 +145,8 @@ export const gameSessions = pgTable(
     check("game_sessions_duration", sql`${t.durationMin} BETWEEN 5 AND 240`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
     check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads')`),
+    check("game_sessions_team_mode", sql`${t.teamMode} IN ('fixed', 'open')`),
+    check("game_sessions_max_teams", sql`${t.maxTeams} BETWEEN 1 AND 12`),
   ],
 );
 
@@ -158,6 +163,8 @@ export const gameTeams = pgTable(
     // Tarcza (karta `display: none`) blokuje następną kartę zagraną na drużynę.
     shielded: boolean("shielded").notNull().default(false),
     lastHitAt: timestamp("last_hit_at", { withTimezone: true }),
+    // Założona przez studenta: znika, gdy w lobby zostanie pusta.
+    selfMade: boolean("self_made").notNull().default(false),
     createdAt: createdAt(),
   },
   (t) => [index("game_teams_session_idx").on(t.sessionId, t.position)],
