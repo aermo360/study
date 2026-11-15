@@ -383,11 +383,18 @@ export const agencyState = pgTable(
       .references(() => gameSessions.id, { onDelete: "cascade" }),
     forcedRound: integer("forced_round"),
     crisisEvent: text("crisis_event"),
+    // Limity przetargu (prowadzący zmienia je na żywo): agencje na klienta i otwarte zlecenia na agencję.
+    maxPerClient: integer("max_per_client").notNull().default(2),
+    maxActive: integer("max_active").notNull().default(2),
     // Podbijane przy zmianie prowadzącego: klienci odświeżają widok.
     rev: integer("rev").notNull().default(0),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [check("agency_state_round", sql`${t.forcedRound} IS NULL OR ${t.forcedRound} BETWEEN 1 AND 4`)],
+  (t) => [
+    check("agency_state_round", sql`${t.forcedRound} IS NULL OR ${t.forcedRound} BETWEEN 1 AND 4`),
+    check("agency_state_per_client", sql`${t.maxPerClient} BETWEEN 1 AND 8`),
+    check("agency_state_active", sql`${t.maxActive} BETWEEN 1 AND 4`),
+  ],
 );
 
 /** Zlecenie agencji (drużyny) od klienta z mapy; wynik liczony przy publikacji kampanii. */

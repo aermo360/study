@@ -17,7 +17,8 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/agen
   const session = await sessionByCode(code);
   if (!session || session.game !== "agencje") return Response.json({ error: "Nie ma takiej gry." }, { status: 404 });
   const clock = clockOf(session);
-  const { round, event } = await phaseOf(session, await data.stateOf(session.id));
+  const { round, event, state } = await phaseOf(session, await data.stateOf(session.id));
+  const limits = data.limitsOf(state);
   const [rank, feed] = await Promise.all([rankingOf(session.id), feedOf(session.id, null, 12)]);
   const teamOf = new Map(rank.teams.map((t) => [t.id, t]));
   const info = ROUNDS.find((r) => r.id === round)!;
@@ -42,6 +43,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/agen
         y: c.y,
         district: c.district,
         takers: rank.contracts.filter((k) => k.clientId === c.id && k.status !== "dropped").map((k) => ({ teamId: k.teamId, emoji: teamOf.get(k.teamId)?.emoji ?? "?", name: teamOf.get(k.teamId)?.name ?? "?", pct: k.pct })),
+        slots: c.round === 4 ? null : limits.perClient,
         problem: null,
       })),
       standings: rank.standings,

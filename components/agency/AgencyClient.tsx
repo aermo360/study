@@ -11,6 +11,7 @@ import { CampaignReadonly } from "@/components/ads/panel/CampaignReadonly";
 import { Icon } from "@/components/ads/ui";
 import { TeamPicker } from "@/components/game/JoinForms";
 import { formatClock } from "@/lib/game/clock";
+import { places } from "@/lib/agency/rules";
 import { CityMap, PLATFORM_LABEL } from "./CityMap";
 import { teamBackend } from "./teamBackend";
 
@@ -210,10 +211,10 @@ function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () =>
         <p className="agency-lead">Jesteście agencją reklamową. Klienci pojawią się na mapie miasta, a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka i Google.</p>
         <ol className="agency-rules">
           <li>
-            <strong>Bierzcie zlecenia.</strong> Klient przyjmuje najwyżej dwie agencje, więc liczy się refleks. Lepsza ocena u klienta daje premię „klient poleca”.
+            <strong>Bierzcie zlecenia.</strong> Klient przyjmuje najwyżej {home.limits.perClient === 1 ? "jedną agencję" : `${home.limits.perClient} agencje`}, więc liczy się refleks. Najlepsza ocena u klienta daje premię „klient poleca”.
           </li>
           <li>
-            <strong>Stery ma jedna osoba.</strong> Kampanię edytuje ten, kto trzyma stery; reszta widzi podgląd na żywo i podpowiada. Dwa zlecenia naraz = dwie osoby przy sterach.
+            <strong>Stery ma jedna osoba.</strong> Kampanię edytuje ten, kto trzyma stery; reszta widzi podgląd na żywo i podpowiada. Agencja prowadzi naraz do {home.limits.active} {home.limits.active === 1 ? "zlecenia" : "zleceń"}: każde to osobne stery.
           </li>
           <li>
             <strong>Zarabiacie na wyniku.</strong> Honorarium × ocena kampanii + 10% zysku klienta. Za gotówkę kupicie pomoc stratega albo drugą szansę.
@@ -310,7 +311,7 @@ function ClientCard({ code, client, myTeam, onClose, onTaken, say }: { code: str
         </div>
         <div>
           <dt>Przetarg</dt>
-          <dd>{client.round === 4 ? "Finał: każda agencja dostaje to zlecenie" : client.takers.length ? client.takers.map((t) => `${t.emoji} ${t.name}${t.pct !== null ? ` (${t.pct}%)` : ""}`).join(", ") : "wolne, 2 miejsca"}</dd>
+          <dd>{client.round === 4 ? "Finał: każda agencja dostaje to zlecenie" : [client.takers.map((t) => `${t.emoji} ${t.name}${t.pct !== null ? ` (${t.pct}%)` : ""}`).join(", "), `wolne: ${places(Math.max(0, (client.slots ?? 0) - client.takers.length))}`].filter(Boolean).join(" · ")}</dd>
         </div>
       </dl>
       {mine ? (

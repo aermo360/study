@@ -37,9 +37,20 @@ export function eventOf(round: RoundId, chosen: string | null, sessionId: number
 
 // ── Zlecenia ─────────────────────────────────────────────────────────────────────
 
-/** Ile agencji może obsługiwać jednego klienta (przetarg) i ile zleceń agencja prowadzi naraz. */
-export const MAX_AGENCIES_PER_CLIENT = 2;
-export const MAX_ACTIVE_CONTRACTS = 2;
+/**
+ * Limity przetargu: ile agencji może obsługiwać jednego klienta i ile zleceń agencja prowadzi naraz.
+ * Ustawienie gry (agency_state), prowadzący zmienia je na żywo w panelu; tu domyślne wartości i zakresy.
+ */
+export type Limits = { perClient: number; active: number };
+export const DEFAULT_LIMITS: Limits = { perClient: 2, active: 2 };
+export const LIMIT_RANGE = { perClient: [1, 8], active: [1, 4] } as const;
+
+/** „1 miejsce”, „2 miejsca”, „5 miejsc”. */
+export function places(n: number): string {
+  const last = n % 10;
+  const teen = n % 100 >= 12 && n % 100 <= 14;
+  return `${n} ${n === 1 ? "miejsce" : last >= 2 && last <= 4 && !teen ? "miejsca" : "miejsc"}`;
+}
 /** Ocena, od której zlecenie daje gwiazdkę reputacji; klienci premium wymagają tylu gwiazdek. */
 export const STAR_PCT = 70;
 export const PREMIUM_STARS = 2;
@@ -56,14 +67,15 @@ export function takeProblem(
   teamId: number,
   round: RoundId,
   contracts: ContractLite[],
+  limits: Limits = DEFAULT_LIMITS,
 ): string | null {
   if (client.round > round) return "Ten klient jeszcze nie przyszedł do miasta.";
   if (round === 4 && client.round !== 4) return "Trwa finał: wszystkie agencje walczą o Wielki przetarg.";
   if (contracts.some((c) => c.teamId === teamId && c.clientId === client.id && c.status !== "dropped")) return "Już obsługujecie tego klienta.";
   const takers = new Set(contracts.filter((c) => c.clientId === client.id && c.status !== "dropped").map((c) => c.teamId));
-  if (client.round !== 4 && takers.size >= MAX_AGENCIES_PER_CLIENT) return "Klient wybrał już dwie agencje. Szukajcie innego.";
+  if (client.round !== 4 && takers.size >= limits.perClient) return `Klient ma już komplet agencji (${limits.perClient}). Szukajcie innego.`;
   const active = contracts.filter((c) => c.teamId === teamId && c.status === "active").length;
-  if (client.round !== 4 && active >= MAX_ACTIVE_CONTRACTS) return "Macie już dwa otwarte zlecenia. Opublikujcie albo porzućcie jedno.";
+  if (client.round !== 4 && active >= limits.active) return `Macie już komplet otwartych zleceń (${limits.active}). Opublikujcie albo porzućcie jedno.`;
   if (client.premium && stars(contracts, teamId) < PREMIUM_STARS) return `Klient premium pracuje tylko z agencjami z reputacją ${"★".repeat(PREMIUM_STARS)}.`;
   return null;
 }
@@ -78,7 +90,7 @@ export function earningsOf(fee: number, pct: number, clientProfit: number): numb
   return Math.round((fee * pct) / 100 + PROFIT_SHARE * Math.max(0, clientProfit));
 }
 
-/** Premie „klient poleca”: dla każdego klienta z co najmniej dwiema opublikowanymi agencjami najlepsza ocena dostaje +20% honorarium. */
+/** Premie „klient poleca”: dla każdego klienta z co najmniej dwiema opublikowanymi agencjami najlepsza ocena (także ex aequo) dostaje +20% honorarium. */
 export function recommendBonuses(contracts: (ContractLite & { fee: number })[]): Map<string, number> {
   const out = new Map<string, number>();
   const byClient = new Map<string, (ContractLite & { fee: number })[]>();

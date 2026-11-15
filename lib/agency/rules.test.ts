@@ -6,6 +6,7 @@ import {
   agencyStandings,
   bossEarnings,
   earningsOf,
+  places,
   eventOf,
   normalizeSplit,
   recommendBonuses,
@@ -42,11 +43,23 @@ describe("Wojna agencji: zlecenia", () => {
   const ziarno = { id: "ziarno", round: 1 as const };
   it("przetarg: najwyżej dwie agencje na klienta i dwa otwarte zlecenia na agencję", () => {
     expect(takeProblem(ziarno, 1, 1, [])).toBeNull();
-    expect(takeProblem(ziarno, 3, 1, [c(1, "ziarno", "active"), c(2, "ziarno", "published", 80)])).toMatch(/dwie agencje/);
+    expect(takeProblem(ziarno, 3, 1, [c(1, "ziarno", "active"), c(2, "ziarno", "published", 80)])).toMatch(/komplet agencji \(2\)/);
     expect(takeProblem(ziarno, 3, 1, [c(1, "ziarno", "active"), c(2, "ziarno", "dropped")])).toBeNull();
     expect(takeProblem(ziarno, 1, 1, [c(1, "ziarno", "active")])).toMatch(/Już obsługujecie/);
-    expect(takeProblem(ziarno, 1, 1, [c(1, "a", "active"), c(1, "b", "active")])).toMatch(/dwa otwarte/);
+    expect(takeProblem(ziarno, 1, 1, [c(1, "a", "active"), c(1, "b", "active")])).toMatch(/komplet otwartych zleceń \(2\)/);
   });
+  it("limity z ustawień gry: więcej agencji na klienta i więcej zleceń naraz", () => {
+    const three = [c(1, "ziarno", "active"), c(2, "ziarno", "active")];
+    expect(takeProblem(ziarno, 3, 1, three, { perClient: 3, active: 2 })).toBeNull();
+    expect(takeProblem(ziarno, 4, 1, [...three, c(3, "ziarno", "active")], { perClient: 3, active: 2 })).toMatch(/komplet agencji \(3\)/);
+    expect(takeProblem(ziarno, 1, 1, [c(1, "a", "active"), c(1, "b", "active")], { perClient: 2, active: 3 })).toBeNull();
+    expect(places(1)).toBe("1 miejsce");
+    expect(places(3)).toBe("3 miejsca");
+    expect(places(5)).toBe("5 miejsc");
+    expect(places(12)).toBe("12 miejsc");
+    expect(places(22)).toBe("22 miejsca");
+  });
+
   it("klient z przyszłej rundy, finał i premium", () => {
     expect(takeProblem({ id: "x", round: 2 }, 1, 1, [])).toMatch(/jeszcze nie przyszedł/);
     expect(takeProblem(ziarno, 1, 4, [])).toMatch(/finał/);

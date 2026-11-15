@@ -34,7 +34,7 @@ export function CityMap({ clients, myTeam, selected, onPick, big }: { clients: C
       </svg>
       {clients.map((c) => {
         const mine = myTeam !== undefined && c.takers.some((t) => t.teamId === myTeam);
-        const full = c.takers.length >= 2 && c.round !== 4;
+        const full = c.slots !== null && c.takers.length >= c.slots;
         return (
           <button
             key={c.id}

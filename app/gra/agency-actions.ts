@@ -32,6 +32,7 @@ import {
   takeProblem,
   type Award,
   type RoundId,
+  type Limits,
   type ServiceId,
   type Split,
   type Standing,
@@ -81,6 +82,8 @@ export type ClientPin = {
   y: number;
   district: string;
   takers: { teamId: number; emoji: string; name: string; pct: number | null }[];
+  /** Ile agencji klient przyjmuje (limit gry); null w finale (każda agencja). */
+  slots: number | null;
   /** Powód, dla którego moja agencja nie może go wziąć (null = można). */
   problem: string | null;
 };
@@ -116,6 +119,7 @@ export type AgencyHome = {
   mates: { nickname: string; emoji: string }[];
   services: { id: ServiceId; name: string; cost: number; text: string }[];
   awards: Award[] | null;
+  limits: Limits;
   /** Tylko w lobby: drużyny do przejścia albo założenia nowej. */
   lobby: { teams: { id: number; name: string; emoji: string; size: number }[]; maxTeamSize: number; canCreate: boolean } | null;
 };
@@ -131,6 +135,7 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
   const teamOf = new Map(rank.teams.map((t) => [t.id, t]));
   const lite = rank.contracts.map(data.liteOf);
   const clock = clockOf(session);
+  const limits = data.limitsOf(ctx.state);
   const clients: ClientPin[] = clientsFor(round).map((c) => ({
     id: c.id,
     name: c.name,
@@ -146,7 +151,8 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
     takers: rank.contracts
       .filter((k) => k.clientId === c.id && k.status !== "dropped")
       .map((k) => ({ teamId: k.teamId, emoji: teamOf.get(k.teamId)?.emoji ?? "?", name: teamOf.get(k.teamId)?.name ?? "?", pct: k.pct })),
-    problem: takeProblem(c, player.teamId, round, lite),
+    slots: c.round === 4 ? null : limits.perClient,
+    problem: takeProblem(c, player.teamId, round, lite, limits),
   }));
   const stale = Date.now() - data.HELM_TIMEOUT_S * 1000;
   const contracts: ContractView[] = rank.contracts
@@ -201,6 +207,7 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
       mates: rank.players.filter((p) => p.teamId === player.teamId && !p.kicked).map((p) => ({ nickname: p.nickname, emoji: p.emoji })),
       services: (Object.keys(SERVICES) as ServiceId[]).map((id) => ({ id, ...SERVICES[id] })),
       awards: clock.status === "finished" ? rank.awards() : null,
+      limits,
       lobby:
         clock.status === "lobby"
           ? { teams: rank.teams.map((t) => ({ id: t.id, name: t.name, emoji: t.emoji, size: t.members })), maxTeamSize: session.maxTeamSize, canCreate: canCreateTeam(session.teamMode, rank.teams.length, session.maxTeams) }

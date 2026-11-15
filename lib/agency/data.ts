@@ -8,7 +8,7 @@ import { scenarioFor } from "@/lib/ads/scenarios";
 import { BOSS, bossScenario, splitAmounts, type BossPlatform } from "@/lib/ads/scenarios/boss";
 import type { Scenario } from "@/lib/ads/scenario-types";
 import type { AgencyClient } from "./clients";
-import { takeProblem, type ContractLite, type RoundId } from "./rules";
+import { takeProblem, type ContractLite, type Limits, type RoundId } from "./rules";
 
 export type AgencyStateRow = typeof agencyState.$inferSelect;
 export type ContractRow = typeof agencyContracts.$inferSelect;
@@ -25,7 +25,7 @@ export async function stateOf(sessionId: number): Promise<AgencyStateRow> {
   return (await db.select().from(agencyState).where(eq(agencyState.sessionId, sessionId)))[0];
 }
 
-export async function updateState(sessionId: number, patch: Partial<Pick<AgencyStateRow, "forcedRound" | "crisisEvent">>): Promise<void> {
+export async function updateState(sessionId: number, patch: Partial<Pick<AgencyStateRow, "forcedRound" | "crisisEvent" | "maxPerClient" | "maxActive">>): Promise<void> {
   await stateOf(sessionId);
   await db
     .update(agencyState)
@@ -48,6 +48,8 @@ export async function campaignsOfSession(sessionId: number): Promise<CampaignRow
 export async function purchasesOf(sessionId: number): Promise<PurchaseRow[]> {
   return db.select().from(agencyPurchases).where(eq(agencyPurchases.sessionId, sessionId)).orderBy(asc(agencyPurchases.id));
 }
+
+export const limitsOf = (s: AgencyStateRow): Limits => ({ perClient: s.maxPerClient, active: s.maxActive });
 
 export const liteOf = (c: ContractRow): ContractLite => ({ teamId: c.teamId, clientId: c.clientId, status: c.status as ContractLite["status"], pct: c.pct });
 
@@ -82,9 +84,10 @@ export async function createBossCampaigns(contract: ContractRow, playerId: numbe
 export async function takeContract(sessionId: number, teamId: number, playerId: number, client: AgencyClient, round: RoundId): Promise<{ contract: ContractRow } | { error: string }> {
   await stateOf(sessionId);
   return db.transaction(async (tx) => {
-    await tx.select({ id: agencyState.sessionId }).from(agencyState).where(eq(agencyState.sessionId, sessionId)).for("update");
+    // Blokada stanu sesji: równoczesne kliknięcia czekają w kolejce, a limity czytamy aktualne.
+    const [state] = await tx.select().from(agencyState).where(eq(agencyState.sessionId, sessionId)).for("update");
     const all = await tx.select().from(agencyContracts).where(eq(agencyContracts.sessionId, sessionId));
-    const problem = takeProblem(client, teamId, round, all.map(liteOf));
+    const problem = takeProblem(client, teamId, round, all.map(liteOf), limitsOf(state));
     if (problem) return { error: problem };
     // Porzucone wcześniej zlecenie tego klienta wraca do gry (unikalność drużyna + klient).
     const old = all.find((c) => c.teamId === teamId && c.clientId === client.id);

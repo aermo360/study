@@ -39,10 +39,18 @@ describe.skipIf(!url)("Wojna agencji (Postgres)", () => {
     const client = clients.clientById("pazurek")!;
     const results = await Promise.all(teams.map((t, i) => agency.takeContract(s.id, t.id, players[i].id, client, 1)));
     expect(results.filter((r) => "contract" in r)).toHaveLength(2);
-    expect(results.filter((r) => "error" in r).map((r) => ("error" in r ? r.error : ""))).toEqual(["Klient wybrał już dwie agencje. Szukajcie innego."]);
+    expect(results.filter((r) => "error" in r).map((r) => ("error" in r ? r.error : ""))).toEqual(["Klient ma już komplet agencji (2). Szukajcie innego."]);
     const campaigns = await agency.campaignsOfSession(s.id);
     expect(campaigns).toHaveLength(2);
     expect(campaigns.every((c) => c.holderPlayerId !== null)).toBe(true);
+  });
+
+  it("limit z ustawień gry: po podniesieniu do 3 klienta dostają wszystkie trzy agencje", async () => {
+    const { s, teams, players } = await setup();
+    await agency.updateState(s.id, { maxPerClient: 3 });
+    const client = clients.clientById("pazurek")!;
+    const results = await Promise.all(teams.map((t, i) => agency.takeContract(s.id, t.id, players[i].id, client, 1)));
+    expect(results.every((r) => "contract" in r)).toBe(true);
   });
 
   it("stery: zapisuje tylko trzymający; po minucie bez sygnału przejmuje kolega", async () => {
@@ -69,7 +77,7 @@ describe.skipIf(!url)("Wojna agencji (Postgres)", () => {
     expect("contract" in (await take("pazurek"))).toBe(true);
     const second = await take("knot");
     expect("contract" in second).toBe(true);
-    expect(await take("lekki-karton")).toEqual({ error: "Macie już dwa otwarte zlecenia. Opublikujcie albo porzućcie jedno." });
+    expect(await take("lekki-karton")).toEqual({ error: "Macie już komplet otwartych zleceń (2). Opublikujcie albo porzućcie jedno." });
     if ("contract" in second) await agency.setContractStatus(second.contract.id, "dropped");
     expect("contract" in (await take("lekki-karton"))).toBe(true);
   });

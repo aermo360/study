@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { nextAgencyRound, setCrisisEvent } from "@/app/panel/gra/agency-actions";
+import { nextAgencyRound, setAgencyLimits, setCrisisEvent } from "@/app/panel/gra/agency-actions";
 import { Card, Empty } from "@/components/panel/ui";
 import { clientById } from "@/lib/agency/clients";
 import * as data from "@/lib/agency/data";
 import { agencyEvent } from "@/lib/agency/events";
 import { phaseOf } from "@/lib/agency/phase";
 import { rankingOf } from "@/lib/agency/ranking";
-import { CRISIS_EVENTS, ROUNDS } from "@/lib/agency/rules";
+import { CRISIS_EVENTS, LIMIT_RANGE, ROUNDS } from "@/lib/agency/rules";
 import type { GameSessionRow } from "@/lib/game/data";
 
 const zl = (n: number) => `${Math.round(n).toLocaleString("pl-PL")} zł`;
@@ -52,6 +52,21 @@ export async function AgencyPanel({ session }: { session: GameSessionRow }) {
           </button>
         </form>
       </div>
+      <form action={setAgencyLimits} className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+        <input type="hidden" name="id" value={gameId} />
+        <span className="text-muted">Przetarg (działa od razu, bez restartu gry):</span>
+        <label className="flex items-center gap-1">
+          agencji na klienta
+          <input name="maxPerClient" type="number" min={LIMIT_RANGE.perClient[0]} max={LIMIT_RANGE.perClient[1]} defaultValue={state.maxPerClient} className="input w-16 py-1" key={`pc-${state.maxPerClient}`} />
+        </label>
+        <label className="flex items-center gap-1">
+          otwartych zleceń na agencję
+          <input name="maxActive" type="number" min={LIMIT_RANGE.active[0]} max={LIMIT_RANGE.active[1]} defaultValue={state.maxActive} className="input w-16 py-1" key={`ac-${state.maxActive}`} />
+        </label>
+        <button type="submit" className="btn btn-ghost btn-sm">
+          Zapisz limity
+        </button>
+      </form>
       {rank.standings.length === 0 ? (
         <Empty>Agencje pojawią się, gdy studenci dołączą.</Empty>
       ) : (

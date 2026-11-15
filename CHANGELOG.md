@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.44.0] - 2026-11-15
+
+### Added
+- „Wojna agencji”: limity przetargu jako ustawienie gry. W panelu (karta „Wojna agencji”, „Przetarg”) prowadzący zmienia na żywo, ile agencji może obsłużyć jednego klienta (1–8, domyślnie 2) i ile otwartych zleceń prowadzi agencja (1–4, domyślnie 2). Zmiana działa od razu, bez restartu gry; już przyjęte zlecenia zostają, a feed ogłasza nowe zasady. Mapa, karta klienta („wolne: N miejsc”) i zasady w lobby pokazują aktualne limity.
+
+### Changed
+- Migracja `0013_agency_limits`: `agency_state.max_per_client` i `agency_state.max_active` (domyślnie 2). Tylko dodanie kolumn.
+
 ## [0.43.0] - 2026-11-15
 
 ### Added
