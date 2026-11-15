@@ -6,6 +6,7 @@
  */
 import { emptyCampaign } from "../draft";
 import { zl } from "../format";
+import { tx, type Lang } from "../i18n";
 import type { Scenario } from "../scenario-types";
 import { ad, adSet, audience, campaign, lib, UTM_RD } from "./build";
 
@@ -19,7 +20,7 @@ const DOMAIN = "klawiszlab.pl";
 const START = "2027-01-11";
 const END = "2027-01-24";
 
-export function klawiszBrief(variant: number): Scenario {
+export function klawiszBrief(variant: number, lang?: Lang): Scenario {
   const v = VARIANTS[variant % VARIANTS.length];
   const page = "u/KlawiszLab";
   const url = `https://${DOMAIN}/k65`;
@@ -27,32 +28,32 @@ export function klawiszBrief(variant: number): Scenario {
     id: "reddit-brief-klawisz",
     platform: "reddit",
     kind: "brief",
-    title: "KlawiszLab: klawiatury na Reddicie",
-    lead: "Pracownia klawiatur mechanicznych chce sprzedawać entuzjastom. Gdzie ich szukać i jak do nich mówić?",
+    title: tx(lang, "KlawiszLab: klawiatury na Reddicie"),
+    lead: tx(lang, "Pracownia klawiatur mechanicznych chce sprzedawać entuzjastom. Gdzie ich szukać i jak do nich mówić?"),
     minutes: 25,
     maxPoints: 100,
     ready: true,
-    client: { name: "KlawiszLab", industry: "Klawiatury mechaniczne (pracownia)", page, about: "Krakowska pracownia, która składa i smaruje klawiatury mechaniczne. Sklep internetowy klawiszlab.pl, wysyłka w całej Polsce." },
+    client: { name: "KlawiszLab", industry: tx(lang, "Klawiatury mechaniczne (pracownia)"), page, about: tx(lang, "Krakowska pracownia, która składa i smaruje klawiatury mechaniczne. Sklep internetowy klawiszlab.pl, wysyłka w całej Polsce.") },
     today: "2027-01-08",
     brief: {
       goal: "sales",
       paragraphs: [
-        "Cześć! Jesteśmy trzyosobową pracownią z Krakowa: składamy klawiatury mechaniczne, sami smarujemy przełączniki i nagrywamy sound testy. Sprzedajemy tylko w sklepie klawiszlab.pl, wysyłka w całej Polsce.",
-        `Instagram i TikTok dają nam lajki, ale nie zamówienia. Klienci to entuzjaści, którzy siedzą na Reddicie i czytają r/MechanicalKeyboards, często po angielsku. Chcemy spróbować reklam na Reddicie: ${zl(v.budget)} dziennie przez dwa tygodnie, od 11 do 24 stycznia.`,
-        `Liczy się sprzedaż modelu K65 (od 549 zł). Reddit Pixel jest na stronie i mierzy zakupy. Kod dla Redditorów: ${v.code}. Ktoś z nas codziennie odpowiada na pytania, więc komentarzy się nie boimy, ale reklama nie może brzmieć jak ulotka: ta społeczność tego nie znosi.`,
-        "W bibliotece są nasze zdjęcia i filmy, grafika od agencji i film, który zrobiliśmy na TikToka. Wybierzcie, co zadziała na Reddicie.",
+        tx(lang, "Cześć! Jesteśmy trzyosobową pracownią z Krakowa: składamy klawiatury mechaniczne, sami smarujemy przełączniki i nagrywamy sound testy. Sprzedajemy tylko w sklepie klawiszlab.pl, wysyłka w całej Polsce."),
+        tx(lang, "Instagram i TikTok dają nam lajki, ale nie zamówienia. Klienci to entuzjaści, którzy siedzą na Reddicie i czytają r/MechanicalKeyboards, często po angielsku. Chcemy spróbować reklam na Reddicie: {budget} dziennie przez dwa tygodnie, od 11 do 24 stycznia.", { budget: zl(v.budget) }),
+        tx(lang, "Liczy się sprzedaż modelu K65 (od 549 zł). Reddit Pixel jest na stronie i mierzy zakupy. Kod dla Redditorów: {code}. Ktoś z nas codziennie odpowiada na pytania, więc komentarzy się nie boimy, ale reklama nie może brzmieć jak ulotka: ta społeczność tego nie znosi.", { code: v.code }),
+        tx(lang, "W bibliotece są nasze zdjęcia i filmy, grafika od agencji i film, który zrobiliśmy na TikToka. Wybierzcie, co zadziała na Reddicie."),
       ],
       facts: [
-        { label: "Cel", value: "Sprzedaż K65 w klawiszlab.pl" },
-        { label: "Budżet", value: `${zl(v.budget)} dziennie` },
-        { label: "Termin", value: "11–24 stycznia 2027" },
-        { label: "Rynek", value: "Cała Polska (wysyłka)" },
-        { label: "Klienci", value: "Entuzjaści klawiatur, gracze, programiści" },
-        { label: "Średni koszyk", value: "620 zł" },
-        { label: "Marża", value: "35%" },
-        { label: "Koszt zakupu (szacunek)", value: "ok. 60 zł" },
-        { label: "Komentarze", value: "Zespół odpowiada codziennie" },
-        { label: "Strona", value: url },
+        { label: tx(lang, "Cel"), value: tx(lang, "Sprzedaż K65 w {domain}", { domain: DOMAIN }) },
+        { label: tx(lang, "Budżet"), value: tx(lang, "{amount} dziennie", { amount: zl(v.budget) }) },
+        { label: tx(lang, "Termin"), value: tx(lang, "11–24 stycznia 2027") },
+        { label: tx(lang, "Rynek"), value: tx(lang, "Cała Polska (wysyłka)") },
+        { label: tx(lang, "Klienci"), value: tx(lang, "Entuzjaści klawiatur, gracze, programiści") },
+        { label: tx(lang, "Średni koszyk"), value: "620 zł" },
+        { label: tx(lang, "Marża"), value: "35%" },
+        { label: tx(lang, "Koszt zakupu (szacunek)"), value: tx(lang, "ok. {amount}", { amount: "60 zł" }) },
+        { label: tx(lang, "Komentarze"), value: tx(lang, "Zespół odpowiada codziennie") },
+        { label: tx(lang, "Strona"), value: url },
       ],
       domain: DOMAIN,
       aov: 620,
@@ -61,7 +62,7 @@ export function klawiszBrief(variant: number): Scenario {
       start: START,
       end: END,
       cpa: 60,
-      outcome: "Zamówienia",
+      outcome: tx(lang, "Zamówienia"),
     },
     truth: {
       geo: [{ id: "PL" }],

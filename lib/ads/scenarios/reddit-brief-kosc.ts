@@ -6,6 +6,7 @@
  */
 import { emptyCampaign } from "../draft";
 import { zl } from "../format";
+import { tx, type Lang } from "../i18n";
 import type { Scenario } from "../scenario-types";
 import { ad, adSet, audience, campaign, lib, UTM_RD } from "./build";
 
@@ -17,7 +18,7 @@ const VARIANTS = [
 
 const DOMAIN = "smoczakosc.pl";
 
-export function koscBrief(variant: number): Scenario {
+export function koscBrief(variant: number, lang?: Lang): Scenario {
   const v = VARIANTS[variant % VARIANTS.length];
   const page = "u/SmoczaKosc";
   const url = `https://${DOMAIN}/komplety`;
@@ -25,30 +26,30 @@ export function koscBrief(variant: number): Scenario {
     id: "reddit-brief-kosc",
     platform: "reddit",
     kind: "brief",
-    title: "Smocza Kość: kości do RPG na Reddicie",
-    lead: "Rękodzielniczka robi kości z żywicy i chce sprzedać je graczom, którzy grają w D&D.",
+    title: tx(lang, "Smocza Kość: kości do RPG na Reddicie"),
+    lead: tx(lang, "Rękodzielniczka robi kości z żywicy i chce sprzedać je graczom, którzy grają w D&D."),
     minutes: 10,
     maxPoints: 100,
     ready: true,
-    client: { name: "Smocza Kość", industry: "Kości do gier fabularnych (rękodzieło)", page, about: "Ręcznie odlewane komplety kości z żywicy do gier fabularnych. Sklep smoczakosc.pl, wysyłka w całej Polsce." },
+    client: { name: "Smocza Kość", industry: tx(lang, "Kości do gier fabularnych (rękodzieło)"), page, about: tx(lang, "Ręcznie odlewane komplety kości z żywicy do gier fabularnych. Sklep smoczakosc.pl, wysyłka w całej Polsce.") },
     today: "2027-01-08",
     brief: {
       goal: "sales",
       paragraphs: [
-        "Odlewam kości z żywicy do gier fabularnych: komplet 7 kości do D&D, każdy inny. Sprzedaję tylko w sklepie smoczakosc.pl, wysyłka w całej Polsce.",
-        `Na tydzień 11–17 stycznia mam ${zl(v.budget)}. Chcę sprzedaży, a nie zasięgu. Reddit Pixel jest na stronie i mierzy zakupy. Kod dla graczy: ${v.code}.`,
-        "Robię wszystko sama i nie mam kiedy odpowiadać na komentarze pod reklamą. Moi klienci grają w D&D i inne RPG, często zbierają kości.",
+        tx(lang, "Odlewam kości z żywicy do gier fabularnych: komplet 7 kości do D&D, każdy inny. Sprzedaję tylko w sklepie smoczakosc.pl, wysyłka w całej Polsce."),
+        tx(lang, "Na tydzień 11–17 stycznia mam {budget}. Chcę sprzedaży, a nie zasięgu. Reddit Pixel jest na stronie i mierzy zakupy. Kod dla graczy: {code}.", { budget: zl(v.budget), code: v.code }),
+        tx(lang, "Robię wszystko sama i nie mam kiedy odpowiadać na komentarze pod reklamą. Moi klienci grają w D&D i inne RPG, często zbierają kości."),
       ],
       facts: [
-        { label: "Cel", value: "Sprzedaż w smoczakosc.pl" },
-        { label: "Budżet", value: `${zl(v.budget)} na cały okres` },
-        { label: "Termin", value: "11–17 stycznia 2027" },
-        { label: "Rynek", value: "Cała Polska (wysyłka)" },
-        { label: "Klienci", value: "Gracze RPG, kolekcjonerzy kości" },
-        { label: "Średni koszyk", value: "160 zł" },
-        { label: "Marża", value: "60%" },
-        { label: "Komentarze", value: "Nie ma kto odpowiadać" },
-        { label: "Strona", value: url },
+        { label: tx(lang, "Cel"), value: tx(lang, "Sprzedaż w {domain}", { domain: DOMAIN }) },
+        { label: tx(lang, "Budżet"), value: tx(lang, "{budget} na cały okres", { budget: zl(v.budget) }) },
+        { label: tx(lang, "Termin"), value: tx(lang, "11–17 stycznia 2027") },
+        { label: tx(lang, "Rynek"), value: tx(lang, "Cała Polska (wysyłka)") },
+        { label: tx(lang, "Klienci"), value: tx(lang, "Gracze RPG, kolekcjonerzy kości") },
+        { label: tx(lang, "Średni koszyk"), value: "160 zł" },
+        { label: tx(lang, "Marża"), value: "60%" },
+        { label: tx(lang, "Komentarze"), value: tx(lang, "Nie ma kto odpowiadać") },
+        { label: tx(lang, "Strona"), value: url },
       ],
       domain: DOMAIN,
       aov: 160,
@@ -57,7 +58,7 @@ export function koscBrief(variant: number): Scenario {
       start: "2027-01-11",
       end: "2027-01-17",
       cpa: 30,
-      outcome: "Zamówienia",
+      outcome: tx(lang, "Zamówienia"),
     },
     truth: {
       geo: [{ id: "PL" }],
