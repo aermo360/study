@@ -6,9 +6,9 @@ import type { Campaign, GoogleSettings, Issue, LocationTarget } from "@/lib/ads/
 import { AUDIENCES, CONVERSION_GOALS, DAYS, FOCUS, LANGUAGES } from "@/lib/ads/platforms/google";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
 import { Check, Icon, InfoTip, Radio, Toggle } from "../ui";
-import { Card, Money, Msgs } from "./parts";
+import { anchor, Card, Money, Msgs } from "./parts";
 
-type StepProps = { draft: Campaign; g: GoogleSettings; setG: (patch: Partial<GoogleSettings>) => void; issues: Issue[]; scenario: PublicScenario; onChange: (c: Campaign) => void };
+type StepProps = { draft: Campaign; g: GoogleSettings; setG: (patch: Partial<GoogleSettings>) => void; issues: Issue[]; scenario: PublicScenario; onChange: (c: Campaign) => void; target: string | null };
 
 // ── Stawki ─────────────────────────────────────────────────────────────────────
 
@@ -20,6 +20,7 @@ export function BiddingStep({ draft, g, setG, issues, onChange }: StepProps) {
       <h1 className="gg-h1">Stawki</h1>
       <Card
         title="Stawki"
+        id={anchor("google.focus")}
         aside={
           <>
             <strong style={{ color: "var(--ads-google-ink)" }}>{focus.strategy}</strong>
@@ -77,7 +78,7 @@ export function BiddingStep({ draft, g, setG, issues, onChange }: StepProps) {
         {(g.focus === "clicks" || g.focus === "impression_share") && (
           <>
             <Check checked={g.maxCpc !== null} onChange={(v) => setG({ maxCpc: v ? 5 : null })} label="Ustaw limit maksymalnej stawki CPC" />
-            {g.maxCpc !== null && <Money value={g.maxCpc} onChange={(v) => setG({ maxCpc: v })} label="Limit maksymalnej stawki CPC" />}
+            {g.maxCpc !== null && <Money value={g.maxCpc} onChange={(v) => setG({ maxCpc: v })} label="Limit maksymalnej stawki CPC" max={10_000} />}
           </>
         )}
         <Msgs issues={issues} path="google.target" />
@@ -85,7 +86,7 @@ export function BiddingStep({ draft, g, setG, issues, onChange }: StepProps) {
         <p className="gg-help">Po utworzeniu kampanii w ustawieniach są dostępne także inne strategie ustalania stawek.</p>
       </Card>
 
-      <Card title="Cele konwersji" sub="Ta kampania będzie optymalizowana pod wybrane działania" tip="Konwersja to działanie, które ma wartość dla firmy: telefon, wysłany formularz, zakup. Tag Google na stronie klienta mierzy te działania; tu wybierasz, które z nich kampania ma liczyć i pod które ma licytować.">
+      <Card title="Cele konwersji" id={anchor("google.conversionGoals")} sub="Ta kampania będzie optymalizowana pod wybrane działania" tip="Konwersja to działanie, które ma wartość dla firmy: telefon, wysłany formularz, zakup. Tag Google na stronie klienta mierzy te działania; tu wybierasz, które z nich kampania ma liczyć i pod które ma licytować.">
         {CONVERSION_GOALS.map((c) => (
           <Check
             key={c.id}
@@ -139,27 +140,35 @@ function LocationPicker({ g, setG }: { g: GoogleSettings; setG: (p: Partial<Goog
               </div>
             );
           })}
-          <select className="gg-select" aria-label="Dodaj lokalizację" value={adding} onChange={(e) => (setAdding(""), e.target.value && set([...g.locations, { id: e.target.value }]))}>
-            <option value="">Wpisz lokalizację, na którą chcesz kierować…</option>
-            {GEOS.filter((x) => x.id !== "WORLD" && !g.locations.some((l) => l.id === x.id)).map((x) => (
-              <option key={x.id} value={x.id}>
-                {x.label} · {x.hint}
-              </option>
-            ))}
-          </select>
+          {g.locations.length < 25 ? (
+            <select className="gg-select" aria-label="Dodaj lokalizację" value={adding} onChange={(e) => (setAdding(""), e.target.value && set([...g.locations, { id: e.target.value }]))}>
+              <option value="">Wpisz lokalizację, na którą chcesz kierować…</option>
+              {GEOS.filter((x) => x.id !== "WORLD" && !g.locations.some((l) => l.id === x.id)).map((x) => (
+                <option key={x.id} value={x.id}>
+                  {x.label} · {x.hint}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <span className="gg-help">W symulatorze kampania może mieć najwyżej 25 lokalizacji. Usuń którąś, żeby dodać nową.</span>
+          )}
         </div>
       )}
     </>
   );
 }
 
-export function SettingsStep({ g, setG, issues }: StepProps) {
-  const [more, setMore] = useState(!!(g.schedule || g.end || g.urlSuffix || g.trackingTemplate || !g.autoTagging));
+/** Pola schowane pod „Więcej ustawień”: sekcja otwiera się sama, gdy jest w nich błąd albo prowadzi do nich link. */
+const MORE = /^google\.(schedule|start|end|trackingTemplate|urlSuffix|autoTagging)/;
+
+export function SettingsStep({ g, setG, issues, target }: StepProps) {
+  const [more, setMore] = useState(!!(g.schedule || g.end || g.urlSuffix || g.trackingTemplate || !g.autoTagging || issues.some((i) => MORE.test(i.path)) || (target && MORE.test(target))));
+  const hidden = !more && issues.some((i) => i.level === "error" && MORE.test(i.path));
   return (
     <>
       <h1 className="gg-h1">Ustawienia kampanii</h1>
       <p className="gg-sub">Aby dotrzeć do właściwych osób, zacznij od zdefiniowania najważniejszych ustawień kampanii</p>
-      <Card title="Sieci">
+      <Card title="Sieci" id={anchor("google.display")}>
         <Check
           checked={g.searchPartners}
           onChange={(v) => setG({ searchPartners: v })}
@@ -175,7 +184,7 @@ export function SettingsStep({ g, setG, issues }: StepProps) {
         <Msgs issues={issues} path="google.display" />
       </Card>
 
-      <Card title="Lokalizacje" sub="Wybierz lokalizacje, na które chcesz kierować reklamy">
+      <Card title="Lokalizacje" id={anchor("google.locations")} sub="Wybierz lokalizacje, na które chcesz kierować reklamy">
         <LocationPicker g={g} setG={setG} />
         <Msgs issues={issues} path="google.locations" />
         <div className="ads-stack" style={{ marginTop: 6 }}>
@@ -194,7 +203,7 @@ export function SettingsStep({ g, setG, issues }: StepProps) {
         </div>
       </Card>
 
-      <Card title="Języki" sub="Wybierz języki, którymi posługują się Twoi klienci">
+      <Card title="Języki" id={anchor("google.languages")} sub="Wybierz języki, którymi posługują się Twoi klienci">
         <div className="gg-row">
           {g.languages.map((id) => (
             <span key={id} className="gg-chip">
@@ -216,7 +225,7 @@ export function SettingsStep({ g, setG, issues }: StepProps) {
         <Msgs issues={issues} path="google.languages" />
       </Card>
 
-      <Card title="Segmenty odbiorców" sub="Wybierz segmenty odbiorców, które chcesz dodać do kampanii" open={g.audiences.length > 0}>
+      <Card title="Segmenty odbiorców" id={anchor("google.audiences")} sub="Wybierz segmenty odbiorców, które chcesz dodać do kampanii" open={g.audiences.length > 0 || target === "google.audiences" || issues.some((i) => i.path.startsWith("google.audiences"))}>
         {AUDIENCES.map((a) => (
           <Check key={a.id} checked={g.audiences.includes(a.id)} onChange={(v) => setG({ audiences: v ? [...g.audiences, a.id] : g.audiences.filter((x) => x !== a.id) })} label={a.label} help={a.help} />
         ))}
@@ -229,12 +238,13 @@ export function SettingsStep({ g, setG, issues }: StepProps) {
         <Msgs issues={issues} path="google.audiences" />
       </Card>
 
-      <button type="button" className="gg-btn" style={{ alignSelf: "flex-start" }} onClick={() => setMore((m) => !m)}>
+      <button type="button" className="gg-btn" style={{ alignSelf: "flex-start" }} aria-expanded={more} onClick={() => setMore((m) => !m)}>
         <Icon name="gear" size={16} /> {more ? "Mniej ustawień" : "Więcej ustawień"}
+        {hidden && <Icon name="error" size={16} className="gg-err-icon" />}
       </button>
       {more && (
         <>
-          <Card title="Harmonogram reklam">
+          <Card title="Harmonogram reklam" id={anchor("google.schedule")}>
             <Radio name="gg-sched" checked={!g.schedule} onChange={() => setG({ schedule: null })} label="Wszystkie dni, cała doba" />
             <Radio name="gg-sched" checked={!!g.schedule} onChange={() => setG({ schedule: g.schedule ?? { days: [0, 1, 2, 3, 4], from: 8, to: 20 } })} label="Wybrane dni i godziny" />
             {g.schedule && (
@@ -261,11 +271,11 @@ export function SettingsStep({ g, setG, issues }: StepProps) {
             )}
             <Msgs issues={issues} path="google.schedule" />
           </Card>
-          <Card title="Data rozpoczęcia i zakończenia">
+          <Card title="Data rozpoczęcia i zakończenia" id={anchor("google.start")}>
             <div className="gg-row">
               <div className="gg-outlined">
                 <label htmlFor="gg-start">Data rozpoczęcia</label>
-                <input id="gg-start" className="gg-input gg-input--date" type="date" value={g.start} onChange={(e) => setG({ start: e.target.value })} />
+                <input id="gg-start" className="gg-input gg-input--date" type="date" value={g.start} onChange={(e) => e.target.value && setG({ start: e.target.value })} required />
               </div>
               <div className="gg-outlined">
                 <label htmlFor="gg-end">Data zakończenia</label>
@@ -280,16 +290,16 @@ export function SettingsStep({ g, setG, issues }: StepProps) {
             <Msgs issues={issues} path="google.start" />
             <Msgs issues={issues} path="google.end" />
           </Card>
-          <Card title="Opcje adresu URL kampanii" tip="Automatyczne tagowanie dopisuje do adresu parametr gclid, dzięki któremu Google Analytics wie, że wizyta przyszła z reklamy. Bez niego trzeba dodać parametry UTM w sufiksie końcowego URL.">
+          <Card title="Opcje adresu URL kampanii" id={anchor("google.urlSuffix")} tip="Automatyczne tagowanie dopisuje do adresu parametr gclid, dzięki któremu Google Analytics wie, że wizyta przyszła z reklamy. Bez niego trzeba dodać parametry UTM w sufiksie końcowego URL.">
             <Check checked={g.autoTagging} onChange={(v) => setG({ autoTagging: v })} label="Automatyczne tagowanie (ustawienie konta)" help="Dodaje do końcowego URL parametr gclid. Potrzebne do połączenia z Google Analytics i importu konwersji." />
             <div className="gg-outlined">
               <label htmlFor="gg-tpl">Szablon śledzenia</label>
-              <input id="gg-tpl" className="gg-input" placeholder="{lpurl}?…" value={g.trackingTemplate} onChange={(e) => setG({ trackingTemplate: e.target.value })} />
+              <input id="gg-tpl" maxLength={500} className="gg-input" placeholder="{lpurl}?…" value={g.trackingTemplate} onChange={(e) => setG({ trackingTemplate: e.target.value })} />
             </div>
             <Msgs issues={issues} path="google.trackingTemplate" />
             <div className="gg-outlined">
               <label htmlFor="gg-suffix">Sufiks końcowego URL</label>
-              <input id="gg-suffix" className="gg-input" placeholder="utm_source=google&utm_medium=cpc&utm_campaign=…" value={g.urlSuffix} onChange={(e) => setG({ urlSuffix: e.target.value })} />
+              <input id="gg-suffix" maxLength={500} className="gg-input" placeholder="utm_source=google&utm_medium=cpc&utm_campaign=…" value={g.urlSuffix} onChange={(e) => setG({ urlSuffix: e.target.value })} />
             </div>
             <Msgs issues={issues} path="google.urlSuffix" />
           </Card>
@@ -334,9 +344,11 @@ const round5 = (x: number) => Math.max(5, Math.round(x / 5) * 5);
 export function BudgetStep({ draft, issues, scenario, onChange }: StepProps) {
   const daily = (scenario.ideas ?? []).reduce((a, x) => a + x.monthly, 0) / 30.4;
   const rec = round5(daily * 0.07 * 6);
-  const options = [round5(rec * 1.35), rec, round5(rec * 0.7)];
+  const options = [...new Set([round5(rec * 1.35), rec, round5(rec * 0.7)])];
   const amount = draft.budget?.amount ?? 0;
-  const custom = !options.includes(amount);
+  // Tryb „niestandardowy” pamiętamy osobno: inaczej pole znika w trakcie pisania, gdy kwota chwilowo równa się którejś propozycji.
+  const [customMode, setCustomMode] = useState(!options.includes(amount));
+  const custom = customMode || !options.includes(amount);
   const set = (v: number) => onChange({ ...draft, campaignBudget: true, budget: { kind: "daily", amount: v } });
   return (
     <>
@@ -345,10 +357,10 @@ export function BudgetStep({ draft, issues, scenario, onChange }: StepProps) {
       <section className="gg-card">
         <div className="gg-card__body gg-budget">
           {options.map((v) => (
-            <div key={v} className={`gg-budget__opt${amount === v ? " is-on" : ""}`}>
-              <Radio name="gg-budget" checked={amount === v} onChange={() => set(v)} label={`${v.toFixed(2).replace(".", ",")} zł`} />
+            <div key={v} className={`gg-budget__opt${!custom && amount === v ? " is-on" : ""}`}>
+              <Radio name="gg-budget" checked={!custom && amount === v} onChange={() => (setCustomMode(false), set(v))} label={`${v.toFixed(2).replace(".", ",")} zł`} />
               {v === rec && <span className="gg-budget__rec">Zalecane</span>}
-              {amount === v && (
+              {!custom && amount === v && (
                 <dl className="gg-budget__stats">
                   <div>
                     <dt>Tyg. kliknięcia</dt>
@@ -363,10 +375,10 @@ export function BudgetStep({ draft, issues, scenario, onChange }: StepProps) {
             </div>
           ))}
           <div className={`gg-budget__opt${custom ? " is-on" : ""}`}>
-            <Radio name="gg-budget" checked={custom} onChange={() => custom || set(0)} label="Ustaw budżet niestandardowy" />
+            <Radio name="gg-budget" checked={custom} onChange={() => setCustomMode(true)} label="Ustaw budżet niestandardowy" />
             {custom && (
               <div style={{ margin: "10px 0 0 32px" }}>
-                <Money value={amount || null} onChange={(v) => set(v ?? 0)} label="Średni budżet dzienny" />
+                <Money value={amount || null} onChange={(v) => set(v ?? 0)} label="Średni budżet dzienny" max={100_000} />
               </div>
             )}
           </div>

@@ -1,15 +1,16 @@
 "use client";
 
+import { useRef } from "react";
 import { geoOf } from "@/lib/ads/geo";
 import { parseKeyword } from "@/lib/ads/keywords";
 import type { Campaign, GoogleSettings, Issue } from "@/lib/ads/model";
 import { adStrength, AUDIENCES, CAMPAIGN_TYPES, CONVERSION_GOALS, FOCUS, googlePlatform, LANGUAGES, STRENGTH_LABEL } from "@/lib/ads/platforms/google";
 import { objectiveOf } from "@/lib/ads/platforms/types";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
-import { Icon } from "../ui";
+import { Icon, Toggle } from "../ui";
 import type { SaveState } from "../useWorkspace";
 import { AdsStep } from "./AdsStep";
-import { STEPS, stepOf, type StepId } from "./parts";
+import { reveal, STEPS, stepOf, targetOf, type StepId } from "./parts";
 import { AiMaxStep, BiddingStep, BudgetStep, SettingsStep } from "./steps";
 
 const zl = (n: number) => `${n.toFixed(2).replace(".", ",")} zł`;
@@ -61,9 +62,49 @@ export function summaryRows(c: Campaign): { section: string; rows: [string, stri
   ];
 }
 
-function Review({ draft, issues, onGo, onName, onPublish, busy, publishes }: { draft: Campaign; issues: Issue[]; onGo: (s: StepId) => void; onName: (n: string) => void; onPublish: () => void; busy: boolean; publishes: number }) {
+/** Dokąd prowadzi „Edytuj” przy wierszu podsumowania: krok kreatora i karta w nim. */
+function editTarget(section: string, row: string): [StepId, string | null] {
+  if (section === "Stawki") return ["bidding", "google.focus"];
+  if (section === "Budżet") return ["budget", null];
+  if (section === "Ustawienia kampanii") {
+    const card: Record<string, string> = { Sieci: "display", Lokalizacje: "locations", Języki: "languages", Odbiorcy: "audiences", "Harmonogram i daty": "schedule", Śledzenie: "urlSuffix" };
+    return row === "AI Max" ? ["aimax", null] : ["settings", card[row] ? `google.${card[row]}` : null];
+  }
+  if (row === "Wykluczające słowa kluczowe") return ["ads", "google.negatives"];
+  if (row === "Zasoby") return ["ads", "google.sitelinks"];
+  return ["ads", null];
+}
+
+function Review({ draft, issues, onGo, onChange, onPublish, busy, publishes }: { draft: Campaign; issues: Issue[]; onGo: (s: StepId, target?: string | null) => void; onChange: (c: Campaign) => void; onPublish: () => void; busy: boolean; publishes: number }) {
   const errors = issues.filter((i) => i.level === "error");
   const warnings = issues.filter((i) => i.level === "warning");
+  const nameRef = useRef<HTMLInputElement>(null);
+  const stateRef = useRef<HTMLDivElement>(null);
+  /** Link przy błędzie: pola z tej strony dostają fokus, reszta przenosi do kroku i przewija do karty, grupy albo reklamy. */
+  const link = (i: Issue) => {
+    const st = stepOf(i.path);
+    // „Nic się nie wyświetli” przy wstrzymanej kampanii: przełącznik stanu kampanii jest na tej stronie.
+    if (i.path === "adSets" && !draft.on) {
+      return (
+        <button type="button" className="gg-link" onClick={() => (stateRef.current?.scrollIntoView({ block: "center" }), stateRef.current?.querySelector("button")?.focus())}>
+          Stan kampanii
+        </button>
+      );
+    }
+    if (st !== "review") {
+      return (
+        <button type="button" className="gg-link" onClick={() => onGo(st, targetOf(i.path, draft))}>
+          {STEPS.find((s) => s.id === st)?.label}
+        </button>
+      );
+    }
+    if (i.path !== "name") return null;
+    return (
+      <button type="button" className="gg-link" onClick={() => (nameRef.current?.scrollIntoView({ block: "center" }), nameRef.current?.focus())}>
+        Nazwa kampanii
+      </button>
+    );
+  };
   return (
     <>
       <h1 className="gg-h1">{errors.length ? "Popraw błędy, zanim opublikujesz kampanię" : "Kampania gotowa do publikacji"}</h1>
@@ -76,9 +117,7 @@ function Review({ draft, issues, onGo, onName, onPublish, busy, publishes }: { d
                 <li key={k} className={i.level === "error" ? "is-error" : "is-warning"}>
                   <Icon name={i.level === "error" ? "error" : "warn"} size={16} />
                   <span>{i.message}</span>
-                  <button type="button" className="gg-link" onClick={() => onGo(stepOf(i.path))}>
-                    {STEPS.find((s) => s.id === stepOf(i.path))?.label}
-                  </button>
+                  {link(i)}
                 </li>
               ))}
             </ul>
@@ -91,7 +130,15 @@ function Review({ draft, issues, onGo, onName, onPublish, busy, publishes }: { d
           <div>
             <dt>Nazwa kampanii</dt>
             <dd>
-              <input className={`gg-input${issues.some((i) => i.path === "name") ? " is-error" : ""}`} aria-label="Nazwa kampanii" value={draft.name} onChange={(e) => onName(e.target.value)} />
+              <input ref={nameRef} maxLength={200} className={`gg-input${issues.some((i) => i.path === "name") ? " is-error" : ""}`} aria-label="Nazwa kampanii" value={draft.name} onChange={(e) => onChange({ ...draft, name: e.target.value })} />
+            </dd>
+            <span />
+          </div>
+          <div ref={stateRef}>
+            <dt>Stan kampanii</dt>
+            <dd className="gg-row" style={{ gap: 10 }}>
+              <Toggle on={draft.on} onChange={(on) => onChange({ ...draft, on })} label="Włącz albo wstrzymaj kampanię" />
+              {draft.on ? "Włączona" : "Wstrzymana: po publikacji nic się nie wyświetli"}
             </dd>
             <span />
           </div>
@@ -99,7 +146,13 @@ function Review({ draft, issues, onGo, onName, onPublish, busy, publishes }: { d
             <div key={k}>
               <dt>{k}</dt>
               <dd>{v}</dd>
-              <span />
+              {k === "Cele konwersji" ? (
+                <button type="button" className="gg-link" onClick={() => onGo("bidding", "google.conversionGoals")}>
+                  Edytuj
+                </button>
+              ) : (
+                <span />
+              )}
             </div>
           ))}
         </dl>
@@ -113,7 +166,7 @@ function Review({ draft, issues, onGo, onName, onPublish, busy, publishes }: { d
                   <div key={k}>
                     <dt>{k}</dt>
                     <dd>{v}</dd>
-                    <button type="button" className="gg-link" onClick={() => onGo(sec.section === "Stawki" ? "bidding" : sec.section === "Budżet" ? "budget" : sec.section === "Ustawienia kampanii" ? (k === "AI Max" ? "aimax" : "settings") : "ads")}>
+                    <button type="button" className="gg-link" onClick={() => onGo(...editTarget(sec.section, k))}>
                       Edytuj
                     </button>
                   </div>
@@ -141,6 +194,7 @@ export function Wizard({
   issues,
   scenario,
   step,
+  target,
   onStep,
   saveState,
   onExit,
@@ -153,7 +207,8 @@ export function Wizard({
   issues: Issue[];
   scenario: PublicScenario;
   step: StepId;
-  onStep: (s: StepId) => void;
+  target: string | null;
+  onStep: (s: StepId, target: string | null) => void;
   saveState: SaveState;
   onExit: () => void;
   onPublish: () => void;
@@ -163,12 +218,12 @@ export function Wizard({
   const g = draft.google!;
   const setG = (patch: Partial<GoogleSettings>) => onChange({ ...draft, google: { ...g, ...patch } });
   const at = STEPS.findIndex((s) => s.id === step);
-  const go = (s: StepId) => {
-    onStep(s);
-    window.scrollTo({ top: 0 });
+  const go = (s: StepId, t: string | null = null) => {
+    onStep(s, t);
+    reveal(t);
   };
   const errorIn = (s: StepId) => issues.some((i) => i.level === "error" && stepOf(i.path) === s);
-  const props = { draft, g, setG, issues, scenario, onChange };
+  const props = { draft, g, setG, issues, scenario, onChange, target };
   return (
     <div className="gg-wizard">
       <nav className="gg-steps" aria-label="Kroki tworzenia kampanii">
@@ -183,13 +238,13 @@ export function Wizard({
           </button>
         ))}
       </nav>
-      <div className="gg-wizard__page" key={step}>
+      <div className="gg-wizard__page" key={`${step}:${target ?? ""}`}>
         {step === "bidding" && <BiddingStep {...props} />}
         {step === "settings" && <SettingsStep {...props} />}
         {step === "aimax" && <AiMaxStep {...props} />}
         {step === "ads" && <AdsStep {...props} />}
         {step === "budget" && <BudgetStep {...props} />}
-        {step === "review" && <Review draft={draft} issues={issues} onGo={go} onName={(name) => onChange({ ...draft, name })} onPublish={onPublish} busy={busy} publishes={publishes} />}
+        {step === "review" && <Review draft={draft} issues={issues} onGo={go} onChange={onChange} onPublish={onPublish} busy={busy} publishes={publishes} />}
         <div className="gg-wizard__bar">
           <span className={`ads-save ads-save--${saveState}`}>
             {saveState === "saved" ? "Wersja robocza zapisana" : saveState === "saving" ? "Zapisywanie…" : saveState === "dirty" ? "Niezapisane zmiany" : "Nie udało się zapisać"}
