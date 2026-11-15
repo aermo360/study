@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { AdsClient } from "@/components/ads/AdsClient";
@@ -8,6 +9,13 @@ import { CODE_RE } from "@/lib/game/clock";
 import { clockOf, currentPlayer, sessionByCode, teamSizes, teamsOf } from "@/lib/game/data";
 import { packMeta } from "@/lib/game/packs";
 import { canCreateTeam } from "@/lib/game/teams";
+
+/** Tytuł karty: nazwa gry tej sesji („Wojna agencji”, „Bitwa o TOP 1”…), a nie ogólny tytuł z układu. */
+export async function generateMetadata({ params }: { params: Promise<{ code: string }> }): Promise<Metadata> {
+  const code = (await params).code.toUpperCase();
+  const session = CODE_RE.test(code) ? await sessionByCode(code) : null;
+  return session ? { title: `${packMeta(session.game).name} · ${code}` } : {};
+}
 
 export default async function GraSession({ params }: { params: Promise<{ code: string }> }) {
   await connection();
