@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ALL_HOURS } from "@/lib/ads/platforms/tiktok";
-import { DAYS } from "./labels";
+import { useTx } from "../i18n";
+import { ttDays } from "./labels";
 
 const HOURS = Array.from({ length: 24 }, (_, h) => h);
 const sorted = (s: Set<number>) => [...s].sort((a, b) => a - b);
@@ -17,6 +18,8 @@ export function DaypartGrid({ value, onChange }: { value: number[]; onChange: (v
   const [cursor, setCursor] = useState(0);
   const grid = useRef<HTMLTableElement>(null);
   const set = new Set(value);
+  const t = useTx();
+  const DAYS = ttDays(t);
 
   // Koniec przeciągania także wtedy, gdy przycisk puszczono poza siatką.
   useEffect(() => {
@@ -74,23 +77,23 @@ export function DaypartGrid({ value, onChange }: { value: number[]; onChange: (v
     <div className="tt-daypart">
       <div className="ads-row">
         <button type="button" className="tt-link" onClick={() => onChange(ALL_HOURS)}>
-          Zaznacz wszystko
+          {t("Zaznacz wszystko")}
         </button>
         <button type="button" className="tt-link" onClick={() => onChange([])}>
-          Wyczyść
+          {t("Wyczyść")}
         </button>
       </div>
-      <table ref={grid} role="grid" aria-label="Godziny emisji: dni tygodnia i godziny">
+      <table ref={grid} role="grid" aria-label={t("Godziny emisji: dni tygodnia i godziny")}>
         <thead>
           <tr>
-            <th rowSpan={2}>Dzień / godz.</th>
+            <th rowSpan={2}>{t("Dzień / godz.")}</th>
             <th colSpan={12}>00:00–12:00</th>
             <th colSpan={12}>12:00–24:00</th>
           </tr>
           <tr>
             {HOURS.map((h) => (
               <th key={h} className="tt-daypart__h">
-                <button type="button" className="tt-daypart__hbtn" onClick={() => toggleMany(DAYS.map((_, d) => d * 24 + h))} aria-label={`Zaznacz lub odznacz godzinę ${h}:00 we wszystkie dni`}>
+                <button type="button" className="tt-daypart__hbtn" onClick={() => toggleMany(DAYS.map((_, d) => d * 24 + h))} aria-label={t("Zaznacz lub odznacz godzinę {h}:00 we wszystkie dni", { h })}>
                   {h}
                 </button>
               </th>
@@ -101,7 +104,7 @@ export function DaypartGrid({ value, onChange }: { value: number[]; onChange: (v
           {DAYS.map((d, day) => (
             <tr key={d}>
               <th>
-                <button type="button" className="tt-link" onClick={() => toggleMany(HOURS.map((h) => day * 24 + h))} aria-label={`Zaznacz lub odznacz cały dzień: ${d}`}>
+                <button type="button" className="tt-link" onClick={() => toggleMany(HOURS.map((h) => day * 24 + h))} aria-label={t("Zaznacz lub odznacz cały dzień: {day}", { day: d })}>
                   {d}
                 </button>
               </th>
@@ -141,7 +144,7 @@ export function DaypartGrid({ value, onChange }: { value: number[]; onChange: (v
         </tbody>
       </table>
       <p className="ads-muted">
-        Przeciągnij myszą albo palcem, żeby zaznaczyć godziny. Klawiatura: strzałki i spacja. Kliknij dzień albo godzinę, żeby zaznaczyć cały wiersz lub kolumnę. Wybrano {value.length} z 168 godzin.
+        {t("Przeciągnij myszą albo palcem, żeby zaznaczyć godziny. Klawiatura: strzałki i spacja. Kliknij dzień albo godzinę, żeby zaznaczyć cały wiersz lub kolumnę. Wybrano {n} z 168 godzin.", { n: value.length })}
       </p>
     </div>
   );
