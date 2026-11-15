@@ -2,6 +2,22 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.42.0] - 2026-11-15
+
+### Added
+- Drużyny zakładane przez studentów we wszystkich grach. Przy zakładaniu gry prowadzący wybiera „Studenci zakładają własne” i limit drużyn (1–12); może też podać drużyny startowe. Student przy dołączaniu wybiera drużynę z listy albo „Załóż drużynę” (nazwa i wolne emoji), a w lobby może przejść do innej albo założyć nową. Pusta drużyna założona przez studenta znika.
+- Panel gry: przełącznik „Studenci mogą zakładać drużyny” z limitem, dodawanie drużyny, zmiana nazwy, usuwanie pustej drużyny.
+- Feed: „… zakłada drużynę …”, „… przechodzi do drużyny …” (z przekładem UA/RU).
+
+### Changed
+- Puste drużyny nie pojawiają się w rankingu gry, na podium rzutnika ani wśród celów kart chaosu (w lobby rzutnik nadal pokazuje wszystkie).
+
+### Security
+- Nazwy drużyn i nicki z przekleństwami są odrzucane (ten sam filtr co na czacie, wcześniej nicki nie były sprawdzane). Zakładanie drużyn ma osobny limit prób (10 na 15 min z jednej sieci), a limit liczby drużyn i unikalność nazwy są sprawdzane pod blokadą sesji.
+
+### Migracje
+- `0010_team_mode.sql`: `game_sessions.team_mode` (`fixed`/`open`, domyślnie `fixed`), `game_sessions.max_teams` (1–12, domyślnie 8), `game_teams.self_made`. Tylko dodawanie kolumn; istniejące gry działają jak dotąd.
+
 ## [0.41.0] - 2026-11-15
 
 Przegląd wszystkich konfiguratorów: każdy element, który wygląda na klikalny, coś robi albo jasno mówi, czemu jest niedostępny w symulatorze. Bez migracji.
