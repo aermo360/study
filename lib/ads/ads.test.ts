@@ -13,6 +13,9 @@ import type { Campaign } from "./model";
 import { metaPlatform } from "./platforms/meta";
 import { ALL_HOURS, tiktokPlatform } from "./platforms/tiktok";
 import { adStrength, createGoogleCampaign, googlePlatform } from "./platforms/google";
+import { redditPlatform, redditTone } from "./platforms/reddit";
+import { communityPrecision, redditAudience } from "./communities";
+import { rejectedAds } from "./policy";
 import { excludes, formatKeyword, matches, parseKeyword, parseKeywordList } from "./keywords";
 import { actualCpc, keywordInfo, qualityScore, termMatches } from "./search";
 import { plural, zl } from "./format";
@@ -127,6 +130,7 @@ describe("scenariusze", () => {
       ...Object.values(SLIDES),
       ...Object.values(tiktokPlatform.slides ?? {}),
       ...Object.values(googlePlatform.slides ?? {}),
+      ...Object.values(redditPlatform.slides ?? {}),
       ...scenarios.flatMap((s) => (s.seeds ?? []).flatMap((x) => (x.slide ? [x.slide] : []))),
     ];
     for (const r of refs) {
@@ -699,7 +703,7 @@ describe("audyt 2026-11-13: luki w ocenie", () => {
 
 
 describe("gra „Wojna agencji”: krótkie zlecenia", () => {
-  const SHORT = ["meta-brief-pazurek", "tiktok-brief-knot", "google-brief-karton", "tiktok-fix-skarpetkowo"];
+  const SHORT = ["meta-brief-pazurek", "tiktok-brief-knot", "google-brief-karton", "tiktok-fix-skarpetkowo", "reddit-brief-kosc"];
 
   it("są w liście scenariuszy, trwają ok. 10 minut i nie trafiły do zestawów zajęć", () => {
     for (const id of SHORT) {
@@ -707,7 +711,7 @@ describe("gra „Wojna agencji”: krótkie zlecenia", () => {
       expect(s, id).toBeDefined();
       expect(s!.minutes).toBe(10);
     }
-    expect(new Set(SHORT.map((id) => scenarioFor(id, 0)!.platform))).toEqual(new Set(["meta", "tiktok", "google"]));
+    expect(new Set(SHORT.map((id) => scenarioFor(id, 0)!.platform))).toEqual(new Set(["meta", "tiktok", "google", "reddit"]));
     for (const p of presets) for (const id of [...SHORT, ...Object.values(BOSS.scenarioIds)]) expect(p.scenarios).not.toContain(id);
   });
 
@@ -733,6 +737,7 @@ describe("gra „Wojna agencji”: krótkie zlecenia", () => {
     for (const [id, weak] of [
       ["meta-brief-pazurek", ["pz-price", "pz-stock"]],
       ["tiktok-brief-knot", ["kn-spot", "kn-lifestyle"]],
+      ["reddit-brief-kosc", ["dc-catalog", "dc-stock"]],
     ] as const) {
       const { s, c } = swap(id, [...weak]);
       expect(gradeFor(s, c, 1).pct, id).toBeLessThan(gradeFor(s, s.reference, 1).pct);
@@ -842,5 +847,147 @@ describe("gra „Wojna agencji”: finał (boss)", () => {
     expect(optimal).toBeGreaterThanOrEqual(best * 0.995);
     expect(optimal).toBeGreaterThan(total({ meta: 1, tiktok: 1, google: 1 }) * 1.05);
     expect(optimal).toBeGreaterThan(total({ meta: 0.2, tiktok: 0.2, google: 0.6 }));
+  });
+});
+
+describe("Reddit", () => {
+  const brief = scenarioFor("reddit-brief-klawisz", 0)!;
+  const fix = scenarioFor("reddit-fix-filamentownia", 0)!;
+  const IDS = ["reddit-brief-klawisz", "reddit-fix-filamentownia", "reddit-brief-kosc"];
+
+  it("wzorce każdego wariantu: co najmniej 90 pkt, 0 błędów walidacji, zysk i przechodzą zaostrzoną moderację", () => {
+    for (const id of IDS) {
+      for (const v of [0, 1, 2]) {
+        const s = scenarioFor(id, v)!;
+        expect(s.platform).toBe("reddit");
+        expect(gradeFor(s, s.reference, 1).points, `${id}/${v}`).toBeGreaterThanOrEqual(90);
+        expect(validateFor(s, s.reference).filter((i) => i.level === "error"), id).toEqual([]);
+        expect(simulateFor(s, s.reference, 7, 7).profit, id).toBeGreaterThan(0);
+        expect([...rejectedAds(s.reference, s, { strict: true })], id).toEqual([]);
+        expect(gradeFor(s, s.reference, 1, { strictPolicy: true }).pct, id).toBeGreaterThanOrEqual(90);
+      }
+    }
+    expect(scenarioFor("reddit-brief-klawisz", 1)!.brief.budget.amount).not.toBe(brief.brief.budget.amount);
+  });
+
+  it("scenariusze są w rejestrze z czasem trwania i w presecie Reddita (poza krótkim zleceniem do gry)", () => {
+    const minutes = Object.fromEntries(IDS.map((id) => [id, SCENARIO_LIST.find((x) => x.id === id)?.minutes]));
+    expect(minutes).toEqual({ "reddit-brief-klawisz": 25, "reddit-fix-filamentownia": 20, "reddit-brief-kosc": 10 });
+    expect(presets.find((p) => p.id === "reddit")!.scenarios).toEqual(["reddit-brief-klawisz", "reddit-fix-filamentownia"]);
+  });
+
+  it("napraw konto: 6 błędów, zepsute konto traci pieniądze, naprawione zarabia", () => {
+    expect(fix.seeds!.length).toBe(6);
+    expect(simulateFor(fix, fix.start, 7, 7).profit).toBeLessThan(0);
+    expect(simulateFor(fix, fix.reference, 7, 7).profit).toBeGreaterThan(0);
+  });
+
+  it("społeczności: memowe zamiast tematycznych to mniej zamówień i błąd w ocenie; bez społeczności też gorzej", () => {
+    const memes = clone(brief.reference);
+    memes.adSets[0].communities = ["r/memes", "r/funny"];
+    const none = clone(brief.reference);
+    none.adSets[0].communities = [];
+    none.adSets[0].audience.interests = [];
+    none.adSets[0].keywords = [];
+    const ref = simulateFor(brief, brief.reference, 5, 7).campaign.total.outcomes;
+    expect(simulateFor(brief, memes, 5, 7).campaign.total.outcomes).toBeLessThan(ref * 0.75);
+    expect(simulateFor(brief, none, 5, 7).campaign.total.outcomes).toBeLessThan(ref);
+    expect(gradeFor(brief, memes, 1).items.find((i) => i.id === "communities")!.ok).toBe(false);
+    expect(gradeFor(brief, none, 1).items.find((i) => i.id === "communities")!.ok).toBe(false);
+    expect(communityPrecision(["r/memes"], brief.truth)).toBeLessThan(0.2);
+    expect(communityPrecision(["r/MechanicalKeyboards"], brief.truth)).toBe(1);
+    expect(communityPrecision([], brief.truth)).toBeNull();
+  });
+
+  it("wielkość grupy: społeczności zawężają, „Expand targeting” poszerza, inne platformy nie mają tego haka", () => {
+    const s = clone(brief.reference.adSets[0]);
+    s.audience.interests = [];
+    const narrow = redditAudience(s);
+    s.audience.advantagePlus = true;
+    expect(redditAudience(s)).toBeGreaterThan(narrow);
+    const broad = { ...s, communities: [], keywords: [], audience: { ...s.audience, interests: [], advantagePlus: false } };
+    expect(redditAudience(broad)).toBeGreaterThan(narrow);
+    expect(metaPlatform.audienceUsers).toBeUndefined();
+    expect(tiktokPlatform.targetingFit).toBeUndefined();
+  });
+
+  it("ton: nachalny nagłówek to mniej kliknięć i błąd w ocenie, a komentarze pod nim idą na minus", () => {
+    const pushy = clone(brief.reference);
+    for (const a of pushy.adSets[0].ads) a.primaryText = "MEGA PROMOCJA!!! Najlepsze klawiatury, kup teraz i nie przegap okazji";
+    const ref = simulateFor(brief, brief.reference, 5, 7).campaign.total;
+    const bad = simulateFor(brief, pushy, 5, 7).campaign.total;
+    expect(bad.clicks / bad.impressions).toBeLessThan((ref.clicks / ref.impressions) * 0.8);
+    expect(bad.outcomes).toBeLessThan(ref.outcomes * 0.8);
+    const g = gradeFor(brief, pushy, 1);
+    expect(g.items.find((i) => i.id === "tone")!.ok).toBe(false);
+    expect(g.items.find((i) => i.id === "comments")!.earned).toBe(0);
+    expect(redditTone({ primaryText: "Składamy klawiatury w Krakowie. Pytajcie!", body: "" }).authentic).toBe(true);
+    expect(redditTone({ primaryText: "KUP TERAZ!!! NAJLEPSZE KLAWIATURY", body: "" }).caps).toBe(true);
+  });
+
+  it("komentarze: wyłączone, gdy klient obiecał odpowiadać, obniżają ocenę; włączone u klientki bez czasu też", () => {
+    const off = clone(brief.reference);
+    off.adSets[0].ads.forEach((a) => (a.allowComments = false));
+    expect(gradeFor(brief, off, 1).items.find((i) => i.id === "comments")!.ok).toBe(false);
+    const k = scenarioFor("reddit-brief-kosc", 0)!;
+    const on = clone(k.reference);
+    on.adSets[0].ads.forEach((a) => (a.allowComments = true));
+    expect(gradeFor(k, on, 1).items.find((i) => i.id === "comments")!.ok).toBe(false);
+  });
+
+  it("post tekstowy: wymaga treści, przechodzi walidację i sprzedaje, choć słabiej niż dobre zdjęcie", () => {
+    const c = clone(brief.reference);
+    c.adSets[0].ads = [{ ...c.adSets[0].ads[1], format: "text", media: [], body: "" }];
+    expect(validateFor(brief, c).some((i) => i.level === "error" && i.path === "adSets.0.ads.0.body")).toBe(true);
+    c.adSets[0].ads[0].body = "Składamy klawiatury w trzy osoby, od dwóch lat. Pytajcie o przełączniki.";
+    expect(validateFor(brief, c).filter((i) => i.level === "error")).toEqual([]);
+    expect(campaignSchema.safeParse(c).success).toBe(true);
+    const text = simulateFor(brief, c, 5, 7).campaign.total.outcomes;
+    const photo = clone(brief.reference);
+    photo.adSets[0].ads = [photo.adSets[0].ads[1]];
+    expect(text).toBeGreaterThan(0);
+    expect(text).toBeLessThan(simulateFor(brief, photo, 5, 7).campaign.total.outcomes);
+    expect(gradeFor(brief, c, 1).items.find((i) => i.id === "placements")!.ok).toBe(true);
+  });
+
+  it("kreacje: stock i pionowy film z TikToka wypadają gorzej niż natywne zdjęcie; pion w kanale daje ostrzeżenie", () => {
+    const one = (id: string) => {
+      const c = clone(brief.reference);
+      c.adSets[0].ads = [{ ...c.adSets[0].ads[1], media: [{ kind: "library", id }] }];
+      return c;
+    };
+    const desk = simulateFor(brief, one("kl-desk"), 5, 7).campaign.total.outcomes;
+    expect(simulateFor(brief, one("kl-stock"), 5, 7).campaign.total.outcomes).toBeLessThan(desk * 0.6);
+    expect(simulateFor(brief, one("kl-tiktok"), 5, 7).campaign.total.outcomes).toBeLessThan(desk);
+    expect(validateFor(brief, one("kl-tiktok")).some((i) => i.level === "warning" && i.path === "adSets.0.ads.0.media")).toBe(true);
+    expect(gradeFor(brief, one("kl-tiktok"), 1).items.find((i) => i.id === "placements")!.ok).toBe(false);
+  });
+
+  it("zasady Reddita: prośba o upvote, „to nie reklama” i „Reddit poleca” są odrzucane tylko na Reddicie", () => {
+    const base = brief.reference.adSets[0].ads[0];
+    const codes = (primaryText: string) => reviewAd({ ...base, primaryText }, brief.reference, brief).map((f) => f.code);
+    expect(codes("Dajcie upvote, jeśli lubicie klawiatury")).toContain("reddit_votes");
+    expect(codes("Nie jestem z firmy, ale polecam tę klawiaturę")).toContain("reddit_undercover");
+    expect(codes("Reddit poleca naszą klawiaturę")).toContain("reddit_endorse");
+    const meta = scenarioFor("meta-brief-szprycha", 0)!;
+    expect(reviewAd({ ...meta.reference.adSets[0].ads[0], primaryText: "Dajcie upvote" }, meta.reference, meta).map((f) => f.code)).not.toContain("reddit_votes");
+  });
+
+  it("walidacja: promień, budżet poniżej minimum, brak strategii stawek i nieznana społeczność blokują publikację", () => {
+    const c = clone(brief.reference);
+    c.adSets[0].audience.locations = [{ id: "PL-KRK", radiusKm: 10 }];
+    c.adSets[0].budget = { kind: "daily", amount: 10 };
+    c.adSets[0].communities = ["r/nieistniejace"];
+    c.bidStrategy = "highest_volume";
+    const errors = validateFor(brief, c).filter((i) => i.level === "error").map((i) => i.path);
+    expect(errors).toEqual(expect.arrayContaining(["adSets.0.audience.locations", "adSets.0.budget", "adSets.0.communities", "adSets.0.bidStrategy"]));
+  });
+
+  it("nowa kampania Reddit: cele i domyślny cel optymalizacji z definicji platformy", () => {
+    const c = createWithObjective(redditPlatform, "conversions", "2027-01-11", "u/KlawiszLab", { campaign: "c", adSet: "s", ad: "a" });
+    expect(c.adSets[0].performanceGoal).toBe("conversions");
+    expect(c.adSets[0].pixel).toBe(true);
+    expect(redditPlatform.objectives.map((o) => o.id)).toEqual(["awareness", "traffic", "video_views", "app_installs", "leads", "conversions"]);
+    expect(ctxFor(brief).platform.id).toBe("reddit");
   });
 });

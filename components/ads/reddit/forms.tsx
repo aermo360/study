@@ -9,6 +9,7 @@ import type { Ad, AdSet, Audience, Budget, Campaign, DeviceOs, Issue } from "@/l
 import { REDDIT_BODY_LIMIT, REDDIT_CAROUSEL_MAX, REDDIT_MAX_COMMUNITIES, REDDIT_MIN_DAILY, REDDIT_PLACEMENT_HELP, redditTone } from "@/lib/ads/platforms/reddit";
 import { objectiveOf, type PlatformDef } from "@/lib/ads/platforms/types";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
+import { REDDIT_LOCATION_KINDS } from "@/lib/ads/ui-options";
 import { MediaThumb } from "../creative/CreativeArt";
 import { MediaPicker } from "../meta/MediaPicker";
 import { UrlParamsDialog } from "../meta/UrlParamsDialog";
@@ -357,7 +358,7 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
             label="Szukaj lokalizacji"
             placeholder="Search locations"
             full={a.locations.length >= 25 ? "Limit 25 lokalizacji" : undefined}
-            search={(q) => GEOS.filter((g) => g.kind !== "address" && !a.locations.some((v) => v.id === g.id) && (!q || g.label.toLowerCase().includes(q)))}
+            search={(q) => GEOS.filter((g) => REDDIT_LOCATION_KINDS.includes(g.kind) && !a.locations.some((v) => v.id === g.id) && (!q || g.label.toLowerCase().includes(q)))}
             onPick={(g) => setA({ locations: [...a.locations, { id: g.id }] })}
             render={(g) => (
               <>

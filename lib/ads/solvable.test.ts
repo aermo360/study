@@ -7,7 +7,9 @@ import { all } from "./scenarios/registry";
 import { campaignSchema } from "./schema";
 import { geoOf, interestOf } from "./geo";
 import { platformOf } from "./platforms";
-import { GOOGLE_CITY_RADII, GOOGLE_PIN_RADII, META_RADII } from "./ui-options";
+import { GOOGLE_CITY_RADII, GOOGLE_PIN_RADII, META_RADII, REDDIT_LOCATION_KINDS } from "./ui-options";
+import { COMMUNITIES, communityOf } from "./communities";
+import { INTERESTS } from "./geo";
 import type { Campaign, LocationTarget } from "./model";
 import type { Scenario } from "./scenario-types";
 
@@ -18,6 +20,7 @@ function problems(s: Scenario, c: Campaign): string[] {
     const g = geoOf(l.id);
     if (!g) return out.push(`${where}: nieznana lokalizacja ${l.id}`);
     if (s.platform === "tiktok" && g.kind === "address") out.push(`${where}: TikTok nie ma adresów`);
+    if (s.platform === "reddit" && !REDDIT_LOCATION_KINDS.includes(g.kind)) out.push(`${where}: Reddit nie ma lokalizacji typu ${g.kind}`);
     if (l.radiusKm !== undefined) {
       if (!radii) out.push(`${where}: ${s.platform} nie ma promienia`);
       else if (!radii.includes(l.radiusKm)) out.push(`${where}: promienia ${l.radiusKm} km nie da się wybrać (${radii.join(", ")})`);
@@ -41,10 +44,15 @@ function problems(s: Scenario, c: Campaign): string[] {
       const def = interestOf(i);
       if (!def) out.push(`${where}: nieznane zainteresowanie ${i}`);
       else if (def.only && def.only !== s.platform) out.push(`${where}: zainteresowanie ${i} tylko na ${def.only}`);
+      // Reddit ma własną listę zainteresowań (w interfejsie widać tylko pozycje z `only: "reddit"`).
+      else if (s.platform === "reddit" && def.only !== "reddit") out.push(`${where}: zainteresowania ${i} nie ma na liście Reddita`);
     }
+    for (const id of set.communities ?? []) if (s.platform !== "reddit" || !communityOf(id)) out.push(`${where}: społeczności ${id} nie da się wybrać`);
+    if ((set.keywords?.length ?? 0) > 0 && s.platform !== "reddit" && s.platform !== "google") out.push(`${where}: słowa kluczowe tylko w Google i Reddicie`);
     for (const pl of set.placements.selected) if (!p.placements.some((x) => x.id === pl)) out.push(`${where}: umiejscowienie ${pl}`);
     for (const ad of set.ads) {
       if (ad.cta && !p.ctas.some((x) => x.id === ad.cta)) out.push(`${ad.name}: CTA ${ad.cta}`);
+      if ((ad.format === "text" || ad.body !== undefined || ad.allowComments !== undefined) && s.platform !== "reddit") out.push(`${ad.name}: post tekstowy i komentarze tylko na Reddicie`);
       for (const m of ad.media) if (m.kind === "library" && !s.creatives.includes(m.id)) out.push(`${ad.name}: kreacji ${m.id} nie ma w bibliotece klienta`);
     }
   }
@@ -60,4 +68,17 @@ describe("każde zadanie da się rozwiązać w interfejsie", () => {
       if (s.kind !== "rounds") expect(problems(s, s.reference)).toEqual([]);
     });
   }
+});
+
+describe("listy opcji Reddita", () => {
+  it("zainteresowania mają unikalne id, a każda społeczność przechodzi przez schemat i ma użytkowników w Polsce nie więcej niż członków", () => {
+    const ids = INTERESTS.map((i) => i.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(INTERESTS.filter((i) => i.only === "reddit").length).toBeGreaterThan(5);
+    for (const c of COMMUNITIES) {
+      expect(/^r\/[A-Za-z0-9_]{2,21}$/.test(c.id), c.id).toBe(true);
+      expect(c.pl, c.id).toBeLessThanOrEqual(c.members);
+      expect(communityOf(c.id.toLowerCase()), c.id).toBe(c);
+    }
+  });
 });
