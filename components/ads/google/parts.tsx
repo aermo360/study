@@ -1,20 +1,31 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { day } from "@/lib/ads/format";
 import type { Campaign, Issue } from "@/lib/ads/model";
+import { useAdsLang, useTx } from "../i18n";
 import { Icon, InfoTip } from "../ui";
 
 /** Kroki kreatora kampanii w sieci wyszukiwania (jak w Google Ads 2025–2026). */
-export const STEPS = [
-  { id: "bidding", label: "Stawki" },
-  { id: "settings", label: "Ustawienia kampanii" },
-  { id: "aimax", label: "AI Max" },
-  { id: "ads", label: "Słowa kluczowe i reklamy" },
-  { id: "budget", label: "Budżet" },
-  { id: "review", label: "Sprawdź" },
-] as const;
+export const STEPS = [{ id: "bidding" }, { id: "settings" }, { id: "aimax" }, { id: "ads" }, { id: "budget" }, { id: "review" }] as const;
 
 export type StepId = (typeof STEPS)[number]["id"];
+
+/** Funkcja t z useTx() (przekład w języku gracza). */
+export type T = ReturnType<typeof useTx>;
+
+/** Nazwy kroków kreatora w języku gracza. */
+export function stepLabels(t: T): Record<StepId, string> {
+  return { bidding: t("Stawki"), settings: t("Ustawienia kampanii"), aimax: t("AI Max"), ads: t("Słowa kluczowe i reklamy"), budget: t("Budżet"), review: t("Sprawdź") };
+}
+
+const LOCALE = { pl: "pl-PL", uk: "uk-UA", ru: "ru-RU" } as const;
+
+/** Data „24 lis 2026” z YYYY-MM-DD w języku gracza (po polsku bez zmian: lib/ads/format → day). */
+export function useDay(): (iso: string) => string {
+  const lang = useAdsLang();
+  return (iso: string) => (lang === "pl" ? day(iso) : new Date(`${iso}T00:00:00Z`).toLocaleDateString(LOCALE[lang], { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }));
+}
 
 /** Do którego kroku należy pole z walidacji. */
 export function stepOf(path: string): StepId {
@@ -87,6 +98,7 @@ export function Msgs({ issues, path, exact }: { issues: Issue[]; path: string; e
 
 /** Karta sekcji kreatora z nagłówkiem, który zwija treść. */
 export function Card({ title, sub, tip, children, aside, open: initial = true, id }: { title: string; sub?: string; tip?: ReactNode; children: ReactNode; aside?: ReactNode; open?: boolean; id?: string }) {
+  const t = useTx();
   const [open, setOpen] = useState(initial);
   return (
     <section className="gg-card" id={id}>
@@ -100,7 +112,7 @@ export function Card({ title, sub, tip, children, aside, open: initial = true, i
             </>
           )}
         </span>
-        <button type="button" className="ads-iconbtn" aria-expanded={open} aria-label={open ? `Zwiń: ${title}` : `Rozwiń: ${title}`} onClick={() => setOpen((o) => !o)}>
+        <button type="button" className="ads-iconbtn" aria-expanded={open} aria-label={open ? t("Zwiń: {title}", { title }) : t("Rozwiń: {title}", { title })} onClick={() => setOpen((o) => !o)}>
           <Icon name="chevron" size={18} className={open ? "ads-rot-270" : "ads-rot90"} />
         </button>
       </div>

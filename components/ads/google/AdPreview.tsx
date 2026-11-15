@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Ad, GoogleSettings, Rsa } from "@/lib/ads/model";
+import { useTx } from "../i18n";
 import { Icon } from "../ui";
 
 /**
@@ -39,6 +40,7 @@ function displayUrl(url: string, path1: string, path2: string): { host: string; 
 
 /** Podgląd reklamy tekstowej w wynikach wyszukiwania: telefon albo komputer, z przełączaniem kombinacji. */
 export function SerpPreview({ ad, settings, business, query }: { ad: Ad | undefined; settings: GoogleSettings | undefined; business: string; query: string }) {
+  const t = useTx();
   const [device, setDevice] = useState<"mobile" | "desktop">("mobile");
   const [i, setI] = useState(0);
   const rsa = ad?.rsa;
@@ -49,15 +51,15 @@ export function SerpPreview({ ad, settings, business, query }: { ad: Ad | undefi
   const callouts = (settings?.callouts ?? []).filter((s) => s.trim());
 
   return (
-    <aside className="gg-preview" aria-label="Podgląd reklamy">
+    <aside className="gg-preview" aria-label={t("Podgląd reklamy")}>
       <div className="gg-preview__bar">
-        <span>Podgląd</span>
+        <span>{t("Podgląd")}</span>
         <span className="gg-preview__nav">
           <button type="button" className={`gg-btn gg-btn--small${mobile ? " gg-chip--blue" : ""}`} onClick={() => setDevice("mobile")} aria-pressed={mobile}>
-            Telefon
+            {t("Telefon")}
           </button>
           <button type="button" className={`gg-btn gg-btn--small${!mobile ? " gg-chip--blue" : ""}`} onClick={() => setDevice("desktop")} aria-pressed={!mobile}>
-            Komputer
+            {t("Komputer")}
           </button>
         </span>
       </div>
@@ -66,7 +68,7 @@ export function SerpPreview({ ad, settings, business, query }: { ad: Ad | undefi
           <Icon name="search" size={15} /> {query}
         </div>
         {c.heads.length === 0 ? (
-          <p className="gg-serp__empty">Dodaj nagłówki i teksty reklamy, żeby zobaczyć podgląd.</p>
+          <p className="gg-serp__empty">{t("Dodaj nagłówki i teksty reklamy, żeby zobaczyć podgląd.")}</p>
         ) : (
           <>
             <div className="gg-serp__sponsored">Sponsorowane</div>
@@ -110,12 +112,12 @@ export function SerpPreview({ ad, settings, business, query }: { ad: Ad | undefi
       </div>
       {rsa && c.heads.length > 0 && (
         <div className="gg-preview__bar">
-          <span className="gg-help">Kombinacja {i + 1}. Google składa reklamę z Twoich nagłówków i tekstów.</span>
+          <span className="gg-help">{t("Kombinacja {n}. Google składa reklamę z Twoich nagłówków i tekstów.", { n: i + 1 })}</span>
           <span className="gg-preview__nav">
-            <button type="button" className="ads-iconbtn" aria-label="Poprzednia kombinacja" disabled={i === 0} onClick={() => setI((x) => Math.max(0, x - 1))}>
+            <button type="button" className="ads-iconbtn" aria-label={t("Poprzednia kombinacja")} disabled={i === 0} onClick={() => setI((x) => Math.max(0, x - 1))}>
               <Icon name="back" size={16} />
             </button>
-            <button type="button" className="ads-iconbtn" aria-label="Następna kombinacja" onClick={() => setI((x) => x + 1)}>
+            <button type="button" className="ads-iconbtn" aria-label={t("Następna kombinacja")} onClick={() => setI((x) => x + 1)}>
               <Icon name="chevron" size={16} />
             </button>
           </span>
