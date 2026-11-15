@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { AdsClient } from "@/components/ads/AdsClient";
+import { AgencyClient } from "@/components/agency/AgencyClient";
 import { GameClient } from "@/components/game/GameClient";
 import { JoinScreen } from "@/components/game/JoinForms";
 import { CODE_RE } from "@/lib/game/clock";
@@ -18,6 +19,7 @@ export default async function GraSession({ params }: { params: Promise<{ code: s
   if (player) {
     // Symulator kampanii ma własnego klienta (menedżer reklam zamiast mapy i zadań).
     if (packMeta(session.game).kind === "sim") return <AdsClient code={code} />;
+    if (packMeta(session.game).kind === "agency") return <AgencyClient code={code} />;
     return <GameClient code={code} packId={session.game} lang={player.lang} />;
   }
 

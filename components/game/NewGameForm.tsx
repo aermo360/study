@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Field, btnCls } from "@/components/panel/ui";
 
-export type PackChoice = { id: string; kind: "quest" | "sim"; name: string; course: string; defaultTitle: string; defaultMinutes: number; teamNames: string[]; tasks: number; minutes: number };
+export type PackChoice = { id: string; kind: "quest" | "sim" | "agency"; name: string; course: string; defaultTitle: string; defaultMinutes: number; teamNames: string[]; tasks: number; minutes: number };
 
 /** Formularz nowej gry: wybór gry podstawia domyślny tytuł, czas i nazwy drużyn. */
 export function NewGameForm({
@@ -17,7 +17,7 @@ export function NewGameForm({
 }) {
   const [packId, setPackId] = useState(packs[0]?.id ?? "html");
   const pack = packs.find((p) => p.id === packId) ?? packs[0];
-  const [teamMode, setTeamMode] = useState<"fixed" | "open">("fixed");
+  const [teamMode, setTeamMode] = useState<"fixed" | "open">(pack.kind === "agency" ? "open" : "fixed");
   const open = teamMode === "open";
   return (
     <form action={action} className="grid gap-4 sm:grid-cols-2" key={pack.id}>
@@ -26,10 +26,13 @@ export function NewGameForm({
         {packs.map((p) => (
           <label key={p.id} className={`flex cursor-pointer flex-col rounded-xl border px-4 py-3 text-sm ${p.id === pack.id ? "border-accent bg-accent-soft" : "border-line"}`}>
             <span className="flex items-center gap-2 font-semibold">
-              <input type="radio" name="game" value={p.id} checked={p.id === pack.id} onChange={() => setPackId(p.id)} /> {p.name}
+              <input type="radio" name="game" value={p.id} checked={p.id === pack.id} onChange={() => {
+                  setPackId(p.id);
+                  setTeamMode(p.kind === "agency" ? "open" : "fixed");
+                }} /> {p.name}
             </span>
             <span className="text-xs text-muted">
-              {p.course} · {p.tasks} {p.kind === "sim" ? "scenariuszy" : "zadań"}, ok. {p.minutes} min
+              {p.course} · {p.tasks} {p.kind === "sim" ? "scenariuszy" : p.kind === "agency" ? "klientów" : "zadań"}, ok. {p.minutes} min
             </span>
           </label>
         ))}

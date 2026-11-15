@@ -6,6 +6,7 @@ import { clockOf, listSessions, playersOf } from "@/lib/game/data";
 import { NewGameForm, type PackChoice } from "@/components/game/NewGameForm";
 import { availablePacks, packMeta } from "@/lib/game/packs";
 import { tasksOf } from "@/lib/game/packs/tasks";
+import { CLIENTS } from "@/lib/agency/clients";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
 import { formatWarsaw } from "@/lib/time";
 import { createGame } from "./actions";
@@ -19,6 +20,9 @@ export default async function GamesPage() {
   const [sessions, groups] = await Promise.all([listSessions(), listGroupsOverview(new Date())]);
   const counts = await Promise.all(sessions.map((s) => playersOf(s.id).then((p) => p.filter((x) => !x.kicked).length)));
   const packs: PackChoice[] = availablePacks().map((p) => {
+    if (p.kind === "agency") {
+      return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: CLIENTS.length, minutes: p.defaultMinutes };
+    }
     if (p.kind === "sim") {
       return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: SCENARIO_LIST.length, minutes: SCENARIO_LIST.reduce((s, x) => s + x.minutes, 0) };
     }

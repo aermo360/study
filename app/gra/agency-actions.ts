@@ -1,0 +1,443 @@
+"use server";
+
+/**
+ * Akcje „Wojny agencji” (paczka „agencje”). Tylko po polsku, bez funkcji tłumaczącej (jak ads-actions.ts).
+ * Kampanie zleceń używają tych samych workspace'ów co symulator; ten plik daje im backend drużynowy (stery).
+ */
+import { z } from "zod";
+import { CODE_RE } from "@/lib/game/clock";
+import { addEvent, clockOf, currentPlayer, sessionByCode, teamsOf, type GamePlayerRow, type GameSessionRow } from "@/lib/game/data";
+import { gradeFor, validateFor } from "@/lib/ads/engine";
+import { resultsView, type ResultsView } from "@/lib/ads/results";
+import type { Campaign, Grade } from "@/lib/ads/model";
+import { campaignSchema } from "@/lib/ads/schema";
+import { publicScenario, type Scenario } from "@/lib/ads/scenario-types";
+import { creativeOf } from "@/lib/ads/creatives/library";
+import { hashSeed } from "@/lib/ads/rng";
+import { takeAttempt } from "@/lib/rate-limit";
+import { canCreateTeam } from "@/lib/game/teams";
+import { clientById, clientsFor } from "@/lib/agency/clients";
+import * as data from "@/lib/agency/data";
+import { rankingOf } from "@/lib/agency/ranking";
+import { phaseOf } from "@/lib/agency/phase";
+import { EVENTS, type AgencyEvent } from "@/lib/agency/events";
+import {
+  ROUNDS,
+  SERVICES,
+  bossEarnings,
+  earningsOf,
+  normalizeSplit,
+  splitCloseness,
+  takeProblem,
+  type Award,
+  type RoundId,
+  type ServiceId,
+  type Split,
+  type Standing,
+} from "@/lib/agency/rules";
+import type { OpenedScenario, PublishOutcome } from "./ads-actions";
+
+type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
+const fail = (error: string) => ({ ok: false as const, error });
+const expired = () => fail("Sesja wygasła. Dołącz ponownie kodem i PIN-em.");
+
+type Ctx = { session: GameSessionRow; player: GamePlayerRow; state: data.AgencyStateRow; round: RoundId; event: string | null };
+
+async function agencyContext(code: string): Promise<Ctx | null> {
+  const parsed = z.string().trim().toUpperCase().regex(CODE_RE).safeParse(code);
+  if (!parsed.success) return null;
+  const session = await sessionByCode(parsed.data);
+  if (!session || session.game !== "agencje") return null;
+  const player = await currentPlayer(session.id);
+  if (!player || player.kicked) return null;
+  return { session, player, ...(await phaseOf(session, await data.stateOf(session.id))) };
+}
+
+function blocked(session: GameSessionRow): string | null {
+  const { status } = clockOf(session);
+  if (status === "lobby") return "Gra jeszcze się nie zaczęła. Poczekajcie na start prowadzącego.";
+  if (status === "paused") return "Pauza: słuchamy prowadzącego.";
+  if (status === "finished") return "Koniec gry. Wyniki są na rzutniku.";
+  return null;
+}
+
+const seedOf = (sessionId: number, teamId: number, scenarioId: string) => hashSeed(sessionId, teamId, scenarioId);
+
+// ── Ranking i stan dla klienta ─────────────────────────────────────────────────
+
+export type ClientPin = {
+  id: string;
+  name: string;
+  pitch: string;
+  fee: number;
+  platform: string;
+  kind: "brief" | "fix";
+  premium: boolean;
+  round: number;
+  x: number;
+  y: number;
+  district: string;
+  takers: { teamId: number; emoji: string; name: string; pct: number | null }[];
+  /** Powód, dla którego moja agencja nie może go wziąć (null = można). */
+  problem: string | null;
+};
+
+export type ContractView = {
+  id: number;
+  clientId: string;
+  name: string;
+  status: string;
+  fee: number;
+  earned: number;
+  pct: number | null;
+  profit: number;
+  final: boolean;
+  split: Split | null;
+  retryReady: boolean;
+  campaigns: { id: number; scenarioId: string; title: string; platform: string; holder: { id: number; nickname: string; emoji: string } | null; mine: boolean; published: boolean; pct: number | null; publishes: number }[];
+  notes: { kind: string; note: string }[];
+};
+
+export type AgencyHome = {
+  status: string;
+  remainingS: number;
+  rev: number;
+  me: { id: number; nickname: string; emoji: string; teamId: number };
+  round: { id: number; name: string; lead: string };
+  event: AgencyEvent | null;
+  clients: ClientPin[];
+  contracts: ContractView[];
+  standings: Standing[];
+  mates: { nickname: string; emoji: string }[];
+  services: { id: ServiceId; name: string; cost: number; text: string }[];
+  awards: Award[] | null;
+  /** Tylko w lobby: drużyny do przejścia albo założenia nowej. */
+  lobby: { teams: { id: number; name: string; emoji: string; size: number }[]; maxTeamSize: number; canCreate: boolean } | null;
+};
+
+/** @param viewing kampania otwarta teraz na ekranie gracza (podtrzymuje jego stery). */
+export async function agencyHome(code: string, viewing?: number): Promise<Result<{ home: AgencyHome }>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const { session, player, round, event } = ctx;
+  if (viewing) await data.heartbeat(session.id, player.id, viewing);
+  const [rank, campaigns] = await Promise.all([rankingOf(session.id), data.campaignsOfSession(session.id)]);
+  const byId = new Map(rank.players.map((p) => [p.id, p]));
+  const teamOf = new Map(rank.teams.map((t) => [t.id, t]));
+  const lite = rank.contracts.map(data.liteOf);
+  const clock = clockOf(session);
+  const clients: ClientPin[] = clientsFor(round).map((c) => ({
+    id: c.id,
+    name: c.name,
+    pitch: c.pitch,
+    fee: c.fee,
+    platform: c.platform,
+    kind: c.kind,
+    premium: !!c.premium,
+    round: c.round,
+    x: c.x,
+    y: c.y,
+    district: c.district,
+    takers: rank.contracts
+      .filter((k) => k.clientId === c.id && k.status !== "dropped")
+      .map((k) => ({ teamId: k.teamId, emoji: teamOf.get(k.teamId)?.emoji ?? "?", name: teamOf.get(k.teamId)?.name ?? "?", pct: k.pct })),
+    problem: takeProblem(c, player.teamId, round, lite),
+  }));
+  const stale = Date.now() - data.HELM_TIMEOUT_S * 1000;
+  const contracts: ContractView[] = rank.contracts
+    .filter((k) => k.teamId === player.teamId && k.status !== "dropped")
+    .map((k) => {
+      const cl = clientById(k.clientId);
+      return {
+        id: k.id,
+        clientId: k.clientId,
+        name: cl?.name ?? k.clientId,
+        status: k.status,
+        fee: k.fee,
+        earned: k.earned,
+        pct: k.pct,
+        profit: k.profit,
+        final: cl?.round === 4,
+        split: k.split ?? null,
+        retryReady: k.retryReady,
+        campaigns: campaigns
+          .filter((c) => c.contractId === k.id)
+          .map((c) => {
+            const h = c.holderPlayerId && c.holderSeenAt && c.holderSeenAt.getTime() > stale ? byId.get(c.holderPlayerId) : undefined;
+            return {
+              id: c.id,
+              scenarioId: c.scenarioId,
+              title: data.scenarioOfCampaign(c, k.teamId)?.title ?? c.scenarioId,
+              platform: c.platform,
+              holder: h ? { id: h.id, nickname: h.nickname, emoji: h.emoji } : null,
+              mine: h?.id === player.id,
+              published: !!c.published,
+              pct: c.grade?.pct ?? null,
+              publishes: c.publishes,
+            };
+          }),
+        notes: rank.purchases.filter((p) => p.contractId === k.id && p.note).map((p) => ({ kind: p.kind, note: p.note! })),
+      };
+    });
+  const info = ROUNDS.find((r) => r.id === round)!;
+  return {
+    ok: true,
+    home: {
+      status: clock.status,
+      remainingS: clock.remainingS,
+      rev: ctx.state.rev,
+      me: { id: player.id, nickname: player.nickname, emoji: player.emoji, teamId: player.teamId },
+      round: { id: info.id, name: info.name, lead: info.lead },
+      event: event ? (EVENTS[event] ?? null) : null,
+      clients,
+      contracts,
+      standings: rank.standings,
+      mates: rank.players.filter((p) => p.teamId === player.teamId && !p.kicked).map((p) => ({ nickname: p.nickname, emoji: p.emoji })),
+      services: (Object.keys(SERVICES) as ServiceId[]).map((id) => ({ id, ...SERVICES[id] })),
+      awards: clock.status === "finished" ? rank.awards() : null,
+      lobby:
+        clock.status === "lobby"
+          ? { teams: rank.teams.map((t) => ({ id: t.id, name: t.name, emoji: t.emoji, size: t.members })), maxTeamSize: session.maxTeamSize, canCreate: canCreateTeam(session.teamMode, rank.teams.length, session.maxTeams) }
+          : null,
+    },
+  };
+}
+
+// ── Zlecenia ─────────────────────────────────────────────────────────────────────
+
+export async function takeClient(code: string, clientId: string): Promise<Result<{ contractId: number; campaignId: number | null }>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const stop = blocked(ctx.session);
+  if (stop) return fail(stop);
+  if (!takeAttempt(`agency-take:${ctx.player.id}`, 20, 60_000)) return fail("Za dużo prób naraz. Odczekaj chwilę.");
+  const client = clientById(String(clientId));
+  if (!client) return fail("Nie ma takiego klienta.");
+  const r = await data.takeContract(ctx.session.id, ctx.player.teamId, ctx.player.id, client, ctx.round);
+  if ("error" in r) return fail(r.error);
+  const teams = await teamsOf(ctx.session.id);
+  const team = teams.find((t) => t.id === ctx.player.teamId);
+  await addEvent({ sessionId: ctx.session.id, kind: "agency:take", teamId: ctx.player.teamId, playerId: ctx.player.id, message: `🤝 ${team?.emoji ?? ""} ${team?.name ?? "Agencja"} bierze zlecenie od klienta ${client.name}` });
+  const mine = (await data.campaignsOfContract(r.contract.id)).find((c) => c.holderPlayerId === ctx.player.id);
+  return { ok: true, contractId: r.contract.id, campaignId: mine?.id ?? null };
+}
+
+/** Porzucenie otwartego zlecenia (zwalnia miejsce w przetargu); opublikowanego nie da się porzucić. */
+export async function dropContract(code: string, contractId: number): Promise<Result<object>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const k = await data.contractById(Number(contractId));
+  if (!k || k.teamId !== ctx.player.teamId) return fail("To nie jest zlecenie Waszej agencji.");
+  if (k.status !== "active") return fail("Opublikowanego zlecenia nie da się porzucić.");
+  await data.setContractStatus(k.id, "dropped");
+  return { ok: true };
+}
+
+async function ownCampaign(ctx: Ctx, campaignId: number): Promise<{ row: data.CampaignRow; contract: data.ContractRow; s: Scenario } | null> {
+  const row = await data.campaignById(Number(campaignId));
+  if (!row?.contractId || row.sessionId !== ctx.session.id) return null;
+  const contract = await data.contractById(row.contractId);
+  if (!contract || contract.teamId !== ctx.player.teamId || contract.status === "dropped") return null;
+  const s = data.scenarioOfCampaign(row, contract.teamId);
+  return s ? { row, contract, s } : null;
+}
+
+export async function claimHelm(code: string, campaignId: number): Promise<Result<object>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const own = await ownCampaign(ctx, campaignId);
+  if (!own) return fail("To nie jest kampania Waszej agencji.");
+  if (!(await data.claimHelm(own.row.id, ctx.player.id))) return fail("Stery trzyma ktoś z drużyny. Poproś, żeby je oddał(a), albo poczekaj minutę.");
+  return { ok: true };
+}
+
+export async function releaseHelm(code: string, campaignId: number): Promise<Result<object>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  await data.releaseHelm(Number(campaignId), ctx.player.id);
+  return { ok: true };
+}
+
+/** Podgląd kampanii dla osoby bez sterów: szkic na żywo, wyniki i ocena (bez edycji). */
+export async function viewCampaign(code: string, campaignId: number): Promise<Result<{ draft: Campaign; revision: number; scenario: ReturnType<typeof publicScenario>; grade: Grade | null; results: ResultsView | null }>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const own = await ownCampaign(ctx, campaignId);
+  if (!own) return fail("To nie jest kampania Waszej agencji.");
+  const draft = campaignSchema.safeParse(own.row.draft);
+  return { ok: true, draft: draft.success ? draft.data : own.s.start, revision: own.row.revision, scenario: publicScenario(own.s), grade: own.row.grade ?? null, results: resultsOf(ctx, own) };
+}
+
+function resultsOf(ctx: Ctx, own: { row: data.CampaignRow; contract: data.ContractRow; s: Scenario }): ResultsView | null {
+  const published = campaignSchema.safeParse(own.row.published);
+  if (!published.success) return null;
+  return resultsView(own.s, published.data, { seed: seedOf(ctx.session.id, own.contract.teamId, own.s.id), grade: own.row.grade ?? null });
+}
+
+// ── Backend workspace'u (AdsBackend z kluczem = id kampanii) ───────────────────
+
+export async function agencyOpen(code: string, key: string): Promise<Result<{ opened: OpenedScenario }>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const own = await ownCampaign(ctx, Number(key));
+  if (!own) return fail("To nie jest kampania Waszej agencji.");
+  const draft = campaignSchema.safeParse(own.row.draft);
+  return {
+    ok: true,
+    opened: {
+      scenario: { ...publicScenario(own.s), id: String(own.row.id) },
+      draft: draft.success ? draft.data : own.s.start,
+      revision: own.row.revision,
+      published: !!own.row.published,
+      publishes: own.row.publishes,
+      grade: own.row.grade ?? null,
+      results: resultsOf(ctx, own),
+      pacing: "self",
+    },
+  };
+}
+
+export async function agencySave(code: string, key: string, revision: number, draft: unknown): Promise<Result<{ revision: number }> | { ok: false; error: string; conflict: true; revision: number; draft: Campaign }> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  if (!takeAttempt(`agency-save:${ctx.player.id}`, 90, 60_000)) return fail("Za dużo zapisów naraz. Odczekaj chwilę.");
+  const own = await ownCampaign(ctx, Number(key));
+  if (!own) return fail("To nie jest kampania Waszej agencji.");
+  const parsed = campaignSchema.safeParse(draft);
+  if (!parsed.success) return fail("Nie udało się zapisać: nieprawidłowe dane kampanii.");
+  const next = await data.saveDraft(own.row.id, ctx.player.id, Number(revision), parsed.data);
+  if (next === null) {
+    const fresh = (await data.campaignById(own.row.id))!;
+    const freshDraft = campaignSchema.safeParse(fresh.draft);
+    const lost = fresh.holderPlayerId !== ctx.player.id;
+    return {
+      ok: false,
+      conflict: true,
+      error: lost ? "Stery przejął ktoś z drużyny. Wczytano jego wersję; przejmij stery, żeby dalej edytować." : "Kampania zmieniła się w innej karcie. Wczytano najnowszą wersję.",
+      revision: fresh.revision,
+      draft: freshDraft.success ? freshDraft.data : own.s.start,
+    };
+  }
+  return { ok: true, revision: next };
+}
+
+export async function agencyReset(code: string, key: string): Promise<Result<{ draft: Campaign; revision: number }>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const own = await ownCampaign(ctx, Number(key));
+  if (!own) return fail("To nie jest kampania Waszej agencji.");
+  if (!data.holdsHelm(own.row, ctx.player.id)) return fail("Najpierw przejmij stery.");
+  return { ok: true, draft: own.s.start, revision: await data.resetDraft(own.row.id, own.s.start) };
+}
+
+export async function agencyPublish(code: string, key: string, draft: unknown): Promise<Result<{ outcome: PublishOutcome }>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const stop = blocked(ctx.session);
+  if (stop) return fail(stop);
+  if (!takeAttempt(`agency-publish:${ctx.player.id}`, 6, 60_000)) return fail("Za dużo publikacji naraz. Odczekaj minutę.");
+  const own = await ownCampaign(ctx, Number(key));
+  if (!own) return fail("To nie jest kampania Waszej agencji.");
+  if (!data.holdsHelm(own.row, ctx.player.id)) return fail("Publikuje osoba, która trzyma stery. Przejmij je najpierw.");
+  const parsed = campaignSchema.safeParse(draft);
+  if (!parsed.success) return fail("Nieprawidłowe dane kampanii.");
+  const issues = validateFor(own.s, parsed.data);
+  if (issues.some((i) => i.level === "error")) return { ok: true, outcome: { issues } };
+
+  // „Druga szansa”: ta publikacja liczy się jak pierwsza.
+  const attempt = own.contract.retryReady ? 1 : own.row.publishes + 1;
+  const grade = gradeFor(own.s, parsed.data, attempt);
+  const saved = await data.publishCampaign(own.row.id, parsed.data, grade);
+  const results = resultsOf(ctx, { ...own, row: saved })!;
+  await settleContract(ctx, own.contract);
+  const teams = await teamsOf(ctx.session.id);
+  const team = teams.find((t) => t.id === ctx.player.teamId);
+  const client = clientById(own.contract.clientId);
+  await addEvent({
+    sessionId: ctx.session.id,
+    kind: "agency:publish",
+    teamId: ctx.player.teamId,
+    playerId: ctx.player.id,
+    message: `📣 ${team?.emoji ?? ""} ${team?.name ?? "Agencja"}: kampania dla ${client?.name ?? "klienta"} wystartowała (${grade.pct}%)`,
+  });
+  return { ok: true, outcome: { grade, results, revision: saved.revision, publishes: saved.publishes } };
+}
+
+/** Przelicza wynik zlecenia z opublikowanych kampanii (przychód, ocena, zysk klienta, odrzucone reklamy). */
+async function settleContract(ctx: Ctx, contract: data.ContractRow): Promise<void> {
+  const client = clientById(contract.clientId);
+  const rows = await data.campaignsOfContract(contract.id);
+  let profit = 0;
+  let rejected = 0;
+  const pcts: (number | null)[] = [];
+  for (const row of rows) {
+    const s = data.scenarioOfCampaign(row, contract.teamId);
+    const published = campaignSchema.safeParse(row.published);
+    if (!s || !published.success || !row.grade) {
+      pcts.push(null);
+      continue;
+    }
+    const view = resultsView(s, published.data, { seed: seedOf(ctx.session.id, contract.teamId, s.id), grade: row.grade });
+    profit += view.sim.profit;
+    rejected += Object.values(view.policy).flat().filter((f) => f.level === "reject").length;
+    pcts.push(row.grade.pct);
+  }
+  const done = pcts.filter((p): p is number => p !== null);
+  if (!done.length) return;
+  const pct = Math.round(done.reduce((a, b) => a + b, 0) / done.length);
+  const earned =
+    client?.round === 4
+      ? bossEarnings(contract.fee, pcts, splitCloseness(normalizeSplit(contract.split ?? {}), BOSS_OPTIMAL), profit)
+      : earningsOf(contract.fee, pct, profit);
+  await data.updateContract(contract.id, { status: "published", pct, profit: Math.round(profit), rejected, earned, retryReady: false });
+}
+
+/** Ukryte optimum podziału budżetu w finale (zastąpione danymi klienta-bossa, gdy będzie gotowy). */
+const BOSS_OPTIMAL: Split = { meta: 0.45, tiktok: 0.3, google: 0.25 };
+
+/** Finał: podział budżetu między platformy (zapisywany, liczy się przy publikacji). */
+export async function setSplit(code: string, contractId: number, split: Partial<Split>): Promise<Result<{ split: Split }>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const k = await data.contractById(Number(contractId));
+  if (!k || k.teamId !== ctx.player.teamId || clientById(k.clientId)?.round !== 4) return fail("Podział budżetu ustawiacie tylko w finale.");
+  const next = normalizeSplit(split);
+  await data.updateContract(k.id, { split: next });
+  if (k.status === "published") await settleContract(ctx, { ...k, split: next });
+  return { ok: true, split: next };
+}
+
+// ── Usługi agencji ───────────────────────────────────────────────────────────────
+
+export async function buyService(code: string, contractId: number, kind: string): Promise<Result<{ note: string }>> {
+  const ctx = await agencyContext(code);
+  if (!ctx) return expired();
+  const stop = blocked(ctx.session);
+  if (stop) return fail(stop);
+  if (!(kind in SERVICES)) return fail("Nie ma takiej usługi.");
+  const id = kind as ServiceId;
+  const k = await data.contractById(Number(contractId));
+  if (!k || k.teamId !== ctx.player.teamId || k.status === "dropped") return fail("Wybierz zlecenie Waszej agencji.");
+  const rows = await data.campaignsOfContract(k.id);
+  const row = rows.find((r) => r.holderPlayerId === ctx.player.id) ?? rows[0];
+  const s = row ? data.scenarioOfCampaign(row, k.teamId) : null;
+  if (!row || !s) return fail("To zlecenie nie ma kampanii.");
+
+  let note = "";
+  if (id === "strategist") {
+    const draft = campaignSchema.safeParse(row.draft);
+    const g = draft.success ? gradeFor(s, draft.data, 1) : null;
+    const miss = g?.items.filter((i) => !i.ok).sort((a, b) => b.max - b.earned - (a.max - a.earned))[0];
+    note = miss ? `Strateg: „${miss.label}”. ${miss.fix ?? miss.why}` : "Strateg: wersja robocza wygląda dobrze. Sprawdźcie jeszcze teksty i daty.";
+  } else if (id === "research") {
+    const files = s.truth.bestCreatives.map((c) => creativeOf(c)?.file ?? c);
+    note = files.length ? `Badanie rynku: najlepiej trafią materiały ${files.map((f) => `„${f}”`).join(", ")}.` : "Badanie rynku: w tej kampanii liczą się słowa kluczowe i teksty reklam, nie obrazy.";
+  } else {
+    note = "Druga szansa: najbliższa ponowna publikacja bez kary.";
+  }
+  const rank = await rankingOf(ctx.session.id);
+  const r = await data.buy(ctx.session.id, k.teamId, k.id, id, SERVICES[id].cost, async () => rank.standings.find((x) => x.id === k.teamId)?.cash ?? 0, note);
+  if ("error" in r) return fail(r.error);
+  if (id === "retry") await data.updateContract(k.id, { retryReady: true });
+  return { ok: true, note };
+}

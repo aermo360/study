@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { AdsPanel } from "@/components/ads/panel/AdsPanel";
+import { AgencyPanel } from "@/components/agency/AgencyPanel";
 import { ConfirmButton } from "@/components/panel/ConfirmButton";
 import { CopyLink } from "@/components/panel/CopyLink";
 import { Card, Empty, PageTitle } from "@/components/panel/ui";
@@ -140,10 +141,12 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                       </button>
                     )}
                   </form>
-                  <span className="num text-sm text-muted">
-                    {t.score} pkt (średnio {t.average}
-                    {t.bonus ? ` + bonus ${t.bonus}` : ""})
-                  </span>
+                  {pack.kind !== "agency" && (
+                    <span className="num text-sm text-muted">
+                      {t.score} pkt (średnio {t.average}
+                      {t.bonus ? ` + bonus ${t.bonus}` : ""})
+                    </span>
+                  )}
                 </div>
                 <ul className="flex flex-col gap-2">
                   {players
@@ -183,6 +186,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
       </Card>
 
       {pack.kind === "sim" && <AdsPanel gameId={gameId} players={players} />}
+      {pack.kind === "agency" && <AgencyPanel session={session} />}
 
       {pack.kind === "quest" && (
         <Card title="Co sprawia problem" i={3} aside="Odsetek błędów, kilku prób i podpowiedzi">

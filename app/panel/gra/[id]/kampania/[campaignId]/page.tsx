@@ -11,6 +11,7 @@ import { hashSeed } from "@/lib/ads/rng";
 import { publicScenario } from "@/lib/ads/scenario-types";
 import { scenarioFor } from "@/lib/ads/scenarios";
 import { playersByIds, sessionById } from "@/lib/game/data";
+import { contractById } from "@/lib/agency/data";
 import "@/app/gra/ads.css";
 
 export const metadata = { title: "Kampania studenta · Study" };
@@ -24,11 +25,14 @@ export default async function CampaignView({ params }: { params: Promise<{ id: s
   if (!row || row.sessionId !== Number(p.id)) notFound();
   const session = await sessionById(row.sessionId);
   const [player] = await playersByIds([row.playerId]);
-  const s = scenarioFor(row.scenarioId, row.playerId);
+  // „Wojna agencji”: kampania należy do zlecenia drużyny (wariant i ziarno symulacji z drużyny, nie z gracza).
+  const contract = row.contractId ? await contractById(row.contractId) : null;
+  const owner = contract ? contract.teamId : row.playerId;
+  const s = scenarioFor(row.scenarioId, owner);
   if (!session || !s) notFound();
   const published = parseCampaign(row.published);
   const draft = parseCampaign(row.draft) ?? s.start;
-  const seed = hashSeed(session.id, row.playerId, s.id);
+  const seed = hashSeed(session.id, owner, s.id);
   let sim = null;
   let shown = published ?? draft;
   let decisions: Awaited<ReturnType<typeof decisionsOf>> = [];

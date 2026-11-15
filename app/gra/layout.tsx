@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./gra.css";
 import "./ads.css";
+import "./agency.css";
 
 export const metadata: Metadata = {
   title: "Bitwa · gra drużynowa z zajęć",

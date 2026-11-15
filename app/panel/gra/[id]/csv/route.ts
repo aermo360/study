@@ -2,6 +2,8 @@ import { cookies } from "next/headers";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
 import { campaignsOfSession, configOf } from "@/lib/ads/data";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
+import { clientById } from "@/lib/agency/clients";
+import { rankingOf } from "@/lib/agency/ranking";
 import { sessionById, standingsOf, teamsOf } from "@/lib/game/data";
 
 /** Komórka CSV. Tekst zaczynający się od = + - @ dostaje apostrof, żeby arkusz nie potraktował go jak formuły (nick „-2+3”). */
@@ -37,6 +39,20 @@ export async function GET(_req: Request, ctx: RouteContext<"/panel/gra/[id]/csv"
           return [c?.grade?.pct ?? "", c?.grade?.points ?? "", c?.publishes ?? 0];
         }),
       ]),
+    ];
+  }
+  if (session.game === "agencje") {
+    // Wojna agencji: agencja, gotówka, reputacja i każde zlecenie (ocena, przychód, zysk klienta).
+    const rank = await rankingOf(id);
+    rows = [
+      ["miejsce", "agencja", "gotówka", "przychód", "usługi", "gwiazdki", "zlecenie", "status", "ocena %", "przychód ze zlecenia", "zysk klienta", "odrzucone reklamy", "członkowie"],
+      ...rank.standings.flatMap((t) => {
+        const members = rank.players.filter((p) => p.teamId === t.id && !p.kicked).map((p) => p.nickname).join(", ");
+        const own = rank.contracts.filter((k) => k.teamId === t.id);
+        const head = [t.rank, t.name, t.cash, t.earned, t.spent, t.stars];
+        if (!own.length) return [[...head, "", "", "", "", "", "", members]];
+        return own.map((k) => [...head, clientById(k.clientId)?.name ?? k.clientId, k.status, k.pct ?? "", k.earned, k.profit, k.rejected, members]);
+      }),
     ];
   }
   const csv = "﻿" + rows.map((r) => r.map(cell).join(";")).join("\r\n");
