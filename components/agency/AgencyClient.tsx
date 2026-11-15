@@ -5,6 +5,7 @@ import { switchTeam } from "@/app/gra/actions";
 import { agencyOpen, buyService, claimHelm, clientBrief, dropContract, releaseHelm, setSplit, takeClient, viewCampaign, type AgencyHome, type ClientPin, type ContractView } from "@/app/gra/agency-actions";
 import type { OpenedScenario } from "@/app/gra/ads-actions";
 import { GoogleWorkspace } from "@/components/ads/google/GoogleWorkspace";
+import { RedditWorkspace } from "@/components/ads/reddit/RedditWorkspace";
 import { MetaWorkspace } from "@/components/ads/meta/MetaWorkspace";
 import { TikTokWorkspace } from "@/components/ads/tiktok/TikTokWorkspace";
 import { CampaignReadonly } from "@/components/ads/panel/CampaignReadonly";
@@ -22,7 +23,7 @@ import { teamBackend } from "./teamBackend";
 type Home = AgencyHome & { serverNow: number };
 type BriefView = { title: string; lead: string; paragraphs: string[]; facts: { label: string; value: string }[] };
 
-const WORKSPACES = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace } as const;
+const WORKSPACES = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace, reddit: RedditWorkspace } as const;
 
 function hashCampaign(): number | null {
   const m = /[#&]k=(\d+)/.exec(window.location.hash);
@@ -244,7 +245,7 @@ function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () =>
     <main className="agency-page agency-lobby">
       <section className="agency-card">
         <h1>{t("Czekamy na start")}</h1>
-        <p className="agency-lead">{t("Jesteście agencją reklamową. Wszyscy klienci są już na mapie miasta (kliknijcie, żeby przeczytać brief), a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka i Google.")}</p>
+        <p className="agency-lead">{t("Jesteście agencją reklamową. Wszyscy klienci są już na mapie miasta (kliknijcie, żeby przeczytać brief), a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka, Google i Reddita.")}</p>
         <ol className="agency-rules">
           <li>
             <strong>{t("Bierzcie zlecenia.")}</strong> {t("Klient przyjmuje najwyżej {agencies}, więc liczy się refleks. Najlepsza ocena u klienta daje premię „klient poleca”.", { agencies: fmt.plural(home.limits.perClient, "{n} agencję", "{n} agencje", "{n} agencji") })}
@@ -681,13 +682,13 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
       </>
     );
   if (!opened) return strip;
-  const Workspace = opened.scenario.platform !== "reddit" ? WORKSPACES[opened.scenario.platform] : null;
+  const Workspace = WORKSPACES[opened.scenario.platform] ?? null;
   return (
     <>
       {strip}
       <div className="ads-root agency-ads">
         <div className="ads-ribbon" role="note">
-          <strong>{t("Symulator do nauki")}</strong> · {t("to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka czy Google. Budżety są wirtualne.")}
+          <strong>{t("Symulator do nauki")}</strong> · {t("to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka, Google czy Reddita. Budżety są wirtualne.")}
         </div>
         {Workspace ? <Workspace backend={backend} opened={opened} rev={0} onBack={onBack} onChanged={onChanged} /> : <p className="ads-page">{t("Ta platforma nie jest dostępna.")}</p>}
       </div>

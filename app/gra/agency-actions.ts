@@ -467,7 +467,7 @@ function bossInfo(lang: Lang): NonNullable<ContractView["boss"]> {
   return { total: BOSS.totalBudget, min: { ...BOSS.minAmount }, brief: { paragraphs: brief.paragraphs.map((t) => t.replace(/\s*Twoja część na [^.]*zł\./, "")), facts: brief.facts.filter((f) => !/budżet/i.test(f.label)) } };
 }
 
-const PLATFORM_NAME: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google" };
+const PLATFORM_NAME: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google", reddit: "Reddit" };
 
 // ── Usługi agencji ───────────────────────────────────────────────────────────────
 

@@ -28,6 +28,7 @@ export const CLIENTS: AgencyClient[] = [
   // Runda 1: krótkie zlecenia (ok. 10 min) na rozgrzewkę, po jednym na platformę, plus kawiarnia.
   { id: "pazurek", name: "Pazurek", pitch: "Groomer ma wolne terminy i chce rezerwacji.", round: 1, fee: 1000, platform: "meta", kind: "brief", scenarios: ["meta-brief-pazurek"], x: 13, y: 16, district: "Stare Miasto" },
   { id: "knot", name: "Knot", pitch: "Świece sojowe ze sklepu internetowego wchodzą na TikToka.", round: 1, fee: 1000, platform: "tiktok", kind: "brief", scenarios: ["tiktok-brief-knot"], x: 38, y: 16, district: "Kampus" },
+  { id: "smocza-kosc", name: "Smocza Kość", pitch: "Rękodzielniczka chce sprzedać kości do RPG graczom z Reddita.", round: 1, fee: 1000, platform: "reddit", kind: "brief", scenarios: ["reddit-brief-kosc"], x: 71, y: 50, district: "Kampus" },
   { id: "lekki-karton", name: "Lekki Karton", pitch: "Firma przeprowadzkowa chce telefonów z wyszukiwarki.", round: 1, fee: 1100, platform: "google", kind: "brief", scenarios: ["google-brief-karton"], x: 62, y: 16, district: "Przemysłowa" },
   { id: "ziarno", name: "Ziarno", pitch: "Nowa kawiarnia chce gości z okolicy.", round: 1, fee: 1200, platform: "meta", kind: "brief", scenarios: ["meta-brief-kawiarnia"], x: 11, y: 50, district: "Rynek" },
   // Runda 2 (Black Friday): sprzedaż i pierwsze „napraw konto”.

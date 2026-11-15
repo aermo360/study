@@ -21,6 +21,7 @@
   --agency-meta: #1877f2;
   --agency-tiktok: #fe2c55;
   --agency-google: #188038;
+  --agency-reddit: #ff4500;
   --agency-multi: #7c3aed;
   --agency-gold: #f5b700;
   --agency-ground: #eef1f6;
@@ -113,6 +114,7 @@
 .agency-pin--meta { --pin: var(--agency-meta); }
 .agency-pin--tiktok { --pin: var(--agency-tiktok); }
 .agency-pin--google { --pin: var(--agency-google); }
+.agency-pin--reddit { --pin: var(--agency-reddit); }
 .agency-pin--multi { --pin: var(--agency-multi); }
 .agency-pin.is-full:not(.is-mine) { opacity: 0.55; }
 .agency-pin.is-mine { box-shadow: 0 0 0 3px var(--agency-ok), var(--agency-shadow); }
@@ -139,6 +141,7 @@
 .agency-tag--meta { color: var(--agency-meta); }
 .agency-tag--tiktok { color: var(--agency-tiktok); }
 .agency-tag--google { color: var(--agency-google); }
+.agency-tag--reddit { color: var(--agency-reddit); }
 .agency-tag--multi { color: var(--agency-multi); }
 .agency-tag--premium { color: var(--agency-warn-ink); background: var(--agency-warn-soft); }
 

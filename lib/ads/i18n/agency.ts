@@ -1,5 +1,6 @@
 /** Przekłady obszaru „agency” (gra „Wojna agencji”: interfejs gracza, komunikaty serwera, rundy, usługi, klienci, wydarzenia). */
 export const UK: Record<string, string> = {
+  "Rękodzielniczka chce sprzedać kości do RPG graczom z Reddita.": "Майстриня хоче продати кубики для RPG гравцям з Reddit.",
   "Sesja wygasła. Odśwież stronę i dołącz ponownie nickiem i PIN-em.": "Сесія завершилася. Онови сторінку й приєднайся знову з ніком і PIN-кодом.",
   "Łączę z miastem…": "З’єднуюся з містом…",
   "Wojna": "Війна",
@@ -14,7 +15,7 @@ export const UK: Record<string, string> = {
   "Zapisz go albo zrób zdjęcie. Nikomu nie podawaj.": "Запиши його або сфотографуй. Нікому не повідомляй.",
   "Zapisałem, gramy →": "Записав, граємо →",
   "Czekamy na start": "Чекаємо на старт",
-  "Jesteście agencją reklamową. Wszyscy klienci są już na mapie miasta (kliknijcie, żeby przeczytać brief), a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka i Google.": "Ви — рекламна агенція. Усі клієнти вже на мапі міста (натисніть, щоб прочитати бриф), а ви робите для них кампанії в рекламних кабінетах Meta, TikTok і Google.",
+  "Jesteście agencją reklamową. Wszyscy klienci są już na mapie miasta (kliknijcie, żeby przeczytać brief), a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka, Google i Reddita.": "Ви — рекламна агенція. Усі клієнти вже на мапі міста (натисніть, щоб прочитати бриф), а ви робите для них кампанії в рекламних кабінетах Meta, TikTok, Google і Reddit.",
   "Bierzcie zlecenia.": "Беріть замовлення.",
   "Klient przyjmuje najwyżej {agencies}, więc liczy się refleks. Najlepsza ocena u klienta daje premię „klient poleca”.": "Клієнт бере щонайбільше {agencies}, тож важить швидкість. Найкраща оцінка в клієнта дає бонус «клієнт рекомендує».",
   "Stery ma jedna osoba.": "Кермо в однієї людини.",
@@ -78,7 +79,7 @@ export const UK: Record<string, string> = {
   "Oddaj stery": "Віддати кермо",
   "Stery są wolne dopiero, gdy trzymający je odda albo minie minuta bez jego aktywności.": "Кермо звільняється, лише коли той, хто його тримає, віддасть його або мине хвилина без його активності.",
   "Symulator do nauki": "Навчальний симулятор",
-  "to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka czy Google. Budżety są wirtualne.": "це не справжній рекламний кабінет і не продукт Meta, TikTok чи Google. Бюджети віртуальні.",
+  "to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka, Google czy Reddita. Budżety są wirtualne.": "це не справжній рекламний кабінет і не продукт Meta, TikTok, Google чи Reddit. Бюджети віртуальні.",
   "Ta platforma nie jest dostępna.": "Ця платформа недоступна.",
   "Wczytuję podgląd…": "Завантажую перегляд…",
   "Podgląd na żywo (bez edycji). Podpowiadajcie osobie przy sterach albo przejmijcie stery, gdy je odda.": "Перегляд наживо (без редагування). Підказуйте тому, хто тримає кермо, або візьміть кермо, коли він його віддасть.",
@@ -189,6 +190,7 @@ export const UK: Record<string, string> = {
   "Pracoholicy": "Трудоголіки",
 };
 export const RU: Record<string, string> = {
+  "Rękodzielniczka chce sprzedać kości do RPG graczom z Reddita.": "Мастерица хочет продать кубики для RPG игрокам с Reddit.",
   "Sesja wygasła. Odśwież stronę i dołącz ponownie nickiem i PIN-em.": "Сессия истекла. Обнови страницу и присоединись снова с ником и PIN-кодом.",
   "Łączę z miastem…": "Соединяюсь с городом…",
   "Wojna": "Война",
@@ -203,7 +205,7 @@ export const RU: Record<string, string> = {
   "Zapisz go albo zrób zdjęcie. Nikomu nie podawaj.": "Запиши его или сфотографируй. Никому не сообщай.",
   "Zapisałem, gramy →": "Записал, играем →",
   "Czekamy na start": "Ждём старта",
-  "Jesteście agencją reklamową. Wszyscy klienci są już na mapie miasta (kliknijcie, żeby przeczytać brief), a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka i Google.": "Вы — рекламное агентство. Все клиенты уже на карте города (нажмите, чтобы прочитать бриф), а вы делаете для них кампании в рекламных кабинетах Meta, TikTok и Google.",
+  "Jesteście agencją reklamową. Wszyscy klienci są już na mapie miasta (kliknijcie, żeby przeczytać brief), a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka, Google i Reddita.": "Вы — рекламное агентство. Все клиенты уже на карте города (нажмите, чтобы прочитать бриф), а вы делаете для них кампании в рекламных кабинетах Meta, TikTok, Google и Reddit.",
   "Bierzcie zlecenia.": "Берите заказы.",
   "Klient przyjmuje najwyżej {agencies}, więc liczy się refleks. Najlepsza ocena u klienta daje premię „klient poleca”.": "Клиент берёт не больше {agencies}, так что важна скорость. Лучшая оценка у клиента даёт бонус «клиент рекомендует».",
   "Stery ma jedna osoba.": "Руль у одного человека.",
@@ -267,7 +269,7 @@ export const RU: Record<string, string> = {
   "Oddaj stery": "Отдать руль",
   "Stery są wolne dopiero, gdy trzymający je odda albo minie minuta bez jego aktywności.": "Руль освобождается, только когда держащий его отдаст или пройдёт минута без его активности.",
   "Symulator do nauki": "Учебный симулятор",
-  "to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka czy Google. Budżety są wirtualne.": "это не настоящий рекламный кабинет и не продукт Meta, TikTok или Google. Бюджеты виртуальные.",
+  "to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka, Google czy Reddita. Budżety są wirtualne.": "это не настоящий рекламный кабинет и не продукт Meta, TikTok, Google или Reddit. Бюджеты виртуальные.",
   "Ta platforma nie jest dostępna.": "Эта платформа недоступна.",
   "Wczytuję podgląd…": "Загружаю просмотр…",
   "Podgląd na żywo (bez edycji). Podpowiadajcie osobie przy sterach albo przejmijcie stery, gdy je odda.": "Просмотр вживую (без редактирования). Подсказывайте тому, кто держит руль, или возьмите руль, когда он его отдаст.",
