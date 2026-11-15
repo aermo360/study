@@ -8,6 +8,7 @@
  * umiejscowienia Advantage+ = automatyczne umiejscowienie, budżet kampanii Advantage+ = optymalizacja budżetu kampanii (CBO).
  */
 import { geoOf, usersIn } from "../geo";
+import { tx, type Lang } from "../i18n";
 import type { Aspect, Campaign, Issue } from "../model";
 import { allAds, scheduleDays, isLive } from "../model";
 import type { GoalDef, LocationDef, ObjectiveDef, PlatformDef } from "./types";
@@ -195,99 +196,99 @@ function validUrl(u: string): boolean {
   }
 }
 
-function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined): Issue[] {
+function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined, lang?: Lang): Issue[] {
   const out: Issue[] = [];
   const err = (path: string, message: string) => out.push({ level: "error", path, message });
   const warn = (path: string, message: string) => out.push({ level: "warning", path, message });
 
-  if (!c.name.trim()) err("name", "Nazwij kampanię.");
+  if (!c.name.trim()) err("name", tx(lang, "Nazwij kampanię."));
   const objective = objectives.find((o) => o.id === c.objective);
-  if (!objective) err("objective", "Wybierz cel reklamowy.");
+  if (!objective) err("objective", tx(lang, "Wybierz cel reklamowy."));
   if (c.campaignBudget) {
-    if (!c.budget || !(c.budget.amount > 0)) err("budget", "Podaj budżet kampanii (optymalizacja budżetu kampanii jest włączona).");
-    else if (c.budget.kind === "daily" && c.budget.amount < TIKTOK_MIN_CAMPAIGN_DAILY) err("budget", `Dzienny budżet kampanii musi wynosić co najmniej ${TIKTOK_MIN_CAMPAIGN_DAILY} zł.`);
+    if (!c.budget || !(c.budget.amount > 0)) err("budget", tx(lang, "Podaj budżet kampanii (optymalizacja budżetu kampanii jest włączona)."));
+    else if (c.budget.kind === "daily" && c.budget.amount < TIKTOK_MIN_CAMPAIGN_DAILY) err("budget", tx(lang, "Dzienny budżet kampanii musi wynosić co najmniej {min} zł.", { min: TIKTOK_MIN_CAMPAIGN_DAILY }));
   }
-  if (c.adSets.length === 0) err("adSets", "Kampania musi mieć co najmniej jedną grupę reklam.");
-  else if (!isLive(c)) err("adSets", "Nic się nie wyświetli: włącz kampanię, co najmniej jedną grupę reklam i reklamę w niej.");
+  if (c.adSets.length === 0) err("adSets", tx(lang, "Kampania musi mieć co najmniej jedną grupę reklam."));
+  else if (!isLive(c)) err("adSets", tx(lang, "Nic się nie wyświetli: włącz kampanię, co najmniej jedną grupę reklam i reklamę w niej."));
   const special = c.specialCategories.length > 0;
 
   c.adSets.forEach((s, i) => {
     const p = `adSets.${i}`;
-    if (!s.name.trim()) err(`${p}.name`, "Nazwij grupę reklam.");
+    if (!s.name.trim()) err(`${p}.name`, tx(lang, "Nazwij grupę reklam."));
     const location = objective?.locations.find((l) => l.id === s.conversionLocation);
-    if (objective && !location) err(`${p}.conversionLocation`, "Wybierz lokalizację optymalizacji.");
+    if (objective && !location) err(`${p}.conversionLocation`, tx(lang, "Wybierz lokalizację optymalizacji."));
     const goal = location?.goals.find((g) => g.id === s.performanceGoal);
-    if (location && !goal) err(`${p}.performanceGoal`, "Wybierz cel optymalizacji.");
-    if (goal?.needsPixel && !s.pixel) err(`${p}.pixel`, "Wybierz piksel TikTok, żeby optymalizować pod konwersje.");
-    if (goal?.needsPixel && s.pixel && !s.event) err(`${p}.event`, "Wybierz zdarzenie optymalizacji.");
-    if (location?.id === "app") err(`${p}.conversionLocation`, "To konto nie ma połączonej aplikacji.");
+    if (location && !goal) err(`${p}.performanceGoal`, tx(lang, "Wybierz cel optymalizacji."));
+    if (goal?.needsPixel && !s.pixel) err(`${p}.pixel`, tx(lang, "Wybierz piksel TikTok, żeby optymalizować pod konwersje."));
+    if (goal?.needsPixel && s.pixel && !s.event) err(`${p}.event`, tx(lang, "Wybierz zdarzenie optymalizacji."));
+    if (location?.id === "app") err(`${p}.conversionLocation`, tx(lang, "To konto nie ma połączonej aplikacji."));
     if ((c.bidStrategy === "highest_value" || c.bidStrategy === "roas_goal") && s.performanceGoal !== "value") {
-      err(`${p}.bidStrategy`, "Ta strategia działa tylko z celem optymalizacji „Wartość”.");
+      err(`${p}.bidStrategy`, tx(lang, "Ta strategia działa tylko z celem optymalizacji „Wartość”."));
     }
     if ((c.bidStrategy === "cost_cap" || c.bidStrategy === "bid_cap" || c.bidStrategy === "roas_goal") && !(s.bidAmount && s.bidAmount > 0)) {
-      err(`${p}.bidAmount`, "Podaj kwotę dla wybranej strategii stawek.");
+      err(`${p}.bidAmount`, tx(lang, "Podaj kwotę dla wybranej strategii stawek."));
     }
 
     if (!c.campaignBudget) {
-      if (!s.budget || !(s.budget.amount > 0)) err(`${p}.budget`, "Podaj budżet grupy reklam.");
-      else if (s.budget.kind === "daily" && s.budget.amount < TIKTOK_MIN_DAILY) err(`${p}.budget`, `Dzienny budżet grupy reklam musi wynosić co najmniej ${TIKTOK_MIN_DAILY} zł.`);
+      if (!s.budget || !(s.budget.amount > 0)) err(`${p}.budget`, tx(lang, "Podaj budżet grupy reklam."));
+      else if (s.budget.kind === "daily" && s.budget.amount < TIKTOK_MIN_DAILY) err(`${p}.budget`, tx(lang, "Dzienny budżet grupy reklam musi wynosić co najmniej {min} zł.", { min: TIKTOK_MIN_DAILY }));
     }
     const budget = c.campaignBudget ? c.budget : s.budget;
-    if (budget?.kind === "lifetime" && !s.end) err(`${p}.end`, "Przy budżecie całkowitym ustaw datę zakończenia.");
-    if (s.start < today) err(`${p}.start`, "Data rozpoczęcia jest w przeszłości.");
-    if (s.end && s.end < s.start) err(`${p}.end`, "Data zakończenia jest wcześniejsza niż data rozpoczęcia.");
-    if (s.end && s.end < today) err(`${p}.end`, "Data zakończenia jest w przeszłości.");
+    if (budget?.kind === "lifetime" && !s.end) err(`${p}.end`, tx(lang, "Przy budżecie całkowitym ustaw datę zakończenia."));
+    if (s.start < today) err(`${p}.start`, tx(lang, "Data rozpoczęcia jest w przeszłości."));
+    if (s.end && s.end < s.start) err(`${p}.end`, tx(lang, "Data zakończenia jest wcześniejsza niż data rozpoczęcia."));
+    if (s.end && s.end < today) err(`${p}.end`, tx(lang, "Data zakończenia jest w przeszłości."));
     const days = scheduleDays(s.start, s.end);
     const min = c.campaignBudget ? TIKTOK_MIN_CAMPAIGN_DAILY : TIKTOK_MIN_DAILY;
     if (budget?.kind === "lifetime" && days && budget.amount / days < min) {
-      err(c.campaignBudget ? "budget" : `${p}.budget`, `Budżet całkowity musi dawać co najmniej ${min} zł dziennie.`);
+      err(c.campaignBudget ? "budget" : `${p}.budget`, tx(lang, "Budżet całkowity musi dawać co najmniej {min} zł dziennie.", { min }));
     }
-    if (s.dayparting && s.dayparting.length === 0) err(`${p}.dayparting`, "Zaznacz godziny emisji albo wybierz „Cały dzień”.");
-    else if (s.dayparting && s.dayparting.length < 42) warn(`${p}.dayparting`, "Reklama wyświetla się mniej niż 6 godzin dziennie: budżet będzie wydawany drożej.");
+    if (s.dayparting && s.dayparting.length === 0) err(`${p}.dayparting`, tx(lang, "Zaznacz godziny emisji albo wybierz „Cały dzień”."));
+    else if (s.dayparting && s.dayparting.length < 42) warn(`${p}.dayparting`, tx(lang, "Reklama wyświetla się mniej niż 6 godzin dziennie: budżet będzie wydawany drożej."));
 
     const a = s.audience;
-    if (a.locations.length === 0) err(`${p}.audience.locations`, "Dodaj co najmniej jedną lokalizację.");
-    for (const l of a.locations) if (!geoOf(l.id)) err(`${p}.audience.locations`, "Nieznana lokalizacja.");
-    if (a.ageMin < 13 || a.ageMax > 65 || a.ageMin > a.ageMax) err(`${p}.audience.age`, "Nieprawidłowy przedział wieku.");
+    if (a.locations.length === 0) err(`${p}.audience.locations`, tx(lang, "Dodaj co najmniej jedną lokalizację."));
+    for (const l of a.locations) if (!geoOf(l.id)) err(`${p}.audience.locations`, tx(lang, "Nieznana lokalizacja."));
+    if (a.ageMin < 13 || a.ageMax > 65 || a.ageMin > a.ageMax) err(`${p}.audience.age`, tx(lang, "Nieprawidłowy przedział wieku."));
     if (special) {
-      if (a.ageMin !== 18 || a.ageMax !== 65) err(`${p}.audience.age`, "W kategorii reklam specjalnych wiek musi obejmować 18–55+.");
-      if (a.gender !== "all") err(`${p}.audience.gender`, "W kategorii reklam specjalnych nie można wybrać płci.");
+      if (a.ageMin !== 18 || a.ageMax !== 65) err(`${p}.audience.age`, tx(lang, "W kategorii reklam specjalnych wiek musi obejmować 18–55+."));
+      if (a.gender !== "all") err(`${p}.audience.gender`, tx(lang, "W kategorii reklam specjalnych nie można wybrać płci."));
     } else if (a.ageMin < 18) {
-      warn(`${p}.audience.age`, "Grupa obejmuje osoby 13–17. Wiele produktów (np. alkohol, kredyty, część kosmetyków) wymaga 18+.");
+      warn(`${p}.audience.age`, tx(lang, "Grupa obejmuje osoby 13–17. Wiele produktów (np. alkohol, kredyty, część kosmetyków) wymaga 18+."));
     }
-    if (a.locations.some((l) => l.id === "WORLD")) warn(`${p}.audience.locations`, "Reklama będzie wyświetlana na całym świecie.");
+    if (a.locations.some((l) => l.id === "WORLD")) warn(`${p}.audience.locations`, tx(lang, "Reklama będzie wyświetlana na całym świecie."));
     const users = a.locations.reduce((sum, l) => sum + usersIn(l), 0);
-    if (users > 0 && users < 5000) warn(`${p}.audience.locations`, "Grupa odbiorców jest bardzo mała. Reklama może się nie wyświetlać.");
+    if (users > 0 && users < 5000) warn(`${p}.audience.locations`, tx(lang, "Grupa odbiorców jest bardzo mała. Reklama może się nie wyświetlać."));
 
     const placements = activeTikTokPlacements(s.placements);
-    if (!s.placements.advantage && placements.length === 0) err(`${p}.placements`, "Wybierz co najmniej jedno umiejscowienie.");
+    if (!s.placements.advantage && placements.length === 0) err(`${p}.placements`, tx(lang, "Wybierz co najmniej jedno umiejscowienie."));
 
-    if (s.ads.length === 0) err(`${p}.ads`, "Grupa reklam musi mieć co najmniej jedną reklamę.");
+    if (s.ads.length === 0) err(`${p}.ads`, tx(lang, "Grupa reklam musi mieć co najmniej jedną reklamę."));
     s.ads.forEach((ad, j) => {
       const q = `${p}.ads.${j}`;
-      if (!ad.name.trim()) err(`${q}.name`, "Nazwij reklamę.");
-      if (!ad.identity) err(`${q}.identity`, ad.spark ? "Wybierz konto TikTok i post." : "Ustaw własną tożsamość (nazwę wyświetlaną).");
-      if (ad.media.length === 0) err(`${q}.media`, ad.spark ? "Wybierz post TikTok." : "Dodaj film.");
-      if (ad.format === "carousel" && ad.media.length < 2) err(`${q}.media`, "Karuzela potrzebuje co najmniej 2 obrazów.");
+      if (!ad.name.trim()) err(`${q}.name`, tx(lang, "Nazwij reklamę."));
+      if (!ad.identity) err(`${q}.identity`, ad.spark ? tx(lang, "Wybierz konto TikTok i post.") : tx(lang, "Ustaw własną tożsamość (nazwę wyświetlaną)."));
+      if (ad.media.length === 0) err(`${q}.media`, ad.spark ? tx(lang, "Wybierz post TikTok.") : tx(lang, "Dodaj film."));
+      if (ad.format === "carousel" && ad.media.length < 2) err(`${q}.media`, tx(lang, "Karuzela potrzebuje co najmniej 2 obrazów."));
       const videos = ad.media.map((m) => (m.kind === "upload" ? m.declared.video : null));
-      if (ad.spark && (ad.format === "carousel" || videos.some((v) => v === false))) err(`${q}.media`, "Spark Ads wymaga posta z filmem.");
-      if (!ad.primaryText.trim() && !ad.spark) err(`${q}.primaryText`, "Dodaj tekst reklamy.");
-      if (ad.primaryText.length > LIMITS.primaryText) err(`${q}.primaryText`, `Tekst reklamy może mieć najwyżej ${LIMITS.primaryText} znaków.`);
+      if (ad.spark && (ad.format === "carousel" || videos.some((v) => v === false))) err(`${q}.media`, tx(lang, "Spark Ads wymaga posta z filmem."));
+      if (!ad.primaryText.trim() && !ad.spark) err(`${q}.primaryText`, tx(lang, "Dodaj tekst reklamy."));
+      if (ad.primaryText.length > LIMITS.primaryText) err(`${q}.primaryText`, tx(lang, "Tekst reklamy może mieć najwyżej {max} znaków.", { max: LIMITS.primaryText }));
       if (location && location.id === "website") {
-        if (!ad.url.trim()) err(`${q}.url`, "Podaj adres URL witryny.");
-        else if (!validUrl(ad.url)) err(`${q}.url`, "Adres URL jest nieprawidłowy.");
+        if (!ad.url.trim()) err(`${q}.url`, tx(lang, "Podaj adres URL witryny."));
+        else if (!validUrl(ad.url)) err(`${q}.url`, tx(lang, "Adres URL jest nieprawidłowy."));
       }
-      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, "Brak parametrów UTM: w Google Analytics ruch z TikToka nie będzie odróżniony od innego.");
+      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z TikToka nie będzie odróżniony od innego."));
       const aspects = ad.media.map((m) => (m.kind === "upload" ? m.aspect : aspectOf(m.id))).filter((x): x is Aspect => !!x);
       if (placements.includes("tiktok") && aspects.some((asp) => asp !== "9:16")) {
-        warn(`${q}.media`, "Kanał TikToka jest pionowy (9:16). Ta kreacja wyświetli się z pasami i od razu wygląda jak reklama.");
+        warn(`${q}.media`, tx(lang, "Kanał TikToka jest pionowy (9:16). Ta kreacja wyświetli się z pasami i od razu wygląda jak reklama."));
       }
     });
   });
 
   if (allAds(c).length > 0 && c.adSets.length > 3) {
     const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / c.adSets.length : Math.min(...c.adSets.map((s) => s.budget?.amount ?? 0));
-    if (perSet < 150) warn("adSets", "Wiele grup z małym budżetem: żadna nie zbierze danych, żeby wyjść z fazy nauki.");
+    if (perSet < 150) warn("adSets", tx(lang, "Wiele grup z małym budżetem: żadna nie zbierze danych, żeby wyjść z fazy nauki."));
   }
   return out;
 }
