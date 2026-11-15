@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { clientsFor } from "@/lib/agency/clients";
-import { EVENTS } from "@/lib/agency/events";
+import { agencyEvent } from "@/lib/agency/events";
 import { phaseOf } from "@/lib/agency/phase";
 import { rankingOf } from "@/lib/agency/ranking";
 import { ROUNDS } from "@/lib/agency/rules";
@@ -28,7 +28,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/agen
       status: clock.status,
       remainingS: clock.remainingS,
       round: { id: info.id, name: info.name, lead: info.lead },
-      event: event && clock.status !== "lobby" ? (EVENTS[event] ?? null) : null,
+      event: clock.status !== "lobby" ? agencyEvent(event) : null,
       clients: clientsFor(round).map((c) => ({
         id: c.id,
         name: c.name,

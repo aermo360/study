@@ -13,6 +13,7 @@ import type { Campaign, Grade } from "@/lib/ads/model";
 import { campaignSchema } from "@/lib/ads/schema";
 import { publicScenario, type Scenario } from "@/lib/ads/scenario-types";
 import { creativeOf } from "@/lib/ads/creatives/library";
+import { marketOf } from "@/lib/ads/market-events";
 import { hashSeed } from "@/lib/ads/rng";
 import { takeAttempt } from "@/lib/rate-limit";
 import { canCreateTeam } from "@/lib/game/teams";
@@ -20,7 +21,7 @@ import { clientById, clientsFor } from "@/lib/agency/clients";
 import * as data from "@/lib/agency/data";
 import { rankingOf } from "@/lib/agency/ranking";
 import { phaseOf } from "@/lib/agency/phase";
-import { EVENTS, type AgencyEvent } from "@/lib/agency/events";
+import { agencyEvent, type AgencyEvent } from "@/lib/agency/events";
 import {
   ROUNDS,
   SERVICES,
@@ -62,6 +63,8 @@ function blocked(session: GameSessionRow): string | null {
 }
 
 const seedOf = (sessionId: number, teamId: number, scenarioId: string) => hashSeed(sessionId, teamId, scenarioId);
+/** Rynek kampanii: wydarzenie aktywne w chwili jej publikacji (Black Friday, kryzys) albo spokojny rynek. */
+const marketAt = (event: string | null) => marketOf(event ? [event] : []);
 
 // ── Ranking i stan dla klienta ─────────────────────────────────────────────────
 
@@ -188,7 +191,7 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
       rev: ctx.state.rev,
       me: { id: player.id, nickname: player.nickname, emoji: player.emoji, teamId: player.teamId },
       round: { id: info.id, name: info.name, lead: info.lead },
-      event: event ? (EVENTS[event] ?? null) : null,
+      event: agencyEvent(event),
       clients,
       contracts,
       standings: rank.standings,
@@ -271,7 +274,7 @@ export async function viewCampaign(code: string, campaignId: number): Promise<Re
 function resultsOf(ctx: Ctx, own: { row: data.CampaignRow; contract: data.ContractRow; s: Scenario }): ResultsView | null {
   const published = campaignSchema.safeParse(own.row.published);
   if (!published.success) return null;
-  return resultsView(own.s, published.data, { seed: seedOf(ctx.session.id, own.contract.teamId, own.s.id), grade: own.row.grade ?? null });
+  return resultsView(own.s, published.data, { seed: seedOf(ctx.session.id, own.contract.teamId, own.s.id), grade: own.row.grade ?? null, market: marketAt(own.row.marketEvent) });
 }
 
 // ── Backend workspace'u (AdsBackend z kluczem = id kampanii) ───────────────────
@@ -346,8 +349,8 @@ export async function agencyPublish(code: string, key: string, draft: unknown): 
 
   // „Druga szansa”: ta publikacja liczy się jak pierwsza.
   const attempt = own.contract.retryReady ? 1 : own.row.publishes + 1;
-  const grade = gradeFor(own.s, parsed.data, attempt);
-  const saved = await data.publishCampaign(own.row.id, parsed.data, grade);
+  const grade = gradeFor(own.s, parsed.data, attempt, marketAt(ctx.event));
+  const saved = await data.publishCampaign(own.row.id, parsed.data, grade, ctx.event);
   const results = resultsOf(ctx, { ...own, row: saved })!;
   await settleContract(ctx, own.contract);
   const teams = await teamsOf(ctx.session.id);
@@ -377,7 +380,7 @@ async function settleContract(ctx: Ctx, contract: data.ContractRow): Promise<voi
       pcts.push(null);
       continue;
     }
-    const view = resultsView(s, published.data, { seed: seedOf(ctx.session.id, contract.teamId, s.id), grade: row.grade });
+    const view = resultsView(s, published.data, { seed: seedOf(ctx.session.id, contract.teamId, s.id), grade: row.grade, market: marketAt(row.marketEvent) });
     profit += view.sim.profit;
     rejected += Object.values(view.policy).flat().filter((f) => f.level === "reject").length;
     pcts.push(row.grade.pct);
@@ -426,7 +429,7 @@ export async function buyService(code: string, contractId: number, kind: string)
   let note = "";
   if (id === "strategist") {
     const draft = campaignSchema.safeParse(row.draft);
-    const g = draft.success ? gradeFor(s, draft.data, 1) : null;
+    const g = draft.success ? gradeFor(s, draft.data, 1, marketAt(ctx.event)) : null;
     const miss = g?.items.filter((i) => !i.ok).sort((a, b) => b.max - b.earned - (a.max - a.earned))[0];
     note = miss ? `Strateg: „${miss.label}”. ${miss.fix ?? miss.why}` : "Strateg: wersja robocza wygląda dobrze. Sprawdźcie jeszcze teksty i daty.";
   } else if (id === "research") {

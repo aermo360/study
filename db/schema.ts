@@ -343,6 +343,8 @@ export const adCampaigns = pgTable(
     contractId: integer("contract_id").references((): AnyPgColumn => agencyContracts.id, { onDelete: "cascade" }),
     holderPlayerId: integer("holder_player_id").references(() => gamePlayers.id, { onDelete: "set null" }),
     holderSeenAt: timestamp("holder_seen_at", { withTimezone: true }),
+    // Wydarzenie rynkowe aktywne przy publikacji (lib/ads/market-events.ts): wyniki liczą się z nim i potem.
+    marketEvent: text("market_event"),
     createdAt: createdAt(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

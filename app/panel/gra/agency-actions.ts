@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAuth } from "@/lib/auth-guard";
 import * as data from "@/lib/agency/data";
-import { EVENTS } from "@/lib/agency/events";
+import { agencyEvent } from "@/lib/agency/events";
 import { CRISIS_EVENTS, ROUNDS } from "@/lib/agency/rules";
 import { addEvent, sessionById } from "@/lib/game/data";
 
@@ -35,6 +35,6 @@ export async function setCrisisEvent(form: FormData) {
   const event = z.enum(CRISIS_EVENTS).parse(form.get("event"));
   await data.updateState(gameId, { crisisEvent: event });
   const state = await data.stateOf(gameId);
-  if ((state.forcedRound ?? 1) === 3) await addEvent({ sessionId: gameId, kind: "agency:event", message: `${EVENTS[event].icon} ${EVENTS[event].title}! ${EVENTS[event].text}` });
+  if ((state.forcedRound ?? 1) === 3) await addEvent({ sessionId: gameId, kind: "agency:event", message: `${agencyEvent(event)!.icon} ${agencyEvent(event)!.title}! ${agencyEvent(event)!.text}` });
   revalidatePath(`/panel/gra/${gameId}`);
 }

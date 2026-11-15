@@ -1,0 +1,1 @@
+ALTER TABLE "ad_campaigns" ADD COLUMN "market_event" text;

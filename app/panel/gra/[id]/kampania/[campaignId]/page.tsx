@@ -8,6 +8,7 @@ import { campaignById, configOf, decisionsOf, parseCampaign } from "@/lib/ads/da
 import { applyAll } from "@/lib/ads/draft";
 import { roundsFor, simulateFor } from "@/lib/ads/engine";
 import { hashSeed } from "@/lib/ads/rng";
+import { marketOf } from "@/lib/ads/market-events";
 import { publicScenario } from "@/lib/ads/scenario-types";
 import { scenarioFor } from "@/lib/ads/scenarios";
 import { playersByIds, sessionById } from "@/lib/game/data";
@@ -43,7 +44,8 @@ export default async function CampaignView({ params }: { params: Promise<{ id: s
     sim = roundsFor(s, published, decisions, day, seed).result;
     shown = applyAll(published, decisions, day + 1);
   } else if (published) {
-    sim = simulateFor(s, published, seed, 7);
+    // „Wojna agencji”: wydarzenie rynkowe z chwili publikacji (Black Friday, kryzys) liczy się w wynikach.
+    sim = simulateFor(s, published, seed, 7, [], marketOf(row.marketEvent ? [row.marketEvent] : []));
   }
   return (
     <>

@@ -3,7 +3,7 @@ import { nextAgencyRound, setCrisisEvent } from "@/app/panel/gra/agency-actions"
 import { Card, Empty } from "@/components/panel/ui";
 import { clientById } from "@/lib/agency/clients";
 import * as data from "@/lib/agency/data";
-import { EVENTS } from "@/lib/agency/events";
+import { agencyEvent } from "@/lib/agency/events";
 import { phaseOf } from "@/lib/agency/phase";
 import { rankingOf } from "@/lib/agency/ranking";
 import { CRISIS_EVENTS, ROUNDS } from "@/lib/agency/rules";
@@ -25,7 +25,7 @@ export async function AgencyPanel({ session }: { session: GameSessionRow }) {
           {event && (
             <>
               {" "}
-              · wydarzenie: <strong>{EVENTS[event]?.title}</strong>
+              · wydarzenie: <strong>{agencyEvent(event)?.title}</strong>
             </>
           )}
         </span>
@@ -43,7 +43,7 @@ export async function AgencyPanel({ session }: { session: GameSessionRow }) {
           <select name="event" defaultValue={state.crisisEvent ?? ""} className="input w-auto py-1">
             {CRISIS_EVENTS.map((e) => (
               <option key={e} value={e}>
-                {EVENTS[e].icon} {EVENTS[e].title}
+                {agencyEvent(e)?.icon} {agencyEvent(e)?.title}
               </option>
             ))}
           </select>

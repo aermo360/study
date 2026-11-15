@@ -153,10 +153,10 @@ export async function resetDraft(id: number, start: Campaign): Promise<number> {
   return row.revision;
 }
 
-export async function publishCampaign(id: number, draft: Campaign, grade: Grade): Promise<CampaignRow> {
+export async function publishCampaign(id: number, draft: Campaign, grade: Grade, marketEvent: string | null): Promise<CampaignRow> {
   const [row] = await db
     .update(adCampaigns)
-    .set({ draft, published: draft, publishedAt: new Date(), publishes: sql`${adCampaigns.publishes} + 1`, revision: sql`${adCampaigns.revision} + 1`, grade, updatedAt: new Date() })
+    .set({ marketEvent, draft, published: draft, publishedAt: new Date(), publishes: sql`${adCampaigns.publishes} + 1`, revision: sql`${adCampaigns.revision} + 1`, grade, updatedAt: new Date() })
     .where(eq(adCampaigns.id, id))
     .returning();
   return row;
