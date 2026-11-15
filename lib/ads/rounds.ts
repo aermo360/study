@@ -3,6 +3,7 @@
  * Ocena porównuje zysk z dwoma punktami odniesienia: „nic nie rób” i „decyzje wzorcowe”.
  */
 import { finish } from "./grade";
+import { tx, type Lang } from "./i18n";
 import { parseKeyword } from "./keywords";
 import type { Campaign, Decision, Grade, GradeItem } from "./model";
 import type { Scenario } from "./scenario-types";
@@ -23,30 +24,39 @@ export function roundsComparison(
 }
 
 /** Czy decyzja nie łamie zasad (np. dzień w przyszłości przy tempie prowadzącego jest dozwolony, w przeszłości nie). */
-export function validDecision(d: Decision, campaign: Campaign, currentDay: number, lastDay: number): string | null {
-  if (d.day !== currentDay + 1) return "Decyzja działa od następnego dnia.";
-  if (d.day > lastDay) return "Kampania już się skończyła.";
+export function validDecision(d: Decision, campaign: Campaign, currentDay: number, lastDay: number, lang?: Lang): string | null {
+  if (d.day !== currentDay + 1) return tx(lang, "Decyzja działa od następnego dnia.");
+  if (d.day > lastDay) return tx(lang, "Kampania już się skończyła.");
   const ids = new Set([campaign.id, ...campaign.adSets.flatMap((s) => [s.id, ...s.ads.map((a) => a.id)])]);
-  if (!ids.has(d.target)) return "Nie ma takiego elementu kampanii.";
-  if (d.kind === "budget" && !(d.amount >= 5 && d.amount <= 10_000)) return "Budżet musi mieć od 5 do 10 000 zł.";
-  if (d.kind === "bid" && !(d.amount >= 0.1 && d.amount <= 1000)) return "Stawka musi mieć od 0,10 do 1000 zł.";
-  if ((d.kind === "negative" || d.kind === "keyword") && !parseKeyword(d.text)) return "Nieprawidłowe słowo kluczowe.";
+  if (!ids.has(d.target)) return tx(lang, "Nie ma takiego elementu kampanii.");
+  if (d.kind === "budget" && !(d.amount >= 5 && d.amount <= 10_000)) return tx(lang, "Budżet musi mieć od 5 do 10 000 zł.");
+  if (d.kind === "bid" && !(d.amount >= 0.1 && d.amount <= 1000)) return tx(lang, "Stawka musi mieć od 0,10 do 1000 zł.");
+  if ((d.kind === "negative" || d.kind === "keyword") && !parseKeyword(d.text)) return tx(lang, "Nieprawidłowe słowo kluczowe.");
   return null;
 }
 
-export function gradeRounds(s: Scenario, results: { student: SimResult; passive: SimResult; oracle: SimResult }, decisions: Decision[], campaign: Campaign): Grade {
+export function gradeRounds(s: Scenario, results: { student: SimResult; passive: SimResult; oracle: SimResult }, decisions: Decision[], campaign: Campaign, lang?: Lang): Grade {
   const { student, passive, oracle } = results;
   const span = Math.max(oracle.profit - passive.profit, 50);
   const rel = Math.max(0, Math.min(1, (student.profit - passive.profit) / span));
   const items: GradeItem[] = [
     {
       id: "profit",
-      label: "Zysk z kampanii po decyzjach",
+      label: tx(lang, "Zysk z kampanii po decyzjach"),
       earned: Math.round(rel * 70 * 10) / 10,
       max: 70,
       ok: rel >= 0.8,
-      why: `Zysk po marży: ${Math.round(student.profit)} zł. Bez żadnych decyzji byłoby ${Math.round(passive.profit)} zł, z decyzjami wzorcowymi ${Math.round(oracle.profit)} zł.`,
-      fix: rel >= 0.8 ? undefined : s.platform === "google" ? "W „Wyszukiwanych hasłach” wykluczaj zapytania, które kosztują i nie dają konwersji (praca, porady, „jak samemu”), a te z konwersjami dodawaj jako słowa w dopasowaniu ścisłym." : "Szukaj zestawów, które wydają budżet bez wyników, i reklam, którym spada CTR przy rosnącej częstotliwości.",
+      why: tx(lang, "Zysk po marży: {student} zł. Bez żadnych decyzji byłoby {passive} zł, z decyzjami wzorcowymi {oracle} zł.", {
+        student: Math.round(student.profit),
+        passive: Math.round(passive.profit),
+        oracle: Math.round(oracle.profit),
+      }),
+      fix:
+        rel >= 0.8
+          ? undefined
+          : s.platform === "google"
+            ? tx(lang, "W „Wyszukiwanych hasłach” wykluczaj zapytania, które kosztują i nie dają konwersji (praca, porady, „jak samemu”), a te z konwersjami dodawaj jako słowa w dopasowaniu ścisłym.")
+            : tx(lang, "Szukaj zestawów, które wydają budżet bez wyników, i reklam, którym spada CTR przy rosnącej częstotliwości."),
     },
   ];
 
@@ -63,12 +73,12 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
   }
   items.push({
     id: "jumps",
-    label: "Budżet zmieniany stopniowo",
+    label: tx(lang, "Budżet zmieniany stopniowo"),
     earned: jumps === 0 ? 15 : 0,
     max: 15,
     ok: jumps === 0,
-    why: jumps === 0 ? "Zmiany budżetu nie wywróciły nauki algorytmu." : `${jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.`,
-    fix: jumps === 0 ? undefined : "Zwiększaj budżet o 20–30% co kilka dni.",
+    why: jumps === 0 ? tx(lang, "Zmiany budżetu nie wywróciły nauki algorytmu.") : tx(lang, "{jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.", { jumps }),
+    fix: jumps === 0 ? undefined : tx(lang, "Zwiększaj budżet o 20–30% co kilka dni."),
     slide: s.platform === "google" ? { deck: "rec-2", slide: 36 } : { deck: "sma-cw-1", slide: 26 },
   });
 
@@ -82,16 +92,27 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
     perSetDay.set(key, (perSetDay.get(key) ?? 0) + 1);
   }
   const busy = [...perSetDay.values()].filter((n) => n > 2).length;
-  const unit = s.platform === "meta" ? "jednym zestawie" : "jednej grupie reklam";
-  const unitAcc = s.platform === "meta" ? "zestaw" : "grupę reklam";
+  const meta = s.platform === "meta";
   items.push({
     id: "calm",
-    label: "Bez nerwowego klikania",
+    label: tx(lang, "Bez nerwowego klikania"),
     earned: busy === 0 ? 15 : 5,
     max: 15,
     ok: busy === 0,
-    why: busy === 0 ? `Decyzje były przemyślane, nie kilka zmian naraz w ${unit}.` : `W ${unit} było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało.`,
-    fix: busy === 0 ? undefined : `Jedna zmiana budżetu albo stawki na ${unitAcc} na rundę, potem obserwacja.`,
+    why:
+      busy === 0
+        ? meta
+          ? tx(lang, "Decyzje były przemyślane, nie kilka zmian naraz w jednym zestawie.")
+          : tx(lang, "Decyzje były przemyślane, nie kilka zmian naraz w jednej grupie reklam.")
+        : meta
+          ? tx(lang, "W jednym zestawie było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało.")
+          : tx(lang, "W jednej grupie reklam było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało."),
+    fix:
+      busy === 0
+        ? undefined
+        : meta
+          ? tx(lang, "Jedna zmiana budżetu albo stawki na zestaw na rundę, potem obserwacja.")
+          : tx(lang, "Jedna zmiana budżetu albo stawki na grupę reklam na rundę, potem obserwacja."),
   });
   return finish(items, s.maxPoints);
 }
