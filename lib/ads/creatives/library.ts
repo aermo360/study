@@ -4,7 +4,7 @@
  */
 import type { Aspect } from "../model";
 
-export type CreativeIcon = "bike" | "wrench" | "cup" | "croissant" | "bouquet" | "gift" | "tag" | "snow" | "tree" | "phone" | "person" | "box" | "shoe";
+export type CreativeIcon = "bike" | "wrench" | "cup" | "croissant" | "bouquet" | "gift" | "tag" | "snow" | "tree" | "phone" | "person" | "box" | "shoe" | "paw" | "candle" | "lock" | "sock" | "truck";
 
 export type ArtSpec = {
   /** Styl kadru: produkt, nagranie telefonem (UGC), lifestyle, grafika z tekstem, spot studyjny, katalog. */
@@ -37,6 +37,10 @@ const COFFEE: [string, string, string] = ["#3b2416", "#f6e7d3", "#d9a066"];
 const FLOWERS: [string, string, string] = ["#fbe8ee", "#5a2a3c", "#e0457b"];
 const CASES: [string, string, string] = ["#1b1b2f", "#fdfdfd", "#ff5fa2"];
 const KICKS: [string, string, string] = ["#151515", "#f5f5f0", "#25c2a0"];
+const GROOM: [string, string, string] = ["#eaf6f4", "#1f3b4d", "#f28c38"];
+const CANDLE: [string, string, string] = ["#2b2118", "#fbefd9", "#f5a623"];
+const SOCKS: [string, string, string] = ["#fff4e0", "#24324a", "#ff4f6d"];
+const ESCAPE: [string, string, string] = ["#141821", "#f2efe6", "#e8b931"];
 
 export const CREATIVES: LibraryCreative[] = [
   // Szprycha: serwis i sklep rowerowy
@@ -127,6 +131,82 @@ export const CREATIVES: LibraryCreative[] = [
     { scene: "spot", palette: KICKS, icon: "tag", overlay: "Sznurówka · est. 2019" },
     { scene: "product", palette: KICKS, icon: "shoe" },
   ] },
+
+  // Gra „Wojna agencji”, Meta: salon groomerski „Pazurek” (rezerwacje wizyt)
+  { id: "pz-reel", kind: "video", aspect: "9:16", seconds: 14, file: "pazurek_metamorfoza_1080x1920.mp4", alt: "Groomerka nagrana telefonem: kudłaty pies wchodzi do salonu, po godzinie wychodzi puszysty", art: { scene: "ugc", palette: GROOM, icon: "paw", caption: "Wszedł kudłaty, zobacz, jak wyszedł" }, frames: [
+    { scene: "ugc", palette: GROOM, icon: "paw", caption: "Wszedł kudłaty…" },
+    { scene: "ugc", palette: GROOM, icon: "person", caption: "Kąpiel, strzyżenie, pazurki" },
+    { scene: "product", palette: GROOM, icon: "paw", overlay: "Wolne terminy w tym tygodniu" },
+  ] },
+  { id: "pz-photo", kind: "image", aspect: "4:5", file: "pazurek_pies_po_strzyzeniu_1080x1350.jpg", alt: "Puszysty pies po strzyżeniu na jasnym tle, plakietka „Rezerwacja online”", art: { scene: "product", palette: GROOM, icon: "paw", overlay: "Rezerwacja online" } },
+  { id: "pz-price", kind: "image", aspect: "1:1", file: "pazurek_cennik_1080x1080.png", alt: "Grafika z cennikiem usług drobnym drukiem", art: { scene: "text", palette: ["#1f3b4d", "#ffffff", "#f28c38"], icon: "paw", overlay: "CENNIK · kąpiel 90 · strzyżenie 140 · pazurki 30 · kąpiel kota 120 · rozczesywanie 60" } },
+  { id: "pz-stock", kind: "image", aspect: "1.91:1", file: "stock_kot_w_koszyku.jpg", alt: "Zdjęcie stockowe kota w wiklinowym koszyku", art: { scene: "lifestyle", palette: ["#3d5a4a", "#f6e3c5", "#f28c38"], icon: "paw" } },
+
+  // Gra „Wojna agencji”, TikTok: świece sojowe „Knot” (sklep internetowy)
+  { id: "kn-pour", kind: "video", aspect: "9:16", seconds: 16, file: "knot_nalewanie_wosku_1080x1920.mp4", alt: "Nagranie telefonem z bliska: ręczne nalewanie wosku do szklanki, słychać trzask drewnianego knota", art: { scene: "ugc", palette: CANDLE, icon: "candle", caption: "Posłuchaj tego trzasku" }, frames: [
+    { scene: "ugc", palette: CANDLE, icon: "candle", caption: "Posłuchaj tego trzasku" },
+    { scene: "ugc", palette: CANDLE, icon: "person", caption: "Wosk sojowy, knot z drewna" },
+    { scene: "product", palette: CANDLE, icon: "candle", overlay: "Knot · od 49 zł" },
+  ] },
+  { id: "kn-unbox", kind: "video", aspect: "9:16", seconds: 18, file: "knot_paczka_1080x1920.mp4", alt: "Klientka rozpakowuje paczkę: trzy świece i odręczna karteczka", art: { scene: "ugc", palette: ["#3a2c3f", "#fbefd9", "#f5a623"], icon: "box", caption: "Otwieram paczkę od Knot" }, frames: [
+    { scene: "ugc", palette: ["#3a2c3f", "#fbefd9", "#f5a623"], icon: "box", caption: "Otwieram paczkę od Knot" },
+    { scene: "ugc", palette: ["#3a2c3f", "#fbefd9", "#f5a623"], icon: "candle", caption: "Pachnie na cały pokój" },
+    { scene: "product", palette: ["#3a2c3f", "#fbefd9", "#f5a623"], icon: "gift", overlay: "Zestaw 3 świec · 129 zł" },
+  ] },
+  { id: "kn-spot", kind: "video", aspect: "9:16", seconds: 20, file: "knot_spot_marki_1080x1920.mp4", alt: "Studyjny spot: przez pierwsze 3 sekundy samo logo na kremowym tle, potem świeca powoli się obraca", art: { scene: "spot", palette: ["#fbefd9", "#2b2118", "#f5a623"], icon: "candle", overlay: "Knot" }, frames: [
+    { scene: "spot", palette: ["#fbefd9", "#2b2118", "#f5a623"], icon: "tag", overlay: "Knot" },
+    { scene: "spot", palette: ["#fbefd9", "#2b2118", "#f5a623"], icon: "candle", overlay: "Spokój. Zapach." },
+    { scene: "spot", palette: ["#2b2118", "#fbefd9", "#f5a623"], icon: "candle", overlay: "knot-swiece.pl" },
+  ] },
+  { id: "kn-catalog", kind: "image", aspect: "1:1", file: "knot_swiece_1080x1080.jpg", alt: "Trzy świece w szklankach na jasnym tle, z ceną", art: { scene: "product", palette: ["#fbefd9", "#2b2118", "#f5a623"], icon: "candle", overlay: "od 49 zł" } },
+  { id: "kn-lifestyle", kind: "video", aspect: "16:9", seconds: 30, file: "knot_wieczor_youtube_1920x1080.mp4", alt: "Poziomy film z YouTube: spokojne ujęcia salonu o zmierzchu, świeca pojawia się dopiero pod koniec", art: { scene: "lifestyle", palette: ["#4a3a2a", "#f3d9a4", "#f5a623"], icon: "candle" }, frames: [
+    { scene: "lifestyle", palette: ["#4a3a2a", "#f3d9a4", "#f5a623"], icon: "tree" },
+    { scene: "lifestyle", palette: ["#4a3a2a", "#f3d9a4", "#f5a623"], icon: "person" },
+    { scene: "product", palette: ["#4a3a2a", "#f3d9a4", "#f5a623"], icon: "candle", overlay: "Kolekcja Wieczór" },
+  ] },
+
+  // Gra „Wojna agencji”, TikTok, napraw konto: kolorowe skarpetki „Skarpetkowo”
+  { id: "sk-try", kind: "video", aspect: "9:16", seconds: 15, file: "skarpetkowo_3_pary_1080x1920.mp4", alt: "Nagranie telefonem: dziewczyna zakłada po kolei trzy pary kolorowych skarpetek", art: { scene: "ugc", palette: SOCKS, icon: "sock", caption: "3 pary na nudny poniedziałek" }, frames: [
+    { scene: "ugc", palette: SOCKS, icon: "sock", caption: "3 pary na nudny poniedziałek" },
+    { scene: "ugc", palette: SOCKS, icon: "person", caption: "Która jest Twoja?" },
+    { scene: "product", palette: SOCKS, icon: "sock", overlay: "Skarpetkowo · 3 pary 59 zł" },
+  ] },
+  { id: "sk-gift", kind: "video", aspect: "9:16", seconds: 17, file: "skarpetkowo_prezent_1080x1920.mp4", alt: "Syn wręcza tacie pudełko skarpetek z wzorem wędkarza, tata się śmieje", art: { scene: "ugc", palette: ["#24324a", "#fff4e0", "#ffcf3f"], icon: "gift", caption: "Prezent dla taty, który ma wszystko" }, frames: [
+    { scene: "ugc", palette: ["#24324a", "#fff4e0", "#ffcf3f"], icon: "gift", caption: "Prezent dla taty, który ma wszystko" },
+    { scene: "ugc", palette: ["#24324a", "#fff4e0", "#ffcf3f"], icon: "sock", caption: "…skarpetki z jego hobby" },
+    { scene: "product", palette: ["#24324a", "#fff4e0", "#ffcf3f"], icon: "box", overlay: "Pudełko prezentowe · 79 zł" },
+  ] },
+  { id: "sk-tv", kind: "video", aspect: "16:9", seconds: 30, file: "skarpetkowo_spot_tv_1920x1080.mp4", alt: "Poziomy spot telewizyjny z lektorem: skarpetki na sznurku, logo na początku i na końcu", art: { scene: "spot", palette: ["#ff4f6d", "#ffffff", "#24324a"], icon: "sock", overlay: "Skarpetkowo" }, frames: [
+    { scene: "spot", palette: ["#ff4f6d", "#ffffff", "#24324a"], icon: "tag", overlay: "Skarpetkowo" },
+    { scene: "spot", palette: ["#ff4f6d", "#ffffff", "#24324a"], icon: "sock", overlay: "Kolorowo na co dzień" },
+    { scene: "spot", palette: ["#24324a", "#ffffff", "#ff4f6d"], icon: "sock", overlay: "skarpetkowo.pl" },
+  ] },
+  { id: "sk-flat", kind: "image", aspect: "1:1", file: "skarpetkowo_pary_1080x1080.jpg", alt: "Sześć par skarpetek ułożonych na jasnym tle, z ceną", art: { scene: "product", palette: ["#fff4e0", "#24324a", "#ff4f6d"], icon: "sock", overlay: "od 19 zł" } },
+
+  // Gra „Wojna agencji”, finał (boss): escape room „Zamknięci” we Wrocławiu, wspólne dla Meta i TikToka
+  { id: "zm-reaction", kind: "video", aspect: "9:16", seconds: 16, file: "zamknieci_ostatnie_30_sekund_1080x1920.mp4", alt: "Nagranie z kamery w pokoju: drużyna otwiera ostatnią kłódkę, gdy na zegarze zostało 30 sekund", art: { scene: "ugc", palette: ESCAPE, icon: "lock", caption: "Zostało 30 sekund…" }, frames: [
+    { scene: "ugc", palette: ESCAPE, icon: "lock", caption: "Zostało 30 sekund…" },
+    { scene: "ugc", palette: ESCAPE, icon: "person", caption: "Ostatnia kłódka!" },
+    { scene: "product", palette: ESCAPE, icon: "lock", overlay: "Nowy pokój: Laboratorium" },
+  ] },
+  { id: "zm-pov", kind: "video", aspect: "9:16", seconds: 13, file: "zamknieci_pov_1080x1920.mp4", alt: "Nagranie telefonem z perspektywy gracza: drzwi się zamykają, na ekranie startuje zegar 60:00", art: { scene: "ugc", palette: ["#1d1030", "#f2efe6", "#e8b931"], icon: "lock", caption: "POV: masz 60 minut, żeby wyjść" }, frames: [
+    { scene: "ugc", palette: ["#1d1030", "#f2efe6", "#e8b931"], icon: "lock", caption: "POV: masz 60 minut, żeby wyjść" },
+    { scene: "ugc", palette: ["#1d1030", "#f2efe6", "#e8b931"], icon: "box", caption: "Co jest w tej skrzyni?" },
+    { scene: "product", palette: ["#1d1030", "#f2efe6", "#e8b931"], icon: "lock", overlay: "Zamknięci · Wrocław" },
+  ] },
+  { id: "zm-group", kind: "image", aspect: "4:5", file: "zamknieci_druzyna_1080x1350.jpg", alt: "Zdjęcie drużyny po wyjściu z pokoju, z tabliczką z czasem 58:12", art: { scene: "ugc", palette: ["#e9e4d8", "#141821", "#e8b931"], icon: "person", caption: "Wyszliśmy w 58:12" } },
+  { id: "zm-trailer", kind: "video", aspect: "16:9", seconds: 40, file: "zamknieci_zwiastun_1920x1080.mp4", alt: "Poziomy, filmowy zwiastun pokoju z muzyką i logo na początku", art: { scene: "spot", palette: ESCAPE, icon: "lock", overlay: "Laboratorium" }, frames: [
+    { scene: "spot", palette: ESCAPE, icon: "tag", overlay: "Zamknięci" },
+    { scene: "lifestyle", palette: ["#141821", "#3a4256", "#e8b931"], icon: "lock" },
+    { scene: "spot", palette: ESCAPE, icon: "lock", overlay: "Laboratorium" },
+  ] },
+  { id: "zm-text", kind: "image", aspect: "1:1", file: "zamknieci_promo_1080x1080.png", alt: "Żółta grafika z dużym napisem „ESCAPE ROOM!!! NAJLEPSZA ZABAWA!!!”", art: { scene: "text", palette: ["#e8b931", "#141821", "#ffffff"], icon: "lock", overlay: "ESCAPE ROOM!!! NAJLEPSZA ZABAWA!!!" } },
+  { id: "zm-logo", kind: "video", aspect: "9:16", seconds: 22, file: "zamknieci_intro_logo_1080x1920.mp4", alt: "Animowane logo przez pierwsze 4 sekundy, potem zdjęcia pokoi", art: { scene: "spot", palette: ESCAPE, icon: "tag", overlay: "Zamknięci" }, frames: [
+    { scene: "spot", palette: ESCAPE, icon: "tag", overlay: "Zamknięci" },
+    { scene: "spot", palette: ESCAPE, icon: "tag", overlay: "Zamknięci · escape room" },
+    { scene: "product", palette: ESCAPE, icon: "lock" },
+  ] },
+  { id: "zm-stock", kind: "image", aspect: "1.91:1", file: "stock_klodka.jpg", alt: "Zdjęcie stockowe zardzewiałej kłódki na drzwiach", art: { scene: "lifestyle", palette: ["#3a4256", "#c9c2b0", "#e8b931"], icon: "lock" } },
 ];
 
 const BY_ID = new Map(CREATIVES.map((c) => [c.id, c]));

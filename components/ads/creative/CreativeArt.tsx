@@ -116,6 +116,47 @@ function Icon({ name, x, y, s, color, accent }: { name: CreativeIcon; x: number;
           <rect x="4" y="30" width="34" height="3" rx="1.5" fill={accent} />
         </g>
       );
+    case "paw":
+      return (
+        <g transform={t}>
+          <path d="M20 21 c-6 0 -11 6 -11 11 c0 3 3 4 6 3 c2 -1 3 -1 5 -1 s3 0 5 1 c3 1 6 0 6 -3 c0 -5 -5 -11 -11 -11 z" {...stroke} />
+          <circle cx="9" cy="17" r="3.5" fill={accent} />
+          <circle cx="15.5" cy="9.5" r="3.5" fill={accent} />
+          <circle cx="24.5" cy="9.5" r="3.5" fill={accent} />
+          <circle cx="31" cy="17" r="3.5" fill={accent} />
+        </g>
+      );
+    case "candle":
+      return (
+        <g transform={t}>
+          <path d="M11 17 h18 v17 a2 2 0 0 1 -2 2 h-14 a2 2 0 0 1 -2 -2 z M11 24 h18 M20 17 v-4" {...stroke} />
+          <path d="M20 3 q5 5 0 9 q-5 -4 0 -9 z" fill={accent} />
+        </g>
+      );
+    case "lock":
+      return (
+        <g transform={t}>
+          <rect x="8" y="18" width="24" height="18" rx="3" {...stroke} />
+          <path d="M13 18 v-5 a7 7 0 0 1 14 0 v5" {...stroke} />
+          <circle cx="20" cy="25" r="2.5" fill={accent} />
+          <path d="M20 27 v4" {...stroke} stroke={accent} />
+        </g>
+      );
+    case "sock":
+      return (
+        <g transform={t}>
+          <path d="M14 4 h12 v18 l6 6 a5 5 0 0 1 -7 7 l-11 -11 z" {...stroke} />
+          <path d="M14 10 h12 M14 15 h12" {...stroke} stroke={accent} />
+        </g>
+      );
+    case "truck":
+      return (
+        <g transform={t}>
+          <path d="M3 10 h22 v17 h-22 z M25 15 h7 l5 6 v6 h-12" {...stroke} />
+          <circle cx="11" cy="30" r="3.5" fill={accent} />
+          <circle cx="30" cy="30" r="3.5" fill={accent} />
+        </g>
+      );
   }
 }
 

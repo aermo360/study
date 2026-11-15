@@ -136,9 +136,16 @@ export const INTERESTS: Interest[] = [
   { id: "phone-accessories", label: "Akcesoria do telefonów", path: "Zainteresowania › Technologia", share: 0.09 },
   { id: "gaming", label: "Gry", path: "Zainteresowania › Gry", share: 0.3 },
   { id: "music", label: "Muzyka", path: "Zainteresowania › Muzyka", share: 0.5 },
+  { id: "pets", label: "Zwierzęta domowe", path: "Zainteresowania › Hobby i zajęcia", share: 0.28 },
+  { id: "dogs", label: "Psy", path: "Zainteresowania › Hobby i zajęcia › Zwierzęta domowe", share: 0.16 },
+  { id: "home-decor", label: "Wystrój wnętrz", path: "Zainteresowania › Dom i ogród", share: 0.22 },
+  { id: "board-games", label: "Gry planszowe", path: "Zainteresowania › Hobby i zajęcia", share: 0.05 },
+  { id: "entertainment", label: "Wyjścia i rozrywka", path: "Zainteresowania › Rozrywka", share: 0.35 },
   { id: "video-tech", label: "Technologia", path: "Zachowania › Interakcje z filmami (15 dni)", share: 0.12, only: "tiktok" },
   { id: "video-fashion", label: "Moda", path: "Zachowania › Interakcje z filmami (15 dni)", share: 0.15, only: "tiktok" },
   { id: "creator-unboxing", label: "Unboxing i recenzje", path: "Zachowania › Interakcje z twórcami (30 dni)", share: 0.06, only: "tiktok" },
+  { id: "video-home", label: "Dom i wnętrza", path: "Zachowania › Interakcje z filmami (15 dni)", share: 0.1, only: "tiktok" },
+  { id: "video-entertainment", label: "Rozrywka", path: "Zachowania › Interakcje z filmami (15 dni)", share: 0.25, only: "tiktok" },
 ];
 
 const INTEREST_BY_ID = new Map(INTERESTS.map((i) => [i.id, i]));

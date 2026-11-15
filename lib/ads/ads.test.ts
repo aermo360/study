@@ -15,7 +15,7 @@ import { ALL_HOURS, tiktokPlatform } from "./platforms/tiktok";
 import { adStrength, createGoogleCampaign, googlePlatform } from "./platforms/google";
 import { excludes, formatKeyword, matches, parseKeyword, parseKeywordList } from "./keywords";
 import { actualCpc, keywordInfo, qualityScore, termMatches } from "./search";
-import { plural } from "./format";
+import { plural, zl } from "./format";
 import { applyAll } from "./draft";
 import { decisionSchema } from "./schema";
 import { reviewAd } from "./policy";
@@ -23,7 +23,9 @@ import { BRIEF_DAYS, clampRoundsDay, resultsView } from "./results";
 import { hashSeed, mulberry32, noise } from "./rng";
 import { campaignSchema } from "./schema";
 import { publicScenario } from "./scenario-types";
-import { all, scenarioFor } from "./scenarios/registry";
+import { all, presets, SCENARIO_LIST, scenarioFor } from "./scenarios/registry";
+import { belowMinimum, BOSS, bossScenario, normalizeSplit, splitAmounts, splitScore, type BossSplit } from "./scenarios/boss";
+import { ZAMKNIECI } from "./scenarios/boss-zamknieci";
 
 const clone = <T,>(x: T): T => structuredClone(x);
 
@@ -94,6 +96,20 @@ describe("scenariusze", () => {
   it("wariant gracza jest stały, a warianty się różnią", () => {
     expect(scenarioFor("meta-brief-kawiarnia", 7)).toEqual(scenarioFor("meta-brief-kawiarnia", 7));
     expect(scenarioFor("meta-brief-kawiarnia", 0)?.truth.geo).not.toEqual(scenarioFor("meta-brief-kawiarnia", 1)?.truth.geo);
+  });
+
+  it.each(scenarios.filter((s) => s.kind !== "rounds").map((s) => [`${s.id} (${s.brief.budget.amount} zł)`, s] as const))("%s: wzorzec jest opłacalny w symulacji", (_, s) => {
+    expect(simulateFor(s, s.reference, 7, 7).profit).toBeGreaterThan(0);
+  });
+
+  it("każdy scenariusz: wariant z ziarna gracza jest stały, a scenariusze z kilkoma wariantami różnią się między nimi", () => {
+    const ids = [...new Set(scenarios.map((s) => s.id))];
+    for (const id of ids) {
+      // JSON: funkcje w błędach do znalezienia („napraw konto”) to nowe domknięcia przy każdym budowaniu.
+      expect(JSON.stringify(scenarioFor(id, 7)), id).toBe(JSON.stringify(scenarioFor(id, 7)));
+      const variants = scenarios.filter((s) => s.id === id);
+      if (variants.length > 1) expect(JSON.stringify(variants[1]), id).not.toBe(JSON.stringify(variants[0]));
+    }
   });
 
   it("publiczny scenariusz nie zdradza rozwiązania", () => {
@@ -681,3 +697,150 @@ describe("audyt 2026-11-13: luki w ocenie", () => {
   });
 });
 
+
+describe("gra „Wojna agencji”: krótkie zlecenia", () => {
+  const SHORT = ["meta-brief-pazurek", "tiktok-brief-knot", "google-brief-karton", "tiktok-fix-skarpetkowo"];
+
+  it("są w liście scenariuszy, trwają ok. 10 minut i nie trafiły do zestawów zajęć", () => {
+    for (const id of SHORT) {
+      const s = SCENARIO_LIST.find((x) => x.id === id);
+      expect(s, id).toBeDefined();
+      expect(s!.minutes).toBe(10);
+    }
+    expect(new Set(SHORT.map((id) => scenarioFor(id, 0)!.platform))).toEqual(new Set(["meta", "tiktok", "google"]));
+    for (const p of presets) for (const id of [...SHORT, ...Object.values(BOSS.scenarioIds)]) expect(p.scenarios).not.toContain(id);
+  });
+
+  it("wzorce przechodzą każdy wariant (90%+, 0 błędów walidacji, zysk), a warianty mają różne budżety", () => {
+    for (const id of SHORT) {
+      const variants = [0, 1, 2].map((v) => scenarioFor(id, v)!);
+      for (const s of variants) {
+        expect(gradeFor(s, s.reference, 1).pct, `${id}/${s.brief.budget.amount}`).toBeGreaterThanOrEqual(90);
+        expect(validateFor(s, s.reference).filter((i) => i.level === "error"), id).toEqual([]);
+        expect(simulateFor(s, s.reference, 7, 7).profit, id).toBeGreaterThan(0);
+      }
+      if (scenarioFor(id, 0)!.kind === "brief") expect(variants[1].brief.budget.amount, id).not.toBe(variants[0].brief.budget.amount);
+    }
+  });
+
+  it("słabe kreacje (spot z logo, poziomy film, cennik, stock) wypadają gorzej niż wzorcowe", () => {
+    const swap = (id: string, media: string[]) => {
+      const s = scenarioFor(id, 0)!;
+      const c = clone(s.reference);
+      c.adSets[0].ads.forEach((a, i) => (a.media = [{ kind: "library", id: media[i % media.length] }]));
+      return { s, c };
+    };
+    for (const [id, weak] of [
+      ["meta-brief-pazurek", ["pz-price", "pz-stock"]],
+      ["tiktok-brief-knot", ["kn-spot", "kn-lifestyle"]],
+    ] as const) {
+      const { s, c } = swap(id, [...weak]);
+      expect(gradeFor(s, c, 1).pct, id).toBeLessThan(gradeFor(s, s.reference, 1).pct);
+      expect(simulateFor(s, c, 7, 7).campaign.total.outcomes, id).toBeLessThan(simulateFor(s, s.reference, 7, 7).campaign.total.outcomes);
+    }
+  });
+
+  it("Lekki Karton: przybliżone słowa bez wykluczeń łapią pracę, darmowe kartony i wynajem busa; wykluczenia z wzorca je usuwają", () => {
+    const s = scenarioFor("google-brief-karton", 0)!;
+    const market = { brief: s.brief, search: s.search! };
+    const junk = (c: Campaign) => termMatches(c, market).filter((x) => x.keyword && ["job", "free", "diy", "shop", "elsewhere"].includes(x.query.intent)).length;
+    const broad = clone(s.reference);
+    broad.adSets.forEach((g) => (g.keywords = (g.keywords ?? []).map((k) => parseKeyword(k)!.text)));
+    expect(junk(broad)).toBe(0);
+    broad.google!.negatives = [];
+    expect(junk(broad)).toBeGreaterThan(4);
+    expect(gradeFor(s, broad, 1).items.find((i) => i.id === "matching")!.ok).toBe(false);
+  });
+
+  it("Skarpetkowo: pięć błędów, zepsute konto traci pieniądze, naprawione zarabia", () => {
+    const s = scenarioFor("tiktok-fix-skarpetkowo", 0)!;
+    expect(s.seeds!.length).toBe(5);
+    expect(simulateFor(s, s.start, 7, 7).profit).toBeLessThan(0);
+    expect(simulateFor(s, s.reference, 7, 7).profit).toBeGreaterThan(0);
+  });
+});
+
+describe("gra „Wojna agencji”: finał (boss)", () => {
+  const PLATFORMS = ["meta", "tiktok", "google"] as const;
+  const trio = PLATFORMS.map((p) => scenarioFor(BOSS.scenarioIds[p], 0)!);
+
+  it("trzy scenariusze to ten sam klient, produkt i termin, na trzech platformach", () => {
+    expect(trio.map((s) => s.platform)).toEqual([...PLATFORMS]);
+    for (const s of trio) {
+      expect(s.client.name).toBe(ZAMKNIECI.name);
+      expect(s.brief.domain).toBe(ZAMKNIECI.domain);
+      expect([s.brief.start, s.brief.end]).toEqual([ZAMKNIECI.start, ZAMKNIECI.end]);
+      expect(s.brief.paragraphs.slice(0, 2)).toEqual(trio[0].brief.paragraphs.slice(0, 2));
+      expect(SCENARIO_LIST.some((x) => x.id === s.id)).toBe(true);
+    }
+    expect(BOSS.totalBudget).toBe(ZAMKNIECI.totalBudget);
+  });
+
+  it("optymalny podział sumuje się do 1 i spełnia minima platform", () => {
+    const o = BOSS.optimalSplit;
+    expect(o.meta + o.tiktok + o.google).toBeCloseTo(1, 9);
+    expect(belowMinimum(splitAmounts(o))).toEqual([]);
+    expect(belowMinimum(splitAmounts({ meta: 0.9, tiktok: 0.05, google: 0.05 }))).toEqual(["tiktok"]);
+  });
+
+  it("splitScore: 1 dla optymalnego, 0 dla najgorszego, maleje z odległością, przyjmuje kwoty", () => {
+    const o = BOSS.optimalSplit;
+    expect(splitScore(o)).toBe(1);
+    expect(splitScore({ meta: 0, tiktok: 1, google: 0 })).toBe(0);
+    expect(splitScore({ meta: 60, tiktok: 15, google: 25 })).toBeCloseTo(1, 9);
+    expect(splitScore(splitAmounts(o))).toBeCloseTo(1, 2);
+    const near: BossSplit = { meta: 0.55, tiktok: 0.2, google: 0.25 };
+    const even: BossSplit = { meta: 1, tiktok: 1, google: 1 };
+    const far: BossSplit = { meta: 0.2, tiktok: 0.6, google: 0.2 };
+    expect(splitScore(near)).toBeGreaterThan(splitScore(even));
+    expect(splitScore(even)).toBeGreaterThan(splitScore(far));
+    for (const x of [near, even, far]) {
+      expect(splitScore(x)).toBeGreaterThanOrEqual(0);
+      expect(splitScore(x)).toBeLessThanOrEqual(1);
+    }
+    expect(splitScore({ meta: -5, tiktok: Number.NaN, google: 0 })).toBe(splitScore({ meta: 0, tiktok: 0, google: 0 }));
+    expect(normalizeSplit({})).toEqual({ meta: 1 / 3, tiktok: 1 / 3, google: 1 / 3 });
+    expect(splitScore({ meta: 1, tiktok: 0, google: 0 }, { meta: 1, tiktok: 0, google: 0 })).toBe(1);
+  });
+
+  it("wzorce przechodzą przy kwotach z podziału optymalnego, równego i minimalnego dla TikToka", () => {
+    for (const split of [BOSS.optimalSplit, { meta: 1, tiktok: 1, google: 1 }, { meta: 0.7, tiktok: BOSS.minAmount.tiktok / BOSS.totalBudget, google: 0.3 - BOSS.minAmount.tiktok / BOSS.totalBudget }]) {
+      const amounts = splitAmounts(split);
+      for (const p of PLATFORMS) {
+        const s = bossScenario(p, amounts[p]);
+        expect(s.id).toBe(BOSS.scenarioIds[p]);
+        expect(gradeFor(s, s.reference, 1).pct, `${p} ${amounts[p]}`).toBeGreaterThanOrEqual(90);
+        expect(validateFor(s, s.reference).filter((i) => i.level === "error"), `${p} ${amounts[p]}`).toEqual([]);
+        expect(s.brief.facts.some((f) => f.value.includes(zl(amounts[p]))), p).toBe(true);
+      }
+    }
+  });
+
+  it("symulacja potwierdza optymalny podział: najlepszy z siatki co 5% (przy minimach) i lepszy niż po równo", () => {
+    const cache = new Map<string, number>();
+    const profit = (p: (typeof PLATFORMS)[number], amount: number) => {
+      const key = `${p}:${amount}`;
+      if (!cache.has(key)) {
+        const s = bossScenario(p, amount);
+        cache.set(key, amount <= 0 ? 0 : [1, 2, 3].reduce((a, seed) => a + simulateFor(s, s.reference, seed, 7).profit, 0) / 3);
+      }
+      return cache.get(key)!;
+    };
+    const total = (split: BossSplit) => {
+      const a = splitAmounts(split);
+      return PLATFORMS.reduce((sum, p) => sum + profit(p, a[p]), 0);
+    };
+    let best = -Infinity;
+    for (let m = 0; m <= 20; m++) {
+      for (let t = 0; t + m <= 20; t++) {
+        const split = { meta: m / 20, tiktok: t / 20, google: (20 - m - t) / 20 };
+        if (belowMinimum(splitAmounts(split)).length) continue;
+        best = Math.max(best, total(split));
+      }
+    }
+    const optimal = total(BOSS.optimalSplit);
+    expect(optimal).toBeGreaterThanOrEqual(best * 0.995);
+    expect(optimal).toBeGreaterThan(total({ meta: 1, tiktok: 1, google: 1 }) * 1.05);
+    expect(optimal).toBeGreaterThan(total({ meta: 0.2, tiktok: 0.2, google: 0.6 }));
+  });
+});

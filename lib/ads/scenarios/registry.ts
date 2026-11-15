@@ -4,14 +4,19 @@
  */
 import type { PlatformId } from "../model";
 import type { Scenario } from "../scenario-types";
+import { zamknieciGoogle, zamknieciMeta, zamknieciTikTok } from "./boss-zamknieci";
+import { kartonBrief } from "./google-brief-karton";
 import { hydraulikBrief } from "./google-brief-hydraulik";
 import { agdFix } from "./google-fix-agd";
 import { hydraulikRounds } from "./google-rounds-hydraulik";
 import { kawiarniaBrief } from "./meta-brief-kawiarnia";
+import { pazurekBrief } from "./meta-brief-pazurek";
 import { szprychaBrief } from "./meta-brief-szprycha";
 import { kwiaciarniaFix } from "./meta-fix-kwiaciarnia";
 import { szprychaRounds } from "./meta-rounds-szprycha";
+import { knotBrief } from "./tiktok-brief-knot";
 import { kropkaBrief } from "./tiktok-brief-kropka";
+import { skarpetkowoFix } from "./tiktok-fix-skarpetkowo";
 import { sznurowkaFix } from "./tiktok-fix-sznurowka";
 
 type Def = { id: string; variants: number; build: (variant: number) => Scenario };
@@ -26,6 +31,14 @@ const DEFS: Def[] = [
   { id: "google-brief-hydraulik", variants: 3, build: hydraulikBrief },
   { id: "google-fix-agd", variants: 1, build: () => agdFix() },
   { id: "google-rounds-hydraulik", variants: 1, build: () => hydraulikRounds() },
+  // Gra „Wojna agencji”: krótkie zlecenia (ok. 10 min) i finał z budżetem dzielonym na trzy kanały (boss.ts).
+  { id: "meta-brief-pazurek", variants: 3, build: pazurekBrief },
+  { id: "tiktok-brief-knot", variants: 3, build: knotBrief },
+  { id: "google-brief-karton", variants: 3, build: kartonBrief },
+  { id: "tiktok-fix-skarpetkowo", variants: 1, build: () => skarpetkowoFix() },
+  { id: "boss-zamknieci-meta", variants: 1, build: () => zamknieciMeta() },
+  { id: "boss-zamknieci-tiktok", variants: 1, build: () => zamknieciTikTok() },
+  { id: "boss-zamknieci-google", variants: 1, build: () => zamknieciGoogle() },
 ];
 
 export type ScenarioSummary = { id: string; title: string; lead: string; kind: Scenario["kind"]; platform: PlatformId; minutes: number; maxPoints: number };
