@@ -25,6 +25,8 @@ export type Audience = {
   gender: Gender;
   /** Szczegółowe opcje targetowania (id z lib/ads/geo.ts → INTERESTS). */
   interests: string[];
+  /** Języki odbiorców (TikTok; id z lib/ads/geo.ts → LANGUAGES); brak = wszystkie. */
+  languages?: string[];
 };
 
 /** Kreacja z biblioteki albo własny plik studenta (miniatura w data URL + deklaracje). */

@@ -40,7 +40,8 @@ const brief: Scenario["brief"] = {
 };
 
 const truth: Scenario["truth"] = {
-  geo: [{ id: "PL-POZ" }],
+  // Dostawa „Poznań i okolice do 15 km” (brief): cały Poznań też jest dobrą odpowiedzią.
+  geo: [{ id: "PL-POZ", radiusKm: 15 }],
   ageMin: 22,
   ageMax: 60,
   gender: "all",
@@ -119,7 +120,7 @@ export function kwiaciarniaFix(): Scenario {
           name: "Poznań +15 km | 22–60 | Advantage+",
           start: "2026-11-23",
           budget: { kind: "daily", amount: 50 },
-          audience: audience({ advantagePlus: true, locations: [{ id: "PL-POZ" }], ageMin: 22, ageMax: 60 }),
+          audience: audience({ advantagePlus: true, locations: [{ id: "PL-POZ", radiusKm: 15 }], ageMin: 22, ageMax: 60 }),
           ads: [
             ad({ id: "a-fix-1", name: "Dostawa | 9:16", identity: page, format: "video", media: [lib("kf-unboxing")], primaryText: "Bukiety z dostawą w Poznaniu nawet w 3 godziny. Zamów do 15:00, dostarczymy dziś.", headline: "Kwiaty z dostawą dziś", cta: "shop_now", url: "https://bukiecik.pl", urlParams: UTM("poznan_dostawa") }),
             ad({ id: "a-fix-2", name: "Bukiet | 4:5", identity: page, media: [lib("kf-bouquet-45")], primaryText: "Świeże bukiety prosto z pracowni. Dostawa w Poznaniu i okolicach.", headline: "Bukiecik: kwiaty na prezent", cta: "order_now", url: "https://bukiecik.pl", urlParams: UTM("poznan_dostawa") }),

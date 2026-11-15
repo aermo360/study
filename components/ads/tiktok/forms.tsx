@@ -2,7 +2,7 @@
 
 import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
 import { creativeOf, libraryAspect } from "@/lib/ads/creatives/library";
-import { GEOS, INTERESTS, geoOf, interestOf } from "@/lib/ads/geo";
+import { GEOS, INTERESTS, LANGUAGES, geoOf, interestOf } from "@/lib/ads/geo";
 import type { Ad, AdSet, Audience, Budget, Campaign, DeviceOs, Issue } from "@/lib/ads/model";
 import { ALL_HOURS, PLACEMENT_HELP, TIKTOK_MIN_CAMPAIGN_DAILY, TIKTOK_MIN_DAILY } from "@/lib/ads/platforms/tiktok";
 import type { Geo, Interest } from "@/lib/ads/geo";
@@ -243,7 +243,7 @@ function Locations({ value, onChange, error, warning }: { value: Audience["locat
         label="Wyszukaj lokalizacje"
         placeholder="Wyszukaj lub wybierz lokalizacje"
         full={value.length >= 25 ? "Osiągnięto limit 25 lokalizacji" : undefined}
-        search={(q) => GEOS.filter((g) => !value.some((v) => v.id === g.id) && (!q || g.label.toLowerCase().includes(q))).slice(0, 8)}
+        search={(q) => GEOS.filter((g) => g.kind !== "address" && !value.some((v) => v.id === g.id) && (!q || g.label.toLowerCase().includes(q))).slice(0, 8)}
         onPick={(g) => onChange([...value, { id: g.id }])}
         render={(g) => (
           <>
@@ -418,10 +418,29 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
               ]}
             />
           </Field>
-          <Field label="Języki" hint="W symulatorze język nie zawęża grupy odbiorców: zawsze są to wszystkie języki.">
-            <select className="tt-select" value="all" disabled aria-label="Języki">
-              <option value="all">Wszystkie</option>
-            </select>
+          <Field label="Języki" hint="Język ustawiony w aplikacji TikTok. Bez wyboru: wszystkie języki. W Polsce prawie wszyscy mają polski; sam angielski czy ukraiński mocno zawęża grupę.">
+            <div className="tt-chipbox" role="group" aria-label="Języki">
+              <button type="button" className={`tt-chip${!(a.languages?.length) ? " is-on" : ""}`} aria-pressed={!(a.languages?.length)} onClick={() => setA({ languages: undefined })}>
+                Wszystkie
+              </button>
+              {LANGUAGES.map((l) => {
+                const on = a.languages?.includes(l.id) ?? false;
+                return (
+                  <button
+                    key={l.id}
+                    type="button"
+                    className={`tt-chip${on ? " is-on" : ""}`}
+                    aria-pressed={on}
+                    onClick={() => {
+                      const next = on ? (a.languages ?? []).filter((x) => x !== l.id) : [...(a.languages ?? []), l.id];
+                      setA({ languages: next.length ? next : undefined });
+                    }}
+                  >
+                    {l.label}
+                  </button>
+                );
+              })}
+            </div>
           </Field>
         </Collapsible>
         {!a.advantagePlus && (

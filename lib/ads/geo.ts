@@ -9,7 +9,7 @@ export type Geo = {
   label: string;
   /** Podpis w wyszukiwarce lokalizacji („Miasto · dolnośląskie, Polska”). */
   hint: string;
-  kind: "world" | "country" | "region" | "city";
+  kind: "world" | "country" | "region" | "city" | "address";
   parent: string | null;
   users: number;
   /** Powierzchnia w km² (miasta: do liczenia promienia). */
@@ -38,6 +38,30 @@ export const GEOS: Geo[] = [
   { id: "PL-KAT", label: "Katowice", hint: "Miasto · śląskie, Polska", kind: "city", parent: "PL-SL", users: 230_000, areaKm2: 165 },
 ];
 
+/**
+ * Adresy firm ze scenariuszy: pinezka z promieniem (jak „Upuść pinezkę” w Meta i lokalizacja z promieniem w Google).
+ * Gęstość jak w mieście, w którym leżą; bez promienia liczymy 1 km.
+ */
+const ADDRESSES: { city: string; street: string }[] = [
+  { city: "PL-WRO", street: "ul. Ruska 12" },
+  { city: "PL-WRO", street: "ul. Ruska 46" },
+  { city: "PL-KRK", street: "ul. Józefińska 8" },
+  { city: "PL-POZ", street: "ul. Półwiejska 20" },
+  { city: "PL-LDZ", street: "ul. Piotrkowska 140" },
+  { city: "PL-KAT", street: "ul. Mariacka 9" },
+  { city: "PL-GDA", street: "ul. Grunwaldzka 60" },
+];
+// Id krótkie (schemat kampanii: do 20 znaków), stałe: miasto + numer na liście. Nowe adresy dopisuj na końcu.
+ADDRESSES.forEach((a, i) => {
+  const city = GEOS.find((g) => g.id === a.city)!;
+  GEOS.push({ id: `${a.city}@${i + 1}`, label: `${a.street}, ${city.label}`, hint: `Adres · ${city.label}`, kind: "address", parent: a.city, users: 0 });
+});
+
+/** Promień pinezki bez wybranej wartości (km). */
+export const DEFAULT_PIN_KM = 1;
+/** Poza granicą miasta (okolice) gęstość użytkowników to ok. 1/5 gęstości miasta. */
+const SUBURB_DENSITY = 0.2;
+
 const BY_ID = new Map(GEOS.map((g) => [g.id, g]));
 
 export function geoOf(id: string): Geo | undefined {
@@ -56,20 +80,37 @@ export function within(inner: string, outer: string): boolean {
 export function usersIn(t: { id: string; radiusKm?: number }): number {
   const g = BY_ID.get(t.id);
   if (!g) return 0;
-  if (g.kind === "city" && t.radiusKm && g.areaKm2) {
-    const share = Math.min(1, (Math.PI * t.radiusKm * t.radiusKm) / g.areaKm2);
-    return Math.round(g.users * share);
+  if (g.kind === "address") {
+    const city = g.parent ? BY_ID.get(g.parent) : undefined;
+    return city ? radiusUsers(city, t.radiusKm ?? DEFAULT_PIN_KM) : 0;
   }
+  if (g.kind === "city" && t.radiusKm && g.areaKm2) return radiusUsers(g, t.radiusKm);
   return g.users;
 }
 
+/**
+ * Użytkownicy w kole o promieniu r wokół punktu w mieście: w granicach miasta gęstość miasta, a gdy koło jest
+ * większe od miasta, dochodzą okolice z mniejszą gęstością (Poznań +15 km to więcej ludzi niż sam Poznań).
+ */
+function radiusUsers(city: Geo, r: number): number {
+  if (!city.areaKm2) return city.users;
+  const density = city.users / city.areaKm2;
+  const disc = Math.PI * r * r;
+  if (disc <= city.areaKm2) return Math.round(density * disc);
+  return Math.round(city.users + (disc - city.areaKm2) * density * SUBURB_DENSITY);
+}
+
+/** Czy przy tej lokalizacji wybiera się promień (miasto albo adres). */
+export const hasRadius = (id: string) => {
+  const k = BY_ID.get(id)?.kind;
+  return k === "city" || k === "address";
+};
+
 /** Wspólna część dwóch lokalizacji w użytkownikach (hierarchia: świat ⊃ kraj ⊃ województwo ⊃ miasto ⊃ promień). */
 export function overlapUsers(a: { id: string; radiusKm?: number }, b: { id: string; radiusKm?: number }): number {
-  if (within(a.id, b.id)) {
-    if (a.id === b.id) return Math.min(usersIn(a), usersIn(b));
-    return usersIn(a);
-  }
-  if (within(b.id, a.id)) return usersIn(b);
+  // Węższa lokalizacja w szerszej: liczymy węższą, ale nie więcej niż szersza (pinezka z dużym promieniem w mieście).
+  if (within(a.id, b.id)) return a.id === b.id || BY_ID.get(a.id)?.kind === "address" ? Math.min(usersIn(a), usersIn(b)) : usersIn(a);
+  if (within(b.id, a.id)) return BY_ID.get(b.id)?.kind === "address" ? Math.min(usersIn(a), usersIn(b)) : usersIn(b);
   return 0;
 }
 
@@ -159,4 +200,18 @@ export function interestShare(ids: string[]): number {
   const known = ids.map((id) => INTEREST_BY_ID.get(id)?.share).filter((s): s is number => s !== undefined);
   if (known.length === 0) return 1;
   return 1 - known.reduce((acc, s) => acc * (1 - s), 1);
+}
+
+/** Języki odbiorców (TikTok „Języki”): udział użytkowników w Polsce, którzy mają ustawiony dany język. */
+export const LANGUAGES: { id: string; label: string; share: number }[] = [
+  { id: "pl", label: "polski", share: 1 },
+  { id: "en", label: "angielski", share: 0.08 },
+  { id: "uk", label: "ukraiński", share: 0.05 },
+  { id: "de", label: "niemiecki", share: 0.01 },
+];
+
+/** Udział grupy po zawężeniu językami (brak wyboru = wszystkie języki). */
+export function languageShare(languages: string[] | undefined): number {
+  if (!languages?.length) return 1;
+  return Math.min(1, languages.reduce((sum, id) => sum + (LANGUAGES.find((l) => l.id === id)?.share ?? 0), 0));
 }

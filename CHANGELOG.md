@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.44.1] - 2026-11-15
+
+Poprawki ze zgłoszeń studentów po grze „Wojna agencji”.
+
+### Fixed
+- Lokalizacja z promieniem większym niż miasto liczy okolice: „Poznań +15 km” to teraz więcej odbiorców niż sam Poznań (wcześniej wynik był identyczny jak „całe miasto”). Okolice mają ok. 1/5 gęstości miasta; promienie w granicach miasta liczą się jak dotąd. „Bukiecik”: dostawa „Poznań i okolice do 15 km” jest prawdą briefu i wzorcem; cały Poznań też jest dobrą odpowiedzią.
+- Adresy firm ze scenariuszy (np. „ul. Ruska 12, Wrocław”, „ul. Ruska 46”, „ul. Półwiejska 20, Poznań”) można wyszukać w lokalizacjach Meta i Google i ustawić wokół nich promień, jak pinezkę w prawdziwym menedżerze. TikTok, jak w oryginale, kieruje tylko na miasta i regiony.
+- Szacunek zasięgu w Meta i TikToku przy budżecie całkowitym na poziomie kampanii (Advantage+ / optymalizacja budżetu kampanii) pokazywał 0 zł dziennie; teraz dzieli budżet na dni kampanii i zestawy.
+- TikTok: pole „Języki” działa (wszystkie, polski, angielski, ukraiński, niemiecki). Wybór się zapisuje, a język inny niż polski zawęża grupę odbiorców w szacunkach i symulacji.
+
+### Changed
+- Test „każde zadanie da się rozwiązać” (`lib/ads/solvable.test.ts`): kampania startowa i wzorcowa każdego wariantu każdego scenariusza przechodzą przez schemat autozapisu, a wzorzec używa tylko wartości dostępnych w interfejsie (lokalizacje i promienie, zainteresowania, kreacje z biblioteki klienta, cele, zdarzenia, CTA, umiejscowienia). Opcje promienia są wspólne dla interfejsu i testu (`lib/ads/ui-options.ts`).
+- Wzorzec wyników symulatora (`market-baseline`) przeliczony po zmianie modelu promienia: różnice tylko w „Bukieciku” i rundach „Szprychy” (Wrocław +10 km).
+
 ## [0.44.0] - 2026-11-15
 
 ### Added

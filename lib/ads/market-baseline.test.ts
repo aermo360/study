@@ -65,7 +65,7 @@ function view(s: Scenario, seed: number, market?: Record<string, never>) {
 const hashes = (runs: Record<string, unknown>) => Object.fromEntries(Object.entries(runs).map(([k, v]) => [k, digest(v)]));
 
 describe("modyfikatory rynku: zgodność wsteczna", () => {
-  it("bez rynku wyniki wszystkich gotowych scenariuszy są identyczne jak w 0.41.0", () => {
+  it("bez rynku wyniki wszystkich gotowych scenariuszy są identyczne jak we wzorcu (zmiana wzorca tylko świadomie, z przeglądem różnic)", () => {
     const now = hashes(baselineRuns());
     if (process.env.UPDATE_MARKET_BASELINE === "1" || !existsSync(FIXTURE)) {
       if (process.env.UPDATE_MARKET_BASELINE !== "1") throw new Error(`Brak wzorca ${FIXTURE}`);

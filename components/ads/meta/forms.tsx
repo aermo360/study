@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { creativeOf } from "@/lib/ads/creatives/library";
-import { GEOS, INTERESTS, geoOf, interestOf } from "@/lib/ads/geo";
+import { DEFAULT_PIN_KM, GEOS, INTERESTS, geoOf, interestOf } from "@/lib/ads/geo";
+import { META_RADII } from "@/lib/ads/ui-options";
 import type { Ad, AdSet, Audience, Budget, Campaign, Issue, MediaRef } from "@/lib/ads/model";
 import { objectiveOf, type PlatformDef } from "@/lib/ads/platforms/types";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
@@ -190,7 +191,7 @@ export function CampaignScore({ campaign: c }: { campaign: Campaign }) {
 
 function Locations({ value, onChange, error, warning }: { value: Audience["locations"]; onChange: (v: Audience["locations"]) => void; error?: string; warning?: string }) {
   const [q, setQ] = useState("");
-  const found = q.trim().length >= 2 ? GEOS.filter((g) => g.label.toLowerCase().includes(q.trim().toLowerCase()) && !value.some((v) => v.id === g.id)).slice(0, 8) : [];
+  const found = q.trim().length >= 2 ? GEOS.filter((g) => `${g.label} ${g.hint}`.toLowerCase().includes(q.trim().toLowerCase()) && !value.some((v) => v.id === g.id)).slice(0, 8) : [];
   return (
     <Field label="Lokalizacje" tip="Gdzie mieszkają albo ostatnio byli odbiorcy. Przy firmie lokalnej ustaw miasto z promieniem." error={error} warning={warning}>
       <div className="ads-chips">
@@ -202,15 +203,15 @@ function Locations({ value, onChange, error, warning }: { value: Audience["locat
                 {g?.label ?? l.id}
                 <small> · {g?.hint}</small>
               </span>
-              {g?.kind === "city" && (
+              {(g?.kind === "city" || g?.kind === "address") && (
                 <select
                   className="ads-select ads-select--mini"
                   aria-label={`Promień wokół: ${g.label}`}
-                  value={l.radiusKm ?? 0}
+                  value={l.radiusKm ?? (g.kind === "address" ? DEFAULT_PIN_KM : 0)}
                   onChange={(e) => onChange(value.map((x, j) => (j === i ? { id: x.id, ...(Number(e.target.value) ? { radiusKm: Number(e.target.value) } : {}) } : x)))}
                 >
-                  <option value={0}>całe miasto</option>
-                  {[1, 2, 3, 5, 10, 15, 25, 40].map((r) => (
+                  {g.kind === "city" && <option value={0}>całe miasto</option>}
+                  {META_RADII.map((r) => (
                     <option key={r} value={r}>
                       +{r} km
                     </option>

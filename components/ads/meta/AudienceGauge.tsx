@@ -1,16 +1,15 @@
 "use client";
 
-import { dailyAmount, estimateAudience, estimateDailyReach } from "@/lib/ads/estimate";
+import { adSetDailyBudget, estimateAudience, estimateDailyReach } from "@/lib/ads/estimate";
 import { num, short } from "@/lib/ads/format";
 import type { AdSet, Campaign } from "@/lib/ads/model";
-import { scheduleDays } from "@/lib/ads/model";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
 import { InfoTip } from "../ui";
 
 /** Prawy panel zestawu reklam: definicja grupy odbiorców i szacowane dzienne wyniki. */
 export function AudienceGauge({ adSet, campaign, platform }: { adSet: AdSet; campaign: Campaign; platform: PlatformDef }) {
   const est = estimateAudience(adSet.audience);
-  const budget = campaign.campaignBudget ? dailyAmount(campaign.budget, null) / Math.max(1, campaign.adSets.filter((s) => s.on).length) : dailyAmount(adSet.budget, scheduleDays(adSet.start, adSet.end));
+  const budget = adSetDailyBudget(campaign, adSet);
   const reach = estimateDailyReach(budget, Math.max(est.users, 1), platform.bench.cpm);
   const angle = -90 + est.breadth * 180;
   return (

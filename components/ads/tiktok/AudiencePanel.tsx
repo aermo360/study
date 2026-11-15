@@ -1,11 +1,10 @@
 "use client";
 
-import { dailyAmount, estimateAudience, estimateDailyReach } from "@/lib/ads/estimate";
+import { adSetDailyBudget, estimateAudience, estimateDailyReach } from "@/lib/ads/estimate";
 import { deviceShare } from "@/lib/ads/factors";
 import { short } from "@/lib/ads/format";
 import { geoOf, interestOf } from "@/lib/ads/geo";
 import type { AdSet, Campaign } from "@/lib/ads/model";
-import { scheduleDays } from "@/lib/ads/model";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
 import { InfoTip } from "../ui";
 
@@ -14,7 +13,7 @@ export function AudiencePanel({ adSet: s, campaign, platform }: { adSet: AdSet; 
   const a = s.audience;
   const est = estimateAudience(a);
   const users = Math.round(est.users * (a.advantagePlus ? 1 : deviceShare(s.devices)));
-  const budget = campaign.campaignBudget ? dailyAmount(campaign.budget, null) / Math.max(1, campaign.adSets.filter((x) => x.on).length) : dailyAmount(s.budget, scheduleDays(s.start, s.end));
+  const budget = adSetDailyBudget(campaign, s);
   const reach = estimateDailyReach(budget, Math.max(users, 1), platform.bench.cpm);
   const level = users < 200_000 ? "Wąska" : users < 3_000_000 ? "Odpowiednia" : "Szeroka";
   const pos = Math.max(4, Math.min(96, ((Math.log10(Math.max(users, 1)) - 4) / 3.5) * 100));

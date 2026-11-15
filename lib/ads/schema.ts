@@ -63,6 +63,7 @@ const adSet = z.object({
     ageMax: z.number().int().min(13).max(65),
     gender: z.enum(["all", "male", "female"]),
     interests: z.array(text(40)).max(30),
+    languages: z.array(z.enum(["pl", "en", "uk", "de"])).max(4).optional(),
   }),
   placements: z.object({ advantage: z.boolean(), selected: z.array(text(40)).max(30) }),
   ads: z.array(ad).max(10),

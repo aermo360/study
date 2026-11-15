@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { GEOS, geoOf } from "@/lib/ads/geo";
+import { DEFAULT_PIN_KM, GEOS, geoOf } from "@/lib/ads/geo";
+import { GOOGLE_CITY_RADII, GOOGLE_PIN_RADII } from "@/lib/ads/ui-options";
 import type { Campaign, GoogleSettings, Issue, LocationTarget } from "@/lib/ads/model";
 import { AUDIENCES, CONVERSION_GOALS, DAYS, FOCUS, LANGUAGES } from "@/lib/ads/platforms/google";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
@@ -104,7 +105,8 @@ export function BiddingStep({ draft, g, setG, issues, onChange }: StepProps) {
 
 // ── Ustawienia kampanii ────────────────────────────────────────────────────────
 
-const CITY_RADII = [0, 5, 10, 20, 40];
+const CITY_RADII = GOOGLE_CITY_RADII;
+const PIN_RADII = GOOGLE_PIN_RADII;
 
 function LocationPicker({ g, setG }: { g: GoogleSettings; setG: (p: Partial<GoogleSettings>) => void }) {
   const mode = g.locations.length === 1 && g.locations[0].id === "WORLD" ? "world" : g.locations.length === 1 && g.locations[0].id === "PL" && !g.locations[0].radiusKm ? "pl" : "custom";
@@ -125,9 +127,9 @@ function LocationPicker({ g, setG }: { g: GoogleSettings; setG: (p: Partial<Goog
                   <Icon name="pin" size={14} /> {geo?.label ?? l.id}
                   <small className="ads-muted">{geo?.hint}</small>
                 </span>
-                {geo?.kind === "city" && (
-                  <select className="gg-select gg-input--sm" style={{ minWidth: 0 }} aria-label="Promień" value={l.radiusKm ?? 0} onChange={(e) => set(g.locations.map((x, j) => (j === i ? { id: x.id, ...(Number(e.target.value) ? { radiusKm: Number(e.target.value) } : {}) } : x)))}>
-                    {CITY_RADII.map((r) => (
+                {(geo?.kind === "city" || geo?.kind === "address") && (
+                  <select className="gg-select gg-input--sm" style={{ minWidth: 0 }} aria-label="Promień" value={l.radiusKm ?? (geo.kind === "address" ? DEFAULT_PIN_KM : 0)} onChange={(e) => set(g.locations.map((x, j) => (j === i ? { id: x.id, ...(Number(e.target.value) ? { radiusKm: Number(e.target.value) } : {}) } : x)))}>
+                    {(geo.kind === "address" ? PIN_RADII : CITY_RADII).map((r) => (
                       <option key={r} value={r}>
                         {r ? `+ ${r} km` : "tylko miasto"}
                       </option>
