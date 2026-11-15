@@ -5,7 +5,7 @@ import type { OpenedScenario } from "@/app/gra/ads-actions";
 import type { AdsBackend } from "../backend";
 import { libraryAspect } from "@/lib/ads/creatives/library";
 import { changeObjective, createWithObjective, newId } from "@/lib/ads/draft";
-import type { Campaign } from "@/lib/ads/model";
+import type { Campaign, Issue } from "@/lib/ads/model";
 import { tiktokPlatform } from "@/lib/ads/platforms/tiktok";
 import { objectiveOf } from "@/lib/ads/platforms/types";
 import { selectionOf, type Selection } from "../meta/Editor";
@@ -15,7 +15,10 @@ import { Icon } from "../ui";
 import { useWorkspace } from "../useWorkspace";
 import { TikTokTable } from "./CampaignTable";
 import { TikTokEditor } from "./Editor";
+import { Unavailable, useEscape } from "./menu";
 import { ObjectivePage } from "./ObjectivePage";
+
+const OFF_SCOPE = "Symulator odtwarza tylko zakładkę „Kampania”: tu tworzysz, edytujesz i publikujesz kampanię, a wyniki widzisz w tabeli pod spodem.";
 
 /** Nowa kampania TikTok: nazwy jak w kreatorze (cel + data), budżet do wpisania, reklama wideo. */
 function createTikTok(objective: string, start: string, identity: string): Campaign {
@@ -46,6 +49,10 @@ export function TikTokWorkspace({ backend, opened, rev, onBack, onChanged }: { b
   const [selection, setSelection] = useState<Selection>({ level: "campaign" });
   const [review, setReview] = useState(false);
   const [brief, setBrief] = useState(!opened.published);
+  /** Element, do którego przewinąć edytor po „Przejdź” w oknie publikacji (komunikat błędu i licznik kliknięć). */
+  const [focus, setFocus] = useState<{ message: string; level: "error" | "warning"; n: number } | null>(null);
+
+  useEscape(review && !busy, () => setReview(false));
 
   const issues = useMemo(() => platform.validate(draft, s.today, (id) => libraryAspect(id)), [draft, platform, s.today]);
 
@@ -63,21 +70,29 @@ export function TikTokWorkspace({ backend, opened, rev, onBack, onChanged }: { b
     setSelection({ level: "campaign" });
   };
 
-  const tableCampaign = published && mode === "table" && results ? results.current : draft.objective ? draft : null;
   const names = Object.fromEntries((results?.current ?? draft).adSets.flatMap((x) => x.ads.map((a) => [a.id, a.name])));
+  const toTable = () => (setFocus(null), void flush().then(() => setMode("table")));
 
   return (
-    <div className="ads-tt">
+    <div className={`ads-tt${brief ? " has-brief" : ""}`}>
       <header className="tt-nav">
         <button type="button" className="tt-nav__back" title="Wróć do listy zadań" aria-label="Wróć do listy zadań" onClick={() => void flush().then(onBack)}>
           <Icon name="back" size={18} />
         </button>
         <strong className="tt-nav__brand">Menedżer reklam</strong>
         <nav className="tt-nav__links" aria-label="Menu">
-          <span>Pulpit</span>
-          <span className="is-active">Kampania</span>
-          <span>Zasoby</span>
-          <span>Raporty</span>
+          <Unavailable className="tt-nav__link" why={OFF_SCOPE}>
+            Pulpit
+          </Unavailable>
+          <button type="button" className="tt-nav__link is-active" aria-current="page" onClick={() => mode !== "table" && toTable()}>
+            Kampania
+          </button>
+          <Unavailable className="tt-nav__link" why={OFF_SCOPE}>
+            Zasoby
+          </Unavailable>
+          <Unavailable className="tt-nav__link" why={OFF_SCOPE}>
+            Raporty
+          </Unavailable>
         </nav>
         <span className="ads-toolbar__spacer" />
         {!rounds && (opened.published || published || draft.objective) && (
@@ -130,7 +145,8 @@ export function TikTokWorkspace({ backend, opened, rev, onBack, onChanged }: { b
               selection={selection}
               onSelect={setSelection}
               saveState={saveState}
-              onClose={() => void flush().then(() => setMode("table"))}
+              focus={focus}
+              onClose={toTable}
               onReview={() => (setServerIssues(null), setReview(true))}
               onChangeObjective={() => (setChanging(true), setMode("objective"))}
             />
@@ -141,12 +157,14 @@ export function TikTokWorkspace({ backend, opened, rev, onBack, onChanged }: { b
                 <span className="ads-muted">{s.lead}</span>
               </div>
               <TikTokTable
-                campaign={tableCampaign}
+                campaign={draft.objective ? draft : results?.current ?? null}
+                published={results?.current ?? null}
                 sim={results?.sim ?? null}
                 platform={platform}
-                draftOnly={!published || (mode === "table" && !results)}
+                draftOnly={!published || !results}
                 onCreate={!draft.objective ? () => (setChanging(false), setMode("objective")) : undefined}
-                onEdit={draft.objective ? () => setMode("editor") : undefined}
+                onEdit={draft.objective ? (sel) => (setFocus(null), setSelection(sel), setMode("editor")) : undefined}
+                onChange={draft.objective ? setDraft : undefined}
               />
               {published && saveState !== "saved" && <p className="ads-muted">Masz niezapisane zmiany w wersji roboczej.</p>}
               {published && (
@@ -176,10 +194,12 @@ export function TikTokWorkspace({ backend, opened, rev, onBack, onChanged }: { b
           busy={busy}
           publishes={publishes}
           onClose={() => setReview(false)}
-          onGo={(path) => {
+          onGo={(path: string, clicked?: Issue) => {
+            const issue = clicked ?? (serverIssues ?? issues).find((i) => i.path === path);
             setSelection(selectionOf(path));
             setReview(false);
             setMode("editor");
+            if (issue) setFocus((f) => ({ message: issue.message, level: issue.level, n: (f?.n ?? 0) + 1 }));
           }}
           onPublish={doPublish}
         />

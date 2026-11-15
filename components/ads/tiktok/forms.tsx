@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
 import { creativeOf, libraryAspect } from "@/lib/ads/creatives/library";
 import { GEOS, INTERESTS, geoOf, interestOf } from "@/lib/ads/geo";
 import type { Ad, AdSet, Audience, Budget, Campaign, DeviceOs, Issue } from "@/lib/ads/model";
 import { ALL_HOURS, PLACEMENT_HELP, TIKTOK_MIN_CAMPAIGN_DAILY, TIKTOK_MIN_DAILY } from "@/lib/ads/platforms/tiktok";
+import type { Geo, Interest } from "@/lib/ads/geo";
 import { objectiveOf, type PlatformDef } from "@/lib/ads/platforms/types";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
 import { MediaThumb } from "../creative/CreativeArt";
@@ -13,12 +14,28 @@ import { UrlParamsDialog } from "../meta/UrlParamsDialog";
 import { Check, Field, Icon, InfoTip, Radio, Toggle } from "../ui";
 import { DaypartGrid } from "./Dayparting";
 import { AGE_BANDS, slugHandle } from "./labels";
+import { Unavailable, useEscape } from "./menu";
 
 export type FormProps<T> = { value: T; onChange: (v: T) => void; issues: Issue[]; base: string; platform: PlatformDef; scenario: PublicScenario; campaign: Campaign };
 
 const find = (issues: Issue[], path: string, level: Issue["level"]) => issues.find((i) => i.path === path && i.level === level)?.message;
 const errOf = (issues: Issue[], path: string) => find(issues, path, "error");
 const warnOf = (issues: Issue[], path: string) => find(issues, path, "warning");
+
+/** Kwoty w granicach, które przyjmuje zapis szkicu (ujemna albo absurdalna liczba blokowałaby autozapis). */
+const amount = (raw: string, max: number) => Math.min(max, Math.max(0, Number(raw) || 0));
+
+/** Komunikat błędu lub ostrzeżenia poza polem formularza (np. dotyczący całej kampanii). */
+function Msg({ issues, path }: { issues: Issue[]; path: string }) {
+  const e = errOf(issues, path);
+  const w = warnOf(issues, path);
+  if (!e && !w) return null;
+  return (
+    <div className={`ads-field__msg ads-field__msg--${e ? "error" : "warn"}`}>
+      <Icon name={e ? "error" : "warn"} size={14} /> {e ?? w}
+    </div>
+  );
+}
 
 /** Biała karta sekcji z szarym odstępem, jak w kreatorze TikToka. */
 export function Card({ title, sub, tip, children, aside }: { title: string; sub?: ReactNode; tip?: ReactNode; children: ReactNode; aside?: ReactNode }) {
@@ -59,7 +76,7 @@ function BudgetInput({ value, onChange, id, min }: { value: Budget | null; onCha
         <option value="lifetime">Całkowity</option>
       </select>
       <div className="tt-money">
-        <input id={id} className="tt-input" type="number" min={0} step={1} value={b.amount || ""} placeholder={`Co najmniej ${min}`} onChange={(e) => onChange({ ...b, amount: Number(e.target.value) })} aria-label="Kwota budżetu" />
+        <input id={id} className="tt-input" type="number" min={0} max={1_000_000} step={1} value={b.amount || ""} placeholder={`Co najmniej ${min}`} onChange={(e) => onChange({ ...b, amount: amount(e.target.value, 1_000_000) })} aria-label="Kwota budżetu" />
         <span>PLN</span>
       </div>
     </div>
@@ -72,6 +89,16 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
   const objective = objectiveOf(platform, c.objective);
   return (
     <>
+      {(errOf(issues, "adSets") || warnOf(issues, "adSets")) && (
+        <Card title="Stan kampanii">
+          <Msg issues={issues} path="adSets" />
+          {!c.on && (
+            <button type="button" className="tt-btn tt-btn--outline" onClick={() => onChange({ ...c, on: true })}>
+              Włącz kampanię
+            </button>
+          )}
+        </Card>
+      )}
       <Card title="Cel reklamowy">
         <div className="ads-row ads-row--between">
           <strong>{objective?.label ?? "Nie wybrano"}</strong>
@@ -85,7 +112,7 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
 
       <Card title="Nazwa kampanii">
         <Field label="" error={errOf(issues, "name")}>
-          <input className="tt-input" value={c.name} placeholder="Np. Kropka | Sprzedaż | 01.2027" onChange={(e) => onChange({ ...c, name: e.target.value })} aria-label="Nazwa kampanii" />
+          <input className="tt-input" value={c.name} maxLength={200} placeholder="Np. Kropka | Sprzedaż | 01.2027" onChange={(e) => onChange({ ...c, name: e.target.value })} aria-label="Nazwa kampanii" />
         </Field>
       </Card>
 
@@ -126,9 +153,71 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
 
 // ── Grupa reklam ─────────────────────────────────────────────────────────────
 
-function Locations({ value, onChange, error, warning }: { value: Audience["locations"]; onChange: (v: Audience["locations"]) => void; error?: string; warning?: string }) {
+/**
+ * Wyszukiwarka z listą podpowiedzi (lokalizacje, zainteresowania). Lista otwiera się po wejściu w pole (także bez
+ * wpisywania), zamyka po wyjściu z pola, kliknięciu obok albo klawiszem Escape. Enter dodaje pierwszą pozycję,
+ * strzałki przechodzą po liście.
+ */
+function SearchPick<T extends { id: string; label: string }>({ label, placeholder, search, onPick, render, full }: { label: string; placeholder: string; search: (q: string) => T[]; onPick: (x: T) => void; render: (x: T) => ReactNode; full?: string }) {
+  const list = useId();
   const [q, setQ] = useState("");
-  const found = q.trim().length >= 2 ? GEOS.filter((g) => g.label.toLowerCase().includes(q.trim().toLowerCase()) && !value.some((v) => v.id === g.id)).slice(0, 8) : [];
+  const [open, setOpen] = useState(false);
+  const found = open ? search(q.trim().toLowerCase()) : [];
+  const pick = (x: T) => (onPick(x), setQ(""));
+  const move = (from: HTMLElement, dir: 1 | -1) => {
+    const all = [...(from.closest(".tt-pick")?.querySelectorAll<HTMLElement>("input, li button") ?? [])];
+    all[all.indexOf(from) + dir]?.focus();
+  };
+  const keys = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      move(e.currentTarget, e.key === "ArrowDown" ? 1 : -1);
+    } else if (e.key === "Escape") {
+      e.stopPropagation();
+      if (q) setQ("");
+      else setOpen(false);
+    }
+  };
+  return (
+    <div className="tt-pick" onFocus={() => setOpen(true)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setOpen(false)}>
+      <div className="tt-search tt-search--wide">
+        <Icon name="search" size={14} />
+        <input
+          className="tt-input tt-input--bare"
+          placeholder={full ?? placeholder}
+          disabled={!!full}
+          value={q}
+          onChange={(e) => (setQ(e.target.value), setOpen(true))}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && found[0]) {
+              e.preventDefault();
+              pick(found[0]);
+            } else keys(e);
+          }}
+          aria-label={label}
+          aria-expanded={found.length > 0}
+          aria-controls={list}
+          aria-autocomplete="list"
+          role="combobox"
+        />
+      </div>
+      {found.length > 0 && (
+        <ul id={list} className="ads-dropdown" role="listbox" aria-label={label}>
+          {found.map((x) => (
+            <li key={x.id}>
+              <button type="button" role="option" aria-selected={false} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(x)} onKeyDown={keys}>
+                {render(x)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {open && q.trim() && found.length === 0 && <p className="ads-dropdown tt-pick__empty">Brak wyników dla „{q.trim()}”.</p>}
+    </div>
+  );
+}
+
+function Locations({ value, onChange, error, warning }: { value: Audience["locations"]; onChange: (v: Audience["locations"]) => void; error?: string; warning?: string }) {
   return (
     <Field label="Lokalizacja" tip="Gdzie mieszkają odbiorcy. Przy sklepie z wysyłką w całym kraju zostaw kraj." error={error} warning={warning}>
       <div className="tt-chipbox">
@@ -138,28 +227,30 @@ function Locations({ value, onChange, error, warning }: { value: Audience["locat
           return (
             <span key={`${l.id}-${i}`} className="tt-chip">
               {g?.label ?? l.id}
-              <button type="button" className="tt-chip__x" aria-label={`Usuń ${g?.label}`} onClick={() => onChange(value.filter((_, j) => j !== i))}>
+              <button type="button" className="tt-chip__x" aria-label={`Usuń lokalizację: ${g?.label ?? l.id}`} onClick={() => onChange(value.filter((_, j) => j !== i))}>
                 <Icon name="close" size={11} />
               </button>
             </span>
           );
         })}
+        {value.length > 1 && (
+          <button type="button" className="tt-link" onClick={() => onChange([])}>
+            Wyczyść wszystko
+          </button>
+        )}
       </div>
-      <div className="tt-search tt-search--wide">
-        <Icon name="search" size={14} />
-        <input className="tt-input tt-input--bare" placeholder="Wyszukaj lub wybierz lokalizacje" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Wyszukaj lokalizacje" />
-      </div>
-      {found.length > 0 && (
-        <ul className="ads-dropdown">
-          {found.map((g) => (
-            <li key={g.id}>
-              <button type="button" onClick={() => (onChange([...value, { id: g.id }]), setQ(""))}>
-                <strong>{g.label}</strong> <small>{g.hint}</small>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <SearchPick<Geo>
+        label="Wyszukaj lokalizacje"
+        placeholder="Wyszukaj lub wybierz lokalizacje"
+        full={value.length >= 25 ? "Osiągnięto limit 25 lokalizacji" : undefined}
+        search={(q) => GEOS.filter((g) => !value.some((v) => v.id === g.id) && (!q || g.label.toLowerCase().includes(q))).slice(0, 8)}
+        onPick={(g) => onChange([...value, { id: g.id }])}
+        render={(g) => (
+          <>
+            <strong>{g.label}</strong> <small>{g.hint}</small>
+          </>
+        )}
+      />
     </Field>
   );
 }
@@ -192,9 +283,6 @@ function AgeBands({ a, onChange, error, warning }: { a: Audience; onChange: (p: 
 }
 
 function Interests({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
-  const [q, setQ] = useState("");
-  const query = q.trim().toLowerCase();
-  const found = INTERESTS.filter((i) => !value.includes(i.id) && query.length > 0 && (i.label.toLowerCase().includes(query) || i.path.toLowerCase().includes(query))).slice(0, 10);
   return (
     <Field label="Zainteresowania i zachowania" tip="Zainteresowania (stałe tematy) i zachowania (z jakimi filmami i twórcami ktoś wchodził w interakcję w ostatnich 15–30 dniach). Każda pozycja poszerza grupę (LUB).">
       <div className="tt-chipbox">
@@ -203,27 +291,29 @@ function Interests({ value, onChange }: { value: string[]; onChange: (v: string[
           <span key={id} className="tt-chip">
             {interestOf(id)?.label ?? id}
             <small> · {interestOf(id)?.path.split(" › ")[0]}</small>
-            <button type="button" className="tt-chip__x" aria-label="Usuń" onClick={() => onChange(value.filter((x) => x !== id))}>
+            <button type="button" className="tt-chip__x" aria-label={`Usuń: ${interestOf(id)?.label ?? id}`} onClick={() => onChange(value.filter((x) => x !== id))}>
               <Icon name="close" size={11} />
             </button>
           </span>
         ))}
+        {value.length > 1 && (
+          <button type="button" className="tt-link" onClick={() => onChange([])}>
+            Wyczyść wszystko
+          </button>
+        )}
       </div>
-      <div className="tt-search tt-search--wide">
-        <Icon name="search" size={14} />
-        <input className="tt-input tt-input--bare" placeholder="Szukaj zainteresowań, filmów, twórców" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Szukaj zainteresowań i zachowań" />
-      </div>
-      {found.length > 0 && (
-        <ul className="ads-dropdown">
-          {found.map((i) => (
-            <li key={i.id}>
-              <button type="button" onClick={() => (onChange([...value, i.id]), setQ(""))}>
-                <strong>{i.label}</strong> <small>{i.path}</small>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <SearchPick<Interest>
+        label="Szukaj zainteresowań i zachowań"
+        placeholder="Szukaj zainteresowań, filmów, twórców"
+        full={value.length >= 30 ? "Osiągnięto limit 30 pozycji" : undefined}
+        search={(q) => INTERESTS.filter((i) => !value.includes(i.id) && (!q || i.label.toLowerCase().includes(q) || i.path.toLowerCase().includes(q))).slice(0, 10)}
+        onPick={(i) => onChange([...value, i.id])}
+        render={(i) => (
+          <>
+            <strong>{i.label}</strong> <small>{i.path}</small>
+          </>
+        )}
+      />
     </Field>
   );
 }
@@ -257,8 +347,9 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
     <>
       <Card title="Nazwa grupy reklam">
         <Field label="" error={errOf(issues, `${base}.name`)}>
-          <input className="tt-input" value={s.name} onChange={(e) => onChange({ ...s, name: e.target.value })} aria-label="Nazwa grupy reklam" />
+          <input className="tt-input" value={s.name} maxLength={200} onChange={(e) => onChange({ ...s, name: e.target.value })} aria-label="Nazwa grupy reklam" />
         </Field>
+        <Msg issues={issues} path={`${base}.ads`} />
       </Card>
 
       {objective && !objective.hiddenLocation && (
@@ -327,10 +418,9 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
               ]}
             />
           </Field>
-          <Field label="Języki">
-            <select className="tt-select" defaultValue="all" aria-label="Języki">
+          <Field label="Języki" hint="W symulatorze język nie zawęża grupy odbiorców: zawsze są to wszystkie języki.">
+            <select className="tt-select" value="all" disabled aria-label="Języki">
               <option value="all">Wszystkie</option>
-              <option value="pl">polski</option>
             </select>
           </Field>
         </Collapsible>
@@ -378,11 +468,11 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
             <Radio name={`${s.id}-sch`} label="Ustaw czas rozpoczęcia i zakończenia" checked={s.end !== null} onChange={() => onChange({ ...s, end: s.end ?? s.start })} />
           </div>
           <div className="ads-row">
-            <input className="tt-input tt-input--date" type="date" value={s.start} onChange={(e) => onChange({ ...s, start: e.target.value })} aria-label="Data rozpoczęcia" />
+            <input className="tt-input tt-input--date" type="date" required value={s.start} onChange={(e) => e.target.value && onChange({ ...s, start: e.target.value })} aria-label="Data rozpoczęcia" />
             {s.end !== null && (
               <>
                 <span>–</span>
-                <input className="tt-input tt-input--date" type="date" value={s.end} onChange={(e) => onChange({ ...s, end: e.target.value })} aria-label="Data zakończenia" />
+                <input className="tt-input tt-input--date" type="date" required min={s.start} value={s.end} onChange={(e) => e.target.value && onChange({ ...s, end: e.target.value })} aria-label="Data zakończenia" />
               </>
             )}
           </div>
@@ -403,9 +493,10 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
       </Card>
 
       <Card title="Optymalizacja i stawki" tip="Cel optymalizacji mówi systemowi, kogo szukać. Strategia stawek mówi, ile może zapłacić za wynik.">
+        {objective?.hiddenLocation && <Msg issues={issues} path={`${base}.conversionLocation`} />}
         {location && (
           <Field label="Cel optymalizacji" error={errOf(issues, `${base}.performanceGoal`)} hint={goal?.help}>
-            <select className="tt-select tt-select--wide" value={s.performanceGoal} onChange={(e) => onChange({ ...s, performanceGoal: e.target.value })}>
+            <select className="tt-select tt-select--wide" aria-label="Cel optymalizacji" value={s.performanceGoal} onChange={(e) => onChange({ ...s, performanceGoal: e.target.value })}>
               {!goal && <option value="">Wybierz cel optymalizacji</option>}
               {location.goals.map((g) => (
                 <option key={g.id} value={g.id}>
@@ -418,14 +509,14 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
         {showPixel && (
           <>
             <Field label={goal?.needsPixel ? "Piksel TikTok" : "Piksel TikTok (opcjonalnie)"} tip="Piksel TikTok (i Events API) zbiera zdarzenia ze strony, np. ukończone płatności. Bez niego system nie wie, kto kupił." error={errOf(issues, `${base}.pixel`)}>
-              <select className="tt-select tt-select--wide" value={s.pixel ? "pixel" : ""} onChange={(e) => onChange({ ...s, pixel: e.target.value === "pixel" })}>
+              <select className="tt-select tt-select--wide" aria-label="Piksel TikTok" value={s.pixel ? "pixel" : ""} onChange={(e) => onChange({ ...s, pixel: e.target.value === "pixel" })}>
                 <option value="">Wybierz piksel</option>
                 <option value="pixel">Piksel: {scenario.client.name}</option>
               </select>
             </Field>
             {s.pixel && (
               <Field label="Zdarzenie optymalizacji" error={errOf(issues, `${base}.event`)}>
-                <select className="tt-select tt-select--wide" value={s.event} onChange={(e) => onChange({ ...s, event: e.target.value })}>
+                <select className="tt-select tt-select--wide" aria-label="Zdarzenie optymalizacji" value={s.event} onChange={(e) => onChange({ ...s, event: e.target.value })}>
                   <option value="">Wybierz zdarzenie</option>
                   {platform.events.map((ev) => (
                     <option key={ev.id} value={ev.id}>
@@ -447,7 +538,7 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
         {needsBid && (
           <Field label={campaign.bidStrategy === "roas_goal" ? "Minimalny ROAS" : campaign.bidStrategy === "bid_cap" ? "Limit stawki" : "Limit kosztów (na wynik)"} error={errOf(issues, `${base}.bidAmount`)}>
             <div className="tt-money">
-              <input className="tt-input" type="number" min={0} step={0.01} value={s.bidAmount ?? ""} onChange={(e) => onChange({ ...s, bidAmount: e.target.value ? Number(e.target.value) : null })} />
+              <input className="tt-input" type="number" min={0} max={100_000} step={0.01} value={s.bidAmount ?? ""} onChange={(e) => onChange({ ...s, bidAmount: e.target.value ? amount(e.target.value, 100_000) : null })} aria-label="Kwota strategii stawek" />
               <span>{campaign.bidStrategy === "roas_goal" ? "×" : "PLN"}</span>
             </div>
           </Field>
@@ -466,7 +557,11 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
   const [picker, setPicker] = useState(false);
   const [params, setParams] = useState(false);
   const [sparkInfo, setSparkInfo] = useState(true);
+  // Okna wyboru kreacji i parametrów URL zamykają się Escape także wtedy, gdy fokus nie wszedł do okna.
+  useEscape(picker, () => setPicker(false));
+  useEscape(params, () => setParams(false));
   const set = (patch: Partial<Ad>) => onChange({ ...ad, ...patch });
+  const isVideo = (m: Ad["media"][number]) => (m.kind === "upload" ? m.declared.video : creativeOf(m.id)?.kind === "video");
   const website = adSet.conversionLocation === "website";
   const accounts = scenario.client.accounts ?? [slugHandle(scenario.client.name)];
   const videos = scenario.creatives.filter((id) => creativeOf(id)?.kind === "video" && libraryAspect(id) === "9:16");
@@ -479,7 +574,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
     <>
       <Card title="Nazwa reklamy">
         <Field label="" error={errOf(issues, `${base}.name`)}>
-          <input className="tt-input" value={ad.name} onChange={(e) => set({ name: e.target.value })} aria-label="Nazwa reklamy" />
+          <input className="tt-input" value={ad.name} maxLength={200} onChange={(e) => set({ name: e.target.value })} aria-label="Nazwa reklamy" />
         </Field>
       </Card>
 
@@ -504,7 +599,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
         )}
         {spark ? (
           <Field label="Konto TikTok" error={errOf(issues, `${base}.identity`)} hint="Konto marki albo twórcy, który dał kod autoryzacji Spark Ads.">
-            <select className="tt-select tt-select--wide" value={ad.identity} onChange={(e) => set({ identity: e.target.value, media: ad.media.filter((m) => m.kind === "library" && postsOf(e.target.value).includes(m.id)) })}>
+            <select className="tt-select tt-select--wide" aria-label="Konto TikTok" value={ad.identity} onChange={(e) => set({ identity: e.target.value, media: ad.media.filter((m) => m.kind === "library" && postsOf(e.target.value).includes(m.id)) })}>
               <option value="">Wybierz konto</option>
               {accounts.map((h, i) => (
                 <option key={h} value={h}>
@@ -515,7 +610,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
           </Field>
         ) : (
           <Field label="Ustaw własną tożsamość" error={errOf(issues, `${base}.identity`)} hint="Nazwa wyświetlana i zdjęcie profilowe tylko na potrzeby reklamy (bez konta TikTok).">
-            <select className="tt-select tt-select--wide" value={ad.identity} onChange={(e) => set({ identity: e.target.value })}>
+            <select className="tt-select tt-select--wide" aria-label="Własna tożsamość" value={ad.identity} onChange={(e) => set({ identity: e.target.value })}>
               <option value="">Wybierz tożsamość</option>
               <option value={scenario.client.page}>{scenario.client.page}</option>
             </select>
@@ -526,8 +621,8 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
       <Card title="Szczegóły reklamy">
         <Field label="Format reklamy">
           <div className="ads-stack">
-            <Radio name={`${ad.id}-fmt`} label="Pojedyncze wideo" help="Film w pionie, 9:16, zalecane 9–34 s." checked={ad.format !== "carousel"} onChange={() => set({ format: "video", media: ad.media.slice(0, 1) })} />
-            <Radio name={`${ad.id}-fmt`} label="Karuzela" help="Od 2 do 35 obrazów z muzyką. Niedostępne w Spark Ads." checked={ad.format === "carousel"} disabled={spark} onChange={() => set({ format: "carousel" })} />
+            <Radio name={`${ad.id}-fmt`} label="Pojedyncze wideo" help="Film w pionie, 9:16, zalecane 9–34 s." checked={ad.format !== "carousel"} onChange={() => set({ format: "video", media: ad.media.filter(isVideo).slice(0, 1) })} />
+            <Radio name={`${ad.id}-fmt`} label="Karuzela" help="Od 2 do 35 obrazów z muzyką. Niedostępne w Spark Ads." checked={ad.format === "carousel"} disabled={spark} onChange={() => set({ format: "carousel", media: ad.media.filter((m) => !isVideo(m)) })} />
           </div>
         </Field>
         <Field label={spark ? "Post TikTok" : ad.format === "carousel" ? "Obrazy" : "Wideo"} error={errOf(issues, `${base}.media`)} warning={warnOf(issues, `${base}.media`)}>
@@ -535,27 +630,17 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
             {ad.media.map((m, i) => (
               <div key={`${m.id}-${i}`} className="tt-media-item">
                 <MediaThumb media={m} className="ads-media-item__img" />
-                <button type="button" className="ads-chip__x" aria-label="Usuń" onClick={() => set({ media: ad.media.filter((_, j) => j !== i) })}>
+                <button type="button" className="ads-chip__x" aria-label={`Usuń: ${m.kind === "upload" ? m.name : creativeOf(m.id)?.file ?? m.id}`} onClick={() => set({ media: ad.media.filter((_, j) => j !== i) })}>
                   <Icon name="close" size={12} />
                 </button>
               </div>
             ))}
           </div>
           <div className="ads-row">
-            {spark ? (
-              <button type="button" className="tt-btn tt-btn--grey" onClick={() => setPicker(true)}>
-                <Icon name="plus" size={14} /> Wybierz post
-              </button>
-            ) : (
-              <>
-                <button type="button" className="tt-btn tt-btn--grey" onClick={() => setPicker(true)}>
-                  <Icon name="plus" size={14} /> Prześlij
-                </button>
-                <button type="button" className="tt-btn tt-btn--grey" onClick={() => setPicker(true)}>
-                  <Icon name="plus" size={14} /> Z biblioteki
-                </button>
-              </>
-            )}
+            <button type="button" className="tt-btn tt-btn--grey" onClick={() => setPicker(true)}>
+              <Icon name="plus" size={14} /> {spark ? (ad.media.length ? "Zmień post" : "Wybierz post") : ad.format === "carousel" ? "Dodaj obrazy" : ad.media.length ? "Zmień wideo" : "Dodaj wideo"}
+            </button>
+            {!spark && <span className="ads-muted">Z biblioteki zasobów albo z komputera (zakładka „Prześlij własny plik”).</span>}
           </div>
         </Field>
         <Field
@@ -565,14 +650,14 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
           warning={warnOf(issues, `${base}.primaryText`)}
         >
           <div className="tt-counted">
-            <input className="tt-input" value={ad.primaryText} placeholder={spark ? "Opis posta (opcjonalnie)" : "Wpisz tekst reklamy"} onChange={(e) => set({ primaryText: e.target.value })} aria-label="Tekst reklamy" />
+            <input className="tt-input" value={ad.primaryText} maxLength={500} placeholder={spark ? "Opis posta (opcjonalnie)" : "Wpisz tekst reklamy"} onChange={(e) => set({ primaryText: e.target.value })} aria-label="Tekst reklamy" />
             <span className={ad.primaryText.length > platform.limits.primaryText ? "is-over" : ""}>
               {ad.primaryText.length}/{platform.limits.primaryText}
             </span>
           </div>
         </Field>
         <Field label="Wezwanie do działania" tip="Przycisk pod tekstem. Ma pasować do tego, co odbiorca ma zrobić.">
-          <select className="tt-select tt-select--wide" value={ad.cta} onChange={(e) => set({ cta: e.target.value })}>
+          <select className="tt-select tt-select--wide" aria-label="Wezwanie do działania" value={ad.cta} onChange={(e) => set({ cta: e.target.value })}>
             {platform.ctas.map((o) => (
               <option key={o.id} value={o.id}>
                 {o.label}
@@ -585,28 +670,36 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
       <Card title="Miejsce docelowe">
         {website ? (
           <>
-            <div className="tt-dest">
-              <span className="tt-dest__opt is-on">
+            <div className="tt-dest" role="radiogroup" aria-label="Miejsce docelowe">
+              <span className="tt-dest__opt is-on" role="radio" aria-checked="true">
                 <small>Witryna</small>
                 <strong>URL</strong>
               </span>
-              <span className="tt-dest__opt">
+              <Unavailable className="tt-dest__opt" align="right" why="Błyskawiczne strony TikToka (Instant Page) nie są odtworzone w symulatorze. Kieruj ruch na adres URL witryny klienta.">
                 <small>Błyskawiczna strona TikTok</small>
                 <strong>Strona niestandardowa</strong>
-              </span>
+              </Unavailable>
             </div>
             <Field label="Adres URL" error={errOf(issues, `${base}.url`)}>
-              <input className="tt-input" type="url" value={ad.url} placeholder="https://www.example.com" onChange={(e) => set({ url: e.target.value.trim() })} />
+              <input className="tt-input" type="url" maxLength={500} aria-label="Adres URL" value={ad.url} placeholder="https://www.example.com" onChange={(e) => set({ url: e.target.value.trim() })} />
             </Field>
             <Field label="Parametry URL" tip="Parametry UTM dopisywane do adresu: dzięki nim Google Analytics wie, że wizyta przyszła z tej reklamy." warning={warnOf(issues, `${base}.urlParams`)}>
-              <input className="tt-input" value={ad.urlParams} placeholder="utm_source=tiktok&utm_medium=paid_social" onChange={(e) => set({ urlParams: e.target.value.trim() })} />
+              <input className="tt-input" maxLength={500} aria-label="Parametry URL" value={ad.urlParams} placeholder="utm_source=tiktok&utm_medium=paid_social" onChange={(e) => set({ urlParams: e.target.value.trim() })} />
               <button type="button" className="tt-link" onClick={() => setParams(true)}>
                 Utwórz parametry URL
               </button>
             </Field>
           </>
         ) : (
-          <p className="ads-muted">Ta lokalizacja optymalizacji nie kieruje do witryny{ad.url ? ", ale adres jest zapisany." : "."}</p>
+          <>
+            <p className="ads-muted">Ta lokalizacja optymalizacji nie kieruje do witryny{ad.url ? `, ale w reklamie został zapisany adres ${ad.url}.` : "."}</p>
+            {ad.url && (
+              <button type="button" className="tt-link" onClick={() => set({ url: "", urlParams: "" })}>
+                Usuń zapisany adres
+              </button>
+            )}
+            <Msg issues={issues} path={`${base}.urlParams`} />
+          </>
         )}
       </Card>
 

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
-import { Icon } from "../ui";
+import { Unavailable } from "./menu";
 
 const GROUPS: { label: string; ids: string[] }[] = [
   { label: "Świadomość", ids: ["reach"] },
@@ -19,7 +19,11 @@ export function ObjectivePage({ platform, current, change, onExit, onPick }: { p
     <div className="tt-objective">
       <div className="tt-objective__tabs">
         <span className="is-active">{change ? "Zmień cel" : "Utwórz nową"}</span>
-        <span>Użyj istniejącej</span>
+        {!change && (
+          <Unavailable className="tt-objective__tab" why="W zadaniu nie ma wcześniejszych kampanii do skopiowania: tworzysz nową od zera.">
+            Użyj istniejącej
+          </Unavailable>
+        )}
       </div>
       <div className="tt-card tt-objective__card">
         <div className="tt-objective__list">
@@ -33,11 +37,17 @@ export function ObjectivePage({ platform, current, change, onExit, onPick }: { p
                 const o = platform.objectives.find((x) => x.id === id);
                 if (!o) return null;
                 return (
-                  <label key={id} className={`tt-objective__item${sel === id ? " is-on" : ""}`} onMouseEnter={() => setHover(id)} onMouseLeave={() => setHover(null)}>
-                    <input type="radio" name="tt-objective" checked={sel === id} onChange={() => setSel(id)} />
+                  <label
+                    key={id}
+                    className={`tt-objective__item${sel === id ? " is-on" : ""}`}
+                    onMouseEnter={() => setHover(id)}
+                    onMouseLeave={() => setHover(null)}
+                    onDoubleClick={() => onPick(id)}
+                  >
+                    <input type="radio" name="tt-objective" checked={sel === id} onChange={() => setSel(id)} onKeyDown={(e) => e.key === "Enter" && sel === id && onPick(id)} />
                     <span className="tt-radio" />
                     <span>{o.label}</span>
-                    {g.label === "Konwersja" && <Icon name="chevron" size={14} />}
+                    {current === id && <small className="ads-muted">obecny cel</small>}
                   </label>
                 );
               })}
@@ -66,7 +76,7 @@ export function ObjectivePage({ platform, current, change, onExit, onPick }: { p
                 <circle cx="30" cy="20" r="5" fill="var(--ads-tiktok-pink)" />
               </svg>
               <h3>Wybierz cel reklamowy, który najlepiej pasuje do celu biznesowego</h3>
-              <p className="ads-muted">Najedź na cel, żeby zobaczyć opis.</p>
+              <p className="ads-muted">Najedź na cel albo go zaznacz, żeby zobaczyć opis. Enter albo „{change ? "Zmień cel" : "Kontynuuj"}” przechodzi dalej.</p>
             </>
           )}
         </div>
@@ -76,6 +86,7 @@ export function ObjectivePage({ platform, current, change, onExit, onPick }: { p
           Wyjdź
         </button>
         <span className="ads-toolbar__spacer" />
+        {!sel && <span className="ads-muted">Zaznacz cel reklamowy, żeby przejść dalej.</span>}
         <button type="button" className="tt-btn tt-btn--primary" disabled={!sel} onClick={() => sel && onPick(sel)}>
           {change ? "Zmień cel" : "Kontynuuj"}
         </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { duplicateAd, duplicateAdSet, emptyAd, newId } from "@/lib/ads/draft";
 import type { Campaign, Issue } from "@/lib/ads/model";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
@@ -9,7 +10,9 @@ import { Icon } from "../ui";
 import type { SaveState } from "../useWorkspace";
 import { TikTokPreview } from "./AdPreview";
 import { AudiencePanel } from "./AudiencePanel";
+import { MAX_ADS, MAX_SETS } from "./CampaignTable";
 import { AdForm, AdGroupForm, CampaignForm } from "./forms";
+import { Unavailable } from "./menu";
 
 function order(c: Campaign): Selection[] {
   return [{ level: "campaign" }, ...c.adSets.flatMap((s, i): Selection[] => [{ level: "adSet", s: i }, ...s.ads.map((_, j): Selection => ({ level: "ad", s: i, a: j }))])];
@@ -27,6 +30,7 @@ export function TikTokEditor({
   selection,
   onSelect,
   saveState,
+  focus,
   onClose,
   onReview,
   onChangeObjective,
@@ -39,6 +43,8 @@ export function TikTokEditor({
   selection: Selection;
   onSelect: (s: Selection) => void;
   saveState: SaveState;
+  /** Po „Przejdź” w oknie publikacji: przewiń do tego komunikatu (n zmienia się przy każdym kliknięciu). */
+  focus?: { message: string; level: "error" | "warning"; n: number } | null;
   onClose: () => void;
   onReview: () => void;
   onChangeObjective: () => void;
@@ -55,6 +61,22 @@ export function TikTokEditor({
   const ad = sel.level === "ad" && set ? set.ads[sel.a] : undefined;
   const updateSet = (i: number, v: Campaign["adSets"][number]) => onChange({ ...draft, adSets: draft.adSets.map((x, j) => (j === i ? v : x)) });
   const newAd = () => ({ ...emptyAd(newId("a"), scenario.client.page), format: "video" as const });
+  const setsFull = draft.adSets.length >= MAX_SETS;
+  const setOn = (on: boolean) => (sel.level === "campaign" ? onChange({ ...draft, on }) : sel.level === "ad" && set && ad ? updateSet(sel.s, { ...set, ads: set.ads.map((x, k) => (k === sel.a ? { ...x, on } : x)) }) : set && updateSet(sel.s, { ...set, on }));
+  const isOn = sel.level === "campaign" ? draft.on : sel.level === "ad" ? !!ad?.on : !!set?.on;
+
+  // „Przejdź” z okna publikacji: przewiń formularz do komunikatu (albo pierwszego błędu) i ustaw na nim fokus.
+  const form = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!focus || !form.current) return;
+    const kind = focus.level === "error" ? "error" : "warn";
+    const msgs = [...form.current.querySelectorAll<HTMLElement>(`.ads-field__msg--${kind}`)];
+    const el = msgs.find((m) => m.textContent?.includes(focus.message)) ?? msgs[0];
+    if (!el) return;
+    el.scrollIntoView({ block: "center" });
+    const box = el.closest(".ads-field, .tt-card");
+    (box?.querySelector<HTMLElement>("input, select, textarea") ?? box?.querySelector<HTMLElement>("button:not(.ads-tip__btn)"))?.focus({ preventScroll: true });
+  }, [focus]);
 
   return (
     <div className="ads-editor tt-editor">
@@ -74,11 +96,17 @@ export function TikTokEditor({
                 {hasIssue(`adSets.${i}`) && <span className="ads-dot" aria-label="Błędy" />}
               </button>
               <span className="ads-tree__tools">
-                <button type="button" className="ads-iconbtn" title="Duplikuj grupę reklam" aria-label="Duplikuj grupę reklam" onClick={() => (onChange({ ...draft, adSets: [...draft.adSets.slice(0, i + 1), duplicateAdSet(s, newId), ...draft.adSets.slice(i + 1)] }), onSelect({ level: "adSet", s: i + 1 }))}>
-                  <Icon name="copy" size={14} />
-                </button>
+                {setsFull ? (
+                  <Unavailable className="ads-iconbtn" label="Duplikuj grupę reklam" why={`Kampania może mieć najwyżej ${MAX_SETS} grup reklam.`}>
+                    <Icon name="copy" size={14} />
+                  </Unavailable>
+                ) : (
+                  <button type="button" className="ads-iconbtn" title="Duplikuj grupę reklam" aria-label="Duplikuj grupę reklam" onClick={() => (onChange({ ...draft, adSets: [...draft.adSets.slice(0, i + 1), duplicateAdSet(s, newId), ...draft.adSets.slice(i + 1)] }), onSelect({ level: "adSet", s: i + 1 }))}>
+                    <Icon name="copy" size={14} />
+                  </button>
+                )}
                 {draft.adSets.length > 1 && (
-                  <button type="button" className="ads-iconbtn" title="Usuń grupę reklam" aria-label="Usuń grupę reklam" onClick={() => (onChange({ ...draft, adSets: draft.adSets.filter((_, j) => j !== i) }), onSelect({ level: "campaign" }))}>
+                  <button type="button" className="ads-iconbtn" title="Usuń grupę reklam" aria-label="Usuń grupę reklam" onClick={() => window.confirm(`Usunąć grupę reklam „${s.name || "bez nazwy"}” razem z reklamami?`) && (onChange({ ...draft, adSets: draft.adSets.filter((_, j) => j !== i) }), onSelect({ level: "campaign" }))}>
                     <Icon name="trash" size={14} />
                   </button>
                 )}
@@ -93,9 +121,15 @@ export function TikTokEditor({
                   {hasIssue(`adSets.${i}.ads.${j}`) && <span className="ads-dot" aria-label="Błędy" />}
                 </button>
                 <span className="ads-tree__tools">
-                  <button type="button" className="ads-iconbtn" title="Duplikuj reklamę" aria-label="Duplikuj reklamę" onClick={() => (updateSet(i, { ...s, ads: [...s.ads.slice(0, j + 1), duplicateAd(a, newId), ...s.ads.slice(j + 1)] }), onSelect({ level: "ad", s: i, a: j + 1 }))}>
-                    <Icon name="copy" size={14} />
-                  </button>
+                  {s.ads.length >= MAX_ADS ? (
+                    <Unavailable className="ads-iconbtn" label="Duplikuj reklamę" why={`Grupa reklam może mieć najwyżej ${MAX_ADS} reklam.`}>
+                      <Icon name="copy" size={14} />
+                    </Unavailable>
+                  ) : (
+                    <button type="button" className="ads-iconbtn" title="Duplikuj reklamę" aria-label="Duplikuj reklamę" onClick={() => (updateSet(i, { ...s, ads: [...s.ads.slice(0, j + 1), duplicateAd(a, newId), ...s.ads.slice(j + 1)] }), onSelect({ level: "ad", s: i, a: j + 1 }))}>
+                      <Icon name="copy" size={14} />
+                    </button>
+                  )}
                   {s.ads.length > 1 && (
                     <button type="button" className="ads-iconbtn" title="Usuń reklamę" aria-label="Usuń reklamę" onClick={() => (updateSet(i, { ...s, ads: s.ads.filter((_, k) => k !== j) }), onSelect({ level: "adSet", s: i }))}>
                       <Icon name="trash" size={14} />
@@ -104,38 +138,45 @@ export function TikTokEditor({
                 </span>
               </div>
             ))}
-            <button type="button" className="ads-tree__add" onClick={() => (updateSet(i, { ...s, ads: [...s.ads, newAd()] }), onSelect({ level: "ad", s: i, a: s.ads.length }))}>
-              <Icon name="plus" size={13} /> Dodaj reklamę
-            </button>
+            {s.ads.length >= MAX_ADS ? (
+              <Unavailable className="ads-tree__add" why={`Grupa reklam może mieć najwyżej ${MAX_ADS} reklam. Usuń albo wyłącz którąś z istniejących.`}>
+                <Icon name="plus" size={13} /> Dodaj reklamę
+              </Unavailable>
+            ) : (
+              <button type="button" className="ads-tree__add" onClick={() => (updateSet(i, { ...s, ads: [...s.ads, newAd()] }), onSelect({ level: "ad", s: i, a: s.ads.length }))}>
+                <Icon name="plus" size={13} /> Dodaj reklamę
+              </button>
+            )}
           </div>
         ))}
-        <button
-          type="button"
-          className="ads-tree__add"
-          onClick={() => {
-            const src = draft.adSets[draft.adSets.length - 1];
-            if (!src) return;
-            onChange({ ...draft, adSets: [...draft.adSets, duplicateAdSet(src, newId)] });
-            onSelect({ level: "adSet", s: draft.adSets.length });
-          }}
-        >
-          <Icon name="plus" size={13} /> Dodaj grupę reklam
-        </button>
+        {setsFull ? (
+          <Unavailable className="ads-tree__add" why={`Kampania może mieć najwyżej ${MAX_SETS} grup reklam. Usuń albo wyłącz którąś z istniejących.`}>
+            <Icon name="plus" size={13} /> Dodaj grupę reklam
+          </Unavailable>
+        ) : (
+          <button
+            type="button"
+            className="ads-tree__add"
+            title="Nowa grupa powstaje jako kopia ostatniej: zmień w niej to, co ma się różnić."
+            onClick={() => {
+              const src = draft.adSets[draft.adSets.length - 1];
+              if (!src) return;
+              onChange({ ...draft, adSets: [...draft.adSets, duplicateAdSet(src, newId)] });
+              onSelect({ level: "adSet", s: draft.adSets.length });
+            }}
+          >
+            <Icon name="plus" size={13} /> Dodaj grupę reklam
+          </button>
+        )}
       </nav>
 
-      <div className="ads-form tt-form" key={JSON.stringify(sel)}>
+      <div className="ads-form tt-form" key={JSON.stringify(sel)} ref={form}>
         <div className="ads-form__level">
           {sel.level === "campaign" ? platform.levels.campaign : sel.level === "adSet" ? platform.levels.adSet : platform.levels.ad}
-          {sel.level !== "campaign" && set && (
-            <label className="ads-form__onoff">
-              <span>{(sel.level === "ad" ? ad?.on : set.on) ? "Włączona" : "Wyłączona"}</span>
-              <input
-                type="checkbox"
-                checked={!!(sel.level === "ad" ? ad?.on : set.on)}
-                onChange={(e) => (sel.level === "ad" && ad ? updateSet(sel.s, { ...set, ads: set.ads.map((x, k) => (k === sel.a ? { ...x, on: e.target.checked } : x)) }) : updateSet(sel.s, { ...set, on: e.target.checked }))}
-              />
-            </label>
-          )}
+          <label className="ads-form__onoff">
+            <span>{isOn ? "Włączona" : "Wyłączona"}</span>
+            <input type="checkbox" checked={isOn} onChange={(e) => setOn(e.target.checked)} />
+          </label>
         </div>
         {sel.level === "campaign" && <CampaignForm value={draft} onChange={onChange} issues={issues} base="" platform={platform} scenario={scenario} campaign={draft} onChangeObjective={onChangeObjective} />}
         {sel.level === "adSet" && set && (
@@ -157,7 +198,7 @@ export function TikTokEditor({
 
       <div className="ads-editor__side">
         {sel.level === "adSet" && set && <AudiencePanel adSet={set} campaign={draft} platform={platform} />}
-        {sel.level === "ad" && ad && <TikTokPreview ad={ad} platform={platform} />}
+        {sel.level === "ad" && ad && set && <TikTokPreview ad={ad} adSet={set} platform={platform} />}
         {sel.level === "campaign" && (
           <aside className="ads-side">
             <div className="tt-side">
