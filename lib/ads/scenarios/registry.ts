@@ -37,7 +37,7 @@ const DEFS: Def[] = [
   { id: "google-fix-agd", variants: 1, build: (_v, lang) => agdFix(lang) },
   { id: "google-rounds-hydraulik", variants: 1, build: (_v, lang) => hydraulikRounds(lang) },
   { id: "reddit-brief-klawisz", variants: 3, build: klawiszBrief },
-  { id: "reddit-fix-filamentownia", variants: 1, build: () => filamentowniaFix() },
+  { id: "reddit-fix-filamentownia", variants: 1, build: (_v, lang) => filamentowniaFix(lang) },
   // Gra „Wojna agencji”: krótkie zlecenia (ok. 10 min) i finał z budżetem dzielonym na trzy kanały (boss.ts).
   { id: "meta-brief-pazurek", variants: 3, build: pazurekBrief },
   { id: "tiktok-brief-knot", variants: 3, build: knotBrief },
