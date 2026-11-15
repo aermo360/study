@@ -10,6 +10,8 @@ import type { SimResult } from "@/lib/ads/simulate";
 import { MediaThumb } from "../creative/CreativeArt";
 import { CampaignTable } from "../meta/CampaignTable";
 import { TikTokTable } from "../tiktok/CampaignTable";
+import { RedditTable } from "../reddit/CampaignTable";
+import { communityOf } from "@/lib/ads/communities";
 import { CampaignsTable, KeywordsTable, ShareCards, TermsTable } from "../google/Tables";
 import { summaryRows } from "../google/Wizard";
 import { DailyBreakdown, GradeView, StoreReport } from "../Report";
@@ -19,11 +21,18 @@ export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario,
   const p = PLATFORMS[scenario.platform] ?? metaPlatform;
   if (p.id === "google") return <GoogleReadonly campaign={c} draftOnly={draftOnly} sim={sim} grade={grade} scenario={scenario} decisions={decisions} />;
   const tiktok = p.id === "tiktok";
-  const auto = tiktok ? "automatyczne" : "Advantage+";
+  const reddit = p.id === "reddit";
+  const auto = tiktok || reddit ? "automatyczne" : "Advantage+";
   return (
     <div className="ads-root" style={{ minHeight: 0, background: "transparent" }}>
       <div className="ads-page" style={{ padding: 0 }}>
-        {tiktok ? <TikTokTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} /> : <CampaignTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />}
+        {reddit ? (
+          <RedditTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
+        ) : tiktok ? (
+          <TikTokTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
+        ) : (
+          <CampaignTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
+        )}
         <div className="ads-grid">
           {grade ? <GradeView grade={grade} maxPoints={scenario.maxPoints} /> : <section className="ads-card">Brak oceny (szkic albo rundy jeszcze trwają).</section>}
           <div className="ads-stack">
@@ -31,7 +40,7 @@ export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario,
             <section className="ads-card">
               <h3>Ustawienia</h3>
               <p>
-                Cel: <strong>{objectiveOf(p, c.objective)?.label ?? "—"}</strong> · kategorie specjalne: {c.specialCategories.length ? c.specialCategories.map((x) => labelOf(p.specialCategories, x)).join(", ") : "brak"} · {tiktok ? "optymalizacja budżetu kampanii" : "budżet kampanii Advantage+"}:{" "}
+                Cel: <strong>{objectiveOf(p, c.objective)?.label ?? "—"}</strong> · kategorie specjalne: {c.specialCategories.length ? c.specialCategories.map((x) => labelOf(p.specialCategories, x)).join(", ") : "brak"} · {reddit ? "Campaign budget optimization" : tiktok ? "optymalizacja budżetu kampanii" : "budżet kampanii Advantage+"}:{" "}
                 {c.campaignBudget ? `tak (${c.budget?.amount} zł, ${c.budget?.kind === "daily" ? "dziennie" : "całkowity"})` : "nie"}
               </p>
               {c.adSets.map((s) => (
@@ -45,7 +54,13 @@ export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario,
                     {s.audience.locations.map((l) => `${geoOf(l.id)?.label ?? l.id}${l.radiusKm ? ` +${l.radiusKm} km` : ""}`).join(", ")} · {s.audience.ageMin}–{s.audience.ageMax === 65 ? "65+" : s.audience.ageMax} · {s.audience.gender === "all" ? "wszyscy" : s.audience.gender === "male" ? "mężczyźni" : "kobiety"}
                     {s.audience.interests.length ? ` · ${s.audience.interests.map((i) => interestOf(i)?.label ?? i).join(", ")}` : ""} · umiejscowienia: {s.placements.advantage ? auto : s.placements.selected.map((x) => p.placements.find((pl) => pl.id === x)?.label ?? x).join(", ")}
                     {tiktok && ` · system: ${s.devices === "android" ? "Android" : s.devices === "ios" ? "iOS" : "wszystkie"} · dayparting: ${s.dayparting ? `${s.dayparting.length} z 168 godzin` : "cały dzień"}`}
+                    {reddit && ` · strategia: ${labelOf(p.bidStrategies, c.bidStrategy)}${s.bidAmount ? ` ${s.bidAmount} zł` : ""} · system: ${s.devices === "android" ? "Android" : s.devices === "ios" ? "iOS" : "wszystkie"}`}
                   </p>
+                  {reddit && (
+                    <p className="ads-muted">
+                      Społeczności: {(s.communities ?? []).map((id) => communityOf(id)?.id ?? id).join(", ") || "brak"} · słowa kluczowe: {(s.keywords ?? []).join(", ") || "brak"}
+                    </p>
+                  )}
                   {s.ads.map((a) => (
                     <div key={a.id} style={{ display: "flex", gap: 10, marginTop: 8 }}>
                       <div style={{ display: "flex", gap: 4 }}>
@@ -55,7 +70,13 @@ export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario,
                       </div>
                       <div>
                         <strong>{a.name}</strong> {tiktok && <span className="ads-muted">{a.spark ? "Spark Ads" : "własna tożsamość"}: {a.identity || "—"}</span>}
+                        {reddit && (
+                          <span className="ads-muted">
+                            {a.format === "text" ? "post tekstowy" : a.format === "carousel" ? "karuzela" : a.format === "video" ? "wideo" : "obraz"} · {a.identity || "—"} · komentarze: {a.allowComments ? "włączone" : "wyłączone"}
+                          </span>
+                        )}
                         <p style={{ fontSize: 13 }}>{a.primaryText}</p>
+                        {reddit && a.body && <p className="ads-muted">{a.body}</p>}
                         <p className="ads-muted">
                           {a.headline} · {labelOf(p.ctas, a.cta)} · {a.url}
                           {a.urlParams ? `?${a.urlParams}` : ""}
