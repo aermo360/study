@@ -2,7 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
-## [0.45.0] - 2026-11-16
+## [0.46.0] - 2026-11-15
+
+### Added
+- „Wojna agencji” po ukraińsku i rosyjsku: przełącznik PL/UA/RU w pasku gry. Przetłumaczone lobby i zasady, mapa, karta klienta, zlecenia, stery, usługi agencji, podział budżetu w finale, gala, rundy, wydarzenia rynkowe, nagrody i komunikaty serwera. Zasady mówią wprost, że kampanie są na polski rynek (teksty reklam po polsku). Rzutnik i panel prowadzącego zostają po polsku.
+- Warstwa tłumaczeń symulatora (`lib/ads/i18n`: `tx`, `plural`, `zl`; `useTx`/`useFmt` w interfejsie) ze słownikami per obszar i testem kompletności UA/RU. Ocena kampanii zapisuje numer próby i w grze agencji jest pokazywana w języku gracza.
+- Deck „Konfiguratory reklam: struktura, różnice, pułapki” (`konfiguratory-reklam`, 26 slajdów): wspólny szkielet kampania → grupa → reklama, Meta, TikTok, Google (sieć wyszukiwania) i Reddit, porównania w tabelach, pułapki z oceny symulatora, quiz i lista kontrolna przed publikacją.
+
+## [0.45.0] - 2026-11-15
 
 ### Changed
 - „Wojna agencji”: wszyscy klienci są na mapie od startu gry (także w lobby) i można ich brać przez całą grę, również w finale. Rundy niosą wydarzenia rynkowe (2: Black Friday, 3: kryzys) i otwierają finał. Finał „Zamknięci” widać od początku, ale zlecenie przyjmuje się dopiero w rundzie 4.
