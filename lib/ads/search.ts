@@ -18,6 +18,7 @@
 import { applyAll } from "./draft";
 import { overlapUsers, usersIn } from "./geo";
 import { coverage, excludes, identical, matches, parseKeyword, type Keyword } from "./keywords";
+import { marketFor, type MarketInput } from "./market";
 import { addDays, type Campaign, type Decision } from "./model";
 import { adStrength } from "./platforms/google";
 import { hashSeed, mulberry32, noise } from "./rng";
@@ -203,6 +204,8 @@ export type SearchInput = {
   days: number;
   seed: number;
   rejected: Set<string>;
+  /** Zdarzenia rynkowe (market.ts): `cpc` podnosi stawki konkurencji, `ctr`/`cvr` klikalność i konwersję. Brak = bez zmian. */
+  market?: MarketInput;
 };
 
 const ZERO: Metrics = { spend: 0, impressions: 0, reach: 0, clicks: 0, lpv: 0, outcomes: 0, revenue: 0, tracked: 0, trackedValue: 0, results: 0 };
@@ -269,6 +272,7 @@ export function simulateSearch(input: SearchInput): SimResult & { search: Search
   const market: Market = { brief: scenario.brief, search: scenario.search };
   const firstDate = input.campaign.google?.start ?? scenario.brief.start;
   const truth = scenario.truth;
+  const mk = marketFor(input.market, "google");
 
   const setRows = new Map<string, DayRow[]>();
   const adRows = new Map<string, DayRow[]>();
@@ -310,7 +314,8 @@ export function simulateSearch(input: SearchInput): SimResult & { search: Search
       let searchCost = 0;
       const lines: { key: string; raw: string | null; adSetId: string | null; m: Metrics; eligible: number; won: number; lostRank: number }[] = [];
       for (const t of termMatches(c, market, info)) {
-        const q = t.query;
+        // Wojna stawek: konkurencja licytuje wyżej, więc rośnie poziom całej aukcji na to zapytanie (także stawki strategii automatycznych).
+        const q = mk.cpc === 1 ? t.query : { ...t.query, cpc: t.query.cpc * mk.cpc };
         if (!t.keyword || !usable.has(t.keyword.adSetId)) continue;
         const k = t.keyword;
         const set = c.adSets.find((s) => s.id === k.adSetId)!;
@@ -331,7 +336,7 @@ export function simulateSearch(input: SearchInput): SimResult & { search: Search
         const top = Math.min(1, rank / comp / 1.5);
         const cpc = actualCpc(rank, k.qs, comp, bid, boost);
         const strength = strengthOf.get(set.id) ?? 0;
-        const ctrBase = INTENT_CTR[q.intent] * (k.ctr === "above" ? 1.15 : k.ctr === "average" ? 1 : 0.8) * (0.85 + 0.25 * strength) * (1 + boost) * (0.55 + 0.45 * top);
+        const ctrBase = INTENT_CTR[q.intent] * (k.ctr === "above" ? 1.15 : k.ctr === "average" ? 1 : 0.8) * (0.85 + 0.25 * strength) * (1 + boost) * (0.55 + 0.45 * top) * mk.ctr;
         let impressions = 0;
         let clicks = 0;
         let outcomes = 0;
@@ -340,7 +345,7 @@ export function simulateSearch(input: SearchInput): SimResult & { search: Search
           const cl = imp * ctrBase * s.ctr;
           impressions += imp;
           clicks += cl;
-          outcomes += cl * pred * s.cvr * noise(rand, 0.1);
+          outcomes += cl * pred * s.cvr * noise(rand, 0.1) * mk.cvr;
         }
         const cost = clicks * cpc;
         searchCost += cost;
@@ -350,7 +355,7 @@ export function simulateSearch(input: SearchInput): SimResult & { search: Search
         if (g.searchPartners) {
           const pi = impressions * 0.15;
           const pc = pi * ctrBase * 0.5;
-          const po = pc * pred * 0.6;
+          const po = pc * pred * 0.6 * mk.cvr;
           const pm: Metrics = { ...ZERO, spend: pc * cpc * 0.6, impressions: pi, reach: pi * 0.8, clicks: pc, lpv: pc * 0.9, outcomes: po, revenue: po * scenario.brief.aov };
           searchCost += pm.spend;
           lines.push({ key: `partners:${q.text}`, raw: k.raw, adSetId: set.id, m: pm, eligible: 0, won: 0, lostRank: 0 });
@@ -385,8 +390,8 @@ export function simulateSearch(input: SearchInput): SimResult & { search: Search
       }
 
       if (displayCost > 0) {
-        const clicks = (displayCost / 0.45) * noise(rand, 0.1);
-        const outcomes = clicks * truth.cvr * 0.02;
+        const clicks = (displayCost / (0.45 * mk.cpm)) * noise(rand, 0.1);
+        const outcomes = clicks * truth.cvr * 0.02 * mk.cvr;
         const dm: Metrics = { ...ZERO, spend: displayCost, impressions: clicks / 0.004, reach: clicks / 0.006, clicks, lpv: clicks * 0.5, outcomes, revenue: outcomes * scenario.brief.aov, tracked: outcomes * tracked, trackedValue: outcomes * tracked * scenario.brief.aov, results: outcomes * tracked };
         display.impressions += dm.impressions;
         display.clicks += dm.clicks;

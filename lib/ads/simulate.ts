@@ -26,6 +26,7 @@ import {
 } from "./factors";
 import { addDays, scheduleDays, type Ad, type Aspect, type Campaign, type Decision, type MediaRef } from "./model";
 import { goalOf, type PlatformDef, type ResultKind } from "./platforms/types";
+import { aspectCtr, marketFor, type MarketInput } from "./market";
 import { hashSeed, mulberry32, noise } from "./rng";
 import type { SearchReport } from "./search";
 import type { Scenario } from "./scenario-types";
@@ -43,6 +44,8 @@ export type SimInput = {
   traits: (m: MediaRef) => CreativeTraits;
   aspectOf: (m: MediaRef) => Aspect;
   rejected: Set<string>;
+  /** Zdarzenia rynkowe (market.ts). Brak = warunki jak zawsze, wynik identyczny jak bez tego pola. */
+  market?: MarketInput;
 };
 
 /** Sumowalne liczby (wskaźniki liczymy z nich przy wyświetlaniu). */
@@ -151,6 +154,7 @@ type SetState = { impressions: number; resetDay: number; events: number[] };
 export function simulate(input: SimInput): SimResult {
   const { platform, scenario, decisions, days, seed } = input;
   const c = clone(input.campaign);
+  const mk = marketFor(input.market, platform.id);
   const firstDate = c.adSets.map((s) => s.start).sort()[0] ?? scenario.brief.start;
   // Kara za cel liczona względem najlepszego celu dla tego biznesu (kawiarni nie karzemy za „wyświetlenia strony”).
   const bestCvr = Math.max(
@@ -226,7 +230,8 @@ export function simulate(input: SimInput): SimResult {
         LEARNING_EFFECT[learning].cpm *
         daypart.cpm *
         (1 + 0.06 * Math.max(0, freq - 3)) *
-        noise(rand, 0.08);
+        noise(rand, 0.08) *
+        mk.cpm;
       let impressions = (budget / cpm) * 1000;
       const cap = users * 1.2 * daypart.volume;
       const limited = impressions > cap;
@@ -248,11 +253,11 @@ export function simulate(input: SimInput): SimResult {
         const share = shares[j] / shareSum;
         const imp = impressions * share;
         const adFreq = 1 + as.impressions / users;
-        const ctr = platform.bench.ctr * plan.scores[j] * (0.6 + 0.4 * Math.min(plan.fit, 1)) * GOAL_CTR[kind] * fatigue(adFreq, platform.bench.fatigue) * noise(rand, 0.1);
+        const ctr = platform.bench.ctr * plan.scores[j] * (0.6 + 0.4 * Math.min(plan.fit, 1)) * GOAL_CTR[kind] * fatigue(adFreq, platform.bench.fatigue) * noise(rand, 0.1) * mk.ctr * aspectCtr(mk, ad.media.map(input.aspectOf));
         const clicks = imp * ctr;
         const landingOk = landingWorks(ad, scenario.brief.domain);
         const lpv = landingOk ? clicks * 0.78 * pq : 0;
-        const outcomes = lpv * scenario.truth.cvr * plan.fit * daypart.cvr * Math.min(1.05, GOAL_CVR[kind] / bestCvr) * eventFit(kind, s.event, scenario.truth.event) * LEARNING_EFFECT[learning].cvr * noise(rand, 0.12);
+        const outcomes = lpv * scenario.truth.cvr * plan.fit * daypart.cvr * Math.min(1.05, GOAL_CVR[kind] / bestCvr) * eventFit(kind, s.event, scenario.truth.event) * LEARNING_EFFECT[learning].cvr * noise(rand, 0.12) * mk.cvr;
         const revenue = outcomes * scenario.brief.aov;
         const tracked = pixelOk ? trackedEvents(s.event, outcomes, lpv) : 0;
         const trackedValue = pixelOk && s.event === "purchase" ? revenue : 0;

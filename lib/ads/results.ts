@@ -5,6 +5,7 @@
 import "server-only";
 import { applyAll } from "./draft";
 import { policyFor, roundsFor, simulateFor } from "./engine";
+import type { MarketInput } from "./market";
 import type { Campaign, Decision, Grade } from "./model";
 import type { PolicyFinding } from "./policy";
 import type { Scenario } from "./scenario-types";
@@ -40,11 +41,15 @@ export function clampRoundsDay(s: Scenario, raw: number): number {
  * Wyniki kampanii. Brief i „napraw konto”: 7 dni, ocena z publikacji (`grade`).
  * Rundy: stan na dzień `day` po decyzjach; ocena dopiero w ostatnim dniu.
  */
-export function resultsView(s: Scenario, published: Campaign, opts: { seed: number; grade: Grade | null; decisions?: Decision[]; day?: number }): ResultsView {
-  const policy = policyFor(s, published);
+export function resultsView(
+  s: Scenario,
+  published: Campaign,
+  opts: { seed: number; grade: Grade | null; decisions?: Decision[]; day?: number; /** Zdarzenia rynkowe z chwili publikacji (market.ts). */ market?: MarketInput },
+): ResultsView {
+  const policy = policyFor(s, published, opts.market);
   if (s.kind !== "rounds" || !s.rounds) {
     return {
-      sim: simulateFor(s, published, opts.seed, BRIEF_DAYS),
+      sim: simulateFor(s, published, opts.seed, BRIEF_DAYS, [], opts.market),
       day: BRIEF_DAYS,
       lastDay: BRIEF_DAYS,
       current: published,
@@ -59,7 +64,7 @@ export function resultsView(s: Scenario, published: Campaign, opts: { seed: numb
   }
   const day = clampRoundsDay(s, opts.day ?? s.rounds.firstDay);
   const decisions = opts.decisions ?? [];
-  const r = roundsFor(s, published, decisions, day, opts.seed);
+  const r = roundsFor(s, published, decisions, day, opts.seed, opts.market);
   const final = day >= s.rounds.lastDay;
   return {
     sim: r.result,
