@@ -46,16 +46,34 @@ const REDDIT_VOTES = /(daj(cie)? upvote|zostaw(cie)? upvote|upvote('?uj|ujcie)|�
 const REDDIT_UNDERCOVER = /(nie jestem (z|pracownikiem) (firmy|tej firmy)|to nie (jest )?reklama|niesponsorowan|zwykły użytkownik,? polecam|nikt mi nie płaci)/iu;
 const REDDIT_POLICY_SLIDE: SlideRef = { deck: "sma-cw-5", slide: 8 };
 
-function redditFindings(text: string): PolicyFinding[] {
+function redditFindings(text: string, lang: Lang | undefined): PolicyFinding[] {
   const out: PolicyFinding[] = [];
   if (REDDIT_ENDORSE.test(text)) {
-    out.push({ code: "reddit_endorse", level: "reject", title: "Sugerowanie poparcia Reddita", why: "Reklama nie może sugerować, że poleca ją Reddit albo moderatorzy społeczności. Marka Reddit i nazwy subredditów to nie Twoja rekomendacja.", slide: REDDIT_POLICY_SLIDE });
+    out.push({
+      code: "reddit_endorse",
+      level: "reject",
+      title: tx(lang, "Sugerowanie poparcia Reddita"),
+      why: tx(lang, "Reklama nie może sugerować, że poleca ją Reddit albo moderatorzy społeczności. Marka Reddit i nazwy subredditów to nie Twoja rekomendacja."),
+      slide: REDDIT_POLICY_SLIDE,
+    });
   }
   if (REDDIT_VOTES.test(text)) {
-    out.push({ code: "reddit_votes", level: "reject", title: "Prośba o upvote’y", why: "Proszenie o głosy (upvote) i karmę to manipulowanie głosowaniem: Reddit odrzuca takie reklamy. Zaproś do pytań w komentarzach, nie do klikania strzałki.", slide: REDDIT_POLICY_SLIDE });
+    out.push({
+      code: "reddit_votes",
+      level: "reject",
+      title: tx(lang, "Prośba o upvote’y"),
+      why: tx(lang, "Proszenie o głosy (upvote) i karmę to manipulowanie głosowaniem: Reddit odrzuca takie reklamy. Zaproś do pytań w komentarzach, nie do klikania strzałki."),
+      slide: REDDIT_POLICY_SLIDE,
+    });
   }
   if (REDDIT_UNDERCOVER.test(text)) {
-    out.push({ code: "reddit_undercover", level: "reject", title: "Reklama udaje zwykły post", why: "Reklama musi być rozpoznawalna jako reklama (ma etykietę „Promoted”). Tekst „nie jestem z firmy”, „to nie reklama” wprowadza w błąd i zostanie odrzucony.", slide: REDDIT_POLICY_SLIDE });
+    out.push({
+      code: "reddit_undercover",
+      level: "reject",
+      title: tx(lang, "Reklama udaje zwykły post"),
+      why: tx(lang, "Reklama musi być rozpoznawalna jako reklama (ma etykietę „Promoted”). Tekst „nie jestem z firmy”, „to nie reklama” wprowadza w błąd i zostanie odrzucony."),
+      slide: REDDIT_POLICY_SLIDE,
+    });
   }
   return out;
 }
@@ -193,7 +211,7 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
   if (/[!?]{3,}/.test(text)) {
     out.push({ code: "punctuation", level: "warn", title: tx(lang, "Nadmiar wykrzykników"), why: tx(lang, "„!!!” obniża ocenę jakości reklamy i wygląda jak spam.") });
   }
-  if (scenario.platform === "reddit") out.push(...redditFindings(text));
+  if (scenario.platform === "reddit") out.push(...redditFindings(text, lang));
   if (opts.strict) out.push(...strictFindings(text, scenario, lang));
   return out;
 }

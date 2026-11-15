@@ -368,8 +368,12 @@ const CHECKS: Check[] = [
       const avg = sum / items.length;
       if (platform.id === "reddit")
         return avg >= 0.85
-          ? { score: 1, why: "Format kreacji pasuje do kanału i wątków Reddita." }
-          : { score: Math.max(0, (avg - 0.4) / 0.45), why: "Pionowy film 9:16 w kanale Reddita jest przycinany, a w wątku wygląda jak wąski pasek: widać, że to reklama przeniesiona z TikToka.", fix: "Użyj kwadratu (1:1) albo 4:5; pion zostaw na TikToka." };
+          ? { score: 1, why: tx(lang, "Format kreacji pasuje do kanału i wątków Reddita.") }
+          : {
+              score: Math.max(0, (avg - 0.4) / 0.45),
+              why: tx(lang, "Pionowy film 9:16 w kanale Reddita jest przycinany, a w wątku wygląda jak wąski pasek: widać, że to reklama przeniesiona z TikToka."),
+              fix: tx(lang, "Użyj kwadratu (1:1) albo 4:5; pion zostaw na TikToka."),
+            };
       return avg >= 0.85
         ? { score: 1, why: tx(lang, "Format kreacji pasuje do miejsc, w których się wyświetli.") }
         : {
@@ -509,7 +513,7 @@ const CHECKS: Check[] = [
     label: "Społeczności (subreddity) pasują do klienta",
     max: 15,
     only: ["reddit"],
-    run: (c, { scenario }) => {
+    run: (c, { scenario, lang }) => {
       const sets = c.adSets.filter((s) => s.on);
       if (sets.length === 0) return null;
       let sum = 0;
@@ -523,13 +527,13 @@ const CHECKS: Check[] = [
       }
       const score = sum / sets.length;
       const wanted = (scenario.truth.communities ?? []).slice(0, 3).join(", ");
-      if (score >= 0.95) return { score: 1, why: "Reklama trafia do społeczności, w których ludzie rozmawiają o tym, co sprzedaje klient. Na Reddicie to najważniejsza decyzja w targetowaniu." };
+      if (score >= 0.95) return { score: 1, why: tx(lang, "Reklama trafia do społeczności, w których ludzie rozmawiają o tym, co sprzedaje klient. Na Reddicie to najważniejsza decyzja w targetowaniu.") };
       return {
         score,
         why: off.size
-          ? `Część budżetu idzie do społeczności niezwiązanych z produktem (${[...off].slice(0, 3).join(", ")}): ogromny zasięg, ale nikt tam nie szuka tego produktu, a post wygląda jak intruz.`
-          : "Grupa reklam nie ma wybranych społeczności, więc Reddit pokazuje reklamę szeroko, obok rozmów o czymś innym.",
-        fix: `W „Communities” wybierz subreddity, w których są klienci (np. ${wanted}) i usuń ogólne, memowe.`,
+          ? tx(lang, "Część budżetu idzie do społeczności niezwiązanych z produktem ({list}): ogromny zasięg, ale nikt tam nie szuka tego produktu, a post wygląda jak intruz.", { list: [...off].slice(0, 3).join(", ") })
+          : tx(lang, "Grupa reklam nie ma wybranych społeczności, więc Reddit pokazuje reklamę szeroko, obok rozmów o czymś innym."),
+        fix: tx(lang, "W „Communities” wybierz subreddity, w których są klienci (np. {wanted}) i usuń ogólne, memowe.", { wanted }),
       };
     },
   },
@@ -538,21 +542,22 @@ const CHECKS: Check[] = [
     label: "Ton posta pasuje do Reddita",
     max: 10,
     only: ["reddit"],
-    run: (c) => {
+    run: (c, { lang }) => {
       const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
       if (ads.length === 0) return null;
       const tones = ads.map((a) => redditTone(a));
       const pushy = tones.filter((t) => t.salesy.length > 0 || t.caps);
       const authentic = tones.filter((t) => t.authentic).length;
       const score = (ads.length - pushy.length) / ads.length - (authentic === 0 ? 0.3 : 0);
-      if (score >= 0.95) return { score: 1, why: "Posty brzmią jak człowiek z firmy: konkret, pierwsza osoba, zaproszenie do pytań. Redditorzy to nagradzają." };
-      const words = [...new Set(pushy.flatMap((t) => [...t.salesy, ...(t.caps ? ["WIELKIE LITERY"] : [])]))].slice(0, 4);
+      if (score >= 0.95) return { score: 1, why: tx(lang, "Posty brzmią jak człowiek z firmy: konkret, pierwsza osoba, zaproszenie do pytań. Redditorzy to nagradzają.") };
+      // Hasła sprzedażowe to cytaty z (polskiego) tekstu reklamy; tłumaczony jest tylko opis wielkich liter.
+      const words = [...new Set(pushy.flatMap((t) => [...t.salesy, ...(t.caps ? [tx(lang, "WIELKIE LITERY")] : [])]))].slice(0, 4);
       return {
         score,
         why: words.length
-          ? `Język jak z ulotki (${words.map((w) => `„${w}”`).join(", ")}): na Reddicie taki post zbiera minusy i drwiny w komentarzach, a algorytm pokazuje go drożej.`
-          : "Tekst jest poprawny, ale bezosobowy. Na Reddicie lepiej działa głos człowieka z firmy: kim jesteście, co zrobiliście, zaproszenie do pytań.",
-        fix: "Napisz nagłówek jak post użytkownika: konkret (co, dla kogo, cena), pierwsza osoba („zrobiliśmy”, „pytajcie”), bez wykrzykników i haseł sprzedażowych.",
+          ? tx(lang, "Język jak z ulotki ({list}): na Reddicie taki post zbiera minusy i drwiny w komentarzach, a algorytm pokazuje go drożej.", { list: words.map((w) => quote(lang, w)).join(", ") })
+          : tx(lang, "Tekst jest poprawny, ale bezosobowy. Na Reddicie lepiej działa głos człowieka z firmy: kim jesteście, co zrobiliście, zaproszenie do pytań."),
+        fix: tx(lang, "Napisz nagłówek jak post użytkownika: konkret (co, dla kogo, cena), pierwsza osoba („zrobiliśmy”, „pytajcie”), bez wykrzykników i haseł sprzedażowych."),
       };
     },
   },
@@ -561,20 +566,33 @@ const CHECKS: Check[] = [
     label: "Komentarze pod reklamą (Allow comments)",
     max: 5,
     only: ["reddit"],
-    run: (c, { scenario }) => {
+    run: (c, { scenario, lang }) => {
       const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
       if (ads.length === 0 || scenario.truth.comments === undefined) return null;
       const risky = ads.filter((a) => a.allowComments && (redditTone(a).salesy.length > 0 || redditTone(a).caps)).length;
-      if (risky) return { score: 0, why: "Komentarze są włączone pod nachalną reklamą: pierwsze, co zobaczą ludzie, to drwiny z posta. To obniża klikalność i zaufanie do marki.", fix: "Najpierw popraw ton posta; komentarze włączaj tylko tam, gdzie marka odpowiada na pytania." };
+      if (risky)
+        return {
+          score: 0,
+          why: tx(lang, "Komentarze są włączone pod nachalną reklamą: pierwsze, co zobaczą ludzie, to drwiny z posta. To obniża klikalność i zaufanie do marki."),
+          fix: tx(lang, "Najpierw popraw ton posta; komentarze włączaj tylko tam, gdzie marka odpowiada na pytania."),
+        };
       const on = ads.filter((a) => a.allowComments).length;
       if (scenario.truth.comments) {
         return on === ads.length
-          ? { score: 1, why: "Komentarze włączone, a klient odpowiada na pytania: rozmowa pod postem działa jak opinie i buduje zaufanie." }
-          : { score: 0.4 + (0.6 * on) / ads.length, why: "Klient obiecał odpowiadać w komentarzach, a reklamy mają je wyłączone. Na Reddicie post bez komentarzy wygląda podejrzanie i traci najlepszy dowód społeczny.", fix: "W reklamach włącz „Allow comments” i odpowiadajcie na pytania." };
+          ? { score: 1, why: tx(lang, "Komentarze włączone, a klient odpowiada na pytania: rozmowa pod postem działa jak opinie i buduje zaufanie.") }
+          : {
+              score: 0.4 + (0.6 * on) / ads.length,
+              why: tx(lang, "Klient obiecał odpowiadać w komentarzach, a reklamy mają je wyłączone. Na Reddicie post bez komentarzy wygląda podejrzanie i traci najlepszy dowód społeczny."),
+              fix: tx(lang, "W reklamach włącz „Allow comments” i odpowiadajcie na pytania."),
+            };
       }
       return on === 0
-        ? { score: 1, why: "Klient nie ma kto odpowiadać, więc komentarze są wyłączone: pytania bez odpowiedzi szkodzą bardziej niż ich brak." }
-        : { score: 0.4, why: "Komentarze są włączone, ale nikt w firmie nie będzie na nie odpowiadał. Pytania bez odpowiedzi i krytyka bez reakcji szkodzą marce.", fix: "Wyłącz „Allow comments” albo ustal, kto odpowiada." };
+        ? { score: 1, why: tx(lang, "Klient nie ma kto odpowiadać, więc komentarze są wyłączone: pytania bez odpowiedzi szkodzą bardziej niż ich brak.") }
+        : {
+            score: 0.4,
+            why: tx(lang, "Komentarze są włączone, ale nikt w firmie nie będzie na nie odpowiadał. Pytania bez odpowiedzi i krytyka bez reakcji szkodzą marce."),
+            fix: tx(lang, "Wyłącz „Allow comments” albo ustal, kto odpowiada."),
+          };
     },
   },
 ];
