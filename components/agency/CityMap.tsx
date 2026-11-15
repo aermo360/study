@@ -1,8 +1,15 @@
 "use client";
 
 import type { ClientPin } from "@/app/gra/agency-actions";
+import { useFmt, useTx } from "@/components/ads/i18n";
 
-export const PLATFORM_LABEL: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google", multi: "3 platformy" };
+const PLATFORM_LABEL: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google", reddit: "Reddit" };
+
+/** Nazwa platformy na pinezce i w kartach (finał: „3 platformy” w języku gracza). */
+export function usePlatformLabel(): (platform: string) => string {
+  const t = useTx();
+  return (platform) => (platform === "multi" ? t("3 platformy") : (PLATFORM_LABEL[platform] ?? platform));
+}
 
 /** Kwartały miasta (dekoracja planszy): prostokąty budynków w stałych miejscach, bez losowania. */
 const BLOCKS: [number, number, number, number][] = [
@@ -17,6 +24,9 @@ const BLOCKS: [number, number, number, number][] = [
  * Pinezka pokazuje platformę, honorarium i flagi agencji, które już obsługują klienta.
  */
 export function CityMap({ clients, myTeam, selected, onPick, big }: { clients: ClientPin[]; myTeam?: number; selected?: string | null; onPick?: (id: string) => void; big?: boolean }) {
+  const t = useTx();
+  const fmt = useFmt();
+  const platformLabel = usePlatformLabel();
   return (
     <div className={`agency-map${big ? " agency-map--big" : ""}`}>
       <svg className="agency-map__art" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
@@ -43,19 +53,19 @@ export function CityMap({ clients, myTeam, selected, onPick, big }: { clients: C
             style={{ left: `${c.x}%`, top: `${(c.y / 100) * 100}%` }}
             onClick={() => onPick?.(c.id)}
             disabled={!onPick}
-            aria-label={`${c.name}, ${PLATFORM_LABEL[c.platform] ?? c.platform}, honorarium ${c.fee} zł${c.takers.length ? `, obsługują: ${c.takers.map((t) => t.name).join(", ")}` : ""}`}
+            aria-label={`${c.name}, ${platformLabel(c.platform)}, ${t("honorarium {fee}", { fee: fmt.zl(c.fee) })}${c.takers.length ? `, ${t("obsługują: {teams}", { teams: c.takers.map((x) => x.name).join(", ") })}` : ""}`}
           >
             <span className="agency-pin__head">
-              <span className="agency-pin__platform">{PLATFORM_LABEL[c.platform] ?? c.platform}</span>
+              <span className="agency-pin__platform">{platformLabel(c.platform)}</span>
               {c.premium && <span className="agency-pin__premium">★★</span>}
             </span>
             <strong className="agency-pin__name">{c.name}</strong>
-            <span className="agency-pin__fee">{c.fee.toLocaleString("pl-PL")} zł</span>
+            <span className="agency-pin__fee">{fmt.zl(c.fee)}</span>
             {c.takers.length > 0 && (
               <span className="agency-pin__flags">
-                {c.takers.map((t) => (
-                  <span key={t.teamId} title={t.name}>
-                    {t.emoji}
+                {c.takers.map((x) => (
+                  <span key={x.teamId} title={x.name}>
+                    {x.emoji}
                   </span>
                 ))}
               </span>

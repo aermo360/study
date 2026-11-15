@@ -8,6 +8,7 @@ import { JoinScreen } from "@/components/game/JoinForms";
 import { CODE_RE } from "@/lib/game/clock";
 import { clockOf, currentPlayer, sessionByCode, teamSizes, teamsOf } from "@/lib/game/data";
 import { packMeta } from "@/lib/game/packs";
+import { isLang } from "@/lib/game/i18n";
 import { canCreateTeam } from "@/lib/game/teams";
 
 /** Tytuł karty: nazwa gry tej sesji („Wojna agencji”, „Bitwa o TOP 1”…), a nie ogólny tytuł z układu. */
@@ -27,7 +28,7 @@ export default async function GraSession({ params }: { params: Promise<{ code: s
   if (player) {
     // Symulator kampanii ma własnego klienta (menedżer reklam zamiast mapy i zadań).
     if (packMeta(session.game).kind === "sim") return <AdsClient code={code} />;
-    if (packMeta(session.game).kind === "agency") return <AgencyClient code={code} />;
+    if (packMeta(session.game).kind === "agency") return <AgencyClient code={code} lang={isLang(player.lang) ? player.lang : "pl"} />;
     return <GameClient code={code} packId={session.game} lang={player.lang} />;
   }
 

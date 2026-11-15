@@ -98,7 +98,7 @@ for (const meta of availablePacks().filter((m) => m.languages.length > 1)) {
             if (!qt?.title || len(qt.intro) < 1 || len(qt.outro) < 1 || !qt.reward?.title) missing.push(`region ${r.id}: quest ${q.id}`);
           }
         }
-        if (!tr.startMessage || !tr.bossMessage?.includes("{who}")) missing.push("teksty startu/bossa");
+        if (!tr.startMessage || (base.bossMessage && !tr.bossMessage?.includes("{who}"))) missing.push("teksty startu/bossa");
         expect(missing).toEqual([]);
       });
     }

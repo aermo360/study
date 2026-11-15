@@ -9,16 +9,19 @@ import { MetaWorkspace } from "@/components/ads/meta/MetaWorkspace";
 import { TikTokWorkspace } from "@/components/ads/tiktok/TikTokWorkspace";
 import { CampaignReadonly } from "@/components/ads/panel/CampaignReadonly";
 import { Icon } from "@/components/ads/ui";
+import { AdsLangProvider, useFmt, useTx } from "@/components/ads/i18n";
 import { TeamPicker } from "@/components/game/JoinForms";
+import { LangSwitch, useLang } from "@/components/game/lang-context";
+import { PackProvider } from "@/components/game/pack-context";
 import { formatClock } from "@/lib/game/clock";
+import type { Lang } from "@/lib/game/i18n";
 import { places } from "@/lib/agency/rules";
-import { CityMap, PLATFORM_LABEL } from "./CityMap";
+import { CityMap, usePlatformLabel } from "./CityMap";
 import { teamBackend } from "./teamBackend";
 
 type Home = AgencyHome & { serverNow: number };
 type BriefView = { title: string; lead: string; paragraphs: string[]; facts: { label: string; value: string }[] };
 
-const zl = (n: number) => `${Math.round(n).toLocaleString("pl-PL")} zł`;
 const WORKSPACES = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace } as const;
 
 function hashCampaign(): number | null {
@@ -27,7 +30,7 @@ function hashCampaign(): number | null {
 }
 
 /** Odpytywanie stanu gry (co 3 s, w ukrytej karcie rzadziej, żeby stery nie wygasły od razu). */
-function useAgencyState(code: string) {
+function useAgencyState(code: string, lang: Lang) {
   const [home, setHome] = useState<Home | null>(null);
   const [lost, setLost] = useState(false);
   const [base, setBase] = useState({ at: 0, remaining: 0 });
@@ -43,7 +46,9 @@ function useAgencyState(code: string) {
     } catch {
       /* sieć: następne odpytanie spróbuje ponownie */
     }
-  }, [code]);
+    // Język w zależnościach: po przełączeniu stan (teksty z serwera) wczytuje się od razu w nowym języku.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code, lang]);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const loop = () => {
@@ -66,32 +71,59 @@ function Clock({ running, base }: { running: boolean; base: { at: number; remain
   return <span className={`agency-clock${running && left < 300 ? " is-hot" : ""}`}>{formatClock(left)}</span>;
 }
 
-/** Klient gracza „Wojny agencji”: biuro (mapa, zlecenia, ranking) albo kampania zlecenia (#k=<id>). */
-export function AgencyClient({ code }: { code: string }) {
-  const { home, lost, base, refresh } = useAgencyState(code);
+/**
+ * Klient gracza „Wojny agencji”: biuro (mapa, zlecenia, ranking) albo kampania zlecenia (#k=<id>).
+ * Język gracza (pl/uk/ru) z bazy, zmieniany przełącznikiem w pasku (PackProvider zapisuje go na serwerze);
+ * menedżery reklam i teksty gry tłumaczy AdsLangProvider (lib/ads/i18n).
+ */
+export function AgencyClient({ code, lang }: { code: string; lang: Lang }) {
+  return (
+    <PackProvider packId="agencje" code={code} lang={lang}>
+      <WithAdsLang>
+        <AgencyGame code={code} />
+      </WithAdsLang>
+    </PackProvider>
+  );
+}
+
+function WithAdsLang({ children }: { children: React.ReactNode }) {
+  const { lang } = useLang();
+  return <AdsLangProvider lang={lang}>{children}</AdsLangProvider>;
+}
+
+function AgencyGame({ code }: { code: string }) {
+  const t = useTx();
+  const fmt = useFmt();
+  const { lang } = useLang();
+  const { home, lost, base, refresh } = useAgencyState(code, lang);
   const [campaignId, setCampaignId] = useState<number | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [toast, setToast] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [pin, setPin] = useState("");
   useEffect(() => {
-    const t = setTimeout(() => setPin(sessionStorage.getItem(`gra-pin-${code}`) ?? ""), 0);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setPin(sessionStorage.getItem(`gra-pin-${code}`) ?? ""), 0);
+    return () => clearTimeout(timer);
   }, [code]);
 
   useEffect(() => {
     const sync = () => setCampaignId(hashCampaign());
-    const t = setTimeout(sync, 0);
+    const timer = setTimeout(sync, 0);
     window.addEventListener("hashchange", sync);
     return () => {
-      clearTimeout(t);
+      clearTimeout(timer);
       window.removeEventListener("hashchange", sync);
     };
   }, []);
 
-  const say = useCallback((kind: "ok" | "error", text: string) => {
-    setToast({ kind, text });
-    setTimeout(() => setToast((t) => (t?.text === text ? null : t)), 6000);
-  }, []);
+  // Komunikaty serwera bez znanego języka (np. wygasła sesja) są po polsku: t() je tłumaczy, przetłumaczone przechodzą bez zmian.
+  const say = useCallback(
+    (kind: "ok" | "error", text: string) => {
+      const shown = t(text);
+      setToast({ kind, text: shown });
+      setTimeout(() => setToast((old) => (old?.text === shown ? null : old)), 6000);
+    },
+    [t],
+  );
 
   const openCampaign = (id: number | null) => {
     if (id === null) history.pushState(null, "", window.location.pathname);
@@ -102,13 +134,13 @@ export function AgencyClient({ code }: { code: string }) {
   if (lost)
     return (
       <div className="agency-root agency-center">
-        <p>Sesja wygasła. Odśwież stronę i dołącz ponownie nickiem i PIN-em.</p>
+        <p>{t("Sesja wygasła. Odśwież stronę i dołącz ponownie nickiem i PIN-em.")}</p>
       </div>
     );
   if (!home)
     return (
       <div className="agency-root agency-center">
-        <p className="agency-muted">Łączę z miastem…</p>
+        <p className="agency-muted">{t("Łączę z miastem…")}</p>
       </div>
     );
 
@@ -120,25 +152,24 @@ export function AgencyClient({ code }: { code: string }) {
     <div className="agency-root">
       <header className="agency-bar">
         <span className="agency-logo">
-          Wojna <em>agencji</em>
+          {t("Wojna")} <em>{t("agencji")}</em>
         </span>
         {me && (
           <span className="agency-bar__team">
             {me.emoji} <strong>{me.name}</strong>
           </span>
         )}
-        <span className="agency-bar__stat" title="Gotówka agencji: przychody ze zleceń i premie minus usługi">
-          <Icon name="billing" size={16} /> {zl(me?.cash ?? 0)}
+        <span className="agency-bar__stat" title={t("Gotówka agencji: przychody ze zleceń i premie minus usługi")}>
+          <Icon name="billing" size={16} /> {fmt.zl(me?.cash ?? 0)}
         </span>
-        <span className="agency-bar__stat" title="Reputacja: zlecenia z oceną co najmniej 70%">
-          {"★".repeat(Math.min(5, me?.stars ?? 0)) || "☆"} <span className="agency-muted">reputacja</span>
+        <span className="agency-bar__stat" title={t("Reputacja: zlecenia z oceną co najmniej 70%")}>
+          {"★".repeat(Math.min(5, me?.stars ?? 0)) || "☆"} <span className="agency-muted">{t("reputacja")}</span>
         </span>
-        <span className="agency-bar__round">
-          Runda {home.round.id}/4 · {home.round.name}
-        </span>
+        <span className="agency-bar__round">{t("Runda {n}/4 · {name}", { n: home.round.id, name: home.round.name })}</span>
+        <LangSwitch className="agency-lang" />
         <Clock running={running} base={base} />
       </header>
-      {home.status === "paused" && <div className="agency-banner agency-banner--warn">Pauza: słuchamy prowadzącego.</div>}
+      {home.status === "paused" && <div className="agency-banner agency-banner--warn">{t("Pauza: słuchamy prowadzącego.")}</div>}
       {home.event && home.status !== "lobby" && home.status !== "finished" && (
         <div className="agency-event" role="status">
           <span className="agency-event__icon" aria-hidden="true">
@@ -152,18 +183,18 @@ export function AgencyClient({ code }: { code: string }) {
       {toast && (
         <div className={`agency-banner agency-banner--${toast.kind}`} role="alert">
           {toast.text}
-          <button type="button" className="agency-x" aria-label="Zamknij" onClick={() => setToast(null)}>
+          <button type="button" className="agency-x" aria-label={t("Zamknij")} onClick={() => setToast(null)}>
             ×
           </button>
         </div>
       )}
 
       {pin && (
-        <div className="gra-overlay" role="dialog" aria-modal="true" aria-label="Twój PIN">
+        <div className="gra-overlay" role="dialog" aria-modal="true" aria-label={t("Twój PIN")}>
           <div className="gra-card gra-center gra-stack">
-            <p>Jesteś w grze! Twój PIN do powrotu, gdy zamkniesz przeglądarkę:</p>
+            <p>{t("Jesteś w grze! Twój PIN do powrotu, gdy zamkniesz przeglądarkę:")}</p>
             <p className="gra-pin">{pin}</p>
-            <p className="gra-small gra-muted">Zapisz go albo zrób zdjęcie. Nikomu nie podawaj.</p>
+            <p className="gra-small gra-muted">{t("Zapisz go albo zrób zdjęcie. Nikomu nie podawaj.")}</p>
             <button
               type="button"
               className="agency-btn agency-btn--primary"
@@ -173,7 +204,7 @@ export function AgencyClient({ code }: { code: string }) {
                 setPin("");
               }}
             >
-              Zapisałem, gramy →
+              {t("Zapisałem, gramy →")}
             </button>
           </div>
         </div>
@@ -194,6 +225,8 @@ export function AgencyClient({ code }: { code: string }) {
 // ── Lobby ────────────────────────────────────────────────────────────────────────
 
 function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () => void }) {
+  const t = useTx();
+  const fmt = useFmt();
   const [picked, setPicked] = useState<string | null>(null);
   const pickedClient = home.clients.find((c) => c.id === picked) ?? null;
   const [newTeam, setNewTeam] = useState<{ name: string; emoji: string } | null>(null);
@@ -210,23 +243,26 @@ function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () =>
   return (
     <main className="agency-page agency-lobby">
       <section className="agency-card">
-        <h1>Czekamy na start</h1>
-        <p className="agency-lead">Jesteście agencją reklamową. Wszyscy klienci są już na mapie miasta (kliknijcie, żeby przeczytać brief), a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka i Google.</p>
+        <h1>{t("Czekamy na start")}</h1>
+        <p className="agency-lead">{t("Jesteście agencją reklamową. Wszyscy klienci są już na mapie miasta (kliknijcie, żeby przeczytać brief), a Wy robicie dla nich kampanie w menedżerach reklam Meta, TikToka i Google.")}</p>
         <ol className="agency-rules">
           <li>
-            <strong>Bierzcie zlecenia.</strong> Klient przyjmuje najwyżej {home.limits.perClient === 1 ? "jedną agencję" : `${home.limits.perClient} agencje`}, więc liczy się refleks. Najlepsza ocena u klienta daje premię „klient poleca”.
+            <strong>{t("Bierzcie zlecenia.")}</strong> {t("Klient przyjmuje najwyżej {agencies}, więc liczy się refleks. Najlepsza ocena u klienta daje premię „klient poleca”.", { agencies: fmt.plural(home.limits.perClient, "{n} agencję", "{n} agencje", "{n} agencji") })}
           </li>
           <li>
-            <strong>Stery ma jedna osoba.</strong> Kampanię edytuje ten, kto trzyma stery; reszta widzi podgląd na żywo i podpowiada. Agencja prowadzi naraz do {home.limits.active} {home.limits.active === 1 ? "zlecenia" : "zleceń"}: każde to osobne stery.
+            <strong>{t("Stery ma jedna osoba.")}</strong> {t("Kampanię edytuje ten, kto trzyma stery; reszta widzi podgląd na żywo i podpowiada. Agencja prowadzi naraz do {contracts}: każde to osobne stery.", { contracts: fmt.plural(home.limits.active, "{n} zlecenia", "{n} zleceń", "{n} zleceń") })}
           </li>
           <li>
-            <strong>Zarabiacie na wyniku.</strong> Honorarium × ocena kampanii + 10% zysku klienta. Za gotówkę kupicie pomoc stratega albo drugą szansę.
+            <strong>{t("Zarabiacie na wyniku.")}</strong> {t("Honorarium × ocena kampanii + 10% zysku klienta. Za gotówkę kupicie pomoc stratega albo drugą szansę.")}
           </li>
           <li>
-            <strong>Uważajcie na rynek.</strong> W rundach 2 i 3 przychodzą wydarzenia, które zmieniają koszty i zasady. Finał to klient na trzy platformy: jego brief już jest, a zlecenie otwiera się w ostatniej rundzie.
+            <strong>{t("Uważajcie na rynek.")}</strong> {t("W rundach 2 i 3 przychodzą wydarzenia, które zmieniają koszty i zasady. Finał to klient na trzy platformy: jego brief już jest, a zlecenie otwiera się w ostatniej rundzie.")}
+          </li>
+          <li>
+            <strong>{t("Kampanie są na polski rynek.")}</strong> {t("Teksty reklam, słowa kluczowe i adresy wpisujcie po polsku, tak jak zobaczą je klienci w Polsce.")}
           </li>
         </ol>
-        <h2>Wasza agencja</h2>
+        <h2>{t("Wasza agencja")}</h2>
         <ul className="agency-mates">
           {home.mates.map((m) => (
             <li key={m.nickname}>
@@ -236,20 +272,20 @@ function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () =>
         </ul>
         {home.lobby && (
           <details className="agency-switch">
-            <summary>Zmień agencję</summary>
+            <summary>{t("Zmień agencję")}</summary>
             <TeamPicker teams={home.lobby.teams} maxTeamSize={home.lobby.maxTeamSize} canCreate={home.lobby.canCreate} teamId={home.me.teamId} current={home.me.teamId} onPick={(id) => id !== home.me.teamId && go({ teamId: id })} newTeam={newTeam} onNewTeam={setNewTeam} />
             {newTeam && (
               <button type="button" className="agency-btn agency-btn--primary" disabled={busy || newTeam.name.trim().length < 2} onClick={() => go({ newTeam })}>
-                Załóż i przejdź
+                {t("Załóż i przejdź")}
               </button>
             )}
-            {error && <p className="agency-error">{error}</p>}
+            {error && <p className="agency-error">{t(error)}</p>}
           </details>
         )}
       </section>
       <section className="agency-card">
-        <h2>Miasto przed otwarciem</h2>
-        <p className="agency-muted">Wszyscy klienci są już na mapie. Kliknijcie klienta i przeczytajcie brief, zanim gra się zacznie.</p>
+        <h2>{t("Miasto przed otwarciem")}</h2>
+        <p className="agency-muted">{t("Wszyscy klienci są już na mapie. Kliknijcie klienta i przeczytajcie brief, zanim gra się zacznie.")}</p>
         <div className="agency-office__map">
           <CityMap clients={home.clients} myTeam={home.me.teamId} selected={picked} onPick={setPicked} />
           {pickedClient && <ClientCard code={code} client={pickedClient} myTeam={home.me.teamId} onClose={() => setPicked(null)} onTaken={() => setPicked(null)} say={() => undefined} readOnly />}
@@ -262,12 +298,13 @@ function Lobby({ code, home, onDone }: { code: string; home: Home; onDone: () =>
 // ── Biuro: mapa, zlecenia, ranking ───────────────────────────────────────────────
 
 function Office({ code, home, picked, onPick, onOpen, onChanged, say }: { code: string; home: Home; picked: string | null; onPick: (id: string | null) => void; onOpen: (id: number) => void; onChanged: () => void; say: (k: "ok" | "error", t: string) => void }) {
+  const t = useTx();
   const client = home.clients.find((c) => c.id === picked) ?? null;
   return (
     <main className="agency-page agency-office">
       <section className="agency-card agency-office__map">
         <header className="agency-card__head">
-          <h2>Mapa klientów</h2>
+          <h2>{t("Mapa klientów")}</h2>
           <p className="agency-muted">{home.round.lead}</p>
         </header>
         <CityMap clients={home.clients} myTeam={home.me.teamId} selected={picked} onPick={onPick} />
@@ -279,9 +316,9 @@ function Office({ code, home, picked, onPick, onOpen, onChanged, say }: { code: 
       </section>
       <aside className="agency-office__side">
         <section className="agency-card">
-          <h2>Wasze zlecenia</h2>
+          <h2>{t("Wasze zlecenia")}</h2>
           {home.contracts.length === 0 ? (
-            <p className="agency-muted">Nie macie jeszcze zleceń. Kliknijcie klienta na mapie.</p>
+            <p className="agency-muted">{t("Nie macie jeszcze zleceń. Kliknijcie klienta na mapie.")}</p>
           ) : (
             home.contracts.map((k) => <ContractCard key={k.id} code={code} k={k} services={home.services} cash={home.standings.find((s) => s.id === home.me.teamId)?.cash ?? 0} onOpen={onOpen} onChanged={onChanged} say={say} />)
           )}
@@ -293,8 +330,11 @@ function Office({ code, home, picked, onPick, onOpen, onChanged, say }: { code: 
 }
 
 function ClientCard({ code, client, myTeam, onClose, onTaken, say, readOnly }: { code: string; client: ClientPin; myTeam: number; onClose: () => void; onTaken: (campaignId: number | null) => void; say: (k: "ok" | "error", t: string) => void; readOnly?: boolean }) {
+  const t = useTx();
+  const fmt = useFmt();
+  const platformLabel = usePlatformLabel();
   const [busy, start] = useTransition();
-  const mine = client.takers.some((t) => t.teamId === myTeam);
+  const mine = client.takers.some((x) => x.teamId === myTeam);
   const [brief, setBrief] = useState<BriefView | "loading" | "error" | null>(null);
   const loadBrief = () => {
     if (brief && brief !== "error") return;
@@ -302,12 +342,12 @@ function ClientCard({ code, client, myTeam, onClose, onTaken, say, readOnly }: {
     void clientBrief(code, client.id).then((r) => setBrief(r.ok ? r.brief : "error"));
   };
   return (
-    <div className="agency-client" role="dialog" aria-label={`Klient ${client.name}`}>
+    <div className="agency-client" role="dialog" aria-label={t("Klient {name}", { name: client.name })}>
       <header>
-        <span className={`agency-tag agency-tag--${client.platform}`}>{PLATFORM_LABEL[client.platform] ?? client.platform}</span>
-        <span className="agency-tag">{client.kind === "fix" ? "Napraw konto" : "Brief → kampania"}</span>
+        <span className={`agency-tag agency-tag--${client.platform}`}>{platformLabel(client.platform)}</span>
+        <span className="agency-tag">{client.kind === "fix" ? t("Napraw konto") : t("Brief → kampania")}</span>
         {client.premium && <span className="agency-tag agency-tag--premium">Premium ★★</span>}
-        <button type="button" className="agency-x" aria-label="Zamknij" onClick={onClose}>
+        <button type="button" className="agency-x" aria-label={t("Zamknij")} onClick={onClose}>
           ×
         </button>
       </header>
@@ -315,31 +355,35 @@ function ClientCard({ code, client, myTeam, onClose, onTaken, say, readOnly }: {
       <p>{client.pitch}</p>
       <dl className="agency-facts">
         <div>
-          <dt>Honorarium</dt>
-          <dd>{zl(client.fee)} × ocena kampanii</dd>
+          <dt>{t("Honorarium")}</dt>
+          <dd>{t("{fee} × ocena kampanii", { fee: fmt.zl(client.fee) })}</dd>
         </div>
         <div>
-          <dt>Dzielnica</dt>
+          <dt>{t("Dzielnica")}</dt>
           <dd>{client.district}</dd>
         </div>
         <div>
-          <dt>Przetarg</dt>
-          <dd>{client.round === 4 ? "Finał: każda agencja dostaje to zlecenie" : [client.takers.map((t) => `${t.emoji} ${t.name}${t.pct !== null ? ` (${t.pct}%)` : ""}`).join(", "), `wolne: ${places(Math.max(0, (client.slots ?? 0) - client.takers.length))}`].filter(Boolean).join(" · ")}</dd>
+          <dt>{t("Przetarg")}</dt>
+          <dd>
+            {client.round === 4
+              ? t("Finał: każda agencja dostaje to zlecenie")
+              : [client.takers.map((x) => `${x.emoji} ${x.name}${x.pct !== null ? ` (${x.pct}%)` : ""}`).join(", "), t("wolne: {places}", { places: places(Math.max(0, (client.slots ?? 0) - client.takers.length), fmt.lang) })].filter(Boolean).join(" · ")}
+          </dd>
         </div>
       </dl>
       <details className="agency-brief" onToggle={(e) => (e.currentTarget as HTMLDetailsElement).open && loadBrief()}>
-        <summary>Brief klienta</summary>
+        <summary>{t("Brief klienta")}</summary>
         {brief === "loading" || brief === null ? (
-          <p className="agency-muted">Wczytuję brief…</p>
+          <p className="agency-muted">{t("Wczytuję brief…")}</p>
         ) : brief === "error" ? (
-          <p className="agency-error">Nie udało się wczytać briefu. Zamknij i otwórz ponownie.</p>
+          <p className="agency-error">{t("Nie udało się wczytać briefu. Zamknij i otwórz ponownie.")}</p>
         ) : (
           <>
             <p>
               <strong>{brief.title}</strong>
             </p>
-            {brief.paragraphs.map((t, i) => (
-              <p key={i}>{t}</p>
+            {brief.paragraphs.map((text, i) => (
+              <p key={i}>{text}</p>
             ))}
             <dl className="agency-facts">
               {brief.facts.map((f) => (
@@ -353,9 +397,9 @@ function ClientCard({ code, client, myTeam, onClose, onTaken, say, readOnly }: {
         )}
       </details>
       {readOnly ? (
-        <p className="agency-muted">{client.round === 4 ? "Finał otwiera się w ostatniej rundzie." : "Zlecenia bierzecie po starcie gry."}</p>
+        <p className="agency-muted">{client.round === 4 ? t("Finał otwiera się w ostatniej rundzie.") : t("Zlecenia bierzecie po starcie gry.")}</p>
       ) : mine ? (
-        <p className="agency-muted">To Wasz klient. Kampanię znajdziecie w „Wasze zlecenia”.</p>
+        <p className="agency-muted">{t("To Wasz klient. Kampanię znajdziecie w „Wasze zlecenia”.")}</p>
       ) : client.problem ? (
         <p className="agency-warn">{client.problem}</p>
       ) : (
@@ -367,12 +411,12 @@ function ClientCard({ code, client, myTeam, onClose, onTaken, say, readOnly }: {
             start(async () => {
               const r = await takeClient(code, client.id);
               if (!r.ok) return say("error", r.error);
-              say("ok", `Zlecenie od ${client.name} jest Wasze. Stery ma osoba, która kliknęła.`);
+              say("ok", t("Zlecenie od {name} jest Wasze. Stery ma osoba, która kliknęła.", { name: client.name }));
               onTaken(r.campaignId);
             })
           }
         >
-          {busy ? "Podpisujemy…" : "Bierzemy to zlecenie"}
+          {busy ? t("Podpisujemy…") : t("Bierzemy to zlecenie")}
         </button>
       )}
     </div>
@@ -380,11 +424,14 @@ function ClientCard({ code, client, myTeam, onClose, onTaken, say, readOnly }: {
 }
 
 function ContractCard({ code, k, services, cash, onOpen, onChanged, say }: { code: string; k: ContractView; services: AgencyHome["services"]; cash: number; onOpen: (id: number) => void; onChanged: () => void; say: (k: "ok" | "error", t: string) => void }) {
+  const t = useTx();
+  const fmt = useFmt();
+  const platformLabel = usePlatformLabel();
   const [busy, start] = useTransition();
   const act = (fn: () => Promise<{ ok: boolean; error?: string }>, ok?: string) =>
     start(async () => {
       const r = await fn();
-      if (!r.ok) return say("error", r.error ?? "Nie udało się.");
+      if (!r.ok) return say("error", r.error ?? t("Nie udało się."));
       if (ok) say("ok", ok);
       onChanged();
     });
@@ -392,25 +439,29 @@ function ContractCard({ code, k, services, cash, onOpen, onChanged, say }: { cod
     <article className={`agency-contract${k.status === "published" ? " is-done" : ""}`}>
       <header>
         <strong>{k.name}</strong>
-        <span className="agency-muted">{k.final ? "Finał" : zl(k.fee)}</span>
-        {k.pct !== null && <span className="agency-score">{k.pct}% · {zl(k.earned)}</span>}
+        <span className="agency-muted">{k.final ? t("Finał") : fmt.zl(k.fee)}</span>
+        {k.pct !== null && (
+          <span className="agency-score">
+            {k.pct}% · {fmt.zl(k.earned)}
+          </span>
+        )}
       </header>
       {k.final && <SplitEditor code={code} k={k} onSaved={onChanged} say={say} />}
       <ul className="agency-camps">
         {k.campaigns.map((c) => (
           <li key={c.id}>
-            <span className={`agency-tag agency-tag--${c.platform}`}>{PLATFORM_LABEL[c.platform] ?? c.platform}</span>
+            <span className={`agency-tag agency-tag--${c.platform}`}>{platformLabel(c.platform)}</span>
             <span className="agency-camps__state">
-              {c.published ? `Opublikowana · ${c.pct}%${c.publishes > 1 ? ` · ${c.publishes}×` : ""}` : "Wersja robocza"}
-              <span className="agency-muted"> · stery: {c.holder ? (c.mine ? "Ty" : `${c.holder.emoji} ${c.holder.nickname}`) : "wolne"}</span>
+              {c.published ? `${t("Opublikowana · {pct}%", { pct: c.pct ?? 0 })}${c.publishes > 1 ? ` · ${c.publishes}×` : ""}` : t("Wersja robocza")}
+              <span className="agency-muted"> · {t("stery: {who}", { who: c.holder ? (c.mine ? t("Ty") : `${c.holder.emoji} ${c.holder.nickname}`) : t("wolne") })}</span>
             </span>
             {c.mine ? (
               <button type="button" className="agency-btn agency-btn--primary agency-btn--small" onClick={() => onOpen(c.id)}>
-                Edytuj
+                {t("Edytuj")}
               </button>
             ) : c.holder ? (
               <button type="button" className="agency-btn agency-btn--small" onClick={() => onOpen(c.id)}>
-                Podgląd
+                {t("Podgląd")}
               </button>
             ) : (
               <button
@@ -426,7 +477,7 @@ function ContractCard({ code, k, services, cash, onOpen, onChanged, say }: { cod
                   })
                 }
               >
-                Przejmij stery
+                {t("Przejmij stery")}
               </button>
             )}
           </li>
@@ -440,17 +491,17 @@ function ContractCard({ code, k, services, cash, onOpen, onChanged, say }: { cod
         </ul>
       )}
       <details className="agency-services">
-        <summary>Usługi agencji (gotówka: {zl(cash)})</summary>
+        <summary>{t("Usługi agencji (gotówka: {cash})", { cash: fmt.zl(cash) })}</summary>
         {services.map((s) => (
-          <button key={s.id} type="button" className="agency-service" disabled={busy || cash < s.cost || (s.id === "retry" && k.retryReady)} onClick={() => act(() => buyService(code, k.id, s.id), `Kupione: ${s.name}.`)} title={s.text}>
-            <strong>{s.name}</strong> <span>{zl(s.cost)}</span>
-            <small>{s.id === "retry" && k.retryReady ? "Aktywna: następna publikacja bez kary." : s.text}</small>
+          <button key={s.id} type="button" className="agency-service" disabled={busy || cash < s.cost || (s.id === "retry" && k.retryReady)} onClick={() => act(() => buyService(code, k.id, s.id), t("Kupione: {name}.", { name: s.name }))} title={s.text}>
+            <strong>{s.name}</strong> <span>{fmt.zl(s.cost)}</span>
+            <small>{s.id === "retry" && k.retryReady ? t("Aktywna: następna publikacja bez kary.") : s.text}</small>
           </button>
         ))}
       </details>
       {k.status === "active" && !k.final && (
-        <button type="button" className="agency-link" disabled={busy} onClick={() => window.confirm(`Porzucić zlecenie od ${k.name}? Miejsce w przetargu dostanie inna agencja.`) && act(() => dropContract(code, k.id), "Zlecenie porzucone.")}>
-          Porzuć zlecenie
+        <button type="button" className="agency-link" disabled={busy} onClick={() => window.confirm(t("Porzucić zlecenie od {name}? Miejsce w przetargu dostanie inna agencja.", { name: k.name })) && act(() => dropContract(code, k.id), t("Zlecenie porzucone."))}>
+          {t("Porzuć zlecenie")}
         </button>
       )}
     </article>
@@ -462,6 +513,9 @@ function ContractCard({ code, k, services, cash, onOpen, onChanged, say }: { cod
  * Podział zatwierdza się raz; wtedy powstają trzy kampanie z tymi kwotami.
  */
 function SplitEditor({ code, k, onSaved, say }: { code: string; k: ContractView; onSaved: () => void; say: (k: "ok" | "error", t: string) => void }) {
+  const t = useTx();
+  const fmt = useFmt();
+  const platformLabel = usePlatformLabel();
   const initial = k.split ?? { meta: 1 / 3, tiktok: 1 / 3, google: 1 / 3 };
   const [pct, setPct] = useState({ meta: Math.round(initial.meta * 100), tiktok: Math.round(initial.tiktok * 100), google: Math.round(initial.google * 100) });
   const [busy, start] = useTransition();
@@ -473,20 +527,20 @@ function SplitEditor({ code, k, onSaved, say }: { code: string; k: ContractView;
     return (
       <p className="agency-split">
         <span>
-          <strong>Podział budżetu ({zl(total)}):</strong> {(["meta", "tiktok", "google"] as const).map((p) => `${PLATFORM_LABEL[p]} ${zl(Math.round(k.split![p] * total))}`).join(" · ")}. Każdy z Was bierze stery jednej platformy.
+          <strong>{t("Podział budżetu ({total}):", { total: fmt.zl(total) })}</strong> {(["meta", "tiktok", "google"] as const).map((p) => `${platformLabel(p)} ${fmt.zl(Math.round(k.split![p] * total))}`).join(" · ")}. {t("Każdy z Was bierze stery jednej platformy.")}
         </span>
       </p>
     );
   return (
     <div className="agency-split">
       <p>
-        <strong>Najpierw podzielcie budżet klienta ({zl(total)} na tydzień).</strong> Przeczytajcie brief: gdzie rezerwacja jest najtańsza i ile da się tam wydać? Premia za podział bliski temu, co naprawdę działa. Po zatwierdzeniu podziału nie zmienicie.
+        <strong>{t("Najpierw podzielcie budżet klienta ({total} na tydzień).", { total: fmt.zl(total) })}</strong> {t("Przeczytajcie brief: gdzie rezerwacja jest najtańsza i ile da się tam wydać? Premia za podział bliski temu, co naprawdę działa. Po zatwierdzeniu podziału nie zmienicie.")}
       </p>
       {k.boss && (
         <details className="agency-brief" open>
-          <summary>Brief klienta</summary>
-          {k.boss.brief.paragraphs.map((t, i) => (
-            <p key={i}>{t}</p>
+          <summary>{t("Brief klienta")}</summary>
+          {k.boss.brief.paragraphs.map((text, i) => (
+            <p key={i}>{text}</p>
           ))}
           <dl className="agency-facts">
             {k.boss.brief.facts.map((f) => (
@@ -502,10 +556,10 @@ function SplitEditor({ code, k, onSaved, say }: { code: string; k: ContractView;
         const low = k.boss && amount(p) < k.boss.min[p];
         return (
           <label key={p} className="agency-split__row">
-            <span>{PLATFORM_LABEL[p]}</span>
-            <input type="range" min={0} max={100} step={5} value={pct[p]} onChange={(e) => setPct({ ...pct, [p]: Number(e.target.value) })} aria-label={`Udział ${PLATFORM_LABEL[p]}`} />
-            <span className={`agency-split__val${low ? " is-low" : ""}`} title={low ? `Minimum platformy: ${zl(k.boss!.min[p])}` : undefined}>
-              {zl(amount(p))}
+            <span>{platformLabel(p)}</span>
+            <input type="range" min={0} max={100} step={5} value={pct[p]} onChange={(e) => setPct({ ...pct, [p]: Number(e.target.value) })} aria-label={t("Udział: {platform}", { platform: platformLabel(p) })} />
+            <span className={`agency-split__val${low ? " is-low" : ""}`} title={low ? t("Minimum platformy: {min}", { min: fmt.zl(k.boss!.min[p]) }) : undefined}>
+              {fmt.zl(amount(p))}
             </span>
           </label>
         );
@@ -518,21 +572,23 @@ function SplitEditor({ code, k, onSaved, say }: { code: string; k: ContractView;
           start(async () => {
             const r = await setSplit(code, k.id, pct);
             if (!r.ok) return say("error", r.error);
-            say("ok", "Podział zatwierdzony. Przejmijcie stery: jedna osoba na platformę.");
+            say("ok", t("Podział zatwierdzony. Przejmijcie stery: jedna osoba na platformę."));
             onSaved();
           })
         }
       >
-        Zatwierdź podział
+        {t("Zatwierdź podział")}
       </button>
     </div>
   );
 }
 
 function Ranking({ home }: { home: Home }) {
+  const t = useTx();
+  const fmt = useFmt();
   return (
     <section className="agency-card">
-      <h2>Ranking agencji</h2>
+      <h2>{t("Ranking agencji")}</h2>
       <ol className="agency-rank">
         {home.standings.map((s) => (
           <li key={s.id} className={s.id === home.me.teamId ? "is-me" : ""}>
@@ -541,7 +597,7 @@ function Ranking({ home }: { home: Home }) {
               {s.emoji} {s.name}
             </span>
             <span className="agency-rank__stars">{"★".repeat(Math.min(5, s.stars))}</span>
-            <strong>{zl(s.cash)}</strong>
+            <strong>{fmt.zl(s.cash)}</strong>
           </li>
         ))}
       </ol>
@@ -554,6 +610,8 @@ function Ranking({ home }: { home: Home }) {
 type CampaignItem = ContractView["campaigns"][number] & { contract: ContractView };
 
 function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: string; campaign: CampaignItem; onBack: () => void; onChanged: () => void; say: (k: "ok" | "error", t: string) => void }) {
+  const t = useTx();
+  const platformLabel = usePlatformLabel();
   const backend = useMemo(() => teamBackend(code), [code]);
   const [opened, setOpened] = useState<OpenedScenario | null>(null);
   const [busy, start] = useTransition();
@@ -575,10 +633,10 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
   const strip = (
     <div className="agency-helm">
       <button type="button" className="agency-btn agency-btn--small" onClick={onBack}>
-        ← Biuro agencji
+        {t("← Biuro agencji")}
       </button>
       <span>
-        <strong>{campaign.contract.name}</strong> · {PLATFORM_LABEL[campaign.platform] ?? campaign.platform} · stery: {mine ? "Ty" : campaign.holder ? `${campaign.holder.emoji} ${campaign.holder.nickname}` : "wolne"}
+        <strong>{campaign.contract.name}</strong> · {platformLabel(campaign.platform)} · {t("stery: {who}", { who: mine ? t("Ty") : campaign.holder ? `${campaign.holder.emoji} ${campaign.holder.nickname}` : t("wolne") })}
       </span>
       {mine ? (
         <button
@@ -593,14 +651,14 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
             })
           }
         >
-          Oddaj stery
+          {t("Oddaj stery")}
         </button>
       ) : (
         <button
           type="button"
           className="agency-btn agency-btn--primary agency-btn--small"
           disabled={busy}
-          title={campaign.holder ? "Stery są wolne dopiero, gdy trzymający je odda albo minie minuta bez jego aktywności." : undefined}
+          title={campaign.holder ? t("Stery są wolne dopiero, gdy trzymający je odda albo minie minuta bez jego aktywności.") : undefined}
           onClick={() =>
             start(async () => {
               const r = await claimHelm(code, campaign.id);
@@ -609,7 +667,7 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
             })
           }
         >
-          Przejmij stery
+          {t("Przejmij stery")}
         </button>
       )}
     </div>
@@ -629,9 +687,9 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
       {strip}
       <div className="ads-root agency-ads">
         <div className="ads-ribbon" role="note">
-          <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka czy Google. Budżety są wirtualne.
+          <strong>{t("Symulator do nauki")}</strong> · {t("to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka czy Google. Budżety są wirtualne.")}
         </div>
-        {Workspace ? <Workspace backend={backend} opened={opened} rev={0} onBack={onBack} onChanged={onChanged} /> : <p className="ads-page">Ta platforma nie jest dostępna.</p>}
+        {Workspace ? <Workspace backend={backend} opened={opened} rev={0} onBack={onBack} onChanged={onChanged} /> : <p className="ads-page">{t("Ta platforma nie jest dostępna.")}</p>}
       </div>
     </>
   );
@@ -639,6 +697,7 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
 
 /** Podgląd kampanii kolegi przy sterach: odświeżany co 4 s, tylko gdy zmieniła się rewizja. */
 function ReadonlyCampaign({ code, id }: { code: string; id: number }) {
+  const t = useTx();
   const [view, setView] = useState<Awaited<ReturnType<typeof viewCampaign>> | null>(null);
   const rev = useRef(-1);
   useEffect(() => {
@@ -653,17 +712,17 @@ function ReadonlyCampaign({ code, id }: { code: string; id: number }) {
       }
     };
     void load();
-    const t = setInterval(load, 4000);
+    const timer = setInterval(load, 4000);
     return () => {
       stop = true;
-      clearInterval(t);
+      clearInterval(timer);
     };
   }, [code, id]);
-  if (!view) return <p className="agency-page agency-muted">Wczytuję podgląd…</p>;
-  if (!view.ok) return <p className="agency-page agency-error">{view.error}</p>;
+  if (!view) return <p className="agency-page agency-muted">{t("Wczytuję podgląd…")}</p>;
+  if (!view.ok) return <p className="agency-page agency-error">{t(view.error)}</p>;
   return (
     <div className="agency-page">
-      <p className="agency-muted">Podgląd na żywo (bez edycji). Podpowiadajcie osobie przy sterach albo przejmijcie stery, gdy je odda.</p>
+      <p className="agency-muted">{t("Podgląd na żywo (bez edycji). Podpowiadajcie osobie przy sterach albo przejmijcie stery, gdy je odda.")}</p>
       <CampaignReadonly campaign={view.draft} draftOnly={!view.results} sim={view.results?.sim ?? null} grade={view.grade} scenario={view.scenario} decisions={[]} />
     </div>
   );
@@ -672,29 +731,31 @@ function ReadonlyCampaign({ code, id }: { code: string; id: number }) {
 // ── Gala ─────────────────────────────────────────────────────────────────────────
 
 function Gala({ home }: { home: Home }) {
+  const t = useTx();
+  const fmt = useFmt();
   const top = home.standings.slice(0, 3);
   return (
     <main className="agency-page agency-gala">
-      <h1>Gala agencji</h1>
+      <h1>{t("Gala agencji")}</h1>
       <ol className="agency-podium">
         {top.map((s) => (
           <li key={s.id} className={`agency-podium__place agency-podium__place--${s.rank}`}>
             <span className="agency-podium__emoji">{s.emoji}</span>
             <strong>{s.name}</strong>
-            <span>{zl(s.cash)}</span>
-            <span className="agency-muted">{s.rank}. miejsce</span>
+            <span>{fmt.zl(s.cash)}</span>
+            <span className="agency-muted">{t("{n}. miejsce", { n: s.rank })}</span>
           </li>
         ))}
       </ol>
       {home.awards && home.awards.length > 0 && (
         <section className="agency-awards">
           {home.awards.map((a) => {
-            const t = home.standings.find((s) => s.id === a.teamId);
+            const team = home.standings.find((s) => s.id === a.teamId);
             return (
               <article key={a.title} className="agency-card">
                 <h3>{a.title}</h3>
                 <p>
-                  {t?.emoji} <strong>{t?.name}</strong>
+                  {team?.emoji} <strong>{team?.name}</strong>
                 </p>
                 <p className="agency-muted">{a.text}</p>
               </article>

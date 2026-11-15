@@ -50,6 +50,9 @@
 .agency-bar__stat { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--agency-gold); }
 .agency-bar__stat:first-of-type { color: var(--agency-ink); }
 .agency-bar__round { margin-left: auto; padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--agency-accent-soft); color: var(--agency-accent-ink); font-weight: 700; font-size: 0.9rem; }
+.agency-lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: 99px; background: var(--agency-bg); border: 1px solid var(--agency-line); }
+.agency-lang .gra-lang__btn { border: 0; background: transparent; font: inherit; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; padding: 0.2rem 0.55rem; border-radius: 99px; color: var(--agency-muted); cursor: pointer; }
+.agency-lang .gra-lang__btn.is-on { background: var(--agency-ink); color: var(--agency-paper); }
 .agency-clock { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.05rem; }
 .agency-clock.is-hot { color: var(--agency-bad); }
 
