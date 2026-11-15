@@ -3,6 +3,7 @@
  * Tylko serwer (korzysta z ukrytych cech kreacji i wzorcowych rozwiązań).
  */
 import "server-only";
+import type { Lang } from "./i18n";
 import { hiddenOf } from "./creatives/hidden";
 import { libraryAspect } from "./creatives/library";
 import { marketFor, type MarketInput } from "./market";
@@ -19,8 +20,8 @@ export function aspectOfMedia(m: MediaRef): Aspect {
   return m.kind === "upload" ? m.aspect : (libraryAspect(m.id) ?? "1:1");
 }
 
-export function ctxFor(s: Scenario, market?: MarketInput): GradeCtx {
-  const ctx: GradeCtx = { platform: platformOf(s.platform), scenario: s, traits: hiddenOf, aspectOf: aspectOfMedia };
+export function ctxFor(s: Scenario, market?: MarketInput, lang?: Lang): GradeCtx {
+  const ctx: GradeCtx = { platform: platformOf(s.platform), scenario: s, traits: hiddenOf, aspectOf: aspectOfMedia, lang };
   if (strictFor(s, market)) ctx.strictPolicy = true;
   return ctx;
 }
@@ -28,14 +29,14 @@ export function ctxFor(s: Scenario, market?: MarketInput): GradeCtx {
 /** Czy na platformie scenariusza trwa zaostrzona weryfikacja (zdarzenie rynkowe). */
 const strictFor = (s: Scenario, market?: MarketInput) => marketFor(market, s.platform).strictPolicy;
 
-export function validateFor(s: Scenario, c: Campaign): Issue[] {
-  return platformOf(s.platform).validate(c, s.today, (id) => libraryAspect(id));
+export function validateFor(s: Scenario, c: Campaign, lang?: Lang): Issue[] {
+  return platformOf(s.platform).validate(c, s.today, (id) => libraryAspect(id), lang);
 }
 
 /** Uwagi z weryfikacji dla każdej reklamy (id reklamy → uwagi). */
-export function policyFor(s: Scenario, c: Campaign, market?: MarketInput): Record<string, PolicyFinding[]> {
+export function policyFor(s: Scenario, c: Campaign, market?: MarketInput, lang?: Lang): Record<string, PolicyFinding[]> {
   const out: Record<string, PolicyFinding[]> = {};
-  const opts = { strict: strictFor(s, market) };
+  const opts = { strict: strictFor(s, market), lang };
   for (const set of c.adSets) for (const ad of set.ads) out[ad.id] = reviewAd(ad, c, s, opts);
   return out;
 }
@@ -65,8 +66,8 @@ export function simulateFor(s: Scenario, c: Campaign, seed: number, days: number
  * Ocena kampanii po publikacji (brief / napraw konto) z karą za kolejne publikacje.
  * Ocena zależy tylko od ustawień kampanii; z rynku liczy się wyłącznie zaostrzona weryfikacja (`strictPolicy`).
  */
-export function gradeFor(s: Scenario, c: Campaign, publishes: number, market?: MarketInput): Grade {
-  const ctx = ctxFor(s, market);
+export function gradeFor(s: Scenario, c: Campaign, publishes: number, market?: MarketInput, lang?: Lang): Grade {
+  const ctx = ctxFor(s, market, lang);
   const g = s.kind === "fix" ? gradeFix(c, ctx) : gradeCampaign(c, ctx);
   return withPublishPenalty(g, publishes, s.maxPoints);
 }

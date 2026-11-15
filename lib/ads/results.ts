@@ -6,6 +6,7 @@ import "server-only";
 import { applyAll } from "./draft";
 import { policyFor, roundsFor, simulateFor } from "./engine";
 import type { MarketInput } from "./market";
+import type { Lang } from "./i18n";
 import type { Campaign, Decision, Grade } from "./model";
 import type { PolicyFinding } from "./policy";
 import type { Scenario } from "./scenario-types";
@@ -44,9 +45,9 @@ export function clampRoundsDay(s: Scenario, raw: number): number {
 export function resultsView(
   s: Scenario,
   published: Campaign,
-  opts: { seed: number; grade: Grade | null; decisions?: Decision[]; day?: number; /** Zdarzenia rynkowe z chwili publikacji (market.ts). */ market?: MarketInput },
+  opts: { seed: number; grade: Grade | null; decisions?: Decision[]; day?: number; /** Zdarzenia rynkowe z chwili publikacji (market.ts). */ market?: MarketInput; /** Język uwag weryfikacji. */ lang?: Lang },
 ): ResultsView {
-  const policy = policyFor(s, published, opts.market);
+  const policy = policyFor(s, published, opts.market, opts.lang);
   if (s.kind !== "rounds" || !s.rounds) {
     return {
       sim: simulateFor(s, published, opts.seed, BRIEF_DAYS, [], opts.market),

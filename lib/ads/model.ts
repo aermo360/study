@@ -226,4 +226,5 @@ export type GradeItem = {
   slide?: SlideRef;
 };
 
-export type Grade = { pct: number; points: number; items: GradeItem[] };
+/** `attempt`: która publikacja (z karą) dała tę ocenę; pozwala przeliczyć teksty oceny w innym języku bez zmiany punktów. */
+export type Grade = { pct: number; points: number; items: GradeItem[]; attempt?: number };

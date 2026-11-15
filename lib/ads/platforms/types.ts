@@ -1,3 +1,4 @@
+import type { Lang } from "../i18n";
 /**
  * Definicja platformy reklamowej: wszystko, co widać w jej kreatorze (cele, pola, opcje, polskie etykiety, limity)
  * i jej reguły walidacji. Ten moduł trafia do przeglądarki: nie importuj tu scenariuszy ani ukrytych cech kreacji.
@@ -101,7 +102,8 @@ export type PlatformDef = {
   /** Slajdy z wyjaśnieniami dla pozycji oceny (id pozycji → slajd); brak = slajdy z decku o Meta. */
   slides?: Record<string, SlideRef>;
   /** Problemy konfiguracji (błędy blokują publikację). `today` = dzisiejsza data w kalendarzu scenariusza. */
-  validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined): Issue[];
+  /** Komunikaty w języku `lang` (lib/ads/i18n; brak = polski). */
+  validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined, lang?: Lang): Issue[];
 };
 
 export function objectiveOf(p: PlatformDef, id: string | null): ObjectiveDef | undefined {

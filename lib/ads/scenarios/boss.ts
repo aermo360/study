@@ -13,6 +13,7 @@ import type { PlatformId } from "../model";
 import { TIKTOK_MIN_DAILY } from "../platforms/tiktok";
 import type { Scenario } from "../scenario-types";
 import { ZAMKNIECI, zamknieciGoogle, zamknieciMeta, zamknieciTikTok } from "./boss-zamknieci";
+import type { Lang } from "../i18n";
 
 export type BossPlatform = Extract<PlatformId, "meta" | "tiktok" | "google">;
 export type BossSplit = Record<BossPlatform, number>;
@@ -62,7 +63,8 @@ export function splitAmounts(split: Partial<BossSplit>, total: number = BOSS.tot
 }
 
 /** Scenariusz kanału z kwotą przydzieloną przez drużynę (brief, budżet i wzorzec dostosowane do tej kwoty). */
-export function bossScenario(platform: BossPlatform, amount: number): Scenario {
+export function bossScenario(platform: BossPlatform, amount: number, lang?: Lang): Scenario {
+  void lang; // treść finału w języku gracza: lib/ads/scenarios/boss-zamknieci.ts (przekład treści)
   return platform === "meta" ? zamknieciMeta(amount) : platform === "tiktok" ? zamknieciTikTok(amount) : zamknieciGoogle(amount);
 }
 

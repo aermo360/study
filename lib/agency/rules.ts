@@ -2,6 +2,7 @@
  * „Wojna agencji”: reguły gry jako czyste funkcje (bez bazy). Drużyny to agencje reklamowe, klienci pojawiają się
  * na mapie w kolejnych rundach, agencja przyjmuje zlecenie i robi kampanię w symulatorze (lib/ads).
  */
+import { plural, tx, zl, type Lang } from "@/lib/ads/i18n";
 
 export type RoundId = 1 | 2 | 3 | 4;
 
@@ -46,10 +47,8 @@ export const DEFAULT_LIMITS: Limits = { perClient: 2, active: 2 };
 export const LIMIT_RANGE = { perClient: [1, 8], active: [1, 4] } as const;
 
 /** „1 miejsce”, „2 miejsca”, „5 miejsc”. */
-export function places(n: number): string {
-  const last = n % 10;
-  const teen = n % 100 >= 12 && n % 100 <= 14;
-  return `${n} ${n === 1 ? "miejsce" : last >= 2 && last <= 4 && !teen ? "miejsca" : "miejsc"}`;
+export function places(n: number, lang?: Lang): string {
+  return plural(lang, n, "{n} miejsce", "{n} miejsca", "{n} miejsc");
 }
 /** Ocena, od której zlecenie daje gwiazdkę reputacji; klienci premium wymagają tylu gwiazdek. */
 export const STAR_PCT = 70;
@@ -68,14 +67,15 @@ export function takeProblem(
   round: RoundId,
   contracts: ContractLite[],
   limits: Limits = DEFAULT_LIMITS,
+  lang?: Lang,
 ): string | null {
-  if (client.round === 4 && round < 4) return "Finał otwiera się w ostatniej rundzie. Przeczytajcie brief i zaplanujcie podział budżetu.";
-  if (contracts.some((c) => c.teamId === teamId && c.clientId === client.id && c.status !== "dropped")) return "Już obsługujecie tego klienta.";
+  if (client.round === 4 && round < 4) return tx(lang, "Finał otwiera się w ostatniej rundzie. Przeczytajcie brief i zaplanujcie podział budżetu.");
+  if (contracts.some((c) => c.teamId === teamId && c.clientId === client.id && c.status !== "dropped")) return tx(lang, "Już obsługujecie tego klienta.");
   const takers = new Set(contracts.filter((c) => c.clientId === client.id && c.status !== "dropped").map((c) => c.teamId));
-  if (client.round !== 4 && takers.size >= limits.perClient) return `Klient ma już komplet agencji (${limits.perClient}). Szukajcie innego.`;
+  if (client.round !== 4 && takers.size >= limits.perClient) return tx(lang, "Klient ma już komplet agencji ({n}). Szukajcie innego.", { n: limits.perClient });
   const active = contracts.filter((c) => c.teamId === teamId && c.status === "active").length;
-  if (client.round !== 4 && active >= limits.active) return `Macie już komplet otwartych zleceń (${limits.active}). Opublikujcie albo porzućcie jedno.`;
-  if (client.premium && stars(contracts, teamId) < PREMIUM_STARS) return `Klient premium pracuje tylko z agencjami z reputacją ${"★".repeat(PREMIUM_STARS)}.`;
+  if (client.round !== 4 && active >= limits.active) return tx(lang, "Macie już komplet otwartych zleceń ({n}). Opublikujcie albo porzućcie jedno.", { n: limits.active });
+  if (client.premium && stars(contracts, teamId) < PREMIUM_STARS) return tx(lang, "Klient premium pracuje tylko z agencjami z reputacją {stars}.", { stars: "★".repeat(PREMIUM_STARS) });
   return null;
 }
 
@@ -157,8 +157,11 @@ export function agencyStandings(teams: TeamLite[], contracts: ContractFull[], sp
 
 export type Award = { title: string; text: string; teamId: number };
 
+/** Nazwy nagród na gali (klucze słownika: lib/ads/i18n/keys.ts). */
+export const AWARD_TITLES = { profit: "Złota kura", fix: "Ratownik kont", clean: "Czyste konto", busy: "Pracoholicy" } as const;
+
 /** Nagrody na gali: najwyższy średni zysk klienta, ratownik kont, najczystsze reklamy, najwięcej zleceń. */
-export function agencyAwards(teams: TeamLite[], contracts: (ContractFull & { kind: string })[]): Award[] {
+export function agencyAwards(teams: TeamLite[], contracts: (ContractFull & { kind: string })[], lang?: Lang): Award[] {
   const live = teams.filter((t) => t.members > 0);
   const pub = (id: number) => contracts.filter((c) => c.teamId === id && c.status === "published");
   const best = (score: (id: number) => number | null, title: string, text: (v: number) => string): Award | null => {
@@ -167,13 +170,13 @@ export function agencyAwards(teams: TeamLite[], contracts: (ContractFull & { kin
       const v = score(t.id);
       if (v !== null && (!top || v > top.v)) top = { id: t.id, v };
     }
-    return top ? { title, text: text(top.v), teamId: top.id } : null;
+    return top ? { title: tx(lang, title), text: text(top.v), teamId: top.id } : null;
   };
   const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
   return [
-    best((id) => avg(pub(id).map((c) => c.profit)), "Złota kura", (v) => `Najwyższy średni zysk klientów: ${Math.round(v).toLocaleString("pl-PL")} zł`),
-    best((id) => avg(pub(id).filter((c) => c.kind === "fix").map((c) => c.pct ?? 0)), "Ratownik kont", (v) => `Najlepiej naprawione konta: średnio ${Math.round(v)}%`),
-    best((id) => (pub(id).length ? -pub(id).reduce((s, c) => s + c.rejected, 0) : null), "Czyste konto", (v) => (v === 0 ? "Ani jednej odrzuconej reklamy" : `Najmniej odrzuconych reklam: ${-v}`)),
-    best((id) => pub(id).length || null, "Pracoholicy", (v) => `Najwięcej opublikowanych zleceń: ${v}`),
+    best((id) => avg(pub(id).map((c) => c.profit)), AWARD_TITLES.profit, (v) => tx(lang, "Najwyższy średni zysk klientów: {amount}", { amount: zl(lang, v) })),
+    best((id) => avg(pub(id).filter((c) => c.kind === "fix").map((c) => c.pct ?? 0)), AWARD_TITLES.fix, (v) => tx(lang, "Najlepiej naprawione konta: średnio {pct}%", { pct: Math.round(v) })),
+    best((id) => (pub(id).length ? -pub(id).reduce((s, c) => s + c.rejected, 0) : null), AWARD_TITLES.clean, (v) => (v === 0 ? tx(lang, "Ani jednej odrzuconej reklamy") : tx(lang, "Najmniej odrzuconych reklam: {n}", { n: -v }))),
+    best((id) => pub(id).length || null, AWARD_TITLES.busy, (v) => tx(lang, "Najwięcej opublikowanych zleceń: {n}", { n: v })),
   ].filter((a): a is Award => !!a);
 }

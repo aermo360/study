@@ -1,3 +1,4 @@
+import type { Lang } from "./i18n";
 /**
  * Weryfikacja reklamy (uproszczone zasady reklamowe Meta i TikToka, w tych punktach zgodne). Odrzucona reklama nie emituje się w symulacji.
  * Reguły są po polsku i celowo wyłapują typowe błędy studentów, a nie wszystkie przypadki z regulaminu.
@@ -37,6 +38,8 @@ const STRICT_FREE = /(za darmo|darmow\p{L}*|gratis\p{L}*|bezpłatn\p{L}*)/iu;
 export type ReviewOptions = {
   /** Zaostrzona weryfikacja (nalot moderacji): dodatkowe reguły „strict_*” odrzucają reklamę. */
   strict?: boolean;
+  /** Język tytułów i wyjaśnień (lib/ads/i18n; brak = polski). */
+  lang?: Lang;
 };
 
 function strictFindings(text: string, scenario: Pick<Scenario, "truth">): PolicyFinding[] {

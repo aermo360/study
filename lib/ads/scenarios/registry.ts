@@ -1,3 +1,4 @@
+import type { Lang } from "../i18n";
 /**
  * Lista scenariuszy i wybór wariantu dla gracza. Bez „server-only”, żeby testy mogły to importować;
  * kod aplikacji importuje przez lib/ads/scenarios (index.ts), który pilnuje, że to nie trafi do przeglądarki.
@@ -19,7 +20,8 @@ import { kropkaBrief } from "./tiktok-brief-kropka";
 import { skarpetkowoFix } from "./tiktok-fix-skarpetkowo";
 import { sznurowkaFix } from "./tiktok-fix-sznurowka";
 
-type Def = { id: string; variants: number; build: (variant: number) => Scenario };
+/** `build(variant, lang)`: treść briefu w języku gracza (lib/ads/i18n; brak = polski). Liczby i prawda rynku od języka nie zależą. */
+type Def = { id: string; variants: number; build: (variant: number, lang?: Lang) => Scenario };
 
 const DEFS: Def[] = [
   { id: "meta-brief-szprycha", variants: 3, build: szprychaBrief },
@@ -48,9 +50,9 @@ export const SCENARIO_LIST: ScenarioSummary[] = DEFS.map((d) => d.build(0))
   .map((s) => ({ id: s.id, title: s.title, lead: s.lead, kind: s.kind, platform: s.platform, minutes: s.minutes, maxPoints: s.maxPoints }));
 
 /** Scenariusz w wariancie gracza (wariant z ziarna, więc ten sam gracz zawsze dostaje to samo). */
-export function scenarioFor(id: string, playerSeed: number): Scenario | undefined {
+export function scenarioFor(id: string, playerSeed: number, lang?: Lang): Scenario | undefined {
   const def = DEFS.find((d) => d.id === id);
-  return def ? def.build(playerSeed % def.variants) : undefined;
+  return def ? def.build(playerSeed % def.variants, lang) : undefined;
 }
 
 export function all(): Scenario[] {

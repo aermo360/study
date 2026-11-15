@@ -1,3 +1,4 @@
+import type { Lang } from "./i18n";
 /**
  * Ocena kampanii. Liczona WYŁĄCZNIE z konfiguracji (nie z wyników symulacji), żeby nie było w niej losowości:
  * dobra kampania dostaje punkty, nawet jeśli w symulacji miała „pecha”.
@@ -21,6 +22,8 @@ export type GradeCtx = {
   aspectOf: (m: MediaRef) => Aspect;
   /** Zaostrzona weryfikacja tekstów (zdarzenie rynkowe „nalot moderacji”); jedyny element rynku, który wpływa na ocenę. */
   strictPolicy?: boolean;
+  /** Język tekstów oceny (lib/ads/i18n; brak = polski). Punkty od języka nie zależą. */
+  lang?: Lang;
 };
 
 const S = {

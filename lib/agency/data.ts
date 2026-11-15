@@ -9,6 +9,8 @@ import { BOSS, bossScenario, splitAmounts, type BossPlatform } from "@/lib/ads/s
 import type { Scenario } from "@/lib/ads/scenario-types";
 import type { AgencyClient } from "./clients";
 import { takeProblem, type ContractLite, type Limits, type RoundId } from "./rules";
+import * as i18n from "@/lib/ads/i18n";
+import type { Lang } from "@/lib/ads/i18n";
 
 export type AgencyStateRow = typeof agencyState.$inferSelect;
 export type ContractRow = typeof agencyContracts.$inferSelect;
@@ -62,10 +64,10 @@ export function bossPlatform(scenarioId: string): BossPlatform | null {
  * Scenariusz kampanii zlecenia: w wariancie drużyny (różne drużyny mogą dostać inne liczby w briefie),
  * a w finale z kwotą, którą drużyna przydzieliła tej platformie.
  */
-export function scenarioOfCampaign(row: Pick<CampaignRow, "scenarioId">, contract: Pick<ContractRow, "teamId" | "split">): Scenario | null {
+export function scenarioOfCampaign(row: Pick<CampaignRow, "scenarioId">, contract: Pick<ContractRow, "teamId" | "split">, lang?: Lang): Scenario | null {
   const p = bossPlatform(row.scenarioId);
-  if (p) return bossScenario(p, splitAmounts(contract.split ?? {})[p]);
-  return scenarioFor(row.scenarioId, contract.teamId) ?? null;
+  if (p) return bossScenario(p, splitAmounts(contract.split ?? {})[p], lang);
+  return scenarioFor(row.scenarioId, contract.teamId, lang) ?? null;
 }
 
 /** Finał: po zatwierdzeniu podziału budżetu powstają trzy kampanie (stery wolne: każdy bierze swoją platformę). */
@@ -81,13 +83,13 @@ export async function createBossCampaigns(contract: ContractRow, playerId: numbe
  * Przyjęcie zlecenia: pod blokadą stanu sesji sprawdza przetarg i limity, zakłada zlecenie i kampanie
  * (po jednej na scenariusz klienta; w finale trzy) ze sterami u osoby, która kliknęła.
  */
-export async function takeContract(sessionId: number, teamId: number, playerId: number, client: AgencyClient, round: RoundId): Promise<{ contract: ContractRow } | { error: string }> {
+export async function takeContract(sessionId: number, teamId: number, playerId: number, client: AgencyClient, round: RoundId, lang?: Lang): Promise<{ contract: ContractRow } | { error: string }> {
   await stateOf(sessionId);
   return db.transaction(async (tx) => {
     // Blokada stanu sesji: równoczesne kliknięcia czekają w kolejce, a limity czytamy aktualne.
     const [state] = await tx.select().from(agencyState).where(eq(agencyState.sessionId, sessionId)).for("update");
     const all = await tx.select().from(agencyContracts).where(eq(agencyContracts.sessionId, sessionId));
-    const problem = takeProblem(client, teamId, round, all.map(liteOf), limitsOf(state));
+    const problem = takeProblem(client, teamId, round, all.map(liteOf), limitsOf(state), lang);
     if (problem) return { error: problem };
     // Porzucone wcześniej zlecenie tego klienta wraca do gry (unikalność drużyna + klient).
     const old = all.find((c) => c.teamId === teamId && c.clientId === client.id);
@@ -195,10 +197,10 @@ export async function updateContract(id: number, patch: Partial<Pick<ContractRow
 }
 
 /** Zakup usługi: pod blokadą stanu sesji sprawdza, czy drużyna ma gotówkę. */
-export async function buy(sessionId: number, teamId: number, contractId: number, kind: PurchaseRow["kind"], cost: number, cash: () => Promise<number>, note: string | null): Promise<{ ok: true } | { error: string }> {
+export async function buy(sessionId: number, teamId: number, contractId: number, kind: PurchaseRow["kind"], cost: number, cash: () => Promise<number>, note: string | null, lang?: Lang): Promise<{ ok: true } | { error: string }> {
   return db.transaction(async (tx) => {
     await tx.select({ id: agencyState.sessionId }).from(agencyState).where(eq(agencyState.sessionId, sessionId)).for("update");
-    if ((await cash()) < cost) return { error: "Za mało gotówki w agencji. Najpierw zarób na zleceniu." };
+    if ((await cash()) < cost) return { error: i18n.tx(lang, "Za mało gotówki w agencji. Najpierw zarób na zleceniu.") };
     await tx.insert(agencyPurchases).values({ sessionId, teamId, contractId, kind, cost, note });
     return { ok: true as const };
   });
