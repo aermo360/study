@@ -1,0 +1,733 @@
+---
+title: "Social media Ads · Konfiguratory reklam: struktura, różnice, pułapki"
+footer: "Social media Ads · konfiguratory reklam"
+course: Social media Ads
+folder: Social media Ads
+description: "Wykład porównawczy: wspólny szkielet kampanii (kampania, zestaw albo grupa reklam, reklama), logika Meta, TikToka, Google (sieć wyszukiwania) i Reddita, tabele różnic (cele, targetowanie, formaty, budżet, pomiar, zasady), najczęstsze błędy oceniane w symulatorze, quiz i lista kontrolna przed publikacją."
+---
+
+<TitleSlide
+  title="Konfiguratory reklam"
+  badge="Wykład"
+  subtitle="Cztery panele, jeden szkielet: co jest wspólne, co różne i gdzie najłatwiej przepalić budżet"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Studenci znają już z ćwiczeń trzy konfiguratory: menedżera reklam Meta (`sma-cw-2`), TikTok Ads Manager (`sma-cw-3`) i Google Ads w sieci wyszukiwania (`sma-cw-4`). Dziś nie uczymy klikania od zera, tylko układamy to w jedną mapę: każdy panel ma ten sam szkielet trzech poziomów, a różnice dotyczą tego, jak platforma szuka odbiorcy. Dokładamy czwarty panel, Reddit Ads, który działa jak social media, ale odbiorców wybiera się przez społeczności i rozmowy. Na koniec lista błędów, które symulator ocenia najczęściej, i lista kontrolna przed publikacją.
+
+**Pojęcia:** Konfigurator (kreator, menedżer reklam) to panel, w którym ustawia się kampanię: cel, odbiorców, budżet i reklamę. Symulator to nasza aplikacja na zajęciach, która odtwarza te panele po polsku, bez logo i z wirtualnym budżetem, a potem ocenia ustawienia i liczy wyniki.
+
+**Czas:** cały wykład ok. 60 minut. Jeśli brakuje czasu, tabele porównawcze (część 3) można przejść szybciej, bo studenci dostaną slajdy.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Co dziś robimy</Head>
+
+<Agenda>
+  <AgendaItem title="Wspólny szkielet" note="Kampania, zestaw albo grupa reklam, reklama" />
+  <AgendaItem title="Cztery panele" note="Meta, TikTok, Google, Reddit: jak każdy szuka odbiorcy" />
+  <AgendaItem title="Porównanie" note="Cele, targetowanie, formaty, budżet, pomiar, zasady" />
+  <AgendaItem title="Pułapki" note="Błędy, za które symulator odejmuje najwięcej punktów" />
+  <AgendaItem title="Sprawdzenie" note="Dwa pytania i lista kontrolna przed publikacją" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Pięć części. Najpierw szkielet, który powtarza się wszędzie. Potem po jednym przystanku na każdej platformie, z naciskiem na to, czym się różni. Potem tabele do zapamiętania albo do wydrukowania. Na końcu pułapki: każda jest powiązana z konkretną pozycją oceny w symulatorze, więc to bezpośrednio punkty na zajęciach.
+
+**Co widać:** Pięć punktów planu. Część „Pułapki” jest najważniejsza dla ocen, część „Porównanie” przydaje się jako ściąga.
+
+**Czas:** 1 minuta.
+
+</Notes>
+
+---
+
+<Section number="01" title="Wspólny szkielet" note="Trzy poziomy, na których podejmuje się zupełnie inne decyzje" />
+
+<Notes>
+
+**O czym mówisz:** Zanim zobaczymy różnice, jedna rzecz, która łączy wszystkie panele: kampania ma trzy poziomy, a każdy poziom odpowiada na inne pytanie. Kto to rozumie, w każdym nowym panelu wie, gdzie szukać danego ustawienia.
+
+**Czas:** 0,5 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Szkielet">Kampania → zestaw (grupa) reklam → reklama</Head>
+
+<NodeFlow nodes="Kampania:po co? cel reklamowy, budżet kampanii albo nie, strategia stawek|Zestaw / grupa reklam:komu, gdzie i kiedy? odbiorcy, umiejscowienia, harmonogram, cel optymalizacji, zdarzenie konwersji|Reklama:co widać? tożsamość, format, kreacja, tekst, przycisk CTA, adres URL z UTM" />
+
+<Caption>Ta sama decyzja zawsze na tym samym poziomie: cel w kampanii, odbiorcy w zestawie (grupie), kreacja w reklamie.</Caption>
+
+<Notes>
+
+**O czym mówisz:** Poziom pierwszy, kampania, odpowiada na pytanie „po co”: wybieramy cel reklamowy (np. sprzedaż), decydujemy, czy budżet ustawiamy raz dla całej kampanii, i wybieramy strategię stawek. Poziom drugi odpowiada na „komu, gdzie i kiedy”: lokalizacja, wiek, zainteresowania, umiejscowienia, daty i godziny, a także cel optymalizacji, czyli co dokładnie system ma maksymalizować, i zdarzenie konwersji, które to mierzy. Poziom trzeci to sama reklama: w czyim imieniu się wyświetla, w jakim formacie, z jaką grafiką lub filmem, tekstem, przyciskiem i adresem strony. Struktura konta była już na `sma-cw-1` (slajd „Kampania, zestaw reklam, reklama”) i w wykładzie `paid-ads`; tu tylko przypominamy i rozszerzamy na cztery platformy.
+
+**Co widać:** Trzy klocki połączone strzałkami, od ogólnego do szczegółowego. Pod każdym lista ustawień, które na nim leżą. Jedna kampania może mieć kilka zestawów, a jeden zestaw kilka reklam.
+
+**Pojęcia:** Cel reklamowy (objective) to wybór na pierwszym ekranie kreatora, np. Sprzedaż, Ruch, Rozpoznawalność. Budżet kampanii to jedna kwota, którą system sam rozdziela między zestawy (w Meta „budżet kampanii Advantage+”, dawniej CBO, campaign budget optimization). Strategia stawek mówi systemowi, jak licytować w aukcji: wydać cały budżet na jak najwięcej wyników albo pilnować kosztu wyniku. Cel optymalizacji (optimization goal, w Meta „cel skuteczności”) to zdarzenie, pod które algorytm dobiera ludzi. Zdarzenie konwersji to działanie na stronie, np. zakup, które zgłasza piksel. Tożsamość to nazwa i zdjęcie, w których imieniu wyświetla się reklama (strona na Facebooku, konto TikTok, profil na Reddicie). CTA (call to action) to przycisk, np. „Kup teraz”. UTM (Urchin Tracking Module) to parametry dopisane do adresu, które podpisują ruch w analityce klienta.
+
+**Pułapki:** Studenci szukają celu optymalizacji w kampanii, a on leży w zestawie (grupie) reklam. To dlatego „kampania sprzedażowa” może w praktyce optymalizować pod kliknięcia: cel w kampanii mówi jedno, a ustawienie w zestawie drugie.
+
+**Czas:** 4 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Szkielet">Te same poziomy, inne nazwy</Head>
+
+| Platforma | Poziom 1 | Poziom 2 | Poziom 3 | Budżet ustawiasz w |
+| --- | --- | --- | --- | --- |
+| Meta | kampania | **zestaw reklam** | reklama | zestawie albo w kampanii (Advantage+) |
+| TikTok | kampania | **grupa reklam** | reklama | grupie albo w kampanii |
+| Google, wyszukiwarka | kampania | **grupa reklam** + słowa kluczowe | reklama (RSA) | kampanii |
+| Reddit | Campaign | **Ad group** | Ad | grupie albo w kampanii (CBO) |
+
+<Notes>
+
+**O czym mówisz:** Nazwy różnią się tylko na drugim poziomie: Meta mówi „zestaw reklam”, TikTok i Google „grupa reklam”, Reddit „Ad group”, bo jego panel jest po angielsku. W Google grupa reklam ma jeszcze słowa kluczowe, czyli zamiast ludzi wybiera zapytania. Ważna różnica jest w ostatniej kolumnie: gdzie ustawia się budżet. W Google budżet jest zawsze na poziomie kampanii. W pozostałych trzech można wybrać budżet każdego zestawu (grupy) osobno albo jeden budżet kampanii, który system sam rozdziela.
+
+**Co widać:** Tabela: wiersze to platformy, kolumny to poziomy. Pogrubione są nazwy drugiego poziomu, bo to o nie studenci najczęściej pytają.
+
+**Pojęcia:** RSA (responsive search ad) to elastyczna reklama w wyszukiwarce Google: kilkanaście nagłówków, z których Google składa kombinacje. CBO (campaign budget optimization) to optymalizacja budżetu kampanii, w Reddicie tak się ta opcja nazywa; w Meta to „budżet kampanii Advantage+”, w TikToku „optymalizacja budżetu kampanii”.
+
+**Pułapki:** Budżet na poziomie kampanii nie zwalnia z myślenia o liczbie zestawów: pięć zestawów pod jednym małym budżetem kampanii nadal dzieli dane na pięć części.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Section number="02" title="Cztery panele" note="Jak każda platforma szuka odbiorcy, ile trzeba wydać i co mierzyć" />
+
+<Notes>
+
+**O czym mówisz:** Teraz po jednym przystanku na każdej platformie. Przy Meta, TikToku i Google tylko streszczamy to, co było na ćwiczeniach, i podajemy, gdzie szukać szczegółów. Reddit omawiamy dokładniej, bo jest nowy.
+
+**Czas:** 0,5 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Meta">Facebook i Instagram: ludzie i zachowania</Head>
+
+<TwoCol>
+<Col label="Jak szuka odbiorcy">
+
+- Ludzie i ich **zachowania** w aplikacjach Meta
+- **Odbiorcy Advantage+**: wiek i zainteresowania jako sugestie
+- **Umiejscowienia Advantage+**: kanały, relacje, rolki
+- Kreacja w dwóch proporcjach: **4:5** i **9:16**
+
+</Col>
+<Col label="Budżet, pomiar, zasady" panel>
+
+- Budżet zestawu albo **kampanii Advantage+**
+- Faza nauki: ok. **50 zdarzeń w 7 dni**
+- **Piksel Meta** + Conversions API, zdarzenie **Zakup**
+- Odrzuca: „Masz…?”, obietnice zdrowotne, kategorie specjalne
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Meta (Facebook, Instagram, Messenger, Audience Network) to reklama, której nikt nie szukał: przerywa przewijanie. System zna zachowania ludzi w swoich aplikacjach i na stronach z pikselem, więc dziś najlepiej działa szerokie kierowanie: podajemy lokalizację i wiek, a resztę Advantage+ dobiera sam, patrząc na to, kto kupuje. Kreacja pracuje jak targetowanie: inna grafika przyciąga inną grupę. Szczegóły kreatora i błędy z zadań „Szprycha” i „Bukiecik” były na `sma-cw-2`; aukcja i metryki na `sma-cw-1`.
+
+**Co widać:** Po lewej logika kierowania i formaty, po prawej pieniądze, pomiar i najczęstsze powody odrzucenia reklamy.
+
+**Pojęcia:** Advantage+ to nazwa zestawu automatyzacji Meta: odbiorcy Advantage+ (system może wyjść poza podane zainteresowania, jeśli znajdzie tam kupujących), umiejscowienia Advantage+ (system rozdziela budżet między kanały, relacje i rolki) i budżet kampanii Advantage+. Faza nauki to pierwsze dni zestawu, kiedy system testuje, komu pokazywać reklamę; wychodzi z niej po ok. 50 zdarzeniach optymalizacji w 7 dni. Piksel Meta (w panelu „zbiór danych”) to kod na stronie sklepu, który zgłasza zdarzenia. Conversions API (CAPI) to wysyłanie tych samych zdarzeń z serwera sklepu, odporne na blokowanie skryptów w przeglądarce. Kategorie reklam specjalnych to kredyty, zatrudnienie, mieszkalnictwo i polityka: trzeba je zaznaczyć, a wtedy nie wolno zawężać wieku i płci.
+
+**Pułapki:** Meta od sierpnia 2026 wycofuje wykluczanie pojedynczych umiejscowień w zestawie, więc stare instrukcje „wyłącz Audience Network” mogą nie pasować do aktualnego panelu. W symulatorze minimalny budżet zestawu to 5 zł dziennie, ale minimum techniczne to nie budżet, który pozwala wyjść z fazy nauki.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="TikTok">TikTok: treść, zainteresowania i pierwsze 2 sekundy</Head>
+
+<TwoCol>
+<Col label="Jak szuka odbiorcy">
+
+- Po **treściach**: co ktoś ogląda, komentuje, udostępnia
+- Automatyczne targetowanie albo zainteresowania i **zachowania**
+- **Spark Ads**: reklama z prawdziwego posta (marki lub twórcy)
+- **Dayparting**: godziny emisji w siatce tygodnia
+
+</Col>
+<Col label="Budżet, pomiar, kreacja" panel>
+
+- Minimum grupy w symulatorze: **80 zł** dziennie
+- **Piksel TikTok**, zdarzenie **Ukończona płatność**
+- Film **9:16**, hook w **pierwszych 2 sekundach**
+- Tekst do **100 znaków**, bez „gwarantujemy!!!”
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** TikTok ma ten sam szkielet co Meta, ale o wyniku dużo mocniej decyduje kreacja. Algorytm dobiera widzów po tym, jakie filmy oglądają do końca, i po tym, jak reagują na naszą reklamę. Jeśli film nie zatrzyma kciuka w pierwszych dwóch sekundach, system uczy się, że reklama jest nudna, i pokazuje ją drożej. Dlatego: pion 9:16, coś się dzieje od pierwszej klatki, wygląda jak zwykły TikTok, a najlepiej jako Spark Ads z filmu twórcy. Cały kreator krok po kroku i zadania „Kropka” i „Sznurówka” są na `sma-cw-3`.
+
+**Co widać:** Po lewej sposób kierowania, po prawej limity i wymagania kreacji. Liczby w symulatorze to przeliczenia: minimum grupy reklam przyjęliśmy jako 20 dolarów, czyli ok. 80 zł dziennie, kampanii 50 dolarów, ok. 200 zł (do potwierdzenia na koncie rozliczanym w złotych).
+
+**Pojęcia:** Zachowania w TikToku to świeże sygnały: interakcje z filmami danej kategorii w ostatnich 15 dniach albo z twórcami w ostatnich 30 dniach. Spark Ads to promowanie istniejącego posta z konta TikTok, z prawdziwą nazwą, polubieniami i komentarzami; twórca daje marce kod autoryzacji. Dayparting (od „day parts”, pory dnia) to ograniczenie emisji do wybranych godzin. Hook (haczyk) to pierwsze 1–2 sekundy filmu. Piksel TikTok zgłasza zdarzenia ze strony, a Events API robi to samo z serwera.
+
+**Pułapki:** Niski CPM (cost per mille, koszt tysiąca wyświetleń) nie znaczy taniej sprzedaży. Ręcznie wybrany Pangle (sieć aplikacji partnerskich, głównie gier) daje tanie, przypadkowe kliknięcia. Emisja tylko w nocy (błąd ze „Sznurówki”) zabiera ruch i podnosi koszt.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Google">Google, sieć wyszukiwania: intencja zamiast odbiorców</Head>
+
+<TwoCol>
+<Col label="Jak szuka odbiorcy">
+
+- Wybierasz **zapytania**, nie ludzi: słowa kluczowe
+- Typy dopasowania: przybliżone, `"do wyrażenia"`, `[ścisłe]`
+- **Wykluczające** słowa kluczowe i raport haseł
+- Lokalizacja: **obecność** w obszarze, tylko sieć wyszukiwania
+
+</Col>
+<Col label="Budżet, pomiar, reklama" panel>
+
+- Budżet dzienny kampanii: co najmniej **10 × CPC**
+- **Wynik jakości** 1–10 obniża koszt kliknięcia
+- **RSA**: 15 nagłówków × 30 znaków, 4 teksty × 90
+- **Zasoby**: linki do podstron, objaśnienia, połączenie
+- **Tag Google** + cele konwersji
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** W wyszukiwarce role się odwracają: to człowiek mówi, czego chce, wpisując zapytanie, a reklamodawca decyduje, na które zapytania chce odpowiedzieć. Dlatego zamiast zainteresowań są słowa kluczowe z typami dopasowania, a zamiast zawężania odbiorców są wykluczenia. Aukcja odbywa się przy każdym zapytaniu, a o pozycji decyduje stawka razem z Wynikiem jakości, więc trafna reklama i dobra podstrona obniżają koszt. Kreator, zadania „Szybki Kran” i „AGD Medyk” i rundy z raportem haseł są na `sma-cw-4`; ranking reklamy i Wynik jakości szczegółowo w `rec-2` i `paid-ads`.
+
+**Co widać:** Po lewej, jak Google wybiera, komu pokazać reklamę, z zapisem typów dopasowania. Po prawej budżet, aukcja, reklama i pomiar.
+
+**Pojęcia:** Intencja to cel, z którym ktoś wpisuje zapytanie (kupić, porównać, nauczyć się, znaleźć pracę). Dopasowanie przybliżone (broad match) łapie zapytania powiązane znaczeniowo, do wyrażenia (phrase match) wymaga znaczenia frazy, ścisłe (exact match) tego samego znaczenia. Wykluczające słowo kluczowe (negative keyword) blokuje zapytania. „Obecność” to opcja lokalizacji: ludzie, którzy są w obszarze albo regularnie w nim bywają (w przeciwieństwie do „obecność lub zainteresowanie”). CPC (cost per click) to koszt kliknięcia. Wynik jakości (Quality Score) to ocena 1–10 z trzech składowych: oczekiwany CTR, trafność reklamy, jakość strony docelowej. Zasoby (dawniej rozszerzenia) to dodatki pod reklamą. Tag Google mierzy konwersje, a cele konwersji mówią, które z nich liczą się do optymalizacji.
+
+**Pułapki:** Google oznacza jako „zalecane” ustawienia, które zwiększają zasięg: sieć reklamową, „obecność lub zainteresowanie”, AI Max. Dla małej lokalnej firmy wszystkie trzy zwykle szkodzą. Cel konwersji „Wyświetlenie strony” to nie wynik biznesowy.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Reddit">Reddit Ads Manager: kampania krok po kroku</Head>
+
+<TwoCol>
+<Col label="Campaign → Ad group">
+
+- **Objective**: Brand awareness and consideration, Traffic, Lead generation, **Sales**, App promotion
+- Budżet grupy albo **CBO** w kampanii
+- Ad group: **Audience**, Location, Devices
+- **Placements**: Feed, Conversation
+- **Bid strategy**: Lowest cost, Cost cap, Manual
+
+</Col>
+<Col label="Ad" panel>
+
+- Profil marki, w którego imieniu jest post
+- Post: obraz, wideo, karuzela albo tekst
+- Headline, CTA, **destination URL + UTM**
+- **Allow comments**: tak albo nie
+- Panel **tylko po angielsku**
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Reddit to serwis społeczności: tysiące forów tematycznych, czyli subredditów, od rowerów po finanse osobiste. Reklama wygląda jak post: ma nagłówek, obrazek lub film, można pod nią komentować i głosować. Kreator ma ten sam szkielet: Campaign, Ad group, Ad. W kampanii wybieramy cel i decydujemy o budżecie kampanii. W grupie reklam odbiorców, lokalizację, urządzenia, umiejscowienia, strategię stawek, harmonogram i zdarzenie, pod które system optymalizuje. W reklamie: profil marki, rodzaj posta, nagłówek, przycisk, adres strony i decyzję, czy pozwalamy komentować.
+
+**Co widać:** Po lewej dwa pierwsze poziomy z nazwami pól z angielskiego panelu, po prawej poziom reklamy. Pogrubione są decyzje, które zmieniają wynik.
+
+**Pojęcia:** Od września 2026 Reddit uprościł cele do pięciu: Brand awareness and consideration (rozpoznawalność, połączona z dawnymi Video views), Traffic (ruch na stronę), Lead generation (kontakty), Sales (sprzedaż, w miejsce dawnych Conversions i Catalog sales) i App promotion (aplikacje). Starsze poradniki pokazują jeszcze dawne nazwy. CBO (campaign budget optimization) to jeden budżet kampanii rozdzielany przez system. Placements: Feed to reklama między postami w kanale, Conversation to reklama pod postem, nad komentarzami. Lowest cost to automatyczna licytacja na jak najwięcej wyników, Cost cap pilnuje średniego kosztu wyniku, Manual to ręczna stawka. Reddit ma też kampanie Max: w pełni automatyczne, bez ustawiania grup reklam, odpowiednik Advantage+ z Meta.
+
+**Pułapki:** Panel Reddita jest po angielsku (stan na listopad 2026; warto sprawdzić przed zajęciami), więc nazwy pól podajemy w oryginale. Według komunikatów z września 2026 Reddit wycofał formularze kontaktowe w samej reklamie: kontakty zbiera się na własnej stronie i mierzy pikselem. Reddit zapowiada też, że od 10 lutego 2027 strategia Cost cap zniknie przy celach sprzedaży, kontaktów i aplikacji.
+
+**Czas:** 4 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Reddit">Reddit: społeczności, rozmowa i ton</Head>
+
+<TwoCol>
+<Col label="Komu i gdzie">
+
+- **Communities**: subreddity, np. o rowerach albo grach planszowych
+- **Interests** i **Keywords**: o czym ludzie rozmawiają
+- **Feed** między postami, **Conversation** pod postem
+- Słowa kluczowe działają najlepiej w rozmowie
+- Minimum: ok. **5 USD** dziennie na grupę
+
+</Col>
+<Col label="Jak mówić" panel>
+
+- Pisz jak użytkownik, nie jak baner
+- Konkret, liczby, szczerość; zero „najlepszy”
+- Komentarze włączone = ktoś odpowiada
+- **Reddit Pixel** + **Conversions API**, zdarzenie **Purchase**
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Na Reddicie kierujemy przede wszystkim przez tematy. Communities to lista subredditów, w których ma się pokazać reklama: sklep rowerowy wybiera społeczności o rowerach i naprawach, wydawca gier fora o grach planszowych. Interests to szersze zainteresowania z danych Reddita. Keywords to słowa z treści postów i rozmów, więc reklama trafia do wątków, w których ktoś właśnie pyta o dany temat. Umiejscowienie Conversation (pod postem, nad komentarzami) dobrze pasuje do słów kluczowych, bo reklama stoi przy rozmowie na ten temat. Druga połowa to ton: użytkownicy Reddita szybko rozpoznają reklamowy język i potrafią go wyśmiać w komentarzach. Działa szczery, konkretny post, który wygląda jak wpis członka społeczności.
+
+**Co widać:** Po lewej sposoby kierowania i umiejscowienia, po prawej zasady pisania, komentarze i pomiar.
+
+**Pojęcia:** Subreddit to forum tematyczne z własnym regulaminem i moderatorami, zapisywane jako `r/nazwa`, np. `r/Polska`. Allow comments to pole w reklamie: przy włączonych komentarzach reklama wygląda jak zwykły post i zbiera dyskusję, ale ktoś po stronie marki musi ją czytać i odpowiadać. Reddit Pixel to kod na stronie, który zgłasza zdarzenia: Purchase (zakup), Lead (kontakt), Sign Up, Add to Cart, Page Visit i inne. Conversions API (CAPI) wysyła te zdarzenia z serwera; gdy działają oba, zdarzenia łączy się identyfikatorem, żeby nie liczyć zakupu dwa razy.
+
+**Pułapki:** Polskojęzyczna część Reddita jest mała; wiele osób z Polski czyta społeczności anglojęzyczne. Wąska lista kilku subredditów w małym kraju daje bardzo małą grupę, więc poradniki zalecają raczej kilkanaście społeczności na grupę reklam. Minimum ok. 5 dolarów dziennie na grupę reklam pochodzi z poradników opartych na pomocy Reddita; sprawdź na koncie przed zajęciami. Komentarze wyłączone to mniejsze ryzyko, ale reklama wygląda wtedy mniej naturalnie.
+
+**Czas:** 4 minuty.
+
+</Notes>
+
+---
+
+<Section number="03" title="Porównanie" note="Sześć tabel: cele, targetowanie, formaty, budżet, pomiar, zasady" />
+
+<Notes>
+
+**O czym mówisz:** Teraz to samo w tabelach, do porównania obok siebie. Nie trzeba ich czytać na głos w całości: wskaż wiersz, który różni się najbardziej, i powiedz, dlaczego.
+
+**Czas:** 0,5 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Porównanie">Cele: co wybrać dla sklepu internetowego</Head>
+
+| Platforma | Cele w kreatorze | Sklep chce sprzedaży: wybierz |
+| --- | --- | --- |
+| Meta | Rozpoznawalność, Ruch, Aktywność, Kontakty, Promocja aplikacji, Sprzedaż | **Sprzedaż** → Maksymalizuj liczbę konwersji → **Zakup** |
+| TikTok | Zasięg, Ruch, Wyświetlenia wideo, Interakcje z kontem, Generowanie kontaktów, Sprzedaż | **Sprzedaż** → Konwersja → **Ukończona płatność** |
+| Google | Sprzedaż, Potencjalni klienci, Ruch w witrynie, bez celu | **Sprzedaż** → stawki pod **Konwersje** → cel **Zakup** |
+| Reddit | Brand awareness and consideration, Traffic, Lead generation, Sales, App promotion | **Sales** → optymalizacja pod **Purchase** |
+
+<Notes>
+
+**O czym mówisz:** Wszystkie cztery panele mają cel sprzedażowy i każdy wymaga, żeby pod nim wskazać konkretne zdarzenie zakupu. Strzałki w ostatniej kolumnie to droga przez kreator: cel kampanii, potem cel optymalizacji w zestawie albo strategia stawek, na końcu zdarzenie. Dla usług (hydraulik, serwis) odpowiednikiem są Kontakty, Generowanie kontaktów, Potencjalni klienci i Lead generation.
+
+**Co widać:** Środkowa kolumna to lista celów w kolejności z kreatora, od górnej części lejka do dolnej. Ostatnia: ścieżka dla sklepu.
+
+**Pojęcia:** Lejek sprzedażowy to etapy od zauważenia marki (świadomość), przez rozważanie, do zakupu (konwersja). Cele górnej części lejka (zasięg, wyświetlenia) są tanie, ale nie szukają kupujących. Konwersja to działanie z wartością dla firmy: zakup, wysłany formularz, telefon.
+
+**Pułapki:** Cel „Ruch” brzmi rozsądnie („chcemy, żeby ludzie weszli do sklepu”), ale system szuka wtedy osób, które klikają, a nie kupują. W Google cel „Potencjalni klienci” ze stawkami pod „Kliknięcia” to ten sam błąd.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Porównanie">Targetowanie: kogo wybierasz, co robi automat</Head>
+
+| Platforma | Wybierasz | Automat | Zawężasz albo wykluczasz |
+| --- | --- | --- | --- |
+| Meta | ludzi: lokalizacja, wiek, zainteresowania, własni odbiorcy | Odbiorcy Advantage+ | własnych odbiorców, np. obecnych klientów |
+| TikTok | ludzi po treściach: zainteresowania, zachowania | automatyczne targetowanie | godziny (dayparting), system, język |
+| Google | **zapytania**: słowa kluczowe, lokalizacja „obecność” | dopasowanie przybliżone, AI Max | **wykluczające słowa kluczowe** |
+| Reddit | **społeczności**, zainteresowania, słowa kluczowe | rozszerzanie grupy, kampanie Max | społeczności i słowa poza tematem |
+
+<Notes>
+
+**O czym mówisz:** Najważniejsza różnica całego wykładu. W Meta i TikToku wybierasz ludzi, a dobre ustawienie to zwykle szeroka grupa i zaufanie automatowi. W Google wybierasz zapytania, a dobre ustawienie to precyzyjne dopasowanie i lista wykluczeń. Reddit jest pośrodku: wybierasz tematy, czyli społeczności i słowa z rozmów, a kim są ludzie, wynika z tego, gdzie bywają.
+
+**Co widać:** Kolumna „Automat” pokazuje funkcję, która poszerza grupę za Ciebie. Kolumna ostatnia: czym się zawęża. W Google to jedyna platforma, gdzie wykluczenia są obowiązkowe.
+
+**Pojęcia:** Własni odbiorcy (custom audiences) to listy klientów albo osoby, które odwiedziły stronę. AI Max w Google to funkcja, która sama rozszerza słowa kluczowe i przepisuje nagłówki. Rozszerzanie grupy na Reddicie to opcja, w której system dokłada osoby podobne do wybranych społeczności.
+
+**Pułapki:** Przeniesienie nawyków między platformami: kto w Meta nauczył się „szeroko jest dobrze”, w Google zostawia dopasowanie przybliżone bez wykluczeń i płaci za szukających pracy.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Porównanie">Formaty i proporcje kreacji</Head>
+
+| Platforma | Formaty | Proporcje | Tekst |
+| --- | --- | --- | --- |
+| Meta | obraz, wideo, karuzela, kolekcja | **4:5** w kanałach, **9:16** w relacjach i rolkach | tekst główny ok. 125 znaków, nagłówek ok. 40 |
+| TikTok | wideo, karuzela zdjęć, Spark Ads | **9:16**, pełny ekran | do **100** znaków |
+| Google | reklama tekstowa RSA + zasoby | obrazy w zasobach 1,91:1 i 1:1 | 15 × 30 znaków, 4 × 90 znaków |
+| Reddit | obraz, wideo, karuzela, post tekstowy | obraz 1:1 albo 4:5, wideo od 16:9 do 4:5 | nagłówek do 300 znaków w Feed, krócej w Conversation |
+
+<Notes>
+
+**O czym mówisz:** Każde miejsce wyświetlania ma swój kształt. Meta ma dwa główne: prostokąt 4:5 w kanałach i pion 9:16 w relacjach i rolkach, więc najlepiej przygotować oba warianty tej samej reklamy. TikTok to tylko pion. Google w wyszukiwarce to tekst, a obrazy są dodatkiem w zasobach. Reddit jest najbliżej klasycznego kanału: kwadrat albo lekki pion; obraz lub film ma pasować do posta, a nie do relacji.
+
+**Co widać:** Kolumna „Proporcje” to najczęstsze źródło utraty punktów w symulatorze. Limity tekstu w ostatniej kolumnie: Meta pokazuje ok. 125 znaków tekstu głównego przed „Więcej”, TikTok twardo ucina na 100, Google ma limity na każdy nagłówek i tekst.
+
+**Pojęcia:** Proporcje (aspect ratio) to stosunek szerokości do wysokości: 9:16 to pion telefonu, 4:5 lekki pion, 1:1 kwadrat, 16:9 i 1,91:1 poziom. Karuzela to kilka kart do przewijania w jednej reklamie. Kolekcja (Meta) to okładka z produktami z katalogu.
+
+**Pułapki:** Poziomy film z YouTube w pionowym umiejscowieniu wyświetla się z czarnymi pasami i od razu wygląda jak reklama. Specyfikacje formatów zmieniają się często: przed kampanią sprawdź aktualne wymagania w pomocy danej platformy.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Porównanie">Budżet, stawki i faza nauki</Head>
+
+| Platforma | Budżet | Minimum | Strategie stawek | Faza nauki |
+| --- | --- | --- | --- | --- |
+| Meta | dzienny lub całkowity; zestaw albo kampania | symulator: **5 zł** dziennie | Najwyższy wolumen, Docelowy koszt na wynik, Limit stawki, ROAS | ok. 50 zdarzeń w 7 dni |
+| TikTok | dzienny lub całkowity; grupa albo kampania | symulator: **80 zł** na grupę | Maksymalne dostarczanie, Limit kosztów, Limit stawki | ok. 50 zdarzeń w 7 dni |
+| Google | dzienny kampanii (miesięcznie × 30,4) | brak; zasada **10 × CPC** | Konwersje, Wartość konwersji, Kliknięcia, docelowy CPA | ok. 30 konwersji (symulator) |
+| Reddit | dzienny lub całkowity; grupa albo CBO | ok. **5 USD** na grupę | Lowest cost, Cost cap, Manual | podobnie: dziesiątki zdarzeń |
+
+<Notes>
+
+**O czym mówisz:** Wszędzie wybiera się budżet dzienny albo całkowity, czyli na cały okres kampanii. Minimum techniczne to próg, poniżej którego panel nie pozwoli opublikować, ale rozsądny budżet wynika z fazy nauki: system potrzebuje kilkudziesięciu zdarzeń w tygodniu, żeby wiedzieć, kogo szukać. Jeśli zakup kosztuje 50 zł, a chcesz 50 zakupów w tydzień, to ok. 2500 zł tygodniowo na jeden zestaw. Mniejszy budżet nie jest błędem, ale wtedy jeden zestaw, a nie pięć.
+
+**Co widać:** Liczby oznaczone „symulator” to wartości przyjęte w naszej aplikacji (Meta 5 zł, TikTok przeliczone z 20 dolarów). Google nie ma minimum; nasza zasada kontrolna to budżet dzienny co najmniej 10 razy większy niż koszt kliknięcia. Google może jednego dnia wydać do dwóch razy więcej niż budżet dzienny, ale w miesiącu nie przekroczy budżetu razy 30,4.
+
+**Pojęcia:** Najwyższy wolumen (Meta), Maksymalne dostarczanie (TikTok) i Lowest cost (Reddit) to ta sama idea: wydaj budżet i zdobądź jak najwięcej wyników. Docelowy koszt na wynik, Limit kosztów i Cost cap pilnują średniego kosztu wyniku. Limit stawki i Manual to ręczne ograniczenie stawki w każdej aukcji. ROAS (return on ad spend) to przychód podzielony przez wydatki na reklamę. Docelowy CPA (cost per acquisition) to średni koszt konwersji, do którego dąży Google.
+
+**Pułapki:** Za niski „Docelowy koszt” sprawia, że system nie wyda budżetu i kampania prawie się nie wyświetla. Liczba zdarzeń potrzebnych do wyjścia z fazy nauki różni się między platformami i zmienia z czasem; w Reddicie nie ma jednej oficjalnej liczby, więc podajemy tylko rząd wielkości.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Porównanie">Pomiar: piksel, zdarzenie, UTM</Head>
+
+| Platforma | Kod na stronie | Zdarzenie zakupu | Z serwera | UTM `utm_source` |
+| --- | --- | --- | --- | --- |
+| Meta | Piksel Meta (zbiór danych) | Zakup | Conversions API | `facebook` lub `instagram` |
+| TikTok | Piksel TikTok | Ukończona płatność | Events API | `tiktok` |
+| Google | tag Google + cele konwersji | Zakup | import, konwersje rozszerzone | `google` (lub automatyczne tagowanie) |
+| Reddit | Reddit Pixel | Purchase | Conversions API | `reddit` |
+
+<Notes>
+
+**O czym mówisz:** Pomiar ma dwie części, które studenci często mylą. Piksel albo tag to kod platformy na stronie sklepu: zgłasza platformie zakupy, więc algorytm wie, kogo szukać, a w raporcie widać koszt zamówienia. UTM-y to podpis w adresie strony dla analityki klienta, np. Google Analytics: dzięki nim klient widzi, ile sprzedaży przyszło z danej kampanii, niezależnie od tego, co raportuje platforma. Potrzebne są oba. Szczegóły piksela, Conversions API i zgód są w `paid-ads` (slajd „Piksel, Conversions API i zgody”), UTM-y w tym samym wykładzie.
+
+**Co widać:** Kolumny: nazwa kodu, nazwa zdarzenia zakupu w danym panelu, wersja serwerowa i przykładowa wartość `utm_source`. Do tego `utm_medium=paid_social` (w Google `cpc`) i `utm_campaign` z nazwą kampanii.
+
+**Pojęcia:** Zdarzenie standardowe to gotowa nazwa działania (zakup, dodanie do koszyka, kontakt), którą rozumie platforma. Wersja serwerowa (Conversions API, Events API) wysyła zdarzenia z serwera sklepu, więc nie gubi ich, gdy przeglądarka blokuje skrypty. Automatyczne tagowanie w Google dopisuje do adresu identyfikator kliknięcia `gclid`, który Google Analytics rozumie bez UTM-ów. Konwersje rozszerzone (enhanced conversions) uzupełniają pomiar Google zaszyfrowanymi danymi z formularza.
+
+**Pułapki:** Optymalizacja pod zakup bez działającego piksela to optymalizacja na ślepo. UTM-y z literówką (`utm_source=Facebook` i `facebook`) rozbijają raport na dwa źródła; trzymaj się małych liter.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Porównanie">Zasady reklam: co odrzuca weryfikacja</Head>
+
+| Platforma | Najczęstsze odrzucenia | Kategorie ograniczone |
+| --- | --- | --- |
+| Meta | sugerowanie cech odbiorcy („Masz…?”), obietnice zdrowotne, przed i po | kredyty, zatrudnienie, mieszkania, polityka |
+| TikTok | obietnice efektu, „gwarantowane”, krzyk WIELKIMI LITERAMI i „!!!” | kredyty, praca, mieszkania; ostro: odchudzanie |
+| Google | wykrzyknik w nagłówku, WIELKIE LITERY, „najlepszy” bez potwierdzenia | zdrowie, finanse, hazard, alkohol |
+| Reddit | wprowadzanie w błąd, podszywanie się pod inne osoby lub marki | polityka, alkohol, hazard, zdrowie, finanse |
+
+<Notes>
+
+**O czym mówisz:** Zasady są podobne wszędzie: nie wolno obiecywać efektu, którego reklamodawca nie kontroluje, nie wolno pisać tak, jakby się wiedziało coś o zdrowiu lub sytuacji odbiorcy, i nie wolno krzyczeć. Google ma dodatkowo zasady redakcyjne (interpunkcja, wielkie litery) i wymaga potwierdzenia przez niezależne źródło przy stopniu najwyższym. Reddit dokłada swoją specyfikę: reklama nie może podszywać się pod inne osoby, marki ani moderatorów społeczności, a kategorie ograniczone wymagają zgody lub spełnienia warunków. Reklama jest zawsze oznaczona jako „Promoted”, więc „pisz jak użytkownik” dotyczy tonu, a nie ukrywania, że to reklama. Oznaczanie reklam i przejrzystość (DSA) były w `paid-ads`.
+
+**Co widać:** Wiersze to platformy, kolumna środkowa to błędy w tekście, które studenci popełniają najczęściej, kolumna prawa to branże, w których obowiązują dodatkowe zasady.
+
+**Pojęcia:** Kategorie ograniczone (w Meta „kategorie reklam specjalnych”) to branże, w których reklama wymaga zaznaczenia, zgody albo ma ograniczone targetowanie, np. bez wyboru wieku i płci przy ofertach pracy. Stopień najwyższy to słowa typu „najlepszy”, „najtańszy”, „nr 1”. Przed i po (before and after) to zestawienie zdjęć sylwetki lub skóry, zakazane przy reklamach zdrowia i urody. DSA (Digital Services Act) to unijny akt o usługach cyfrowych, który wymaga m.in. oznaczania reklam.
+
+**Pułapki:** Zwykła gwarancja produktu („gwarancja 2 lata”) to warunek sprzedaży i przechodzi. „Gwarantujemy efekt” to obietnica i jest odrzucana. Skład materiału („100% bawełny”) jest w porządku, „100% skuteczności” nie.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Section number="04" title="Pułapki" note="Błędy, za które symulator odejmuje punkty, i jak ich uniknąć" />
+
+<Notes>
+
+**O czym mówisz:** Teraz najważniejsza część dla ocen. Każda pułapka to pozycja w ocenie kampanii w symulatorze: przy każdej podajemy, jak się nazywa w ocenie i co trzeba ustawić. Te same błędy widać na rzutniku w „najczęstszych błędach grupy”.
+
+**Czas:** 0,5 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki 1–3">Cel i pomiar</Head>
+
+<Row>
+<Panel label="1 · Cel">
+
+**Kliknięcia, a klient sprzedaje**
+
+- Ocena: cel optymalizacji (Google: stawki pod konwersje)
+- Ustaw: Konwersja pod zakup
+
+</Panel>
+<Panel label="2 · Pomiar">
+
+**Brak piksela lub zdarzenia**
+
+- Ocena: „Piksel i zdarzenie konwersji”
+- Ustaw: piksel klienta i Zakup
+
+</Panel>
+<Panel label="3 · Analityka">
+
+**Adres bez UTM**
+
+- Ocena: „Parametry UTM w adresie”
+- Ustaw: source, medium, campaign
+
+</Panel>
+</Row>
+
+<Notes>
+
+**O czym mówisz:** Trzy błędy, które sprawiają, że kampania może wyglądać dobrze w raporcie, a klientowi nic nie daje. Pierwszy: kampania sprzedażowa z celem optymalizacji „Kliknięcie” albo „Maksymalizuj liczbę kliknięć linku”. System znajduje ludzi, którzy dużo klikają, a nie tych, którzy kupują: CTR rośnie, sprzedaż nie. Drugi: brak piksela albo wybrane złe zdarzenie, np. wyświetlenie treści zamiast zakupu. Bez tego system nie wie, kto kupił, i nie ma się na czym uczyć. Trzeci: adres strony bez UTM-ów; ruch z reklamy wpada w analityce klienta do „direct” albo „referral” i klient nie widzi, że kampania zarabia.
+
+**Co widać:** Trzy karty. Na górze numer i obszar, pogrubiony błąd, potem nazwa pozycji w ocenie symulatora i co ustawić.
+
+**Pojęcia:** Pozycja „Cel optymalizacji w grupach reklam” (TikTok) i „Cel skuteczności w zestawach reklam” (Meta) sprawdza, czy system szuka wyniku, który ma wartość dla klienta. W Google odpowiednikiem jest „Stawki pod konwersje i właściwe cele konwersji”. Pozycja „Piksel i zdarzenie konwersji” sprawdza, czy wybrano piksel klienta i zdarzenie zakupu. Pozycja „Parametry UTM w adresie” sprawdza `utm_source`, `utm_medium` i `utm_campaign`; w Google zamiast UTM-ów wystarczy automatyczne tagowanie („Strona docelowa i śledzenie”).
+
+**Pułapki:** W symulatorze przycisk „Utwórz parametry URL” uzupełnia UTM-y jednym kliknięciem, a i tak to jeden z najczęstszych błędów. W zadaniach „Napraw konto” brak piksela często idzie w parze z optymalizacją pod kliknięcia: poprawienie tylko jednego nie wystarczy.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki 4–6">Odbiorcy i lokalizacja</Head>
+
+<Row>
+<Panel label="4 · Za wąsko">
+
+**Trzy zawężenia naraz**
+
+- Ocena: „Grupa nie jest zawężona na siłę”
+- Mniej niż 30 tys. osób = drogo
+
+</Panel>
+<Panel label="5 · Za szeroko">
+
+**Cała Polska dla firmy z jednego miasta**
+
+- Ocena: „Lokalizacja: tam, gdzie są klienci”
+- 85% zasięgu w obszarze klienta
+
+</Panel>
+<Panel label="6 · Promień">
+
+**Pinezka z promieniem nie z briefu**
+
+- Za duży: okolice bez dostawy
+- Za mały: połowa rynku poza zasięgiem
+
+</Panel>
+</Row>
+
+<Notes>
+
+**O czym mówisz:** Grupę można zepsuć w obie strony. Za wąsko: mężczyźni 18–24, jedno zainteresowanie, tylko iOS (przykład ze „Sznurówki”). Każde zawężenie mnoży się przez poprzednie i zostaje kilkanaście tysięcy osób: wyświetlenia drożeją, reklama szybko się wypala, algorytm nie ma danych. Za szeroko: kwiaciarnia, która dowozi tylko w Poznaniu, z reklamą na całą Polskę, płaci za ludzi, którzy nie mogą zamówić. Promień to ten sam problem w mniejszej skali: brief mówi „Poznań i okolice do 15 km”, więc promień 40 km dokłada wiele miejscowości bez dostawy, a 2 km wokół adresu ucina większość miasta.
+
+**Co widać:** Trzy karty. W środkowej próg z oceny: co najmniej 85% osób, do których trafia reklama, powinno mieszkać w obszarze działania firmy, i reklama powinna objąć co najmniej połowę tego obszaru.
+
+**Pojęcia:** Pozycja „Grupa nie jest zawężona na siłę” wymaga szacowanej grupy co najmniej 30 tysięcy użytkowników w każdym zestawie. Pozycja „Lokalizacja: tam, gdzie są klienci” liczy precyzję (jaka część zasięgu jest w obszarze klienta) i pokrycie (jaką część obszaru klienta obejmuje reklama). Pinezka to adres firmy wybrany na mapie z promieniem: w symulatorze Meta 1–40 km, Google 1–20 km; promień wokół miasta w Google 5–40 km. Promień większy niż miasto dolicza okolice, w których jest ok. 5 razy mniej użytkowników na kilometr niż w mieście. Pozycja „Wiek i płeć” dodatkowo sprawdza, czy ustawienia nie wycinają klientów z briefu i nie obejmują niepełnoletnich.
+
+**Pułapki:** W Google lokalizacja to też opcja „obecność” zamiast „obecność lub zainteresowanie”, oceniana osobno („Lokalizacja: obecność w obszarze działania”). Całe miasto, gdy brief mówi „miasto i okolice”, nadal dostaje pełne punkty; za to promień, który wychodzi daleko poza obszar dostawy, traci precyzję.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki 7–8">Budżet</Head>
+
+<Row>
+<Panel label="7 · Rozdrobnienie">
+
+**Mały budżet na pięć zestawów**
+
+- Ocena: „Budżet zgodny z briefem i z fazą nauki”
+- Żaden zestaw nie zbierze ~50 zdarzeń w tydzień
+- Ustaw: 1–2 zestawy albo budżet kampanii
+
+</Panel>
+<Panel label="8 · Dzienny a całkowity">
+
+**Kwota „na akcję” wpisana jako dzienna**
+
+- 700 zł na 7 dni to 100 zł dziennie, nie 700
+- Całkowity wymaga **daty końca**
+- Ocena: budżet i „Daty emisji z briefu”
+
+</Panel>
+</Row>
+
+<Notes>
+
+**O czym mówisz:** Dwa błędy z pieniędzmi. Pierwszy: rozdrobnienie. Student chce przetestować pięć grup odbiorców i dzieli 100 zł dziennie na pięć zestawów po 20 zł. Przy zakupie za 40 zł każdy zestaw zbierze kilka zakupów w tydzień, czyli żaden nie wyjdzie z fazy nauki, a wyniki będą przypadkowe. Lepiej jeden lub dwa zestawy, a różne pomysły testować kreacjami w jednym zestawie. Drugi: pomylenie budżetu dziennego z całkowitym. Brief mówi „700 zł na tygodniową promocję”. Wpisanie 700 zł jako budżetu dziennego to wydanie 4900 zł w tydzień. Poprawnie: budżet całkowity 700 zł z datą końca albo ok. 100 zł dziennie i data końca ostatniego dnia akcji.
+
+**Co widać:** Dwie karty: po lewej rozdrobnienie, po prawej rachunek z przykładu.
+
+**Pojęcia:** Budżet dzienny to średnia kwota na dzień, budżet całkowity (lifetime) to kwota na cały okres od startu do daty końca; system sam rozkłada ją na dni. Pozycja „Budżet zgodny z briefem i z fazą nauki” daje połowę punktów za zgodność kwoty z briefem (z tolerancją 10%, przy budżecie całkowitym liczy się suma w okresie akcji) i połowę za to, że budżet nie jest rozdrobniony: maksymalna liczba zestawów wynika z kosztu konwersji z briefu i liczby zdarzeń potrzebnych w fazie nauki. Pozycja „Daty emisji z briefu” sprawdza start i koniec.
+
+**Pułapki:** Budżet kampanii (Advantage+, CBO) przy dwóch zestawach jest w ocenie w porządku, ale przy dziesięciu nadal dzieli dane. W Google budżet jest tylko dzienny, więc kwotę „na miesiąc” dzieli się przez 30,4.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki 9–11">Kreacja, słowa kluczowe, tekst</Head>
+
+<Row>
+<Panel label="9 · Proporcje">
+
+**Kwadrat w rolkach i relacjach**
+
+- Ocena: „Kreacje pasują do umiejscowień”
+- W pionie tylko 9:16
+
+</Panel>
+<Panel label="10 · Google">
+
+**Przybliżone bez wykluczeń**
+
+- Ocena: „Typy dopasowania i wykluczające słowa kluczowe”
+- Dodaj: praca, kurs, „jak samemu”
+
+</Panel>
+<Panel label="11 · Tekst">
+
+**„Gwarantujemy”, „100%”, „najlepszy”**
+
+- Ocena: „Tekst i przycisk przechodzą weryfikację”
+- Pisz konkret: cena, termin, zwrot
+
+</Panel>
+</Row>
+
+<Notes>
+
+**O czym mówisz:** Trzy ostatnie pułapki. Proporcje: kwadratowe zdjęcie produktu w relacjach i rolkach wyświetla się z pasami i od razu wygląda jak reklama. Przy umiejscowieniach automatycznych dodaj wersję 9:16 tej samej reklamy, a w ręcznie wybranych pionowych miejscach używaj tylko 9:16 (podmień kwadrat, a nie tylko dołóż pion). Google: same słowa w dopasowaniu przybliżonym bez wykluczeń to płacenie za „hydraulik praca” i „jak samemu udrożnić rurę”. Tekst: obietnica efektu, „100% skuteczności” i stopień najwyższy bez źródła to odrzucona reklama, a odrzucona reklama nie wydaje pieniędzy, ale też nic nie sprzedaje.
+
+**Co widać:** Trzy karty z nazwami pozycji oceny i krótką receptą.
+
+**Pojęcia:** Pozycja „Kreacje pasują do umiejscowień” porównuje proporcje każdej kreacji z miejscami, w których się wyświetli. Pozycja „Typy dopasowania i wykluczające słowa kluczowe” w Google sprawdza, czy są słowa do wyrażenia lub ścisłe i lista wykluczeń. Pozycja „Tekst i przycisk przechodzą weryfikację” uruchamia uproszczone zasady reklamowe: odrzuca m.in. „gwarantujemy efekt” albo „szczęście”, obietnice zdrowotne i pytania o cechy odbiorcy. W grze „Wojna agencji” zdarzenie „nalot moderacji” zaostrza weryfikację: odrzuca wtedy każde „gwarantujemy”, „100%” jako obietnicę, „najlepszy” lub „nr 1” bez źródła i „za darmo”, gdy oferta nie jest darmowa.
+
+**Pułapki:** „Gwarancja 2 lata” i „100% bawełny” przechodzą nawet przy zaostrzonej weryfikacji, bo to fakty o ofercie, a nie obietnica efektu. „Najlepsza pizza w mieście według plebiscytu X” przechodzi, bo podaje źródło. Na Reddicie przesadny, reklamowy ton nie zawsze zostanie odrzucony, ale zbierze złe komentarze.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Co się stanie z tą kampanią?</Head>
+
+<Quiz
+  question="Sklep internetowy chce zamówień. Kampania w Meta ma cel „Sprzedaż”, ale w zestawie wybrano „Maksymalizuj liczbę kliknięć linku”. Co najpewniej się stanie?"
+  answers="System znajdzie kupujących, bo cel kampanii to Sprzedaż|System znajdzie osoby, które chętnie klikają, a sprzedaż będzie słaba|Meta odrzuci kampanię, bo cele się wykluczają|Nic się nie zmieni, bo liczy się tylko kreacja"
+  correct="2"
+  why="Algorytm optymalizuje pod cel ustawiony w zestawie reklam. „Kliknięcia linku” każą szukać klikających, więc CTR rośnie, a zamówień brak. Ustaw „Maksymalizuj liczbę konwersji” ze zdarzeniem Zakup."
+/>
+
+<Notes>
+
+**O czym mówisz:** Zadaj pytanie, daj sali 30 sekund i poproś o głosowanie rękami na A, B, C, D. Potem kliknij odpowiedź. Poprawna jest B: o tym, kogo szuka system, decyduje cel optymalizacji w zestawie, a nie nazwa celu kampanii. Odpowiedź A to najczęstsze błędne przekonanie.
+
+**Co widać:** Pytanie i cztery odpowiedzi do kliknięcia. Po kliknięciu poprawna podświetla się na zielono i pojawia się wyjaśnienie.
+
+**Pojęcia:** CTR (click-through rate) to odsetek wyświetleń zakończonych kliknięciem. Cel skuteczności (performance goal) to nazwa celu optymalizacji w zestawie reklam Meta.
+
+**Pułapki:** Odpowiedź C kusi, ale panel Meta pozwala na takie połączenie: to właśnie dlatego ten błąd jest tak częsty.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Ile wyda ta kampania?</Head>
+
+<Quiz
+  question="Brief: „1400 zł na tygodniową promocję”. Student ustawia budżet dzienny 1400 zł i datę końca po 7 dniach. Ile kampania może wydać w tydzień?"
+  answers="1400 zł, bo tyle wpisano|Ok. 200 zł, bo system dzieli kwotę przez 7|Ok. 9800 zł, czyli 7 razy więcej niż chciał klient|Nic, bo budżet dzienny nie działa z datą końca"
+  correct="3"
+  why="Budżet dzienny to kwota na każdy dzień: 7 × 1400 zł = 9800 zł. Poprawnie: budżet całkowity 1400 zł z datą końca albo budżet dzienny ok. 200 zł."
+/>
+
+<Notes>
+
+**O czym mówisz:** Drugie pytanie, tym razem rachunkowe. Daj chwilę na policzenie. Poprawna jest C: budżet dzienny działa każdego dnia, więc przez tydzień to 7 razy 1400 zł. Data końca tylko zatrzymuje kampanię, nie zmienia znaczenia kwoty.
+
+**Co widać:** Pytanie i cztery odpowiedzi; po kliknięciu wyjaśnienie z rachunkiem.
+
+**Pojęcia:** Budżet całkowity (lifetime budget) to kwota na cały okres, którą system rozkłada na dni. Budżet dzienny to średnia na dzień; Meta i Google mogą w pojedynczy dzień wydać więcej, ale wyrównują to w tygodniu lub miesiącu.
+
+**Pułapki:** Odpowiedź B to częste myślenie „system się domyśli”. Nie domyśli się: panel robi dokładnie to, co wpisano. W symulatorze ten błąd obniża pozycję „Budżet zgodny z briefem i z fazą nauki”.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Przed publikacją">Lista kontrolna</Head>
+
+<Agenda>
+  <AgendaItem title="Cel = wynik klienta" note="Sprzedaż albo kontakty; optymalizacja pod zakup lub kontakt, nie kliknięcia" />
+  <AgendaItem title="Piksel i zdarzenie" note="Piksel klienta, zdarzenie zakupu; w Google cele konwersji" />
+  <AgendaItem title="Budżet i daty" note="Dzienny czy całkowity jak w briefie, data końca, 1–2 zestawy" />
+  <AgendaItem title="Lokalizacja i promień" note="Obszar działania firmy, w Google „obecność”, wiek od 18" />
+  <AgendaItem title="Odbiorcy i słowa" note="Bez zawężania na siłę; w Google dopasowania i wykluczenia" />
+  <AgendaItem title="Kreacja do miejsca" note="9:16 w pionie, 4:5 w kanałach, hook w 2 sekundy" />
+  <AgendaItem title="Tekst bez obietnic" note="Bez „gwarantujemy”, „100%”, „najlepszy” bez źródła, bez !!!" />
+  <AgendaItem title="Adres i UTM" note="Właściwa podstrona, source, medium, campaign" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Osiem pytań do zadania sobie przed kliknięciem „Opublikuj”, w każdym z czterech paneli. Kolejność jest taka jak w kreatorze: od kampanii, przez zestaw (grupę), do reklamy. W symulatorze każda kolejna publikacja obniża maksymalną ocenę o 10 punktów procentowych (najmniej do 70%), więc ta lista realnie oszczędza punkty.
+
+**Co widać:** Osiem punktów w dwóch kolumnach; każdy odpowiada jednej lub dwóm pułapkom z poprzedniej części.
+
+**Pojęcia:** Brief to opis zlecenia od klienta: cel, budżet, termin, obszar działania, grupa docelowa i ograniczenia. Hook to pierwsze 1–2 sekundy filmu, które mają zatrzymać przewijanie. Właściwa podstrona to strona konkretnego produktu lub usługi, a nie strona główna ani zakładka „Kariera”.
+
+**Pułapki:** Ekran „Przejrzyj i opublikuj” (w Google „Sprawdź”) pokazuje tylko błędy blokujące publikację. Złego celu optymalizacji, promienia czy braku UTM-ów nie zgłosi: trzeba je sprawdzić samemu, z tą listą. Dobrze jest ją mieć wydrukowaną albo otwartą obok symulatora na kolejnych zajęciach i w „Wojnie agencji”.
+
+**Czas:** 3 minuty.
+
+</Notes>
