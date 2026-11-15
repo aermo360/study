@@ -3,6 +3,7 @@
  * Etykiety po polsku jak w polskiej wersji narzędzia. Gdy Meta zmieni nazwy, poprawiamy tylko ten plik.
  */
 import { geoOf, usersIn } from "../geo";
+import { tx, type Lang } from "../i18n";
 import type { Aspect, Campaign, Issue } from "../model";
 import { allAds, scheduleDays, isLive } from "../model";
 import type { GoalDef, LocationDef, ObjectiveDef, PlatformDef } from "./types";
@@ -213,101 +214,101 @@ function validUrl(u: string): boolean {
   }
 }
 
-function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined): Issue[] {
+function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined, lang?: Lang): Issue[] {
   const out: Issue[] = [];
   const err = (path: string, message: string) => out.push({ level: "error", path, message });
   const warn = (path: string, message: string) => out.push({ level: "warning", path, message });
 
-  if (!c.name.trim()) err("name", "Nazwij kampanię.");
+  if (!c.name.trim()) err("name", tx(lang, "Nazwij kampanię."));
   const objective = objectives.find((o) => o.id === c.objective);
-  if (!objective) err("objective", "Wybierz cel kampanii.");
+  if (!objective) err("objective", tx(lang, "Wybierz cel kampanii."));
   if (c.campaignBudget) {
-    if (!c.budget || !(c.budget.amount > 0)) err("budget", "Podaj budżet kampanii Advantage+.");
-    else if (c.budget.kind === "daily" && c.budget.amount < MIN_DAILY) err("budget", `Budżet dzienny musi wynosić co najmniej ${MIN_DAILY} zł.`);
+    if (!c.budget || !(c.budget.amount > 0)) err("budget", tx(lang, "Podaj budżet kampanii Advantage+."));
+    else if (c.budget.kind === "daily" && c.budget.amount < MIN_DAILY) err("budget", tx(lang, "Budżet dzienny musi wynosić co najmniej {min} zł.", { min: MIN_DAILY }));
   }
   if ((c.bidStrategy === "highest_value" || c.bidStrategy === "roas_goal") && !c.adSets.some((s) => s.performanceGoal === "value")) {
-    err("bidStrategy", "Ta strategia działa tylko z celem skuteczności „Maksymalizuj wartość konwersji”.");
+    err("bidStrategy", tx(lang, "Ta strategia działa tylko z celem skuteczności „Maksymalizuj wartość konwersji”."));
   }
-  if (c.adSets.length === 0) err("adSets", "Kampania musi mieć co najmniej jeden zestaw reklam.");
-  else if (!isLive(c)) err("adSets", "Nic się nie wyświetli: włącz kampanię, co najmniej jeden zestaw reklam i reklamę w nim.");
+  if (c.adSets.length === 0) err("adSets", tx(lang, "Kampania musi mieć co najmniej jeden zestaw reklam."));
+  else if (!isLive(c)) err("adSets", tx(lang, "Nic się nie wyświetli: włącz kampanię, co najmniej jeden zestaw reklam i reklamę w nim."));
   const special = c.specialCategories.length > 0;
 
   c.adSets.forEach((s, i) => {
     const p = `adSets.${i}`;
-    if (!s.name.trim()) err(`${p}.name`, "Nazwij zestaw reklam.");
+    if (!s.name.trim()) err(`${p}.name`, tx(lang, "Nazwij zestaw reklam."));
     const location = objective?.locations.find((l) => l.id === s.conversionLocation);
-    if (objective && !location) err(`${p}.conversionLocation`, "Wybierz lokalizację konwersji.");
+    if (objective && !location) err(`${p}.conversionLocation`, tx(lang, "Wybierz lokalizację konwersji."));
     const goal = location?.goals.find((g) => g.id === s.performanceGoal);
-    if (location && !goal) err(`${p}.performanceGoal`, "Wybierz cel skuteczności.");
-    if (goal?.needsPixel && !s.pixel) err(`${p}.pixel`, "Wybierz zbiór danych (piksel), żeby optymalizować pod konwersje.");
-    if (goal?.needsPixel && s.pixel && !s.event) err(`${p}.event`, "Wybierz zdarzenie konwersji.");
-    if (goal?.result === "lpv" && !s.pixel) warn(`${p}.pixel`, "Wyświetlenia strony docelowej mierzy piksel Meta: bez zbioru danych system nie wie, kto doczekał załadowania strony.");
-    if (objective?.id === "app") err(`${p}.conversionLocation`, "To konto nie ma połączonej aplikacji.");
+    if (location && !goal) err(`${p}.performanceGoal`, tx(lang, "Wybierz cel skuteczności."));
+    if (goal?.needsPixel && !s.pixel) err(`${p}.pixel`, tx(lang, "Wybierz zbiór danych (piksel), żeby optymalizować pod konwersje."));
+    if (goal?.needsPixel && s.pixel && !s.event) err(`${p}.event`, tx(lang, "Wybierz zdarzenie konwersji."));
+    if (goal?.result === "lpv" && !s.pixel) warn(`${p}.pixel`, tx(lang, "Wyświetlenia strony docelowej mierzy piksel Meta: bez zbioru danych system nie wie, kto doczekał załadowania strony."));
+    if (objective?.id === "app") err(`${p}.conversionLocation`, tx(lang, "To konto nie ma połączonej aplikacji."));
 
     if (!c.campaignBudget) {
-      if (!s.budget || !(s.budget.amount > 0)) err(`${p}.budget`, "Podaj budżet zestawu reklam.");
-      else if (s.budget.kind === "daily" && s.budget.amount < MIN_DAILY) err(`${p}.budget`, `Budżet dzienny musi wynosić co najmniej ${MIN_DAILY} zł.`);
+      if (!s.budget || !(s.budget.amount > 0)) err(`${p}.budget`, tx(lang, "Podaj budżet zestawu reklam."));
+      else if (s.budget.kind === "daily" && s.budget.amount < MIN_DAILY) err(`${p}.budget`, tx(lang, "Budżet dzienny musi wynosić co najmniej {min} zł.", { min: MIN_DAILY }));
     }
     const budget = c.campaignBudget ? c.budget : s.budget;
-    if (budget?.kind === "lifetime" && !s.end) err(`${p}.end`, "Przy budżecie całkowitym ustaw datę zakończenia.");
+    if (budget?.kind === "lifetime" && !s.end) err(`${p}.end`, tx(lang, "Przy budżecie całkowitym ustaw datę zakończenia."));
     if ((c.bidStrategy === "cost_cap" || c.bidStrategy === "bid_cap" || c.bidStrategy === "roas_goal") && !(s.bidAmount && s.bidAmount > 0)) {
-      err(`${p}.bidAmount`, "Podaj kwotę dla wybranej strategii stawek.");
+      err(`${p}.bidAmount`, tx(lang, "Podaj kwotę dla wybranej strategii stawek."));
     }
-    if (s.start < today) err(`${p}.start`, "Data rozpoczęcia jest w przeszłości.");
-    if (s.end && s.end < s.start) err(`${p}.end`, "Data zakończenia jest wcześniejsza niż data rozpoczęcia.");
-    if (s.end && s.end < today) err(`${p}.end`, "Data zakończenia jest w przeszłości.");
+    if (s.start < today) err(`${p}.start`, tx(lang, "Data rozpoczęcia jest w przeszłości."));
+    if (s.end && s.end < s.start) err(`${p}.end`, tx(lang, "Data zakończenia jest wcześniejsza niż data rozpoczęcia."));
+    if (s.end && s.end < today) err(`${p}.end`, tx(lang, "Data zakończenia jest w przeszłości."));
     const days = scheduleDays(s.start, s.end);
     if (budget?.kind === "lifetime" && days && budget.amount / days < MIN_DAILY) {
-      err(`${p}.budget`, `Budżet całkowity musi dawać co najmniej ${MIN_DAILY} zł dziennie.`);
+      err(`${p}.budget`, tx(lang, "Budżet całkowity musi dawać co najmniej {min} zł dziennie.", { min: MIN_DAILY }));
     }
 
     const a = s.audience;
-    if (a.locations.length === 0) err(`${p}.audience.locations`, "Dodaj co najmniej jedną lokalizację.");
-    for (const l of a.locations) if (!geoOf(l.id)) err(`${p}.audience.locations`, "Nieznana lokalizacja.");
-    if (a.ageMin < 13 || a.ageMax > 65 || a.ageMin > a.ageMax) err(`${p}.audience.age`, "Nieprawidłowy przedział wieku.");
+    if (a.locations.length === 0) err(`${p}.audience.locations`, tx(lang, "Dodaj co najmniej jedną lokalizację."));
+    for (const l of a.locations) if (!geoOf(l.id)) err(`${p}.audience.locations`, tx(lang, "Nieznana lokalizacja."));
+    if (a.ageMin < 13 || a.ageMax > 65 || a.ageMin > a.ageMax) err(`${p}.audience.age`, tx(lang, "Nieprawidłowy przedział wieku."));
     if (special) {
-      if (a.ageMin !== 18 || a.ageMax !== 65) err(`${p}.audience.age`, "W kategorii reklam specjalnych wiek musi obejmować 18–65+.");
-      if (a.gender !== "all") err(`${p}.audience.gender`, "W kategorii reklam specjalnych nie można wybrać płci.");
-      if (a.locations.some((l) => l.radiusKm !== undefined && l.radiusKm < 15)) err(`${p}.audience.locations`, "W kategorii reklam specjalnych promień musi mieć co najmniej 15 km.");
+      if (a.ageMin !== 18 || a.ageMax !== 65) err(`${p}.audience.age`, tx(lang, "W kategorii reklam specjalnych wiek musi obejmować 18–65+."));
+      if (a.gender !== "all") err(`${p}.audience.gender`, tx(lang, "W kategorii reklam specjalnych nie można wybrać płci."));
+      if (a.locations.some((l) => l.radiusKm !== undefined && l.radiusKm < 15)) err(`${p}.audience.locations`, tx(lang, "W kategorii reklam specjalnych promień musi mieć co najmniej 15 km."));
     } else if (a.ageMin < 18) {
-      warn(`${p}.audience.age`, "Grupa obejmuje niepełnoletnich. Część produktów (np. alkohol, kredyty) wymaga 18+.");
+      warn(`${p}.audience.age`, tx(lang, "Grupa obejmuje niepełnoletnich. Część produktów (np. alkohol, kredyty) wymaga 18+."));
     }
-    if (a.locations.some((l) => l.id === "WORLD")) warn(`${p}.audience.locations`, "Reklama będzie wyświetlana na całym świecie.");
+    if (a.locations.some((l) => l.id === "WORLD")) warn(`${p}.audience.locations`, tx(lang, "Reklama będzie wyświetlana na całym świecie."));
     const users = a.locations.reduce((sum, l) => sum + usersIn(l), 0);
-    if (users > 0 && users < 5000) warn(`${p}.audience.locations`, "Grupa odbiorców jest bardzo mała. Reklama może się nie wyświetlać.");
+    if (users > 0 && users < 5000) warn(`${p}.audience.locations`, tx(lang, "Grupa odbiorców jest bardzo mała. Reklama może się nie wyświetlać."));
 
     const placements = activePlacements(s.placements);
-    if (!s.placements.advantage && placements.length === 0) err(`${p}.placements`, "Wybierz co najmniej jedno umiejscowienie.");
+    if (!s.placements.advantage && placements.length === 0) err(`${p}.placements`, tx(lang, "Wybierz co najmniej jedno umiejscowienie."));
 
-    if (s.ads.length === 0) err(`${p}.ads`, "Zestaw reklam musi mieć co najmniej jedną reklamę.");
+    if (s.ads.length === 0) err(`${p}.ads`, tx(lang, "Zestaw reklam musi mieć co najmniej jedną reklamę."));
     s.ads.forEach((ad, j) => {
       const q = `${p}.ads.${j}`;
-      if (!ad.name.trim()) err(`${q}.name`, "Nazwij reklamę.");
-      if (!ad.identity) err(`${q}.identity`, "Wybierz stronę na Facebooku.");
-      if (ad.media.length === 0) err(`${q}.media`, "Dodaj obraz lub film.");
-      if (ad.format === "carousel" && ad.media.length < 2) err(`${q}.media`, "Karuzela potrzebuje co najmniej 2 kart.");
-      if (ad.format === "video" && ad.media.some((m) => m.kind === "upload" && !m.declared.video)) err(`${q}.media`, "Format „Film” wymaga filmu.");
-      if (!ad.primaryText.trim()) err(`${q}.primaryText`, "Dodaj tekst główny.");
-      if (ad.primaryText.length > 2200) err(`${q}.primaryText`, "Tekst główny jest za długi.");
-      if (ad.primaryText.length > LIMITS.primaryText) warn(`${q}.primaryText`, `Tekst główny ma ponad ${LIMITS.primaryText} znaków: w kanale zostanie ucięty („…Zobacz więcej”).`);
-      if (ad.headline.length > LIMITS.headline) warn(`${q}.headline`, `Nagłówek ma ponad ${LIMITS.headline} znaków i może zostać ucięty.`);
-      if (ad.description.length > LIMITS.description) warn(`${q}.description`, `Opis ma ponad ${LIMITS.description} znaków i może zostać ucięty.`);
+      if (!ad.name.trim()) err(`${q}.name`, tx(lang, "Nazwij reklamę."));
+      if (!ad.identity) err(`${q}.identity`, tx(lang, "Wybierz stronę na Facebooku."));
+      if (ad.media.length === 0) err(`${q}.media`, tx(lang, "Dodaj obraz lub film."));
+      if (ad.format === "carousel" && ad.media.length < 2) err(`${q}.media`, tx(lang, "Karuzela potrzebuje co najmniej 2 kart."));
+      if (ad.format === "video" && ad.media.some((m) => m.kind === "upload" && !m.declared.video)) err(`${q}.media`, tx(lang, "Format „Film” wymaga filmu."));
+      if (!ad.primaryText.trim()) err(`${q}.primaryText`, tx(lang, "Dodaj tekst główny."));
+      if (ad.primaryText.length > 2200) err(`${q}.primaryText`, tx(lang, "Tekst główny jest za długi."));
+      if (ad.primaryText.length > LIMITS.primaryText) warn(`${q}.primaryText`, tx(lang, "Tekst główny ma ponad {n} znaków: w kanale zostanie ucięty („…Zobacz więcej”).", { n: LIMITS.primaryText }));
+      if (ad.headline.length > LIMITS.headline) warn(`${q}.headline`, tx(lang, "Nagłówek ma ponad {n} znaków i może zostać ucięty.", { n: LIMITS.headline }));
+      if (ad.description.length > LIMITS.description) warn(`${q}.description`, tx(lang, "Opis ma ponad {n} znaków i może zostać ucięty.", { n: LIMITS.description }));
       if (location && WEBSITE_LOCATIONS.has(location.id)) {
-        if (!ad.url.trim()) err(`${q}.url`, "Podaj adres URL witryny.");
-        else if (!validUrl(ad.url)) err(`${q}.url`, "Adres URL jest nieprawidłowy.");
+        if (!ad.url.trim()) err(`${q}.url`, tx(lang, "Podaj adres URL witryny."));
+        else if (!validUrl(ad.url)) err(`${q}.url`, tx(lang, "Adres URL jest nieprawidłowy."));
       }
-      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, "Brak parametrów UTM: w Google Analytics ruch z reklamy nie będzie odróżniony od innego.");
+      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z reklamy nie będzie odróżniony od innego."));
       const aspects = ad.media.map((m) => (m.kind === "upload" ? m.aspect : aspectOf(m.id))).filter((x): x is Aspect => !!x);
       const onlyVertical = placements.length > 0 && placements.every((pl) => VERTICAL_PLACEMENTS.has(pl));
       if (onlyVertical && aspects.some((asp) => asp !== "9:16")) {
-        warn(`${q}.media`, "Relacje i rolki są pionowe (9:16). Ta kreacja zostanie wyświetlona z pasami lub przycięta.");
+        warn(`${q}.media`, tx(lang, "Relacje i rolki są pionowe (9:16). Ta kreacja zostanie wyświetlona z pasami lub przycięta."));
       }
     });
   });
 
   if (allAds(c).length > 0 && c.adSets.length > 3) {
     const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / c.adSets.length : Math.min(...c.adSets.map((s) => s.budget?.amount ?? 0));
-    if (perSet < 20) warn("adSets", "Wiele zestawów z małym budżetem: żaden nie zbierze danych, żeby wyjść z fazy nauki.");
+    if (perSet < 20) warn("adSets", tx(lang, "Wiele zestawów z małym budżetem: żaden nie zbierze danych, żeby wyjść z fazy nauki."));
   }
   return out;
 }

@@ -6,69 +6,72 @@ import type { Grade } from "@/lib/ads/model";
 import type { PolicyFinding } from "@/lib/ads/policy";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
 import type { SimResult } from "@/lib/ads/simulate";
+import { useFmt, useTx } from "./i18n";
 import { Icon, InfoTip } from "./ui";
 
 /** Dane ze sklepu klienta: prawdziwa sprzedaż (także ta, której piksel nie widzi) i zysk po marży. */
 export function StoreReport({ sim, scenario }: { sim: SimResult; scenario: PublicScenario }) {
-  const t = sim.campaign.total;
-  const profit = t.revenue * scenario.brief.margin - t.spend;
-  const blind = t.outcomes > 0.5 && t.tracked < t.outcomes * 0.5;
+  const t = useTx();
+  const tot = sim.campaign.total;
+  const profit = tot.revenue * scenario.brief.margin - tot.spend;
+  const blind = tot.outcomes > 0.5 && tot.tracked < tot.outcomes * 0.5;
   return (
     <section className="ads-card ads-store">
       <h3>
-        Dane od klienta (poza menedżerem reklam)
-        <InfoTip>Tak wyglądałby raport ze sklepu albo kasy klienta: liczy prawdziwe zakupy, nawet jeśli piksel ich nie widział. Zysk = przychód × marża − wydatki na reklamę.</InfoTip>
+        {t("Dane od klienta (poza menedżerem reklam)")}
+        <InfoTip>{t("Tak wyglądałby raport ze sklepu albo kasy klienta: liczy prawdziwe zakupy, nawet jeśli piksel ich nie widział. Zysk = przychód × marża − wydatki na reklamę.")}</InfoTip>
       </h3>
       <dl className="ads-kpis">
         <div>
           <dt>{scenario.brief.outcome}</dt>
-          <dd>{num(t.outcomes)}</dd>
+          <dd>{num(tot.outcomes)}</dd>
         </div>
         <div>
-          <dt>Przychód</dt>
-          <dd>{zl(t.revenue)}</dd>
+          <dt>{t("Przychód")}</dt>
+          <dd>{zl(tot.revenue)}</dd>
         </div>
         <div>
-          <dt>Wydatki na reklamę</dt>
-          <dd>{zl(t.spend)}</dd>
+          <dt>{t("Wydatki na reklamę")}</dt>
+          <dd>{zl(tot.spend)}</dd>
         </div>
         <div>
-          <dt>Prawdziwy koszt wyniku</dt>
-          <dd>{t.outcomes >= 1 ? zl(t.spend / t.outcomes) : "—"}</dd>
+          <dt>{t("Prawdziwy koszt wyniku")}</dt>
+          <dd>{tot.outcomes >= 1 ? zl(tot.spend / tot.outcomes) : "—"}</dd>
         </div>
         <div>
-          <dt>ROAS (przychód / wydatki)</dt>
-          <dd>{t.spend > 0 ? dec(t.revenue / t.spend) : "—"}</dd>
+          <dt>{t("ROAS (przychód / wydatki)")}</dt>
+          <dd>{tot.spend > 0 ? dec(tot.revenue / tot.spend) : "—"}</dd>
         </div>
         <div className={profit >= 0 ? "is-good" : "is-bad"}>
-          <dt>Zysk po marży {pct(scenario.brief.margin, 0)}</dt>
+          <dt>{t("Zysk po marży {margin}", { margin: pct(scenario.brief.margin, 0) })}</dt>
           <dd>{zl(profit)}</dd>
         </div>
       </dl>
-      {blind && <p className="ads-field__msg ads-field__msg--warn">Panel reklamowy pokazuje dużo mniej wyników niż klient: śledzenie (piksel albo cele konwersji) nie mierzy tego, na czym klient zarabia. System optymalizuje „na ślepo”.</p>}
+      {blind && <p className="ads-field__msg ads-field__msg--warn">{t("Panel reklamowy pokazuje dużo mniej wyników niż klient: śledzenie (piksel albo cele konwersji) nie mierzy tego, na czym klient zarabia. System optymalizuje „na ślepo”.")}</p>}
     </section>
   );
 }
 
 /** Podział na dni (jak „Podział → Według czasu → Dzień”). */
 export function DailyBreakdown({ sim }: { sim: SimResult }) {
+  const t = useTx();
   const rows = sim.campaign.days;
   const max = Math.max(...rows.map((r) => r.spend), 1);
   return (
     <section className="ads-card">
-      <h3>Podział według dnia (cała kampania)</h3>
+      <h3>{t("Podział według dnia (cała kampania)")}</h3>
       <div className="ads-table-scroll">
         <table className="ads-table ads-table--compact">
           <thead>
             <tr>
-              <th>Dzień</th>
-              <th>Data</th>
-              <th className="num">Wydana kwota</th>
-              <th className="num">Wyświetlenia</th>
-              <th className="num">Częstotliwość</th>
+              <th>{t("Dzień")}</th>
+              <th>{t("Data")}</th>
+              <th className="num">{t("Wydana kwota")}</th>
+              <th className="num">{t("Wyświetlenia")}</th>
+              <th className="num">{t("Częstotliwość")}</th>
               <th className="num">CTR</th>
-              <th className="num">Wyniki</th>
-              <th className="num">Koszt na wynik</th>
+              <th className="num">{t("Wyniki")}</th>
+              <th className="num">{t("Koszt na wynik")}</th>
             </tr>
           </thead>
           <tbody>
@@ -94,16 +97,17 @@ export function DailyBreakdown({ sim }: { sim: SimResult }) {
 }
 
 /** Ocena z wyjaśnieniem każdej pozycji i odnośnikiem do slajdu. */
-export function GradeView({ grade, publishes, maxPoints, title = "Ocena kampanii" }: { grade: Grade; publishes?: number; maxPoints: number; title?: string }) {
+export function GradeView({ grade, publishes, maxPoints, title }: { grade: Grade; publishes?: number; maxPoints: number; title?: string }) {
+  const t = useTx();
   return (
     <section className="ads-card ads-grade">
       <header className="ads-grade__head">
-        <h3>{title}</h3>
+        <h3>{title ?? t("Ocena kampanii")}</h3>
         <div className="ads-grade__score">
           <strong>{grade.pct}%</strong>
           <span>
-            {grade.points} / {maxPoints} pkt
-            {publishes && publishes > 1 ? ` · publikacja nr ${publishes}` : ""}
+            {t("{points} / {max} pkt", { points: grade.points, max: maxPoints })}
+            {publishes && publishes > 1 ? ` · ${t("publikacja nr {n}", { n: publishes })}` : ""}
           </span>
         </div>
       </header>
@@ -119,10 +123,10 @@ export function GradeView({ grade, publishes, maxPoints, title = "Ocena kampanii
                 </span>
               </div>
               <p>{i.why}</p>
-              {i.fix && <p className="ads-grade__fix">Jak poprawić: {i.fix}</p>}
+              {i.fix && <p className="ads-grade__fix">{t("Jak poprawić:")} {i.fix}</p>}
               {i.slide && (
                 <a className="ads-link" href={slideHref(i.slide)} target="_blank" rel="noreferrer">
-                  Slajd z zajęć
+                  {t("Slajd z zajęć")}
                 </a>
               )}
             </div>
@@ -135,11 +139,12 @@ export function GradeView({ grade, publishes, maxPoints, title = "Ocena kampanii
 
 /** Uwagi z weryfikacji reklam (odrzucenia i ostrzeżenia). */
 export function PolicyReport({ policy, names }: { policy: Record<string, PolicyFinding[]>; names: Record<string, string> }) {
+  const t = useTx();
   const entries = Object.entries(policy).filter(([, f]) => f.length > 0);
   if (entries.length === 0) return null;
   return (
     <section className="ads-card">
-      <h3>Weryfikacja reklam</h3>
+      <h3>{t("Weryfikacja reklam")}</h3>
       <ul className="ads-review">
         {entries.flatMap(([id, findings]) =>
           findings.map((f) => (
@@ -147,7 +152,7 @@ export function PolicyReport({ policy, names }: { policy: Record<string, PolicyF
               <Icon name={f.level === "reject" ? "error" : "warn"} size={15} />
               <span>
                 <strong>
-                  {names[id] ?? id}: {f.level === "reject" ? "odrzucona" : "uwaga"}
+                  {names[id] ?? id}: {f.level === "reject" ? t("odrzucona") : t("uwaga")}
                 </strong>{" "}
                 · {f.title}. {f.why}
               </span>
@@ -160,13 +165,15 @@ export function PolicyReport({ policy, names }: { policy: Record<string, PolicyF
 }
 
 export function BriefPanel({ scenario, onClose }: { scenario: PublicScenario; onClose: () => void }) {
+  const t = useTx();
+  const fmt = useFmt();
   return (
-    <aside className="ads-brief" aria-label="Brief klienta">
+    <aside className="ads-brief" aria-label={t("Brief klienta")}>
       <header>
         <h3>
-          <Icon name="brief" /> Brief: {scenario.client.name}
+          <Icon name="brief" /> {t("Brief: {client}", { client: scenario.client.name })}
         </h3>
-        <button type="button" className="ads-iconbtn" aria-label="Zamknij brief" onClick={onClose}>
+        <button type="button" className="ads-iconbtn" aria-label={t("Zamknij brief")} onClick={onClose}>
           <Icon name="close" />
         </button>
       </header>
@@ -184,7 +191,7 @@ export function BriefPanel({ scenario, onClose }: { scenario: PublicScenario; on
           </div>
         ))}
       </dl>
-      {scenario.seedCount ? <p className="ads-brief__hint">Do znalezienia: {scenario.seedCount} błędów.</p> : null}
+      {scenario.seedCount ? <p className="ads-brief__hint">{fmt.plural(scenario.seedCount, "Do znalezienia: {n} błąd.", "Do znalezienia: {n} błędy.", "Do znalezienia: {n} błędów.")}</p> : null}
     </aside>
   );
 }

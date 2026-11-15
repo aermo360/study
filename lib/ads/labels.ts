@@ -1,40 +1,48 @@
 /** Etykiety kolumn i wyników jak w tabeli menedżera reklam. */
+import { tx, type Lang } from "./i18n";
 import type { SlideRef } from "./model";
 import type { ResultKind } from "./platforms/types";
 
-export function resultLabel(kind: ResultKind | null, event: string): string {
+/** Nazwa wyniku w języku `lang` (brak = polski). */
+export function resultLabel(kind: ResultKind | null, event: string, lang?: Lang): string {
   switch (kind) {
     case "conversion":
       return (
-        { purchase: "Zakupy w witrynie", add_to_cart: "Dodania do koszyka w witrynie", initiate_checkout: "Rozpoczęcia realizacji zakupu", lead: "Kontakty w witrynie", complete_registration: "Rejestracje", view_content: "Wyświetlenia zawartości" }[event] ??
-        "Konwersje"
+        {
+          purchase: tx(lang, "Zakupy w witrynie"),
+          add_to_cart: tx(lang, "Dodania do koszyka w witrynie"),
+          initiate_checkout: tx(lang, "Rozpoczęcia realizacji zakupu"),
+          lead: tx(lang, "Kontakty w witrynie"),
+          complete_registration: tx(lang, "Rejestracje"),
+          view_content: tx(lang, "Wyświetlenia zawartości"),
+        }[event] ?? tx(lang, "Konwersje")
       );
     case "value":
-      return "Zakupy w witrynie";
+      return tx(lang, "Zakupy w witrynie");
     case "lpv":
-      return "Wyświetlenia strony docelowej";
+      return tx(lang, "Wyświetlenia strony docelowej");
     case "link_click":
-      return "Kliknięcia linku";
+      return tx(lang, "Kliknięcia linku");
     case "reach":
-      return "Zasięg";
+      return tx(lang, "Zasięg");
     case "impressions":
-      return "Wyświetlenia";
+      return tx(lang, "Wyświetlenia");
     case "ad_recall":
-      return "Szac. wzrost zapamiętania reklamy";
+      return tx(lang, "Szac. wzrost zapamiętania reklamy");
     case "thruplay":
-      return "ThruPlay";
+      return tx(lang, "ThruPlay");
     case "engagement":
-      return "Aktywność dotycząca posta";
+      return tx(lang, "Aktywność dotycząca posta");
     case "lead":
-      return "Kontakty";
+      return tx(lang, "Kontakty");
     case "message":
-      return "Rozpoczęte rozmowy";
+      return tx(lang, "Rozpoczęte rozmowy");
     case "call":
-      return "Połączenia";
+      return tx(lang, "Połączenia");
     case "install":
-      return "Instalacje aplikacji";
+      return tx(lang, "Instalacje aplikacji");
     default:
-      return "Wyniki";
+      return tx(lang, "Wyniki");
   }
 }
 

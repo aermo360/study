@@ -5,6 +5,7 @@ import { duplicateAd, duplicateAdSet, emptyAd, newId } from "@/lib/ads/draft";
 import type { Campaign, Issue } from "@/lib/ads/model";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
+import { useTx } from "../i18n";
 import { Icon, Toggle } from "../ui";
 import { AdPreview } from "./AdPreview";
 import { AudienceGauge } from "./AudienceGauge";
@@ -71,6 +72,7 @@ export function Editor({
   jump?: Issue | null;
   onJumped?: (v: null) => void;
 }) {
+  const t = useTx();
   const hasIssue = (prefix: string, level: Issue["level"] = "error") => issues.some((i) => i.level === level && (prefix === "" ? !i.path.startsWith("adSets.") : i.path === prefix || i.path.startsWith(`${prefix}.`)));
   const steps = order(draft);
   const at = Math.max(0, steps.findIndex((s) => same(s, selection)));
@@ -114,28 +116,28 @@ export function Editor({
 
   return (
     <div className="ads-editor">
-      <nav className="ads-tree" aria-label="Struktura kampanii">
+      <nav className="ads-tree" aria-label={t("Struktura kampanii")}>
         <button type="button" className={`ads-tree__item${sel.level === "campaign" ? " is-active" : ""}`} onClick={() => onSelect({ level: "campaign" })}>
           <Icon name="campaign" />
-          <span className="ads-tree__name">{draft.name || "Nowa kampania"}</span>
-          {!draft.on && <small className="ads-muted">wył.</small>}
-          {hasIssue("") && <span className="ads-dot" aria-label="Błędy" />}
+          <span className="ads-tree__name">{draft.name || t("Nowa kampania")}</span>
+          {!draft.on && <small className="ads-muted">{t("wył.")}</small>}
+          {hasIssue("") && <span className="ads-dot" aria-label={t("Błędy")} />}
         </button>
         {draft.adSets.map((s, i) => (
           <div key={s.id} className="ads-tree__group">
             <div className={`ads-tree__item ads-tree__item--set${sel.level === "adSet" && sel.s === i ? " is-active" : ""}`}>
               <button type="button" className="ads-tree__main" onClick={() => onSelect({ level: "adSet", s: i })}>
                 <Icon name="adset" />
-                <span className="ads-tree__name">{s.name || "Zestaw reklam"}</span>
-                {!s.on && <small className="ads-muted">wył.</small>}
-                {hasIssue(`adSets.${i}`) && <span className="ads-dot" aria-label="Błędy" />}
+                <span className="ads-tree__name">{s.name || t("Zestaw reklam")}</span>
+                {!s.on && <small className="ads-muted">{t("wył.")}</small>}
+                {hasIssue(`adSets.${i}`) && <span className="ads-dot" aria-label={t("Błędy")} />}
               </button>
               <span className="ads-tree__tools">
-                <button type="button" className="ads-iconbtn" title="Duplikuj zestaw" aria-label="Duplikuj zestaw" onClick={() => (onChange({ ...draft, adSets: [...draft.adSets.slice(0, i + 1), duplicateAdSet(s, newId), ...draft.adSets.slice(i + 1)] }), onSelect({ level: "adSet", s: i + 1 }))}>
+                <button type="button" className="ads-iconbtn" title={t("Duplikuj zestaw")} aria-label={t("Duplikuj zestaw")} onClick={() => (onChange({ ...draft, adSets: [...draft.adSets.slice(0, i + 1), duplicateAdSet(s, newId), ...draft.adSets.slice(i + 1)] }), onSelect({ level: "adSet", s: i + 1 }))}>
                   <Icon name="copy" size={14} />
                 </button>
                 {draft.adSets.length > 1 && (
-                  <button type="button" className="ads-iconbtn" title="Usuń zestaw" aria-label="Usuń zestaw" onClick={() => window.confirm(`Usunąć zestaw „${s.name || "Zestaw reklam"}” razem z ${s.ads.length === 1 ? "reklamą" : "reklamami"}?`) && (onChange({ ...draft, adSets: draft.adSets.filter((_, j) => j !== i) }), onSelect({ level: "campaign" }))}>
+                  <button type="button" className="ads-iconbtn" title={t("Usuń zestaw")} aria-label={t("Usuń zestaw")} onClick={() => window.confirm(s.ads.length === 1 ? t("Usunąć zestaw „{name}” razem z reklamą?", { name: s.name || t("Zestaw reklam") }) : t("Usunąć zestaw „{name}” razem z reklamami?", { name: s.name || t("Zestaw reklam") })) && (onChange({ ...draft, adSets: draft.adSets.filter((_, j) => j !== i) }), onSelect({ level: "campaign" }))}>
                     <Icon name="trash" size={14} />
                   </button>
                 )}
@@ -145,16 +147,16 @@ export function Editor({
               <div key={a.id} className={`ads-tree__item ads-tree__item--ad${sel.level === "ad" && sel.s === i && sel.a === j ? " is-active" : ""}`}>
                 <button type="button" className="ads-tree__main" onClick={() => onSelect({ level: "ad", s: i, a: j })}>
                   <Icon name="ad" />
-                  <span className="ads-tree__name">{a.name || "Reklama"}</span>
-                  {!a.on && <small className="ads-muted">wył.</small>}
-                  {hasIssue(`adSets.${i}.ads.${j}`) && <span className="ads-dot" aria-label="Błędy" />}
+                  <span className="ads-tree__name">{a.name || t("Reklama")}</span>
+                  {!a.on && <small className="ads-muted">{t("wył.")}</small>}
+                  {hasIssue(`adSets.${i}.ads.${j}`) && <span className="ads-dot" aria-label={t("Błędy")} />}
                 </button>
                 <span className="ads-tree__tools">
-                  <button type="button" className="ads-iconbtn" title="Duplikuj reklamę" aria-label="Duplikuj reklamę" onClick={() => (updateSet(i, { ...s, ads: [...s.ads.slice(0, j + 1), duplicateAd(a, newId), ...s.ads.slice(j + 1)] }), onSelect({ level: "ad", s: i, a: j + 1 }))}>
+                  <button type="button" className="ads-iconbtn" title={t("Duplikuj reklamę")} aria-label={t("Duplikuj reklamę")} onClick={() => (updateSet(i, { ...s, ads: [...s.ads.slice(0, j + 1), duplicateAd(a, newId), ...s.ads.slice(j + 1)] }), onSelect({ level: "ad", s: i, a: j + 1 }))}>
                     <Icon name="copy" size={14} />
                   </button>
                   {s.ads.length > 1 && (
-                    <button type="button" className="ads-iconbtn" title="Usuń reklamę" aria-label="Usuń reklamę" onClick={() => window.confirm(`Usunąć reklamę „${a.name || "Reklama"}”?`) && (updateSet(i, { ...s, ads: s.ads.filter((_, k) => k !== j) }), onSelect({ level: "adSet", s: i }))}>
+                    <button type="button" className="ads-iconbtn" title={t("Usuń reklamę")} aria-label={t("Usuń reklamę")} onClick={() => window.confirm(t("Usunąć reklamę „{name}”?", { name: a.name || t("Reklama") })) && (updateSet(i, { ...s, ads: s.ads.filter((_, k) => k !== j) }), onSelect({ level: "adSet", s: i }))}>
                       <Icon name="trash" size={14} />
                     </button>
                   )}
@@ -162,19 +164,19 @@ export function Editor({
               </div>
             ))}
             <button type="button" className="ads-tree__add" onClick={() => (updateSet(i, { ...s, ads: [...s.ads, emptyAd(newId("a"), scenario.client.page)] }), onSelect({ level: "ad", s: i, a: s.ads.length }))}>
-              <Icon name="plus" size={13} /> Dodaj reklamę
+              <Icon name="plus" size={13} /> {t("Dodaj reklamę")}
             </button>
           </div>
         ))}
         <button type="button" className="ads-tree__add" onClick={addAdSet}>
-          <Icon name="plus" size={13} /> Dodaj zestaw reklam
+          <Icon name="plus" size={13} /> {t("Dodaj zestaw reklam")}
         </button>
       </nav>
 
       <div className="ads-form" key={selKey} ref={formRef}>
         <div className="ads-form__level">
           <Icon name={sel.level === "campaign" ? "campaign" : sel.level === "adSet" ? "adset" : "ad"} />
-          {sel.level === "campaign" ? platform.levels.campaign : sel.level === "adSet" ? platform.levels.adSet : platform.levels.ad}
+          {t(sel.level === "campaign" ? platform.levels.campaign : sel.level === "adSet" ? platform.levels.adSet : platform.levels.ad)}
           {(() => {
             const on = sel.level === "campaign" ? draft.on : sel.level === "ad" ? !!ad?.on : !!set?.on;
             const toggle = (v: boolean) => {
@@ -184,8 +186,8 @@ export function Editor({
             };
             return (
               <label className="ads-form__onoff">
-                <span>{on ? "Włączone" : "Wyłączone"}</span>
-                <Toggle label={`Włącz lub wyłącz: ${sel.level === "campaign" ? "kampania" : sel.level === "adSet" ? "zestaw reklam" : "reklama"}`} on={on} onChange={toggle} />
+                <span>{on ? t("Włączone") : t("Wyłączone")}</span>
+                <Toggle label={sel.level === "campaign" ? t("Włącz lub wyłącz: kampania") : sel.level === "adSet" ? t("Włącz lub wyłącz: zestaw reklam") : t("Włącz lub wyłącz: reklama")} on={on} onChange={toggle} />
               </label>
             );
           })()}
@@ -210,27 +212,27 @@ export function Editor({
 
       <footer className="ads-editor__bar">
         <button type="button" className="ads-btn" onClick={onClose}>
-          Zamknij
+          {t("Zamknij")}
         </button>
         <span className={`ads-save ads-save--${saveState}`}>
-          {saveState === "saved" ? "Wszystkie zmiany zapisane" : saveState === "saving" ? "Zapisywanie…" : saveState === "dirty" ? "Niezapisane zmiany" : "Nie udało się zapisać"}
+          {saveState === "saved" ? t("Wszystkie zmiany zapisane") : saveState === "saving" ? t("Zapisywanie…") : saveState === "dirty" ? t("Niezapisane zmiany") : t("Nie udało się zapisać")}
         </span>
         <span className="ads-editor__nav">
           <button type="button" className="ads-btn" disabled={at === 0} onClick={() => onSelect(steps[at - 1])}>
-            Wstecz
+            {t("Wstecz")}
           </button>
           {at < steps.length - 1 ? (
             <button type="button" className="ads-btn ads-btn--primary" onClick={() => onSelect(steps[at + 1])}>
-              Dalej
+              {t("Dalej")}
             </button>
           ) : (
             <button type="button" className="ads-btn ads-btn--publish" onClick={onReview}>
-              Opublikuj
+              {t("Opublikuj")}
             </button>
           )}
           {at < steps.length - 1 && (
             <button type="button" className="ads-btn ads-btn--publish" onClick={onReview}>
-              Opublikuj
+              {t("Opublikuj")}
             </button>
           )}
         </span>

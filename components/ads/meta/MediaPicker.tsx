@@ -4,6 +4,8 @@ import { useState } from "react";
 import { creativeOf } from "@/lib/ads/creatives/library";
 import type { Aspect, CreativeStyle, MediaRef } from "@/lib/ads/model";
 import { CreativeArt } from "../creative/CreativeArt";
+import type { Vars } from "@/lib/ads/i18n";
+import { useTx } from "../i18n";
 import { Check, Field, Icon, Modal } from "../ui";
 import { useDialogKeys } from "./helpers";
 
@@ -21,7 +23,7 @@ function nearestAspect(w: number, h: number): Aspect {
 }
 
 /** Miniatura pliku w przeglądarce: oryginał nigdy nie trafia na serwer. */
-async function thumbnail(file: File): Promise<{ thumb: string; aspect: Aspect; video: boolean }> {
+async function thumbnail(file: File, t: (pl: string, vars?: Vars) => string): Promise<{ thumb: string; aspect: Aspect; video: boolean }> {
   const video = file.type.startsWith("video/");
   const url = URL.createObjectURL(file);
   try {
@@ -34,13 +36,13 @@ async function thumbnail(file: File): Promise<{ thumb: string; aspect: Aspect; v
             v.currentTime = Math.min(0.5, v.duration / 2 || 0);
           };
           v.onseeked = () => resolve({ el: v, w: v.videoWidth, h: v.videoHeight });
-          v.onerror = () => reject(new Error("Nie udało się odczytać filmu."));
+          v.onerror = () => reject(new Error(t("Nie udało się odczytać filmu.")));
           v.src = url;
         })
       : await new Promise((resolve, reject) => {
           const img = new Image();
           img.onload = () => resolve({ el: img, w: img.naturalWidth, h: img.naturalHeight });
-          img.onerror = () => reject(new Error("Nie udało się odczytać obrazu."));
+          img.onerror = () => reject(new Error(t("Nie udało się odczytać obrazu.")));
           img.src = url;
         });
     const scale = Math.min(1, 360 / Math.max(source.w, source.h));
@@ -56,13 +58,13 @@ async function thumbnail(file: File): Promise<{ thumb: string; aspect: Aspect; v
   }
 }
 
-const STYLES: [CreativeStyle, string][] = [
-  ["product", "Zdjęcie produktu"],
-  ["ugc", "Nagranie/zdjęcie telefonem (UGC)"],
+const styles = (t: (pl: string) => string): [CreativeStyle, string][] => [
+  ["product", t("Zdjęcie produktu")],
+  ["ugc", t("Nagranie/zdjęcie telefonem (UGC)")],
   ["lifestyle", "Lifestyle"],
-  ["text", "Grafika z tekstem"],
-  ["spot", "Spot studyjny"],
-  ["beforeAfter", "Przed i po"],
+  ["text", t("Grafika z tekstem")],
+  ["spot", t("Spot studyjny")],
+  ["beforeAfter", t("Przed i po")],
 ];
 
 export function MediaPicker({
@@ -71,8 +73,8 @@ export function MediaPicker({
   multiple,
   onClose,
   onDone,
-  title = "Wybierz multimedia",
-  libraryLabel = "Konto (biblioteka)",
+  title,
+  libraryLabel: libraryProp,
   allowUpload = true,
 }: {
   available: string[];
@@ -85,6 +87,8 @@ export function MediaPicker({
   /** Spark Ads: tylko istniejące posty z konta, bez przesyłania plików. */
   allowUpload?: boolean;
 }) {
+  const t = useTx();
+  const libraryLabel = libraryProp ?? t("Konto (biblioteka)");
   const [tab, setTab] = useState<"library" | "upload">("library");
   useDialogKeys(onClose);
   const [picked, setPicked] = useState<MediaRef[]>(selected);
@@ -104,16 +108,16 @@ export function MediaPicker({
   return (
     <Modal
       wide
-      title={title}
+      title={title ?? t("Wybierz multimedia")}
       onClose={onClose}
       footer={
         <>
-          <span className="ads-muted">{picked.length ? `Wybrano: ${picked.length}` : "Nic nie wybrano"}</span>
+          <span className="ads-muted">{picked.length ? t("Wybrano: {n}", { n: picked.length }) : t("Nic nie wybrano")}</span>
           <button type="button" className="ads-btn" onClick={onClose}>
-            Anuluj
+            {t("Anuluj")}
           </button>
           <button type="button" className="ads-btn ads-btn--primary" disabled={!picked.length} onClick={() => onDone(picked)}>
-            Gotowe
+            {t("Gotowe")}
           </button>
         </>
       }
@@ -124,7 +128,7 @@ export function MediaPicker({
         </button>
         {allowUpload && (
           <button type="button" role="tab" aria-selected={tab === "upload"} className={tab === "upload" ? "is-active" : ""} onClick={() => setTab("upload")}>
-            Prześlij własny plik
+            {t("Prześlij własny plik")}
           </button>
         )}
       </div>
@@ -132,7 +136,7 @@ export function MediaPicker({
         <div className="ads-library">
           {available.length === 0 && uploads.length === 0 && (
             <p className="ads-muted ads-library__empty">
-              {allowUpload ? "W bibliotece tego konta nie ma pasujących plików. Prześlij własny plik w drugiej zakładce." : "Na tym koncie nie ma pasujących plików."}
+              {allowUpload ? t("W bibliotece tego konta nie ma pasujących plików. Prześlij własny plik w drugiej zakładce.") : t("Na tym koncie nie ma pasujących plików.")}
             </p>
           )}
           {uploads.map((m) => {
@@ -145,7 +149,7 @@ export function MediaPicker({
                 </span>
                 <span className="ads-library__name">{m.name}</span>
                 <span className="ads-library__meta">
-                  Twój plik · {m.declared.video ? "Film" : "Obraz"} · {m.aspect}
+                  {t("Twój plik")} · {m.declared.video ? t("Film") : t("Obraz")} · {m.aspect}
                 </span>
                 {on && (
                   <span className="ads-library__check">
@@ -166,7 +170,7 @@ export function MediaPicker({
                 </span>
                 <span className="ads-library__name">{c.file}</span>
                 <span className="ads-library__meta">
-                  {c.kind === "video" ? `Film · ${c.seconds} s` : "Obraz"} · {c.aspect}
+                  {c.kind === "video" ? `${t("Film")} · ${c.seconds} s` : t("Obraz")} · {c.aspect}
                 </span>
                 {on && (
                   <span className="ads-library__check">
@@ -179,7 +183,7 @@ export function MediaPicker({
         </div>
       ) : (
         <div className="ads-upload">
-          <p className="ads-muted">Plik zostaje na Twoim komputerze: do symulatora trafia tylko mała miniatura. Symulator nie widzi treści pliku, więc opisz go poniżej.</p>
+          <p className="ads-muted">{t("Plik zostaje na Twoim komputerze: do symulatora trafia tylko mała miniatura. Symulator nie widzi treści pliku, więc opisz go poniżej.")}</p>
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm"
@@ -188,10 +192,10 @@ export function MediaPicker({
               if (!f) return;
               setError("");
               try {
-                const t = await thumbnail(f);
-                setUpload({ ...t, name: f.name.slice(0, 100) });
+                const th = await thumbnail(f, t);
+                setUpload({ ...th, name: f.name.slice(0, 100) });
               } catch (err) {
-                setError(err instanceof Error ? err.message : "Nie udało się odczytać pliku.");
+                setError(err instanceof Error ? err.message : t("Nie udało się odczytać pliku."));
               }
             }}
           />
@@ -204,18 +208,18 @@ export function MediaPicker({
                 <p>
                   <strong>{upload.name}</strong>
                   <br />
-                  {upload.video ? "Film" : "Obraz"} · proporcje {upload.aspect}
+                  {upload.video ? t("Film") : t("Obraz")} · {t("proporcje {aspect}", { aspect: upload.aspect })}
                 </p>
-                <Field label="Co jest na kreacji?">
+                <Field label={t("Co jest na kreacji?")}>
                   <select className="ads-select" value={style} onChange={(e) => setStyle(e.target.value as CreativeStyle)}>
-                    {STYLES.map(([v, l]) => (
+                    {styles(t).map(([v, l]) => (
                       <option key={v} value={v}>
                         {l}
                       </option>
                     ))}
                   </select>
                 </Field>
-                <Check label={upload.video ? "Mocny początek: coś się dzieje w 1. sekundzie" : "Przyciąga wzrok od razu (hook)"} checked={hook} onChange={setHook} />
+                <Check label={upload.video ? t("Mocny początek: coś się dzieje w 1. sekundzie") : t("Przyciąga wzrok od razu (hook)")} checked={hook} onChange={setHook} />
                 <button
                   type="button"
                   className="ads-btn ads-btn--primary"
@@ -227,12 +231,12 @@ export function MediaPicker({
                     setTab("library");
                   }}
                 >
-                  Dodaj do reklamy
+                  {t("Dodaj do reklamy")}
                 </button>
               </div>
             </div>
           )}
-          {uploads.length > 0 && <p className="ads-muted">Przesłane pliki ({uploads.length}) są w zakładce „{libraryLabel}”: tam je zaznaczysz albo odznaczysz.</p>}
+          {uploads.length > 0 && <p className="ads-muted">{t("Przesłane pliki ({n}) są w zakładce „{tab}”: tam je zaznaczysz albo odznaczysz.", { n: uploads.length, tab: libraryLabel })}</p>}
         </div>
       )}
     </Modal>

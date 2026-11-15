@@ -5,6 +5,7 @@ import type { Campaign, Decision, Grade } from "@/lib/ads/model";
 import { PLATFORMS } from "@/lib/ads/platforms";
 import { metaPlatform } from "@/lib/ads/platforms/meta";
 import { goalOf, labelOf, objectiveOf } from "@/lib/ads/platforms/types";
+import type { Vars } from "@/lib/ads/i18n";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
 import type { SimResult } from "@/lib/ads/simulate";
 import { MediaThumb } from "../creative/CreativeArt";
@@ -13,38 +14,53 @@ import { TikTokTable } from "../tiktok/CampaignTable";
 import { CampaignsTable, KeywordsTable, ShareCards, TermsTable } from "../google/Tables";
 import { summaryRows } from "../google/Wizard";
 import { DailyBreakdown, GradeView, StoreReport } from "../Report";
+import { useTx } from "../i18n";
 
 /** Kampania studenta w panelu: ocena, tabela, wyniki i streszczenie ustawień. */
 export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisions }: { campaign: Campaign; draftOnly: boolean; sim: SimResult | null; grade: Grade | null; scenario: PublicScenario; decisions: Decision[] }) {
   const p = PLATFORMS[scenario.platform] ?? metaPlatform;
   if (p.id === "google") return <GoogleReadonly campaign={c} draftOnly={draftOnly} sim={sim} grade={grade} scenario={scenario} decisions={decisions} />;
+  return <PlatformReadonly campaign={c} draftOnly={draftOnly} sim={sim} grade={grade} scenario={scenario} decisions={decisions} />;
+}
+
+/** Kampania Meta albo TikTok w panelu. */
+function PlatformReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisions }: { campaign: Campaign; draftOnly: boolean; sim: SimResult | null; grade: Grade | null; scenario: PublicScenario; decisions: Decision[] }) {
+  const t = useTx();
+  const p = PLATFORMS[scenario.platform] ?? metaPlatform;
   const tiktok = p.id === "tiktok";
-  const auto = tiktok ? "automatyczne" : "Advantage+";
+  const auto = tiktok ? t("automatyczne") : "Advantage+";
+  const budgetKind = (kind: string | undefined) => (kind === "daily" ? t("dziennie") : t("całkowity"));
   return (
     <div className="ads-root" style={{ minHeight: 0, background: "transparent" }}>
       <div className="ads-page" style={{ padding: 0 }}>
         {tiktok ? <TikTokTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} /> : <CampaignTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />}
         <div className="ads-grid">
-          {grade ? <GradeView grade={grade} maxPoints={scenario.maxPoints} /> : <section className="ads-card">Brak oceny (szkic albo rundy jeszcze trwają).</section>}
+          {grade ? <GradeView grade={grade} maxPoints={scenario.maxPoints} /> : <section className="ads-card">{t("Brak oceny (szkic albo rundy jeszcze trwają).")}</section>}
           <div className="ads-stack">
             {sim && <StoreReport sim={sim} scenario={scenario} />}
             <section className="ads-card">
-              <h3>Ustawienia</h3>
+              <h3>{t("Ustawienia")}</h3>
               <p>
-                Cel: <strong>{objectiveOf(p, c.objective)?.label ?? "—"}</strong> · kategorie specjalne: {c.specialCategories.length ? c.specialCategories.map((x) => labelOf(p.specialCategories, x)).join(", ") : "brak"} · {tiktok ? "optymalizacja budżetu kampanii" : "budżet kampanii Advantage+"}:{" "}
-                {c.campaignBudget ? `tak (${c.budget?.amount} zł, ${c.budget?.kind === "daily" ? "dziennie" : "całkowity"})` : "nie"}
+                {t("Cel:")} <strong>{c.objective && objectiveOf(p, c.objective) ? t(objectiveOf(p, c.objective)!.label) : "—"}</strong> · {t("kategorie specjalne:")}{" "}
+                {c.specialCategories.length ? c.specialCategories.map((x) => t(labelOf(p.specialCategories, x))).join(", ") : t("brak")} · {tiktok ? t("optymalizacja budżetu kampanii") : t("budżet kampanii Advantage+")}:{" "}
+                {c.campaignBudget ? t("tak ({amount} zł, {kind})", { amount: c.budget?.amount ?? "—", kind: budgetKind(c.budget?.kind) }) : t("nie")}
               </p>
               {c.adSets.map((s) => (
                 <div key={s.id} style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--ads-line-2)" }}>
-                  <strong>{s.name}</strong> {!s.on && <span className="ads-muted">(wyłączony)</span>}
+                  <strong>{s.name}</strong> {!s.on && <span className="ads-muted">{t("(wyłączony)")}</span>}
                   <p className="ads-muted">
-                    {goalOf(p, c.objective, s.conversionLocation, s.performanceGoal)?.label ?? s.performanceGoal} · piksel: {s.pixel ? `tak, ${labelOf(p.events, s.event)}` : "nie"} · budżet: {c.campaignBudget ? "kampanii" : `${s.budget?.amount ?? "—"} zł ${s.budget?.kind === "daily" ? "dziennie" : "całkowity"}`} · {s.start} → {s.end ?? "bez końca"}
+                    {goalOf(p, c.objective, s.conversionLocation, s.performanceGoal) ? t(goalOf(p, c.objective, s.conversionLocation, s.performanceGoal)!.label) : s.performanceGoal} · {t("piksel:")}{" "}
+                    {s.pixel ? t("tak, {event}", { event: t(labelOf(p.events, s.event)) }) : t("nie")} · {t("budżet:")}{" "}
+                    {c.campaignBudget ? t("kampanii") : t("{amount} zł {kind}", { amount: s.budget?.amount ?? "—", kind: budgetKind(s.budget?.kind) })} · {s.start} → {s.end ?? t("bez końca")}
                   </p>
                   <p className="ads-muted">
                     {s.audience.advantagePlus ? `${auto} · ` : ""}
-                    {s.audience.locations.map((l) => `${geoOf(l.id)?.label ?? l.id}${l.radiusKm ? ` +${l.radiusKm} km` : ""}`).join(", ")} · {s.audience.ageMin}–{s.audience.ageMax === 65 ? "65+" : s.audience.ageMax} · {s.audience.gender === "all" ? "wszyscy" : s.audience.gender === "male" ? "mężczyźni" : "kobiety"}
-                    {s.audience.interests.length ? ` · ${s.audience.interests.map((i) => interestOf(i)?.label ?? i).join(", ")}` : ""} · umiejscowienia: {s.placements.advantage ? auto : s.placements.selected.map((x) => p.placements.find((pl) => pl.id === x)?.label ?? x).join(", ")}
-                    {tiktok && ` · system: ${s.devices === "android" ? "Android" : s.devices === "ios" ? "iOS" : "wszystkie"} · dayparting: ${s.dayparting ? `${s.dayparting.length} z 168 godzin` : "cały dzień"}`}
+                    {s.audience.locations.map((l) => `${geoOf(l.id) ? t(geoOf(l.id)!.label) : l.id}${l.radiusKm ? ` +${l.radiusKm} km` : ""}`).join(", ")} · {s.audience.ageMin}–{s.audience.ageMax === 65 ? "65+" : s.audience.ageMax} ·{" "}
+                    {s.audience.gender === "all" ? t("wszyscy") : s.audience.gender === "male" ? t("mężczyźni") : t("kobiety")}
+                    {s.audience.interests.length ? ` · ${s.audience.interests.map((i) => (interestOf(i) ? t(interestOf(i)!.label) : i)).join(", ")}` : ""} · {t("umiejscowienia:")}{" "}
+                    {s.placements.advantage ? auto : s.placements.selected.map((x) => { const pl = p.placements.find((y) => y.id === x); return pl ? t(pl.label) : x; }).join(", ")}
+                    {tiktok &&
+                      ` · ${t("system:")} ${s.devices === "android" ? "Android" : s.devices === "ios" ? "iOS" : t("wszystkie")} · dayparting: ${s.dayparting ? t("{n} z 168 godzin", { n: s.dayparting.length }) : t("cały dzień")}`}
                   </p>
                   {s.ads.map((a) => (
                     <div key={a.id} style={{ display: "flex", gap: 10, marginTop: 8 }}>
@@ -54,10 +70,10 @@ export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario,
                         ))}
                       </div>
                       <div>
-                        <strong>{a.name}</strong> {tiktok && <span className="ads-muted">{a.spark ? "Spark Ads" : "własna tożsamość"}: {a.identity || "—"}</span>}
+                        <strong>{a.name}</strong> {tiktok && <span className="ads-muted">{a.spark ? "Spark Ads" : t("własna tożsamość")}: {a.identity || "—"}</span>}
                         <p style={{ fontSize: 13 }}>{a.primaryText}</p>
                         <p className="ads-muted">
-                          {a.headline} · {labelOf(p.ctas, a.cta)} · {a.url}
+                          {a.headline} · {t(labelOf(p.ctas, a.cta))} · {a.url}
                           {a.urlParams ? `?${a.urlParams}` : ""}
                         </p>
                       </div>
@@ -68,11 +84,11 @@ export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario,
             </section>
             {decisions.length > 0 && (
               <section className="ads-card">
-                <h3>Decyzje w rundach</h3>
+                <h3>{t("Decyzje w rundach")}</h3>
                 <ul>
                   {decisions.map((d, i) => (
                     <li key={i}>
-                      dzień {d.day}: {decisionText(d)}
+                      {t("dzień {day}:", { day: d.day })} {decisionText(d, t)}
                     </li>
                   ))}
                 </ul>
@@ -86,25 +102,26 @@ export function CampaignReadonly({ campaign: c, draftOnly, sim, grade, scenario,
   );
 }
 
-function decisionText(d: Decision): string {
+function decisionText(d: Decision, t: (pl: string, vars?: Vars) => string): string {
   switch (d.kind) {
     case "toggle":
-      return `${d.on ? "włącz" : "wyłącz"} ${d.target}`;
+      return d.on ? t("włącz {target}", { target: d.target }) : t("wyłącz {target}", { target: d.target });
     case "budget":
-      return `budżet ${d.target} → ${d.amount} zł`;
+      return t("budżet {target} → {amount} zł", { target: d.target, amount: d.amount });
     case "swap":
-      return `kreacja ${d.target} → ${d.mediaId}`;
+      return t("kreacja {target} → {media}", { target: d.target, media: d.mediaId });
     case "negative":
-      return `wykluczające słowo kluczowe ${d.text}`;
+      return t("wykluczające słowo kluczowe {text}", { text: d.text });
     case "keyword":
-      return `słowo kluczowe ${d.text} w grupie ${d.target}`;
+      return t("słowo kluczowe {text} w grupie {target}", { text: d.text, target: d.target });
     case "bid":
-      return `stawka ${d.target} → ${d.amount} zł`;
+      return t("stawka {target} → {amount} zł", { target: d.target, amount: d.amount });
   }
 }
 
 /** Kampania Google w panelu: tabela kampanii, udział w wyświetleniach, słowa z Wynikiem jakości, wyszukiwane hasła i ustawienia. */
 function GoogleReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisions }: { campaign: Campaign; draftOnly: boolean; sim: SimResult | null; grade: Grade | null; scenario: PublicScenario; decisions: Decision[] }) {
+  const t = useTx();
   return (
     <div className="ads-root" style={{ minHeight: 0, background: "transparent" }}>
       <div className="ads-gg" style={{ background: "transparent" }}>
@@ -112,11 +129,11 @@ function GoogleReadonly({ campaign: c, draftOnly, sim, grade, scenario, decision
           <CampaignsTable c={c.google ? c : null} sim={sim} draftOnly={draftOnly} />
           {sim && <ShareCards sim={sim} />}
           <div className="ads-grid">
-            {grade ? <GradeView grade={grade} maxPoints={scenario.maxPoints} /> : <section className="ads-card">Brak oceny (szkic albo rundy jeszcze trwają).</section>}
+            {grade ? <GradeView grade={grade} maxPoints={scenario.maxPoints} /> : <section className="ads-card">{t("Brak oceny (szkic albo rundy jeszcze trwają).")}</section>}
             <div className="ads-stack">
               {sim && <StoreReport sim={sim} scenario={scenario} />}
               <section className="ads-card">
-                <h3>Ustawienia</h3>
+                <h3>{t("Ustawienia")}</h3>
                 {summaryRows(c).map((sec) => (
                   <div key={sec.section} style={{ marginTop: 8 }}>
                     <strong>{sec.section}</strong>
@@ -130,11 +147,11 @@ function GoogleReadonly({ campaign: c, draftOnly, sim, grade, scenario, decision
               </section>
               {decisions.length > 0 && (
                 <section className="ads-card">
-                  <h3>Decyzje w rundach</h3>
+                  <h3>{t("Decyzje w rundach")}</h3>
                   <ul>
                     {decisions.map((d, i) => (
                       <li key={i}>
-                        dzień {d.day}: {decisionText(d)}
+                        {t("dzień {day}:", { day: d.day })} {decisionText(d, t)}
                       </li>
                     ))}
                   </ul>
@@ -150,7 +167,7 @@ function GoogleReadonly({ campaign: c, draftOnly, sim, grade, scenario, decision
               {s.ads.map((a) => (
                 <div key={a.id} style={{ marginTop: 8 }}>
                   <p className="ads-muted">{a.url}</p>
-                  <p style={{ fontSize: 13 }}>{a.rsa?.headlines.map((h) => `${h.text}${h.pin ? ` [poz. ${h.pin}]` : ""}`).join(" | ")}</p>
+                  <p style={{ fontSize: 13 }}>{a.rsa?.headlines.map((h) => `${h.text}${h.pin ? ` ${t("[poz. {n}]", { n: h.pin })}` : ""}`).join(" | ")}</p>
                   <p className="ads-muted">{a.rsa?.descriptions.map((d) => d.text).join(" · ")}</p>
                 </div>
               ))}

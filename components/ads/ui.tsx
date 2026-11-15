@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { short } from "@/lib/ads/format";
+import { useTx } from "./i18n";
 
 /** Proste kontrolki w stylu menedżerów reklam (klasy w app/gra/ads.css, zakres .ads-root). */
+
+/** Skrót dużych liczb („1,2 mln”, „340 tys.”) z jednostką w języku gracza. */
+export function useShort(): (n: number) => string {
+  const t = useTx();
+  return (n: number) => short(n).replace(/ mln$/, ` ${t("mln")}`).replace(/ tys\.$/, ` ${t("tys.")}`);
+}
 
 type IconName =
   | "campaign"
@@ -96,12 +104,13 @@ export function Toggle({ on, onChange, label, disabled }: { on: boolean; onChang
 }
 
 /** Ikonka „i”: wyjaśnienie pojęcia po polsku (główna warstwa nauki w symulatorze). */
-export function InfoTip({ children, label = "Co to znaczy?" }: { children: ReactNode; label?: string }) {
+export function InfoTip({ children, label }: { children: ReactNode; label?: string }) {
+  const t = useTx();
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
     <span className="ads-tip" onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)} onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}>
-      <button type="button" className="ads-tip__btn" aria-label={label} aria-describedby={open ? id : undefined} onClick={() => setOpen((o) => !o)} onBlur={() => setOpen(false)}>
+      <button type="button" className="ads-tip__btn" aria-label={label ?? t("Co to znaczy?")} aria-describedby={open ? id : undefined} onClick={() => setOpen((o) => !o)} onBlur={() => setOpen(false)}>
         <Icon name="info" size={14} />
       </button>
       {open && (
@@ -115,12 +124,13 @@ export function InfoTip({ children, label = "Co to znaczy?" }: { children: React
 
 /** Plakietka „Advantage+ włączone” jak w kreatorze Meta. */
 export function AdvantagePill({ on = true }: { on?: boolean }) {
+  const t = useTx();
   return on ? (
     <span className="ads-adv">
-      <Icon name="spark" size={12} /> Advantage+ włączone
+      <Icon name="spark" size={12} /> {t("Advantage+ włączone")}
     </span>
   ) : (
-    <span className="ads-adv ads-adv--off">Advantage+ wyłączone</span>
+    <span className="ads-adv ads-adv--off">{t("Advantage+ wyłączone")}</span>
   );
 }
 
@@ -194,13 +204,14 @@ export function Check({ checked, onChange, label, help }: { checked: boolean; on
 }
 
 export function Modal({ title, onClose, children, footer, wide }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
+  const t = useTx();
   return (
     <div className="ads-modal" role="dialog" aria-modal="true" aria-label={title} onKeyDown={(e) => e.key === "Escape" && onClose()}>
       <div className="ads-modal__backdrop" onClick={onClose} />
       <div className={`ads-modal__card${wide ? " is-wide" : ""}`}>
         <header className="ads-modal__head">
           <h2>{title}</h2>
-          <button type="button" className="ads-iconbtn" aria-label="Zamknij" onClick={onClose}>
+          <button type="button" className="ads-iconbtn" aria-label={t("Zamknij")} onClick={onClose}>
             <Icon name="close" />
           </button>
         </header>
