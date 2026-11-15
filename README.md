@@ -88,6 +88,7 @@ Jeden silnik, dwie paczki gier (`lib/game/packs/`): `html` i `seo`. Gra HTML: 6 
 1. Panel → **Gra** → „Nowa gra”: wybór gry (HTML/CSS albo SEO), czas (domyślnie 90 albo 45 min), czat włączony lub nie, maks. osób w drużynie, nazwy drużyn, karty chaosu.
 2. „Otwórz rzutnik ↗” na projektor: duży kod, potem wyścig drużyn, top 10 i feed, na koniec podium i nagrody.
 3. Studenci wchodzą na `/gra`, wpisują kod, nick, emoji i wybierają drużynę. Dostają 4-cyfrowy PIN do powrotu po zamknięciu przeglądarki (nick + PIN).
+   - **Drużyny zakładane przez studentów** (każda gra): w „Nowa gra” wybierz „Studenci zakładają własne” i limit drużyn. Przy dołączaniu jest „Załóż drużynę” (nazwa 2–24 znaki, wolne emoji), w lobby „Zmień drużynę”. Pusta drużyna założona przez studenta znika. Nazwy i nicki z przekleństwami są odrzucane (`isOffensive` w `lib/game/censor.ts`), reguły w `lib/game/teams.ts`. Na stronie gry przełącznik trybu, dodawanie, zmiana nazwy i usuwanie pustych drużyn.
 4. „▶ Start”, w razie potrzeby „⏸ Pauza” (odpowiedzi są wtedy odrzucane), „+10 min”, „🏁 Koniec”.
 5. Po grze: „Co sprawia problem” (pojęcia z największym odsetkiem błędów, 5 najtrudniejszych zadań) i „Wyniki CSV”.
 
@@ -120,6 +121,18 @@ Odtworzone panele reklamowe Meta, TikTok i Google Ads (kampania w sieci wyszukiw
 - **Piaskownica prowadzącego** (`/symulator`, zakładka „Symulator” w panelu, za logowaniem jak `/panel`): wszystkie gotowe scenariusze wszystkich platform bez sesji gry i bez punktów, w pierwszym wariancie. Workspace dostaje „backend” (`components/ads/backend.ts`): w grze akcje sesji (`gameBackend`), w piaskownicy `components/ads/sandbox/sandboxBackend.ts` — stan każdego scenariusza w `localStorage` tej przeglądarki, a sprawdzenie, ocena i symulacja bezstanowo w `app/symulator/actions.ts` (scenariusze i ukryte cechy zostają na serwerze). Wyniki dla gry i piaskownicy liczy wspólne `lib/ads/results.ts`. Przycisk „Wzorcowe rozwiązanie” wczytuje `Scenario.reference` (tylko po zalogowaniu; uczniom nigdy nie trafia do przeglądarki).
 - Panel: `components/ads/panel/*`, akcje `app/panel/gra/ads-actions.ts`, podgląd kampanii `/panel/gra/[id]/kampania/[campaignId]`. Style: `app/gra/ads.css` (zakres `.ads-root`, tokeny `--ads-*`; TikTok w zakresie `.ads-tt` z tokenami `--ads-tiktok-*`, Google w `.ads-gg` z tokenami `--ads-google-*`, na które przemapowane są ogólne `--ads-*`).
 - Presety zajęć: `presets` w `lib/ads/scenarios/registry.ts` (Zajęcia 1 i 2: Meta; „Zajęcia 10.01.2027”: TikTok; „Zajęcia 10.01.2027: Google Ads”: brief i napraw konto; „Google Ads: rundy optymalizacji”). Prezentacje do zajęć: `sma-cw-2` (Meta), `sma-cw-3` (TikTok), `sma-cw-4` (Google Ads).
+
+## Gra „Wojna agencji” (paczka `agencje`, Social media Ads)
+
+Drużynowa gra na ok. 70 minut zbudowana na symulatorze kampanii. Drużyny to agencje reklamowe (domyślnie zakładane przez studentów), klienci pojawiają się na mapie miasta, a kampanie robi się w tych samych menedżerach Meta, TikToka i Google co w symulatorze. Deck z zasadami: `gra-agencje`.
+
+**Jak poprowadzić:** Panel → Gra → „Wojna agencji” (70 min, do 4 osób w agencji) → „Otwórz rzutnik” → po zasadach „▶ Start”. Rundy przełączają się same z zegarem (26%, 52%, 76% czasu); w karcie „Wojna agencji” na stronie gry jest „Następna runda teraz”, wybór wydarzenia kryzysu w rundzie 3, tabela agencji ze zleceniami i podglądem kampanii. „Wyniki CSV” daje agencje i zlecenia.
+
+**Zasady (`lib/agency/rules.ts`, testy obok):** klient przyjmuje najwyżej 2 agencje (przetarg), agencja prowadzi najwyżej 2 otwarte zlecenia. Przychód = honorarium × ocena kampanii + 10% dodatniego zysku klienta; lepsza ocena u klienta obsługiwanego przez dwie agencje daje +20% honorarium („klient poleca”). Gwiazdka reputacji za zlecenie z oceną ≥ 70%, klienci premium wymagają dwóch. Usługi za gotówkę: konsultacja stratega (pierwszy błąd z oceny szkicu), druga szansa (publikacja bez kary), badanie rynku (najlepsze materiały klienta). Runda 2 to Black Friday, runda 3 wydarzenie kryzysu, runda 4 finał: jeden klient na trzy platformy z podziałem budżetu (premia za bliskość ukrytego optimum). Ranking: gotówka, przy remisie gwiazdki; puste drużyny pomijane.
+
+**Stery:** kampanię zlecenia edytuje jedna osoba (`ad_campaigns.holder_player_id`). Zapis i publikacja tylko ze sterami; reszta drużyny widzi podgląd na żywo (`CampaignReadonly`, odświeżany przy zmianie rewizji). Stery podtrzymuje odpytywanie stanu z otwartą kampanią (`?k=<id>`); bez sygnału przez 60 s są wolne.
+
+**Kod:** klienci w `lib/agency/clients.ts` (scenariusz symulatora, runda, honorarium, miejsce na mapie), baza w `lib/agency/data.ts` (tabele `agency_state`, `agency_contracts`, `agency_purchases`; kampanie zleceń w `ad_campaigns` z `contract_id`), runda z zegara w `lib/agency/phase.ts`, ranking w `lib/agency/ranking.ts`. Akcje gracza `app/gra/agency-actions.ts` (bez `t("…")`, tylko po polsku), stan co 3 s `GET /api/gra/[code]/agencje`, rzutnik `GET /api/gra/[code]/agencje/ekran`. Interfejs `components/agency/` (`AgencyClient`, `CityMap`, `AgencyProjector`, `AgencyPanel`, `teamBackend` dla workspace'ów symulatora), style `app/gra/agency.css` (zakres `.agency-root`, tokeny `--agency-*`). Wariant scenariusza i ziarno symulacji liczą się od drużyny, nie od gracza.
 
 ## Wdrożenie (Hetzner 157.180.18.130)
 
