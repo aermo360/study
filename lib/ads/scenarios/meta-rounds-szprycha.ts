@@ -3,6 +3,7 @@
  * Ukryte lekcje: wąski zestaw utknie w ograniczonej fazie nauki, jedna reklama jest odrzucona,
  * reklama we Wrocławiu wypala się przy rosnącej częstotliwości, dobry zestaw jest ograniczony budżetem.
  */
+import { tx, type Lang } from "../i18n";
 import type { Scenario } from "../scenario-types";
 import { ad, adSet, audience, campaign, lib, UTM } from "./build";
 
@@ -10,7 +11,7 @@ const page = "Szprycha Rowery";
 const URL = "https://szprycha.pl/prezenty";
 const START = "2026-12-01";
 
-export function szprychaRounds(): Scenario {
+export function szprychaRounds(lang?: Lang): Scenario {
   const running = campaign({
     id: "c-xmas",
     name: "Szprycha | Sprzedaż | Święta 2026",
@@ -54,26 +55,26 @@ export function szprychaRounds(): Scenario {
     id: "meta-rounds-szprycha",
     platform: "meta",
     kind: "rounds",
-    title: "Szprycha: rundy optymalizacji",
-    lead: "Kampania świąteczna działa od 3 dni. Co wyłączyć, co skalować, co podmienić?",
+    title: tx(lang, "Szprycha: rundy optymalizacji"),
+    lead: tx(lang, "Kampania świąteczna działa od 3 dni. Co wyłączyć, co skalować, co podmienić?"),
     minutes: 45,
     maxPoints: 100,
     ready: true,
-    client: { name: "Szprycha", industry: "Sklep i serwis rowerowy", page, about: "Sklep internetowy z rowerami i akcesoriami oraz serwis we Wrocławiu." },
+    client: { name: "Szprycha", industry: tx(lang, "Sklep i serwis rowerowy"), page, about: tx(lang, "Sklep internetowy z rowerami i akcesoriami oraz serwis we Wrocławiu.") },
     today: "2026-12-03",
     brief: {
       goal: "sales",
       paragraphs: [
-        "Kampania świąteczna działa od 1 grudnia i potrwa do 12 grudnia (potem nie zdążymy z wysyłką przed świętami).",
-        "Co kilka dni dostajecie wyniki. Możecie wyłączać i włączać zestawy i reklamy, zmieniać budżety zestawów i podmieniać kreacje na inne z biblioteki.",
-        "Liczy się zysk: przychód × marża (35%) minus wydatki na reklamę. Łączny budżet możecie zmieniać, ale każda złotówka musi się zwrócić.",
+        tx(lang, "Kampania świąteczna działa od 1 grudnia i potrwa do 12 grudnia (potem nie zdążymy z wysyłką przed świętami)."),
+        tx(lang, "Co kilka dni dostajecie wyniki. Możecie wyłączać i włączać zestawy i reklamy, zmieniać budżety zestawów i podmieniać kreacje na inne z biblioteki."),
+        tx(lang, "Liczy się zysk: przychód × marża (35%) minus wydatki na reklamę. Łączny budżet możecie zmieniać, ale każda złotówka musi się zwrócić."),
       ],
       facts: [
-        { label: "Cel", value: "Zysk ze sprzedaży przed świętami" },
-        { label: "Okres", value: "1–12 grudnia 2026" },
-        { label: "Średni koszyk", value: "260 zł" },
-        { label: "Marża", value: "35%" },
-        { label: "Opłacalny koszt zakupu", value: "do ok. 90 zł" },
+        { label: tx(lang, "Cel"), value: tx(lang, "Zysk ze sprzedaży przed świętami") },
+        { label: tx(lang, "Okres"), value: tx(lang, "1–12 grudnia 2026") },
+        { label: tx(lang, "Średni koszyk"), value: "260 zł" },
+        { label: tx(lang, "Marża"), value: "35%" },
+        { label: tx(lang, "Opłacalny koszt zakupu"), value: tx(lang, "do ok. {amount}", { amount: "90 zł" }) },
       ],
       domain: "szprycha.pl",
       aov: 260,
@@ -82,7 +83,7 @@ export function szprychaRounds(): Scenario {
       start: START,
       end: "2026-12-12",
       cpa: 45,
-      outcome: "Zakupy",
+      outcome: tx(lang, "Zakupy"),
     },
     truth: {
       geo: [{ id: "PL" }],
@@ -113,10 +114,10 @@ export function szprychaRounds(): Scenario {
         { day: 10, kind: "budget", target: "s-broad", amount: 105 },
       ],
       lessons: [
-        "Zestaw „kolarstwo górskie” jest za wąski i ma słabą kreację (studyjny spot): utknie w ograniczonej fazie nauki.",
-        "Reklama „Schudnij” została odrzucona (obietnica zdrowotna): nie wydaje pieniędzy, ale i nie sprzedaje.",
-        "We Wrocławiu grupa jest mała: częstotliwość rośnie, CTR spada. Pomaga świeża kreacja.",
-        "Szeroki zestaw Advantage+ ma najlepszy koszt zakupu: to tam warto stopniowo dokładać budżet (o 20–25% na raz).",
+        tx(lang, "Zestaw „kolarstwo górskie” jest za wąski i ma słabą kreację (studyjny spot): utknie w ograniczonej fazie nauki."),
+        tx(lang, "Reklama „Schudnij” została odrzucona (obietnica zdrowotna): nie wydaje pieniędzy, ale i nie sprzedaje."),
+        tx(lang, "We Wrocławiu grupa jest mała: częstotliwość rośnie, CTR spada. Pomaga świeża kreacja."),
+        tx(lang, "Szeroki zestaw Advantage+ ma najlepszy koszt zakupu: to tam warto stopniowo dokładać budżet (o 20–25% na raz)."),
       ],
     },
   };

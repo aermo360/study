@@ -4,7 +4,9 @@
  * film z metamorfozą zamiast cennika i stocku. Warianty: miasto i budżet.
  */
 import { emptyCampaign } from "../draft";
+import { tx, type Lang } from "../i18n";
 import type { Scenario } from "../scenario-types";
+import { cityForms } from "./cities";
 import { ad, adSet, audience, campaign, lib, UTM } from "./build";
 
 const CITIES = [
@@ -15,37 +17,38 @@ const CITIES = [
 
 const DOMAIN = "pazurek-groomer.pl";
 
-export function pazurekBrief(variant: number): Scenario {
+export function pazurekBrief(variant: number, lang?: Lang): Scenario {
   const city = CITIES[variant % CITIES.length];
+  const f = cityForms(lang, city.id, { nom: city.name, gen: city.gen, loc: city.loc });
   const page = "Pazurek Groomer";
   const url = `https://${DOMAIN}/rezerwacja`;
   return {
     id: "meta-brief-pazurek",
     platform: "meta",
     kind: "brief",
-    title: "Pazurek: wolne terminy u groomera",
-    lead: "Salon groomerski ma wolne terminy w przyszłym tygodniu. Klient chce rezerwacji, nie polubień.",
+    title: tx(lang, "Pazurek: wolne terminy u groomera"),
+    lead: tx(lang, "Salon groomerski ma wolne terminy w przyszłym tygodniu. Klient chce rezerwacji, nie polubień."),
     minutes: 10,
     maxPoints: 100,
     ready: true,
-    client: { name: "Pazurek", industry: "Salon groomerski (psy i koty)", page, about: `Salon pielęgnacji psów i kotów przy ${city.address} ${city.loc}. Rezerwacja wizyt przez stronę.` },
+    client: { name: "Pazurek", industry: tx(lang, "Salon groomerski (psy i koty)"), page, about: tx(lang, "Salon pielęgnacji psów i kotów przy {address} {loc}. Rezerwacja wizyt przez stronę.", { address: city.address, loc: f.loc }) },
     today: "2027-01-08",
     brief: {
       goal: "leads",
       paragraphs: [
-        `Prowadzimy salon groomerski przy ${city.address} ${city.loc}. Kąpiel, strzyżenie, pazurki. W przyszłym tygodniu (11–17 stycznia) mamy sporo wolnych terminów.`,
-        `Klienci przyjeżdżają z całego miasta, spoza ${city.gen} nikt nie wozi do nas psa. Najczęściej to właściciele psów w wieku 25–54 lata.`,
-        `Budżet: ${city.budget} zł dziennie przez ten tydzień. Wizytę rezerwuje się na stronie ${DOMAIN}/rezerwacja. Piksel Meta jest na stronie i po rezerwacji wysyła zdarzenie „Kontakt”.`,
+        tx(lang, "Prowadzimy salon groomerski przy {address} {loc}. Kąpiel, strzyżenie, pazurki. W przyszłym tygodniu (11–17 stycznia) mamy sporo wolnych terminów.", { address: city.address, loc: f.loc }),
+        tx(lang, "Klienci przyjeżdżają z całego miasta, spoza {city} nikt nie wozi do nas psa. Najczęściej to właściciele psów w wieku 25–54 lata.", { city: f.gen }),
+        tx(lang, "Budżet: {budget} zł dziennie przez ten tydzień. Wizytę rezerwuje się na stronie {page}. Piksel Meta jest na stronie i po rezerwacji wysyła zdarzenie „Kontakt”.", { budget: city.budget, page: `${DOMAIN}/rezerwacja` }),
       ],
       facts: [
-        { label: "Cel", value: "Rezerwacje wizyt na stronie" },
-        { label: "Budżet", value: `${city.budget} zł dziennie` },
-        { label: "Termin", value: "11–17 stycznia 2027" },
-        { label: "Gdzie", value: `${city.name}, ${city.address}` },
-        { label: "Średnia wizyta", value: "130 zł" },
-        { label: "Marża", value: "60%" },
-        { label: "Piksel", value: "Rezerwacja = zdarzenie „Kontakt”" },
-        { label: "Strona", value: url },
+        { label: tx(lang, "Cel"), value: tx(lang, "Rezerwacje wizyt na stronie") },
+        { label: tx(lang, "Budżet"), value: tx(lang, "{amount} dziennie", { amount: `${city.budget} zł` }) },
+        { label: tx(lang, "Termin"), value: tx(lang, "11–17 stycznia 2027") },
+        { label: tx(lang, "Gdzie"), value: `${f.nom}, ${city.address}` },
+        { label: tx(lang, "Średnia wizyta"), value: "130 zł" },
+        { label: tx(lang, "Marża"), value: "60%" },
+        { label: tx(lang, "Piksel"), value: tx(lang, "Rezerwacja = zdarzenie „Kontakt”") },
+        { label: tx(lang, "Strona"), value: url },
       ],
       domain: DOMAIN,
       aov: 130,
@@ -53,7 +56,7 @@ export function pazurekBrief(variant: number): Scenario {
       budget: { kind: "daily", amount: city.budget },
       start: "2027-01-11",
       end: "2027-01-17",
-      outcome: "Rezerwacje wizyt",
+      outcome: tx(lang, "Rezerwacje wizyt"),
     },
     truth: {
       geo: [{ id: city.id }],

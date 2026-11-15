@@ -12,7 +12,7 @@ import "server-only";
 import type { PlatformId } from "../model";
 import { TIKTOK_MIN_DAILY } from "../platforms/tiktok";
 import type { Scenario } from "../scenario-types";
-import { ZAMKNIECI, zamknieciGoogle, zamknieciMeta, zamknieciTikTok } from "./boss-zamknieci";
+import { ZAMKNIECI, zamknieciGoogle, zamknieciMeta, zamknieciSharedBrief, zamknieciTikTok } from "./boss-zamknieci";
 import type { Lang } from "../i18n";
 
 export type BossPlatform = Extract<PlatformId, "meta" | "tiktok" | "google">;
@@ -64,8 +64,15 @@ export function splitAmounts(split: Partial<BossSplit>, total: number = BOSS.tot
 
 /** Scenariusz kanału z kwotą przydzieloną przez drużynę (brief, budżet i wzorzec dostosowane do tej kwoty). */
 export function bossScenario(platform: BossPlatform, amount: number, lang?: Lang): Scenario {
-  void lang; // treść finału w języku gracza: lib/ads/scenarios/boss-zamknieci.ts (przekład treści)
-  return platform === "meta" ? zamknieciMeta(amount) : platform === "tiktok" ? zamknieciTikTok(amount) : zamknieciGoogle(amount);
+  return platform === "meta" ? zamknieciMeta(amount, lang) : platform === "tiktok" ? zamknieciTikTok(amount, lang) : zamknieciGoogle(amount, lang);
+}
+
+/**
+ * Brief finału wspólny dla całej drużyny (ekran podziału budżetu), w języku gracza: akapity i fakty bez kwoty
+ * kanału i bez pozycji budżetu (łączny budżet to BOSS.totalBudget, kwoty kanałów ustala podział).
+ */
+export function bossSharedBrief(lang?: Lang): { paragraphs: string[]; facts: { label: string; value: string }[] } {
+  return zamknieciSharedBrief(lang);
 }
 
 /** Kanały, którym drużyna dała mniej niż minimum platformy (kampanii nie da się opublikować). */

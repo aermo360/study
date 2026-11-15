@@ -1,42 +1,43 @@
 /** Brief: sklep i serwis rowerowy „Szprycha”, sprzedaż w tygodniu Black Friday, wysyłka w całej Polsce. */
 import { emptyCampaign } from "../draft";
 import { zl } from "../format";
+import { tx, type Lang } from "../i18n";
 import type { Scenario } from "../scenario-types";
 import { ad, adSet, audience, campaign, lib, UTM } from "./build";
 
 const BUDGETS = [800, 960, 1120];
 
-export function szprychaBrief(variant: number): Scenario {
+export function szprychaBrief(variant: number, lang?: Lang): Scenario {
   const total = BUDGETS[variant % BUDGETS.length];
   const page = "Szprycha Rowery";
   return {
     id: "meta-brief-szprycha",
     platform: "meta",
     kind: "brief",
-    title: "Szprycha: Black Friday",
-    lead: "Sklep rowerowy chce sprzedać akcesoria i rowery w tygodniu Black Friday.",
+    title: tx(lang, "Szprycha: Black Friday"),
+    lead: tx(lang, "Sklep rowerowy chce sprzedać akcesoria i rowery w tygodniu Black Friday."),
     minutes: 35,
     maxPoints: 100,
     ready: true,
-    client: { name: "Szprycha", industry: "Sklep i serwis rowerowy", page, about: "Sklep internetowy z rowerami, częściami i akcesoriami oraz serwis we Wrocławiu. Wysyłka w całej Polsce." },
+    client: { name: "Szprycha", industry: tx(lang, "Sklep i serwis rowerowy"), page, about: tx(lang, "Sklep internetowy z rowerami, częściami i akcesoriami oraz serwis we Wrocławiu. Wysyłka w całej Polsce.") },
     today: "2026-11-20",
     brief: {
       goal: "sales",
       paragraphs: [
-        "Cześć! Na Black Friday robimy -30% na akcesoria i -15% na rowery w sklepie internetowym szprycha.pl. Wysyłamy w całej Polsce.",
-        `Mamy ${zl(total)} na całą akcję, czyli 8 dni (od poniedziałku 23 do poniedziałku 30 listopada włącznie). Chodzi nam o sprzedaż w sklepie, nie o polubienia.`,
-        "Piksel mamy założony od dawna i mierzy zakupy. Najwięcej kupują osoby, które jeżdżą rekreacyjnie i dojeżdżają rowerem do pracy, w wieku mniej więcej 25–54 lata, kobiety i mężczyźni.",
-        "W bibliotece są nasze materiały: zdjęcia, grafiki i nagranie, które mechanik zrobił telefonem. Wybierzcie, co zadziała najlepiej.",
+        tx(lang, "Cześć! Na Black Friday robimy -30% na akcesoria i -15% na rowery w sklepie internetowym szprycha.pl. Wysyłamy w całej Polsce."),
+        tx(lang, "Mamy {budget} na całą akcję, czyli 8 dni (od poniedziałku 23 do poniedziałku 30 listopada włącznie). Chodzi nam o sprzedaż w sklepie, nie o polubienia.", { budget: zl(total) }),
+        tx(lang, "Piksel mamy założony od dawna i mierzy zakupy. Najwięcej kupują osoby, które jeżdżą rekreacyjnie i dojeżdżają rowerem do pracy, w wieku mniej więcej 25–54 lata, kobiety i mężczyźni."),
+        tx(lang, "W bibliotece są nasze materiały: zdjęcia, grafiki i nagranie, które mechanik zrobił telefonem. Wybierzcie, co zadziała najlepiej."),
       ],
       facts: [
-        { label: "Cel", value: "Sprzedaż w sklepie internetowym" },
-        { label: "Budżet", value: `${zl(total)} na cały okres` },
-        { label: "Termin", value: "23–30 listopada 2026 (8 dni)" },
-        { label: "Rynek", value: "Cała Polska (wysyłka)" },
-        { label: "Średni koszyk", value: "260 zł" },
-        { label: "Marża", value: "35%" },
-        { label: "Koszt zakupu w zeszłym roku", value: "ok. 45 zł" },
-        { label: "Strona", value: "https://szprycha.pl/black-friday" },
+        { label: tx(lang, "Cel"), value: tx(lang, "Sprzedaż w sklepie internetowym") },
+        { label: tx(lang, "Budżet"), value: tx(lang, "{budget} na cały okres", { budget: zl(total) }) },
+        { label: tx(lang, "Termin"), value: tx(lang, "23–30 listopada 2026 (8 dni)") },
+        { label: tx(lang, "Rynek"), value: tx(lang, "Cała Polska (wysyłka)") },
+        { label: tx(lang, "Średni koszyk"), value: "260 zł" },
+        { label: tx(lang, "Marża"), value: "35%" },
+        { label: tx(lang, "Koszt zakupu w zeszłym roku"), value: tx(lang, "ok. {amount}", { amount: "45 zł" }) },
+        { label: tx(lang, "Strona"), value: "https://szprycha.pl/black-friday" },
       ],
       domain: "szprycha.pl",
       aov: 260,
@@ -45,7 +46,7 @@ export function szprychaBrief(variant: number): Scenario {
       start: "2026-11-23",
       end: "2026-11-30",
       cpa: 45,
-      outcome: "Zakupy",
+      outcome: tx(lang, "Zakupy"),
     },
     truth: {
       geo: [{ id: "PL" }],

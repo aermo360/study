@@ -6,7 +6,9 @@
  */
 import { emptyCampaign } from "../draft";
 import { zl } from "../format";
+import { tx, type Lang } from "../i18n";
 import type { Scenario, SearchMarket, SearchQuery } from "../scenario-types";
+import { cityForms } from "./cities";
 import { ad, adSet, audience, campaign, lib, UTM, UTM_TT } from "./build";
 import { adGroup, rsaAd, searchCampaign, searchTruth } from "./google-build";
 
@@ -29,37 +31,54 @@ const DEFAULT_PART = Z.totalBudget / 3;
 const url = (p: string) => `https://${Z.domain}${p}`;
 const page = "Zamknięci Escape Room";
 
-/** Wspólne akapity briefu (ten sam klient, produkt i daty w trzech kampaniach). */
-function sharedParagraphs(part: string): string[] {
+/** Wrocław w formach języka gracza (polskie formy dla polskiej treści). */
+const wroclaw = (lang?: Lang) => cityForms(lang, "PL-WRO", { nom: "Wrocław", gen: "Wrocławia", loc: "we Wrocławiu" });
+
+/**
+ * Wspólne akapity briefu (ten sam klient, produkt i daty w trzech kampaniach). `part` = zdanie o kwocie kanału;
+ * bez niego to brief wspólny dla całej drużyny (ekran podziału budżetu).
+ */
+function sharedParagraphs(lang: Lang | undefined, part: string | null): string[] {
+  const city = wroclaw(lang);
   return [
-    `Mamy trzy pokoje escape room przy ${Z.address} we Wrocławiu, a od 11 stycznia otwieramy czwarty: „Laboratorium”. Gra trwa 60 minut, drużyna to 2–6 osób, cena za pokój od 160 do 200 zł.`,
-    `Gracze rezerwują i płacą online na ${Z.domain}/rezerwacja (to nasza sprzedaż), część dzwoni (${Z.phone}). Przyjeżdżają z Wrocławia, najczęściej osoby 18–44 lata: znajomi, pary, firmy na integrację.`,
-    `Na tydzień otwarcia (11–17 stycznia) mamy ${zl(Z.totalBudget)} na Meta, TikToka i Google razem. Podział ustala Wasza drużyna. ${part}`,
-    "Z poprzednich kampanii: w Google rezerwacja kosztowała ok. 16 zł, ale przy budżecie 300 zł dziennie wydawało się tylko ok. 150 zł dziennie (więcej osób nie szukało). Na Facebooku i Instagramie rezerwacja kosztowała ok. 55 zł, a na TikToku, który próbowaliśmy raz, ok. 75 zł.",
+    tx(lang, "Mamy trzy pokoje escape room przy {address} {loc}, a od 11 stycznia otwieramy czwarty: „Laboratorium”. Gra trwa 60 minut, drużyna to 2–6 osób, cena za pokój od 160 do 200 zł.", { address: Z.address, loc: city.loc }),
+    tx(lang, "Gracze rezerwują i płacą online na {page} (to nasza sprzedaż), część dzwoni ({phone}). Przyjeżdżają z {city}, najczęściej osoby 18–44 lata: znajomi, pary, firmy na integrację.", { page: `${Z.domain}/rezerwacja`, phone: Z.phone, city: city.gen }),
+    [tx(lang, "Na tydzień otwarcia (11–17 stycznia) mamy {budget} na Meta, TikToka i Google razem. Podział ustala Wasza drużyna.", { budget: zl(Z.totalBudget) }), part].filter(Boolean).join(" "),
+    tx(lang, "Z poprzednich kampanii: w Google rezerwacja kosztowała ok. 16 zł, ale przy budżecie 300 zł dziennie wydawało się tylko ok. 150 zł dziennie (więcej osób nie szukało). Na Facebooku i Instagramie rezerwacja kosztowała ok. 55 zł, a na TikToku, który próbowaliśmy raz, ok. 75 zł."),
   ];
 }
 
-function sharedFacts(channel: string, amount: number): { label: string; value: string }[] {
+/** Fakty briefu; bez kanału (`channel` = null) bez obu pozycji budżetu (brief wspólny drużyny). */
+function sharedFacts(lang: Lang | undefined, channel: { name: string; amount: number } | null): { label: string; value: string }[] {
   return [
-    { label: "Cel", value: "Rezerwacje opłacone online" },
-    { label: "Budżet całej akcji", value: `${zl(Z.totalBudget)} (Meta + TikTok + Google)` },
-    { label: `Budżet: ${channel}`, value: `${zl(amount)} na 7 dni` },
-    { label: "Termin", value: "11–17 stycznia 2027" },
-    { label: "Gdzie", value: `Wrocław, ${Z.address}` },
-    { label: "Grupa", value: "18–44 lata" },
-    { label: "Średnia rezerwacja", value: `${Z.aov} zł` },
-    { label: "Marża", value: "70%" },
-    { label: "Koszt rezerwacji wcześniej", value: "Google ok. 16 zł, Meta ok. 55 zł, TikTok ok. 75 zł" },
-    { label: "Google: popyt", value: "Przy 300 zł dziennie wydawało się ok. 150 zł" },
-    { label: "Strona", value: url("/rezerwacja") },
+    { label: tx(lang, "Cel"), value: tx(lang, "Rezerwacje opłacone online") },
+    ...(channel
+      ? [
+          { label: tx(lang, "Budżet całej akcji"), value: tx(lang, "{budget} (Meta + TikTok + Google)", { budget: zl(Z.totalBudget) }) },
+          { label: tx(lang, "Budżet: {channel}", { channel: channel.name }), value: tx(lang, "{budget} na 7 dni", { budget: zl(channel.amount) }) },
+        ]
+      : []),
+    { label: tx(lang, "Termin"), value: tx(lang, "11–17 stycznia 2027") },
+    { label: tx(lang, "Gdzie"), value: `${wroclaw(lang).nom}, ${Z.address}` },
+    { label: tx(lang, "Grupa"), value: tx(lang, "{ages} lata", { ages: "18–44" }) },
+    { label: tx(lang, "Średnia rezerwacja"), value: `${Z.aov} zł` },
+    { label: tx(lang, "Marża"), value: "70%" },
+    { label: tx(lang, "Koszt rezerwacji wcześniej"), value: tx(lang, "Google ok. 16 zł, Meta ok. 55 zł, TikTok ok. 75 zł") },
+    { label: tx(lang, "Google: popyt"), value: tx(lang, "Przy 300 zł dziennie wydawało się ok. 150 zł") },
+    { label: tx(lang, "Strona"), value: url("/rezerwacja") },
   ];
 }
 
-function brief(channel: string, amount: number, budget: Scenario["brief"]["budget"], extra: string): Scenario["brief"] {
+/** Brief finału wspólny dla drużyny: bez kwoty kanału (tę ustala podział) i bez akapitu o konkretnej platformie. */
+export function zamknieciSharedBrief(lang?: Lang): { paragraphs: string[]; facts: { label: string; value: string }[] } {
+  return { paragraphs: sharedParagraphs(lang, null), facts: sharedFacts(lang, null) };
+}
+
+function brief(lang: Lang | undefined, channel: string, amount: number, budget: Scenario["brief"]["budget"], extra: string): Scenario["brief"] {
   return {
     goal: "sales",
-    paragraphs: [...sharedParagraphs(`Twoja część na ${channel}: ${zl(amount)}.`), extra],
-    facts: sharedFacts(channel, amount),
+    paragraphs: [...sharedParagraphs(lang, tx(lang, "Twoja część na {channel}: {amount}.", { channel, amount: zl(amount) })), extra],
+    facts: sharedFacts(lang, { name: channel, amount }),
     domain: Z.domain,
     aov: Z.aov,
     margin: Z.margin,
@@ -67,34 +86,34 @@ function brief(channel: string, amount: number, budget: Scenario["brief"]["budge
     start: Z.start,
     end: Z.end,
     cpa: 55,
-    outcome: "Rezerwacje",
+    outcome: tx(lang, "Rezerwacje"),
   };
 }
 
-const client = (accounts?: string[]): Scenario["client"] => ({
+const client = (lang: Lang | undefined, accounts?: string[]): Scenario["client"] => ({
   name: Z.name,
   industry: "Escape room",
   page,
-  about: `Escape room we Wrocławiu (${Z.address}): cztery pokoje, rezerwacja i płatność online.`,
+  about: tx(lang, "Escape room {loc} ({address}): cztery pokoje, rezerwacja i płatność online.", { loc: wroclaw(lang).loc, address: Z.address }),
   ...(accounts ? { accounts } : {}),
 });
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-export function zamknieciMeta(amount: number = DEFAULT_PART): Scenario {
+export function zamknieciMeta(amount: number = DEFAULT_PART, lang?: Lang): Scenario {
   const budget = round2(amount);
   return {
     id: "boss-zamknieci-meta",
     platform: "meta",
     kind: "brief",
-    title: "Zamknięci (finał): kampania Meta",
-    lead: "Escape room otwiera nowy pokój. Twoja część wspólnego budżetu idzie na Facebooka i Instagrama.",
+    title: tx(lang, "Zamknięci (finał): kampania Meta"),
+    lead: tx(lang, "Escape room otwiera nowy pokój. Twoja część wspólnego budżetu idzie na Facebooka i Instagrama."),
     minutes: 15,
     maxPoints: 100,
     ready: true,
-    client: client(),
+    client: client(lang),
     today: Z.today,
-    brief: brief("Meta", budget, { kind: "lifetime", amount: budget }, "Piksel Meta mierzy opłacone rezerwacje jako „Zakup”. W bibliotece są nagrania z pokoi, zdjęcia drużyn i grafiki. Wybierzcie, co pokaże emocje gry."),
+    brief: brief(lang, "Meta", budget, { kind: "lifetime", amount: budget }, tx(lang, "Piksel Meta mierzy opłacone rezerwacje jako „Zakup”. W bibliotece są nagrania z pokoi, zdjęcia drużyn i grafiki. Wybierzcie, co pokaże emocje gry.")),
     truth: {
       geo: [{ id: "PL-WRO" }],
       ageMin: 18,
@@ -133,20 +152,20 @@ export function zamknieciMeta(amount: number = DEFAULT_PART): Scenario {
   };
 }
 
-export function zamknieciTikTok(amount: number = DEFAULT_PART): Scenario {
+export function zamknieciTikTok(amount: number = DEFAULT_PART, lang?: Lang): Scenario {
   const budget = round2(amount);
   return {
     id: "boss-zamknieci-tiktok",
     platform: "tiktok",
     kind: "brief",
-    title: "Zamknięci (finał): kampania TikTok",
-    lead: "Escape room otwiera nowy pokój. Twoja część wspólnego budżetu idzie na TikToka.",
+    title: tx(lang, "Zamknięci (finał): kampania TikTok"),
+    lead: tx(lang, "Escape room otwiera nowy pokój. Twoja część wspólnego budżetu idzie na TikToka."),
     minutes: 15,
     maxPoints: 100,
     ready: true,
-    client: client(["@zamknieci.wroclaw"]),
+    client: client(lang, ["@zamknieci.wroclaw"]),
     today: Z.today,
-    brief: brief("TikTok", budget, { kind: "lifetime", amount: budget }, "Piksel TikTok mierzy opłacone rezerwacje jako „Ukończona płatność”. W bibliotece są filmy z pokoi, zwiastun i intro z logo. Pamiętajcie o minimum 80 zł dziennie na grupę reklam."),
+    brief: brief(lang, "TikTok", budget, { kind: "lifetime", amount: budget }, tx(lang, "Piksel TikTok mierzy opłacone rezerwacje jako „Ukończona płatność”. W bibliotece są filmy z pokoi, zwiastun i intro z logo. Pamiętajcie o minimum 80 zł dziennie na grupę reklam.")),
     truth: {
       geo: [{ id: "PL-WRO" }],
       ageMin: 18,
@@ -227,25 +246,26 @@ export const ZAMKNIECI_MARKET: SearchMarket = {
   typicalCpc: 2.5,
 };
 
-export function zamknieciGoogle(amount: number = DEFAULT_PART): Scenario {
+export function zamknieciGoogle(amount: number = DEFAULT_PART, lang?: Lang): Scenario {
   const total = round2(amount);
   const daily = round2(amount / Z.days);
   return {
     id: "boss-zamknieci-google",
     platform: "google",
     kind: "brief",
-    title: "Zamknięci (finał): kampania Google Search",
-    lead: "Escape room otwiera nowy pokój. Twoja część wspólnego budżetu idzie na reklamy w wyszukiwarce.",
+    title: tx(lang, "Zamknięci (finał): kampania Google Search"),
+    lead: tx(lang, "Escape room otwiera nowy pokój. Twoja część wspólnego budżetu idzie na reklamy w wyszukiwarce."),
     minutes: 15,
     maxPoints: 100,
     ready: true,
-    client: client(),
+    client: client(lang),
     today: Z.today,
     brief: brief(
+      lang,
       "Google",
       total,
       { kind: "daily", amount: daily },
-      `W Google ustawiacie budżet dzienny: ${zl(daily)} (część na 7 dni podzielona na dni). Tag Google mierzy opłacone rezerwacje („Zakup”) i połączenia. Mamy podstrony ${Z.domain}/rezerwacja i ${Z.domain}/dla-firm (integracje firmowe). Nie płacimy za szukających pracy, gier online, wersji do druku i planszówek.`,
+      tx(lang, "W Google ustawiacie budżet dzienny: {daily} (część na 7 dni podzielona na dni). Tag Google mierzy opłacone rezerwacje („Zakup”) i połączenia. Mamy podstrony {page1} i {page2} (integracje firmowe). Nie płacimy za szukających pracy, gier online, wersji do druku i planszówek.", { daily: zl(daily), page1: `${Z.domain}/rezerwacja`, page2: `${Z.domain}/dla-firm` }),
     ),
     truth: searchTruth({ geo: [{ id: "PL-WRO" }], cvr: 0.09, objectives: ["sales"] }),
     creatives: [],

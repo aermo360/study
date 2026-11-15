@@ -1,7 +1,9 @@
 /**
- * Klucze słownika obszaru „grade” pochodzące z danych (np. etykiety opcji platformy, nazwy miast i zainteresowań),
- * tłumaczone w kodzie przez tx(lang, dane.pole) albo t(dane.pole). Zwracaj każdy tekst, który tak trafia na ekran.
+ * Klucze słownika obszaru „grade” pochodzące z danych: etykiety pozycji oceny zapisane w rubrykach (grade.ts,
+ * grade-google.ts) jako tekst i tłumaczone przy ocenie przez tx(lang, check.label).
  */
+import { checkLabels } from "../grade";
+
 export function keys(): string[] {
-  return [];
+  return checkLabels();
 }

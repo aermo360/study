@@ -3,7 +3,9 @@ import { expectedCpc } from "../grade-google";
 import { keywordInfo, landingLevel, termMatches } from "../search";
 import type { AdSet, Campaign } from "../model";
 import { allPinned, duplicates, keywordInHeadlines } from "../platforms/google";
+import { tx, type Lang } from "../i18n";
 import type { Scenario, SearchMarket, SearchQuery } from "../scenario-types";
+import { cityForms } from "./cities";
 import { adGroup, rsaAd, searchCampaign, searchTruth } from "./google-build";
 
 const DOMAIN = "agdmedyk.pl";
@@ -58,24 +60,25 @@ const market: SearchMarket = {
   typicalCpc: 5,
 };
 
-const brief: Scenario["brief"] = {
+/** Brief w języku gracza (liczby te same w każdym języku). */
+const briefOf = (lang?: Lang): Scenario["brief"] => ({
   goal: "leads",
   paragraphs: [
-    "Naprawiamy pralki, lodówki i zmywarki u klienta w domu, tylko w Krakowie. Każda usługa ma podstronę w agdmedyk.pl.",
-    "Poprzednia agencja ustawiła nam kampanię w Google. Wydaje pieniądze, a telefon dzwoni rzadko, za to dostajemy CV i pytania, jak samemu naprawić pralkę.",
-    `Budżet: 90 zł dziennie, start w poniedziałek 11 stycznia. Większość klientów dzwoni (${PHONE}), część wysyła formularz. Tag Google mierzy połączenia i formularze.`,
-    "Znajdźcie i poprawcie wszystko, co jest nie tak. Opublikujcie poprawioną kampanię.",
+    tx(lang, "Naprawiamy pralki, lodówki i zmywarki u klienta w domu, tylko w Krakowie. Każda usługa ma podstronę w agdmedyk.pl."),
+    tx(lang, "Poprzednia agencja ustawiła nam kampanię w Google. Wydaje pieniądze, a telefon dzwoni rzadko, za to dostajemy CV i pytania, jak samemu naprawić pralkę."),
+    tx(lang, "Budżet: 90 zł dziennie, start w poniedziałek 11 stycznia. Większość klientów dzwoni ({phone}), część wysyła formularz. Tag Google mierzy połączenia i formularze.", { phone: PHONE }),
+    tx(lang, "Znajdźcie i poprawcie wszystko, co jest nie tak. Opublikujcie poprawioną kampanię."),
   ],
   facts: [
-    { label: "Cel", value: "Telefony i formularze" },
-    { label: "Obszar", value: "Kraków (miasto)" },
-    { label: "Budżet", value: "90 zł dziennie" },
-    { label: "Start", value: "11 stycznia 2027" },
-    { label: "Usługi", value: "Pralki, lodówki, zmywarki" },
-    { label: "Średnie zlecenie", value: "290 zł" },
-    { label: "Marża", value: "55%" },
-    { label: "Strona", value: `https://${DOMAIN}` },
-    { label: "Telefon", value: PHONE },
+    { label: tx(lang, "Cel"), value: tx(lang, "Telefony i formularze") },
+    { label: tx(lang, "Obszar"), value: tx(lang, "{city} (miasto)", { city: cityForms(lang, "PL-KRK", { nom: "Kraków", gen: "Krakowa", loc: "w Krakowie" }).nom }) },
+    { label: tx(lang, "Budżet"), value: tx(lang, "{amount} dziennie", { amount: "90 zł" }) },
+    { label: tx(lang, "Start"), value: tx(lang, "11 stycznia 2027") },
+    { label: tx(lang, "Usługi"), value: tx(lang, "Pralki, lodówki, zmywarki") },
+    { label: tx(lang, "Średnie zlecenie"), value: "290 zł" },
+    { label: tx(lang, "Marża"), value: "55%" },
+    { label: tx(lang, "Strona"), value: `https://${DOMAIN}` },
+    { label: tx(lang, "Telefon"), value: PHONE },
   ],
   domain: DOMAIN,
   aov: 290,
@@ -84,8 +87,10 @@ const brief: Scenario["brief"] = {
   start: START,
   end: null,
   cpa: 40,
-  outcome: "Zlecenia (telefony i formularze)",
-};
+  outcome: tx(lang, "Zlecenia (telefony i formularze)"),
+});
+
+const brief = briefOf();
 
 const broken: Campaign = searchCampaign({
   id: "c-gf",
@@ -217,19 +222,19 @@ const sets = (c: Campaign) => c.adSets.filter((s) => s.on);
 const ads = (c: Campaign) => sets(c).flatMap((s) => s.ads.filter((a) => a.on && a.rsa).map((ad) => ({ set: s, ad })));
 const themeOfSet = (c: Campaign, s: AdSet) => keywordInfo({ ...c, adSets: [s] }, m).find((k) => k.theme)?.theme ?? null;
 
-export function agdFix(): Scenario {
+export function agdFix(lang?: Lang): Scenario {
   return {
     id: "google-fix-agd",
     platform: "google",
     kind: "fix",
-    title: "AGD Medyk: napraw konto Google Ads",
-    lead: "Serwis AGD płaci za kliknięcia, a dostaje CV i pytania „jak samemu”. Znajdź błędy agencji.",
+    title: tx(lang, "AGD Medyk: napraw konto Google Ads"),
+    lead: tx(lang, "Serwis AGD płaci za kliknięcia, a dostaje CV i pytania „jak samemu”. Znajdź błędy agencji."),
     minutes: 30,
     maxPoints: 100,
     ready: true,
-    client: { name: "AGD Medyk", industry: "Serwis AGD", page: "AGD Medyk", about: "Naprawa pralek, lodówek i zmywarek u klienta w Krakowie." },
+    client: { name: "AGD Medyk", industry: tx(lang, "Serwis AGD"), page: "AGD Medyk", about: tx(lang, "Naprawa pralek, lodówek i zmywarek u klienta w Krakowie.") },
     today: TODAY,
-    brief,
+    brief: briefOf(lang),
     truth: searchTruth({ geo: [{ id: "PL-KRK" }], cvr: 0.14, objectives: ["leads"] }),
     creatives: [],
     start: broken,
@@ -238,74 +243,74 @@ export function agdFix(): Scenario {
     seeds: [
       {
         id: "broad",
-        label: "Same słowa w dopasowaniu przybliżonym, bez wykluczeń",
+        label: tx(lang, "Same słowa w dopasowaniu przybliżonym, bez wykluczeń"),
         present: (c) => termMatches(c, m).some((x) => x.keyword && ["job", "free", "diy"].includes(x.query.intent)),
-        why: "Słowa w dopasowaniu przybliżonym i zero wykluczeń: reklama wyświetla się na „praca serwisant agd kraków”, „naprawa pralki za darmo” i „jak samemu naprawić pralkę”. Każde takie kliknięcie to stracone pieniądze.",
-        fix: "Zmień główne słowa na dopasowanie do wyrażenia lub ścisłe i dodaj wykluczające słowa kluczowe: praca, darmo, darmowa, jak samemu, kurs (wykluczenia nie obejmują odmian, więc „darmo” nie zablokuje „darmowa”).",
+        why: tx(lang, "Słowa w dopasowaniu przybliżonym i zero wykluczeń: reklama wyświetla się na „praca serwisant agd kraków”, „naprawa pralki za darmo” i „jak samemu naprawić pralkę”. Każde takie kliknięcie to stracone pieniądze."),
+        fix: tx(lang, "Zmień główne słowa na dopasowanie do wyrażenia lub ścisłe i dodaj wykluczające słowa kluczowe: praca, darmo, darmowa, jak samemu, kurs (wykluczenia nie obejmują odmian, więc „darmo” nie zablokuje „darmowa”)."),
         slide: SLIDE("rec-2", 30),
       },
       {
         id: "display",
-        label: "Włączona sieć reklamowa",
+        label: tx(lang, "Włączona sieć reklamowa"),
         present: (c) => !!c.google?.display,
-        why: "Kampania w sieci wyszukiwania z włączoną siecią reklamową: część budżetu idzie na banery w grach i na portalach, gdzie nikt nie szuka serwisu AGD.",
-        fix: "W ustawieniach kampanii, w sekcji „Sieci”, odznacz „Sieć reklamowa Google”.",
+        why: tx(lang, "Kampania w sieci wyszukiwania z włączoną siecią reklamową: część budżetu idzie na banery w grach i na portalach, gdzie nikt nie szuka serwisu AGD."),
+        fix: tx(lang, "W ustawieniach kampanii, w sekcji „Sieci”, odznacz „Sieć reklamowa Google”."),
         slide: SLIDE("rec-2", 18),
       },
       {
         id: "interest",
-        label: "Lokalizacja: „obecność lub zainteresowanie”",
+        label: tx(lang, "Lokalizacja: „obecność lub zainteresowanie”"),
         present: (c) => c.google?.locationMode !== "presence",
-        why: "Opcja „Obecność lub zainteresowanie” pokazuje reklamę także ludziom spoza Krakowa, którzy tylko interesują się Krakowem. Serwis do nich nie dojedzie.",
-        fix: "W „Opcjach lokalizacji” wybierz „Obecność: osoby przebywające w Twoich uwzględnionych lokalizacjach lub regularnie w nich bywające”.",
+        why: tx(lang, "Opcja „Obecność lub zainteresowanie” pokazuje reklamę także ludziom spoza Krakowa, którzy tylko interesują się Krakowem. Serwis do nich nie dojedzie."),
+        fix: tx(lang, "W „Opcjach lokalizacji” wybierz „Obecność: osoby przebywające w Twoich uwzględnionych lokalizacjach lub regularnie w nich bywające”."),
         slide: SLIDE("rec-2", 18),
       },
       {
         id: "duplicate",
-        label: "Powtórzony nagłówek",
+        label: tx(lang, "Powtórzony nagłówek"),
         present: (c) => ads(c).some(({ ad }) => duplicates(ad.rsa!.headlines).length > 0),
-        why: "„Szybko i tanio” jest dwa razy. Google składa reklamę z różnych nagłówków, więc powtórzenie to stracone miejsce i słabsza siła reklamy.",
-        fix: "Usuń powtórzony nagłówek i dodaj nowe, różne (usługa, korzyść, dojazd, gwarancja).",
+        why: tx(lang, "„Szybko i tanio” jest dwa razy. Google składa reklamę z różnych nagłówków, więc powtórzenie to stracone miejsce i słabsza siła reklamy."),
+        fix: tx(lang, "Usuń powtórzony nagłówek i dodaj nowe, różne (usługa, korzyść, dojazd, gwarancja)."),
         slide: SLIDE("rec-2", 33),
       },
       {
         id: "keyword",
-        label: "Brak słowa kluczowego w nagłówkach",
+        label: tx(lang, "Brak słowa kluczowego w nagłówkach"),
         present: (c) => sets(c).some((s) => s.ads.filter((a) => a.on && a.rsa).every((a) => keywordInHeadlines(a.rsa!, s.keywords ?? []) === 0)),
-        why: "Żaden nagłówek nie mówi „naprawa pralek” ani „serwis AGD”. Trafność reklamy jest „poniżej średniej”, więc Wynik jakości spada, a każde kliknięcie kosztuje więcej.",
-        fix: "W nagłówkach użyj słów kluczowych grupy, np. „Naprawa pralek Kraków”.",
+        why: tx(lang, "Żaden nagłówek nie mówi „naprawa pralek” ani „serwis AGD”. Trafność reklamy jest „poniżej średniej”, więc Wynik jakości spada, a każde kliknięcie kosztuje więcej."),
+        fix: tx(lang, "W nagłówkach użyj słów kluczowych grupy, np. „Naprawa pralek Kraków”."),
         slide: SLIDE("rec-2", 25),
       },
       {
         id: "pins",
-        label: "Wszystkie nagłówki przypięte",
+        label: tx(lang, "Wszystkie nagłówki przypięte"),
         present: (c) => ads(c).some(({ ad }) => allPinned(ad.rsa!)),
-        why: "Każdy nagłówek jest przypięty do pozycji. Reklama elastyczna przestaje być elastyczna: Google nie może dobrać nagłówków do zapytania ani testować kombinacji.",
-        fix: "Odepnij nagłówki. Na pozycji 1 można zostawić najwyżej nazwę firmy.",
+        why: tx(lang, "Każdy nagłówek jest przypięty do pozycji. Reklama elastyczna przestaje być elastyczna: Google nie może dobrać nagłówków do zapytania ani testować kombinacji."),
+        fix: tx(lang, "Odepnij nagłówki. Na pozycji 1 można zostawić najwyżej nazwę firmy."),
         slide: SLIDE("rec-2", 32),
       },
       {
         id: "assets",
-        label: "Brak zasobów (linków do podstron, objaśnień)",
+        label: tx(lang, "Brak zasobów (linków do podstron, objaśnień)"),
         present: (c) => (c.google?.sitelinks.length ?? 0) < 2 || (c.google?.callouts.length ?? 0) < 2,
-        why: "Bez linków do podstron i objaśnień reklama jest mała i ma niższy ranking. Konkurencja zajmuje więcej miejsca za te same pieniądze.",
-        fix: "Dodaj co najmniej 4 linki do podstron (pralki, lodówki, zmywarki, cennik), 2–4 objaśnienia i numer telefonu.",
+        why: tx(lang, "Bez linków do podstron i objaśnień reklama jest mała i ma niższy ranking. Konkurencja zajmuje więcej miejsca za te same pieniądze."),
+        fix: tx(lang, "Dodaj co najmniej 4 linki do podstron (pralki, lodówki, zmywarki, cennik), 2–4 objaśnienia i numer telefonu."),
         slide: SLIDE("rec-2", 34),
       },
       {
         id: "budget",
-        label: "Budżet za niski na stawkę",
+        label: tx(lang, "Budżet za niski na stawkę"),
         present: (c) => (c.budget?.amount ?? 0) < 10 * expectedCpc(c, market.typicalCpc),
-        why: "25 zł dziennie przy maks. stawce 9 zł to 2–3 kliknięcia. Reklama znika rano, a Google nie zbierze danych o konwersjach.",
-        fix: "Ustaw budżet z briefu (90 zł). Zasada: budżet dzienny to co najmniej 10 × koszt kliknięcia.",
+        why: tx(lang, "25 zł dziennie przy maks. stawce 9 zł to 2–3 kliknięcia. Reklama znika rano, a Google nie zbierze danych o konwersjach."),
+        fix: tx(lang, "Ustaw budżet z briefu (90 zł). Zasada: budżet dzienny to co najmniej 10 × koszt kliknięcia."),
         slide: SLIDE("rec-2", 36),
       },
       {
         id: "landing",
-        label: "Zła strona docelowa",
+        label: tx(lang, "Zła strona docelowa"),
         present: (c) => ads(c).some(({ set, ad }) => landingLevel(ad.url, themeOfSet(c, set), m) === "below"),
-        why: "Reklama prowadzi na /kariera, czyli stronę z ofertami pracy. Klient, który szuka naprawy pralki, od razu wychodzi, a Google obniża ocenę strony docelowej.",
-        fix: "Końcowy URL to podstrona usługi, np. https://agdmedyk.pl/naprawa-pralek.",
+        why: tx(lang, "Reklama prowadzi na /kariera, czyli stronę z ofertami pracy. Klient, który szuka naprawy pralki, od razu wychodzi, a Google obniża ocenę strony docelowej."),
+        fix: tx(lang, "Końcowy URL to podstrona usługi, np. https://agdmedyk.pl/naprawa-pralek."),
         slide: SLIDE("rec-2", 25),
       },
     ],

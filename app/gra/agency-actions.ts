@@ -15,7 +15,7 @@ import { campaignSchema } from "@/lib/ads/schema";
 import { publicScenario, type Scenario } from "@/lib/ads/scenario-types";
 import { creativeOf } from "@/lib/ads/creatives/library";
 import { scenarioFor } from "@/lib/ads/scenarios";
-import { BOSS, belowMinimum, bossScenario, splitAmounts, splitScore } from "@/lib/ads/scenarios/boss";
+import { BOSS, belowMinimum, bossSharedBrief, splitAmounts, splitScore } from "@/lib/ads/scenarios/boss";
 import { marketOf } from "@/lib/ads/market-events";
 import { hashSeed } from "@/lib/ads/rng";
 import { takeAttempt } from "@/lib/rate-limit";
@@ -463,8 +463,7 @@ export async function setSplit(code: string, contractId: number, split: Partial<
 
 /** Finał: wspólny brief klienta (bez kwoty kanału, bo tę ustala podział) i minima platform do suwaków. */
 function bossInfo(lang: Lang): NonNullable<ContractView["boss"]> {
-  const brief = bossScenario("meta", BOSS.totalBudget / 3, lang).brief;
-  return { total: BOSS.totalBudget, min: { ...BOSS.minAmount }, brief: { paragraphs: brief.paragraphs.map((t) => t.replace(/\s*Twoja część na [^.]*zł\./, "")), facts: brief.facts.filter((f) => !/budżet/i.test(f.label)) } };
+  return { total: BOSS.totalBudget, min: { ...BOSS.minAmount }, brief: bossSharedBrief(lang) };
 }
 
 const PLATFORM_NAME: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google", reddit: "Reddit" };

@@ -1,14 +1,14 @@
-import type { Lang } from "./i18n";
 /**
  * Ocena kampanii. Liczona WYŁĄCZNIE z konfiguracji (nie z wyników symulacji), żeby nie było w niej losowości:
  * dobra kampania dostaje punkty, nawet jeśli w symulacji miała „pecha”.
  */
 import { communityOf, communityPrecision, communityRelevance } from "./communities";
 import { estimateAudience } from "./estimate";
-import { plural } from "./format";
+import { plural, tx, type Lang } from "./i18n";
 import { ageShare, overlapUsers, usersIn } from "./geo";
 import { daypartFactor } from "./factors";
 import { GOOGLE_CHECKS } from "./grade-google";
+import { none, orList, quote } from "./grade-text";
 import type { Aspect, Campaign, Grade, GradeItem, MediaRef, PlatformId, SlideRef } from "./model";
 import { allAds, isLive, scheduleDays } from "./model";
 import { reviewAd } from "./policy";
@@ -43,8 +43,8 @@ export const SLIDES = S;
 
 export type Check = {
   id: string;
-  /** Etykieta albo funkcja platformy (różne nazwy poziomów: zestaw reklam / grupa reklam). */
-  label: string | ((p: PlatformDef) => string);
+  /** Etykieta (polski tekst, tłumaczony przy ocenie) albo funkcja platformy (różne nazwy poziomów: zestaw reklam / grupa reklam). */
+  label: string | ((p: PlatformDef, lang?: Lang) => string);
   max: number;
   slide?: SlideRef;
   /** Tylko na tych platformach (brak = wszystkie). */
@@ -88,17 +88,12 @@ export function totalInBrief(c: Campaign, s: Scenario): number {
 }
 
 /** Nazwy celów skuteczności/optymalizacji, które pasują do briefu (w ramach wybranego celu kampanii, jeśli to możliwe). */
-function wantedGoals(p: PlatformDef, c: Campaign, goals: string[]): string {
+function wantedGoals(p: PlatformDef, c: Campaign, goals: string[], lang: Lang | undefined): string {
   const all = p.objectives.flatMap((o) => o.locations.flatMap((l) => l.goals.map((g) => ({ o: o.id, g }))));
   const pick = all.filter((x) => goals.includes(x.g.id));
   const inObjective = pick.filter((x) => x.o === c.objective);
-  const labels = [...new Set((inObjective.length ? inObjective : pick).map((x) => `„${x.g.label}”`))];
-  return labels.join(" albo ") || "pod to, co klient mierzy";
-}
-
-/** Zestaw reklam (Meta) albo grupa reklam (TikTok, Google) w odmianie po liczebniku. */
-function setNoun(p: PlatformDef): { one: string; few: string; many: string; none: string } {
-  return p.id === "meta" ? { one: "zestaw reklam", few: "zestawy reklam", many: "zestawów reklam", none: "żaden" } : { one: "grupa reklam", few: "grupy reklam", many: "grup reklam", none: "żadna" };
+  const labels = [...new Set((inObjective.length ? inObjective : pick).map((x) => quote(lang, tx(lang, x.g.label))))];
+  return orList(lang, labels) || tx(lang, "pod to, co klient mierzy");
 }
 
 function briefDaily(s: Scenario): number {
@@ -113,31 +108,47 @@ const CHECKS: Check[] = [
     label: "Cel kampanii pasuje do celu biznesowego",
     max: 15,
     slide: S.objective,
-    run: (c, { scenario, platform }) => {
+    run: (c, { scenario, platform, lang }) => {
       const ok = !!c.objective && scenario.truth.objectives.includes(c.objective);
-      const chosen = platform.objectives.find((o) => o.id === c.objective)?.label ?? "brak";
-      const wanted = scenario.truth.objectives.map((id) => platform.objectives.find((o) => o.id === id)?.label ?? id).join(" albo ");
+      const obj = platform.objectives.find((o) => o.id === c.objective);
+      const chosen = obj ? tx(lang, obj.label) : none(lang);
+      const wanted = orList(
+        lang,
+        scenario.truth.objectives.map((id) => {
+          const o = platform.objectives.find((x) => x.id === id);
+          return o ? tx(lang, o.label) : id;
+        }),
+      );
       return ok
-        ? { score: 1, why: `„${chosen}” to instrukcja dla systemu zgodna z tym, czego chce klient.` }
-        : { score: 0, why: `Wybrany cel „${chosen}” każe systemowi szukać innych ludzi niż ci, na których zarabia klient. System przyprowadza dokładnie to, o co go poprosisz.`, fix: `Wybierz cel: ${wanted}.` };
+        ? { score: 1, why: tx(lang, "„{chosen}” to instrukcja dla systemu zgodna z tym, czego chce klient.", { chosen }) }
+        : {
+            score: 0,
+            why: tx(lang, "Wybrany cel „{chosen}” każe systemowi szukać innych ludzi niż ci, na których zarabia klient. System przyprowadza dokładnie to, o co go poprosisz.", { chosen }),
+            fix: tx(lang, "Wybierz cel: {wanted}.", { wanted }),
+          };
     },
   },
   {
     id: "goal",
-    label: (p) => (p.id === "tiktok" || p.id === "reddit" ? "Cel optymalizacji w grupach reklam" : "Cel skuteczności w zestawach reklam"),
+    label: (p, lang) => (p.id === "tiktok" || p.id === "reddit" ? tx(lang, "Cel optymalizacji w grupach reklam") : tx(lang, "Cel skuteczności w zestawach reklam")),
     max: 10,
     slide: S.objective,
-    run: (c, { scenario, platform }) => {
+    run: (c, { scenario, platform, lang }) => {
       const sets = c.adSets.filter((s) => s.on);
       const good = sets.filter((s) => scenario.truth.goals.includes(s.performanceGoal)).length;
       const sample = sets.find((s) => !scenario.truth.goals.includes(s.performanceGoal));
-      const label = sample ? goalOf(platform, c.objective, sample.conversionLocation, sample.performanceGoal)?.label ?? "brak" : "";
+      const goal = sample ? goalOf(platform, c.objective, sample.conversionLocation, sample.performanceGoal) : undefined;
+      const label = sample ? (goal ? tx(lang, goal.label) : none(lang)) : "";
+      const wanted = wantedGoals(platform, c, scenario.truth.goals, lang);
       return good === sets.length && sets.length > 0
-        ? { score: 1, why: `${platform.levels.adSets} optymalizują pod wynik, który ma dla klienta wartość.` }
+        ? { score: 1, why: tx(lang, "{sets} optymalizują pod wynik, który ma dla klienta wartość.", { sets: tx(lang, platform.levels.adSets) }) }
         : {
             score: share(good, sets.length),
-            why: `„${label}” każe systemowi szukać innego wyniku niż ten, który ma dla klienta wartość: ${scenario.brief.goal === "sales" ? "znajdzie ludzi, którzy klikają albo oglądają, a nie kupują" : "wyniki będą tańsze, ale nie przełożą się na to, czego chce klient"}.`,
-            fix: `Ustaw ${platform.id === "tiktok" || platform.id === "reddit" ? "cel optymalizacji" : "cel skuteczności"}: ${wantedGoals(platform, c, scenario.truth.goals)}.`,
+            why:
+              scenario.brief.goal === "sales"
+                ? tx(lang, "„{label}” każe systemowi szukać innego wyniku niż ten, który ma dla klienta wartość: znajdzie ludzi, którzy klikają albo oglądają, a nie kupują.", { label })
+                : tx(lang, "„{label}” każe systemowi szukać innego wyniku niż ten, który ma dla klienta wartość: wyniki będą tańsze, ale nie przełożą się na to, czego chce klient.", { label }),
+            fix: platform.id === "tiktok" || platform.id === "reddit" ? tx(lang, "Ustaw cel optymalizacji: {wanted}.", { wanted }) : tx(lang, "Ustaw cel skuteczności: {wanted}.", { wanted }),
           };
     },
   },
@@ -146,13 +157,17 @@ const CHECKS: Check[] = [
     label: "Piksel i zdarzenie konwersji",
     max: 10,
     slide: S.pixel,
-    run: (c, { scenario, platform }) => {
+    run: (c, { scenario, platform, lang }) => {
       if (!scenario.truth.event) return null;
       const sets = c.adSets.filter((s) => s.on);
       const good = sets.filter((s) => s.pixel && s.event === scenario.truth.event).length;
       return good === sets.length && sets.length > 0
-        ? { score: 1, why: "Piksel mierzy zakupy, więc system wie, kogo szukać, a Ty widzisz prawdziwy koszt zakupu." }
-        : { score: share(good, sets.length), why: "Bez piksela (albo z innym zdarzeniem) system optymalizuje „na ślepo”, a kolumna „Wyniki” nie pokaże sprzedaży.", fix: `Wybierz ${platform.terms.pixel} i zdarzenie „${platform.terms.purchase}”.` };
+        ? { score: 1, why: tx(lang, "Piksel mierzy zakupy, więc system wie, kogo szukać, a Ty widzisz prawdziwy koszt zakupu.") }
+        : {
+            score: share(good, sets.length),
+            why: tx(lang, "Bez piksela (albo z innym zdarzeniem) system optymalizuje „na ślepo”, a kolumna „Wyniki” nie pokaże sprzedaży."),
+            fix: tx(lang, "Wybierz {pixel} i zdarzenie „{purchase}”.", { pixel: tx(lang, platform.terms.pixel), purchase: tx(lang, platform.terms.purchase) }),
+          };
     },
   },
   {
@@ -160,13 +175,17 @@ const CHECKS: Check[] = [
     label: "Parametry UTM w adresie",
     max: 5,
     slide: S.utm,
-    run: (c) => {
+    run: (c, { lang }) => {
       const ads = allAds(c).filter((x) => x.ad.on && x.ad.url);
       if (ads.length === 0) return null;
       const good = ads.filter(({ ad }) => ["utm_source", "utm_medium", "utm_campaign"].every((k) => ad.urlParams.includes(`${k}=`))).length;
       return good === ads.length
-        ? { score: 1, why: "W Google Analytics ruch z kampanii będzie podpisany." }
-        : { score: share(good, ads.length), why: "Bez utm_source, utm_medium i utm_campaign ruch z reklam zleje się z innym w analityce.", fix: "W „Parametrach adresu URL” dodaj utm_source, utm_medium i utm_campaign." };
+        ? { score: 1, why: tx(lang, "W Google Analytics ruch z kampanii będzie podpisany.") }
+        : {
+            score: share(good, ads.length),
+            why: tx(lang, "Bez utm_source, utm_medium i utm_campaign ruch z reklam zleje się z innym w analityce."),
+            fix: tx(lang, "W „Parametrach adresu URL” dodaj utm_source, utm_medium i utm_campaign."),
+          };
     },
   },
   {
@@ -174,15 +193,23 @@ const CHECKS: Check[] = [
     label: "Kategoria reklam specjalnych",
     max: 5,
     slide: S.policy,
-    run: (c, { scenario, platform }) => {
+    run: (c, { scenario, platform, lang }) => {
       // Platforma bez kategorii reklam specjalnych w kreatorze (Reddit): nie ma czego oceniać.
       if (platform.specialCategories.length === 0) return null;
       const need = scenario.truth.special;
       const missing = need.filter((x) => !c.specialCategories.includes(x));
       const extra = c.specialCategories.filter((x) => !need.includes(x));
-      if (missing.length) return { score: 0, why: "Ta oferta należy do kategorii specjalnej. Bez jej zaznaczenia reklamy zostaną odrzucone.", fix: "Zaznacz właściwą kategorię reklam specjalnych." };
-      if (extra.length) return { score: 0.4, why: `Zaznaczona kategoria specjalna niepotrzebnie blokuje targetowanie wieku i płci${platform.id === "meta" ? " oraz zawęża promień" : ""}.`, fix: "Odznacz kategorię, która nie dotyczy oferty." };
-      return { score: 1, why: need.length ? "Kategoria zaznaczona, reklamy przejdą weryfikację." : "Oferta nie wymaga kategorii specjalnej i słusznie jej nie zaznaczono." };
+      if (missing.length) return { score: 0, why: tx(lang, "Ta oferta należy do kategorii specjalnej. Bez jej zaznaczenia reklamy zostaną odrzucone."), fix: tx(lang, "Zaznacz właściwą kategorię reklam specjalnych.") };
+      if (extra.length)
+        return {
+          score: 0.4,
+          why:
+            platform.id === "meta"
+              ? tx(lang, "Zaznaczona kategoria specjalna niepotrzebnie blokuje targetowanie wieku i płci oraz zawęża promień.")
+              : tx(lang, "Zaznaczona kategoria specjalna niepotrzebnie blokuje targetowanie wieku i płci."),
+          fix: tx(lang, "Odznacz kategorię, która nie dotyczy oferty."),
+        };
+      return { score: 1, why: need.length ? tx(lang, "Kategoria zaznaczona, reklamy przejdą weryfikację.") : tx(lang, "Oferta nie wymaga kategorii specjalnej i słusznie jej nie zaznaczono.") };
     },
   },
   {
@@ -190,7 +217,7 @@ const CHECKS: Check[] = [
     label: "Budżet zgodny z briefem i z fazą nauki",
     max: 10,
     slide: S.budget,
-    run: (c, { scenario, platform }) => {
+    run: (c, { scenario, platform, lang }) => {
       const want = briefDaily(scenario);
       const have = totalDaily(c);
       // Budżet całkowity w briefie: porównujemy sumę w okresie akcji (rozłożenie kwoty na inną liczbę dni to też dobra odpowiedź).
@@ -203,31 +230,47 @@ const CHECKS: Check[] = [
       const maxSets = cpa ? Math.max(1, Math.floor(want / perSetNeeded)) : 2;
       const consolidated = sets <= Math.max(maxSets, 1) || (c.campaignBudget && sets <= 2);
       const score = (match ? 0.5 : 0) + (consolidated ? 0.5 : 0);
-      const n = setNoun(platform);
+      const meta = platform.id === "meta";
       const budgetWhy = lifetime
         ? match
-          ? `Budżet na całą akcję: ok. ${Math.round(total)} zł, tak jak w briefie.`
-          : `W okresie akcji kampania wyda ok. ${Math.round(total)} zł, a klient przeznaczył ${Math.round(scenario.brief.budget.amount)} zł na całość.`
+          ? tx(lang, "Budżet na całą akcję: ok. {total} zł, tak jak w briefie.", { total: Math.round(total) })
+          : tx(lang, "W okresie akcji kampania wyda ok. {total} zł, a klient przeznaczył {amount} zł na całość.", { total: Math.round(total), amount: Math.round(scenario.brief.budget.amount) })
         : match
-          ? `Budżet ok. ${Math.round(have)} zł dziennie, tak jak w briefie.`
-          : `Budżet to ok. ${Math.round(have)} zł dziennie, a klient przeznaczył ok. ${Math.round(want)} zł.`;
+          ? tx(lang, "Budżet ok. {have} zł dziennie, tak jak w briefie.", { have: Math.round(have) })
+          : tx(lang, "Budżet to ok. {have} zł dziennie, a klient przeznaczył ok. {want} zł.", { have: Math.round(have), want: Math.round(want) });
+      const head = meta
+        ? plural(lang, sets, "{n} zestaw reklam dzieli", "{n} zestawy reklam dzielą", "{n} zestawów reklam dzieli")
+        : plural(lang, sets, "{n} grupa reklam dzieli", "{n} grupy reklam dzielą", "{n} grup reklam dzieli");
+      const events = platform.bench.learningEvents;
       const why = [
         budgetWhy,
-        consolidated ? "Budżet nie jest rozdrobniony." : `${sets} ${plural(sets, n.one, n.few, n.many)} ${sets >= 2 && sets <= 4 ? "dzielą" : "dzieli"} mały budżet: ${n.none} nie zbierze ~${platform.bench.learningEvents} konwersji w tydzień, więc wszystkie utkną w fazie nauki.`,
+        consolidated
+          ? tx(lang, "Budżet nie jest rozdrobniony.")
+          : meta
+            ? tx(lang, "{head} mały budżet: żaden nie zbierze ~{events} konwersji w tydzień, więc wszystkie utkną w fazie nauki.", { head, events })
+            : tx(lang, "{head} mały budżet: żadna nie zbierze ~{events} konwersji w tydzień, więc wszystkie utkną w fazie nauki.", { head, events }),
       ].join(" ");
-      return { score, why, fix: score < 1 ? `Trzymaj się budżetu z briefu i połącz ${n.few} (mniej = szybsze wyjście z fazy nauki).` : undefined };
+      const fix = meta
+        ? tx(lang, "Trzymaj się budżetu z briefu i połącz zestawy reklam (mniej = szybsze wyjście z fazy nauki).")
+        : tx(lang, "Trzymaj się budżetu z briefu i połącz grupy reklam (mniej = szybsze wyjście z fazy nauki).");
+      return { score, why, fix: score < 1 ? fix : undefined };
     },
   },
   {
     id: "schedule",
     label: "Daty emisji z briefu",
     max: 5,
-    run: (c, { scenario }) => {
+    run: (c, { scenario, lang }) => {
       const sets = c.adSets.filter((s) => s.on);
       const good = sets.filter((s) => s.start >= scenario.brief.start && (!scenario.brief.end || (s.end !== null && s.end <= scenario.brief.end))).length;
+      const { start, end } = scenario.brief;
       return good === sets.length && sets.length > 0
-        ? { score: 1, why: "Kampania startuje i kończy się wtedy, kiedy chce klient." }
-        : { score: share(good, sets.length), why: "Daty emisji wychodzą poza okres z briefu (np. brak daty końca przy akcji, która się kończy).", fix: `Ustaw start od ${scenario.brief.start}${scenario.brief.end ? ` i koniec najpóźniej ${scenario.brief.end}` : ""}.` };
+        ? { score: 1, why: tx(lang, "Kampania startuje i kończy się wtedy, kiedy chce klient.") }
+        : {
+            score: share(good, sets.length),
+            why: tx(lang, "Daty emisji wychodzą poza okres z briefu (np. brak daty końca przy akcji, która się kończy)."),
+            fix: end ? tx(lang, "Ustaw start od {start} i koniec najpóźniej {end}.", { start, end }) : tx(lang, "Ustaw start od {start}.", { start }),
+          };
     },
   },
   {
@@ -235,7 +278,7 @@ const CHECKS: Check[] = [
     label: "Lokalizacja: tam, gdzie są klienci",
     max: 10,
     slide: S.audience,
-    run: (c, { scenario }) => {
+    run: (c, { scenario, lang }) => {
       const sets = c.adSets.filter((s) => s.on);
       let sum = 0;
       for (const s of sets) {
@@ -248,8 +291,12 @@ const CHECKS: Check[] = [
       }
       const score = sets.length ? sum / sets.length : 0;
       return score >= 0.95
-        ? { score: 1, why: "Reklama trafia tam, gdzie klient może kupić." }
-        : { score, why: "Część budżetu idzie do ludzi, którzy nie mogą zostać klientami (za szeroko), albo pomijasz dużą część rynku (za wąsko).", fix: "Ustaw lokalizację zgodnie z zasięgiem działania firmy z briefu." };
+        ? { score: 1, why: tx(lang, "Reklama trafia tam, gdzie klient może kupić.") }
+        : {
+            score,
+            why: tx(lang, "Część budżetu idzie do ludzi, którzy nie mogą zostać klientami (za szeroko), albo pomijasz dużą część rynku (za wąsko)."),
+            fix: tx(lang, "Ustaw lokalizację zgodnie z zasięgiem działania firmy z briefu."),
+          };
     },
   },
   {
@@ -257,7 +304,7 @@ const CHECKS: Check[] = [
     label: "Wiek i płeć",
     max: 5,
     slide: S.audience,
-    run: (c, { scenario, platform }) => {
+    run: (c, { scenario, platform, lang }) => {
       const t = scenario.truth;
       const sets = c.adSets.filter((s) => s.on);
       let sum = 0;
@@ -272,8 +319,12 @@ const CHECKS: Check[] = [
       }
       const score = sets.length ? sum / sets.length : 0;
       return score >= 0.95
-        ? { score: 1, why: "Wiek i płeć nie odcinają prawdziwych klientów (a automatyczne kierowanie i tak traktuje je jako sugestie)." }
-        : { score, why: "Ustawienia wieku lub płci wycinają klientów z briefu albo obejmują niepełnoletnich.", fix: `Zostaw szerzej (od 18 lat) albo włącz ${platform.terms.autoAudience} i podaj wiek jako sugestię.` };
+        ? { score: 1, why: tx(lang, "Wiek i płeć nie odcinają prawdziwych klientów (a automatyczne kierowanie i tak traktuje je jako sugestie).") }
+        : {
+            score,
+            why: tx(lang, "Ustawienia wieku lub płci wycinają klientów z briefu albo obejmują niepełnoletnich."),
+            fix: tx(lang, "Zostaw szerzej (od 18 lat) albo włącz {auto} i podaj wiek jako sugestię.", { auto: tx(lang, platform.terms.autoAudience) }),
+          };
     },
   },
   {
@@ -281,14 +332,18 @@ const CHECKS: Check[] = [
     label: "Grupa nie jest zawężona na siłę",
     max: 5,
     slide: S.audience,
-    run: (c, { platform }) => {
+    run: (c, { platform, lang }) => {
       const sets = c.adSets.filter((s) => s.on);
       const users = (s: Campaign["adSets"][number]) => (platform.audienceUsers ? platform.audienceUsers(s) : estimateAudience(s.audience).users);
       const good = sets.filter((s) => users(s) >= (platform.bench.minAudience ?? 30_000)).length;
-      const fix = platform.id === "reddit" ? "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Expand targeting”." : "Usuń zawężające zainteresowania albo poszerz lokalizację.";
+      const fix = platform.id === "reddit" ? tx(lang, "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Expand targeting”.") : tx(lang, "Usuń zawężające zainteresowania albo poszerz lokalizację.");
       return good === sets.length && sets.length > 0
-        ? { score: 1, why: "System ma wystarczająco dużo ludzi, wśród których szuka kupujących." }
-        : { score: share(good, sets.length), why: "Bardzo mała grupa: drogie wyświetlenia, szybkie wypalenie reklamy, mało danych dla algorytmu.", fix };
+        ? { score: 1, why: tx(lang, "System ma wystarczająco dużo ludzi, wśród których szuka kupujących.") }
+        : {
+            score: share(good, sets.length),
+            why: tx(lang, "Bardzo mała grupa: drogie wyświetlenia, szybkie wypalenie reklamy, mało danych dla algorytmu."),
+            fix,
+          };
     },
   },
   {
@@ -296,9 +351,9 @@ const CHECKS: Check[] = [
     label: "Kreacje pasują do umiejscowień",
     max: 5,
     slide: S.creative,
-    run: (c, { platform, aspectOf }) => {
+    run: (c, { platform, aspectOf, lang }) => {
       const items = allAds(c).filter((x) => x.ad.on && x.adSet.on);
-      if (items.length === 0) return { score: 0, why: "Brak reklam.", fix: "Dodaj reklamę." };
+      if (items.length === 0) return { score: 0, why: tx(lang, "Brak reklam."), fix: tx(lang, "Dodaj reklamę.") };
       let sum = 0;
       for (const { adSet, ad } of items) {
         const ids = adSet.placements.advantage ? platform.placements.map((p) => p.id) : adSet.placements.selected;
@@ -316,8 +371,12 @@ const CHECKS: Check[] = [
           ? { score: 1, why: "Format kreacji pasuje do kanału i wątków Reddita." }
           : { score: Math.max(0, (avg - 0.4) / 0.45), why: "Pionowy film 9:16 w kanale Reddita jest przycinany, a w wątku wygląda jak wąski pasek: widać, że to reklama przeniesiona z TikToka.", fix: "Użyj kwadratu (1:1) albo 4:5; pion zostaw na TikToka." };
       return avg >= 0.85
-        ? { score: 1, why: "Format kreacji pasuje do miejsc, w których się wyświetli." }
-        : { score: Math.max(0, (avg - 0.4) / 0.45), why: `Kreacja kwadratowa lub pozioma w ${platform.terms.verticalPlaces} wyświetla się z pasami: wygląda jak reklama i gorzej działa.`, fix: `Zostaw ${platform.terms.autoPlacements} albo w pionowych miejscach używaj tylko kreacji 9:16 (podmień kwadrat, a nie tylko dodaj pion).` };
+        ? { score: 1, why: tx(lang, "Format kreacji pasuje do miejsc, w których się wyświetli.") }
+        : {
+            score: Math.max(0, (avg - 0.4) / 0.45),
+            why: tx(lang, "Kreacja kwadratowa lub pozioma w {places} wyświetla się z pasami: wygląda jak reklama i gorzej działa.", { places: tx(lang, platform.terms.verticalPlaces) }),
+            fix: tx(lang, "Zostaw {auto} albo w pionowych miejscach używaj tylko kreacji 9:16 (podmień kwadrat, a nie tylko dodaj pion).", { auto: tx(lang, platform.terms.autoPlacements) }),
+          };
     },
   },
   {
@@ -325,19 +384,23 @@ const CHECKS: Check[] = [
     label: "Dobór kreacji",
     max: 10,
     slide: S.creative,
-    run: (c, { scenario, traits, platform }) => {
+    run: (c, { scenario, traits, platform, lang }) => {
       const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
       const media = ads.flatMap((a) => a.media);
       // Posty tekstowe (Reddit) liczą się jak kreacja o cechach posta tekstowego platformy.
       const texts = platform.textPost ? ads.filter((a) => a.format === "text" && a.media.length === 0).map(() => platform.textPost!) : [];
-      if (media.length === 0 && texts.length === 0) return { score: 0, why: "Brak kreacji.", fix: "Dodaj kreację z biblioteki." };
+      if (media.length === 0 && texts.length === 0) return { score: 0, why: tx(lang, "Brak kreacji."), fix: tx(lang, "Dodaj kreację z biblioteki.") };
       const best = media.some((m) => m.kind === "library" && scenario.truth.bestCreatives.includes(m.id));
       const q = Math.max(...[...media.map((m) => traits(m)), ...texts].map((t) => 0.45 * t.hook + 0.25 * t.native + 0.3 * t.relevance));
       const variety = ads.length >= 2 || media.length >= 2;
       const score = Math.min(1, (best ? 0.6 : q * 0.6) + (variety ? 0.2 : 0) + (q >= 0.7 ? 0.2 : q * 0.2));
       return score >= 0.95
-        ? { score: 1, why: "Mocny pierwszy kadr, natywny styl i kilka wariantów: system ma z czego wybierać." }
-        : { score, why: `${best ? "" : "Wybrane kreacje słabo zatrzymują kciuk albo nie pokazują tego, co sprzedajemy. "}${variety ? "" : "Jedna kreacja to brak wyboru dla systemu."}`.trim(), fix: "Wybierz kreację z mocnym początkiem i natywnym stylem, dodaj drugi wariant." };
+        ? { score: 1, why: tx(lang, "Mocny pierwszy kadr, natywny styl i kilka wariantów: system ma z czego wybierać.") }
+        : {
+            score,
+            why: [best ? "" : tx(lang, "Wybrane kreacje słabo zatrzymują kciuk albo nie pokazują tego, co sprzedajemy."), variety ? "" : tx(lang, "Jedna kreacja to brak wyboru dla systemu.")].filter(Boolean).join(" "),
+            fix: tx(lang, "Wybierz kreację z mocnym początkiem i natywnym stylem, dodaj drugi wariant."),
+          };
     },
   },
   {
@@ -345,13 +408,13 @@ const CHECKS: Check[] = [
     label: "Tekst i przycisk przechodzą weryfikację",
     max: 5,
     slide: S.policy,
-    run: (c, { scenario, platform, strictPolicy }) => {
+    run: (c, { scenario, platform, strictPolicy, lang }) => {
       const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
       if (ads.length === 0) return null;
       let sum = 0;
       const problems = new Set<string>();
       for (const ad of ads) {
-        const findings = reviewAd(ad, c, scenario, { strict: strictPolicy });
+        const findings = reviewAd(ad, c, scenario, { strict: strictPolicy, lang });
         let s = 1;
         if (findings.some((f) => f.level === "reject")) s = 0;
         else if (findings.length) s = 0.5;
@@ -362,8 +425,12 @@ const CHECKS: Check[] = [
       }
       const score = sum / ads.length;
       return score >= 0.95
-        ? { score: 1, why: "Tekst jest czytelny, przycisk pasuje do celu, reklama przejdzie weryfikację." }
-        : { score, why: problems.size ? `Uwagi z weryfikacji: ${[...problems].join(", ")}.` : "Przycisk nie pasuje do celu albo tekst jest za długi.", fix: "Popraw tekst (bez obietnic i krzyku), dobierz przycisk do tego, co ma zrobić odbiorca." };
+        ? { score: 1, why: tx(lang, "Tekst jest czytelny, przycisk pasuje do celu, reklama przejdzie weryfikację.") }
+        : {
+            score,
+            why: problems.size ? tx(lang, "Uwagi z weryfikacji: {list}.", { list: [...problems].join(", ") }) : tx(lang, "Przycisk nie pasuje do celu albo tekst jest za długi."),
+            fix: tx(lang, "Popraw tekst (bez obietnic i krzyku), dobierz przycisk do tego, co ma zrobić odbiorca."),
+          };
     },
   },
   {
@@ -371,13 +438,17 @@ const CHECKS: Check[] = [
     label: "Hook w pierwszych 2 sekundach",
     max: 10,
     only: ["tiktok"],
-    run: (c, { traits }) => {
+    run: (c, { traits, lang }) => {
       const media = allAds(c).filter((x) => x.ad.on && x.adSet.on).flatMap((x) => x.ad.media);
       if (media.length === 0) return null;
       const good = media.filter((m) => traits(m).hook >= 0.6).length;
       return good === media.length
-        ? { score: 1, why: "Każda kreacja zaczyna się od czegoś, co zatrzymuje kciuk: pytania, ruchu, twarzy, efektu." }
-        : { score: share(good, media.length), why: "Część kreacji zaczyna się od logo, planszy albo powolnego ujęcia. Na TikToku decydują 2 pierwsze sekundy: bez hooka widz przewija, a system pokazuje reklamę drożej i rzadziej.", fix: "Wybierz kreacje, które od pierwszej sekundy pokazują problem, efekt albo twarz, i wyłącz reklamy ze „spotem”." };
+        ? { score: 1, why: tx(lang, "Każda kreacja zaczyna się od czegoś, co zatrzymuje kciuk: pytania, ruchu, twarzy, efektu.") }
+        : {
+            score: share(good, media.length),
+            why: tx(lang, "Część kreacji zaczyna się od logo, planszy albo powolnego ujęcia. Na TikToku decydują 2 pierwsze sekundy: bez hooka widz przewija, a system pokazuje reklamę drożej i rzadziej."),
+            fix: tx(lang, "Wybierz kreacje, które od pierwszej sekundy pokazują problem, efekt albo twarz, i wyłącz reklamy ze „spotem”."),
+          };
     },
   },
   {
@@ -385,12 +456,16 @@ const CHECKS: Check[] = [
     label: "Spark Ads z postem twórcy",
     max: 5,
     only: ["tiktok"],
-    run: (c, { scenario, aspectOf }) => {
+    run: (c, { scenario, aspectOf, lang }) => {
       if (!scenario.truth.spark) return null;
       const ok = allAds(c).some(({ ad, adSet }) => ad.on && adSet.on && ad.spark && ad.media.some((m) => aspectOf(m) === "9:16"));
       return ok
-        ? { score: 1, why: "Spark Ads wyświetla prawdziwy post z konta: polubienia i komentarze zostają przy filmie, a reklama wygląda jak zwykły TikTok." }
-        : { score: 0, why: "Klient ma autoryzację Spark Ads od twórcy, a kampania używa tylko własnej tożsamości. Reklama wygląda jak reklama i traci społeczny dowód słuszności.", fix: "W reklamie włącz „Użyj konta TikTok do wyświetlania reklam Spark Ads” i wybierz post twórcy." };
+        ? { score: 1, why: tx(lang, "Spark Ads wyświetla prawdziwy post z konta: polubienia i komentarze zostają przy filmie, a reklama wygląda jak zwykły TikTok.") }
+        : {
+            score: 0,
+            why: tx(lang, "Klient ma autoryzację Spark Ads od twórcy, a kampania używa tylko własnej tożsamości. Reklama wygląda jak reklama i traci społeczny dowód słuszności."),
+            fix: tx(lang, "W reklamie włącz „Użyj konta TikTok do wyświetlania reklam Spark Ads” i wybierz post twórcy."),
+          };
     },
   },
   {
@@ -398,13 +473,17 @@ const CHECKS: Check[] = [
     label: "Umiejscowienia przy sprzedaży",
     max: 5,
     only: ["tiktok"],
-    run: (c, { scenario }) => {
+    run: (c, { scenario, lang }) => {
       if (!scenario.truth.event) return null;
       const sets = c.adSets.filter((s) => s.on);
       const bad = sets.filter((s) => !s.placements.advantage && s.placements.selected.some((p) => p === "pangle" || p === "global_app_bundle")).length;
       return bad === 0
-        ? { score: 1, why: "Budżet idzie głównie do kanału TikToka, gdzie ludzie kupują, a nie do przypadkowych kliknięć w aplikacjach partnerskich." }
-        : { score: 1 - share(bad, sets.length), why: "Ręcznie wybrane Pangle (sieć aplikacji partnerskich) daje tanie wyświetlenia, ale dużo przypadkowych kliknięć w grach i aplikacjach. Przy sprzedaży w sklepie to przepalony budżet.", fix: "Zostaw tylko TikTok albo automatyczne umiejscowienie, które samo ogranicza słabe miejsca." };
+        ? { score: 1, why: tx(lang, "Budżet idzie głównie do kanału TikToka, gdzie ludzie kupują, a nie do przypadkowych kliknięć w aplikacjach partnerskich.") }
+        : {
+            score: 1 - share(bad, sets.length),
+            why: tx(lang, "Ręcznie wybrane Pangle (sieć aplikacji partnerskich) daje tanie wyświetlenia, ale dużo przypadkowych kliknięć w grach i aplikacjach. Przy sprzedaży w sklepie to przepalony budżet."),
+            fix: tx(lang, "Zostaw tylko TikTok albo automatyczne umiejscowienie, które samo ogranicza słabe miejsca."),
+          };
     },
   },
   {
@@ -412,13 +491,17 @@ const CHECKS: Check[] = [
     label: "Godziny emisji (dayparting)",
     max: 5,
     only: ["tiktok"],
-    run: (c) => {
+    run: (c, { lang }) => {
       const sets = c.adSets.filter((s) => s.on && s.dayparting);
       if (sets.length === 0) return null;
       const volume = Math.min(...sets.map((s) => daypartFactor(s.dayparting).volume));
       return volume >= 0.6
-        ? { score: 1, why: "Wybrane godziny obejmują większość ruchu w aplikacji." }
-        : { score: volume / 0.6, why: `Wybrane godziny to tylko ok. ${Math.round(volume * 100)}% ruchu w aplikacji (najwięcej osób ogląda wieczorem). Budżet jest wydawany drożej, w porach, gdy mało kto kupuje.`, fix: "Ustaw „Cały dzień” albo zostaw co najmniej popołudnie i wieczór." };
+        ? { score: 1, why: tx(lang, "Wybrane godziny obejmują większość ruchu w aplikacji.") }
+        : {
+            score: volume / 0.6,
+            why: tx(lang, "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem). Budżet jest wydawany drożej, w porach, gdy mało kto kupuje.", { pct: Math.round(volume * 100) }),
+            fix: tx(lang, "Ustaw „Cały dzień” albo zostaw co najmniej popołudnie i wieczór."),
+          };
     },
   },
   {
@@ -496,17 +579,32 @@ const CHECKS: Check[] = [
   },
 ];
 
+/** Etykiety pozycji oceny zapisane jako tekst (do słownika: lib/ads/i18n/keys-grade.ts). */
+export function checkLabels(): string[] {
+  return [...CHECKS, ...GOOGLE_CHECKS].flatMap((c) => (typeof c.label === "string" ? [c.label] : []));
+}
+
 /** Kampania, w której nic się nie wyświetla, nie dostaje punktów (inaczej „wyłącz wszystko” zaliczałoby błędy). */
-function notLive(maxPoints: number): Grade {
+function notLive(maxPoints: number, lang?: Lang): Grade {
   return finish(
-    [{ id: "live", label: "Kampania się wyświetla", earned: 0, max: 100, ok: false, why: "Kampania, wszystkie zestawy albo wszystkie reklamy są wyłączone: nic się nie wyświetli i nic nie sprzeda.", fix: "Włącz kampanię oraz co najmniej jeden zestaw (grupę) i reklamę." }],
+    [
+      {
+        id: "live",
+        label: tx(lang, "Kampania się wyświetla"),
+        earned: 0,
+        max: 100,
+        ok: false,
+        why: tx(lang, "Kampania, wszystkie zestawy albo wszystkie reklamy są wyłączone: nic się nie wyświetli i nic nie sprzeda."),
+        fix: tx(lang, "Włącz kampanię oraz co najmniej jeden zestaw (grupę) i reklamę."),
+      },
+    ],
     maxPoints,
   );
 }
 
 /** Ocena kampanii w scenariuszu „brief”. */
 export function gradeCampaign(c: Campaign, ctx: GradeCtx): Grade {
-  if (!isLive(c)) return notLive(ctx.scenario.maxPoints);
+  if (!isLive(c)) return notLive(ctx.scenario.maxPoints, ctx.lang);
   const items: GradeItem[] = [];
   for (const check of ctx.platform.id === "google" ? GOOGLE_CHECKS : CHECKS) {
     if (check.only && !check.only.includes(ctx.platform.id)) continue;
@@ -515,7 +613,7 @@ export function gradeCampaign(c: Campaign, ctx: GradeCtx): Grade {
     const score = Math.max(0, Math.min(1, r.score));
     const earned = Math.round(score * check.max * 10) / 10;
     const slide = ctx.platform.slides?.[check.id] ?? check.slide;
-    const label = typeof check.label === "string" ? check.label : check.label(ctx.platform);
+    const label = typeof check.label === "string" ? tx(ctx.lang, check.label) : check.label(ctx.platform, ctx.lang);
     items.push({ id: check.id, label, earned, max: check.max, ok: score >= 0.95, why: r.why, fix: score >= 0.95 ? undefined : r.fix, slide });
   }
   return finish(items, ctx.scenario.maxPoints);
@@ -530,7 +628,7 @@ export function finish(items: GradeItem[], maxPoints: number): Grade {
 
 /** Ocena „napraw konto”: 70% za wykryte błędy, 30% za ogólną jakość (nowe błędy obniżają tę część). */
 export function gradeFix(c: Campaign, ctx: GradeCtx): Grade {
-  if (!isLive(c)) return notLive(ctx.scenario.maxPoints);
+  if (!isLive(c)) return notLive(ctx.scenario.maxPoints, ctx.lang);
   const seeds = ctx.scenario.seeds ?? [];
   const per = seeds.length ? 70 / seeds.length : 0;
   const items: GradeItem[] = seeds.map((s) => {
@@ -540,11 +638,14 @@ export function gradeFix(c: Campaign, ctx: GradeCtx): Grade {
   const general = gradeCampaign(c, ctx);
   items.push({
     id: "general",
-    label: "Jakość całej kampanii po poprawkach",
+    label: tx(ctx.lang, "Jakość całej kampanii po poprawkach"),
     earned: Math.round(general.pct * 0.3 * 10) / 10,
     max: 30,
     ok: general.pct >= 90,
-    why: general.pct >= 90 ? "Po poprawkach kampania jest zgodna z dobrymi praktykami." : `Ogólna ocena konfiguracji: ${general.pct}%. ${general.items.filter((i) => !i.ok).map((i) => i.label).slice(0, 3).join(", ")}.`,
+    why:
+      general.pct >= 90
+        ? tx(ctx.lang, "Po poprawkach kampania jest zgodna z dobrymi praktykami.")
+        : tx(ctx.lang, "Ogólna ocena konfiguracji: {pct}%. {list}.", { pct: general.pct, list: general.items.filter((i) => !i.ok).map((i) => i.label).slice(0, 3).join(", ") }),
   });
   return finish(items, ctx.scenario.maxPoints);
 }

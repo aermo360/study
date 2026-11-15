@@ -1,8 +1,9 @@
-import type { Lang } from "./i18n";
 /**
  * Weryfikacja reklamy (uproszczone zasady reklamowe Meta i TikToka, w tych punktach zgodne). Odrzucona reklama nie emituje się w symulacji.
- * Reguły są po polsku i celowo wyłapują typowe błędy studentów, a nie wszystkie przypadki z regulaminu.
+ * Reguły są po polsku i celowo wyłapują typowe błędy studentów, a nie wszystkie przypadki z regulaminu
+ * (teksty reklam są po polsku, bo kampanie są na polski rynek); tytuły i wyjaśnienia uwag są w języku gracza.
  */
+import { tx, type Lang } from "./i18n";
 import type { Ad, Campaign, PlatformId, SlideRef } from "./model";
 import type { Scenario } from "./scenario-types";
 
@@ -66,14 +67,14 @@ export type ReviewOptions = {
   lang?: Lang;
 };
 
-function strictFindings(text: string, scenario: Pick<Scenario, "truth">): PolicyFinding[] {
+function strictFindings(text: string, scenario: Pick<Scenario, "truth">, lang: Lang | undefined): PolicyFinding[] {
   const out: PolicyFinding[] = [];
   if (STRICT_GUARANTEE.test(text)) {
     out.push({
       code: "strict_guarantee",
       level: "reject",
-      title: "Gwarancja efektu",
-      why: "W czasie zaostrzonej weryfikacji każde „gwarantujemy” i „gwarantowany” jest odrzucane: reklamodawca nie może obiecać wyniku, którego nie kontroluje. Opisz, co klient dostaje (np. „zwrot do 30 dni”), zamiast obiecywać efekt.",
+      title: tx(lang, "Gwarancja efektu"),
+      why: tx(lang, "W czasie zaostrzonej weryfikacji każde „gwarantujemy” i „gwarantowany” jest odrzucane: reklamodawca nie może obiecać wyniku, którego nie kontroluje. Opisz, co klient dostaje (np. „zwrot do 30 dni”), zamiast obiecywać efekt."),
       slide: POLICY_SLIDE,
     });
   }
@@ -81,8 +82,8 @@ function strictFindings(text: string, scenario: Pick<Scenario, "truth">): Policy
     out.push({
       code: "strict_hundred",
       level: "reject",
-      title: "Obietnica „100%”",
-      why: "„100% skuteczności”, „100% zadowolenia” to obietnica bez pokrycia, więc przy zaostrzonej weryfikacji reklama jest odrzucana. Skład materiału („100% bawełny”) jest w porządku.",
+      title: tx(lang, "Obietnica „100%”"),
+      why: tx(lang, "„100% skuteczności”, „100% zadowolenia” to obietnica bez pokrycia, więc przy zaostrzonej weryfikacji reklama jest odrzucana. Skład materiału („100% bawełny”) jest w porządku."),
       slide: POLICY_SLIDE,
     });
   }
@@ -90,8 +91,8 @@ function strictFindings(text: string, scenario: Pick<Scenario, "truth">): Policy
     out.push({
       code: "strict_best",
       level: "reject",
-      title: "Stopień najwyższy bez dowodu",
-      why: "„Najlepszy w Polsce”, „najtańszy”, „nr 1” wymagają źródła (ranking, badanie, przypis). Bez niego przy zaostrzonej weryfikacji reklama jest odrzucana jako wprowadzająca w błąd. Napisz konkret: cenę, czas dostawy, liczbę opinii.",
+      title: tx(lang, "Stopień najwyższy bez dowodu"),
+      why: tx(lang, "„Najlepszy w Polsce”, „najtańszy”, „nr 1” wymagają źródła (ranking, badanie, przypis). Bez niego przy zaostrzonej weryfikacji reklama jest odrzucana jako wprowadzająca w błąd. Napisz konkret: cenę, czas dostawy, liczbę opinii."),
       slide: POLICY_SLIDE,
     });
   }
@@ -99,8 +100,8 @@ function strictFindings(text: string, scenario: Pick<Scenario, "truth">): Policy
     out.push({
       code: "strict_free",
       level: "reject",
-      title: "„Za darmo”, choć oferta nie jest darmowa",
-      why: "Klient niczego nie rozdaje, a reklama obiecuje „darmowe” albo „gratis”. Przy zaostrzonej weryfikacji to odrzucenie za wprowadzanie w błąd. Pisz tylko o tym, co jest w ofercie z briefu.",
+      title: tx(lang, "„Za darmo”, choć oferta nie jest darmowa"),
+      why: tx(lang, "Klient niczego nie rozdaje, a reklama obiecuje „darmowe” albo „gratis”. Przy zaostrzonej weryfikacji to odrzucenie za wprowadzanie w błąd. Pisz tylko o tym, co jest w ofercie z briefu."),
       slide: POLICY_SLIDE,
     });
   }
@@ -130,6 +131,7 @@ function hostOf(url: string): string | null {
 /** Wszystkie uwagi do jednej reklamy. */
 export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "brief" | "truth"> & { platform?: PlatformId }, opts: ReviewOptions = {}): PolicyFinding[] {
   const out: PolicyFinding[] = [];
+  const lang = opts.lang;
   const rsa = ad.rsa ? [...ad.rsa.headlines, ...ad.rsa.descriptions].map((x) => x.text) : [];
   // Treść posta (Reddit) dopisujemy tylko, gdy jest: inne platformy sprawdzają dokładnie ten sam tekst co wcześniej.
   const text = [ad.primaryText, ad.headline, ad.description, ...rsa, ...(ad.body ? [ad.body] : [])].join(" ");
@@ -138,8 +140,8 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
     out.push({
       code: "health",
       level: "reject",
-      title: "Obietnice zdrowotne lub nierealne efekty",
-      why: "Reklama nie może obiecywać efektów zdrowotnych ani „gwarantowanych” rezultatów. Platformy odrzucają takie teksty automatycznie.",
+      title: tx(lang, "Obietnice zdrowotne lub nierealne efekty"),
+      why: tx(lang, "Reklama nie może obiecywać efektów zdrowotnych ani „gwarantowanych” rezultatów. Platformy odrzucają takie teksty automatycznie."),
       slide: POLICY_SLIDE,
     });
   }
@@ -147,8 +149,8 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
     out.push({
       code: "personal",
       level: "reject",
-      title: "Sugerowanie cech osobistych",
-      why: "Nie wolno pisać tak, jakby reklama wiedziała coś o zdrowiu, finansach czy sytuacji życiowej odbiorcy („Masz depresję?”). Zamiast tego mów o produkcie.",
+      title: tx(lang, "Sugerowanie cech osobistych"),
+      why: tx(lang, "Nie wolno pisać tak, jakby reklama wiedziała coś o zdrowiu, finansach czy sytuacji życiowej odbiorcy („Masz depresję?”). Zamiast tego mów o produkcie."),
       slide: POLICY_SLIDE,
     });
   }
@@ -156,8 +158,8 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
     out.push({
       code: "before_after",
       level: "reject",
-      title: "Zdjęcia „przed i po”",
-      why: "Zestawienia „przed i po” przy wyglądzie lub zdrowiu są zakazane: sugerują nierealne efekty.",
+      title: tx(lang, "Zdjęcia „przed i po”"),
+      why: tx(lang, "Zestawienia „przed i po” przy wyglądzie lub zdrowiu są zakazane: sugerują nierealne efekty."),
       slide: POLICY_SLIDE,
     });
   }
@@ -165,8 +167,8 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
     out.push({
       code: "special",
       level: "reject",
-      title: "Niezadeklarowana kategoria reklam specjalnych",
-      why: "Reklamy ofert pracy, kredytów i mieszkań muszą być oznaczone jako kategoria specjalna. Bez tego zostaną odrzucone.",
+      title: tx(lang, "Niezadeklarowana kategoria reklam specjalnych"),
+      why: tx(lang, "Reklamy ofert pracy, kredytów i mieszkań muszą być oznaczone jako kategoria specjalna. Bez tego zostaną odrzucone."),
       slide: POLICY_SLIDE,
     });
   }
@@ -175,8 +177,8 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
     out.push({
       code: "landing",
       level: "reject",
-      title: "Niedziałająca strona docelowa",
-      why: `Adres prowadzi do ${host}, a strona klienta to ${scenario.brief.domain}. Literówka w domenie = odrzucenie albo płacenie za kliknięcia w błąd 404.`,
+      title: tx(lang, "Niedziałająca strona docelowa"),
+      why: tx(lang, "Adres prowadzi do {host}, a strona klienta to {domain}. Literówka w domenie = odrzucenie albo płacenie za kliknięcia w błąd 404.", { host, domain: scenario.brief.domain }),
     });
   }
   const l = letters(text);
@@ -184,15 +186,15 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
     out.push({
       code: "caps",
       level: "warn",
-      title: "Nadmiar wielkich liter",
-      why: "Tekst pisany WIELKIMI LITERAMI wygląda jak spam i może zostać ograniczony.",
+      title: tx(lang, "Nadmiar wielkich liter"),
+      why: tx(lang, "Tekst pisany WIELKIMI LITERAMI wygląda jak spam i może zostać ograniczony."),
     });
   }
   if (/[!?]{3,}/.test(text)) {
-    out.push({ code: "punctuation", level: "warn", title: "Nadmiar wykrzykników", why: "„!!!” obniża ocenę jakości reklamy i wygląda jak spam." });
+    out.push({ code: "punctuation", level: "warn", title: tx(lang, "Nadmiar wykrzykników"), why: tx(lang, "„!!!” obniża ocenę jakości reklamy i wygląda jak spam.") });
   }
   if (scenario.platform === "reddit") out.push(...redditFindings(text));
-  if (opts.strict) out.push(...strictFindings(text, scenario));
+  if (opts.strict) out.push(...strictFindings(text, scenario, lang));
   return out;
 }
 

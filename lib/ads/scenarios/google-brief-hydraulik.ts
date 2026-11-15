@@ -2,7 +2,9 @@
  * Brief Google Ads: pogotowie hydrauliczne „Szybki Kran” w dużym mieście. Kampania w sieci wyszukiwania na telefony
  * i formularze. Warianty: miasto i budżet (każdy gracz dostaje inne miasto, więc nie przepisze słów od sąsiada).
  */
+import { tx, type Lang } from "../i18n";
 import type { Scenario, SearchMarket, SearchQuery } from "../scenario-types";
+import { cityForms } from "./cities";
 import { adGroup, rsaAd, searchCampaign, searchTruth } from "./google-build";
 
 const DOMAIN = "szybkikran.pl";
@@ -74,8 +76,9 @@ export function plumberMarket(city: City): SearchMarket {
   };
 }
 
-export function hydraulikBrief(variant: number): Scenario {
+export function hydraulikBrief(variant: number, lang?: Lang): Scenario {
   const city = CITIES[variant % CITIES.length];
+  const f = cityForms(lang, city.geo, { nom: city.name, gen: city.name, loc: city.loc });
   const c = city.low;
   const url = (p: string) => `https://${DOMAIN}${p}`;
   const search = plumberMarket(city);
@@ -83,31 +86,31 @@ export function hydraulikBrief(variant: number): Scenario {
     id: "google-brief-hydraulik",
     platform: "google",
     kind: "brief",
-    title: "Szybki Kran: hydraulik w wyszukiwarce",
-    lead: "Pogotowie hydrauliczne chce telefonów od ludzi, którzy właśnie szukają hydraulika. Zbuduj kampanię w sieci wyszukiwania.",
+    title: tx(lang, "Szybki Kran: hydraulik w wyszukiwarce"),
+    lead: tx(lang, "Pogotowie hydrauliczne chce telefonów od ludzi, którzy właśnie szukają hydraulika. Zbuduj kampanię w sieci wyszukiwania."),
     minutes: 40,
     maxPoints: 100,
     ready: true,
-    client: { name: "Szybki Kran", industry: "Pogotowie hydrauliczne", page: "Szybki Kran", about: `Hydraulicy ${city.loc}: awarie 24 h, udrażnianie rur, wymiana baterii.` },
+    client: { name: "Szybki Kran", industry: tx(lang, "Pogotowie hydrauliczne"), page: "Szybki Kran", about: tx(lang, "Hydraulicy {loc}: awarie 24 h, udrażnianie rur, wymiana baterii.", { loc: f.loc }) },
     today: TODAY,
     brief: {
       goal: "leads",
       paragraphs: [
-        `Jesteśmy pogotowiem hydraulicznym ${city.loc}. Mamy pięciu hydraulików i trzy usługi: awarie (24 h, dojazd do 60 minut), udrażnianie rur i kanalizacji oraz wymianę baterii i naprawę kranów. Każda usługa ma podstronę w ${DOMAIN}.`,
-        `Pracujemy tylko w granicach miasta. Klienci najczęściej dzwonią (ok. 2/3 zleceń), reszta wysyła formularz na stronie. Telefon: ${city.phone}. Tag Google mierzy już połączenia i formularze.`,
-        `Budżet: ${city.budget} zł dziennie, start w poniedziałek 11 stycznia, bez daty końca. Średnie zlecenie to ok. 380 zł, zostaje nam połowa.`,
-        "Nie chcemy płacić za ludzi, którzy szukają pracy, darmowych porad albo instrukcji, jak zrobić coś samemu.",
+        tx(lang, "Jesteśmy pogotowiem hydraulicznym {loc}. Mamy pięciu hydraulików i trzy usługi: awarie (24 h, dojazd do 60 minut), udrażnianie rur i kanalizacji oraz wymianę baterii i naprawę kranów. Każda usługa ma podstronę w {domain}.", { loc: f.loc, domain: DOMAIN }),
+        tx(lang, "Pracujemy tylko w granicach miasta. Klienci najczęściej dzwonią (ok. 2/3 zleceń), reszta wysyła formularz na stronie. Telefon: {phone}. Tag Google mierzy już połączenia i formularze.", { phone: city.phone }),
+        tx(lang, "Budżet: {budget} zł dziennie, start w poniedziałek 11 stycznia, bez daty końca. Średnie zlecenie to ok. 380 zł, zostaje nam połowa.", { budget: city.budget }),
+        tx(lang, "Nie chcemy płacić za ludzi, którzy szukają pracy, darmowych porad albo instrukcji, jak zrobić coś samemu."),
       ],
       facts: [
-        { label: "Cel", value: "Telefony i formularze (zlecenia)" },
-        { label: "Obszar", value: `${city.name} (miasto)` },
-        { label: "Budżet", value: `${city.budget} zł dziennie` },
-        { label: "Start", value: "11 stycznia 2027, bez daty końca" },
-        { label: "Usługi", value: "Awarie 24 h, udrażnianie, baterie i krany" },
-        { label: "Średnie zlecenie", value: "380 zł" },
-        { label: "Marża", value: "50%" },
-        { label: "Strona", value: `https://${DOMAIN}` },
-        { label: "Telefon", value: city.phone },
+        { label: tx(lang, "Cel"), value: tx(lang, "Telefony i formularze (zlecenia)") },
+        { label: tx(lang, "Obszar"), value: tx(lang, "{city} (miasto)", { city: f.nom }) },
+        { label: tx(lang, "Budżet"), value: tx(lang, "{amount} dziennie", { amount: `${city.budget} zł` }) },
+        { label: tx(lang, "Start"), value: tx(lang, "11 stycznia 2027, bez daty końca") },
+        { label: tx(lang, "Usługi"), value: tx(lang, "Awarie 24 h, udrażnianie, baterie i krany") },
+        { label: tx(lang, "Średnie zlecenie"), value: "380 zł" },
+        { label: tx(lang, "Marża"), value: "50%" },
+        { label: tx(lang, "Strona"), value: `https://${DOMAIN}` },
+        { label: tx(lang, "Telefon"), value: city.phone },
       ],
       domain: DOMAIN,
       aov: 380,
@@ -116,7 +119,7 @@ export function hydraulikBrief(variant: number): Scenario {
       start: START,
       end: null,
       cpa: 45,
-      outcome: "Zlecenia (telefony i formularze)",
+      outcome: tx(lang, "Zlecenia (telefony i formularze)"),
     },
     truth: searchTruth({ geo: [{ id: city.geo }], cvr: 0.15, objectives: ["leads"] }),
     creatives: [],
