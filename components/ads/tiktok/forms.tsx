@@ -313,7 +313,7 @@ function Interests({ value, onChange }: { value: string[]; onChange: (v: string[
         label={t("Szukaj zainteresowań i zachowań")}
         placeholder={t("Szukaj zainteresowań, filmów, twórców")}
         full={value.length >= 30 ? t("Osiągnięto limit 30 pozycji") : undefined}
-        search={(q) => INTERESTS.filter((i) => !value.includes(i.id) && (!q || [i.label, i.path, t(i.label), t(i.path)].some((x) => x.toLowerCase().includes(q)))).slice(0, 10)}
+        search={(q) => INTERESTS.filter((i) => (!i.only || i.only === "tiktok") && !value.includes(i.id) && (!q || [i.label, i.path, t(i.label), t(i.path)].some((x) => x.toLowerCase().includes(q)))).slice(0, 10)}
         onPick={(i) => onChange([...value, i.id])}
         render={(i) => (
           <>

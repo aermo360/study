@@ -58,6 +58,22 @@ const HIDDEN: Record<string, Hidden> = {
   "zm-text": { hook: 0.3, native: 0.1, text: 0.85, relevance: 0.55 },
   "zm-logo": { hook: 0.15, native: 0.1, text: 0.2, relevance: 0.55 },
   "zm-stock": { hook: 0.2, native: 0.15, text: 0, relevance: 0.3 },
+  // Reddit: liczy się natywność (wygląda jak post użytkownika), stock i grafika z krzykiem przegrywają.
+  "kl-desk": { hook: 0.72, native: 0.95, text: 0.05, relevance: 0.95 },
+  "kl-sound": { hook: 0.85, native: 0.9, text: 0.1, relevance: 0.95 },
+  "kl-product": { hook: 0.55, native: 0.35, text: 0.1, relevance: 0.9 },
+  "kl-promo": { hook: 0.35, native: 0.1, text: 0.85, relevance: 0.55 },
+  "kl-stock": { hook: 0.2, native: 0.1, text: 0, relevance: 0.25 },
+  "kl-tiktok": { hook: 0.6, native: 0.35, text: 0.1, relevance: 0.7 },
+  "fl-benchy": { hook: 0.8, native: 0.95, text: 0.1, relevance: 0.95 },
+  "fl-timelapse": { hook: 0.85, native: 0.9, text: 0.05, relevance: 0.9 },
+  "fl-spools": { hook: 0.6, native: 0.7, text: 0, relevance: 1 },
+  "fl-sale": { hook: 0.3, native: 0.1, text: 0.9, relevance: 0.6 },
+  "fl-stock": { hook: 0.25, native: 0.1, text: 0, relevance: 0.25 },
+  "dc-roll": { hook: 0.88, native: 0.9, text: 0.05, relevance: 1 },
+  "dc-session": { hook: 0.7, native: 0.92, text: 0.05, relevance: 0.9 },
+  "dc-catalog": { hook: 0.45, native: 0.3, text: 0.15, relevance: 0.9 },
+  "dc-stock": { hook: 0.25, native: 0.15, text: 0, relevance: 0.3 },
 };
 
 const DECLARED: Record<CreativeStyle, Omit<Hidden, "hook">> = {

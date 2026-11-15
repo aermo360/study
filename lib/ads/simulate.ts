@@ -179,7 +179,9 @@ export function simulate(input: SimInput): SimResult {
       const ads = s.ads.filter((ad) => ad.on && c.on && !input.rejected.has(ad.id));
       const inSchedule = date >= s.start && (!s.end || date <= s.end);
       const live = c.on && s.on && inSchedule && ads.length > 0;
-      const fit = audienceFit(s.audience, scenario.truth);
+      const baseFit = audienceFit(s.audience, scenario.truth);
+      // Reddit: trafność społeczności i słów kluczowych (hak platformy; inne platformy liczą jak dotąd).
+      const fit = platform.targetingFit ? Math.min(1.3, baseFit * platform.targetingFit(s, scenario.truth)) : baseFit;
       const ids = s.placements.advantage ? platform.placements.map((p) => p.id) : s.placements.selected;
       const placements = platform.placements.filter((p) => ids.includes(p.id));
       const scores = ads.map((ad) => adScore(ad, input, placements, s.placements.advantage));
@@ -212,7 +214,7 @@ export function simulate(input: SimInput): SimResult {
       }
 
       const budget = c.campaignBudget ? (weightSum > 0 ? (campaignDaily * liveWeights[i]) / weightSum : 0) : dailyAmount(s.budget, scheduleDays(s.start, s.end));
-      const users = Math.max(estimateAudience(s.audience).users * (s.audience.advantagePlus ? 1.25 : deviceShare(s.devices)), 50);
+      const users = Math.max(platform.audienceUsers ? platform.audienceUsers(s) : estimateAudience(s.audience).users * (s.audience.advantagePlus ? 1.25 : deviceShare(s.devices)), 50);
       const daypart = daypartFactor(s.dayparting);
       const freq = st.impressions / Math.max(users * (1 - Math.exp(-st.impressions / users)), 1);
       const goal = goalOf(platform, c.objective, s.conversionLocation, s.performanceGoal);
@@ -257,7 +259,8 @@ export function simulate(input: SimInput): SimResult {
         const clicks = imp * ctr;
         const landingOk = landingWorks(ad, scenario.brief.domain);
         const lpv = landingOk ? clicks * 0.78 * pq : 0;
-        const outcomes = lpv * scenario.truth.cvr * plan.fit * daypart.cvr * Math.min(1.05, GOAL_CVR[kind] / bestCvr) * eventFit(kind, s.event, scenario.truth.event) * LEARNING_EFFECT[learning].cvr * noise(rand, 0.12) * mk.cvr;
+        let outcomes = lpv * scenario.truth.cvr * plan.fit * daypart.cvr * Math.min(1.05, GOAL_CVR[kind] / bestCvr) * eventFit(kind, s.event, scenario.truth.event) * LEARNING_EFFECT[learning].cvr * noise(rand, 0.12) * mk.cvr;
+        if (platform.adCvr) outcomes *= platform.adCvr(ad, adTraits(ad, input));
         const revenue = outcomes * scenario.brief.aov;
         const tracked = pixelOk ? trackedEvents(s.event, outcomes, lpv) : 0;
         const trackedValue = pixelOk && s.event === "purchase" ? revenue : 0;
@@ -319,16 +322,27 @@ function campaignDays(c: Campaign): number | null {
 
 /** Jakość reklamy w danych umiejscowieniach (0,2..1,6). */
 function adScore(ad: Ad, input: SimInput, placements: PlatformDef["placements"], advantage: boolean): number {
-  if (ad.media.length === 0) return 0.2;
-  const per = ad.media.map((m) => {
-    const t = input.traits(m);
-    const quality = creativeQualityFor(t, input.platform.bench.creative);
-    return (0.55 + quality) * placementFit(input.aspectOf(m), placements, advantage) * sparkFactor(!!ad.spark, t.native);
-  });
+  const text = input.platform.textPost;
+  // Post tekstowy (Reddit) nie ma obrazu: jego jakość wynika z cech posta tekstowego platformy.
+  if (ad.media.length === 0 && !(text && ad.format === "text")) return 0.2;
+  const per = ad.media.length
+    ? ad.media.map((m) => {
+        const t = input.traits(m);
+        const quality = creativeQualityFor(t, input.platform.bench.creative);
+        return (0.55 + quality) * placementFit(input.aspectOf(m), placements, advantage) * sparkFactor(!!ad.spark, t.native);
+      })
+    : [0.55 + creativeQualityFor(text!, input.platform.bench.creative)];
   // Karuzela: średnia kart z małym bonusem za wybór; pojedyncza kreacja: ona sama.
   const avg = per.reduce((a, b) => a + b, 0) / per.length;
   const copy = copyScore(ad, input.platform);
-  return Math.max(0.2, avg * copy * (ad.format === "carousel" && per.length > 1 ? 1.05 : 1));
+  const score = avg * copy * (ad.format === "carousel" && per.length > 1 ? 1.05 : 1);
+  return Math.max(0.2, input.platform.adCtr ? score * input.platform.adCtr(ad, adTraits(ad, input)) : score);
+}
+
+/** Cechy kreacji reklamy (post tekstowy: cechy platformy). */
+function adTraits(ad: Ad, input: SimInput): CreativeTraits[] {
+  if (ad.media.length) return ad.media.map((m) => input.traits(m));
+  return input.platform.textPost && ad.format === "text" ? [input.platform.textPost] : [];
 }
 
 /** Tekst: pusty, ucięty albo krzyczący obniża skuteczność. */

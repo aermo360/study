@@ -4,7 +4,7 @@
  */
 import type { Aspect } from "../model";
 
-export type CreativeIcon = "bike" | "wrench" | "cup" | "croissant" | "bouquet" | "gift" | "tag" | "snow" | "tree" | "phone" | "person" | "box" | "shoe" | "paw" | "candle" | "lock" | "sock" | "truck";
+export type CreativeIcon = "bike" | "wrench" | "cup" | "croissant" | "bouquet" | "gift" | "tag" | "snow" | "tree" | "phone" | "person" | "box" | "shoe" | "paw" | "candle" | "lock" | "sock" | "truck" | "keyboard" | "dice" | "spool";
 
 export type ArtSpec = {
   /** Styl kadru: produkt, nagranie telefonem (UGC), lifestyle, grafika z tekstem, spot studyjny, katalog. */
@@ -41,6 +41,9 @@ const GROOM: [string, string, string] = ["#eaf6f4", "#1f3b4d", "#f28c38"];
 const CANDLE: [string, string, string] = ["#2b2118", "#fbefd9", "#f5a623"];
 const SOCKS: [string, string, string] = ["#fff4e0", "#24324a", "#ff4f6d"];
 const ESCAPE: [string, string, string] = ["#141821", "#f2efe6", "#e8b931"];
+const KEEB: [string, string, string] = ["#1f2937", "#f9fafb", "#f97316"];
+const SPOOL: [string, string, string] = ["#14532d", "#f0fdf4", "#22c55e"];
+const DICE: [string, string, string] = ["#2e1f3b", "#f5f0ff", "#c084fc"];
 
 export const CREATIVES: LibraryCreative[] = [
   // Szprycha: serwis i sklep rowerowy
@@ -207,6 +210,43 @@ export const CREATIVES: LibraryCreative[] = [
     { scene: "product", palette: ESCAPE, icon: "lock" },
   ] },
   { id: "zm-stock", kind: "image", aspect: "1.91:1", file: "stock_klodka.jpg", alt: "Zdjęcie stockowe zardzewiałej kłódki na drzwiach", art: { scene: "lifestyle", palette: ["#3a4256", "#c9c2b0", "#e8b931"], icon: "lock" } },
+
+  // Reddit, brief: klawiatury mechaniczne „KlawiszLab” (Kraków, sklep internetowy)
+  { id: "kl-desk", kind: "image", aspect: "4:5", file: "klawiszlab_biurko_1080x1350.jpg", alt: "Zdjęcie z biurka nagrane telefonem: złożona klawiatura KlawiszLab, obok kubek i kable, podpis jak w poście", art: { scene: "ugc", palette: KEEB, icon: "keyboard", caption: "Złożyłem ją w weekend" } },
+  { id: "kl-sound", kind: "video", aspect: "1:1", seconds: 21, file: "klawiszlab_sound_test_1080x1080.mp4", alt: "Sound test z bliska: palce piszą na klawiaturze, słychać przełączniki, na ekranie nazwa przełącznika", art: { scene: "ugc", palette: KEEB, icon: "keyboard", caption: "Sound test: przełączniki Tactile 62 g" }, frames: [
+    { scene: "ugc", palette: KEEB, icon: "keyboard", caption: "Posłuchajcie tego (dźwięk ON)" },
+    { scene: "ugc", palette: KEEB, icon: "keyboard", caption: "Tactile 62 g, nasmarowane" },
+    { scene: "product", palette: KEEB, icon: "keyboard", overlay: "KlawiszLab K65 · od 549 zł" },
+  ] },
+  { id: "kl-product", kind: "image", aspect: "1:1", file: "klawiszlab_k65_1080x1080.jpg", alt: "Klawiatura K65 na białym tle z ceną", art: { scene: "product", palette: ["#f3f4f6", "#1f2937", "#f97316"], icon: "keyboard", overlay: "od 549 zł" } },
+  { id: "kl-promo", kind: "image", aspect: "1:1", file: "klawiszlab_mega_promocja_1080x1080.png", alt: "Pomarańczowa grafika z napisem „MEGA PROMOCJA!!! -25% TYLKO DZIŚ”", art: { scene: "text", palette: ["#f97316", "#ffffff", "#1f2937"], icon: "keyboard", overlay: "MEGA PROMOCJA!!! -25% TYLKO DZIŚ" } },
+  { id: "kl-stock", kind: "image", aspect: "1.91:1", file: "stock_biuro_laptop.jpg", alt: "Zdjęcie stockowe: uśmiechnięci ludzie w biurze przy laptopach, klawiatury nie widać", art: { scene: "lifestyle", palette: ["#dbe4ee", "#5b7083", "#f97316"], icon: "person" } },
+  { id: "kl-tiktok", kind: "video", aspect: "9:16", seconds: 15, file: "klawiszlab_tiktok_1080x1920.mp4", alt: "Pionowy film z TikToka: szybkie cięcia, muzyka, logo na początku", art: { scene: "spot", palette: ["#111827", "#f9fafb", "#f97316"], icon: "keyboard", overlay: "KlawiszLab" }, frames: [
+    { scene: "spot", palette: ["#111827", "#f9fafb", "#f97316"], icon: "tag", overlay: "KlawiszLab" },
+    { scene: "spot", palette: ["#111827", "#f9fafb", "#f97316"], icon: "keyboard" },
+    { scene: "product", palette: ["#111827", "#f9fafb", "#f97316"], icon: "keyboard", overlay: "klawiszlab.pl" },
+  ] },
+
+  // Reddit, napraw konto: filamenty do druku 3D „Filamentownia” (Łódź)
+  { id: "fl-benchy", kind: "image", aspect: "1:1", file: "filamentownia_benchy_1080x1080.jpg", alt: "Zbliżenie wydruku testowego (łódka) na stole drukarki, widać równe warstwy, podpis z ustawieniami", art: { scene: "ugc", palette: SPOOL, icon: "spool", caption: "PETG, 0,2 mm, 240°C: zero nitek" } },
+  { id: "fl-timelapse", kind: "video", aspect: "1:1", seconds: 24, file: "filamentownia_timelapse_1080x1080.mp4", alt: "Timelapse wydruku nagrany telefonem: model rośnie warstwa po warstwie", art: { scene: "ugc", palette: SPOOL, icon: "spool", caption: "8 godzin w 20 sekund" }, frames: [
+    { scene: "ugc", palette: SPOOL, icon: "spool", caption: "Start wydruku…" },
+    { scene: "ugc", palette: SPOOL, icon: "box", caption: "Warstwa 412 z 900" },
+    { scene: "product", palette: SPOOL, icon: "spool", overlay: "Filamentownia · PETG 1 kg" },
+  ] },
+  { id: "fl-spools", kind: "image", aspect: "4:5", file: "filamentownia_polka_1080x1350.jpg", alt: "Szpule filamentu w kolorach na półce w warsztacie, zdjęcie telefonem", art: { scene: "product", palette: ["#e8f3ef", "#14532d", "#22c55e"], icon: "spool" } },
+  { id: "fl-sale", kind: "image", aspect: "1:1", file: "filamentownia_wyprzedaz_1080x1080.png", alt: "Zielona grafika z napisem „WYPRZEDAŻ!!! FILAMENT -20%!!!”", art: { scene: "text", palette: ["#16a34a", "#ffffff", "#facc15"], icon: "spool", overlay: "WYPRZEDAŻ!!! FILAMENT -20%!!!" } },
+  { id: "fl-stock", kind: "image", aspect: "1.91:1", file: "stock_fabryka_robot.jpg", alt: "Zdjęcie stockowe futurystycznej fabryki z ramieniem robota, bez drukarki 3D", art: { scene: "lifestyle", palette: ["#1e293b", "#94a3b8", "#22c55e"], icon: "box" } },
+
+  // Reddit, krótki brief (gra): kości do gier fabularnych „Smocza Kość”
+  { id: "dc-roll", kind: "video", aspect: "1:1", seconds: 14, file: "smocza_kosc_rzut_1080x1080.mp4", alt: "Zbliżenie nagrane telefonem: komplet kości z żywicy toczy się po macie, na końcu wypada 20", art: { scene: "ugc", palette: DICE, icon: "dice", caption: "Nat 20 za pierwszym razem" }, frames: [
+    { scene: "ugc", palette: DICE, icon: "dice", caption: "Nowy komplet, pierwszy rzut…" },
+    { scene: "ugc", palette: DICE, icon: "dice", caption: "Nat 20 za pierwszym razem" },
+    { scene: "product", palette: DICE, icon: "dice", overlay: "Smocza Kość · komplet 7 kości" },
+  ] },
+  { id: "dc-session", kind: "image", aspect: "4:5", file: "smocza_kosc_sesja_1080x1350.jpg", alt: "Zdjęcie z sesji: kości na karcie postaci, obok figurka i notatki mistrza gry", art: { scene: "ugc", palette: ["#2e1f3b", "#f5f0ff", "#c084fc"], icon: "dice", caption: "Nasza drużyna i nowe kości" } },
+  { id: "dc-catalog", kind: "image", aspect: "1:1", file: "smocza_kosc_komplety_1080x1080.jpg", alt: "Trzy komplety kości na jasnym tle z ceną", art: { scene: "product", palette: ["#f5f0ff", "#2e1f3b", "#a855f7"], icon: "dice", overlay: "od 69 zł" } },
+  { id: "dc-stock", kind: "image", aspect: "1.91:1", file: "stock_rodzina_planszowka.jpg", alt: "Zdjęcie stockowe: uśmiechnięta rodzina przy grze planszowej, kości do RPG nie widać", art: { scene: "lifestyle", palette: ["#fde68a", "#78350f", "#a855f7"], icon: "person" } },
 ];
 
 const BY_ID = new Map(CREATIVES.map((c) => [c.id, c]));

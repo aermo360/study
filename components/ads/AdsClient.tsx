@@ -5,6 +5,7 @@ import { adsHome, openScenario, type AdsHome, type OpenedScenario } from "@/app/
 import { gameBackend } from "./backend";
 import { GoogleWorkspace } from "./google/GoogleWorkspace";
 import { MetaWorkspace } from "./meta/MetaWorkspace";
+import { RedditWorkspace } from "./reddit/RedditWorkspace";
 import { TikTokWorkspace } from "./tiktok/TikTokWorkspace";
 import { Icon } from "./ui";
 
@@ -92,7 +93,7 @@ export function AdsClient({ code }: { code: string }) {
   return (
     <div className="ads-root">
       <div className="ads-ribbon" role="note">
-        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka czy Google. Budżety są wirtualne. Stan interfejsu: listopad 2026.
+        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka, Google czy Reddita. Budżety są wirtualne. Stan interfejsu: listopad 2026.
       </div>
       {STATUS[status] && <div className={`ads-banner ads-banner--${status === "finished" ? "info" : "warn"}`}>{STATUS[status]}</div>}
       {error && (
@@ -104,27 +105,23 @@ export function AdsClient({ code }: { code: string }) {
         </div>
       )}
       {opened ? (
-        opened.scenario.platform !== "reddit" ? (
-          (() => {
-            const Workspace = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace }[opened.scenario.platform];
-            return (
-              <Workspace
-                key={opened.scenario.id}
-                backend={backend}
-                opened={opened}
-                rev={state?.rev ?? 0}
-                onBack={() => {
-                  history.pushState(null, "", window.location.pathname);
-                  setOpened(null);
-                  void loadHome();
-                }}
-                onChanged={() => void loadHome()}
-              />
-            );
-          })()
-        ) : (
-          <p className="ads-page">Ta platforma będzie dostępna wkrótce.</p>
-        )
+        (() => {
+          const Workspace = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace, reddit: RedditWorkspace }[opened.scenario.platform];
+          return (
+            <Workspace
+              key={opened.scenario.id}
+              backend={backend}
+              opened={opened}
+              rev={state?.rev ?? 0}
+              onBack={() => {
+                history.pushState(null, "", window.location.pathname);
+                setOpened(null);
+                void loadHome();
+              }}
+              onChanged={() => void loadHome()}
+            />
+          );
+        })()
       ) : (
         <main className="ads-home">
           <header className="ads-home__head">

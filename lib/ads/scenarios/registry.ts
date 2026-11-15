@@ -12,6 +12,9 @@ import { agdFix } from "./google-fix-agd";
 import { hydraulikRounds } from "./google-rounds-hydraulik";
 import { kawiarniaBrief } from "./meta-brief-kawiarnia";
 import { pazurekBrief } from "./meta-brief-pazurek";
+import { klawiszBrief } from "./reddit-brief-klawisz";
+import { koscBrief } from "./reddit-brief-kosc";
+import { filamentowniaFix } from "./reddit-fix-filamentownia";
 import { szprychaBrief } from "./meta-brief-szprycha";
 import { kwiaciarniaFix } from "./meta-fix-kwiaciarnia";
 import { szprychaRounds } from "./meta-rounds-szprycha";
@@ -33,10 +36,13 @@ const DEFS: Def[] = [
   { id: "google-brief-hydraulik", variants: 3, build: hydraulikBrief },
   { id: "google-fix-agd", variants: 1, build: () => agdFix() },
   { id: "google-rounds-hydraulik", variants: 1, build: () => hydraulikRounds() },
+  { id: "reddit-brief-klawisz", variants: 3, build: klawiszBrief },
+  { id: "reddit-fix-filamentownia", variants: 1, build: () => filamentowniaFix() },
   // Gra „Wojna agencji”: krótkie zlecenia (ok. 10 min) i finał z budżetem dzielonym na trzy kanały (boss.ts).
   { id: "meta-brief-pazurek", variants: 3, build: pazurekBrief },
   { id: "tiktok-brief-knot", variants: 3, build: knotBrief },
   { id: "google-brief-karton", variants: 3, build: kartonBrief },
+  { id: "reddit-brief-kosc", variants: 3, build: koscBrief },
   { id: "tiktok-fix-skarpetkowo", variants: 1, build: () => skarpetkowoFix() },
   { id: "boss-zamknieci-meta", variants: 1, build: () => zamknieciMeta() },
   { id: "boss-zamknieci-tiktok", variants: 1, build: () => zamknieciTikTok() },
@@ -66,4 +72,5 @@ export const presets: { id: string; label: string; scenarios: string[] }[] = [
   { id: "zajecia-2027-01-10", label: "Zajęcia 10.01.2027: TikTok (brief + napraw konto)", scenarios: ["tiktok-brief-kropka", "tiktok-fix-sznurowka"] },
   { id: "zajecia-2027-01-10-google", label: "Zajęcia 10.01.2027: Google Ads (brief + napraw konto)", scenarios: ["google-brief-hydraulik", "google-fix-agd"] },
   { id: "google-rundy", label: "Google Ads: rundy optymalizacji (raport wyszukiwanych haseł)", scenarios: ["google-rounds-hydraulik", "google-brief-hydraulik"] },
+  { id: "reddit", label: "Reddit Ads: brief + napraw konto (społeczności, ton, komentarze)", scenarios: ["reddit-brief-klawisz", "reddit-fix-filamentownia"] },
 ];

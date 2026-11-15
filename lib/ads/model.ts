@@ -1,5 +1,5 @@
 /**
- * Model kampanii w symulatorze reklam: wspólny dla platform (Meta, potem TikTok, Google, Reddit).
+ * Model kampanii w symulatorze reklam: wspólny dla platform (Meta, TikTok, Google, Reddit).
  * Struktura: kampania → zestawy reklam (w TikToku i Google „grupy reklam”) → reklamy.
  * Kwoty w złotych (liczby z groszami), daty jako „YYYY-MM-DD” w UTC: symulator ma własny kalendarz scenariusza.
  */
@@ -50,7 +50,8 @@ export type Ad = {
   on: boolean;
   /** Strona na Facebooku / konto na Instagramie (tożsamość). */
   identity: string;
-  format: "single" | "carousel" | "video";
+  /** Reddit dodaje „text”: post tekstowy (free-form) bez obrazu, treść w `body`. */
+  format: "single" | "carousel" | "video" | "text";
   media: MediaRef[];
   primaryText: string;
   headline: string;
@@ -63,6 +64,10 @@ export type Ad = {
   spark?: boolean;
   /** Google: elastyczna reklama w wyszukiwarce (RSA). Adres strony docelowej to `url`. */
   rsa?: Rsa;
+  /** Reddit: treść posta (tekst pod nagłówkiem; w poście tekstowym jedyna treść). Nagłówek posta to `primaryText`. */
+  body?: string;
+  /** Reddit: „Allow comments”, czyli komentarze pod postem reklamowym (brak = wyłączone). */
+  allowComments?: boolean;
 };
 
 /** Google: typ dopasowania słowa kluczowego. W szkicu słowo jest zapisane jak w panelu: `słowo`, `"słowo"`, `[słowo]`. */
@@ -148,6 +153,8 @@ export type AdSet = {
   dayparting?: number[] | null;
   /** Google: słowa kluczowe grupy reklam (`słowo`, `"słowo"`, `[słowo]`). Domyślna maks. stawka CPC grupy to `bidAmount`. */
   keywords?: string[];
+  /** Reddit: społeczności (subreddity, np. „r/MechanicalKeyboards”) z lib/ads/communities.ts. Słowa kluczowe Reddita są w `keywords` (zwykłe frazy). */
+  communities?: string[];
 };
 
 export type Campaign = {

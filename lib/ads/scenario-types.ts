@@ -45,6 +45,14 @@ export type Truth = {
   free?: boolean;
   /** TikTok: klient ma autoryzację Spark Ads (post twórcy), więc oceniamy, czy jej użyto. */
   spark?: boolean;
+  /** Reddit: społeczności, w których naprawdę są klienci (id z lib/ads/communities.ts). */
+  communities?: string[];
+  /** Reddit: tematy społeczności pokrewnych (pół trafienia), np. „pc”, „tabletop”. */
+  topics?: string[];
+  /** Reddit: rdzenie słów, po których szukają klienci (słowo kluczowe trafne, gdy zawiera któryś z nich). */
+  keywords?: string[];
+  /** Reddit: klient będzie odpowiadał w komentarzach, więc warto je włączyć („Allow comments”). */
+  comments?: boolean;
 };
 
 export type FixSeed = {

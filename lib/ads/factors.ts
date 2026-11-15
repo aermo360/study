@@ -157,6 +157,9 @@ export const PLACEMENT_CPM: Record<string, number> = {
   tiktok: 1,
   pangle: 0.45,
   global_app_bundle: 0.6,
+  // Reddit: kanał (feed) to bazowa cena; miejsce w wątku (conversation) jest tańsze, ale ma mniej wyświetleń.
+  feed: 1,
+  conversation: 0.85,
 };
 
 export function placementCpm(ids: string[], advantage: boolean): number {

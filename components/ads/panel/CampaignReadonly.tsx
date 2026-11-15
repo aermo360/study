@@ -11,6 +11,8 @@ import type { SimResult } from "@/lib/ads/simulate";
 import { MediaThumb } from "../creative/CreativeArt";
 import { CampaignTable } from "../meta/CampaignTable";
 import { TikTokTable } from "../tiktok/CampaignTable";
+import { RedditTable } from "../reddit/CampaignTable";
+import { communityOf } from "@/lib/ads/communities";
 import { CampaignsTable, KeywordsTable, ShareCards, TermsTable } from "../google/Tables";
 import { summaryRows } from "../google/Wizard";
 import { DailyBreakdown, GradeView, StoreReport } from "../Report";
@@ -28,12 +30,19 @@ function PlatformReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisi
   const t = useTx();
   const p = PLATFORMS[scenario.platform] ?? metaPlatform;
   const tiktok = p.id === "tiktok";
-  const auto = tiktok ? t("automatyczne") : "Advantage+";
+  const reddit = p.id === "reddit";
+  const auto = tiktok || reddit ? t("automatyczne") : "Advantage+";
   const budgetKind = (kind: string | undefined) => (kind === "daily" ? t("dziennie") : t("całkowity"));
   return (
     <div className="ads-root" style={{ minHeight: 0, background: "transparent" }}>
       <div className="ads-page" style={{ padding: 0 }}>
-        {tiktok ? <TikTokTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} /> : <CampaignTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />}
+        {reddit ? (
+          <RedditTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
+        ) : tiktok ? (
+          <TikTokTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
+        ) : (
+          <CampaignTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
+        )}
         <div className="ads-grid">
           {grade ? <GradeView grade={grade} maxPoints={scenario.maxPoints} /> : <section className="ads-card">{t("Brak oceny (szkic albo rundy jeszcze trwają).")}</section>}
           <div className="ads-stack">
@@ -42,7 +51,7 @@ function PlatformReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisi
               <h3>{t("Ustawienia")}</h3>
               <p>
                 {t("Cel:")} <strong>{c.objective && objectiveOf(p, c.objective) ? t(objectiveOf(p, c.objective)!.label) : "—"}</strong> · {t("kategorie specjalne:")}{" "}
-                {c.specialCategories.length ? c.specialCategories.map((x) => t(labelOf(p.specialCategories, x))).join(", ") : t("brak")} · {tiktok ? t("optymalizacja budżetu kampanii") : t("budżet kampanii Advantage+")}:{" "}
+                {c.specialCategories.length ? c.specialCategories.map((x) => t(labelOf(p.specialCategories, x))).join(", ") : t("brak")} · {reddit ? "Campaign budget optimization" : tiktok ? t("optymalizacja budżetu kampanii") : t("budżet kampanii Advantage+")}:{" "}
                 {c.campaignBudget ? t("tak ({amount} zł, {kind})", { amount: c.budget?.amount ?? "—", kind: budgetKind(c.budget?.kind) }) : t("nie")}
               </p>
               {c.adSets.map((s) => (
@@ -61,7 +70,14 @@ function PlatformReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisi
                     {s.placements.advantage ? auto : s.placements.selected.map((x) => { const pl = p.placements.find((y) => y.id === x); return pl ? t(pl.label) : x; }).join(", ")}
                     {tiktok &&
                       ` · ${t("system:")} ${s.devices === "android" ? "Android" : s.devices === "ios" ? "iOS" : t("wszystkie")} · dayparting: ${s.dayparting ? t("{n} z 168 godzin", { n: s.dayparting.length }) : t("cały dzień")}`}
+                    {reddit &&
+                      ` · ${t("strategia:")} ${t(labelOf(p.bidStrategies, c.bidStrategy))}${s.bidAmount ? ` ${s.bidAmount} zł` : ""} · ${t("system:")} ${s.devices === "android" ? "Android" : s.devices === "ios" ? "iOS" : t("wszystkie")}`}
                   </p>
+                  {reddit && (
+                    <p className="ads-muted">
+                      {t("Społeczności:")} {(s.communities ?? []).map((id) => communityOf(id)?.id ?? id).join(", ") || t("brak")} · {t("słowa kluczowe:")} {(s.keywords ?? []).join(", ") || t("brak")}
+                    </p>
+                  )}
                   {s.ads.map((a) => (
                     <div key={a.id} style={{ display: "flex", gap: 10, marginTop: 8 }}>
                       <div style={{ display: "flex", gap: 4 }}>
@@ -71,7 +87,13 @@ function PlatformReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisi
                       </div>
                       <div>
                         <strong>{a.name}</strong> {tiktok && <span className="ads-muted">{a.spark ? "Spark Ads" : t("własna tożsamość")}: {a.identity || "—"}</span>}
+                        {reddit && (
+                          <span className="ads-muted">
+                            {a.format === "text" ? t("post tekstowy") : a.format === "carousel" ? t("karuzela") : a.format === "video" ? t("wideo") : t("obraz")} · {a.identity || "—"} · {a.allowComments ? t("komentarze włączone") : t("komentarze wyłączone")}
+                          </span>
+                        )}
                         <p style={{ fontSize: 13 }}>{a.primaryText}</p>
+                        {reddit && a.body && <p className="ads-muted">{a.body}</p>}
                         <p className="ads-muted">
                           {a.headline} · {t(labelOf(p.ctas, a.cta))} · {a.url}
                           {a.urlParams ? `?${a.urlParams}` : ""}
