@@ -13,7 +13,7 @@ import type { Campaign, Grade } from "@/lib/ads/model";
 import { campaignSchema } from "@/lib/ads/schema";
 import { publicScenario, type Scenario } from "@/lib/ads/scenario-types";
 import { creativeOf } from "@/lib/ads/creatives/library";
-import { BOSS, belowMinimum, splitAmounts, splitScore } from "@/lib/ads/scenarios/boss";
+import { BOSS, belowMinimum, bossScenario, splitAmounts, splitScore } from "@/lib/ads/scenarios/boss";
 import { marketOf } from "@/lib/ads/market-events";
 import { hashSeed } from "@/lib/ads/rng";
 import { takeAttempt } from "@/lib/rate-limit";
@@ -98,7 +98,7 @@ export type ContractView = {
   split: Split | null;
   retryReady: boolean;
   /** Finał: budżet klienta i minimum na platformę (do suwaków); null w zwykłych zleceniach. */
-  boss: { total: number; min: Split } | null;
+  boss: { total: number; min: Split; brief: { paragraphs: string[]; facts: { label: string; value: string }[] } } | null;
   campaigns: { id: number; scenarioId: string; title: string; platform: string; holder: { id: number; nickname: string; emoji: string } | null; mine: boolean; published: boolean; pct: number | null; publishes: number }[];
   notes: { kind: string; note: string }[];
 };
@@ -165,7 +165,7 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
         final: cl?.round === 4,
         split: k.split ?? null,
         retryReady: k.retryReady,
-        boss: cl?.round === 4 ? { total: BOSS.totalBudget, min: { ...BOSS.minAmount } } : null,
+        boss: cl?.round === 4 ? bossInfo() : null,
         campaigns: campaigns
           .filter((c) => c.contractId === k.id)
           .map((c) => {
@@ -417,6 +417,12 @@ export async function setSplit(code: string, contractId: number, split: Partial<
   await data.updateContract(k.id, { split: next });
   await data.createBossCampaigns({ ...k, split: next }, ctx.player.id);
   return { ok: true, split: next };
+}
+
+/** Finał: wspólny brief klienta (bez kwoty kanału, bo tę ustala podział) i minima platform do suwaków. */
+function bossInfo(): NonNullable<ContractView["boss"]> {
+  const brief = bossScenario("meta", BOSS.totalBudget / 3).brief;
+  return { total: BOSS.totalBudget, min: { ...BOSS.minAmount }, brief: { paragraphs: brief.paragraphs.map((t) => t.replace(/\s*Twoja część na [^.]*zł\./, "")), facts: brief.facts.filter((f) => !/budżet/i.test(f.label)) } };
 }
 
 const PLATFORM_NAME: Record<string, string> = { meta: "Meta", tiktok: "TikToka", google: "Google" };

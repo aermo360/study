@@ -152,6 +152,9 @@
 .agency-service small { grid-column: 1 / -1; color: var(--agency-muted); }
 .agency-split { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.7rem; border-radius: 10px; background: var(--agency-bg); font-size: 0.9rem; }
 .agency-split p { margin: 0; }
+.agency-brief { padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--agency-paper); border: 1px solid var(--agency-line); }
+.agency-brief summary { cursor: pointer; font-weight: 700; }
+.agency-brief[open] { display: flex; flex-direction: column; gap: 0.45rem; }
 .agency-split__row { display: grid; grid-template-columns: 5.5rem 1fr 5.5rem; align-items: center; gap: 0.5rem; }
 .agency-split__val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .agency-split__val.is-low { color: var(--agency-bad); }

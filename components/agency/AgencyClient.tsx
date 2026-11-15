@@ -441,6 +441,22 @@ function SplitEditor({ code, k, onSaved, say }: { code: string; k: ContractView;
       <p>
         <strong>Najpierw podzielcie budżet klienta ({zl(total)} na tydzień).</strong> Przeczytajcie brief: gdzie rezerwacja jest najtańsza i ile da się tam wydać? Premia za podział bliski temu, co naprawdę działa. Po zatwierdzeniu podziału nie zmienicie.
       </p>
+      {k.boss && (
+        <details className="agency-brief" open>
+          <summary>Brief klienta</summary>
+          {k.boss.brief.paragraphs.map((t, i) => (
+            <p key={i}>{t}</p>
+          ))}
+          <dl className="agency-facts">
+            {k.boss.brief.facts.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      )}
       {(["meta", "tiktok", "google"] as const).map((p) => {
         const low = k.boss && amount(p) < k.boss.min[p];
         return (

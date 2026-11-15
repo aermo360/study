@@ -2,6 +2,32 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.43.0] - 2026-11-15
+
+### Added
+- Gra „Wojna agencji” (Social media Ads, ok. 70 min, deck `gra-agencje`). Drużyny to agencje reklamowe, które studenci zakładają sami. Klienci pojawiają się na mapie miasta, a kampanie robi się w menedżerach reklam Meta, TikToka i Google z symulatora.
+  - Przetarg: najwyżej 2 agencje na klienta i 2 otwarte zlecenia na agencję.
+  - Przychód: honorarium × ocena + 10% zysku klienta. Premia „klient poleca” +20% dla lepszej z dwóch agencji.
+  - Reputacja: gwiazdka za ocenę co najmniej 70%, klienci premium od dwóch gwiazdek.
+  - Usługi za gotówkę: konsultacja stratega, druga szansa, badanie rynku.
+  - Rundy z zegarem: Otwarcie, Gorący sezon (Black Friday), Kryzys (wojna stawek w Google, nalot moderacji albo moda na pion).
+  - Finał „Zamknięci”: escape room z budżetem na trzy platformy. Drużyna raz zatwierdza podział, potem trzy osoby równolegle robią trzy kampanie; premia za podział bliski optimum.
+  - Gala z podium i nagrodami.
+- Stery: kampanię zlecenia edytuje jedna osoba, reszta drużyny widzi podgląd na żywo. Stery zwalniają się po minucie bez aktywności.
+- Rzutnik „Wojny agencji”: mapa z flagami agencji, wyścig gotówki, baner wydarzenia, feed, gala. Panel prowadzącego: runda („Następna runda teraz”), wybór kryzysu, agencje ze zleceniami i podglądem kampanii; CSV z agencjami i zleceniami.
+- Symulator: modyfikatory rynku (CPM, CPC, CTR, konwersja, pion/kwadrat, zaostrzona moderacja) i katalog wydarzeń (`lib/ads/market.ts`, `market-events.ts`). Bez wydarzenia wyniki są identyczne jak wcześniej (test zgodności).
+- Symulator: krótkie scenariusze na ok. 10 min:
+  - „Pazurek” (Meta, groomer);
+  - „Knot” (TikTok, świece);
+  - „Lekki Karton” (Google, przeprowadzki);
+  - „Skarpetkowo: napraw konto” (TikTok);
+  - finał „Zamknięci” na trzy platformy.
+  Wszystkie są też w piaskownicy prowadzącego.
+
+### Changed
+- Tytuł karty przeglądarki w grze pokazuje nazwę gry i kod sesji.
+- Migracje `0011_agency` (tabele `agency_state`, `agency_contracts`, `agency_purchases`; w `ad_campaigns` kolumny `contract_id`, `holder_player_id`, `holder_seen_at`; gra `agencje`) i `0012_campaign_market` (`ad_campaigns.market_event`). Tylko dodawanie; istniejące gry bez zmian.
+
 ## [0.42.0] - 2026-11-15
 
 ### Added
