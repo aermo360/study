@@ -36,7 +36,10 @@ export function RedditAudiencePanel({ adSet: s, campaign, platform }: { adSet: A
         {a.advantagePlus && <p className="ads-muted">Expand targeting: Reddit może dotrzeć do podobnych osób poza Twoim wyborem.</p>}
       </div>
       <div className="rd-card rd-side">
-        <h4>Estimated daily impressions</h4>
+        <h4>
+          Estimated daily reach
+          <InfoTip>Ile różnych osób może dziennie zobaczyć reklamę przy tym budżecie i typowym koszcie tysiąca wyświetleń na Reddicie.</InfoTip>
+        </h4>
         <p>
           <strong>{budget > 0 ? `${short(reach.low)}–${short(reach.high)}` : "—"}</strong> <span className="ads-muted">osób przy budżecie {Math.round(budget)} zł dziennie</span>
         </p>
