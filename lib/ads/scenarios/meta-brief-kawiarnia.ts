@@ -1,6 +1,8 @@
 /** Brief: lokalna kawiarnia „Ziarno”, ruch do lokalu. Miasto i adres zależą od wariantu gracza. */
 import { emptyCampaign } from "../draft";
+import { tx, type Lang } from "../i18n";
 import type { Scenario } from "../scenario-types";
+import { cityForms, landmark } from "./cities";
 import { ad, adSet, audience, campaign, lib, UTM } from "./build";
 
 const CITIES = [
@@ -9,33 +11,35 @@ const CITIES = [
   { id: "PL-POZ", name: "Poznań", address: "ul. Półwiejska 20", near: "Starego Browaru" },
 ];
 
-export function kawiarniaBrief(variant: number): Scenario {
+export function kawiarniaBrief(variant: number, lang?: Lang): Scenario {
   const city = CITIES[variant % CITIES.length];
+  // Treść briefu w języku gracza: miasto i punkt orientacyjny w formach przekładu, adres po polsku.
+  const place = { address: city.address, city: cityForms(lang, city.id, { nom: city.name, gen: city.name, loc: city.name }).nom, near: landmark(lang, city.near) };
   const page = "Ziarno Kawiarnia";
   return {
     id: "meta-brief-kawiarnia",
     platform: "meta",
     kind: "brief",
-    title: "Ziarno: kawiarnia w okolicy",
-    lead: "Nowa kawiarnia chce, żeby ludzie z okolicy przyszli na pierwszą kawę.",
+    title: tx(lang, "Ziarno: kawiarnia w okolicy"),
+    lead: tx(lang, "Nowa kawiarnia chce, żeby ludzie z okolicy przyszli na pierwszą kawę."),
     minutes: 20,
     maxPoints: 60,
     ready: true,
-    client: { name: "Ziarno", industry: "Kawiarnia", page, about: `Kawiarnia specialty przy ${city.address} w mieście ${city.name}, blisko ${city.near}.` },
+    client: { name: "Ziarno", industry: tx(lang, "Kawiarnia"), page, about: tx(lang, "Kawiarnia specialty przy {address} w mieście {city}, blisko {near}.", place) },
     today: "2026-11-20",
     brief: {
       goal: "visits",
       paragraphs: [
-        `Otworzyliśmy kawiarnię przy ${city.address} (${city.name}, blisko ${city.near}). Do 10:00 pierwsza kawa jest gratis.`,
-        "Chcemy, żeby przyszli ludzie, którzy mieszkają albo pracują w promieniu kilku kilometrów. Z innego końca Polski nikt do nas na kawę nie przyjedzie.",
-        "Budżet: 30 zł dziennie przez tydzień od poniedziałku. Sklepu internetowego nie mamy, więc nic nie sprzedajemy online. Mamy stronę z mapą i menu, a na niej piksel Meta (mierzy tylko odwiedziny).",
+        tx(lang, "Otworzyliśmy kawiarnię przy {address} ({city}, blisko {near}). Do 10:00 pierwsza kawa jest gratis.", place),
+        tx(lang, "Chcemy, żeby przyszli ludzie, którzy mieszkają albo pracują w promieniu kilku kilometrów. Z innego końca Polski nikt do nas na kawę nie przyjedzie."),
+        tx(lang, "Budżet: 30 zł dziennie przez tydzień od poniedziałku. Sklepu internetowego nie mamy, więc nic nie sprzedajemy online. Mamy stronę z mapą i menu, a na niej piksel Meta (mierzy tylko odwiedziny)."),
       ],
       facts: [
-        { label: "Cel", value: "Wizyty w kawiarni" },
-        { label: "Budżet", value: "30 zł dziennie" },
-        { label: "Termin", value: "od 23 listopada, 7 dni" },
-        { label: "Gdzie", value: `${city.name}, ${city.address}` },
-        { label: "Strona", value: "https://kawiarnia-ziarno.pl" },
+        { label: tx(lang, "Cel"), value: tx(lang, "Wizyty w kawiarni") },
+        { label: tx(lang, "Budżet"), value: tx(lang, "{amount} dziennie", { amount: "30 zł" }) },
+        { label: tx(lang, "Termin"), value: tx(lang, "od 23 listopada, 7 dni") },
+        { label: tx(lang, "Gdzie"), value: `${place.city}, ${city.address}` },
+        { label: tx(lang, "Strona"), value: "https://kawiarnia-ziarno.pl" },
       ],
       domain: "kawiarnia-ziarno.pl",
       aov: 24,
@@ -43,7 +47,7 @@ export function kawiarniaBrief(variant: number): Scenario {
       budget: { kind: "daily", amount: 30 },
       start: "2026-11-23",
       end: "2026-11-29",
-      outcome: "Wizyty w kawiarni (szacunek)",
+      outcome: tx(lang, "Wizyty w kawiarni (szacunek)"),
     },
     truth: {
       geo: [{ id: city.id, radiusKm: 4 }],

@@ -26,21 +26,21 @@ type Def = { id: string; variants: number; build: (variant: number, lang?: Lang)
 const DEFS: Def[] = [
   { id: "meta-brief-szprycha", variants: 3, build: szprychaBrief },
   { id: "meta-brief-kawiarnia", variants: 3, build: kawiarniaBrief },
-  { id: "meta-fix-kwiaciarnia", variants: 1, build: () => kwiaciarniaFix() },
-  { id: "meta-rounds-szprycha", variants: 1, build: () => szprychaRounds() },
+  { id: "meta-fix-kwiaciarnia", variants: 1, build: (_v, lang) => kwiaciarniaFix(lang) },
+  { id: "meta-rounds-szprycha", variants: 1, build: (_v, lang) => szprychaRounds(lang) },
   { id: "tiktok-brief-kropka", variants: 3, build: kropkaBrief },
-  { id: "tiktok-fix-sznurowka", variants: 1, build: () => sznurowkaFix() },
+  { id: "tiktok-fix-sznurowka", variants: 1, build: (_v, lang) => sznurowkaFix(lang) },
   { id: "google-brief-hydraulik", variants: 3, build: hydraulikBrief },
-  { id: "google-fix-agd", variants: 1, build: () => agdFix() },
-  { id: "google-rounds-hydraulik", variants: 1, build: () => hydraulikRounds() },
+  { id: "google-fix-agd", variants: 1, build: (_v, lang) => agdFix(lang) },
+  { id: "google-rounds-hydraulik", variants: 1, build: (_v, lang) => hydraulikRounds(lang) },
   // Gra „Wojna agencji”: krótkie zlecenia (ok. 10 min) i finał z budżetem dzielonym na trzy kanały (boss.ts).
   { id: "meta-brief-pazurek", variants: 3, build: pazurekBrief },
   { id: "tiktok-brief-knot", variants: 3, build: knotBrief },
   { id: "google-brief-karton", variants: 3, build: kartonBrief },
-  { id: "tiktok-fix-skarpetkowo", variants: 1, build: () => skarpetkowoFix() },
-  { id: "boss-zamknieci-meta", variants: 1, build: () => zamknieciMeta() },
-  { id: "boss-zamknieci-tiktok", variants: 1, build: () => zamknieciTikTok() },
-  { id: "boss-zamknieci-google", variants: 1, build: () => zamknieciGoogle() },
+  { id: "tiktok-fix-skarpetkowo", variants: 1, build: (_v, lang) => skarpetkowoFix(lang) },
+  { id: "boss-zamknieci-meta", variants: 1, build: (_v, lang) => zamknieciMeta(undefined, lang) },
+  { id: "boss-zamknieci-tiktok", variants: 1, build: (_v, lang) => zamknieciTikTok(undefined, lang) },
+  { id: "boss-zamknieci-google", variants: 1, build: (_v, lang) => zamknieciGoogle(undefined, lang) },
 ];
 
 export type ScenarioSummary = { id: string; title: string; lead: string; kind: Scenario["kind"]; platform: PlatformId; minutes: number; maxPoints: number };
@@ -55,8 +55,8 @@ export function scenarioFor(id: string, playerSeed: number, lang?: Lang): Scenar
   return def ? def.build(playerSeed % def.variants, lang) : undefined;
 }
 
-export function all(): Scenario[] {
-  return DEFS.flatMap((d) => Array.from({ length: d.variants }, (_, v) => d.build(v)));
+export function all(lang?: Lang): Scenario[] {
+  return DEFS.flatMap((d) => Array.from({ length: d.variants }, (_, v) => d.build(v, lang)));
 }
 
 /** Zestawy scenariuszy na zajęcia. */

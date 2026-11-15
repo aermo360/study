@@ -5,6 +5,7 @@
  */
 import { emptyCampaign } from "../draft";
 import { zl } from "../format";
+import { tx, type Lang } from "../i18n";
 import type { Scenario } from "../scenario-types";
 import { ad, adSet, audience, campaign, lib, UTM_TT } from "./build";
 
@@ -16,7 +17,7 @@ const VARIANTS = [
 
 const DOMAIN = "knot-swiece.pl";
 
-export function knotBrief(variant: number): Scenario {
+export function knotBrief(variant: number, lang?: Lang): Scenario {
   const v = VARIANTS[variant % VARIANTS.length];
   const page = "Knot";
   const url = `https://${DOMAIN}/zimowa`;
@@ -24,29 +25,29 @@ export function knotBrief(variant: number): Scenario {
     id: "tiktok-brief-knot",
     platform: "tiktok",
     kind: "brief",
-    title: "Knot: świece na TikToku",
-    lead: "Mała manufaktura świec chce sprzedać zimową kolekcję w sklepie internetowym.",
+    title: tx(lang, "Knot: świece na TikToku"),
+    lead: tx(lang, "Mała manufaktura świec chce sprzedać zimową kolekcję w sklepie internetowym."),
     minutes: 10,
     maxPoints: 100,
     ready: true,
-    client: { name: "Knot", industry: "Świece sojowe (manufaktura)", page, about: "Ręcznie robione świece sojowe z drewnianym knotem. Sklep internetowy knot-swiece.pl, wysyłka w całej Polsce.", accounts: ["@knot.swiece"] },
+    client: { name: "Knot", industry: tx(lang, "Świece sojowe (manufaktura)"), page, about: tx(lang, "Ręcznie robione świece sojowe z drewnianym knotem. Sklep internetowy knot-swiece.pl, wysyłka w całej Polsce."), accounts: ["@knot.swiece"] },
     today: "2027-01-08",
     brief: {
       goal: "sales",
       paragraphs: [
-        "Robimy świece sojowe z drewnianym knotem, który trzaska jak kominek. Sprzedajemy tylko w sklepie knot-swiece.pl, wysyłka w całej Polsce.",
-        `Na tydzień 11–17 stycznia mamy ${zl(v.budget)}. Chcemy sprzedaży zimowej kolekcji, a nie wyświetleń. Piksel TikTok jest na stronie i mierzy płatności. Kod dla widzów: ${v.code}.`,
-        "Kupują głównie osoby 18–44 lata, które urządzają mieszkanie. W bibliotece są nasze filmy i zdjęcia. Wybierzcie te, które zatrzymają kciuk.",
+        tx(lang, "Robimy świece sojowe z drewnianym knotem, który trzaska jak kominek. Sprzedajemy tylko w sklepie knot-swiece.pl, wysyłka w całej Polsce."),
+        tx(lang, "Na tydzień 11–17 stycznia mamy {budget}. Chcemy sprzedaży zimowej kolekcji, a nie wyświetleń. Piksel TikTok jest na stronie i mierzy płatności. Kod dla widzów: {code}.", { budget: zl(v.budget), code: v.code }),
+        tx(lang, "Kupują głównie osoby 18–44 lata, które urządzają mieszkanie. W bibliotece są nasze filmy i zdjęcia. Wybierzcie te, które zatrzymają kciuk."),
       ],
       facts: [
-        { label: "Cel", value: "Sprzedaż w knot-swiece.pl" },
-        { label: "Budżet", value: `${zl(v.budget)} na cały okres` },
-        { label: "Termin", value: "11–17 stycznia 2027" },
-        { label: "Rynek", value: "Cała Polska (wysyłka)" },
-        { label: "Grupa", value: "18–44 lata" },
-        { label: "Średni koszyk", value: "110 zł" },
-        { label: "Marża", value: "55%" },
-        { label: "Strona", value: url },
+        { label: tx(lang, "Cel"), value: tx(lang, "Sprzedaż w {domain}", { domain: DOMAIN }) },
+        { label: tx(lang, "Budżet"), value: tx(lang, "{budget} na cały okres", { budget: zl(v.budget) }) },
+        { label: tx(lang, "Termin"), value: tx(lang, "11–17 stycznia 2027") },
+        { label: tx(lang, "Rynek"), value: tx(lang, "Cała Polska (wysyłka)") },
+        { label: tx(lang, "Grupa"), value: tx(lang, "{ages} lata", { ages: "18–44" }) },
+        { label: tx(lang, "Średni koszyk"), value: "110 zł" },
+        { label: tx(lang, "Marża"), value: "55%" },
+        { label: tx(lang, "Strona"), value: url },
       ],
       domain: DOMAIN,
       aov: 110,
@@ -55,7 +56,7 @@ export function knotBrief(variant: number): Scenario {
       start: "2027-01-11",
       end: "2027-01-17",
       cpa: 35,
-      outcome: "Zamówienia",
+      outcome: tx(lang, "Zamówienia"),
     },
     truth: {
       geo: [{ id: "PL" }],

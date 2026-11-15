@@ -3,15 +3,18 @@
  * przybliżonym bez wykluczeń. Po 3 dniach student widzi raport wyszukiwanych haseł i co rundę decyduje:
  * wykluczenia, nowe słowa (ścisłe), budżet, docelowy CPA.
  */
+import { tx, type Lang } from "../i18n";
 import type { Decision } from "../model";
+import { cityForms } from "./cities";
 import type { Scenario } from "../scenario-types";
 import { hydraulikBrief, PLUMBER_NEGATIVES } from "./google-brief-hydraulik";
 import { adGroup, rsaAd, searchCampaign } from "./google-build";
 
 const START = "2027-01-04";
 
-export function hydraulikRounds(): Scenario {
-  const base = hydraulikBrief(0);
+export function hydraulikRounds(lang?: Lang): Scenario {
+  const base = hydraulikBrief(0, lang);
+  const wroclaw = cityForms(lang, "PL-WRO", { nom: "Wrocław", gen: "Wrocławia", loc: "we Wrocławiu" }).nom;
   const url = (p: string) => `https://szybkikran.pl${p}`;
   const running = searchCampaign({
     id: "c-gr",
@@ -59,8 +62,8 @@ export function hydraulikRounds(): Scenario {
     ...base,
     id: "google-rounds-hydraulik",
     kind: "rounds",
-    title: "Szybki Kran: raport wyszukiwanych haseł (rundy)",
-    lead: "Kampania działa od 3 dni i przepala budżet. Co rundę przejrzyj wyszukiwane hasła, dodaj wykluczenia i popraw stawki.",
+    title: tx(lang, "Szybki Kran: raport wyszukiwanych haseł (rundy)"),
+    lead: tx(lang, "Kampania działa od 3 dni i przepala budżet. Co rundę przejrzyj wyszukiwane hasła, dodaj wykluczenia i popraw stawki."),
     minutes: 25,
     today: START,
     brief: {
@@ -68,17 +71,17 @@ export function hydraulikRounds(): Scenario {
       budget: { kind: "daily", amount: 120 },
       start: START,
       paragraphs: [
-        "Kampania „Szybki Kran” działa od poniedziałku. Telefon dzwoni, ale coraz częściej ktoś pyta o pracę albo o to, jak samemu udrożnić odpływ.",
-        "Co 3 dni dostajesz nowe dane. Sprawdź raport „Wyszukiwane hasła”: co przynosi telefony, a co tylko kosztuje? Zmiany działają od następnego dnia.",
-        "Budżet: 120 zł dziennie. Klient nie chce wydawać więcej, dopóki koszt zlecenia nie spadnie.",
+        tx(lang, "Kampania „Szybki Kran” działa od poniedziałku. Telefon dzwoni, ale coraz częściej ktoś pyta o pracę albo o to, jak samemu udrożnić odpływ."),
+        tx(lang, "Co 3 dni dostajesz nowe dane. Sprawdź raport „Wyszukiwane hasła”: co przynosi telefony, a co tylko kosztuje? Zmiany działają od następnego dnia."),
+        tx(lang, "Budżet: 120 zł dziennie. Klient nie chce wydawać więcej, dopóki koszt zlecenia nie spadnie."),
       ],
       facts: [
-        { label: "Cel", value: "Telefony i formularze (zlecenia)" },
-        { label: "Obszar", value: "Wrocław (miasto)" },
-        { label: "Budżet", value: "120 zł dziennie" },
-        { label: "Średnie zlecenie", value: "380 zł" },
-        { label: "Marża", value: "50%" },
-        { label: "Strona", value: "https://szybkikran.pl" },
+        { label: tx(lang, "Cel"), value: tx(lang, "Telefony i formularze (zlecenia)") },
+        { label: tx(lang, "Obszar"), value: tx(lang, "{city} (miasto)", { city: wroclaw }) },
+        { label: tx(lang, "Budżet"), value: tx(lang, "{amount} dziennie", { amount: "120 zł" }) },
+        { label: tx(lang, "Średnie zlecenie"), value: "380 zł" },
+        { label: tx(lang, "Marża"), value: "50%" },
+        { label: tx(lang, "Strona"), value: "https://szybkikran.pl" },
       ],
     },
     start: running,
@@ -91,10 +94,10 @@ export function hydraulikRounds(): Scenario {
       step: 3,
       ideal,
       lessons: [
-        "Dopasowanie przybliżone bez wykluczeń łapie zapytania o pracę, zarobki, kursy i „jak samemu”. Każde z nich kosztuje, a nie da zlecenia.",
-        "Wykluczenia dodawaj z raportu wyszukiwanych haseł: najlepiej całe wyrażenia („jak samemu”) albo pojedyncze słowa (praca, kurs).",
-        "Zapytania, które dają telefony, dodaj jako słowa w dopasowaniu ścisłym: wtedy wygrywają aukcję zamiast słowa przybliżonego.",
-        "Budżetu nie zwiększaj, dopóki kampania płaci za śmieciowe zapytania: najpierw porządek, potem skala.",
+        tx(lang, "Dopasowanie przybliżone bez wykluczeń łapie zapytania o pracę, zarobki, kursy i „jak samemu”. Każde z nich kosztuje, a nie da zlecenia."),
+        tx(lang, "Wykluczenia dodawaj z raportu wyszukiwanych haseł: najlepiej całe wyrażenia („jak samemu”) albo pojedyncze słowa (praca, kurs)."),
+        tx(lang, "Zapytania, które dają telefony, dodaj jako słowa w dopasowaniu ścisłym: wtedy wygrywają aukcję zamiast słowa przybliżonego."),
+        tx(lang, "Budżetu nie zwiększaj, dopóki kampania płaci za śmieciowe zapytania: najpierw porządek, potem skala."),
       ],
     },
   };

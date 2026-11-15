@@ -4,7 +4,9 @@
  * wykluczenia (praca, darmowe kartony, „jak się spakować”, wynajem busa), obecność w mieście i cele: formularz + telefon.
  * Warianty: miasto i budżet.
  */
+import { tx, type Lang } from "../i18n";
 import type { Scenario, SearchMarket, SearchQuery } from "../scenario-types";
+import { cityForms } from "./cities";
 import { adGroup, rsaAd, searchCampaign, searchTruth } from "./google-build";
 
 const DOMAIN = "lekkikarton.pl";
@@ -62,38 +64,39 @@ export function movingMarket(city: City): SearchMarket {
   };
 }
 
-export function kartonBrief(variant: number): Scenario {
+export function kartonBrief(variant: number, lang?: Lang): Scenario {
   const city = CITIES[variant % CITIES.length];
+  const f = cityForms(lang, city.geo, { nom: city.name, gen: city.name, loc: city.loc });
   const c = city.low;
   const url = (p: string) => `https://${DOMAIN}${p}`;
   return {
     id: "google-brief-karton",
     platform: "google",
     kind: "brief",
-    title: "Lekki Karton: przeprowadzki w wyszukiwarce",
-    lead: "Firma przeprowadzkowa chce zapytań o wycenę od ludzi, którzy właśnie się przeprowadzają.",
+    title: tx(lang, "Lekki Karton: przeprowadzki w wyszukiwarce"),
+    lead: tx(lang, "Firma przeprowadzkowa chce zapytań o wycenę od ludzi, którzy właśnie się przeprowadzają."),
     minutes: 10,
     maxPoints: 100,
     ready: true,
-    client: { name: "Lekki Karton", industry: "Przeprowadzki i transport mebli", page: "Lekki Karton", about: `Przeprowadzki mieszkań i transport mebli ${city.loc}.` },
+    client: { name: "Lekki Karton", industry: tx(lang, "Przeprowadzki i transport mebli"), page: "Lekki Karton", about: tx(lang, "Przeprowadzki mieszkań i transport mebli {loc}.", { loc: f.loc }) },
     today: TODAY,
     brief: {
       goal: "leads",
       paragraphs: [
-        `Robimy przeprowadzki mieszkań i transport pojedynczych mebli ${city.loc}, tylko w granicach miasta. Każda usługa ma podstronę: ${DOMAIN}/przeprowadzki i ${DOMAIN}/transport-mebli.`,
-        `Klient zostawia formularz bezpłatnej wyceny (ok. 60%) albo dzwoni (${city.phone}). Tag Google mierzy jedno i drugie.`,
-        `Budżet: ${city.budget} zł dziennie od poniedziałku 11 stycznia, bez daty końca. Nie płacimy za ludzi, którzy szukają pracy, darmowych kartonów albo busa, żeby przewieźć się sami.`,
+        tx(lang, "Robimy przeprowadzki mieszkań i transport pojedynczych mebli {loc}, tylko w granicach miasta. Każda usługa ma podstronę: {page1} i {page2}.", { loc: f.loc, page1: `${DOMAIN}/przeprowadzki`, page2: `${DOMAIN}/transport-mebli` }),
+        tx(lang, "Klient zostawia formularz bezpłatnej wyceny (ok. 60%) albo dzwoni ({phone}). Tag Google mierzy jedno i drugie.", { phone: city.phone }),
+        tx(lang, "Budżet: {budget} zł dziennie od poniedziałku 11 stycznia, bez daty końca. Nie płacimy za ludzi, którzy szukają pracy, darmowych kartonów albo busa, żeby przewieźć się sami.", { budget: city.budget }),
       ],
       facts: [
-        { label: "Cel", value: "Formularze wyceny i telefony" },
-        { label: "Obszar", value: `${city.name} (miasto)` },
-        { label: "Budżet", value: `${city.budget} zł dziennie` },
-        { label: "Start", value: "11 stycznia 2027, bez daty końca" },
-        { label: "Usługi", value: "Przeprowadzki mieszkań, transport mebli" },
-        { label: "Średnie zlecenie", value: "900 zł" },
-        { label: "Marża", value: "35%" },
-        { label: "Strona", value: `https://${DOMAIN}` },
-        { label: "Telefon", value: city.phone },
+        { label: tx(lang, "Cel"), value: tx(lang, "Formularze wyceny i telefony") },
+        { label: tx(lang, "Obszar"), value: tx(lang, "{city} (miasto)", { city: f.nom }) },
+        { label: tx(lang, "Budżet"), value: tx(lang, "{amount} dziennie", { amount: `${city.budget} zł` }) },
+        { label: tx(lang, "Start"), value: tx(lang, "11 stycznia 2027, bez daty końca") },
+        { label: tx(lang, "Usługi"), value: tx(lang, "Przeprowadzki mieszkań, transport mebli") },
+        { label: tx(lang, "Średnie zlecenie"), value: "900 zł" },
+        { label: tx(lang, "Marża"), value: "35%" },
+        { label: tx(lang, "Strona"), value: `https://${DOMAIN}` },
+        { label: tx(lang, "Telefon"), value: city.phone },
       ],
       domain: DOMAIN,
       aov: 900,
@@ -102,7 +105,7 @@ export function kartonBrief(variant: number): Scenario {
       start: START,
       end: null,
       cpa: 60,
-      outcome: "Zlecenia (formularze i telefony)",
+      outcome: tx(lang, "Zlecenia (formularze i telefony)"),
     },
     // Wycena jest naprawdę bezpłatna (brief), więc „Bezpłatna wycena” przechodzi też zaostrzoną moderację.
     truth: { ...searchTruth({ geo: [{ id: city.geo }], cvr: 0.07, objectives: ["leads"] }), free: true },
