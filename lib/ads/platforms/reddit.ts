@@ -172,7 +172,8 @@ const SALESY = [
   /🔥|💥|🚀/u,
 ];
 /** Głos człowieka z firmy: pierwsza osoba, konkret, zaproszenie do rozmowy. */
-const AUTHENTIC = /(\bjesteśmy\b|\bzrobiliśmy\b|\bzbudowaliśmy\b|\bpracujemy\b|\bsprawdziliśmy\b|\btestowaliśmy\b|\bzrobiłe[mś]\b|\bzrobiłam\b|\bpytajcie\b|\bzapytajcie\b|\bodpowiemy\b|\bodpowiadamy\b|\bw komentarzach\b|\bAMA\b|\bfeedback\b|\bopinie\b|\bco myślicie\b|\?)/iu;
+const AUTHENTIC =
+  /(\p{L}+(liśmy|łyśmy|łem|łam)(?!\p{L})|(?<!\p{L})(jestem|jesteśmy|robię|robimy|odlewam|odlewamy|składam|składamy|szyję|szyjemy|testuję|testujemy|sprawdzamy|produkujemy|nagrywamy|pracujemy|pytajcie|zapytajcie|odpowiemy|odpowiadamy|AMA|feedback|opinie)(?!\p{L})|w komentarzach|co myślicie|\?)/iu;
 
 export type RedditTone = { salesy: string[]; authentic: boolean; caps: boolean };
 

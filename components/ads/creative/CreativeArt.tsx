@@ -157,6 +157,31 @@ function Icon({ name, x, y, s, color, accent }: { name: CreativeIcon; x: number;
           <circle cx="30" cy="30" r="3.5" fill={accent} />
         </g>
       );
+    case "keyboard":
+      return (
+        <g transform={t}>
+          <rect x="3" y="11" width="34" height="19" rx="3" {...stroke} />
+          <path d="M8 17 h2 M13 17 h2 M18 17 h2 M23 17 h2 M28 17 h3 M8 21.5 h2 M13 21.5 h2 M23 21.5 h2 M28 21.5 h3 M12 26 h16" {...stroke} />
+          <rect x="17" y="19.5" width="4" height="4" rx="1" fill={accent} />
+        </g>
+      );
+    case "dice":
+      return (
+        <g transform={t}>
+          <path d="M20 3 L35 11.5 L35 28.5 L20 37 L5 28.5 L5 11.5 Z" {...stroke} />
+          <path d="M20 11 L29 26 L11 26 Z M20 3 L20 11 M35 11.5 L29 26 M5 11.5 L11 26 M20 37 L29 26 M20 37 L11 26" {...stroke} />
+          <circle cx="20" cy="20.5" r="2.6" fill={accent} />
+        </g>
+      );
+    case "spool":
+      return (
+        <g transform={t}>
+          <circle cx="18" cy="20" r="14" {...stroke} />
+          <circle cx="18" cy="20" r="9" {...stroke} stroke={accent} />
+          <circle cx="18" cy="20" r="3.5" fill={accent} />
+          <path d="M27 27 Q33 31 37 36" {...stroke} stroke={accent} />
+        </g>
+      );
   }
 }
 
