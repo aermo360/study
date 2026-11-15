@@ -7,6 +7,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie:
 ### Added
 - „Wojna agencji”: limity przetargu jako ustawienie gry. W panelu (karta „Wojna agencji”, „Przetarg”) prowadzący zmienia na żywo, ile agencji może obsłużyć jednego klienta (1–8, domyślnie 2) i ile otwartych zleceń prowadzi agencja (1–4, domyślnie 2). Zmiana działa od razu, bez restartu gry; już przyjęte zlecenia zostają, a feed ogłasza nowe zasady. Mapa, karta klienta („wolne: N miejsc”) i zasady w lobby pokazują aktualne limity.
 
+### Fixed
+- Autozapis kampanii (symulator, piaskownica, „Wojna agencji”) nie gubi zmian przy zerwanym połączeniu, np. podczas kilkunastosekundowego restartu serwera przy wdrożeniu. Wcześniej jeden nieudany zapis wyłączał autozapis w tej karcie do odświeżenia, a odświeżenie gubiło zmiany. Teraz zapis jest ponawiany co 4 s, z komunikatem „Zmiany są bezpieczne w tej przeglądarce”. Niezapisane zmiany są też kopiowane do pamięci przeglądarki i po odświeżeniu strony wracają i zapisują się same. Publikacja, decyzje w rundach i „Zacznij od nowa” przy braku połączenia pokazują komunikat zamiast się zawieszać.
+
 ### Changed
 - Migracja `0013_agency_limits`: `agency_state.max_per_client` i `agency_state.max_active` (domyślnie 2). Tylko dodanie kolumn.
 

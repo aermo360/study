@@ -6,6 +6,8 @@ import type { AdsBackend } from "./backend";
 import type { Campaign, Decision, Grade, Issue } from "@/lib/ads/model";
 
 const AUTOSAVE_MS = 1500;
+/** Po zerwanym połączeniu ponawiamy zapis co tyle (np. restart serwera trwa kilkanaście sekund). */
+const RETRY_MS = 4000;
 
 export type SaveState = "saved" | "saving" | "dirty" | "error";
 export type Message = { kind: "error" | "info"; text: string } | null;
@@ -48,13 +50,27 @@ export function useWorkspace({ backend, opened, rev, onChanged }: { backend: Ads
       if (snapshot === savedRef.current) return;
       setSaveState("saving");
       let ok = true;
+      let offline = false;
       const run = (async () => {
-        const r = await backend.save(s.id, revRef.current, snapshot);
+        let r: Awaited<ReturnType<typeof backend.save>>;
+        try {
+          r = await backend.save(s.id, revRef.current, snapshot);
+        } catch {
+          // Brak połączenia (np. restart serwera przy wdrożeniu): zmiany zostają w przeglądarce, zapis ponowimy.
+          ok = false;
+          offline = true;
+          setSaveState("error");
+          setMessage({ kind: "info", text: "Brak połączenia z serwerem. Zmiany są bezpieczne w tej przeglądarce, ponawiam zapis…" });
+          return;
+        }
         if (r.ok) {
           revRef.current = r.revision;
           savedRef.current = snapshot;
+          if (draftRef.current === snapshot) forgetLocal();
           setSaveState(draftRef.current === snapshot ? "saved" : "dirty");
+          setMessage((m) => (m?.text.startsWith("Brak połączenia") ? null : m));
         } else if ("conflict" in r) {
+          forgetLocal();
           revRef.current = r.revision;
           savedRef.current = r.draft;
           draftRef.current = r.draft;
@@ -68,23 +84,80 @@ export function useWorkspace({ backend, opened, rev, onChanged }: { backend: Ads
         }
       })();
       inflight.current = run;
-      await run;
-      inflight.current = null;
-      if (ok && draftRef.current !== savedRef.current) timer.current = setTimeout(() => void flush(), AUTOSAVE_MS);
+      try {
+        await run;
+      } finally {
+        inflight.current = null;
+      }
+      if (offline) timer.current = setTimeout(() => void flush(), RETRY_MS);
+      else if (ok && draftRef.current !== savedRef.current) timer.current = setTimeout(() => void flush(), AUTOSAVE_MS);
     };
   });
   const flush = useCallback(() => flushRef.current(), []);
 
+  // Kopia niezapisanych zmian w przeglądarce: gdy strona się odświeży, zanim serwer je przyjmie, wracają.
+  const localKey = `ads-unsaved:${typeof window === "undefined" ? "" : window.location.pathname}:${s.id}`;
+  const rememberLocal = useCallback(
+    (c: Campaign) => {
+      try {
+        window.localStorage.setItem(localKey, JSON.stringify({ rev: revRef.current, draft: c }));
+      } catch {
+        /* prywatne okno albo pełna pamięć: zostaje autozapis */
+      }
+    },
+    [localKey],
+  );
+  const forgetLocalRef = useRef(() => {});
+  useEffect(() => {
+    forgetLocalRef.current = () => {
+      try {
+        window.localStorage.removeItem(localKey);
+      } catch {
+        /* jw. */
+      }
+    };
+  }, [localKey]);
+  function forgetLocal() {
+    forgetLocalRef.current();
+  }
+
   const setDraft = useCallback(
     (c: Campaign) => {
+      rememberLocal(c);
       draftRef.current = c;
       setDraftState(c);
       setSaveState("dirty");
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => void flush(), AUTOSAVE_MS);
     },
-    [flush],
+    [flush, rememberLocal],
   );
+
+  // Po otwarciu: jeśli w przeglądarce została nowsza wersja tej samej rewizji (zapis nie zdążył), przywracamy ją.
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current || rounds) return;
+    let saved: { rev: number; draft: Campaign } | null = null;
+    try {
+      saved = JSON.parse(window.localStorage.getItem(localKey) ?? "null");
+    } catch {
+      saved = null;
+    }
+    if (!saved?.draft) return void (restored.current = true);
+    if (saved.rev !== opened.revision || JSON.stringify(saved.draft) === JSON.stringify(opened.draft)) {
+      restored.current = true;
+      return forgetLocal();
+    }
+    // Znacznik dopiero w odroczonym wywołaniu: podwójne zamontowanie (tryb deweloperski Reacta) nie zgubi przywrócenia.
+    const t = setTimeout(() => {
+      if (restored.current) return;
+      restored.current = true;
+      setDraft(saved!.draft);
+      setMessage({ kind: "info", text: "Przywrócono niezapisane zmiany z tej przeglądarki. Zapisuję je teraz." });
+    }, 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
 
@@ -115,8 +188,16 @@ export function useWorkspace({ backend, opened, rev, onChanged }: { backend: Ads
     setBusy(true);
     setMessage(null);
     if (timer.current) clearTimeout(timer.current);
-    if (inflight.current) await inflight.current;
-    const r = await backend.publish(s.id, draftRef.current);
+    let r: Awaited<ReturnType<typeof backend.publish>>;
+    try {
+      if (inflight.current) await inflight.current;
+      r = await backend.publish(s.id, draftRef.current);
+    } catch {
+      setBusy(false);
+      setMessage({ kind: "error", text: "Brak połączenia z serwerem. Kampania nie została opublikowana; zmiany są w przeglądarce. Spróbuj za chwilę." });
+      if (draftRef.current !== savedRef.current) timer.current = setTimeout(() => void flush(), RETRY_MS);
+      return false;
+    }
     setBusy(false);
     if (!r.ok) {
       setMessage({ kind: "error", text: r.error });
@@ -128,6 +209,7 @@ export function useWorkspace({ backend, opened, rev, onChanged }: { backend: Ads
     }
     revRef.current = r.outcome.revision;
     savedRef.current = draftRef.current;
+    forgetLocal();
     setSaveState("saved");
     setPublished(true);
     setPublishes(r.outcome.publishes);
@@ -140,14 +222,14 @@ export function useWorkspace({ backend, opened, rev, onChanged }: { backend: Ads
 
   const decideNow = async (d: Decision) => {
     setMessage(null);
-    const r = await backend.decide(s.id, d);
+    const r = await backend.decide(s.id, d).catch(() => ({ ok: false as const, error: "Brak połączenia z serwerem. Decyzja nie została zapisana; spróbuj za chwilę." }));
     if (!r.ok) return setMessage({ kind: "error", text: r.error });
     setResults(r.results);
     setMessage({ kind: "info", text: `Zmiana zapisana: działa od dnia ${d.day}.` });
   };
 
   const next = async () => {
-    const r = await backend.next(s.id);
+    const r = await backend.next(s.id).catch(() => ({ ok: false as const, error: "Brak połączenia z serwerem. Spróbuj za chwilę." }));
     if (!r.ok) return setMessage({ kind: "error", text: r.error });
     setResults(r.results);
     onChanged();
@@ -156,7 +238,7 @@ export function useWorkspace({ backend, opened, rev, onChanged }: { backend: Ads
   /** Szkic wraca do stanu początkowego; zwraca nowy szkic albo null (anulowano / błąd). */
   const reset = async (): Promise<Campaign | null> => {
     if (!window.confirm("Zacząć od nowa? Szkic wróci do stanu początkowego (opublikowana wersja i punkty zostają).")) return null;
-    const r = await backend.reset(s.id);
+    const r = await backend.reset(s.id).catch(() => ({ ok: false as const, error: "Brak połączenia z serwerem. Spróbuj za chwilę." }));
     if (!r.ok) {
       setMessage({ kind: "error", text: r.error });
       return null;
@@ -164,6 +246,7 @@ export function useWorkspace({ backend, opened, rev, onChanged }: { backend: Ads
     revRef.current = r.revision;
     savedRef.current = r.draft;
     draftRef.current = r.draft;
+    forgetLocal();
     setDraftState(r.draft);
     setSaveState("saved");
     return r.draft;
