@@ -1,0 +1,376 @@
+---
+title: "Social media Ads · Ćw. 5 · Reddit Ads w symulatorze"
+footer: "Social media Ads · ćwiczenia 5"
+course: Social media Ads
+folder: Social media Ads
+description: "Ćwiczenia 5: kampania na Reddicie w symulatorze. Czym Reddit różni się od Meta i TikToka, cele, społeczności (subreddity), zainteresowania i słowa kluczowe, Feed i Conversation, Lowest cost / Cost cap / Manual bid, natywny post i ton, komentarze, Reddit Pixel i UTM; brief „KlawiszLab” i „Napraw konto: Filamentownia”."
+---
+
+<TitleSlide
+  title="Reddit Ads"
+  badge="Ćwiczenia 5"
+  subtitle="Nie kupujesz grupy odbiorców, tylko miejsce w rozmowie"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**O czym mówisz:** Po Meta, TikToku i Google dziś czwarta platforma: Reddit. Struktura konta jest znajoma (kampania, grupa reklam, reklama), ale logika jest inna. Na Reddicie ludzie siedzą w społecznościach tematycznych, czyli subredditach, i rozmawiają. Reklama to post, który pojawia się w tej rozmowie, więc wygrywa ten, kto wybierze właściwe społeczności i napisze jak człowiek, a nie jak ulotka.
+
+**Pojęcia:** Reddit to serwis z forami tematycznymi. Subreddit (społeczność) to jedno forum, np. r/MechanicalKeyboards; „r/” to przedrostek nazwy. Reddit Ads Manager (ads.reddit.com) to panel reklamowy. Nie ma polskiej wersji, więc w symulatorze nazwy pól są po angielsku, dokładnie jak w panelu, a wyjaśnienia w dymkach „i” są po polsku.
+
+**Czas:** 90 minut. Wprowadzenie z pokazem 25 min · brief „KlawiszLab” 25 min · „Napraw konto: Filamentownia” 20 min · omówienie 10 min, reszta na pytania.
+
+**Przed zajęciami:** w panelu: Gra → nowa gra „Symulator kampanii”, preset „Reddit Ads: brief + napraw konto”, Start. Do pokazu: piaskownica `/symulator`, sekcja Reddit.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Co dziś robimy</Head>
+
+<Agenda>
+  <AgendaItem title="Reddit a Meta i TikTok" note="Społeczności, ton, komentarze" />
+  <AgendaItem title="Kreator krok po kroku" note="Cel, targetowanie, umiejscowienia, stawki, post" />
+  <AgendaItem title="Brief → kampania" note="Pracownia klawiatur „KlawiszLab”" />
+  <AgendaItem title="Napraw konto" note="„Filamentownia” i 6 błędów stażysty" />
+</Agenda>
+
+<Notes>
+
+**O czym mówisz:** Najpierw, czym Reddit różni się od platform, które już znacie. Potem przejdziemy kreator tak, jak wygląda w symulatorze, z naciskiem na rzeczy nowe: społeczności, umiejscowienie w wątku, ton posta i komentarze. Na koniec dwa zadania: jedno buduje kampanię od zera, drugie uczy czytać cudzą.
+
+**Czas:** 1 minuta.
+
+</Notes>
+
+---
+
+<Head kicker="Różnice">Reddit a Meta i TikTok</Head>
+
+<TwoCol>
+<Col label="Tak samo">
+
+- Kampania → **grupa reklam** (ad group) → reklama
+- Cel to instrukcja dla algorytmu
+- Piksel i zdarzenie zakupu, faza nauki
+- UTM-y, budżet, harmonogram
+
+</Col>
+<Col label="Inaczej" panel>
+
+- Targetujesz **społeczności** (subreddity)
+- Reklama to **post** z etykietą „Promoted”
+- Nachalny ton = **minusy i drwiny**
+- **Komentarze** pod reklamą: szansa i ryzyko
+- Mniejsza skala w Polsce, niższy CTR
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Na Facebooku i TikToku algorytm sam szuka kupujących w ogromnej grupie. Na Reddicie najważniejszą decyzję podejmujesz Ty: w których społecznościach ma się pojawić post. Ludzie przychodzą tam rozmawiać o konkretnym hobby i bardzo szybko wyczuwają reklamę. Dobra reklama na Reddicie wygląda jak dobry post: konkret, zdjęcie z prawdziwego życia, ktoś z firmy, który odpowiada na pytania.
+
+**Co widać:** Po lewej rzeczy, które przenosicie bez zmian z poprzednich zajęć. Po prawej to, co jest nowe. W symulatorze odpowiadają temu liczby: trafne społeczności podnoszą konwersję, a ton „jak z ulotki” obniża klikalność i konwersję.
+
+**Pojęcia:** CTR (click-through rate) to odsetek wyświetleń zakończonych kliknięciem; na Reddicie typowo 0,2–0,8%, mniej niż na Facebooku. „Promoted” to etykieta, którą Reddit dokleja do każdej reklamy. Upvote i downvote to głosy za i przeciw postowi; reklamy też je dostają.
+
+**Pułapki:** Reddit w Polsce jest mały (rzędu kilku milionów osób miesięcznie, dużo po angielsku). Nadaje się do nisz: sprzęt, hobby, gry, technologia. Do kawiarni na rogu lepszy jest Facebook.
+
+**Czas:** 4 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 1">Cel kampanii i cel optymalizacji</Head>
+
+<TwoCol>
+<Col label="Objectives">
+
+- **Awareness:** Brand Awareness and Reach
+- **Consideration:** Traffic, Video Views, App Installs
+- **Conversion:** Lead Generation, **Conversions**
+
+</Col>
+<Col label="W grupie reklam" panel>
+
+- Conversion location: **Website**
+- Optimization goal: **Conversion events**
+- Reddit Pixel i zdarzenie **Purchase**
+- Nie „Clicks”, gdy klient chce zamówień
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Pierwszy ekran to wybór celu („Choose an objective”), pogrupowany jak lejek: świadomość, rozważanie, konwersja. Przy sklepie internetowym wybieramy „Conversions”. W grupie reklam ustawiamy jeszcze cel optymalizacji: co dokładnie system ma maksymalizować. Dla sprzedaży to „Conversion events” ze zdarzeniem „Purchase”.
+
+**Co widać:** Po lewej cele z kreatora Reddita (nazwy po angielsku, jak w panelu). Po prawej ustawienia grupy reklam, które naprawdę decydują, kogo system szuka.
+
+**Pojęcia:** Objective to cel kampanii. Optimization goal to zdarzenie, pod które algorytm dobiera odbiorców: kliknięcie, wyświetlenie strony docelowej, konwersja. Lead Generation zbiera kontakty formularzem na Reddicie (Lead gen form) albo na stronie.
+
+**Pułapki:** „Conversions” z celem optymalizacji „Clicks” to kampania sprzedażowa tylko z nazwy: system przyprowadzi ludzi, którzy klikają. To jeden z błędów w zadaniu „Filamentownia”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 2">Targetowanie: społeczności przede wszystkim</Head>
+
+<TwoCol>
+<Col label="Co ustawiasz">
+
+- **Communities:** subreddity klientów
+- **Interests:** szersze kategorie
+- **Keywords:** słowa z postów i wątków
+- **Expand targeting:** podobne osoby
+- Location, Gender, Devices (bez wieku!)
+
+</Col>
+<Col label="Jak wybierać" panel>
+
+- Tematyczne, nie **r/memes** i **r/funny**
+- Kilka trafnych społeczności, nie jedna
+- Wszystko łączy się przez **LUB**
+- Lokalizacja: tam, gdzie jest wysyłka
+- Panel pokazuje **Audience size**
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** To najważniejszy krok na Reddicie. Wybierasz społeczności, w których klienci już rozmawiają o produkcie: entuzjaści klawiatur siedzą w r/MechanicalKeyboards, drukarze 3D w r/3Dprinting, gracze RPG w r/DnD. Zainteresowania i słowa kluczowe dokładają ludzi, którzy czytają podobne treści. Wszystkie te pola poszerzają grupę (działają jak LUB), więc nie zawężają jej do części wspólnej.
+
+**Co widać:** Po lewej pola z karty „Targeting” i „Audience”. Po prawej zasady wyboru. W wyszukiwarce społeczności symulator pokazuje liczbę członków na świecie i szacunek, ilu z nich jest w Polsce.
+
+**Pojęcia:** Community to subreddit. Interests to kategorie zainteresowań Reddita liczone z tego, które społeczności ktoś odwiedza. Keywords to słowa, przy których pojawia się reklama (w kanale i w wątkach). Expand targeting pozwala systemowi wyjść poza Twój wybór do podobnych osób. Audience size to szacunek wielkości grupy.
+
+**Pułapki:** Reddit nie kieruje po wieku i nie ma promienia wokół adresu. Ogromne ogólne społeczności dają tanie wyświetlenia, ale nikt tam nie szuka produktu, a reklama wygląda jak intruz. Globalne subreddity bez lokalizacji „Polska” wydają budżet za granicą, gdzie klient nie wysyła.
+
+**Czas:** 5 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 3">Umiejscowienia: Feed i Conversation</Head>
+
+<TwoCol>
+<Col label="Placements">
+
+- **Feed:** Home, Popular, subreddity
+- **Conversation:** pod postem i między komentarzami
+- **Automatic placement** (zalecane)
+- Manual: wybierasz jedno albo oba
+
+</Col>
+<Col label="Format" panel>
+
+- Najlepiej **1:1** albo **4:5**
+- Pion **9:16** w kanale jest przycinany
+- Post tekstowy pasuje wszędzie
+- Film z TikToka ≠ post na Reddita
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Reklama na Reddicie pojawia się w dwóch miejscach. W kanale (Feed) między postami, tak jak zwykły post. I w wątku (Conversation): na stronie dyskusji, pod postem i między komentarzami, czyli tam, gdzie ktoś właśnie czyta rozmowę na dany temat. Domyślnie Reddit sam dzieli budżet między oba miejsca i to zwykle dobry wybór.
+
+**Co widać:** Po lewej opcje z karty „Placements”. Po prawej zasady formatu. W symulatorze podgląd reklamy ma dwie zakładki: post w kanale i ten sam post w wątku z przykładowymi komentarzami.
+
+**Pojęcia:** Placement (umiejscowienie) to miejsce wyświetlenia. Feed to kanał. Conversation placement to reklama na stronie wątku. Aspect ratio (proporcje) to stosunek szerokości do wysokości kadru: 1:1 kwadrat, 4:5 lekki pion, 9:16 pełny pion jak w TikToku.
+
+**Pułapki:** Przeniesienie pionowego filmu z TikToka 1:1 kończy się przyciętym kadrem i „reklamą z innej platformy”. Symulator ostrzega o tym przy publikacji.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 4">Budżet i stawki</Head>
+
+<TwoCol>
+<Col label="Budget & schedule">
+
+- Budżet w **grupie reklam**: Daily albo Lifetime
+- Minimum ok. **20 zł dziennie** (5 USD)
+- Albo **Campaign budget optimization**
+- Start date, opcjonalnie End date
+
+</Col>
+<Col label="Bid strategy" panel>
+
+- **Lowest cost:** system sam, wydaje cały budżet
+- **Cost cap:** średni koszt wyniku do limitu
+- **Manual bid:** stała stawka w aukcji
+- Na start: Lowest cost
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Budżet na Reddicie ustawia się zwykle w grupie reklam. Można też włączyć Campaign budget optimization: jeden budżet na kampanię, który system sam przesuwa do lepszych grup. Strategia stawek mówi, jak system licytuje w aukcji. Na początek zostawiamy „Lowest cost”: Reddit sam dobiera stawki tak, żeby za budżet zdobyć jak najwięcej wyników.
+
+**Co widać:** Po lewej budżet i harmonogram, po prawej trzy strategie stawek z kreatora. W symulatorze strategia jest wspólna dla całej kampanii, choć w panelu wybiera się ją w grupie reklam.
+
+**Pojęcia:** Daily to budżet dzienny, Lifetime to budżet na cały okres (wymaga daty końca). Cost cap to limit średniego kosztu wyniku. Manual bid to ręczna stawka za kliknięcie (CPC), tysiąc wyświetleń (CPM) albo obejrzenie (CPV), zależnie od celu. Faza nauki: ok. 50 zdarzeń w 7 dni, zanim koszty się ustabilizują.
+
+**Pułapki:** Za niski Cost cap albo Manual bid oznacza, że reklama przegrywa aukcje i prawie się nie wyświetla. Kilka grup reklam z małym budżetem nie wyjdzie z fazy nauki.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 5">Post: kreacja i ton</Head>
+
+<TwoCol>
+<Col label="Działa">
+
+- Zdjęcie z **prawdziwego życia**: biurko, wydruk
+- **Konkret:** co, dla kogo, cena, parametry
+- **Pierwsza osoba:** „zrobiliśmy”, „pytajcie”
+- Post tekstowy z historią firmy
+
+</Col>
+<Col label="Nie działa i łamie zasady" panel>
+
+- **Stock** i grafika „MEGA PROMOCJA!!!”
+- „Kup teraz”, „najlepszy”, WIELKIE LITERY
+- Prośba o **upvote**, „to nie reklama”
+- Sugerowanie, że **Reddit poleca**
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Reklama na Reddicie to post z profilu marki (u/nazwa) z nagłówkiem (Headline), opcjonalną treścią (Body text), obrazem, filmem, karuzelą albo samym tekstem. Redditorzy nagradzają posty, które brzmią jak człowiek: ktoś z małej firmy pokazuje, co zrobił, podaje konkretne parametry i zaprasza do pytań. Karzą wszystko, co wygląda jak ulotka.
+
+**Co widać:** Po lewej, co działa; po prawej, co nie działa, a dolna połowa listy to rzeczy, za które Reddit odrzuca reklamę. Symulator sprawdza ton posta: słowa jak z ulotki i wielkie litery obniżają klikalność i ocenę, a ostrzeżenie pojawia się już w formularzu.
+
+**Pojęcia:** Headline to nagłówek posta (do 300 znaków). Body text to treść pod nagłówkiem. Free-form (post tekstowy) to reklama bez obrazu, jak zwykły post. Native (natywność) to to, na ile reklama wygląda jak treść użytkownika. Stock to zdjęcia z banków zdjęć.
+
+**Pułapki:** Prośba o głosy („dajcie upvote”) to manipulacja głosowaniem i jest zakazana. Udawanie zwykłego użytkownika („nie jestem z firmy, ale polecam”) też. Nie wolno sugerować, że reklamę poleca Reddit albo moderatorzy subreddita.
+
+**Czas:** 4 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 6">Komentarze: Allow comments</Head>
+
+<TwoCol>
+<Col label="Włącz, gdy">
+
+- Ktoś w firmie **odpowiada** codziennie
+- Post jest konkretny i uczciwy
+- Produkt budzi pytania (parametry, wysyłka)
+
+</Col>
+<Col label="Wyłącz, gdy" panel>
+
+- **Nie ma kto** odpowiadać
+- Post jest nachalny (najpierw popraw ton!)
+- Temat budzi spory, których marka nie udźwignie
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Pod reklamą na Reddicie mogą być komentarze, jak pod zwykłym postem. To najmocniejsze narzędzie i największe ryzyko. Jeśli marka odpowiada na pytania, rozmowa pod reklamą działa jak opinie klientów i podnosi zaufanie. Jeśli post jest nachalny, pierwsze komentarze to drwiny, a widzi je każdy, kto zobaczy reklamę.
+
+**Co widać:** Dwie listy: kiedy włączyć, kiedy wyłączyć. W symulatorze podgląd „Conversation” pokazuje przykładowe komentarze zależne od tonu posta: przy autentycznym poście pytanie i odpowiedź marki, przy nachalnym kpiny.
+
+**Pojęcia:** Allow comments to przełącznik w reklamie. OP (original poster) to autor posta; odpowiedzi marki są oznaczone jako OP.
+
+**Pułapki:** Komentarze włączone pod nachalną reklamą to podwójna strata: niższa klikalność i gorsza konwersja. Komentarze wyłączone, choć klient obiecał odpowiadać, to stracona szansa. Symulator ocenia, czy ustawienie pasuje do briefu.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 7">Pomiar: Reddit Pixel, Conversions API, UTM</Head>
+
+<TwoCol>
+<Col label="Reddit Pixel i CAPI">
+
+- Pixel: kod na stronie klienta
+- **Conversions API:** te same zdarzenia z serwera
+- Zdarzenia: **Purchase**, Add to Cart, Lead, Sign Up
+- Bez nich kolumna „Results” jest pusta
+
+</Col>
+<Col label="UTM" panel>
+
+- `utm_source=reddit`
+- `utm_medium=paid_social`
+- `utm_campaign=nazwa_kampanii`
+- „Create URL parameters” w reklamie
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**O czym mówisz:** Pomiar działa jak w Meta i TikToku. Reddit Pixel zbiera zdarzenia na stronie, a Conversions API wysyła je z serwera sklepu, dzięki czemu mniej ich ginie przez blokery reklam i brak zgody na cookies. W grupie reklam wybieracie piksel i zdarzenie, pod które system optymalizuje. Do tego parametry UTM, żeby w Google Analytics ruch z Reddita był podpisany.
+
+**Co widać:** Po lewej pomiar po stronie Reddita, po prawej trzy parametry UTM, które symulator sprawdza w ocenie.
+
+**Pojęcia:** CAPI (Conversions API) to przekazywanie zdarzeń z serwera do serwera. Zdarzenie (event) to działanie na stronie, np. zakup. UTM (Urchin Tracking Module) to parametry dopisywane do adresu, które czyta Google Analytics.
+
+**Pułapki:** Bez piksela zakupy się dzieją, ale system ich nie widzi: nie wie, kogo szukać, a raport pokazuje same kliknięcia. W zadaniu „Filamentownia” piksel jest wyłączony.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Exercise title="Zadania: KlawiszLab i Filamentownia" time="45 min" result="Brief: opublikowana kampania „Conversions” ze społecznościami i natywnym postem, ocena co najmniej 80%. Napraw konto: 6 błędów znalezionych i poprawionych.">
+
+1. **Brief „KlawiszLab” (25 min):** przeczytaj brief, utwórz kampanię, wybierz społeczności klientów i dwie natywne kreacje, napisz post jak człowiek z firmy, ustaw komentarze zgodnie z briefem, opublikuj.
+2. **Napraw konto „Filamentownia” (20 min):** kampanię przeniesiono z Facebooka 1:1. Znajdź **6 błędów**, popraw i opublikuj raz.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** „KlawiszLab” to trzyosobowa pracownia klawiatur mechanicznych z Krakowa. Klienci to entuzjaści, którzy czytają r/MechanicalKeyboards. W bibliotece są kreacje dobre (sound test, zdjęcie z biurka) i złe (stock z biura, grafika „MEGA PROMOCJA!!!”, pionowy film z TikToka). Zespół odpowiada na komentarze, więc warto je włączyć. „Filamentownia” to łódzki producent filamentu do druku 3D; stażysta przeniósł kampanię z Facebooka bez zmian.
+
+**Co widać:** Dwa zadania z wynikiem, który chcemy zobaczyć. Każdy student ma trochę inny budżet w briefie.
+
+**Pułapki:** Błędy w „Filamentowni”: społeczności memowe (r/memes, r/funny, r/Polska) zamiast tematycznych, lokalizacja „Cały świat” przy wysyłce tylko w Polsce, cel optymalizacji „Clicks” bez Reddit Pixel, stock i grafika z krzykiem, nagłówek „NAJLEPSZY FILAMENT W POLSCE!!! Kup teraz”, brak UTM-ów. Czerwone kropki w drzewie pokazują tylko błędy, które blokują publikację; resztę trzeba znaleźć, porównując ustawienia z briefem.
+
+**Czas:** 45 minut. Krótszy wariant do „Wojny agencji”: „Smocza Kość” (kości do RPG, ok. 10 min; tu komentarze trzeba wyłączyć, bo nie ma kto odpowiadać).
+
+</Notes>
+
+---
+
+<Ask kicker="Omówienie" title="Czego Reddit uczy o innych platformach?" lead="Na rzutniku: najczęstsze błędy z ocen. Przy każdym: dlaczego to błąd na Reddicie i jak go uniknąć." />
+
+<Notes>
+
+**O czym mówisz:** Otwórz rzutnik symulatora: pokazuje pozycje oceny, które najczęściej nie przeszły, z odsetkiem, bez nazwisk. Zwykle na górze są społeczności i ton posta. Zapytaj grupę, co z dzisiejszych zajęć przyda się też na Facebooku i TikToku. Dobra odpowiedź: reklama działa, gdy wygląda jak treść danej platformy i mówi do konkretnych ludzi.
+
+**Pojęcia:** Najczęstsze błędy to lista z oceny symulatora (pozycje, które nie przeszły), a nie ranking studentów.
+
+**Czas:** 10 minut.
+
+</Notes>
