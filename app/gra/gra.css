@@ -94,6 +94,12 @@
 .gra-teampick.is-on { border-color: var(--gra-accent); background: var(--gra-accent-soft); }
 .gra-teampick:disabled { opacity: 0.4; cursor: not-allowed; }
 .gra-teampick__emoji { font-size: 1.5rem; }
+.gra-teampick--new { border-style: dashed; justify-content: center; color: var(--gra-accent); }
+.gra-newteam { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.6rem; padding: 0.8rem; border: 2px solid var(--gra-accent); border-radius: 14px; background: var(--gra-accent-soft); }
+.gra-emoji:disabled { opacity: 0.3; cursor: not-allowed; }
+.gra-lobbyteams { width: 100%; text-align: left; }
+.gra-lobbyteams summary { cursor: pointer; font-weight: 700; color: var(--gra-accent); }
+.gra-lobbyteams[open] { display: flex; flex-direction: column; gap: 0.6rem; }
 .gra-pin { font-family: var(--gra-mono); font-size: 3rem; font-weight: 800; letter-spacing: 0.3em; color: var(--gra-accent); }
 
 /* ---- Kod ---- */

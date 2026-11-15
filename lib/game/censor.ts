@@ -269,3 +269,8 @@ export function censor(text: string, theme: CensorTheme): CensorResult {
   });
   return { text: out, censored: count > 0, count };
 }
+
+/** Nazwa (drużyny, nick) z przekleństwem: odrzucamy ją zamiast podmieniać, bo widać ją na rzutniku. */
+export function isOffensive(text: string): boolean {
+  return censor(text, "html").censored;
+}

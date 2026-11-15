@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { joinGame, rejoinGame } from "@/app/gra/actions";
-import { PLAYER_EMOJIS } from "@/lib/game/copy";
+import { PLAYER_EMOJIS, TEAM_EMOJIS } from "@/lib/game/copy";
+import { TEAM_NAME_MAX } from "@/lib/game/teams";
 import { LangProvider, LangSwitch, useLang, useT } from "./lang-context";
 import { PackLogo, PackProvider } from "./pack-context";
 
@@ -58,10 +59,10 @@ export function CodeEntry() {
   );
 }
 
-type TeamOption = { id: number; name: string; emoji: string; size: number };
+export type TeamOption = { id: number; name: string; emoji: string; size: number };
 
 /** Ekran dołączania do gry: logo, wybór języka (gdy gra ma przekład), formularz. */
-export function JoinScreen({ packId, title, finished, code, teams, maxTeamSize }: { packId: string; title: string; finished: boolean; code: string; teams: TeamOption[]; maxTeamSize: number }) {
+export function JoinScreen({ packId, title, finished, code, teams, maxTeamSize, canCreate }: { packId: string; title: string; finished: boolean; code: string; teams: TeamOption[]; maxTeamSize: number; canCreate: boolean }) {
   return (
     <PackProvider packId={packId}>
       <div className="gra-card gra-entry">
@@ -70,7 +71,7 @@ export function JoinScreen({ packId, title, finished, code, teams, maxTeamSize }
           <PackLogo className="" />
         </p>
         <p className="gra-muted">{title}</p>
-        {finished ? <FinishedNote /> : <JoinForm code={code} teams={teams} maxTeamSize={maxTeamSize} />}
+        {finished ? <FinishedNote /> : <JoinForm code={code} teams={teams} maxTeamSize={maxTeamSize} canCreate={canCreate} />}
       </div>
     </PackProvider>
   );
@@ -81,7 +82,7 @@ function FinishedNote() {
   return <p>{t("Ta gra już się skończyła.")}</p>;
 }
 
-export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: TeamOption[]; maxTeamSize: number }) {
+export function JoinForm({ code, teams, maxTeamSize, canCreate }: { code: string; teams: TeamOption[]; maxTeamSize: number; canCreate: boolean }) {
   const router = useRouter();
   const { lang } = useLang();
   const t = useT();
@@ -89,6 +90,7 @@ export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: Te
   const [nickname, setNickname] = useState("");
   const [emoji, setEmoji] = useState(PLAYER_EMOJIS[0]);
   const [teamId, setTeamId] = useState<number | null>(null);
+  const [newTeam, setNewTeam] = useState<{ name: string; emoji: string } | null>(teams.length === 0 && canCreate ? { name: "", emoji: freeEmoji(teams) } : null);
   const [pin, setPin] = useState("");
   const [error, setError] = useState("");
   const [busy, start] = useTransition();
@@ -129,9 +131,9 @@ export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: Te
       className="gra-stack"
       onSubmit={(e) => {
         e.preventDefault();
-        if (teamId === null) return setError(t("Wybierz drużynę."));
+        if (teamId === null && !newTeam) return setError(t("Wybierz drużynę."));
         start(async () => {
-          const r = await joinGame({ code, nickname, emoji, teamId, lang });
+          const r = await joinGame(newTeam ? { code, nickname, emoji, newTeam, lang } : { code, nickname, emoji, teamId: teamId!, lang });
           if (!r.ok) return setError(r.error);
           // Akcja ustawia ciasteczko, więc Next od razu przerysowuje stronę jako grę: PIN pokaże GameClient.
           sessionStorage.setItem(`gra-pin-${code}`, r.pin);
@@ -152,21 +154,18 @@ export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: Te
           ))}
         </div>
       </fieldset>
-      <fieldset className="gra-field">
-        <legend>{t("Drużyna")}</legend>
-        <div className="gra-teams">
-          {teams.map((team) => {
-            const full = team.size >= maxTeamSize;
-            return (
-              <button key={team.id} type="button" className={`gra-teampick ${teamId === team.id ? "is-on" : ""}`} disabled={full} onClick={() => setTeamId(team.id)} aria-pressed={teamId === team.id}>
-                <span className="gra-teampick__emoji">{team.emoji}</span>
-                <span>{team.name}</span>
-                <span className="gra-small gra-muted">{full ? t("komplet") : `${team.size}/${maxTeamSize}`}</span>
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
+      <TeamPicker
+        teams={teams}
+        maxTeamSize={maxTeamSize}
+        canCreate={canCreate}
+        teamId={newTeam ? null : teamId}
+        onPick={(id) => {
+          setNewTeam(null);
+          setTeamId(id);
+        }}
+        newTeam={newTeam}
+        onNewTeam={setNewTeam}
+      />
       {error && <p className="gra-error">{t(error)}</p>}
       <button type="submit" className="gra-btn gra-btn--primary" disabled={busy || nickname.trim().length < 2}>
         {busy ? t("Dołączam…") : t("Dołączam do bitwy ⚔️")}
@@ -175,5 +174,80 @@ export function JoinForm({ code, teams, maxTeamSize }: { code: string; teams: Te
         {t("Już grałem, mam PIN")}
       </button>
     </form>
+  );
+}
+
+const freeEmoji = (teams: { emoji: string }[]) => TEAM_EMOJIS.find((e) => !teams.some((x) => x.emoji === e)) ?? TEAM_EMOJIS[0];
+
+/**
+ * Wybór drużyny: istniejące (z liczbą miejsc) plus, gdy gra na to pozwala, „Załóż drużynę” z nazwą i emoji.
+ * Ten sam komponent służy do dołączania i do zmiany drużyny w lobby.
+ */
+export function TeamPicker({
+  teams,
+  maxTeamSize,
+  canCreate,
+  teamId,
+  onPick,
+  newTeam,
+  onNewTeam,
+  current,
+}: {
+  teams: TeamOption[];
+  maxTeamSize: number;
+  canCreate: boolean;
+  teamId: number | null;
+  onPick: (id: number) => void;
+  newTeam: { name: string; emoji: string } | null;
+  onNewTeam: (t: { name: string; emoji: string } | null) => void;
+  current?: number;
+}) {
+  const t = useT();
+  return (
+    <fieldset className="gra-field">
+      <legend>{t("Drużyna")}</legend>
+      {teams.length === 0 && <p className="gra-small gra-muted">{t("Nie ma jeszcze drużyn. Załóż pierwszą!")}</p>}
+      <div className="gra-teams">
+        {teams.map((team) => {
+          const full = team.size >= maxTeamSize && team.id !== current;
+          return (
+            <button key={team.id} type="button" className={`gra-teampick ${teamId === team.id ? "is-on" : ""}`} disabled={full} onClick={() => onPick(team.id)} aria-pressed={teamId === team.id}>
+              <span className="gra-teampick__emoji">{team.emoji}</span>
+              <span>{team.name}</span>
+              <span className="gra-small gra-muted">{team.id === current ? t("Twoja drużyna") : full ? t("komplet") : `${team.size}/${maxTeamSize}`}</span>
+            </button>
+          );
+        })}
+        {canCreate && !newTeam && (
+          <button type="button" className="gra-teampick gra-teampick--new" onClick={() => onNewTeam({ name: "", emoji: freeEmoji(teams) })}>
+            <span className="gra-teampick__emoji">＋</span>
+            <span>{t("Załóż drużynę")}</span>
+          </button>
+        )}
+      </div>
+      {newTeam && (
+        <div className="gra-newteam">
+          <label className="gra-field">
+            {t("Nazwa nowej drużyny (widać ją na rzutniku)")}
+            <input className="gra-input" value={newTeam.name} onChange={(e) => onNewTeam({ ...newTeam, name: e.target.value })} maxLength={TEAM_NAME_MAX} placeholder={t("np. Nocne Marki")} autoFocus />
+          </label>
+          <div className="gra-emojis" role="radiogroup" aria-label={t("Emoji drużyny")}>
+            {TEAM_EMOJIS.map((e) => {
+              const taken = teams.some((x) => x.emoji === e);
+              return (
+                <button key={e} type="button" role="radio" aria-checked={newTeam.emoji === e} className={`gra-emoji ${newTeam.emoji === e ? "is-on" : ""}`} disabled={taken} title={taken ? t("To emoji ma już inna drużyna.") : undefined} onClick={() => onNewTeam({ ...newTeam, emoji: e })}>
+                  {e}
+                </button>
+              );
+            })}
+          </div>
+          {teams.length > 0 && (
+            <button type="button" className="gra-link" onClick={() => onNewTeam(null)}>
+              {t("← Wolę dołączyć do istniejącej")}
+            </button>
+          )}
+        </div>
+      )}
+    </fieldset>
   );
 }

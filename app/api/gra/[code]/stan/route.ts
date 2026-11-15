@@ -1,3 +1,4 @@
+import { canCreateTeam } from "@/lib/game/teams";
 import { CARDS, cooldownLeft } from "@/lib/game/cards";
 import { CODE_RE } from "@/lib/game/clock";
 import { activeEffects, chatFor, hiddenChatIds, answersOf, clockOf, currentPlayer, feedOf, heldCards, sessionByCode, standingsOf, teamsOf } from "@/lib/game/data";
@@ -45,7 +46,17 @@ export async function GET(req: Request, ctx: RouteContext<"/api/gra/[code]/stan"
         streak: currentStreak(finishedAnswers.map((a) => ({ correct: a.status === "solved", finishedAt: a.finishedAt! }))),
         boost: player.boostPending,
       },
-      teams: standings.teams.map((t, i) => ({ id: t.id, name: t.name, emoji: t.emoji, score: t.score, members: t.members, rank: i + 1 })),
+      // Pusta drużyna (np. wszyscy przeszli gdzie indziej) nie ma miejsca w rankingu ani wśród celów kart.
+      teams: standings.teams.filter((t) => t.members > 0).map((t, i) => ({ id: t.id, name: t.name, emoji: t.emoji, score: t.score, members: t.members, rank: i + 1 })),
+      // Lobby: wszystkie drużyny z liczbą osób, żeby można było się przenieść albo założyć nową.
+      lobby:
+        clock.status === "lobby"
+          ? {
+              teams: teams.map((t) => ({ id: t.id, name: t.name, emoji: t.emoji, size: standings.teams.find((x) => x.id === t.id)?.members ?? 0 })),
+              maxTeamSize: session.maxTeamSize,
+              canCreate: canCreateTeam(session.teamMode, teams.length, session.maxTeams),
+            }
+          : null,
       teammates: standings.players.filter((p) => p.teamId === player.teamId).map((p) => ({ nickname: p.nickname, emoji: p.emoji, points: p.points })),
       // Ludziki kolegów z drużyny na mapie (bez siebie), z dymkiem 🆘 po prośbie o pomoc.
       nearby: positions(session.id, now.getTime())
@@ -57,7 +68,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/gra/[code]/stan"
       cards: cards.map((c) => ({ ...CARDS[c.kind], id: c.id })),
       shielded: teams.find((t) => t.id === player.teamId)?.shielded ?? false,
       targets: teams
-        .filter((t) => t.id !== player.teamId)
+        .filter((t) => t.id !== player.teamId && (standings.teams.find((x) => x.id === t.id)?.members ?? 0) > 0)
         .map((t) => ({ id: t.id, name: t.name, emoji: t.emoji, cooldown: cooldownLeft(t.lastHitAt, now) })),
       effects: effects.map((e) => ({ kind: e.kind, untilMs: e.effectUntil!.getTime() })),
       feed: feed.map((f) => ({ id: f.id, kind: f.kind, message: f.message, teamOnly: f.teamOnly, at: f.createdAt.toISOString() })),

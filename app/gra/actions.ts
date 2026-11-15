@@ -3,7 +3,7 @@
 import { and, eq, isNull, ne, sql } from "drizzle-orm";
 import { headers } from "next/headers";
 import { z } from "zod";
-import { gameAnswers, gameCards, gameEvents as gameEventsTable, gameMessages, gamePlayers, gameTeams } from "@/db/schema";
+import { gameAnswers, gameCards, gameEvents as gameEventsTable, gameMessages, gamePlayers, gameSessions, gameTeams } from "@/db/schema";
 import { db } from "@/lib/db";
 import { CARDS, MAX_CARDS_HELD, cooldownLeft, drawCard, earnsCard } from "@/lib/game/cards";
 import { CODE_RE } from "@/lib/game/clock";
@@ -23,6 +23,7 @@ import {
   toAnswerLite,
   type GamePlayerRow,
   type GameSessionRow,
+  type GameTeamRow,
 } from "@/lib/game/data";
 import { buildFeedback, type Feedback } from "@/lib/game/feedback";
 import { answerPayload, judge, type AnswerPayload, type Verdict } from "@/lib/game/judge";
@@ -53,7 +54,8 @@ import { worldOf, type PackMeta } from "@/lib/game/packs/types";
 import { clientKey, takeAttempt } from "@/lib/rate-limit";
 import { ACHIEVEMENTS, isAchievement } from "@/lib/game/adventure/achievements";
 import { markHelp } from "@/lib/game/presence";
-import { censor } from "@/lib/game/censor";
+import { censor, isOffensive } from "@/lib/game/censor";
+import { TEAM_MESSAGES, canCreateTeam, normalizeTeamName, pickTeamEmoji, teamNameProblem } from "@/lib/game/teams";
 
 export type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
 
@@ -121,50 +123,141 @@ const taskNumber = (ctx: Ctx, task: Task) => numberOf(ctx.tasks, task);
 
 // ---- Dołączanie ------------------------------------------------------------------
 
-export async function joinGame(input: { code: string; nickname: string; emoji: string; teamId: number; lang?: string }): Promise<Result<{ pin: string }>> {
+type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+type NewTeam = { name: string; emoji?: string };
+
+/**
+ * Nowa drużyna założona przez studenta. Wiersz sesji jest zablokowany do końca transakcji, więc dwie osoby
+ * zakładające drużynę naraz nie przekroczą limitu ani nie dostaną tej samej nazwy.
+ */
+async function createTeamTx(tx: Tx, session: GameSessionRow, input: NewTeam): Promise<{ team: GameTeamRow } | { error: string }> {
+  await tx.select({ id: gameSessions.id }).from(gameSessions).where(eq(gameSessions.id, session.id)).for("update");
+  const teams = await tx.select().from(gameTeams).where(eq(gameTeams.sessionId, session.id));
+  if (session.teamMode !== "open") return { error: TEAM_MESSAGES.fixed };
+  if (!canCreateTeam(session.teamMode, teams.length, session.maxTeams)) return { error: TEAM_MESSAGES.limit };
+  const name = String(input?.name ?? "");
+  const problem = teamNameProblem(name, teams.map((t) => t.name));
+  if (problem) return { error: problem };
+  const [team] = await tx
+    .insert(gameTeams)
+    .values({
+      sessionId: session.id,
+      name: normalizeTeamName(name),
+      emoji: pickTeamEmoji(teams.map((t) => t.emoji), typeof input?.emoji === "string" ? input.emoji : undefined),
+      position: Math.max(-1, ...teams.map((t) => t.position)) + 1,
+      selfMade: true,
+    })
+    .returning();
+  return { team };
+}
+
+/** Miejsce w drużynie (wiersz drużyny zablokowany): false, gdy komplet. */
+async function hasRoom(tx: Tx, session: GameSessionRow, teamId: number, except?: number): Promise<boolean> {
+  await tx.select({ id: gameTeams.id }).from(gameTeams).where(eq(gameTeams.id, teamId)).for("update");
+  const [{ n }] = await tx
+    .select({ n: sql<number>`count(*)::int` })
+    .from(gamePlayers)
+    .where(and(eq(gamePlayers.teamId, teamId), eq(gamePlayers.kicked, false), except ? ne(gamePlayers.id, except) : undefined));
+  return n < session.maxTeamSize;
+}
+
+export async function joinGame(input: { code: string; nickname: string; emoji: string; teamId?: number; newTeam?: NewTeam; lang?: string }): Promise<Result<{ pin: string }>> {
   // Przed dołączeniem język z formularza (paczka zawęża go niżej, przy zapisie gracza).
   const lang: Lang = isLang(input.lang) ? input.lang : "pl";
-  if (!takeAttempt(`gra-join:${clientKey(await headers())}`, 100, 15 * 60_000)) return fail(tr(lang, "Za dużo prób z tej sieci. Odczekaj chwilę."));
+  const ip = clientKey(await headers());
+  if (!takeAttempt(`gra-join:${ip}`, 100, 15 * 60_000)) return fail(tr(lang, "Za dużo prób z tej sieci. Odczekaj chwilę."));
   const code = codeSchema.safeParse(input.code);
   const nick = nicknameSchema(lang).safeParse(input.nickname);
   if (!code.success) return fail(tr(lang, "Kod gry to 4 litery."));
   if (!nick.success) return fail(nick.error.issues[0]?.message ?? tr(lang, "Zły nick."));
+  if (isOffensive(nick.data)) return fail(tr(lang, "Wybierz inny nick."));
   const emoji = PLAYER_EMOJIS.includes(input.emoji) ? input.emoji : PLAYER_EMOJIS[0];
 
   const session = await sessionByCode(code.data);
   if (!session) return fail(tr(lang, "Nie ma gry o takim kodzie."));
   if (clockOf(session).status === "finished") return fail(tr(lang, "Ta gra już się skończyła."));
-  const [team] = await db
-    .select()
-    .from(gameTeams)
-    .where(and(eq(gameTeams.id, Number(input.teamId) || 0), eq(gameTeams.sessionId, session.id)));
-  if (!team) return fail(tr(lang, "Wybierz drużynę."));
+  const creating = !!input.newTeam;
+  if (creating && !takeAttempt(`gra-team:${ip}`, 10, 15 * 60_000)) return fail(tr(lang, "Za dużo prób z tej sieci. Odczekaj chwilę."));
+  const [chosen] = creating
+    ? []
+    : await db
+        .select()
+        .from(gameTeams)
+        .where(and(eq(gameTeams.id, Number(input.teamId) || 0), eq(gameTeams.sessionId, session.id)));
+  if (!creating && !chosen) return fail(tr(lang, "Wybierz drużynę."));
 
   const pin = newPin();
   const { token, tokenHash } = newPlayerSecret();
   try {
-    // Blokada wiersza drużyny: dwa równoczesne dołączenia nie przekroczą limitu miejsc.
-    const player = await db.transaction(async (tx) => {
-      await tx.select({ id: gameTeams.id }).from(gameTeams).where(eq(gameTeams.id, team.id)).for("update");
-      const [{ n }] = await tx
-        .select({ n: sql<number>`count(*)::int` })
-        .from(gamePlayers)
-        .where(and(eq(gamePlayers.teamId, team.id), eq(gamePlayers.kicked, false)));
-      if (n >= session.maxTeamSize) return null;
-      const [row] = await tx
+    const out = await db.transaction(async (tx) => {
+      let team = chosen;
+      if (creating) {
+        const made = await createTeamTx(tx, session, input.newTeam!);
+        if ("error" in made) return made;
+        team = made.team;
+      } else if (!(await hasRoom(tx, session, team.id))) {
+        return { error: tr(lang, "{team} ma już komplet. Wybierz inną drużynę.", { team: team.name }) };
+      }
+      const [player] = await tx
         .insert(gamePlayers)
         .values({ sessionId: session.id, teamId: team.id, nickname: nick.data, emoji, tokenHash, pinHash: pinHash(session.id, nick.data, pin), lang: langOf(packMeta(session.game), input.lang) })
         .returning();
-      return row;
+      return { player, team };
     });
-    if (!player) return fail(tr(lang, "{team} ma już komplet. Wybierz inną drużynę.", { team: team.name }));
+    if ("error" in out) return fail(tr(lang, out.error));
+    const { player, team } = out;
     await setPlayerCookie(player.id, token);
-    await addEvent({ sessionId: session.id, kind: "join", teamId: team.id, playerId: player.id, message: `${emoji} ${nick.data} dołącza do drużyny ${team.emoji} ${team.name}` });
+    await addEvent({
+      sessionId: session.id,
+      kind: creating ? "team" : "join",
+      teamId: team.id,
+      playerId: player.id,
+      message: creating ? `${emoji} ${nick.data} zakłada drużynę ${team.emoji} ${team.name}` : `${emoji} ${nick.data} dołącza do drużyny ${team.emoji} ${team.name}`,
+    });
     invalidateStandings(session.id);
     return { ok: true, pin };
   } catch {
     return fail(tr(lang, "Ten nick jest już zajęty. Jeśli to Ty, wróć do gry PIN-em."));
   }
+}
+
+/**
+ * Zmiana drużyny w lobby (przed startem): do istniejącej albo do nowej. Drużyna założona przez studenta,
+ * która zostaje pusta, znika (w lobby nie ma jeszcze odpowiedzi ani kart).
+ */
+export async function switchTeam(code: string, input: { teamId?: number; newTeam?: NewTeam }): Promise<Result<object>> {
+  const ctx = await context(code);
+  if (!ctx) return expired();
+  const { session, player, lang } = ctx;
+  if (clockOf(session).status !== "lobby") return fail(tr(lang, "Drużynę zmienisz tylko przed startem gry."));
+  const creating = !!input.newTeam;
+  if (creating && !takeAttempt(`gra-team:${clientKey(await headers())}`, 10, 15 * 60_000)) return fail(tr(lang, "Za dużo prób z tej sieci. Odczekaj chwilę."));
+  const out = await db.transaction(async (tx) => {
+    let team: GameTeamRow | undefined;
+    if (creating) {
+      const made = await createTeamTx(tx, session, input.newTeam!);
+      if ("error" in made) return made;
+      team = made.team;
+    } else {
+      [team] = await tx
+        .select()
+        .from(gameTeams)
+        .where(and(eq(gameTeams.id, Number(input.teamId) || 0), eq(gameTeams.sessionId, session.id)));
+      if (!team) return { error: tr(lang, "Wybierz drużynę.") };
+      if (team.id === player.teamId) return { team };
+      if (!(await hasRoom(tx, session, team.id, player.id))) return { error: tr(lang, "{team} ma już komplet. Wybierz inną drużynę.", { team: team.name }) };
+    }
+    await tx.update(gamePlayers).set({ teamId: team.id }).where(eq(gamePlayers.id, player.id));
+    // Pusta drużyna studenta znika; drużyny prowadzącego zostają.
+    await tx.execute(sql`DELETE FROM game_teams t WHERE t.id = ${player.teamId} AND t.self_made AND NOT EXISTS (SELECT 1 FROM game_players p WHERE p.team_id = t.id)`);
+    return { team };
+  });
+  if ("error" in out) return fail(tr(lang, out.error));
+  if (out.team.id !== player.teamId) {
+    await addEvent({ sessionId: session.id, kind: "team", teamId: out.team.id, playerId: player.id, message: `${player.emoji} ${player.nickname} przechodzi do drużyny ${out.team.emoji} ${out.team.name}` });
+    invalidateStandings(session.id);
+  }
+  return { ok: true };
 }
 
 export async function rejoinGame(input: { code: string; nickname: string; pin: string; lang?: string }): Promise<Result<object>> {

@@ -6,6 +6,7 @@ import { JoinScreen } from "@/components/game/JoinForms";
 import { CODE_RE } from "@/lib/game/clock";
 import { clockOf, currentPlayer, sessionByCode, teamSizes, teamsOf } from "@/lib/game/data";
 import { packMeta } from "@/lib/game/packs";
+import { canCreateTeam } from "@/lib/game/teams";
 
 export default async function GraSession({ params }: { params: Promise<{ code: string }> }) {
   await connection();
@@ -30,6 +31,7 @@ export default async function GraSession({ params }: { params: Promise<{ code: s
         code={code}
         teams={teams.map((t) => ({ id: t.id, name: t.name, emoji: t.emoji, size: sizes.get(t.id) ?? 0 }))}
         maxTeamSize={session.maxTeamSize}
+        canCreate={canCreateTeam(session.teamMode, teams.length, session.maxTeams)}
       />
     </div>
   );

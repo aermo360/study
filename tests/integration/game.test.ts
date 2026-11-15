@@ -77,4 +77,25 @@ describe.skipIf(!url)("gra (Postgres)", () => {
     expect(seo.game).toBe("seo");
     await expect(dbMod.db.insert(schema.gameSessions).values({ code: "QQQQ", title: "x", game: "php" })).rejects.toThrow();
   });
+
+  it("drużyny: domyślnie ustala prowadzący, tryb i limit mają ograniczenia", async () => {
+    const { s } = await setup();
+    expect(s.teamMode).toBe("fixed");
+    expect(s.maxTeams).toBe(8);
+    const { eq } = await import("drizzle-orm");
+    await expect(dbMod.db.update(schema.gameSessions).set({ teamMode: "chaos" }).where(eq(schema.gameSessions.id, s.id))).rejects.toThrow();
+    await expect(dbMod.db.update(schema.gameSessions).set({ maxTeams: 13 }).where(eq(schema.gameSessions.id, s.id))).rejects.toThrow();
+  });
+
+  it("pusta drużyna studenta znika, drużyna prowadzącego i drużyna z graczami zostają", async () => {
+    const { s, t } = await setup();
+    const { db } = dbMod;
+    const { eq, sql } = await import("drizzle-orm");
+    const [own] = await db.insert(schema.gameTeams).values({ sessionId: s.id, name: "Lisy", emoji: "🐸", position: 1, selfMade: true }).returning();
+    const [fixed] = await db.insert(schema.gameTeams).values({ sessionId: s.id, name: "Pusta", emoji: "🐙", position: 2 }).returning();
+    // To samo zapytanie co w switchTeam (app/gra/actions.ts).
+    for (const id of [own.id, fixed.id, t.id]) await db.execute(sql`DELETE FROM game_teams t WHERE t.id = ${id} AND t.self_made AND NOT EXISTS (SELECT 1 FROM game_players p WHERE p.team_id = t.id)`);
+    const left = (await db.select().from(schema.gameTeams).where(eq(schema.gameTeams.sessionId, s.id))).map((x) => x.name).sort();
+    expect(left).toEqual(["Divy", "Pusta"]);
+  });
 });

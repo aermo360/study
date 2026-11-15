@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -9,6 +9,7 @@ import { requireAuth } from "@/lib/auth-guard";
 import { db } from "@/lib/db";
 import { applyClock, randomCode } from "@/lib/game/clock";
 import { TEAM_EMOJIS } from "@/lib/game/copy";
+import { TEAM_MODES, normalizeTeamName, pickTeamEmoji, teamNameProblem } from "@/lib/game/teams";
 import { packMeta } from "@/lib/game/packs";
 import { PACK_IDS } from "@/lib/game/packs/types";
 import { CLOCK_MESSAGES } from "@/lib/game/i18n/dynamic";
@@ -27,10 +28,14 @@ export async function createGame(form: FormData) {
       cardsEnabled: z.string().optional().transform((v) => v === "on"),
       chatEnabled: z.string().optional().transform((v) => v === "on"),
       game: z.enum(PACK_IDS),
+      teamMode: z.enum(TEAM_MODES).default("fixed"),
+      maxTeams: z.coerce.number().int().min(1).max(12).default(8),
     })
     .parse(Object.fromEntries(form));
   const teams = Array.from({ length: 8 }, (_, i) => String(form.get(`team${i}`) ?? "").trim().slice(0, 40)).filter(Boolean);
-  if (teams.length < 2) throw new Error("Potrzebne są co najmniej 2 drużyny.");
+  // Drużyny studentów: prowadzący może podać kilka na start, ale nie musi.
+  if (input.teamMode === "fixed" && teams.length < 2) throw new Error("Potrzebne są co najmniej 2 drużyny.");
+  if (teams.length > input.maxTeams) input.maxTeams = Math.min(12, teams.length);
 
   let gameId = 0;
   for (let attempt = 0; attempt < 10 && !gameId; attempt++) {
@@ -42,7 +47,7 @@ export async function createGame(form: FormData) {
     gameId = rows[0]?.id ?? 0;
   }
   if (!gameId) throw new Error("Nie udało się wylosować wolnego kodu gry.");
-  await db.insert(gameTeams).values(teams.map((name, position) => ({ sessionId: gameId, name, emoji: TEAM_EMOJIS[position % TEAM_EMOJIS.length], position })));
+  if (teams.length) await db.insert(gameTeams).values(teams.map((name, position) => ({ sessionId: gameId, name, emoji: TEAM_EMOJIS[position % TEAM_EMOJIS.length], position })));
   revalidatePath("/panel/gra");
   redirect(`/panel/gra/${gameId}`);
 }
@@ -122,4 +127,50 @@ export async function toggleMessage(form: FormData) {
     .set({ hidden: input.hidden === "1" })
     .where(and(eq(gameMessages.id, input.id), eq(gameMessages.sessionId, input.gameId)));
   revalidatePath(`/panel/gra/${input.gameId}`);
+}
+
+// ---- Drużyny w trakcie gry (prowadzący) -------------------------------------------------
+
+/** Przełącznik „Studenci mogą zakładać drużyny” i limit liczby drużyn. */
+export async function setTeamMode(form: FormData) {
+  await requireAuth();
+  const gameId = id.parse(form.get("id"));
+  const input = z.object({ teamMode: z.enum(TEAM_MODES), maxTeams: z.coerce.number().int().min(1).max(12) }).parse({ teamMode: form.get("teamMode"), maxTeams: form.get("maxTeams") });
+  await db.update(gameSessions).set(input).where(eq(gameSessions.id, gameId));
+  revalidatePath(`/panel/gra/${gameId}`);
+}
+
+export async function addTeam(form: FormData) {
+  await requireAuth();
+  const gameId = id.parse(form.get("id"));
+  const name = String(form.get("name") ?? "");
+  const teams = await db.select().from(gameTeams).where(eq(gameTeams.sessionId, gameId));
+  const problem = teamNameProblem(name, teams.map((t) => t.name));
+  if (problem) throw new Error(problem);
+  await db.insert(gameTeams).values({ sessionId: gameId, name: normalizeTeamName(name), emoji: pickTeamEmoji(teams.map((t) => t.emoji)), position: Math.max(-1, ...teams.map((t) => t.position)) + 1 });
+  invalidateStandings(gameId);
+  revalidatePath(`/panel/gra/${gameId}`);
+}
+
+export async function renameTeam(form: FormData) {
+  await requireAuth();
+  const gameId = id.parse(form.get("id"));
+  const teamId = id.parse(form.get("teamId"));
+  const name = String(form.get("name") ?? "");
+  const teams = await db.select().from(gameTeams).where(eq(gameTeams.sessionId, gameId));
+  const problem = teamNameProblem(name, teams.filter((t) => t.id !== teamId).map((t) => t.name));
+  if (problem) throw new Error(problem);
+  await db.update(gameTeams).set({ name: normalizeTeamName(name) }).where(and(eq(gameTeams.id, teamId), eq(gameTeams.sessionId, gameId)));
+  invalidateStandings(gameId);
+  revalidatePath(`/panel/gra/${gameId}`);
+}
+
+/** Usuwa tylko drużynę bez graczy (z graczami najpierw trzeba ich przenieść). */
+export async function deleteTeam(form: FormData) {
+  await requireAuth();
+  const gameId = id.parse(form.get("id"));
+  const teamId = id.parse(form.get("teamId"));
+  await db.execute(sql`DELETE FROM game_teams t WHERE t.id = ${teamId} AND t.session_id = ${gameId} AND NOT EXISTS (SELECT 1 FROM game_players p WHERE p.team_id = t.id)`);
+  invalidateStandings(gameId);
+  revalidatePath(`/panel/gra/${gameId}`);
 }

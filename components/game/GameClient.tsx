@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { getMap, playCard, type MapWorld } from "@/app/gra/actions";
+import { getMap, playCard, switchTeam, type MapWorld } from "@/app/gra/actions";
+import { TeamPicker, type TeamOption } from "./JoinForms";
 import type { CardInfo } from "@/lib/game/cards";
 import { formatClock } from "@/lib/game/clock";
 import { worldOf } from "@/lib/game/packs/types";
@@ -37,6 +38,8 @@ export type GameState = {
   chat: ChatMessage[];
   /** Wiadomości ukryte przez prowadzącego (znikają też z już pobranych). */
   chatHidden: number[];
+  /** Tylko w lobby: wszystkie drużyny (także puste) do przejścia albo założenia nowej. */
+  lobby: { teams: TeamOption[]; maxTeamSize: number; canCreate: boolean } | null;
 };
 
 const POLL_MS = 3000;
@@ -467,6 +470,7 @@ function GameInner({ code }: { code: string }) {
                 ))}
               </ul>
               <p className="gra-small gra-muted">{t("Zasada: każdy gra na swoim komputerze, a wynik drużyny to średnia punktów. Pomagajcie sobie na głos.")}</p>
+              {state.lobby && <LobbyTeams code={code} lobby={state.lobby} myTeam={state.me.teamId} onDone={refresh} />}
             </div>
           )}
           {state.status === "finished" && <Summary code={code} state={state} />}
@@ -547,5 +551,33 @@ function GameInner({ code }: { code: string }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** Lobby: przejście do innej drużyny albo założenie nowej (przed startem gry). */
+function LobbyTeams({ code, lobby, myTeam, onDone }: { code: string; lobby: NonNullable<GameState["lobby"]>; myTeam: number; onDone: () => void }) {
+  const t = useT();
+  const [newTeam, setNewTeam] = useState<{ name: string; emoji: string } | null>(null);
+  const [error, setError] = useState("");
+  const [busy, start] = useTransition();
+  const go = (input: Parameters<typeof switchTeam>[1]) =>
+    start(async () => {
+      const r = await switchTeam(code, input);
+      if (!r.ok) return setError(r.error);
+      setError("");
+      setNewTeam(null);
+      onDone();
+    });
+  return (
+    <details className="gra-lobbyteams">
+      <summary>{t("Zmień drużynę")}</summary>
+      <TeamPicker teams={lobby.teams} maxTeamSize={lobby.maxTeamSize} canCreate={lobby.canCreate} teamId={myTeam} current={myTeam} onPick={(id) => id !== myTeam && go({ teamId: id })} newTeam={newTeam} onNewTeam={setNewTeam} />
+      {newTeam && (
+        <button type="button" className="gra-btn gra-btn--primary" disabled={busy || newTeam.name.trim().length < 2} onClick={() => go({ newTeam })}>
+          {busy ? t("Zapisuję…") : t("Załóż i przejdź")}
+        </button>
+      )}
+      {error && <p className="gra-error">{t(error)}</p>}
+    </details>
   );
 }

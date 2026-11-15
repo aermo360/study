@@ -27,7 +27,8 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/ekra
       code: session.code,
       status: clock.status,
       remainingS: clock.remainingS,
-      teams: standings.teams,
+      // W lobby widać wszystkie drużyny (także puste, do wyboru); w grze i na podium tylko te z ludźmi.
+      teams: clock.status === "lobby" ? standings.teams : standings.teams.filter((t) => t.members > 0),
       players: standings.players.slice(0, 10),
       playerCount: standings.players.length,
       lobby: clock.status === "lobby" ? players.filter((p) => !p.kicked).map((p) => ({ nickname: p.nickname, emoji: p.emoji, teamId: p.teamId })) : [],

@@ -17,6 +17,8 @@ const cardName = (l: Lang, pl: string) => (Object.values(CARDS).some((c) => c.na
 type Rule = [RegExp, (m: RegExpMatchArray, l: Lang) => string];
 
 const RULES: Rule[] = [
+  [/^(.+) zakłada drużynę (.+)$/, (m, l) => tr(l, "{who} zakłada drużynę {team}", { who: m[1], team: m[2] })],
+  [/^(.+) przechodzi do drużyny (.+)$/, (m, l) => tr(l, "{who} przechodzi do drużyny {team}", { who: m[1], team: m[2] })],
   [/^(.+) dołącza do drużyny (.+)$/, (m, l) => tr(l, "{who} dołącza do drużyny {team}", { who: m[1], team: m[2] })],
   [/^(.+): osiągnięcie „(.+)”$/, (m, l) => tr(l, "{who}: osiągnięcie „{title}”", { who: m[1], title: achievementTitle(l, m[2]) })],
   [/^🔥 (.+): (\d+) poprawnych z rzędu!$/, (m, l) => tr(l, "🔥 {who}: {n} poprawnych z rzędu!", { who: m[1], n: m[2] })],

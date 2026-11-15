@@ -11,7 +11,7 @@ import { formatClock } from "@/lib/game/clock";
 import { chatLog, clockOf, playersOf, sessionAnswers, sessionById, standingsOf, teamsOf } from "@/lib/game/data";
 import { taskNumber } from "@/lib/game/progress";
 import { classInsights } from "@/lib/game/standings";
-import { clockAction, deleteGame, toggleCards, toggleChat, toggleMessage, updatePlayer } from "../actions";
+import { addTeam, clockAction, deleteGame, deleteTeam, renameTeam, setTeamMode, toggleCards, toggleChat, toggleMessage, updatePlayer } from "../actions";
 
 export const metadata = { title: "Gra · Study" };
 
@@ -95,17 +95,51 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         </div>
       </Card>
 
-      <Card title="Drużyny i gracze" i={2} aside="Zmiana nicku, drużyny albo wyrzucenie z gry">
-        {players.length === 0 ? (
-          <Empty>Nikt jeszcze nie dołączył.</Empty>
+      <Card title="Drużyny i gracze" i={2} aside="Nazwy drużyn, przenoszenie graczy, wyrzucenie z gry">
+        <div className="mb-4 flex flex-wrap items-end gap-4 text-sm">
+          <form action={setTeamMode} className="flex flex-wrap items-center gap-2">
+            <input type="hidden" name="id" value={gameId} />
+            <select name="teamMode" defaultValue={session.teamMode} className="input w-auto py-1">
+              <option value="fixed">Drużyny ustalam ja</option>
+              <option value="open">Studenci mogą zakładać drużyny</option>
+            </select>
+            <label className="flex items-center gap-1">
+              maks.
+              <input name="maxTeams" type="number" min={1} max={12} defaultValue={session.maxTeams} className="input w-16 py-1" />
+            </label>
+            <button type="submit" className="btn btn-ghost btn-sm">
+              Zapisz
+            </button>
+          </form>
+          <form action={addTeam} className="flex flex-wrap items-center gap-2">
+            <input type="hidden" name="id" value={gameId} />
+            <input name="name" className="input w-44 py-1" placeholder="Nowa drużyna" maxLength={24} required />
+            <button type="submit" className="btn btn-ghost btn-sm">
+              Dodaj drużynę
+            </button>
+          </form>
+        </div>
+        {standings.teams.length === 0 ? (
+          <Empty>Nie ma jeszcze drużyn. Studenci założą je przy dołączaniu albo dodaj je powyżej.</Empty>
         ) : (
           <div className="grid gap-4 lg:grid-cols-2">
             {standings.teams.map((t) => (
               <div key={t.id} className="rounded-xl border border-line p-4">
-                <div className="mb-2 flex items-baseline justify-between">
-                  <strong>
-                    {t.emoji} {t.name}
-                  </strong>
+                <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                  <form action={renameTeam} className="flex items-center gap-1">
+                    <input type="hidden" name="id" value={gameId} />
+                    <input type="hidden" name="teamId" value={t.id} />
+                    <span>{t.emoji}</span>
+                    <input name="name" defaultValue={t.name} className="input w-40 py-1 font-semibold" maxLength={24} aria-label="Nazwa drużyny" />
+                    <button type="submit" className="btn btn-ghost btn-sm">
+                      Zmień
+                    </button>
+                    {t.members === 0 && (
+                      <button type="submit" formAction={deleteTeam} className="btn btn-ghost btn-sm">
+                        Usuń
+                      </button>
+                    )}
+                  </form>
                   <span className="num text-sm text-muted">
                     {t.score} pkt (średnio {t.average}
                     {t.bonus ? ` + bonus ${t.bonus}` : ""})
