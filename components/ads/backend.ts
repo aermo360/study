@@ -11,6 +11,8 @@ export type AdsBackend = {
   reset: (scenarioId: string) => ReturnType<typeof resetScenario>;
   decide: (scenarioId: string, decision: unknown) => ReturnType<typeof decide>;
   next: (scenarioId: string) => ReturnType<typeof nextRound>;
+  /** Zapis szkicu kończy się synchronicznie w przeglądarce (piaskownica), więc wyjście ze strony nic nie gubi. */
+  local?: boolean;
 };
 
 export function gameBackend(code: string): AdsBackend {

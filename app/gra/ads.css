@@ -59,6 +59,7 @@
   --ads-google-green-soft: #e6f4ea;
   --ads-google-yellow: #f9ab00;
   --ads-google-yellow-soft: #fef7e0;
+  --ads-google-orange-ink: #b06000;
   --ads-google-red: #d93025;
   --ads-google-red-soft: #fce8e6;
   --ads-google-serp-link: #1a0dab;
@@ -402,7 +403,8 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .ads-sandbox { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 16px; border-bottom: 1px solid var(--ads-line-2); background: var(--ads-paper); font-size: 13px; }
 .ads-sandbox__tag { padding: 2px 10px; border-radius: 999px; background: var(--ads-blue-soft); color: var(--ads-blue-2); font-weight: 700; }
 .ads-sandbox__text { color: var(--ads-muted); }
-.ads-sandbox__tools { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+/* Narzędzia po lewej: po prawej otwiera się brief klienta (position: fixed) i zasłaniałby przyciski. */
+.ads-sandbox__tools { display: flex; flex-wrap: wrap; gap: 6px; }
 .ads-sandbox__group { display: flex; flex-direction: column; gap: 10px; }
 .ads-sandbox__group h2 { font-size: 18px; }
 .ads-btn--small { padding: 4px 10px; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
@@ -455,6 +457,38 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .ads-root .ads-tips { list-style: disc; text-align: left; }
 .ads-section__body > .ads-btn { align-self: flex-start; }
 
+/* ── Meta: klikalność i układ ─────────────────────────────────────── */
+/* Element poza symulatorem (Unavailable w ui.tsx): wygląda na wyłączony, kliknięcie pokazuje wyjaśnienie. */
+.ads-na { position: relative; display: inline-flex; }
+.ads-na > .is-na { cursor: not-allowed; opacity: 0.55; }
+.ads-na__box { top: calc(100% + 6px); cursor: default; }
+.ads-na--right .ads-na__box { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); width: 240px; }
+.ads-meta .ads-rail { z-index: 20; }
+.ads-meta button.ads-account { background: var(--ads-paper); color: var(--ads-ink); }
+.ads-meta button.ads-account.is-na { opacity: 1; }
+.ads-meta button.ads-account svg { opacity: 0.45; }
+/* Brief otwarty na szerokim ekranie: treść zwęża się zamiast chować się pod panelem (przyciski „Dalej”, „Opublikuj”, „Brief klienta”). */
+@media (min-width: 1280px) { .ads-meta.has-brief .ads-main { margin-right: 380px; } }
+@media (min-width: 1280px) and (max-width: 1680px) {
+  .ads-meta.has-brief .ads-editor { grid-template-columns: 230px minmax(0, 1fr); }
+  .ads-meta.has-brief .ads-editor__side { grid-column: 2; padding: 0 20px 20px; }
+}
+/* Tabela: sortowanie, wyszukiwarka, zablokowane przełączniki, nieprzezroczysta przyklejona kolumna nazwy. */
+.ads-sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ads-sort:hover { color: var(--ads-blue); }
+.ads-sort__arrow { font-size: 10px; color: var(--ads-muted); }
+.ads-sort.is-on, .ads-sort.is-on .ads-sort__arrow { color: var(--ads-blue); }
+.ads-table-search { min-width: 220px; }
+.ads-locked .ads-toggle { opacity: 0.45; cursor: not-allowed; }
+.ads-meta .ads-table td.ads-table__name { background: var(--ads-paper); }
+.ads-meta .ads-table tr:hover td { background: var(--ads-hover); }
+/* Edytor: narzędzia w drzewie widoczne też z klawiatury, komunikaty bez własnego pola, pole tylko do odczytu. */
+.ads-meta .ads-tree__item:focus-within .ads-tree__tools { display: inline-flex; }
+.ads-issues { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--ads-line-2); border-left: 4px solid var(--ads-red); border-radius: 8px; background: var(--ads-paper); }
+.ads-input--static { display: flex; align-items: center; background: var(--ads-bg); color: var(--ads-ink-2); }
+.ads-library__empty { grid-column: 1 / -1; }
+.ads-library__img img { max-width: 100%; max-height: 140px; object-fit: contain; }
+
 /* ══ TikTok Ads Manager ═════════════════════════════════════════════════════════════
  * Zakres .ads-tt: ogólne tokeny --ads-* przemapowane na --ads-tiktok-*, więc wspólne kontrolki (radio, checkbox,
  * przełącznik, okna, brief, ocena) dostają kolory TikToka. Klasy tt-* to elementy tylko tego kreatora.
@@ -490,8 +524,9 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .tt-nav__back:hover { background: rgb(255 255 255 / 0.2); }
 .tt-nav__brand { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 .tt-nav__links { display: flex; gap: 22px; font-size: 14px; color: rgb(255 255 255 / 0.75); }
-.tt-nav__links span { position: relative; padding: 18px 0; }
-.tt-nav__links .is-active { color: #fff; font-weight: 600; }
+.tt-nav__link { position: relative; padding: 18px 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.tt-nav__link:hover:not(.is-unavailable) { color: var(--ads-tiktok-paper); }
+.tt-nav__links .is-active { color: var(--ads-tiktok-paper); font-weight: 600; }
 .tt-nav__links .is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 2px; background: var(--ads-tiktok-pink); }
 .tt-nav__btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid rgb(255 255 255 / 0.25); border-radius: var(--ads-tiktok-radius); background: transparent; color: #fff; font-size: 13px; cursor: pointer; }
 .tt-nav__btn:hover, .tt-nav__btn.is-pressed { background: rgb(255 255 255 / 0.14); }
@@ -509,7 +544,6 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .tt-btn--grey { background: var(--ads-tiktok-field); color: var(--ads-tiktok-ink); }
 .tt-btn--grey:hover:not(:disabled) { background: #e6e6e8; }
 .tt-btn--outline { background: #fff; border-color: var(--ads-tiktok-teal); color: var(--ads-tiktok-teal-ink); }
-.tt-btn--static { cursor: default; font-size: 13px; }
 .tt-link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--ads-tiktok-teal-ink); font: inherit; font-size: 13.5px; cursor: pointer; }
 .tt-link:hover:not(:disabled) { text-decoration: underline; }
 .tt-link:disabled { color: inherit; cursor: default; }
@@ -519,7 +553,6 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .tt-select { width: auto; min-width: 140px; }
 .tt-select--wide { width: 100%; max-width: 480px; }
 .tt-select--bare { min-height: 30px; padding: 4px; background: transparent; }
-.tt-select--static { display: inline-flex; align-items: center; min-height: 34px; font-size: 13px; }
 .tt-input--date { width: 180px; }
 .tt-input--bare { background: transparent; border: 0; min-height: 0; padding: 9px 4px; }
 .ads-tt .ads-field.has-error .tt-input, .ads-tt .ads-field.has-error .tt-select { border-color: var(--ads-red); }
@@ -683,6 +716,74 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .tt-grid__actions > span { display: inline-flex; align-items: center; gap: 4px; }
 .tt-grid tr:hover .tt-grid__actions { visibility: visible; }
 .tt-grid .ads-toggle.is-on { background: var(--ads-tiktok-ink); border-color: var(--ads-tiktok-ink); }
+
+/* ── TikTok: klikalność (dymki wyjaśnień, menu, sortowanie, zaznaczanie, dotyk) ── */
+.tt-explain { position: relative; display: inline-flex; }
+.tt-explain > .is-unavailable { opacity: 0.5; cursor: not-allowed; }
+.tt-explain__bubble { position: absolute; z-index: 45; top: calc(100% + 6px); left: 0; width: max-content; max-width: 300px; padding: 8px 12px; border: 1px solid var(--ads-tiktok-line); border-radius: var(--ads-tiktok-radius); background: var(--ads-tiktok-paper); color: var(--ads-tiktok-ink); box-shadow: 0 6px 20px rgb(0 0 0 / 0.16); font-size: 12.5px; font-weight: 400; line-height: 1.45; white-space: normal; text-align: left; text-transform: none; letter-spacing: 0; }
+.tt-explain__bubble.is-right { left: auto; right: 0; }
+.tt-grid .tt-explain__bubble { top: auto; bottom: calc(100% + 4px); }
+.tt-steps .tt-explain__bubble { max-width: 220px; }
+.ads-tree__tools .tt-explain__bubble { left: auto; right: 0; }
+.tt-steps > .tt-explain .tt-explain__bubble { top: auto; bottom: calc(100% + 4px); }
+.tt-steps > .tt-explain > .ads-tree__add { margin-left: 12px; }
+.tt-steps .ads-tree__item:focus-within .ads-tree__tools { display: inline-flex; }
+@media (hover: none) { .tt-steps .ads-tree__tools { display: inline-flex; } .tt-grid__actions { visibility: visible; } }
+.tt-pop { position: relative; display: inline-flex; }
+.tt-pop__panel { position: absolute; z-index: 45; top: calc(100% + 6px); left: 0; min-width: 240px; padding: 12px 14px; border: 1px solid var(--ads-tiktok-line); border-radius: var(--ads-tiktok-radius); background: var(--ads-tiktok-paper); box-shadow: 0 8px 24px rgb(0 0 0 / 0.14); }
+.tt-pop__panel.is-right { left: auto; right: 0; }
+.tt-pop__body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 13.5px; }
+.tt-pop__opt { display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+.tt-pop__opt input, .tt-rowcheck { width: 16px; height: 16px; margin: 0; accent-color: var(--ads-tiktok-teal); cursor: pointer; }
+.tt-rowcheck:disabled { cursor: default; }
+.tt-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ads-tiktok-teal); color: var(--ads-tiktok-paper); font-size: 11px; font-weight: 700; }
+.tt-filters .tt-chip { background: var(--ads-tiktok-field); }
+button.tt-range { border: 0; font: inherit; font-size: 13px; color: var(--ads-tiktok-muted); }
+.tt-tabs__count { padding: 0 7px; border-radius: 9px; background: var(--ads-tiktok-field); font-size: 12px; font-weight: 500; color: var(--ads-tiktok-muted); }
+.tt-toolbar__count { font-size: 13.5px; }
+.tt-toolbar__hint { font-size: 12.5px; }
+.tt-note { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: 0; padding: 10px 14px; border-radius: var(--ads-tiktok-radius); background: var(--ads-tiktok-teal-soft); color: var(--ads-tiktok-teal-ink); font-size: 13px; }
+.tt-note--error { background: var(--ads-red-soft); color: var(--ads-red); }
+.tt-table > .tt-note { border-radius: 0; }
+.tt-sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; cursor: pointer; white-space: nowrap; }
+.tt-sort__arrow { font-size: 10px; color: var(--ads-tiktok-muted); opacity: 0.55; }
+.tt-sort:hover .tt-sort__arrow, .tt-sort.is-on .tt-sort__arrow { opacity: 1; }
+.tt-sort.is-on .tt-sort__arrow { color: var(--ads-tiktok-teal-ink); }
+.tt-grid__check { width: 36px; padding-right: 0 !important; }
+.tt-grid tr.is-picked td { background: var(--ads-tiktok-teal-soft); }
+.tt-grid tr:focus-within .tt-grid__actions { visibility: visible; }
+.tt-grid__changed { display: block; margin-top: 4px; font-size: 11.5px; color: var(--ads-tiktok-teal-ink); }
+.tt-grid--compact th, .tt-grid--compact td { padding: 8px 10px; }
+.tt-objective__tab { padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+.tt-objective__item small { margin-left: auto; }
+.tt-dest > .tt-explain { display: flex; }
+.tt-dest > .tt-explain > .tt-dest__opt { width: 100%; font: inherit; text-align: left; }
+.tt-pick { position: relative; max-width: 640px; }
+/* Lista nad treścią (nie w przepływie): zamknięcie po wyjściu z pola nie przesuwa elementów pod kursorem. */
+.tt-pick .ads-dropdown { position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; right: 0; margin: 0; }
+.tt-pick__empty { padding: 10px 12px; color: var(--ads-tiktok-muted); font-size: 13px; }
+.tt-daypart td { touch-action: none; }
+.tt-daypart td:focus-visible { outline: 2px solid var(--ads-tiktok-ink); outline-offset: -2px; }
+.tt-daypart__hbtn { width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.tt-daypart__hbtn:hover { color: var(--ads-tiktok-teal-ink); text-decoration: underline; }
+.tt-daypart > .ads-row { gap: 16px; margin-bottom: 6px; }
+.tt-preview__where button { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tt-preview__where small { font-size: 11px; color: var(--ads-tiktok-muted); }
+.tt-preview__where .is-off .tt-tile { opacity: 0.35; }
+button.tt-phone__cta { width: 100%; border: 0; font: inherit; font-weight: 600; color: inherit; cursor: pointer; }
+.tt-phone__appfoot button.tt-phone__cta { width: auto; }
+.tt-break { word-break: break-all; }
+
+/* Brief otwarty (panel 380 px po prawej): od 1280 px zwężamy treść zamiast ją zasłaniać (przycisk „Opublikuj”, podgląd). */
+@media (min-width: 1280px) {
+  .ads-tt.has-brief .ads-body__main { margin-right: 380px; }
+  .ads-tt.has-brief .tt-nav { padding-right: 396px; }
+}
+@media (min-width: 1280px) and (max-width: 1799px) {
+  .ads-tt.has-brief .ads-editor { grid-template-columns: 230px minmax(0, 1fr); }
+  .ads-tt.has-brief .ads-editor__side { grid-column: 2; padding: 0 20px 20px; }
+  .ads-tt.has-brief .tt-nav__account { display: none; }
+}
 
 
 /* ══ Google Ads (kampania w sieci wyszukiwania) ════════════════════════════════════════
@@ -983,3 +1084,45 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
   .gg-preview { position: static; }
 }
 @container (max-width: 560px) { .gg-strength { grid-template-columns: 1fr; } }
+
+/* Google: elementy klikalne (szukajka stron, szyna, sortowanie, filtr, zakres dat, listy słów, wyłączone kafelki) */
+.gg-top__search { position: relative; min-width: 140px; }
+.gg-top__search:focus-within { background: var(--ads-google-paper); box-shadow: var(--ads-shadow); }
+.gg-top__search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; font: inherit; color: var(--ads-google-ink); outline: none; }
+.gg-search__list { position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; right: 0; max-height: 360px; overflow-y: auto; margin: 0; padding: 6px 0; list-style: none; background: var(--ads-google-paper); border-radius: 8px; box-shadow: var(--ads-shadow); }
+.gg-search__list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; font-size: 14px; color: var(--ads-google-ink); cursor: pointer; }
+.gg-search__list li small { color: var(--ads-google-muted); font-size: 12px; white-space: nowrap; }
+.gg-search__list li.is-on { background: var(--ads-google-blue-soft); }
+.gg-search__list .gg-search__empty { color: var(--ads-google-muted); cursor: default; }
+@media (max-width: 1280px) { .gg-top__account > span:first-child { display: none; } }
+button.gg-rail__item { padding: 0; border: 0; background: none; font: inherit; font-size: 12px; cursor: pointer; }
+button.gg-rail__item:hover i { background: var(--ads-google-line-2); }
+button.gg-rail__item.is-active:hover i { background: var(--ads-google-blue-soft); }
+.gg-rail__item[aria-disabled="true"] { opacity: 0.55; }
+.gg-rail__create[aria-disabled="true"] { cursor: default; opacity: 0.6; }
+.gg-tile[aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
+.gg-tile[aria-disabled="true"]:hover { border-color: var(--ads-google-line); }
+.gg-btn--primary[aria-disabled="true"] { background: var(--ads-google-line-2); color: var(--ads-google-muted); cursor: not-allowed; box-shadow: none; }
+.gg-link--small { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 13px; }
+.gg-sort { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+.gg-sort:hover, .gg-sort.is-on { color: var(--ads-google-ink); }
+.gg-sort__arrow { font-size: 11px; opacity: 0; color: var(--ads-google-blue); }
+.gg-sort:hover .gg-sort__arrow, .gg-sort:focus-visible .gg-sort__arrow, .gg-sort.is-on .gg-sort__arrow { opacity: 1; }
+.gg-filter { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border: 1px solid var(--ads-google-line); border-radius: 4px; color: var(--ads-google-muted); }
+.gg-filter:focus-within { border-color: var(--ads-google-blue); }
+.gg-filter input { width: 170px; border: 0; background: none; font: inherit; font-size: 13px; color: var(--ads-google-ink); outline: none; }
+.gg-filter small { font-size: 12px; white-space: nowrap; }
+.gg-chip--select { position: relative; cursor: pointer; }
+.gg-chip--select:hover { border-color: var(--ads-google-muted); }
+.gg-chip--select:focus-within { border-color: var(--ads-google-blue); }
+.gg-chip--select select { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; outline: none; }
+.gg-chip--static { border-color: transparent; background: none; }
+.gg-kwlist { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.gg-kwlist li { display: inline-flex; align-items: center; gap: 4px; padding: 2px 2px 2px 10px; border: 1px solid var(--ads-google-line); border-radius: 16px; background: var(--ads-google-paper); font-size: 13px; }
+.gg-kwlist select { border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--ads-google-blue); cursor: pointer; }
+.gg-kwlist .ads-iconbtn { width: 22px; height: 22px; }
+.gg-kwhints button { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; border-bottom: 1px dashed var(--ads-google-blue); background: none; font: inherit; color: var(--ads-google-blue); cursor: pointer; }
+.gg-tabs button { display: inline-flex; align-items: center; gap: 6px; }
+.gg-tabs button.is-error { color: var(--ads-google-red); }
+.gg-err-icon { color: var(--ads-google-red); }
+.ads-gg [id^="gg-target-"] { scroll-margin-top: 104px; }

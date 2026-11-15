@@ -65,11 +65,11 @@ export function changeObjective(p: PlatformDef, c: Campaign, objective: string):
 
 /** Kopia zestawu lub reklamy z nowymi id. */
 export function duplicateAdSet(s: AdSet, newIdFn: (p: string) => string): AdSet {
-  return { ...structuredClone(s), id: newIdFn("s"), name: `${s.name} — kopia`, ads: s.ads.map((a) => ({ ...structuredClone(a), id: newIdFn("a") })) };
+  return { ...structuredClone(s), id: newIdFn("s"), name: copyName(s.name), ads: s.ads.map((a) => ({ ...structuredClone(a), id: newIdFn("a") })) };
 }
 
 export function duplicateAd(a: Ad, newIdFn: (p: string) => string): Ad {
-  return { ...structuredClone(a), id: newIdFn("a"), name: `${a.name} — kopia` };
+  return { ...structuredClone(a), id: newIdFn("a"), name: copyName(a.name) };
 }
 
 /** Kampania po decyzjach do danego dnia (do pokazania aktualnych budżetów i statusów w rundach). */
@@ -98,4 +98,10 @@ export function applyAll(c: Campaign, decisions: Decision[], upToDay: number): C
     }
   }
   return out;
+}
+
+/** Nazwa kopii mieści się w limicie schematu (200 znaków) nawet po wielokrotnym kopiowaniu. */
+function copyName(name: string): string {
+  const suffix = " — kopia";
+  return name.slice(0, 200 - suffix.length) + suffix;
 }

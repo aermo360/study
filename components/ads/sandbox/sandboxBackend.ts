@@ -41,6 +41,7 @@ export function clearState(id?: string): void {
 export function sandboxBackend(): AdsBackend {
   let revision = 0;
   return {
+    local: true,
     open: (id) => sandboxOpen(id, loadState(id)),
     save: async (id, _rev, draft) => {
       storeState(id, { ...loadState(id), draft: draft as SandboxState["draft"] });

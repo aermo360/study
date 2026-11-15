@@ -25,10 +25,13 @@ function hashScenario(): string | null {
 }
 
 type CardState = "new" | "draft" | "published";
+const CARD_LABEL: Record<CardState, string> = { new: "Nie zaczęte", draft: "W trakcie", published: "Opublikowane" };
 
 function stateOf(sc: ScenarioSummary): CardState {
   const s = loadState(sc.id);
-  if (s.published || (sc.kind === "rounds" && (s.decisions.length > 0 || s.day !== null))) return "published";
+  /* W rundach kampania startuje już opublikowana, więc liczy się tylko postęp: decyzje albo przewinięte dni. */
+  if (sc.kind === "rounds") return s.decisions.length > 0 || s.day !== null ? "draft" : "new";
+  if (s.published) return "published";
   return s.draft ? "draft" : "new";
 }
 
@@ -160,7 +163,7 @@ export function SandboxClient({ scenarios }: { scenarios: ScenarioSummary[] }) {
                         <span>{sc.lead}</span>
                         <span className="ads-scenario__foot">
                           <span>ok. {sc.minutes} min</span>
-                          <span>{states[sc.id] === "published" ? "Opublikowane" : states[sc.id] === "draft" ? "W trakcie" : "Nie zaczęte"}</span>
+                          <span>{CARD_LABEL[states[sc.id] ?? "new"]}</span>
                         </span>
                       </a>
                     </li>

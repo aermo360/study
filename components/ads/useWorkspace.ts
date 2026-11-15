@@ -88,6 +88,18 @@ export function useWorkspace({ backend, opened, rev, onChanged }: { backend: Ads
 
   useEffect(() => () => void (timer.current && clearTimeout(timer.current)), []);
 
+  // Zamknięcie albo odświeżenie karty w ciągu 1,5 s od zmiany: zapis od razu. Zapis na serwer może nie zdążyć,
+  // więc w grze przeglądarka dodatkowo pyta, czy wyjść; piaskownica zapisuje lokalnie i synchronicznie.
+  useEffect(() => {
+    const onLeave = (e: BeforeUnloadEvent) => {
+      if (draftRef.current === savedRef.current) return;
+      void flush();
+      if (!backend.local) e.preventDefault();
+    };
+    window.addEventListener("beforeunload", onLeave);
+    return () => window.removeEventListener("beforeunload", onLeave);
+  }, [backend, flush]);
+
   // Prowadzący przewinął czas albo zmienił ustawienia: w rundach dociągamy wyniki.
   const lastRev = useRef(rev);
   useEffect(() => {

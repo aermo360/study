@@ -34,6 +34,16 @@ const stateSchema = z.object({
 
 export type SandboxState = { draft: Campaign | null; published: Campaign | null; publishes: number; decisions: z.infer<typeof decisionSchema>[]; day: number | null };
 
+/** Stan z przeglądarki pole po polu: jedno uszkodzone pole (np. szkic) nie kasuje publikacji ani decyzji. */
+function lenientState(stored: unknown): SandboxState {
+  const raw = (stored && typeof stored === "object" ? stored : {}) as Record<string, unknown>;
+  const pick = <K extends keyof SandboxState>(key: K, fallback: SandboxState[K]): SandboxState[K] => {
+    const r = stateSchema.shape[key].safeParse(raw[key]);
+    return r.success ? (r.data as SandboxState[K]) : fallback;
+  };
+  return { draft: pick("draft", null), published: pick("published", null), publishes: pick("publishes", 0), decisions: pick("decisions", []), day: pick("day", null) };
+}
+
 async function scenario(id: unknown): Promise<Scenario | null> {
   await requireAuth();
   const parsed = z.string().max(80).safeParse(id);
@@ -55,8 +65,7 @@ function roundsView(s: Scenario, state: SandboxState): ResultsView {
 export async function sandboxOpen(scenarioId: string, stored: unknown): Promise<Result<{ opened: OpenedScenario }>> {
   const s = await scenario(scenarioId);
   if (!s) return missing();
-  const parsed = stateSchema.safeParse(stored);
-  const state: SandboxState = parsed.success ? parsed.data : { draft: null, published: null, publishes: 0, decisions: [], day: null };
+  const state = lenientState(stored);
   const published = publishedOf(s, state);
   const grade = published && s.kind !== "rounds" ? gradeFor(s, published, Math.max(1, state.publishes)) : null;
   return {
