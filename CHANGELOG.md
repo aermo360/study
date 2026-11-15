@@ -2,6 +2,29 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.41.0] - 2026-11-15
+
+Przegląd wszystkich konfiguratorów: każdy element, który wygląda na klikalny, coś robi albo jasno mówi, czemu jest niedostępny w symulatorze. Bez migracji.
+
+### Added
+- Tabele kampanii (Meta, TikTok, Google): sortowanie kolumn, wyszukiwanie po nazwie, zakres dat po dniach symulacji, przełączniki włącz/wyłącz w wersji roboczej, linki z nazwy wprost do zestawu/grupy lub reklamy w edytorze.
+- TikTok: menu „Filtry” i wybór kolumn, zaznaczanie wierszy z akcjami zbiorczymi (włącz, wyłącz, edytuj, duplikuj, usuń), „Wyświetl dane” z wynikami dziennymi, harmonogram godzinowy obsługiwany klawiaturą i dotykiem.
+- Google: wyszukiwarka w górnym pasku (strony, grupy reklam, kroki kreatora, brief), zmiana typu dopasowania i usuwanie słów kluczowych, dodawanie wykluczeń w tabeli, przełącznik „Stan kampanii” w podsumowaniu.
+- Meta i TikTok: przełącznik włączenia całej kampanii w edytorze.
+- Elementy poza zakresem symulatora (Grupy odbiorców, Ustawienia, Pulpit, Zasoby, Raporty, Płatności, inne cele i typy kampanii Google) po kliknięciu pokazują krótkie wyjaśnienie zamiast nie reagować.
+
+### Fixed
+- „Przejdź” przy błędzie publikacji przewija do pola z błędem i ustawia na nim kursor; błędy bez pola (np. „Nic się nie wyświetli”) mają swoje miejsce w formularzu.
+- Google: zaznaczenie kilku wyszukiwanych haseł naraz dodaje wszystkie (wcześniej zostawało tylko ostatnie), także w rundach.
+- Wyczyszczenie daty, kwota spoza zakresu albo zbyt długi tekst nie psują już autozapisu; kopia zestawu mieści się w limicie nazwy po wielokrotnym kopiowaniu.
+- Google: budżet niestandardowy nie znika w trakcie wpisywania, słowa kluczowe zapisują się na bieżąco, menu przypinania nagłówków zamyka się kliknięciem obok i klawiszem Escape.
+- Meta: własny plik po dodaniu widać w bibliotece, „Parametry adresu URL” nie gubią parametrów spoza UTM, „Konto na Instagramie” nie udaje wyboru, którego nie zapisuje; TikTok: pole „Języki” podobnie.
+- Okna dialogowe zamykają się klawiszem Escape i dostają fokus po otwarciu; menu i listy podpowiedzi zamykają się kliknięciem obok.
+- Otwarty brief klienta nie zasłania już przycisków „Opublikuj”/„Dalej” ani narzędzi piaskownicy (od 1280 px treść robi mu miejsce).
+- Podpowiedzi „i” otwierają się na dotyk (wcześniej otwierały się i od razu zamykały).
+- Zamknięcie karty tuż po zmianie zapisuje szkic (w grze przeglądarka pyta przed wyjściem); jedno uszkodzone pole w piaskownicy nie kasuje już publikacji ani decyzji.
+- Piaskownica: rundy optymalizacji z postępem mają status „W trakcie”, a nie „Opublikowane”.
+
 ## [0.40.1] - 2026-11-14
 
 Poprawki po audycie symulatora kampanii (pełny raport: `AUDYT-symulatora-2026-11-13.md` w głównym katalogu, poza repo).
