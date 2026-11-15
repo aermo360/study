@@ -2,7 +2,7 @@
  * Weryfikacja reklamy (uproszczone zasady reklamowe Meta i TikToka, w tych punktach zgodne). Odrzucona reklama nie emituje się w symulacji.
  * Reguły są po polsku i celowo wyłapują typowe błędy studentów, a nie wszystkie przypadki z regulaminu.
  */
-import type { Ad, Campaign, SlideRef } from "./model";
+import type { Ad, Campaign, PlatformId, SlideRef } from "./model";
 import type { Scenario } from "./scenario-types";
 
 export type PolicyFinding = {
@@ -33,6 +33,30 @@ const STRICT_BEST = /(najlepsz|najtańsz|najszybsz|najskuteczniejsz|najwyższ\p{
 const PROOF = /(według|wg[.\s]|źródł|ranking|badani|plebiscyt|\*)/iu;
 /** „Za darmo”, „gratis”, „bezpłatny”: wolno tylko, gdy klient naprawdę coś rozdaje (truth.free). */
 const STRICT_FREE = /(za darmo|darmow\p{L}*|gratis\p{L}*|bezpłatn\p{L}*)/iu;
+
+// ── Reddit (zasady reklamowe Reddita; tylko scenariusze z platform: "reddit") ──
+
+/** Sugerowanie poparcia Reddita albo moderatorów społeczności (Reddit zabrania używać marki Reddit jako rekomendacji). */
+const REDDIT_ENDORSE = /(reddit (poleca|rekomenduje)|polecan\p{L}* przez reddit|oficjaln\p{L}* partner\p{L}* reddit|moderatorzy (r\/\S+ )?polecaj|zatwierdzon\p{L}* przez moderator)/iu;
+/** Prośba o głosy i karmę (manipulowanie głosowaniem). */
+const REDDIT_VOTES = /(daj(cie)? upvote|zostaw(cie)? upvote|upvote('?uj|ujcie)|łapk\p{L}* w górę|dajcie plusa|za upvote|karm[aęy] za)/iu;
+/** Udawanie zwykłego użytkownika (reklama nie może ukrywać, że jest reklamą). */
+const REDDIT_UNDERCOVER = /(nie jestem (z|pracownikiem) (firmy|tej firmy)|to nie (jest )?reklama|niesponsorowan|zwykły użytkownik,? polecam|nikt mi nie płaci)/iu;
+const REDDIT_POLICY_SLIDE: SlideRef = { deck: "sma-cw-5", slide: 8 };
+
+function redditFindings(text: string): PolicyFinding[] {
+  const out: PolicyFinding[] = [];
+  if (REDDIT_ENDORSE.test(text)) {
+    out.push({ code: "reddit_endorse", level: "reject", title: "Sugerowanie poparcia Reddita", why: "Reklama nie może sugerować, że poleca ją Reddit albo moderatorzy społeczności. Marka Reddit i nazwy subredditów to nie Twoja rekomendacja.", slide: REDDIT_POLICY_SLIDE });
+  }
+  if (REDDIT_VOTES.test(text)) {
+    out.push({ code: "reddit_votes", level: "reject", title: "Prośba o upvote’y", why: "Proszenie o głosy (upvote) i karmę to manipulowanie głosowaniem: Reddit odrzuca takie reklamy. Zaproś do pytań w komentarzach, nie do klikania strzałki.", slide: REDDIT_POLICY_SLIDE });
+  }
+  if (REDDIT_UNDERCOVER.test(text)) {
+    out.push({ code: "reddit_undercover", level: "reject", title: "Reklama udaje zwykły post", why: "Reklama musi być rozpoznawalna jako reklama (ma etykietę „Promoted”). Tekst „nie jestem z firmy”, „to nie reklama” wprowadza w błąd i zostanie odrzucony.", slide: REDDIT_POLICY_SLIDE });
+  }
+  return out;
+}
 
 export type ReviewOptions = {
   /** Zaostrzona weryfikacja (nalot moderacji): dodatkowe reguły „strict_*” odrzucają reklamę. */
@@ -101,10 +125,11 @@ function hostOf(url: string): string | null {
 }
 
 /** Wszystkie uwagi do jednej reklamy. */
-export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "brief" | "truth">, opts: ReviewOptions = {}): PolicyFinding[] {
+export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "brief" | "truth"> & { platform?: PlatformId }, opts: ReviewOptions = {}): PolicyFinding[] {
   const out: PolicyFinding[] = [];
   const rsa = ad.rsa ? [...ad.rsa.headlines, ...ad.rsa.descriptions].map((x) => x.text) : [];
-  const text = [ad.primaryText, ad.headline, ad.description, ...rsa].join(" ");
+  // Treść posta (Reddit) dopisujemy tylko, gdy jest: inne platformy sprawdzają dokładnie ten sam tekst co wcześniej.
+  const text = [ad.primaryText, ad.headline, ad.description, ...rsa, ...(ad.body ? [ad.body] : [])].join(" ");
 
   if (HEALTH.test(text) || GUARANTEE.test(text)) {
     out.push({
@@ -163,12 +188,13 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
   if (/[!?]{3,}/.test(text)) {
     out.push({ code: "punctuation", level: "warn", title: "Nadmiar wykrzykników", why: "„!!!” obniża ocenę jakości reklamy i wygląda jak spam." });
   }
+  if (scenario.platform === "reddit") out.push(...redditFindings(text));
   if (opts.strict) out.push(...strictFindings(text, scenario));
   return out;
 }
 
 /** Id reklam odrzuconych w weryfikacji. */
-export function rejectedAds(c: Campaign, scenario: Pick<Scenario, "brief" | "truth">, opts: ReviewOptions = {}): Set<string> {
+export function rejectedAds(c: Campaign, scenario: Pick<Scenario, "brief" | "truth"> & { platform?: PlatformId }, opts: ReviewOptions = {}): Set<string> {
   const out = new Set<string>();
   for (const s of c.adSets) for (const ad of s.ads) if (reviewAd(ad, c, scenario, opts).some((f) => f.level === "reject")) out.add(ad.id);
   return out;

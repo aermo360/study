@@ -146,8 +146,8 @@ export type Interest = {
   label: string;
   path: string;
   share: number;
-  /** Tylko na tej platformie (np. zachowania TikToka: interakcje z filmami i twórcami). */
-  only?: "tiktok";
+  /** Tylko na tej platformie (np. zachowania TikToka: interakcje z filmami i twórcami, zainteresowania Reddita). */
+  only?: "tiktok" | "reddit";
 };
 
 /** Szczegółowe opcje targetowania (udział użytkowników z tym zainteresowaniem). */
@@ -187,6 +187,17 @@ export const INTERESTS: Interest[] = [
   { id: "creator-unboxing", label: "Unboxing i recenzje", path: "Zachowania › Interakcje z twórcami (30 dni)", share: 0.06, only: "tiktok" },
   { id: "video-home", label: "Dom i wnętrza", path: "Zachowania › Interakcje z filmami (15 dni)", share: 0.1, only: "tiktok" },
   { id: "video-entertainment", label: "Rozrywka", path: "Zachowania › Interakcje z filmami (15 dni)", share: 0.25, only: "tiktok" },
+  // Reddit: kategorie zainteresowań po angielsku, jak w Ads Manager (Reddit nie ma polskiego panelu). Udział wśród użytkowników Reddita.
+  { id: "rd-tech", label: "Technology & Computing", path: "Interests", share: 0.32, only: "reddit" },
+  { id: "rd-pc", label: "Computer Hardware", path: "Interests › Technology & Computing", share: 0.1, only: "reddit" },
+  { id: "rd-gaming", label: "Gaming", path: "Interests", share: 0.38, only: "reddit" },
+  { id: "rd-tabletop", label: "Tabletop & Board Games", path: "Interests › Gaming", share: 0.05, only: "reddit" },
+  { id: "rd-diy", label: "DIY & Crafts", path: "Interests › Hobbies", share: 0.08, only: "reddit" },
+  { id: "rd-maker", label: "3D Printing & Making", path: "Interests › Technology & Computing", share: 0.03, only: "reddit" },
+  { id: "rd-shopping", label: "Shopping", path: "Interests", share: 0.3, only: "reddit" },
+  { id: "rd-humor", label: "Humor & Memes", path: "Interests › Entertainment", share: 0.45, only: "reddit" },
+  { id: "rd-sports", label: "Sports", path: "Interests", share: 0.28, only: "reddit" },
+  { id: "rd-music", label: "Music", path: "Interests › Entertainment", share: 0.3, only: "reddit" },
 ];
 
 const INTEREST_BY_ID = new Map(INTERESTS.map((i) => [i.id, i]));

@@ -25,7 +25,7 @@ const ad = z.object({
   name: text(200),
   on: z.boolean(),
   identity: text(100),
-  format: z.enum(["single", "carousel", "video"]),
+  format: z.enum(["single", "carousel", "video", "text"]),
   media: z.array(media).max(10),
   primaryText: text(2500),
   headline: text(255),
@@ -42,6 +42,8 @@ const ad = z.object({
       path2: text(60),
     })
     .optional(),
+  body: text(2500).optional(),
+  allowComments: z.boolean().optional(),
 });
 
 const adSet = z.object({
@@ -70,6 +72,7 @@ const adSet = z.object({
   devices: z.enum(["all", "android", "ios"]).optional(),
   dayparting: z.array(z.number().int().min(0).max(167)).max(168).nullable().optional(),
   keywords: z.array(text(120)).max(200).optional(),
+  communities: z.array(z.string().regex(/^r\/[A-Za-z0-9_]{2,21}$/)).max(50).optional(),
 });
 
 const google = z.object({

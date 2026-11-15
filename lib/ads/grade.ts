@@ -2,6 +2,7 @@
  * Ocena kampanii. Liczona WYŁĄCZNIE z konfiguracji (nie z wyników symulacji), żeby nie było w niej losowości:
  * dobra kampania dostaje punkty, nawet jeśli w symulacji miała „pecha”.
  */
+import { communityOf, communityPrecision, communityRelevance } from "./communities";
 import { estimateAudience } from "./estimate";
 import { plural } from "./format";
 import { ageShare, overlapUsers, usersIn } from "./geo";
@@ -10,6 +11,7 @@ import { GOOGLE_CHECKS } from "./grade-google";
 import type { Aspect, Campaign, Grade, GradeItem, MediaRef, PlatformId, SlideRef } from "./model";
 import { allAds, isLive, scheduleDays } from "./model";
 import { reviewAd } from "./policy";
+import { redditTone } from "./platforms/reddit";
 import { goalOf, type PlatformDef } from "./platforms/types";
 import type { Scenario } from "./scenario-types";
 import type { CreativeTraits } from "./simulate";
@@ -119,7 +121,7 @@ const CHECKS: Check[] = [
   },
   {
     id: "goal",
-    label: (p) => (p.id === "tiktok" ? "Cel optymalizacji w grupach reklam" : "Cel skuteczności w zestawach reklam"),
+    label: (p) => (p.id === "tiktok" || p.id === "reddit" ? "Cel optymalizacji w grupach reklam" : "Cel skuteczności w zestawach reklam"),
     max: 10,
     slide: S.objective,
     run: (c, { scenario, platform }) => {
@@ -132,7 +134,7 @@ const CHECKS: Check[] = [
         : {
             score: share(good, sets.length),
             why: `„${label}” każe systemowi szukać innego wyniku niż ten, który ma dla klienta wartość: ${scenario.brief.goal === "sales" ? "znajdzie ludzi, którzy klikają albo oglądają, a nie kupują" : "wyniki będą tańsze, ale nie przełożą się na to, czego chce klient"}.`,
-            fix: `Ustaw ${platform.id === "tiktok" ? "cel optymalizacji" : "cel skuteczności"}: ${wantedGoals(platform, c, scenario.truth.goals)}.`,
+            fix: `Ustaw ${platform.id === "tiktok" || platform.id === "reddit" ? "cel optymalizacji" : "cel skuteczności"}: ${wantedGoals(platform, c, scenario.truth.goals)}.`,
           };
     },
   },
@@ -170,6 +172,8 @@ const CHECKS: Check[] = [
     max: 5,
     slide: S.policy,
     run: (c, { scenario, platform }) => {
+      // Platforma bez kategorii reklam specjalnych w kreatorze (Reddit): nie ma czego oceniać.
+      if (platform.specialCategories.length === 0) return null;
       const need = scenario.truth.special;
       const missing = need.filter((x) => !c.specialCategories.includes(x));
       const extra = c.specialCategories.filter((x) => !need.includes(x));
@@ -274,12 +278,14 @@ const CHECKS: Check[] = [
     label: "Grupa nie jest zawężona na siłę",
     max: 5,
     slide: S.audience,
-    run: (c) => {
+    run: (c, { platform }) => {
       const sets = c.adSets.filter((s) => s.on);
-      const good = sets.filter((s) => estimateAudience(s.audience).users >= 30_000).length;
+      const users = (s: Campaign["adSets"][number]) => (platform.audienceUsers ? platform.audienceUsers(s) : estimateAudience(s.audience).users);
+      const good = sets.filter((s) => users(s) >= (platform.bench.minAudience ?? 30_000)).length;
+      const fix = platform.id === "reddit" ? "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Expand targeting”." : "Usuń zawężające zainteresowania albo poszerz lokalizację.";
       return good === sets.length && sets.length > 0
         ? { score: 1, why: "System ma wystarczająco dużo ludzi, wśród których szuka kupujących." }
-        : { score: share(good, sets.length), why: "Bardzo mała grupa: drogie wyświetlenia, szybkie wypalenie reklamy, mało danych dla algorytmu.", fix: "Usuń zawężające zainteresowania albo poszerz lokalizację." };
+        : { score: share(good, sets.length), why: "Bardzo mała grupa: drogie wyświetlenia, szybkie wypalenie reklamy, mało danych dla algorytmu.", fix };
     },
   },
   {
@@ -298,9 +304,14 @@ const CHECKS: Check[] = [
           const vals = list.map((p) => p.aspects[aspectOf(m)] ?? 0.5);
           return vals.length ? (adSet.placements.advantage ? Math.max(...vals) : vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
         });
-        sum += fits.length ? fits.reduce((a, b) => a + b, 0) / fits.length : 0;
+        // Post tekstowy (Reddit) nie ma kreacji, więc pasuje do każdego miejsca.
+        sum += fits.length ? fits.reduce((a, b) => a + b, 0) / fits.length : platform.textPost && ad.format === "text" && list.length ? 1 : 0;
       }
       const avg = sum / items.length;
+      if (platform.id === "reddit")
+        return avg >= 0.85
+          ? { score: 1, why: "Format kreacji pasuje do kanału i wątków Reddita." }
+          : { score: Math.max(0, (avg - 0.4) / 0.45), why: "Pionowy film 9:16 w kanale Reddita jest przycinany, a w wątku wygląda jak wąski pasek: widać, że to reklama przeniesiona z TikToka.", fix: "Użyj kwadratu (1:1) albo 4:5; pion zostaw na TikToka." };
       return avg >= 0.85
         ? { score: 1, why: "Format kreacji pasuje do miejsc, w których się wyświetli." }
         : { score: Math.max(0, (avg - 0.4) / 0.45), why: `Kreacja kwadratowa lub pozioma w ${platform.terms.verticalPlaces} wyświetla się z pasami: wygląda jak reklama i gorzej działa.`, fix: `Zostaw ${platform.terms.autoPlacements} albo w pionowych miejscach używaj tylko kreacji 9:16 (podmień kwadrat, a nie tylko dodaj pion).` };
@@ -311,15 +322,14 @@ const CHECKS: Check[] = [
     label: "Dobór kreacji",
     max: 10,
     slide: S.creative,
-    run: (c, { scenario, traits }) => {
+    run: (c, { scenario, traits, platform }) => {
       const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
       const media = ads.flatMap((a) => a.media);
-      if (media.length === 0) return { score: 0, why: "Brak kreacji.", fix: "Dodaj kreację z biblioteki." };
+      // Posty tekstowe (Reddit) liczą się jak kreacja o cechach posta tekstowego platformy.
+      const texts = platform.textPost ? ads.filter((a) => a.format === "text" && a.media.length === 0).map(() => platform.textPost!) : [];
+      if (media.length === 0 && texts.length === 0) return { score: 0, why: "Brak kreacji.", fix: "Dodaj kreację z biblioteki." };
       const best = media.some((m) => m.kind === "library" && scenario.truth.bestCreatives.includes(m.id));
-      const q = Math.max(...media.map((m) => {
-        const t = traits(m);
-        return 0.45 * t.hook + 0.25 * t.native + 0.3 * t.relevance;
-      }));
+      const q = Math.max(...[...media.map((m) => traits(m)), ...texts].map((t) => 0.45 * t.hook + 0.25 * t.native + 0.3 * t.relevance));
       const variety = ads.length >= 2 || media.length >= 2;
       const score = Math.min(1, (best ? 0.6 : q * 0.6) + (variety ? 0.2 : 0) + (q >= 0.7 ? 0.2 : q * 0.2));
       return score >= 0.95
@@ -406,6 +416,79 @@ const CHECKS: Check[] = [
       return volume >= 0.6
         ? { score: 1, why: "Wybrane godziny obejmują większość ruchu w aplikacji." }
         : { score: volume / 0.6, why: `Wybrane godziny to tylko ok. ${Math.round(volume * 100)}% ruchu w aplikacji (najwięcej osób ogląda wieczorem). Budżet jest wydawany drożej, w porach, gdy mało kto kupuje.`, fix: "Ustaw „Cały dzień” albo zostaw co najmniej popołudnie i wieczór." };
+    },
+  },
+  {
+    id: "communities",
+    label: "Społeczności (subreddity) pasują do klienta",
+    max: 15,
+    only: ["reddit"],
+    run: (c, { scenario }) => {
+      const sets = c.adSets.filter((s) => s.on);
+      if (sets.length === 0) return null;
+      let sum = 0;
+      const off = new Set<string>();
+      for (const s of sets) {
+        const ids = s.communities ?? [];
+        const p = communityPrecision(ids, scenario.truth);
+        // Bez społeczności: Reddit szuka po zainteresowaniach albo szeroko, więc trafia obok rozmów o produkcie.
+        sum += p === null ? 0.25 : p >= 0.8 ? 1 : p;
+        ids.filter((id) => communityRelevance(id, scenario.truth) < 0.5).forEach((id) => off.add(communityOf(id)?.id ?? id));
+      }
+      const score = sum / sets.length;
+      const wanted = (scenario.truth.communities ?? []).slice(0, 3).join(", ");
+      if (score >= 0.95) return { score: 1, why: "Reklama trafia do społeczności, w których ludzie rozmawiają o tym, co sprzedaje klient. Na Reddicie to najważniejsza decyzja w targetowaniu." };
+      return {
+        score,
+        why: off.size
+          ? `Część budżetu idzie do społeczności niezwiązanych z produktem (${[...off].slice(0, 3).join(", ")}): ogromny zasięg, ale nikt tam nie szuka tego produktu, a post wygląda jak intruz.`
+          : "Grupa reklam nie ma wybranych społeczności, więc Reddit pokazuje reklamę szeroko, obok rozmów o czymś innym.",
+        fix: `W „Communities” wybierz subreddity, w których są klienci (np. ${wanted}) i usuń ogólne, memowe.`,
+      };
+    },
+  },
+  {
+    id: "tone",
+    label: "Ton posta pasuje do Reddita",
+    max: 10,
+    only: ["reddit"],
+    run: (c) => {
+      const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
+      if (ads.length === 0) return null;
+      const tones = ads.map((a) => redditTone(a));
+      const pushy = tones.filter((t) => t.salesy.length > 0 || t.caps);
+      const authentic = tones.filter((t) => t.authentic).length;
+      const score = (ads.length - pushy.length) / ads.length - (authentic === 0 ? 0.3 : 0);
+      if (score >= 0.95) return { score: 1, why: "Posty brzmią jak człowiek z firmy: konkret, pierwsza osoba, zaproszenie do pytań. Redditorzy to nagradzają." };
+      const words = [...new Set(pushy.flatMap((t) => [...t.salesy, ...(t.caps ? ["WIELKIE LITERY"] : [])]))].slice(0, 4);
+      return {
+        score,
+        why: words.length
+          ? `Język jak z ulotki (${words.map((w) => `„${w}”`).join(", ")}): na Reddicie taki post zbiera minusy i drwiny w komentarzach, a algorytm pokazuje go drożej.`
+          : "Tekst jest poprawny, ale bezosobowy. Na Reddicie lepiej działa głos człowieka z firmy: kim jesteście, co zrobiliście, zaproszenie do pytań.",
+        fix: "Napisz nagłówek jak post użytkownika: konkret (co, dla kogo, cena), pierwsza osoba („zrobiliśmy”, „pytajcie”), bez wykrzykników i haseł sprzedażowych.",
+      };
+    },
+  },
+  {
+    id: "comments",
+    label: "Komentarze pod reklamą (Allow comments)",
+    max: 5,
+    only: ["reddit"],
+    run: (c, { scenario }) => {
+      const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on).map((x) => x.ad);
+      if (ads.length === 0 || scenario.truth.comments === undefined) return null;
+      const risky = ads.filter((a) => a.allowComments && (redditTone(a).salesy.length > 0 || redditTone(a).caps)).length;
+      if (risky) return { score: 0, why: "Komentarze są włączone pod nachalną reklamą: pierwsze, co zobaczą ludzie, to drwiny z posta. To obniża klikalność i zaufanie do marki.", fix: "Najpierw popraw ton posta; komentarze włączaj tylko tam, gdzie marka odpowiada na pytania." };
+      const on = ads.filter((a) => a.allowComments).length;
+      if (scenario.truth.comments) {
+        return on === ads.length
+          ? { score: 1, why: "Komentarze włączone, a klient odpowiada na pytania: rozmowa pod postem działa jak opinie i buduje zaufanie." }
+          : { score: 0.4 + (0.6 * on) / ads.length, why: "Klient obiecał odpowiadać w komentarzach, a reklamy mają je wyłączone. Na Reddicie post bez komentarzy wygląda podejrzanie i traci najlepszy dowód społeczny.", fix: "W reklamach włącz „Allow comments” i odpowiadajcie na pytania." };
+      }
+      return on === 0
+        ? { score: 1, why: "Klient nie ma kto odpowiadać, więc komentarze są wyłączone: pytania bez odpowiedzi szkodzą bardziej niż ich brak." }
+        : { score: 0.4, why: "Komentarze są włączone, ale nikt w firmie nie będzie na nie odpowiadał. Pytania bez odpowiedzi i krytyka bez reakcji szkodzą marce.", fix: "Wyłącz „Allow comments” albo ustal, kto odpowiada." };
     },
   },
 ];

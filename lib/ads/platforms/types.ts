@@ -2,7 +2,8 @@
  * Definicja platformy reklamowej: wszystko, co widać w jej kreatorze (cele, pola, opcje, polskie etykiety, limity)
  * i jej reguły walidacji. Ten moduł trafia do przeglądarki: nie importuj tu scenariuszy ani ukrytych cech kreacji.
  */
-import type { Aspect, Campaign, Issue, PlatformId, SlideRef } from "../model";
+import type { Ad, AdSet, Aspect, Campaign, Issue, PlatformId, SlideRef } from "../model";
+import type { Truth } from "../scenario-types";
 
 /** Co liczy kolumna „Wyniki” dla danego celu skuteczności. */
 export type ResultKind =
@@ -60,7 +61,12 @@ export type Bench = {
   creative?: CreativeBias;
   /** Wypalenie kreacji: od jakiej częstotliwości i jak szybko spada CTR (brak = 2,5 i 0,22). */
   fatigue?: { start: number; rate: number };
+  /** Od ilu osób grupa nie jest „zawężona na siłę” w ocenie (brak = 30 000). */
+  minAudience?: number;
 };
+
+/** Cechy kreacji (jak w ukrytych cechach biblioteki), do haków platformy. */
+export type TraitsLike = { hook: number; native: number; text: number; relevance: number };
 
 /**
  * Wagi cech kreacji w jakości reklamy oraz kary: `hookCut` za słaby początek (hook < 0,5),
@@ -102,6 +108,18 @@ export type PlatformDef = {
   slides?: Record<string, SlideRef>;
   /** Problemy konfiguracji (błędy blokują publikację). `today` = dzisiejsza data w kalendarzu scenariusza. */
   validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined): Issue[];
+
+  // ── Haki symulacji (Reddit). Brak haka = silnik liczy dokładnie tak jak przed ich dodaniem. ──
+  /** Liczba osób, do których może trafić grupa reklam (zamiast szacunku z lokalizacji, wieku i zainteresowań). */
+  audienceUsers?: (s: AdSet) => number;
+  /** Mnożnik dopasowania odbiorców do prawdziwych klientów (np. trafność społeczności). */
+  targetingFit?: (s: AdSet, truth: Truth) => number;
+  /** Mnożnik jakości reklamy (CTR) za ton tekstu i komentarze. */
+  adCtr?: (ad: Ad, traits: TraitsLike[]) => number;
+  /** Mnożnik konwersji reklamy (np. komentarze pod nachalną reklamą odstraszają). */
+  adCvr?: (ad: Ad, traits: TraitsLike[]) => number;
+  /** Cechy posta tekstowego bez obrazu (format „text”); brak = platforma nie ma postów tekstowych. */
+  textPost?: TraitsLike;
 };
 
 export function objectiveOf(p: PlatformDef, id: string | null): ObjectiveDef | undefined {

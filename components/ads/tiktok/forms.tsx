@@ -306,7 +306,7 @@ function Interests({ value, onChange }: { value: string[]; onChange: (v: string[
         label="Szukaj zainteresowań i zachowań"
         placeholder="Szukaj zainteresowań, filmów, twórców"
         full={value.length >= 30 ? "Osiągnięto limit 30 pozycji" : undefined}
-        search={(q) => INTERESTS.filter((i) => !value.includes(i.id) && (!q || i.label.toLowerCase().includes(q) || i.path.toLowerCase().includes(q))).slice(0, 10)}
+        search={(q) => INTERESTS.filter((i) => (!i.only || i.only === "tiktok") && !value.includes(i.id) && (!q || i.label.toLowerCase().includes(q) || i.path.toLowerCase().includes(q))).slice(0, 10)}
         onPick={(i) => onChange([...value, i.id])}
         render={(i) => (
           <>
