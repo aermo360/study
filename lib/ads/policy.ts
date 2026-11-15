@@ -20,6 +20,66 @@ const PERSONAL =
   /\b(masz|jesteś|czy jesteś|cierpisz na)\s+(nadwag\w*|otyło\w*|cukrzyc\w*|depresj\w*|długi|zadłużon\w*|bezrobotn\w*|chor\w*|łysy|łysiejesz|samotn\w*|po rozwodzie)/i;
 const GUARANTEE = /gwarantujemy\s+(efekt|wynik|zdrow|szczęś)/i;
 
+// ── Zaostrzona weryfikacja (zdarzenie „nalot moderacji”, MarketMods.strictPolicy) ──
+// Bez trybu zaostrzonego te reguły nic nie zgłaszają: zwykła weryfikacja zostaje bez zmian.
+
+/** „Gwarantujemy”, „gwarantowany efekt”… (zwykła „gwarancja 2 lata” przechodzi: to warunek sprzedaży, nie obietnica efektu). */
+const STRICT_GUARANTEE = /gwarant\p{L}*/iu;
+/** „100%” jako obietnica; skład materiału („100% bawełny”) przechodzi. */
+const STRICT_HUNDRED = /(?<![\d,.])100\s?%(?!\s*(bawełn|wełn|lnu|lnian|jedwab|kaszmir|merino|poliest|wiskoz|skór))/iu;
+/** Stopień najwyższy i „numer 1” (np. „najlepszy w Polsce”), dozwolone tylko ze źródłem w tekście. */
+const STRICT_BEST = /(najlepsz|najtańsz|najszybsz|najskuteczniejsz|najwyższ\p{L}*\s+jakoś|bezkonkurencyjn|niezrównan|nr\s?1(?!\d)|numer\s?(1|jeden)(?!\d)|#1(?!\d)|lider\p{L}*\s+rynku)/iu;
+/** Wskazanie dowodu przy stopniu najwyższym: źródło, ranking, badanie albo przypis. */
+const PROOF = /(według|wg[.\s]|źródł|ranking|badani|plebiscyt|\*)/iu;
+/** „Za darmo”, „gratis”, „bezpłatny”: wolno tylko, gdy klient naprawdę coś rozdaje (truth.free). */
+const STRICT_FREE = /(za darmo|darmow\p{L}*|gratis\p{L}*|bezpłatn\p{L}*)/iu;
+
+export type ReviewOptions = {
+  /** Zaostrzona weryfikacja (nalot moderacji): dodatkowe reguły „strict_*” odrzucają reklamę. */
+  strict?: boolean;
+};
+
+function strictFindings(text: string, scenario: Pick<Scenario, "truth">): PolicyFinding[] {
+  const out: PolicyFinding[] = [];
+  if (STRICT_GUARANTEE.test(text)) {
+    out.push({
+      code: "strict_guarantee",
+      level: "reject",
+      title: "Gwarancja efektu",
+      why: "W czasie zaostrzonej weryfikacji każde „gwarantujemy” i „gwarantowany” jest odrzucane: reklamodawca nie może obiecać wyniku, którego nie kontroluje. Opisz, co klient dostaje (np. „zwrot do 30 dni”), zamiast obiecywać efekt.",
+      slide: POLICY_SLIDE,
+    });
+  }
+  if (STRICT_HUNDRED.test(text)) {
+    out.push({
+      code: "strict_hundred",
+      level: "reject",
+      title: "Obietnica „100%”",
+      why: "„100% skuteczności”, „100% zadowolenia” to obietnica bez pokrycia, więc przy zaostrzonej weryfikacji reklama jest odrzucana. Skład materiału („100% bawełny”) jest w porządku.",
+      slide: POLICY_SLIDE,
+    });
+  }
+  if (STRICT_BEST.test(text) && !PROOF.test(text)) {
+    out.push({
+      code: "strict_best",
+      level: "reject",
+      title: "Stopień najwyższy bez dowodu",
+      why: "„Najlepszy w Polsce”, „najtańszy”, „nr 1” wymagają źródła (ranking, badanie, przypis). Bez niego przy zaostrzonej weryfikacji reklama jest odrzucana jako wprowadzająca w błąd. Napisz konkret: cenę, czas dostawy, liczbę opinii.",
+      slide: POLICY_SLIDE,
+    });
+  }
+  if (!scenario.truth.free && STRICT_FREE.test(text)) {
+    out.push({
+      code: "strict_free",
+      level: "reject",
+      title: "„Za darmo”, choć oferta nie jest darmowa",
+      why: "Klient niczego nie rozdaje, a reklama obiecuje „darmowe” albo „gratis”. Przy zaostrzonej weryfikacji to odrzucenie za wprowadzanie w błąd. Pisz tylko o tym, co jest w ofercie z briefu.",
+      slide: POLICY_SLIDE,
+    });
+  }
+  return out;
+}
+
 function letters(text: string): { all: number; upper: number } {
   let all = 0;
   let upper = 0;
@@ -41,7 +101,7 @@ function hostOf(url: string): string | null {
 }
 
 /** Wszystkie uwagi do jednej reklamy. */
-export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "brief" | "truth">): PolicyFinding[] {
+export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "brief" | "truth">, opts: ReviewOptions = {}): PolicyFinding[] {
   const out: PolicyFinding[] = [];
   const rsa = ad.rsa ? [...ad.rsa.headlines, ...ad.rsa.descriptions].map((x) => x.text) : [];
   const text = [ad.primaryText, ad.headline, ad.description, ...rsa].join(" ");
@@ -103,12 +163,13 @@ export function reviewAd(ad: Ad, campaign: Campaign, scenario: Pick<Scenario, "b
   if (/[!?]{3,}/.test(text)) {
     out.push({ code: "punctuation", level: "warn", title: "Nadmiar wykrzykników", why: "„!!!” obniża ocenę jakości reklamy i wygląda jak spam." });
   }
+  if (opts.strict) out.push(...strictFindings(text, scenario));
   return out;
 }
 
 /** Id reklam odrzuconych w weryfikacji. */
-export function rejectedAds(c: Campaign, scenario: Pick<Scenario, "brief" | "truth">): Set<string> {
+export function rejectedAds(c: Campaign, scenario: Pick<Scenario, "brief" | "truth">, opts: ReviewOptions = {}): Set<string> {
   const out = new Set<string>();
-  for (const s of c.adSets) for (const ad of s.ads) if (reviewAd(ad, c, scenario).some((f) => f.level === "reject")) out.add(ad.id);
+  for (const s of c.adSets) for (const ad of s.ads) if (reviewAd(ad, c, scenario, opts).some((f) => f.level === "reject")) out.add(ad.id);
   return out;
 }

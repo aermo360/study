@@ -41,6 +41,8 @@ export type Truth = {
   special: string[];
   /** Najlepsze kreacje (do oceny doboru). */
   bestCreatives: string[];
+  /** Klient naprawdę coś daje za darmo (np. „pierwsza kawa gratis”): przy zaostrzonej weryfikacji wolno pisać „gratis”. */
+  free?: boolean;
   /** TikTok: klient ma autoryzację Spark Ads (post twórcy), więc oceniamy, czy jej użyto. */
   spark?: boolean;
 };
