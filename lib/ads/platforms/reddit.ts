@@ -11,6 +11,7 @@
  */
 import { communityOf, redditAudience, redditTargetingFit } from "../communities";
 import { geoOf } from "../geo";
+import { tx, type Lang } from "../i18n";
 import type { Ad, Aspect, Campaign, Issue } from "../model";
 import { allAds, isLive, scheduleDays } from "../model";
 import type { GoalDef, LocationDef, ObjectiveDef, PlatformDef, TraitsLike } from "./types";
@@ -219,97 +220,97 @@ function validUrl(u: string): boolean {
 
 const NEEDS_BID = new Set(["cost_cap", "manual"]);
 
-function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined): Issue[] {
+function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined, lang?: Lang): Issue[] {
   const out: Issue[] = [];
   const err = (path: string, message: string) => out.push({ level: "error", path, message });
   const warn = (path: string, message: string) => out.push({ level: "warning", path, message });
 
-  if (!c.name.trim()) err("name", "Nazwij kampanię (Campaign name).");
+  if (!c.name.trim()) err("name", tx(lang, "Nazwij kampanię (Campaign name)."));
   const objective = objectives.find((o) => o.id === c.objective);
-  if (!objective) err("objective", "Wybierz cel kampanii (objective).");
+  if (!objective) err("objective", tx(lang, "Wybierz cel kampanii (objective)."));
   if (c.campaignBudget) {
-    if (!c.budget || !(c.budget.amount > 0)) err("budget", "Podaj budżet kampanii (Campaign budget optimization jest włączone).");
-    else if (c.budget.kind === "daily" && c.budget.amount < REDDIT_MIN_DAILY) err("budget", `Dzienny budżet kampanii musi wynosić co najmniej ${REDDIT_MIN_DAILY} zł.`);
+    if (!c.budget || !(c.budget.amount > 0)) err("budget", tx(lang, "Podaj budżet kampanii (Campaign budget optimization jest włączone)."));
+    else if (c.budget.kind === "daily" && c.budget.amount < REDDIT_MIN_DAILY) err("budget", tx(lang, "Dzienny budżet kampanii musi wynosić co najmniej {min} zł.", { min: REDDIT_MIN_DAILY }));
   }
-  if (c.adSets.length === 0) err("adSets", "Kampania musi mieć co najmniej jedną grupę reklam (ad group).");
-  else if (!isLive(c)) err("adSets", "Nic się nie wyświetli: włącz kampanię, co najmniej jedną grupę reklam i reklamę w niej.");
+  if (c.adSets.length === 0) err("adSets", tx(lang, "Kampania musi mieć co najmniej jedną grupę reklam (ad group)."));
+  else if (!isLive(c)) err("adSets", tx(lang, "Nic się nie wyświetli: włącz kampanię, co najmniej jedną grupę reklam i reklamę w niej."));
   const bidOk = bidStrategies.some((b) => b.id === c.bidStrategy);
 
   c.adSets.forEach((s, i) => {
     const p = `adSets.${i}`;
-    if (!s.name.trim()) err(`${p}.name`, "Nazwij grupę reklam (Ad group name).");
+    if (!s.name.trim()) err(`${p}.name`, tx(lang, "Nazwij grupę reklam (Ad group name)."));
     const location = objective?.locations.find((l) => l.id === s.conversionLocation);
-    if (objective && !location) err(`${p}.conversionLocation`, "Wybierz, gdzie ma się dziać wynik (Website albo Lead gen form).");
+    if (objective && !location) err(`${p}.conversionLocation`, tx(lang, "Wybierz, gdzie ma się dziać wynik (Website albo Lead gen form)."));
     const goal = location?.goals.find((g) => g.id === s.performanceGoal);
-    if (location && !goal) err(`${p}.performanceGoal`, "Wybierz cel optymalizacji (Optimization goal).");
-    if (goal?.needsPixel && !s.pixel) err(`${p}.pixel`, "Wybierz Reddit Pixel, żeby optymalizować pod konwersje.");
-    if (goal?.needsPixel && s.pixel && !s.event) err(`${p}.event`, "Wybierz zdarzenie konwersji (Conversion event).");
-    if (location?.id === "app") err(`${p}.conversionLocation`, "To konto nie ma połączonej aplikacji.");
-    if (!bidOk) err(`${p}.bidStrategy`, "Wybierz strategię stawek (Bid strategy).");
-    if (NEEDS_BID.has(c.bidStrategy) && !(s.bidAmount && s.bidAmount > 0)) err(`${p}.bidAmount`, "Podaj kwotę dla wybranej strategii stawek.");
-    else if (c.bidStrategy === "manual" && s.bidAmount !== null && s.bidAmount < 1) warn(`${p}.bidAmount`, "Stawka poniżej 1 zł prawie nie wygrywa aukcji: reklama może się nie wyświetlać.");
+    if (location && !goal) err(`${p}.performanceGoal`, tx(lang, "Wybierz cel optymalizacji (Optimization goal)."));
+    if (goal?.needsPixel && !s.pixel) err(`${p}.pixel`, tx(lang, "Wybierz Reddit Pixel, żeby optymalizować pod konwersje."));
+    if (goal?.needsPixel && s.pixel && !s.event) err(`${p}.event`, tx(lang, "Wybierz zdarzenie konwersji (Conversion event)."));
+    if (location?.id === "app") err(`${p}.conversionLocation`, tx(lang, "To konto nie ma połączonej aplikacji."));
+    if (!bidOk) err(`${p}.bidStrategy`, tx(lang, "Wybierz strategię stawek (Bid strategy)."));
+    if (NEEDS_BID.has(c.bidStrategy) && !(s.bidAmount && s.bidAmount > 0)) err(`${p}.bidAmount`, tx(lang, "Podaj kwotę dla wybranej strategii stawek."));
+    else if (c.bidStrategy === "manual" && s.bidAmount !== null && s.bidAmount < 1) warn(`${p}.bidAmount`, tx(lang, "Stawka poniżej 1 zł prawie nie wygrywa aukcji: reklama może się nie wyświetlać."));
 
     if (!c.campaignBudget) {
-      if (!s.budget || !(s.budget.amount > 0)) err(`${p}.budget`, "Podaj budżet grupy reklam.");
-      else if (s.budget.kind === "daily" && s.budget.amount < REDDIT_MIN_DAILY) err(`${p}.budget`, `Dzienny budżet grupy reklam musi wynosić co najmniej ${REDDIT_MIN_DAILY} zł.`);
+      if (!s.budget || !(s.budget.amount > 0)) err(`${p}.budget`, tx(lang, "Podaj budżet grupy reklam."));
+      else if (s.budget.kind === "daily" && s.budget.amount < REDDIT_MIN_DAILY) err(`${p}.budget`, tx(lang, "Dzienny budżet grupy reklam musi wynosić co najmniej {min} zł.", { min: REDDIT_MIN_DAILY }));
     }
     const budget = c.campaignBudget ? c.budget : s.budget;
-    if (budget?.kind === "lifetime" && !s.end) err(`${p}.end`, "Przy budżecie całkowitym (Lifetime) ustaw datę zakończenia.");
-    if (s.start < today) err(`${p}.start`, "Data rozpoczęcia jest w przeszłości.");
-    if (s.end && s.end < s.start) err(`${p}.end`, "Data zakończenia jest wcześniejsza niż data rozpoczęcia.");
-    if (s.end && s.end < today) err(`${p}.end`, "Data zakończenia jest w przeszłości.");
+    if (budget?.kind === "lifetime" && !s.end) err(`${p}.end`, tx(lang, "Przy budżecie całkowitym (Lifetime) ustaw datę zakończenia."));
+    if (s.start < today) err(`${p}.start`, tx(lang, "Data rozpoczęcia jest w przeszłości."));
+    if (s.end && s.end < s.start) err(`${p}.end`, tx(lang, "Data zakończenia jest wcześniejsza niż data rozpoczęcia."));
+    if (s.end && s.end < today) err(`${p}.end`, tx(lang, "Data zakończenia jest w przeszłości."));
     const days = scheduleDays(s.start, s.end);
-    if (budget?.kind === "lifetime" && days && budget.amount / days < REDDIT_MIN_DAILY) err(c.campaignBudget ? "budget" : `${p}.budget`, `Budżet całkowity musi dawać co najmniej ${REDDIT_MIN_DAILY} zł dziennie.`);
+    if (budget?.kind === "lifetime" && days && budget.amount / days < REDDIT_MIN_DAILY) err(c.campaignBudget ? "budget" : `${p}.budget`, tx(lang, "Budżet całkowity musi dawać co najmniej {min} zł dziennie.", { min: REDDIT_MIN_DAILY }));
 
     const a = s.audience;
-    if (a.locations.length === 0) err(`${p}.audience.locations`, "Dodaj co najmniej jedną lokalizację.");
+    if (a.locations.length === 0) err(`${p}.audience.locations`, tx(lang, "Dodaj co najmniej jedną lokalizację."));
     for (const l of a.locations) {
       const g = geoOf(l.id);
-      if (!g) err(`${p}.audience.locations`, "Nieznana lokalizacja.");
-      else if (g.kind === "address" || l.radiusKm) err(`${p}.audience.locations`, "Reddit nie kieruje na adres ani promień: wybierz kraj, region albo miasto.");
+      if (!g) err(`${p}.audience.locations`, tx(lang, "Nieznana lokalizacja."));
+      else if (g.kind === "address" || l.radiusKm) err(`${p}.audience.locations`, tx(lang, "Reddit nie kieruje na adres ani promień: wybierz kraj, region albo miasto."));
     }
-    if (a.locations.some((l) => l.id === "WORLD")) warn(`${p}.audience.locations`, "Reklama będzie wyświetlana na całym świecie.");
+    if (a.locations.some((l) => l.id === "WORLD")) warn(`${p}.audience.locations`, tx(lang, "Reklama będzie wyświetlana na całym świecie."));
     const communities = s.communities ?? [];
-    if (communities.some((id) => !communityOf(id))) err(`${p}.communities`, "Nieznana społeczność.");
-    if (communities.length > REDDIT_MAX_COMMUNITIES) err(`${p}.communities`, `Najwyżej ${REDDIT_MAX_COMMUNITIES} społeczności w grupie reklam.`);
+    if (communities.some((id) => !communityOf(id))) err(`${p}.communities`, tx(lang, "Nieznana społeczność."));
+    if (communities.length > REDDIT_MAX_COMMUNITIES) err(`${p}.communities`, tx(lang, "Najwyżej {max} społeczności w grupie reklam.", { max: REDDIT_MAX_COMMUNITIES }));
     if (!a.advantagePlus && communities.length === 0 && a.interests.length === 0 && !(s.keywords ?? []).length) {
-      warn(`${p}.communities`, "Bez społeczności, zainteresowań i słów kluczowych reklama trafi do przypadkowych osób na Reddicie.");
+      warn(`${p}.communities`, tx(lang, "Bez społeczności, zainteresowań i słów kluczowych reklama trafi do przypadkowych osób na Reddicie."));
     }
     const users = redditAudience(s);
-    if (users > 0 && users < 2000) warn(`${p}.audience.locations`, "Grupa odbiorców jest bardzo mała. Reklama może się nie wyświetlać.");
+    if (users > 0 && users < 2000) warn(`${p}.audience.locations`, tx(lang, "Grupa odbiorców jest bardzo mała. Reklama może się nie wyświetlać."));
 
     const placements = activeRedditPlacements(s.placements);
-    if (!s.placements.advantage && placements.length === 0) err(`${p}.placements`, "Wybierz co najmniej jedno umiejscowienie (Feed albo Conversation).");
+    if (!s.placements.advantage && placements.length === 0) err(`${p}.placements`, tx(lang, "Wybierz co najmniej jedno umiejscowienie (Feed albo Conversation)."));
 
-    if (s.ads.length === 0) err(`${p}.ads`, "Grupa reklam musi mieć co najmniej jedną reklamę.");
+    if (s.ads.length === 0) err(`${p}.ads`, tx(lang, "Grupa reklam musi mieć co najmniej jedną reklamę."));
     s.ads.forEach((ad, j) => {
       const q = `${p}.ads.${j}`;
-      if (!ad.name.trim()) err(`${q}.name`, "Nazwij reklamę (Ad name).");
-      if (!ad.identity) err(`${q}.identity`, "Wybierz profil, z którego publikujesz post.");
+      if (!ad.name.trim()) err(`${q}.name`, tx(lang, "Nazwij reklamę (Ad name)."));
+      if (!ad.identity) err(`${q}.identity`, tx(lang, "Wybierz profil, z którego publikujesz post."));
       const video = (m: Ad["media"][number]) => (m.kind === "upload" ? m.declared.video : null);
       if (ad.format === "text") {
-        if (!(ad.body ?? "").trim()) err(`${q}.body`, "Post tekstowy potrzebuje treści (body).");
-      } else if (ad.media.length === 0) err(`${q}.media`, ad.format === "video" ? "Dodaj film." : ad.format === "carousel" ? "Dodaj obrazy karuzeli." : "Dodaj obraz.");
-      if (ad.format === "carousel" && (ad.media.length < 2 || ad.media.length > REDDIT_CAROUSEL_MAX)) err(`${q}.media`, `Karuzela ma od 2 do ${REDDIT_CAROUSEL_MAX} kart.`);
-      if (ad.format === "video" && ad.media.some((m) => video(m) === false)) err(`${q}.media`, "Post wideo wymaga filmu.");
-      if (!ad.primaryText.trim()) err(`${q}.primaryText`, "Dodaj nagłówek posta (Headline).");
-      if (ad.primaryText.length > LIMITS.primaryText) err(`${q}.primaryText`, `Nagłówek może mieć najwyżej ${LIMITS.primaryText} znaków.`);
-      if ((ad.body ?? "").length > REDDIT_BODY_LIMIT) err(`${q}.body`, `Treść może mieć najwyżej ${REDDIT_BODY_LIMIT} znaków.`);
+        if (!(ad.body ?? "").trim()) err(`${q}.body`, tx(lang, "Post tekstowy potrzebuje treści (body)."));
+      } else if (ad.media.length === 0) err(`${q}.media`, ad.format === "video" ? tx(lang, "Dodaj film.") : ad.format === "carousel" ? tx(lang, "Dodaj obrazy karuzeli.") : tx(lang, "Dodaj obraz."));
+      if (ad.format === "carousel" && (ad.media.length < 2 || ad.media.length > REDDIT_CAROUSEL_MAX)) err(`${q}.media`, tx(lang, "Karuzela ma od 2 do {max} kart.", { max: REDDIT_CAROUSEL_MAX }));
+      if (ad.format === "video" && ad.media.some((m) => video(m) === false)) err(`${q}.media`, tx(lang, "Post wideo wymaga filmu."));
+      if (!ad.primaryText.trim()) err(`${q}.primaryText`, tx(lang, "Dodaj nagłówek posta (Headline)."));
+      if (ad.primaryText.length > LIMITS.primaryText) err(`${q}.primaryText`, tx(lang, "Nagłówek może mieć najwyżej {max} znaków.", { max: LIMITS.primaryText }));
+      if ((ad.body ?? "").length > REDDIT_BODY_LIMIT) err(`${q}.body`, tx(lang, "Treść może mieć najwyżej {max} znaków.", { max: REDDIT_BODY_LIMIT }));
       if (location?.id === "website") {
-        if (!ad.url.trim()) err(`${q}.url`, "Podaj adres strony (Destination URL).");
-        else if (!validUrl(ad.url)) err(`${q}.url`, "Adres URL jest nieprawidłowy.");
+        if (!ad.url.trim()) err(`${q}.url`, tx(lang, "Podaj adres strony (Destination URL)."));
+        else if (!validUrl(ad.url)) err(`${q}.url`, tx(lang, "Adres URL jest nieprawidłowy."));
       }
-      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, "Brak parametrów UTM: w Google Analytics ruch z Reddita nie będzie odróżniony od innego.");
+      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z Reddita nie będzie odróżniony od innego."));
       const tone = redditTone(ad);
-      if (tone.salesy.length >= 2 || tone.caps) warn(`${q}.primaryText`, "Ton jak z ulotki: na Reddicie takie posty zbierają minusy i złośliwe komentarze. Pisz jak człowiek z firmy, konkretnie.");
+      if (tone.salesy.length >= 2 || tone.caps) warn(`${q}.primaryText`, tx(lang, "Ton jak z ulotki: na Reddicie takie posty zbierają minusy i złośliwe komentarze. Pisz jak człowiek z firmy, konkretnie."));
       const aspects = ad.media.map((m) => (m.kind === "upload" ? m.aspect : aspectOf(m.id))).filter((x): x is Aspect => !!x);
-      if (placements.includes("feed") && aspects.some((asp) => asp === "9:16")) warn(`${q}.media`, "Pion 9:16 w kanale Reddita jest przycinany. Najlepiej działa kwadrat (1:1) albo 4:5.");
+      if (placements.includes("feed") && aspects.some((asp) => asp === "9:16")) warn(`${q}.media`, tx(lang, "Pion 9:16 w kanale Reddita jest przycinany. Najlepiej działa kwadrat (1:1) albo 4:5."));
     });
   });
 
   if (allAds(c).length > 0 && c.adSets.length > 3) {
     const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / c.adSets.length : Math.min(...c.adSets.map((s) => s.budget?.amount ?? 0));
-    if (perSet < 100) warn("adSets", "Wiele grup z małym budżetem: żadna nie zbierze danych, żeby wyjść z fazy nauki.");
+    if (perSet < 100) warn("adSets", tx(lang, "Wiele grup z małym budżetem: żadna nie zbierze danych, żeby wyjść z fazy nauki."));
   }
   return out;
 }

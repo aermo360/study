@@ -1,5 +1,6 @@
 /** Etykiety Reddit Ads Manager w symulatorze: po angielsku, jak w panelu (Reddit nie ma polskiej wersji). */
 import { short } from "@/lib/ads/format";
+import type { Vars } from "@/lib/ads/i18n";
 import type { PlatformDef, ResultKind } from "@/lib/ads/platforms/types";
 import { labelOf } from "@/lib/ads/platforms/types";
 import type { Delivery } from "@/lib/ads/simulate";
@@ -17,18 +18,46 @@ export const RD_DELIVERY: Record<Delivery, string> = {
   limited_audience: "Active · small audience",
 };
 
-/** Krótkie polskie objaśnienie statusu (w dymku przy statusie). */
-export const RD_DELIVERY_HELP: Record<Delivery, string> = {
-  active: "Emituje się normalnie.",
-  learning: "Faza nauki: system zbiera dane (ok. 50 zdarzeń w 7 dni). Koszty są wyższe i niestabilne.",
-  learning_limited: "Za mało zdarzeń, żeby wyjść z fazy nauki: za mały budżet albo za wąska grupa.",
-  rejected: "Reklama odrzucona w weryfikacji: zobacz uwagi pod tabelą.",
-  off: "Wyłączone (wstrzymane).",
-  not_delivering: "Nic się nie wyświetla: sprawdź daty, budżet i reklamy.",
-  completed: "Zakończone: minęła data końca.",
-  scheduled: "Zaplanowane: data startu jeszcze nie nadeszła.",
-  limited_audience: "Emituje się, ale grupa jest mała: częstotliwość rośnie, reklama szybciej się męczy.",
-};
+/** Funkcja przekładu z useTx() (polski tekst = klucz, lib/ads/i18n). */
+export type T = (pl: string, vars?: Vars) => string;
+
+/** Krótkie objaśnienie statusu w języku gracza (w dymku przy statusie). */
+export function rdDeliveryHelp(t: T, d: Delivery): string {
+  switch (d) {
+    case "active":
+      return t("Emituje się normalnie.");
+    case "learning":
+      return t("Faza nauki: system zbiera dane (ok. 50 zdarzeń w 7 dni). Koszty są wyższe i niestabilne.");
+    case "learning_limited":
+      return t("Za mało zdarzeń, żeby wyjść z fazy nauki: za mały budżet albo za wąska grupa.");
+    case "rejected":
+      return t("Reklama odrzucona w weryfikacji: zobacz uwagi pod tabelą.");
+    case "off":
+      return t("Wyłączone (wstrzymane).");
+    case "not_delivering":
+      return t("Nic się nie wyświetla: sprawdź daty, budżet i reklamy.");
+    case "completed":
+      return t("Zakończone: minęła data końca.");
+    case "scheduled":
+      return t("Zaplanowane: data startu jeszcze nie nadeszła.");
+    case "limited_audience":
+      return t("Emituje się, ale grupa jest mała: częstotliwość rośnie, reklama szybciej się męczy.");
+  }
+}
+
+/** Kolumny tabeli kampanii: etykiety po angielsku jak w panelu, objaśnienia po polsku (na ekranie przez t(tip); klucze w lib/ads/i18n/keys-reddit.ts). */
+export const RD_COLUMNS: { key: string; label: string; tip?: string }[] = [
+  { key: "budget", label: "Budget" },
+  { key: "spend", label: "Spend" },
+  { key: "impressions", label: "Impressions" },
+  { key: "ecpm", label: "eCPM", tip: "Efektywny koszt tysiąca wyświetleń (effective cost per mille)." },
+  { key: "clicks", label: "Clicks" },
+  { key: "ctr", label: "CTR", tip: "Współczynnik kliknięć: kliknięcia / wyświetlenia. Na Reddicie typowo 0,2–0,8%." },
+  { key: "ecpc", label: "eCPC", tip: "Efektywny koszt kliknięcia (effective cost per click)." },
+  { key: "results", label: "Results", tip: "To, pod co optymalizuje grupa reklam (np. Purchase). Bez piksela kolumna jest pusta, choć zakupy mogły być." },
+  { key: "cpr", label: "Cost per result" },
+  { key: "roas", label: "ROAS", tip: "Zwrot z wydatków na reklamę: wartość zakupów zmierzona przez piksel / wydatki." },
+];
 
 export const RD_DOT: Record<Delivery, string> = {
   active: "green",
