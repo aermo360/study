@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
+import { useTx } from "../i18n";
 import { Modal, Radio } from "../ui";
 import { useDialogKeys } from "./helpers";
 
 /** Okno „Wybierz cel kampanii”: lista celów po lewej, opis i „Dobre do” po prawej. */
 export function ObjectiveDialog({ platform, current, onClose, onPick, change }: { platform: PlatformDef; current: string | null; onClose: () => void; onPick: (id: string) => void; change?: boolean }) {
+  const t = useTx();
   useDialogKeys(onClose);
   const [sel, setSel] = useState(current ?? platform.objectives[0].id);
   const list = useRef<HTMLDivElement>(null);
@@ -16,36 +18,36 @@ export function ObjectiveDialog({ platform, current, onClose, onPick, change }: 
   return (
     <Modal
       wide
-      title={change ? "Zmień cel kampanii" : "Utwórz nową kampanię"}
+      title={change ? t("Zmień cel kampanii") : t("Utwórz nową kampanię")}
       onClose={onClose}
       footer={
         <>
           <button type="button" className="ads-btn" onClick={onClose}>
-            Anuluj
+            {t("Anuluj")}
           </button>
           <button type="button" className="ads-btn ads-btn--primary" onClick={() => onPick(sel)}>
-            {change ? "Zmień cel" : "Dalej"}
+            {change ? t("Zmień cel") : t("Dalej")}
           </button>
         </>
       }
     >
-      <h3 className="ads-modal__sub">Wybierz cel kampanii</h3>
+      <h3 className="ads-modal__sub">{t("Wybierz cel kampanii")}</h3>
       <div className="ads-objectives">
         <div className="ads-stack" ref={list} onKeyDown={(e) => e.key === "Enter" && onPick(sel)} onDoubleClick={() => onPick(sel)}>
           {platform.objectives.map((x) => (
-            <Radio key={x.id} name="objective" label={x.label} checked={sel === x.id} onChange={() => setSel(x.id)} />
+            <Radio key={x.id} name="objective" label={t(x.label)} checked={sel === x.id} onChange={() => setSel(x.id)} />
           ))}
         </div>
         <div className="ads-objectives__info">
-          <h4>{o.label}</h4>
-          <p>{o.help}</p>
-          <p className="ads-muted">Dobre do:</p>
+          <h4>{t(o.label)}</h4>
+          <p>{t(o.help)}</p>
+          <p className="ads-muted">{t("Dobre do:")}</p>
           <ul>
             {o.goodFor.map((g) => (
-              <li key={g}>{g}</li>
+              <li key={g}>{t(g)}</li>
             ))}
           </ul>
-          {change && <p className="ads-field__msg ads-field__msg--warn">Zmiana celu przestawi lokalizacje konwersji i cele skuteczności w zestawach reklam.</p>}
+          {change && <p className="ads-field__msg ads-field__msg--warn">{t("Zmiana celu przestawi lokalizacje konwersji i cele skuteczności w zestawach reklam.")}</p>}
         </div>
       </div>
     </Modal>

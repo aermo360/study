@@ -6,6 +6,7 @@ import type { Ad, Aspect } from "@/lib/ads/model";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
 import { labelOf } from "@/lib/ads/platforms/types";
 import { MediaThumb } from "../creative/CreativeArt";
+import { useTx } from "../i18n";
 
 type Where = "feed" | "stories" | "reels";
 
@@ -14,11 +15,12 @@ const FEED_RATIO: Record<Aspect, string> = { "1:1": "1 / 1", "4:5": "4 / 5", "9:
 
 /** Podgląd reklamy w ramce telefonu: kanał, relacje, rolki. Pokazuje ucięcie tekstu i pasy przy złych proporcjach. */
 export function AdPreview({ ad, platform, page }: { ad: Ad; platform: PlatformDef; page: string }) {
+  const t = useTx();
   const [where, setWhere] = useState<Where>("feed");
   const [card, setCard] = useState(0);
   const media = ad.media[Math.min(card, Math.max(ad.media.length - 1, 0))];
   const aspect: Aspect | undefined = media ? (media.kind === "upload" ? media.aspect : aspectOfLibrary(media.id)) : undefined;
-  const cta = labelOf(platform.ctas, ad.cta);
+  const cta = t(labelOf(platform.ctas, ad.cta));
   const limit = platform.limits.primaryText;
   const text = ad.primaryText.length > limit && where === "feed" ? `${ad.primaryText.slice(0, limit)}…` : ad.primaryText;
   const vertical = where !== "feed";
@@ -28,12 +30,12 @@ export function AdPreview({ ad, platform, page }: { ad: Ad; platform: PlatformDe
   return (
     <aside className="ads-side">
       <div className="ads-side__card">
-        <div className="ads-tabs ads-tabs--small" role="tablist" aria-label="Podgląd umiejscowienia">
+        <div className="ads-tabs ads-tabs--small" role="tablist" aria-label={t("Podgląd umiejscowienia")}>
           {(
             [
-              ["feed", "Kanał"],
-              ["stories", "Relacje"],
-              ["reels", "Rolki"],
+              ["feed", t("Kanał")],
+              ["stories", t("Relacje")],
+              ["reels", t("Rolki")],
             ] as const
           ).map(([w, l]) => (
             <button key={w} type="button" role="tab" aria-selected={where === w} className={where === w ? "is-active" : ""} onClick={() => setWhere(w)}>
@@ -47,26 +49,26 @@ export function AdPreview({ ad, platform, page }: { ad: Ad; platform: PlatformDe
               <div className="ads-post__head">
                 <span className="ads-avatar">{avatar}</span>
                 <div>
-                  <strong>{page || "Wybierz stronę"}</strong>
-                  <small>Sponsorowane</small>
+                  <strong>{page || t("Wybierz stronę")}</strong>
+                  <small>{t("Sponsorowane")}</small>
                 </div>
               </div>
               <p className="ads-post__text">
-                {text || <span className="ads-muted">Tekst główny</span>}
-                {ad.primaryText.length > limit && <span className="ads-muted"> Zobacz więcej</span>}
+                {text || <span className="ads-muted">{t("Tekst główny")}</span>}
+                {ad.primaryText.length > limit && <span className="ads-muted"> {t("Zobacz więcej")}</span>}
               </p>
-              <div className={`ads-post__media ads-fit--${fit}`} style={{ aspectRatio: FEED_RATIO[aspect ?? "4:5"] }}>{media ? <MediaThumb media={media} play className="ads-post__img" /> : <div className="ads-post__empty">Dodaj multimedia</div>}</div>
+              <div className={`ads-post__media ads-fit--${fit}`} style={{ aspectRatio: FEED_RATIO[aspect ?? "4:5"] }}>{media ? <MediaThumb media={media} play className="ads-post__img" /> : <div className="ads-post__empty">{t("Dodaj multimedia")}</div>}</div>
               {ad.format === "carousel" && ad.media.length > 1 && (
                 <div className="ads-dots">
                   {ad.media.map((_, i) => (
-                    <button key={i} type="button" aria-label={`Karta ${i + 1}`} className={i === card ? "is-on" : ""} onClick={() => setCard(i)} />
+                    <button key={i} type="button" aria-label={t("Karta {n}", { n: i + 1 })} className={i === card ? "is-on" : ""} onClick={() => setCard(i)} />
                   ))}
                 </div>
               )}
               <div className="ads-post__foot">
                 <div>
-                  <small>{ad.url ? hostOf(ad.url).toUpperCase() : "WITRYNA"}</small>
-                  <strong>{ad.headline || "Nagłówek"}</strong>
+                  <small>{ad.url ? hostOf(ad.url).toUpperCase() : t("WITRYNA")}</small>
+                  <strong>{ad.headline || t("Nagłówek")}</strong>
                   {ad.description && <small>{ad.description}</small>}
                 </div>
                 {ad.cta !== "none" && <span className="ads-post__cta">{cta}</span>}
@@ -74,11 +76,11 @@ export function AdPreview({ ad, platform, page }: { ad: Ad; platform: PlatformDe
             </div>
           ) : (
             <div className={`ads-story ads-fit--${fit}`}>
-              {media ? <MediaThumb media={media} play className="ads-story__img" /> : <div className="ads-post__empty">Dodaj multimedia</div>}
+              {media ? <MediaThumb media={media} play className="ads-story__img" /> : <div className="ads-post__empty">{t("Dodaj multimedia")}</div>}
               <div className="ads-story__top">
                 <span className="ads-avatar">{avatar}</span>
                 <strong>{page}</strong>
-                <small>Sponsorowane</small>
+                <small>{t("Sponsorowane")}</small>
               </div>
               <div className="ads-story__bottom">
                 {where === "reels" && <p>{ad.primaryText.slice(0, 80)}{ad.primaryText.length > 80 ? "…" : ""}</p>}
@@ -87,8 +89,8 @@ export function AdPreview({ ad, platform, page }: { ad: Ad; platform: PlatformDe
             </div>
           )}
         </div>
-        {fit === "letterbox" && <p className="ads-field__msg ads-field__msg--warn">Ta kreacja nie jest pionowa: w relacjach i rolkach pojawią się pasy.</p>}
-        {fit === "crop" && <p className="ads-muted">Pionowa kreacja w kanale zostanie przycięta do 4:5.</p>}
+        {fit === "letterbox" && <p className="ads-field__msg ads-field__msg--warn">{t("Ta kreacja nie jest pionowa: w relacjach i rolkach pojawią się pasy.")}</p>}
+        {fit === "crop" && <p className="ads-muted">{t("Pionowa kreacja w kanale zostanie przycięta do 4:5.")}</p>}
       </div>
     </aside>
   );

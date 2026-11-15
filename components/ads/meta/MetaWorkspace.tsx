@@ -6,9 +6,11 @@ import type { AdsBackend } from "../backend";
 import { libraryAspect } from "@/lib/ads/creatives/library";
 import { applyAll, changeObjective, createWithObjective, newId } from "@/lib/ads/draft";
 import { zl } from "@/lib/ads/format";
+import type { Vars } from "@/lib/ads/i18n";
 import type { Campaign, Decision, Issue } from "@/lib/ads/model";
 import { metaPlatform } from "@/lib/ads/platforms/meta";
 import { BriefPanel, DailyBreakdown, GradeView, PolicyReport, StoreReport } from "../Report";
+import { useAdsLang, useTx } from "../i18n";
 import { Icon, Unavailable } from "../ui";
 import { useWorkspace } from "../useWorkspace";
 import { CampaignTable } from "./CampaignTable";
@@ -19,6 +21,8 @@ import { ReviewDialog } from "./ReviewDialog";
 /** Menedżer reklam Meta dla jednego scenariusza: tabela kampanii, edytor, publikacja, wyniki i rundy. */
 export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { backend: AdsBackend; opened: OpenedScenario; rev: number; onBack: () => void; onChanged: () => void }) {
   const platform = metaPlatform;
+  const t = useTx();
+  const lang = useAdsLang();
   const w = useWorkspace({ backend, opened, rev, onChanged });
   const { scenario: s, rounds, draft, setDraft, saveState, flush, busy, published, publishes, grade, results, message, setMessage, serverIssues, setServerIssues } = w;
 
@@ -30,7 +34,7 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
   /** Problem wybrany w „Przejrzyj i opublikuj”: edytor przewija do jego pola. */
   const [jump, setJump] = useState<Issue | null>(null);
 
-  const issues = useMemo(() => platform.validate(draft, s.today, (id) => libraryAspect(id)), [draft, platform, s.today]);
+  const issues = useMemo(() => platform.validate(draft, s.today, (id) => libraryAspect(id), lang), [draft, platform, s.today, lang]);
 
   const create = (objectiveId: string) => {
     const c = createWithObjective(platform, objectiveId, s.brief.start > s.today ? s.brief.start : s.today, s.client.page, { campaign: newId("c"), adSet: newId("s"), ad: newId("a") });
@@ -75,36 +79,36 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
 
   return (
     <div className={`ads-app ads-meta${brief ? " has-brief" : ""}`}>
-      <aside className="ads-rail" aria-label="Menu">
-        <button type="button" className="ads-rail__btn" title="Wróć do listy zadań" aria-label="Wróć do listy zadań" onClick={() => void flush().then(onBack)}>
+      <aside className="ads-rail" aria-label={t("Menu")}>
+        <button type="button" className="ads-rail__btn" title={t("Wróć do listy zadań")} aria-label={t("Wróć do listy zadań")} onClick={() => void flush().then(onBack)}>
           <Icon name="back" size={20} />
         </button>
-        <button type="button" className="ads-rail__btn is-active" title="Kampanie" aria-label="Kampanie: tabela kampanii" aria-current="page" onClick={() => mode === "editor" && void flush().then(() => setMode("table"))}>
+        <button type="button" className="ads-rail__btn is-active" title={t("Kampanie")} aria-label={t("Kampanie: tabela kampanii")} aria-current="page" onClick={() => mode === "editor" && void flush().then(() => setMode("table"))}>
           <Icon name="chart" size={20} />
         </button>
-        <Unavailable side="right" className="ads-rail__btn" label="Grupy odbiorców" why="Biblioteka grup odbiorców (niestandardowe, podobne) jest poza symulatorem. Grupę odbiorców ustawiasz w zestawie reklam.">
+        <Unavailable side="right" className="ads-rail__btn" label={t("Grupy odbiorców")} why={t("Biblioteka grup odbiorców (niestandardowe, podobne) jest poza symulatorem. Grupę odbiorców ustawiasz w zestawie reklam.")}>
           <Icon name="people" size={20} />
         </Unavailable>
-        <Unavailable side="right" className="ads-rail__btn" label="Ustawienia konta" why="Ustawienia konta, płatności i uprawnienia są poza symulatorem. Budżety są wirtualne.">
+        <Unavailable side="right" className="ads-rail__btn" label={t("Ustawienia konta")} why={t("Ustawienia konta, płatności i uprawnienia są poza symulatorem. Budżety są wirtualne.")}>
           <Icon name="gear" size={20} />
         </Unavailable>
       </aside>
       <div className="ads-main">
         <header className="ads-top">
           <div className="ads-top__title">
-            <strong>Menedżer reklam</strong>
-            <Unavailable className="ads-account" why="W zadaniu masz jedno konto reklamowe: konto klienta z briefu. Przełączanie kont jest poza symulatorem.">
-              {s.client.name} (konto symulacyjne) <Icon name="chevron" size={12} className="ads-rot90" />
+            <strong>{t("Menedżer reklam")}</strong>
+            <Unavailable className="ads-account" why={t("W zadaniu masz jedno konto reklamowe: konto klienta z briefu. Przełączanie kont jest poza symulatorem.")}>
+              {t("{client} (konto symulacyjne)", { client: s.client.name })} <Icon name="chevron" size={12} className="ads-rot90" />
             </Unavailable>
           </div>
           <div className="ads-top__actions">
             {!rounds && (opened.published || published || draft.objective) && (
               <button type="button" className="ads-btn ads-btn--ghost" onClick={doReset}>
-                Zacznij od nowa
+                {t("Zacznij od nowa")}
               </button>
             )}
             <button type="button" className={`ads-btn${brief ? " is-pressed" : ""}`} onClick={() => setBrief((b) => !b)}>
-              <Icon name="brief" size={14} /> Brief klienta
+              <Icon name="brief" size={14} /> {t("Brief klienta")}
             </button>
           </div>
         </header>
@@ -112,7 +116,7 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
         {message && (
           <div className={`ads-banner ads-banner--${message.kind}`} role="status">
             {message.text}
-            <button type="button" className="ads-iconbtn" aria-label="Zamknij" onClick={() => setMessage(null)}>
+            <button type="button" className="ads-iconbtn" aria-label={t("Zamknij")} onClick={() => setMessage(null)}>
               <Icon name="close" size={14} />
             </button>
           </div>
@@ -146,25 +150,23 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
                 {rounds && results && (
                   <div className="ads-roundbar">
                     <div>
-                      <strong>
-                        Dzień {results.day} z {results.lastDay}
-                      </strong>
-                      {!results.final && <span className="ads-muted"> · zmiany w tabeli (włącz/wyłącz, budżet, podmiana kreacji) działają od dnia {results.day + 1}</span>}
+                      <strong>{t("Dzień {day} z {last}", { day: results.day, last: results.lastDay })}</strong>
+                      {!results.final && <span className="ads-muted"> · {t("zmiany w tabeli (włącz/wyłącz, budżet, podmiana kreacji) działają od dnia {day}", { day: results.day + 1 })}</span>}
                     </div>
                     {results.final ? (
-                      <span className="ads-pill ads-pill--done">Kampania zakończona</span>
+                      <span className="ads-pill ads-pill--done">{t("Kampania zakończona")}</span>
                     ) : opened.pacing === "self" ? (
                       <button type="button" className="ads-btn ads-btn--primary" onClick={doNext}>
-                        Następne dni →
+                        {t("Następne dni →")}
                       </button>
                     ) : (
-                      <span className="ads-pill">Kolejne dni przewija prowadzący</span>
+                      <span className="ads-pill">{t("Kolejne dni przewija prowadzący")}</span>
                     )}
                   </div>
                 )}
                 {pendingDecisions.length > 0 && (
                   <div className="ads-banner ads-banner--info">
-                    Zmiany od dnia {results!.day + 1}: {pendingDecisions.map((d) => describe(d, names, results!.current)).join(" · ")}
+                    {t("Zmiany od dnia {day}:", { day: results!.day + 1 })} {pendingDecisions.map((d) => describe(d, names, results!.current, t)).join(" · ")}
                   </div>
                 )}
 
@@ -182,22 +184,22 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
                   available={s.creatives}
                 />
 
-                {!rounds && published && saveState !== "saved" && <p className="ads-muted">Masz niezapisane zmiany w szkicu.</p>}
+                {!rounds && published && saveState !== "saved" && <p className="ads-muted">{t("Masz niezapisane zmiany w szkicu.")}</p>}
                 {!rounds && published && (
                   <p className="ads-muted">
-                    Opublikowana wersja ma wyniki z 7 dni. Możesz edytować szkic i opublikować ponownie (publikacja nr {publishes + 1} = maks. {Math.round(Math.max(0.7, 1 - 0.1 * publishes) * 100)}% punktów).
+                    {t("Opublikowana wersja ma wyniki z 7 dni. Możesz edytować szkic i opublikować ponownie (publikacja nr {n} = maks. {pct}% punktów).", { n: publishes + 1, pct: Math.round(Math.max(0.7, 1 - 0.1 * publishes) * 100) })}
                   </p>
                 )}
 
                 {results && (
                   <div className="ads-grid">
-                    {grade && !rounds && <GradeView grade={grade} publishes={publishes} maxPoints={s.maxPoints} title={s.kind === "fix" ? "Ocena: co udało się naprawić" : "Ocena kampanii"} />}
-                    {rounds && results.grade && <GradeView grade={results.grade} maxPoints={s.maxPoints} title="Ocena rund optymalizacji" />}
+                    {grade && !rounds && <GradeView grade={grade} publishes={publishes} maxPoints={s.maxPoints} title={s.kind === "fix" ? t("Ocena: co udało się naprawić") : t("Ocena kampanii")} />}
+                    {rounds && results.grade && <GradeView grade={results.grade} maxPoints={s.maxPoints} title={t("Ocena rund optymalizacji")} />}
                     <div className="ads-stack">
                       <StoreReport sim={results.sim} scenario={s} />
                       {rounds && results.final && results.lessons.length > 0 && (
                         <section className="ads-card">
-                          <h3>Co było do zauważenia</h3>
+                          <h3>{t("Co było do zauważenia")}</h3>
                           <ul>
                             {results.lessons.map((l) => (
                               <li key={l}>{l}</li>
@@ -205,7 +207,7 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
                           </ul>
                           {results.passiveProfit !== null && (
                             <p className="ads-muted">
-                              Bez decyzji: {zl(results.passiveProfit)} · decyzje wzorcowe: {zl(results.oracleProfit ?? 0)}
+                              {t("Bez decyzji: {passive} · decyzje wzorcowe: {oracle}", { passive: zl(results.passiveProfit), oracle: zl(results.oracleProfit ?? 0) })}
                             </p>
                           )}
                         </section>
@@ -256,9 +258,9 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
   );
 }
 
-function describe(d: Decision, names: Record<string, string>, c: Campaign): string {
+function describe(d: Decision, names: Record<string, string>, c: Campaign, t: (pl: string, vars?: Vars) => string): string {
   const name = names[d.target] ?? c.adSets.find((s) => s.id === d.target)?.name ?? (c.id === d.target ? c.name : d.target);
-  if (d.kind === "toggle") return `${d.on ? "włącz" : "wyłącz"} „${name}”`;
-  if (d.kind === "budget") return `budżet „${name}” → ${zl(d.amount)}`;
-  return `nowa kreacja w „${name}”`;
+  if (d.kind === "toggle") return d.on ? t("włącz „{name}”", { name }) : t("wyłącz „{name}”", { name });
+  if (d.kind === "budget") return t("budżet „{name}” → {amount}", { name, amount: zl(d.amount) });
+  return t("nowa kreacja w „{name}”", { name });
 }

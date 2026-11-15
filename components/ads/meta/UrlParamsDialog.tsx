@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useTx } from "../i18n";
 import { Field, Modal } from "../ui";
 import { useDialogKeys } from "./helpers";
 
 /** Kreator parametrów UTM (jak „Utwórz parametr adresu URL” w menedżerze reklam). */
 export function UrlParamsDialog({ value, campaignName, onClose, onDone, source = "facebook" }: { value: string; campaignName: string; onClose: () => void; onDone: (v: string) => void; source?: string }) {
+  const t = useTx();
   useDialogKeys(onClose);
   const current = new URLSearchParams(value);
   /** Pozostałe parametry (np. ref=…, utm_term) zostają w adresie. */
@@ -34,24 +36,24 @@ export function UrlParamsDialog({ value, campaignName, onClose, onDone, source =
   );
   return (
     <Modal
-      title="Utwórz parametry adresu URL"
+      title={t("Utwórz parametry adresu URL")}
       onClose={onClose}
       footer={
         <>
           <button type="button" className="ads-btn" onClick={onClose}>
-            Anuluj
+            {t("Anuluj")}
           </button>
           <button type="button" className="ads-btn ads-btn--primary" onClick={() => onDone(out)}>
-            Zastosuj
+            {t("Zastosuj")}
           </button>
         </>
       }
     >
-      {row("utm_source", "Źródło kampanii (utm_source)", `Skąd przychodzi ruch, np. ${source}.`)}
-      {row("utm_medium", "Medium kampanii (utm_medium)", "Rodzaj ruchu, np. paid_social, cpc.")}
-      {row("utm_campaign", "Nazwa kampanii (utm_campaign)", "Krótko, bez spacji i polskich znaków.")}
-      {row("utm_content", "Treść kampanii (utm_content)", "Opcjonalnie: wariant reklamy, np. film_mechanik.")}
-      <p className="ads-muted">Podgląd: <code>{out || "—"}</code></p>
+      {row("utm_source", t("Źródło kampanii (utm_source)"), t("Skąd przychodzi ruch, np. {source}.", { source }))}
+      {row("utm_medium", t("Medium kampanii (utm_medium)"), t("Rodzaj ruchu, np. paid_social, cpc."))}
+      {row("utm_campaign", t("Nazwa kampanii (utm_campaign)"), t("Krótko, bez spacji i polskich znaków."))}
+      {row("utm_content", t("Treść kampanii (utm_content)"), t("Opcjonalnie: wariant reklamy, np. film_mechanik."))}
+      <p className="ads-muted">{t("Podgląd:")} <code>{out || "—"}</code></p>
     </Modal>
   );
 }
