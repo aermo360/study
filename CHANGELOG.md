@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.48.0] - 2026-11-15
+
+### Added
+- „Wojna agencji” w całości po ukraińsku i rosyjsku: briefy klientów (także finału „Zamknięci”), ocena kampanii z „Jak poprawić”, komunikaty moderacji, opisy kreacji, lokalizacje i zainteresowania oraz menedżer Reddita (podpowiedzi i walidacja; etykiety pól Reddita zostają po angielsku jak w oryginale). Ocena jest liczona w języku gracza przy każdym odczycie, a punkty pochodzą z zapisu, więc gracz po polsku i po ukraińsku widzi ten sam wynik. Odmiana miast po ukraińsku i rosyjsku w `lib/ads/scenarios/cities.ts`.
+- Test `lib/ads/scenario-lang.test.ts`: w każdym wariancie scenariusza wersje uk/ru mają te same liczby, prawdę briefu, wzorzec, kampanię startową i punkty oceny co polska.
+
+### Changed
+- Wspólny brief finału w grze agencji pochodzi z `bossSharedBrief(lang)` (bez akapitu tylko o pikselu Meta).
+- Dane rynku zostają po polsku (frazy wyszukiwania, słowa kluczowe, teksty reklam we wzorcach, adresy), a cytowane polskie teksty reklam w objaśnieniach mają krótkie tłumaczenie w nawiasie.
+
 ## [0.47.0] - 2026-11-15
 
 ### Added

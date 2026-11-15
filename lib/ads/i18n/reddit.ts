@@ -147,7 +147,6 @@ export const UK: Record<string, string> = {
   "Treść posta pod nagłówkiem. W poście tekstowym to cała treść: można opisać historię firmy, specyfikację, zaprosić do pytań.":
     "Текст поста під заголовком. У текстовому пості це весь зміст: можна описати історію компанії, характеристики, запросити до запитань.",
   "Ton jak z ulotki ({words}). Na Reddicie to zbiera minusy.": "Тон як у рекламній листівці ({words}). На Reddit це збирає мінуси.",
-  "WIELKIE LITERY": "ВЕЛИКІ ЛІТЕРИ",
   "Komentarze pod reklamą to szansa i ryzyko. Gdy marka odpowiada na pytania, rozmowa działa jak opinie i podnosi zaufanie. Pod nachalnym postem pierwsze, co widać, to drwiny. Włączaj, gdy ktoś w firmie będzie odpowiadał.":
     "Коментарі під рекламою — це і шанс, і ризик. Коли бренд відповідає на запитання, розмова працює як відгуки й підвищує довіру. Під нав’язливим постом перше, що видно, — глузування. Вмикайте, коли хтось у компанії відповідатиме.",
   "Przycisk w pasku linku pod postem. Ma pasować do tego, co odbiorca ma zrobić.": "Кнопка в панелі посилання під постом. Має відповідати тому, що користувач має зробити.",
@@ -403,7 +402,6 @@ export const RU: Record<string, string> = {
   "Treść posta pod nagłówkiem. W poście tekstowym to cała treść: można opisać historię firmy, specyfikację, zaprosić do pytań.":
     "Текст поста под заголовком. В текстовом посте это всё содержание: можно описать историю компании, характеристики, пригласить задавать вопросы.",
   "Ton jak z ulotki ({words}). Na Reddicie to zbiera minusy.": "Тон как в рекламной листовке ({words}). На Reddit это собирает минусы.",
-  "WIELKIE LITERY": "ЗАГЛАВНЫЕ БУКВЫ",
   "Komentarze pod reklamą to szansa i ryzyko. Gdy marka odpowiada na pytania, rozmowa działa jak opinie i podnosi zaufanie. Pod nachalnym postem pierwsze, co widać, to drwiny. Włączaj, gdy ktoś w firmie będzie odpowiadał.":
     "Комментарии под рекламой — это и шанс, и риск. Когда бренд отвечает на вопросы, разговор работает как отзывы и повышает доверие. Под навязчивым постом первое, что видно, — насмешки. Включайте, когда кто-то в компании будет отвечать.",
   "Przycisk w pasku linku pod postem. Ma pasować do tego, co odbiorca ma zrobić.": "Кнопка в панели ссылки под постом. Должна соответствовать тому, что пользователь должен сделать.",
