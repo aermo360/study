@@ -7,8 +7,10 @@ import type { Campaign } from "@/lib/ads/model";
 import { adStrength, STRENGTH_LABEL } from "@/lib/ads/platforms/google";
 import { LEVEL_LABEL, type KeywordRow, type Level, type TermRow } from "@/lib/ads/search";
 import type { EntityResult, SimResult } from "@/lib/ads/simulate";
+import { useFmt, useTx } from "../i18n";
 import { Icon, InfoTip, Toggle } from "../ui";
 import { combination } from "./AdPreview";
+import type { T } from "./parts";
 
 export type View = "overview" | "campaigns" | "adgroups" | "ads" | "keywords" | "terms" | "negatives";
 
@@ -34,15 +36,16 @@ type Sort = { key: string; desc: boolean } | null;
 type Sorter = { sort: Sort; onSort: (key: string, numeric: boolean) => void };
 type Filter = { q: string; setQ: (q: string) => void; shown: number; total: number };
 
-const METRICS = [
-  ["impressions", "Wyśw."],
-  ["clicks", "Kliknięcia"],
-  ["ctr", "CTR"],
-  ["cpc", "Śr. CPC"],
-  ["cost", "Koszt"],
-  ["conversions", "Konwersje"],
-  ["cpa", "Koszt/konw."],
-] as const;
+const metricsOf = (t: T) =>
+  [
+    ["impressions", t("Wyśw.")],
+    ["clicks", t("Kliknięcia")],
+    ["ctr", t("CTR")],
+    ["cpc", t("Śr. CPC")],
+    ["cost", t("Koszt")],
+    ["conversions", t("Konwersje")],
+    ["cpa", t("Koszt/konw.")],
+  ] as const;
 
 /** Wartość kolumny metryki do sortowania (null = „—”, zawsze na końcu). */
 function metric(m: M | null, key: string): number | null {
@@ -73,21 +76,22 @@ function useRows<T>(rows: T[], value: (r: T, key: string) => number | string | n
   return { rows: sorted, sorter: { sort, onSort } as Sorter, filter: { q, setQ, shown: sorted.length, total: rows.length } as Filter };
 }
 
-function Th({ k, label, t, numeric, tip }: { k: string; label: string; t?: Sorter; numeric?: boolean; tip?: ReactNode }) {
-  if (!t) {
+function Th({ k, label, t: sorter, numeric, tip }: { k: string; label: string; t?: Sorter; numeric?: boolean; tip?: ReactNode }) {
+  const t = useTx();
+  if (!sorter) {
     return (
       <th className={numeric ? "num" : undefined}>
         {label} {tip}
       </th>
     );
   }
-  const on = t.sort?.key === k;
+  const on = sorter.sort?.key === k;
   return (
-    <th className={numeric ? "num" : undefined} aria-sort={on ? (t.sort!.desc ? "descending" : "ascending") : undefined}>
-      <button type="button" className={`gg-sort${on ? " is-on" : ""}`} onClick={() => t.onSort(k, !!numeric)} title={`Sortuj według: ${label}`}>
+    <th className={numeric ? "num" : undefined} aria-sort={on ? (sorter.sort!.desc ? "descending" : "ascending") : undefined}>
+      <button type="button" className={`gg-sort${on ? " is-on" : ""}`} onClick={() => sorter.onSort(k, !!numeric)} title={t("Sortuj według: {column}", { column: label })}>
         {label}
         <span className="gg-sort__arrow" aria-hidden>
-          {on ? (t.sort!.desc ? "↓" : "↑") : "↕"}
+          {on ? (sorter.sort!.desc ? "↓" : "↑") : "↕"}
         </span>
       </button>
       {tip}
@@ -96,18 +100,20 @@ function Th({ k, label, t, numeric, tip }: { k: string; label: string; t?: Sorte
 }
 
 /** Kolumny metryk jak w Google Ads: Wyśw., Interakcje, CTR, Śr. CPC, Koszt, Konwersje, Koszt/konw. */
-function MetricHead({ t }: { t?: Sorter }) {
+function MetricHead({ t: sorter }: { t?: Sorter }) {
+  const t = useTx();
   return (
     <>
-      {METRICS.map(([k, label]) => (
-        <Th key={k} k={k} label={label} t={t} numeric />
+      {metricsOf(t).map(([k, label]) => (
+        <Th key={k} k={k} label={label} t={sorter} numeric />
       ))}
     </>
   );
 }
 
 function MetricCells({ m }: { m: M | null }) {
-  if (!m) return <td className="num" colSpan={7} style={{ color: "var(--ads-google-muted)" }}>Brak danych</td>;
+  const t = useTx();
+  if (!m) return <td className="num" colSpan={7} style={{ color: "var(--ads-google-muted)" }}>{t("Brak danych")}</td>;
   return (
     <>
       <td className="num">{num(m.impressions)}</td>
@@ -122,19 +128,22 @@ function MetricCells({ m }: { m: M | null }) {
 }
 
 function Status({ on, draftOnly, entity }: { on: boolean; draftOnly: boolean; entity?: EntityResult }) {
-  if (draftOnly) return <span className="gg-status gg-status--draft">Wersja robocza</span>;
-  if (!on) return <span className="gg-status gg-status--off">Wstrzymana</span>;
-  if (entity && entity.total.impressions < 1) return <span className="gg-status gg-status--warn">Nie wyświetla się</span>;
-  return <span className="gg-status">Kwalifikuje się</span>;
+  const t = useTx();
+  if (draftOnly) return <span className="gg-status gg-status--draft">{t("Wersja robocza")}</span>;
+  if (!on) return <span className="gg-status gg-status--off">{t("Wstrzymana")}</span>;
+  if (entity && entity.total.impressions < 1) return <span className="gg-status gg-status--warn">{t("Nie wyświetla się")}</span>;
+  return <span className="gg-status">{t("Kwalifikuje się")}</span>;
 }
 
 /** Przełącznik włącz/wstrzymaj w wierszu; bez `sw` (rundy, panel prowadzącego) komórka zostaje pusta. */
 function OnOff({ id, name, sw }: { id: string; name: string; sw?: Switch }) {
+  const t = useTx();
   const on = sw?.on(id);
-  return <td>{on !== undefined && <Toggle on={on} onChange={(v) => sw!.set(id, v)} label={`Włącz albo wstrzymaj: ${name}`} />}</td>;
+  return <td>{on !== undefined && <Toggle on={on} onChange={(v) => sw!.set(id, v)} label={t("Włącz albo wstrzymaj: {name}", { name })} />}</td>;
 }
 
 function Wrap({ title, toolbar, filter, children }: { title?: string; toolbar?: ReactNode; filter?: Filter; children: ReactNode }) {
+  const t = useTx();
   return (
     <div className="gg-tablecard">
       {(title || toolbar || filter) && (
@@ -144,11 +153,9 @@ function Wrap({ title, toolbar, filter, children }: { title?: string; toolbar?: 
           {filter && filter.total > 0 && (
             <label className="gg-filter">
               <Icon name="search" size={16} />
-              <input type="search" placeholder="Filtruj wiersze" aria-label="Filtruj wiersze tabeli" value={filter.q} onChange={(e) => filter.setQ(e.target.value)} onKeyDown={(e) => e.key === "Escape" && filter.setQ("")} />
+              <input type="search" placeholder={t("Filtruj wiersze")} aria-label={t("Filtruj wiersze tabeli")} value={filter.q} onChange={(e) => filter.setQ(e.target.value)} onKeyDown={(e) => e.key === "Escape" && filter.setQ("")} />
               {filter.q && (
-                <small>
-                  {filter.shown} z {filter.total}
-                </small>
+                <small>{t("{shown} z {total}", { shown: filter.shown, total: filter.total })}</small>
               )}
             </label>
           )}
@@ -161,29 +168,36 @@ function Wrap({ title, toolbar, filter, children }: { title?: string; toolbar?: 
 }
 
 function NoMatch({ cols, filter }: { cols: number; filter: Filter }) {
+  const t = useTx();
   if (filter.total === 0 || filter.shown > 0) return null;
   return (
     <tr>
       <td colSpan={cols} className="gg-table__empty">
-        Żaden wiersz nie pasuje do filtra „{filter.q}”.{" "}
+        {t("Żaden wiersz nie pasuje do filtra „{q}”.", { q: filter.q })}{" "}
         <button type="button" className="gg-link" onClick={() => filter.setQ("")}>
-          Wyczyść filtr
+          {t("Wyczyść filtr")}
         </button>
       </td>
     </tr>
   );
 }
 
-const STRATEGY: Record<string, string> = { conversions: "Maks. liczba konwersji", conversion_value: "Maks. wartość konwersji", clicks: "Maks. liczba kliknięć", impression_share: "Docelowy udział w wyświetleniach" };
+const strategyOf = (t: T): Record<string, string> => ({
+  conversions: t("Maks. liczba konwersji"),
+  conversion_value: t("Maks. wartość konwersji"),
+  clicks: t("Maks. liczba kliknięć"),
+  impression_share: t("Docelowy udział w wyświetleniach"),
+});
 
 export function CampaignsTable({ c, sim, draftOnly, onEdit, onCreate, range = null, sw }: { c: Campaign | null; sim: SimResult | null; draftOnly: boolean; onEdit?: () => void; onCreate?: () => void; range?: DayRange; sw?: Switch }) {
+  const t = useTx();
   const share = sim?.search?.share;
   return (
     <Wrap
       toolbar={
         onCreate && (
           <button type="button" className="gg-btn gg-btn--primary gg-btn--pill" onClick={onCreate}>
-            <Icon name="plus" size={16} /> Nowa kampania
+            <Icon name="plus" size={16} /> {t("Nowa kampania")}
           </button>
         )
       }
@@ -192,14 +206,15 @@ export function CampaignsTable({ c, sim, draftOnly, onEdit, onCreate, range = nu
         <thead>
           <tr>
             <th />
-            <th>Kampania</th>
-            <th className="num">Budżet</th>
-            <th>Stan</th>
-            <th>Typ kampanii</th>
-            <th>Strategia ustalania stawek</th>
+            <th>{t("Kampania")}</th>
+            <th className="num">{t("Budżet")}</th>
+            <th>{t("Stan")}</th>
+            <th>{t("Typ kampanii")}</th>
+            <th>{t("Strategia ustalania stawek")}</th>
             <MetricHead />
             <th className="num">
-              Udział w wyśw. w sieci wyszuk. <InfoTip>Jaką część wyszukiwań, przy których reklama mogła się wyświetlić, faktycznie zdobyła. Reszta to udział utracony z powodu rankingu (stawka × Wynik jakości) albo budżetu. Liczony zawsze za cały okres.</InfoTip>
+              {t("Udział w wyśw. w sieci wyszuk.")}{" "}
+              <InfoTip>{t("Jaką część wyszukiwań, przy których reklama mogła się wyświetlić, faktycznie zdobyła. Reszta to udział utracony z powodu rankingu (stawka × Wynik jakości) albo budżetu. Liczony zawsze za cały okres.")}</InfoTip>
             </th>
           </tr>
         </thead>
@@ -207,27 +222,27 @@ export function CampaignsTable({ c, sim, draftOnly, onEdit, onCreate, range = nu
           {!c ? (
             <tr>
               <td colSpan={14} className="gg-table__empty">
-                Nie masz jeszcze kampanii. Kliknij „Nowa kampania” albo „Utwórz” po lewej.
+                {t("Nie masz jeszcze kampanii. Kliknij „Nowa kampania” albo „Utwórz” po lewej.")}
               </td>
             </tr>
           ) : (
             <tr className={c.on ? "" : "is-off"}>
-              <OnOff id={c.id} name={c.name || "kampania"} sw={sw} />
+              <OnOff id={c.id} name={c.name || t("kampania")} sw={sw} />
               <td className="gg-table__name">
                 {onEdit ? (
                   <button type="button" className="gg-link" onClick={onEdit}>
-                    {c.name || "Kampania bez nazwy"}
+                    {c.name || t("Kampania bez nazwy")}
                   </button>
                 ) : (
                   c.name
                 )}
               </td>
-              <td className="num">{c.budget?.amount ? `${zl(c.budget.amount)}/dzień` : "—"}</td>
+              <td className="num">{c.budget?.amount ? t("{amount}/dzień", { amount: zl(c.budget.amount) }) : "—"}</td>
               <td>
                 <Status on={c.on} draftOnly={draftOnly} entity={sim?.campaign} />
               </td>
-              <td>Sieć wyszukiwania</td>
-              <td>{c.google ? STRATEGY[c.google.focus] : "—"}</td>
+              <td>{t("Sieć wyszukiwania")}</td>
+              <td>{c.google ? strategyOf(t)[c.google.focus] : "—"}</td>
               <MetricCells m={draftOnly ? null : fromEntity(sim?.campaign, range)} />
               <td className="num">{draftOnly || !share ? "—" : share.won < 0.1 ? "< 10%" : pct(share.won, 0)}</td>
             </tr>
@@ -239,6 +254,7 @@ export function CampaignsTable({ c, sim, draftOnly, onEdit, onCreate, range = nu
 }
 
 export function AdGroupsTable({ c, sim, draftOnly, onEdit, range = null, sw }: { c: Campaign; sim: SimResult | null; draftOnly: boolean; onEdit?: (adSetId: string) => void; range?: DayRange; sw?: Switch }) {
+  const t = useTx();
   const mOf = (id: string) => (draftOnly ? null : fromEntity(sim?.adSets.find((x) => x.id === id), range));
   const { rows, sorter, filter } = useRows(
     c.adSets,
@@ -251,10 +267,10 @@ export function AdGroupsTable({ c, sim, draftOnly, onEdit, range = null, sw }: {
         <thead>
           <tr>
             <th />
-            <Th k="name" label="Grupa reklam" t={sorter} />
-            <th>Stan</th>
-            <Th k="kw" label="Słowa kluczowe" t={sorter} numeric />
-            <Th k="bid" label="Domyślna maks. CPC" t={sorter} numeric />
+            <Th k="name" label={t("Grupa reklam")} t={sorter} />
+            <th>{t("Stan")}</th>
+            <Th k="kw" label={t("Słowa kluczowe")} t={sorter} numeric />
+            <Th k="bid" label={t("Domyślna maks. CPC")} t={sorter} numeric />
             <MetricHead t={sorter} />
           </tr>
         </thead>
@@ -287,6 +303,7 @@ export function AdGroupsTable({ c, sim, draftOnly, onEdit, range = null, sw }: {
 }
 
 export function AdsTable({ c, sim, draftOnly, business, onEdit, range = null, sw }: { c: Campaign; sim: SimResult | null; draftOnly: boolean; business: string; onEdit?: (adSetId: string, adId: string) => void; range?: DayRange; sw?: Switch }) {
+  const t = useTx();
   const all = c.adSets.flatMap((s) => s.ads.map((a, i) => ({ s, a, i, comb: a.rsa ? combination(a.rsa, 0, 3, 2) : { heads: [], descs: [] }, strength: adStrength(a.rsa, s.keywords ?? []) })));
   const mOf = (id: string) => (draftOnly ? null : fromEntity(sim?.ads.find((x) => x.id === id), range));
   const ORDER = ["incomplete", "poor", "average", "good", "excellent"];
@@ -301,10 +318,10 @@ export function AdsTable({ c, sim, draftOnly, business, onEdit, range = null, sw
         <thead>
           <tr>
             <th />
-            <th>Reklama</th>
-            <Th k="group" label="Grupa reklam" t={sorter} />
-            <th>Stan</th>
-            <Th k="strength" label="Siła reklamy" t={sorter} numeric />
+            <th>{t("Reklama")}</th>
+            <Th k="group" label={t("Grupa reklam")} t={sorter} />
+            <th>{t("Stan")}</th>
+            <Th k="strength" label={t("Siła reklamy")} t={sorter} numeric />
             <MetricHead t={sorter} />
           </tr>
         </thead>
@@ -319,7 +336,7 @@ export function AdsTable({ c, sim, draftOnly, business, onEdit, range = null, sw
             }
             return (
               <tr key={a.id} className={a.on && s.on ? "" : "is-off"}>
-                <OnOff id={a.id} name={`${s.name}, reklama ${i + 1}`} sw={sw} />
+                <OnOff id={a.id} name={t("{group}, reklama {n}", { group: s.name, n: i + 1 })} sw={sw} />
                 <td style={{ minWidth: 300, maxWidth: 420 }}>
                   <div className="gg-help">Sponsorowane · {business}</div>
                   <div style={{ color: "var(--ads-google-serp-link)", fontSize: 15 }}>{comb.heads.join(" | ") || "—"}</div>
@@ -327,7 +344,7 @@ export function AdsTable({ c, sim, draftOnly, business, onEdit, range = null, sw
                   <div style={{ fontSize: 13 }}>{comb.descs.join(" ")}</div>
                   {onEdit && (
                     <button type="button" className="gg-link gg-link--small" onClick={() => onEdit(s.id, a.id)}>
-                      <Icon name="pencil" size={13} /> Edytuj reklamę
+                      <Icon name="pencil" size={13} /> {t("Edytuj reklamę")}
                     </button>
                   )}
                 </td>
@@ -335,7 +352,7 @@ export function AdsTable({ c, sim, draftOnly, business, onEdit, range = null, sw
                 <td>
                   <Status on={a.on && s.on} draftOnly={draftOnly} entity={sim?.ads.find((x) => x.id === a.id)} />
                 </td>
-                <td>{STRENGTH_LABEL[strength.level]}</td>
+                <td>{t(STRENGTH_LABEL[strength.level])}</td>
                 <MetricCells m={mOf(a.id)} />
               </tr>
             );
@@ -346,21 +363,27 @@ export function AdsTable({ c, sim, draftOnly, business, onEdit, range = null, sw
   );
 }
 
-const lvl = (l: Level) => <span className={`gg-level--${l}`}>{LEVEL_LABEL[l]}</span>;
-
 /** Wynik jakości w komórce tabeli z dymkiem: oczekiwany CTR, trafność reklamy, jakość strony docelowej. */
 function QsCell({ k }: { k: KeywordRow }) {
+  const t = useTx();
+  const lvl = (l: Level) => <span className={`gg-level--${l}`}>{t(LEVEL_LABEL[l])}</span>;
   const cls = k.qs <= 4 ? "gg-qs--low" : k.qs <= 6 ? "gg-qs--mid" : "gg-qs--high";
   return (
     <span className={`gg-qs ${cls}`}>
       <b>{k.qs}/10</b>
-      <InfoTip label="Składowe Wyniku jakości">
+      <InfoTip label={t("Składowe Wyniku jakości")}>
         <span className="gg-qsbox">
-          <strong>Wynik jakości: {k.qs}/10</strong>
-          <span>Oczekiwany CTR: {lvl(k.ctr)}</span>
-          <span>Trafność reklamy: {lvl(k.relevance)}</span>
-          <span>Jakość strony docelowej: {lvl(k.landing)}</span>
-          <small>Oczekiwany CTR spada, gdy słowo łapie wiele niepowiązanych zapytań. Trafność rośnie, gdy słowo jest w nagłówkach. Strona docelowa ma odpowiadać na zapytanie.</small>
+          <strong>{t("Wynik jakości: {n}/10", { n: k.qs })}</strong>
+          <span>
+            {t("Oczekiwany CTR:")} {lvl(k.ctr)}
+          </span>
+          <span>
+            {t("Trafność reklamy:")} {lvl(k.relevance)}
+          </span>
+          <span>
+            {t("Jakość strony docelowej:")} {lvl(k.landing)}
+          </span>
+          <small>{t("Oczekiwany CTR spada, gdy słowo łapie wiele niepowiązanych zapytań. Trafność rośnie, gdy słowo jest w nagłówkach. Strona docelowa ma odpowiadać na zapytanie.")}</small>
         </span>
       </InfoTip>
     </span>
@@ -369,16 +392,18 @@ function QsCell({ k }: { k: KeywordRow }) {
 
 /** Uwaga pod tabelami słów i haseł, gdy w nagłówku wybrano jeden dzień: te raporty są zawsze za cały okres. */
 function RangeNote({ range }: { range: DayRange }) {
+  const t = useTx();
   if (!range) return null;
   return (
     <div className="gg-note" style={{ margin: 12 }}>
       <Icon name="calendar" size={18} />
-      <span>Ten raport w symulatorze pokazuje zawsze cały okres kampanii. Zakres dat z nagłówka zmienia tabele kampanii, grup reklam i reklam.</span>
+      <span>{t("Ten raport w symulatorze pokazuje zawsze cały okres kampanii. Zakres dat z nagłówka zmienia tabele kampanii, grup reklam i reklam.")}</span>
     </div>
   );
 }
 
 export function KeywordsTable({ c, sim, draftOnly, onEdit, range = null }: { c: Campaign; sim: SimResult | null; draftOnly: boolean; onEdit?: (adSetId: string) => void; range?: DayRange }) {
+  const t = useTx();
   const report = sim?.search?.keywords ?? [];
   const all = c.adSets.flatMap((s) => (s.keywords ?? []).map((raw) => ({ s, raw, k: parseKeyword(raw), row: report.find((r) => r.adSetId === s.id && r.raw === raw) })));
   const mOf = (row: KeywordRow | undefined): M | null => (draftOnly || !row ? null : row);
@@ -388,21 +413,21 @@ export function KeywordsTable({ c, sim, draftOnly, onEdit, range = null }: { c: 
     (r) => `${r.raw} ${r.s.name}`,
   );
   return (
-    <Wrap title="Słowa kluczowe do wyszukiwania" filter={filter}>
+    <Wrap title={t("Słowa kluczowe do wyszukiwania")} filter={filter}>
       <RangeNote range={range} />
       <table className="gg-table">
         <thead>
           <tr>
-            <Th k="kw" label="Słowo kluczowe" t={sorter} />
-            <Th k="match" label="Typ dopasowania" t={sorter} />
-            <Th k="group" label="Grupa reklam" t={sorter} />
-            <th>Stan</th>
+            <Th k="kw" label={t("Słowo kluczowe")} t={sorter} />
+            <Th k="match" label={t("Typ dopasowania")} t={sorter} />
+            <Th k="group" label={t("Grupa reklam")} t={sorter} />
+            <th>{t("Stan")}</th>
             <Th
               k="qs"
-              label="Wynik jakości"
+              label={t("Wynik jakości")}
               t={sorter}
               numeric
-              tip={<InfoTip>Ocena 1–10 z trzech składowych (kliknij „i” przy wyniku w wierszu). Ranking reklamy = stawka × Wynik jakości, więc wyższy wynik to lepsza pozycja i niższy koszt kliknięcia.</InfoTip>}
+              tip={<InfoTip>{t("Ocena 1–10 z trzech składowych (kliknij „i” przy wyniku w wierszu). Ranking reklamy = stawka × Wynik jakości, więc wyższy wynik to lepsza pozycja i niższy koszt kliknięcia.")}</InfoTip>}
             />
             <MetricHead t={sorter} />
           </tr>
@@ -411,7 +436,7 @@ export function KeywordsTable({ c, sim, draftOnly, onEdit, range = null }: { c: 
           {all.length === 0 && (
             <tr>
               <td colSpan={12} className="gg-table__empty">
-                Brak słów kluczowych.
+                {t("Brak słów kluczowych.")}
               </td>
             </tr>
           )}
@@ -420,16 +445,24 @@ export function KeywordsTable({ c, sim, draftOnly, onEdit, range = null }: { c: 
             <tr key={`${s.id}-${raw}`} className={s.on ? "" : "is-off"}>
               <td className="gg-table__name">
                 {onEdit ? (
-                  <button type="button" className="gg-link" title="Edytuj słowa kluczowe tej grupy reklam" onClick={() => onEdit(s.id)}>
+                  <button type="button" className="gg-link" title={t("Edytuj słowa kluczowe tej grupy reklam")} onClick={() => onEdit(s.id)}>
                     {raw}
                   </button>
                 ) : (
                   raw
                 )}
               </td>
-              <td>{k ? MATCH_LABEL[k.match] : "—"}</td>
+              <td>{k ? t(MATCH_LABEL[k.match]) : "—"}</td>
               <td>{s.name}</td>
-              <td>{draftOnly ? <span className="gg-status gg-status--draft">Wersja robocza</span> : row && row.qs <= 3 ? <span className="gg-status gg-status--warn">Rzadko wyświetlane (niski Wynik jakości)</span> : <Status on={s.on} draftOnly={false} />}</td>
+              <td>
+                {draftOnly ? (
+                  <span className="gg-status gg-status--draft">{t("Wersja robocza")}</span>
+                ) : row && row.qs <= 3 ? (
+                  <span className="gg-status gg-status--warn">{t("Rzadko wyświetlane (niski Wynik jakości)")}</span>
+                ) : (
+                  <Status on={s.on} draftOnly={false} />
+                )}
+              </td>
               <td className="num">{row ? <QsCell k={row} /> : "—"}</td>
               <MetricCells m={mOf(row)} />
             </tr>
@@ -462,6 +495,8 @@ export function TermsTable({
   pending?: { campaign: Campaign; label: string };
   range?: DayRange;
 }) {
+  const t = useTx();
+  const fmt = useFmt();
   const report: TermRow[] = sim?.search?.terms ?? [];
   const [picked, setPicked] = useState<string[]>([]);
   const [match, setMatch] = useState<"exact" | "phrase" | "broad">("exact");
@@ -469,43 +504,43 @@ export function TermsTable({
   const { rows, sorter, filter } = useRows(report, (r, k) => (k === "term" ? r.text : k === "group" ? (c.adSets.find((s) => s.id === r.adSetId)?.name ?? null) : metric(r, k)), (r) => `${r.text} ${r.raw ?? ""}`);
   const total = rows.reduce((a, r) => ({ impressions: a.impressions + r.impressions, clicks: a.clicks + r.clicks, cost: a.cost + r.cost, conversions: a.conversions + r.conversions }), ZERO);
   const can = !!(onAddKeywords || onAddNegatives);
-  const toggle = (t: string) => setPicked((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]));
+  const toggle = (term: string) => setPicked((p) => (p.includes(term) ? p.filter((x) => x !== term) : [...p, term]));
   const visible = rows.map((r) => r.text);
   const allPicked = visible.length > 0 && visible.every((t) => picked.includes(t));
   const pendingNeg = new Set((pending?.campaign.google?.negatives ?? []).map((n) => parseKeyword(n)?.text));
   const pendingKw = new Set((pending?.campaign.adSets ?? []).flatMap((s) => s.keywords ?? []).map((k) => parseKeyword(k)?.text));
   const targetGroup = c.adSets.some((s) => s.id === group) ? group : (c.adSets[0]?.id ?? "");
   return (
-    <Wrap title="Wyszukiwane hasła" filter={filter}>
+    <Wrap title={t("Wyszukiwane hasła")} filter={filter}>
       {picked.length > 0 && can && (
         <div className="gg-actionbar">
-          <span>Wybrano: {picked.length}</span>
-          <select className="gg-select" aria-label="Typ dopasowania" value={match} onChange={(e) => setMatch(e.target.value as typeof match)}>
-            <option value="exact">{MATCH_LABEL.exact}</option>
-            <option value="phrase">{MATCH_LABEL.phrase}</option>
-            <option value="broad">{MATCH_LABEL.broad}</option>
+          <span>{t("Wybrano: {n}", { n: picked.length })}</span>
+          <select className="gg-select" aria-label={t("Typ dopasowania")} value={match} onChange={(e) => setMatch(e.target.value as typeof match)}>
+            <option value="exact">{t(MATCH_LABEL.exact)}</option>
+            <option value="phrase">{t(MATCH_LABEL.phrase)}</option>
+            <option value="broad">{t(MATCH_LABEL.broad)}</option>
           </select>
           {onAddKeywords && (
             <>
-              <select className="gg-select" aria-label="Grupa reklam" value={targetGroup} onChange={(e) => setGroup(e.target.value)}>
+              <select className="gg-select" aria-label={t("Grupa reklam")} value={targetGroup} onChange={(e) => setGroup(e.target.value)}>
                 {c.adSets.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
                   </option>
                 ))}
               </select>
-              <button type="button" className="gg-btn gg-btn--small" onClick={() => (onAddKeywords(picked.map((t) => formatKeyword({ text: t, match })), targetGroup), setPicked([]))}>
-                <Icon name="plus" size={14} /> Dodaj jako słowo kluczowe
+              <button type="button" className="gg-btn gg-btn--small" onClick={() => (onAddKeywords(picked.map((term) => formatKeyword({ text: term, match })), targetGroup), setPicked([]))}>
+                <Icon name="plus" size={14} /> {t("Dodaj jako słowo kluczowe")}
               </button>
             </>
           )}
           {onAddNegatives && (
-            <button type="button" className="gg-btn gg-btn--small" onClick={() => (onAddNegatives(picked.map((t) => formatKeyword({ text: t, match }))), setPicked([]))}>
-              <Icon name="close" size={14} /> Dodaj jako wykluczające słowo kluczowe
+            <button type="button" className="gg-btn gg-btn--small" onClick={() => (onAddNegatives(picked.map((term) => formatKeyword({ text: term, match }))), setPicked([]))}>
+              <Icon name="close" size={14} /> {t("Dodaj jako wykluczające słowo kluczowe")}
             </button>
           )}
           <button type="button" className="gg-btn gg-btn--small" onClick={() => setPicked([])}>
-            Anuluj
+            {t("Anuluj")}
           </button>
         </div>
       )}
@@ -516,14 +551,14 @@ export function TermsTable({
           <tr>
             <th>
               {can && rows.length > 0 && (
-                <input type="checkbox" aria-label="Zaznacz wszystkie widoczne hasła" checked={allPicked} onChange={() => setPicked((p) => (allPicked ? p.filter((t) => !visible.includes(t)) : [...new Set([...p, ...visible])]))} />
+                <input type="checkbox" aria-label={t("Zaznacz wszystkie widoczne hasła")} checked={allPicked} onChange={() => setPicked((p) => (allPicked ? p.filter((term) => !visible.includes(term)) : [...new Set([...p, ...visible])]))} />
               )}
             </th>
-            <Th k="term" label="Wyszukiwane hasło" t={sorter} />
-            <th>Typ dopasowania</th>
-            <th>Stan dodania/wykluczenia</th>
-            <th>Słowo kluczowe</th>
-            <Th k="group" label="Grupa reklam" t={sorter} />
+            <Th k="term" label={t("Wyszukiwane hasło")} t={sorter} />
+            <th>{t("Typ dopasowania")}</th>
+            <th>{t("Stan dodania/wykluczenia")}</th>
+            <th>{t("Słowo kluczowe")}</th>
+            <Th k="group" label={t("Grupa reklam")} t={sorter} />
             <MetricHead t={sorter} />
           </tr>
         </thead>
@@ -531,7 +566,7 @@ export function TermsTable({
           {report.length === 0 && (
             <tr>
               <td colSpan={13} className="gg-table__empty">
-                Brak danych: raport pojawi się po opublikowaniu kampanii.
+                {t("Brak danych: raport pojawi się po opublikowaniu kampanii.")}
               </td>
             </tr>
           )}
@@ -540,20 +575,20 @@ export function TermsTable({
             const k = r.raw ? parseKeyword(r.raw) : null;
             return (
               <tr key={r.text}>
-                <td>{can && <input type="checkbox" aria-label={`Zaznacz: ${r.text}`} checked={picked.includes(r.text)} onChange={() => toggle(r.text)} />}</td>
+                <td>{can && <input type="checkbox" aria-label={t("Zaznacz: {term}", { term: r.text })} checked={picked.includes(r.text)} onChange={() => toggle(r.text)} />}</td>
                 <td className="gg-table__name">{r.text}</td>
-                <td>{k ? MATCH_LABEL[k.match] : "—"}</td>
+                <td>{k ? t(MATCH_LABEL[k.match]) : "—"}</td>
                 <td>
                   {r.status === "added" ? (
-                    <span className="gg-term-added">Dodano</span>
+                    <span className="gg-term-added">{t("Dodano")}</span>
                   ) : r.status === "excluded" ? (
-                    <span className="gg-term-excluded">Wykluczono</span>
+                    <span className="gg-term-excluded">{t("Wykluczono")}</span>
                   ) : pending && pendingNeg.has(r.text) ? (
-                    <span className="gg-term-excluded">Wykluczono ({pending.label})</span>
+                    <span className="gg-term-excluded">{t("Wykluczono ({when})", { when: pending.label })}</span>
                   ) : pending && pendingKw.has(r.text) ? (
-                    <span className="gg-term-added">Dodano ({pending.label})</span>
+                    <span className="gg-term-added">{t("Dodano ({when})", { when: pending.label })}</span>
                   ) : (
-                    "Brak"
+                    t("Brak")
                   )}
                 </td>
                 <td>{r.raw ?? "—"}</td>
@@ -567,7 +602,7 @@ export function TermsTable({
           <tfoot>
             <tr>
               <td />
-              <td colSpan={5}>{filter.q ? `Razem: ${rows.length} pasujących haseł` : "Razem: wyszukiwane hasła"}</td>
+              <td colSpan={5}>{filter.q ? fmt.plural(rows.length, "Razem: {n} pasujące hasło", "Razem: {n} pasujące hasła", "Razem: {n} pasujących haseł") : t("Razem: wyszukiwane hasła")}</td>
               <MetricCells m={total} />
             </tr>
           </tfoot>
@@ -578,22 +613,23 @@ export function TermsTable({
 }
 
 export function NegativesTable({ c, onRemove, onAdd }: { c: Campaign; onRemove?: (raw: string) => void; onAdd?: (texts: string[]) => void }) {
+  const t = useTx();
   const list = c.google?.negatives ?? [];
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const { rows, sorter, filter } = useRows(list, (raw, k) => (k === "kw" ? (parseKeyword(raw)?.text ?? raw) : k === "match" ? MATCH_LABEL[parseKeyword(raw)?.match ?? "broad"] : null), (raw) => raw);
+  const { rows, sorter, filter } = useRows(list, (raw, k) => (k === "kw" ? (parseKeyword(raw)?.text ?? raw) : k === "match" ? t(MATCH_LABEL[parseKeyword(raw)?.match ?? "broad"]) : null), (raw) => raw);
   const add = () => {
     const parsed = parseKeywordList(text);
-    if (parsed.length === 0) return setError("Wpisz słowo, np. praca, \"za darmo\" albo [kurs hydraulika].");
+    if (parsed.length === 0) return setError(t('Wpisz słowo, np. praca, "za darmo" albo [kurs hydraulika].'));
     const fresh = parsed.filter((x) => !list.includes(x));
-    if (fresh.length === 0) return setError("To wykluczenie już jest na liście.");
+    if (fresh.length === 0) return setError(t("To wykluczenie już jest na liście."));
     onAdd!(fresh);
     setText("");
     setError(null);
   };
   return (
     <Wrap
-      title="Wykluczające słowa kluczowe (kampania)"
+      title={t("Wykluczające słowa kluczowe (kampania)")}
       filter={filter}
       toolbar={
         onAdd && (
@@ -605,9 +641,9 @@ export function NegativesTable({ c, onRemove, onAdd }: { c: Campaign; onRemove?:
               add();
             }}
           >
-            <input className="gg-input gg-input--sm" style={{ width: 240 }} maxLength={120} placeholder={'np. praca albo "za darmo"'} aria-label="Nowe wykluczające słowo kluczowe" value={text} onChange={(e) => (setText(e.target.value), setError(null))} />
+            <input className="gg-input gg-input--sm" style={{ width: 240 }} maxLength={120} placeholder={t('np. praca albo "za darmo"')} aria-label={t("Nowe wykluczające słowo kluczowe")} value={text} onChange={(e) => (setText(e.target.value), setError(null))} />
             <button type="submit" className="gg-btn gg-btn--small gg-btn--outline">
-              <Icon name="plus" size={14} /> Dodaj
+              <Icon name="plus" size={14} /> {t("Dodaj")}
             </button>
           </form>
         )
@@ -621,9 +657,9 @@ export function NegativesTable({ c, onRemove, onAdd }: { c: Campaign; onRemove?:
       <table className="gg-table">
         <thead>
           <tr>
-            <Th k="kw" label="Wykluczające słowo kluczowe" t={sorter} />
-            <Th k="match" label="Typ dopasowania" t={sorter} />
-            <th>Poziom</th>
+            <Th k="kw" label={t("Wykluczające słowo kluczowe")} t={sorter} />
+            <Th k="match" label={t("Typ dopasowania")} t={sorter} />
+            <th>{t("Poziom")}</th>
             {onRemove && <th />}
           </tr>
         </thead>
@@ -631,7 +667,8 @@ export function NegativesTable({ c, onRemove, onAdd }: { c: Campaign; onRemove?:
           {list.length === 0 && (
             <tr>
               <td colSpan={4} className="gg-table__empty">
-                Brak wykluczających słów kluczowych.{onAdd ? " Dodaj je polem powyżej albo z raportu „Wyszukiwane hasła”." : ""}
+                {t("Brak wykluczających słów kluczowych.")}
+                {onAdd ? ` ${t("Dodaj je polem powyżej albo z raportu „Wyszukiwane hasła”.")}` : ""}
               </td>
             </tr>
           )}
@@ -641,11 +678,11 @@ export function NegativesTable({ c, onRemove, onAdd }: { c: Campaign; onRemove?:
             return (
               <tr key={raw}>
                 <td className="gg-table__name">{raw}</td>
-                <td>{k ? MATCH_LABEL[k.match] : "—"}</td>
-                <td>Kampania</td>
+                <td>{k ? t(MATCH_LABEL[k.match]) : "—"}</td>
+                <td>{t("Kampania")}</td>
                 {onRemove && (
                   <td>
-                    <button type="button" className="ads-iconbtn" aria-label={`Usuń ${raw}`} title="Usuń z wersji roboczej" onClick={() => onRemove(raw)}>
+                    <button type="button" className="ads-iconbtn" aria-label={t("Usuń {name}", { name: raw })} title={t("Usuń z wersji roboczej")} onClick={() => onRemove(raw)}>
                       <Icon name="trash" size={14} />
                     </button>
                   </td>
@@ -661,6 +698,7 @@ export function NegativesTable({ c, onRemove, onAdd }: { c: Campaign; onRemove?:
 
 /** Udział w wyświetleniach: wygrany, utracony z powodu rankingu i z powodu budżetu. */
 export function ShareCards({ sim }: { sim: SimResult }) {
+  const t = useTx();
   const s = sim.search?.share;
   if (!s) return null;
   const d = sim.search?.display;
@@ -668,7 +706,7 @@ export function ShareCards({ sim }: { sim: SimResult }) {
     <>
       <dl className="gg-share">
         <div>
-          <dt>Udział w wyświetleniach w sieci wyszukiwania</dt>
+          <dt>{t("Udział w wyświetleniach w sieci wyszukiwania")}</dt>
           <dd>{s.won < 0.1 ? "< 10%" : pct(s.won, 0)}</dd>
           <div className="gg-sharebar" aria-hidden>
             <span style={{ width: `${s.won * 100}%` }} />
@@ -678,13 +716,13 @@ export function ShareCards({ sim }: { sim: SimResult }) {
         </div>
         <div>
           <dt>
-            Utracony udział (ranking) <InfoTip>Wyszukiwania, przy których reklama przegrała aukcję: za niska stawka albo za niski Wynik jakości.</InfoTip>
+            {t("Utracony udział (ranking)")} <InfoTip>{t("Wyszukiwania, przy których reklama przegrała aukcję: za niska stawka albo za niski Wynik jakości.")}</InfoTip>
           </dt>
           <dd style={{ color: "var(--ads-google-orange-ink)" }}>{pct(s.lostRank, 0)}</dd>
         </div>
         <div>
           <dt>
-            Utracony udział (budżet) <InfoTip>Wyszukiwania, przy których reklama mogła wygrać, ale budżet dzienny już się skończył.</InfoTip>
+            {t("Utracony udział (budżet)")} <InfoTip>{t("Wyszukiwania, przy których reklama mogła wygrać, ale budżet dzienny już się skończył.")}</InfoTip>
           </dt>
           <dd style={{ color: "var(--ads-google-red)" }}>{pct(s.lostBudget, 0)}</dd>
         </div>
@@ -693,7 +731,12 @@ export function ShareCards({ sim }: { sim: SimResult }) {
         <div className="gg-note gg-note--warn">
           <Icon name="warn" size={18} />
           <span>
-            Sieć reklamowa: {num(d.impressions)} wyświetleń banerów, {num(d.clicks)} kliknięć za {zl(d.cost)}, konwersje: {d.conversions.toLocaleString("pl-PL", { maximumFractionDigits: 1 })}. To budżet, który nie poszedł na wyszukiwania.
+            {t("Sieć reklamowa: {impressions} wyświetleń banerów, {clicks} kliknięć za {cost}, konwersje: {conversions}. To budżet, który nie poszedł na wyszukiwania.", {
+              impressions: num(d.impressions),
+              clicks: num(d.clicks),
+              cost: zl(d.cost),
+              conversions: d.conversions.toLocaleString("pl-PL", { maximumFractionDigits: 1 }),
+            })}
           </span>
         </div>
       )}

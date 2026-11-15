@@ -14,6 +14,7 @@ import { geoOf } from "../geo";
 import { coverage, parseKeyword, tokens } from "../keywords";
 import type { Ad, AdSet, Campaign, GoogleSettings, Issue, Rsa } from "../model";
 import { isLive } from "../model";
+import { tx, type Lang } from "../i18n";
 import type { GoalDef, ObjectiveDef, Option, PlatformDef } from "./types";
 
 const goal = (id: string, label: string, help: string): GoalDef => ({ id, label, help, result: "conversion" });
@@ -246,11 +247,11 @@ export function keywordInHeadlines(rsa: Rsa, keywords: string[]): number {
  * „Siła reklamy”: liczba i unikalność nagłówków oraz tekstów, słowa kluczowe w nagłówkach, przypinanie.
  * Uproszczony odpowiednik oceny Google (sama siła reklamy nie wpływa na aukcję, ale mówi, czy Google ma z czego składać).
  */
-export function adStrength(rsa: Rsa | undefined, keywords: string[]): AdStrength {
-  if (!rsa) return { level: "incomplete", score: 0, tips: ["Dodaj nagłówki i teksty reklamy."] };
+export function adStrength(rsa: Rsa | undefined, keywords: string[], lang?: Lang): AdStrength {
+  if (!rsa) return { level: "incomplete", score: 0, tips: [tx(lang, "Dodaj nagłówki i teksty reklamy.")] };
   const heads = filled(rsa.headlines);
   const descs = filled(rsa.descriptions);
-  if (heads.length < 3 || descs.length < 2) return { level: "incomplete", score: 0, tips: ["Dodaj co najmniej 3 nagłówki i 2 teksty reklamy."] };
+  if (heads.length < 3 || descs.length < 2) return { level: "incomplete", score: 0, tips: [tx(lang, "Dodaj co najmniej 3 nagłówki i 2 teksty reklamy.")] };
   const dupH = duplicates(rsa.headlines).length;
   const dupD = duplicates(rsa.descriptions).length;
   const unique = heads.length - Math.max(0, dupH - (dupH > 0 ? 1 : 0));
@@ -259,18 +260,18 @@ export function adStrength(rsa: Rsa | undefined, keywords: string[]): AdStrength
   const tips: string[] = [];
   let score = 0;
   score += Math.min(1, (unique - 3) / 7) * 0.35;
-  if (unique < 10) tips.push(`Dodaj więcej nagłówków (masz ${unique} unikalnych, zalecane 10–15).`);
+  if (unique < 10) tips.push(tx(lang, "Dodaj więcej nagłówków (masz {n} unikalnych, zalecane 10–15).", { n: unique }));
   score += Math.min(1, (descs.length - 1) / 3) * 0.15;
-  if (descs.length < 4) tips.push("Dodaj więcej tekstów reklamy (do 4).");
+  if (descs.length < 4) tips.push(tx(lang, "Dodaj więcej tekstów reklamy (do 4)."));
   score += kw * 0.3;
-  if (kw < 0.5) tips.push("Uwzględnij słowa kluczowe w nagłówkach.");
+  if (kw < 0.5) tips.push(tx(lang, "Uwzględnij słowa kluczowe w nagłówkach."));
   if (dupH + dupD === 0) score += 0.1;
-  else tips.push("Nagłówki i teksty muszą się od siebie różnić.");
+  else tips.push(tx(lang, "Nagłówki i teksty muszą się od siebie różnić."));
   const pinShare = heads.length ? pinned / heads.length : 0;
   score += (pinShare <= 0.2 ? 1 : pinShare >= 0.99 ? 0 : 0.5) * 0.1;
-  if (pinShare > 0.2) tips.push("Ogranicz przypinanie: przypięte nagłówki zmniejszają liczbę kombinacji.");
+  if (pinShare > 0.2) tips.push(tx(lang, "Ogranicz przypinanie: przypięte nagłówki zmniejszają liczbę kombinacji."));
   const long = heads.filter((h) => h.length >= 20).length;
-  if (long < 3) tips.push("Wykorzystaj miejsce: kilka nagłówków powinno mieć ponad 20 znaków.");
+  if (long < 3) tips.push(tx(lang, "Wykorzystaj miejsce: kilka nagłówków powinno mieć ponad 20 znaków."));
   const level: StrengthLevel = score >= 0.85 ? "excellent" : score >= 0.65 ? "good" : score >= 0.4 ? "average" : "poor";
   return { level, score, tips };
 }
@@ -286,116 +287,116 @@ function validUrl(u: string): boolean {
   }
 }
 
-function validate(c: Campaign, today: string): Issue[] {
+function validate(c: Campaign, today: string, lang?: Lang): Issue[] {
   const out: Issue[] = [];
   const err = (path: string, message: string) => out.push({ level: "error", path, message });
   const warn = (path: string, message: string) => out.push({ level: "warning", path, message });
   const g = c.google;
 
-  if (!c.name.trim()) err("name", "Wpisz nazwę kampanii.");
-  if (!objectives.some((o) => o.id === c.objective)) err("objective", "Wybierz cel kampanii.");
+  if (!c.name.trim()) err("name", tx(lang, "Wpisz nazwę kampanii."));
+  if (!objectives.some((o) => o.id === c.objective)) err("objective", tx(lang, "Wybierz cel kampanii."));
   if (!g) {
-    err("google", "To nie jest kampania w sieci wyszukiwania.");
+    err("google", tx(lang, "To nie jest kampania w sieci wyszukiwania."));
     return out;
   }
 
   // Stawki
   if ((g.focus === "conversions" || g.focus === "conversion_value") && g.conversionGoals.length === 0) {
-    err("google.conversionGoals", "Ta strategia wymaga celów konwersji. Wybierz działania, które mają być liczone jako konwersje.");
+    err("google.conversionGoals", tx(lang, "Ta strategia wymaga celów konwersji. Wybierz działania, które mają być liczone jako konwersje."));
   }
   if (g.focus === "conversion_value" && !g.conversionGoals.includes("purchase")) {
-    warn("google.conversionGoals", "Wartość konwersji ma sens, gdy konwersje mają różną wartość (np. zakupy).");
+    warn("google.conversionGoals", tx(lang, "Wartość konwersji ma sens, gdy konwersje mają różną wartość (np. zakupy)."));
   }
-  if (g.target !== null && !(g.target > 0)) err("google.target", "Wartość docelowa musi być większa od zera.");
-  if (g.focus === "impression_share" && g.target !== null && g.target > 100) err("google.target", "Udział w wyświetleniach może wynosić najwyżej 100%.");
-  if (g.maxCpc !== null && !(g.maxCpc >= 0.1)) err("google.maxCpc", "Limit stawki CPC musi wynosić co najmniej 0,10 zł.");
+  if (g.target !== null && !(g.target > 0)) err("google.target", tx(lang, "Wartość docelowa musi być większa od zera."));
+  if (g.focus === "impression_share" && g.target !== null && g.target > 100) err("google.target", tx(lang, "Udział w wyświetleniach może wynosić najwyżej 100%."));
+  if (g.maxCpc !== null && !(g.maxCpc >= 0.1)) err("google.maxCpc", tx(lang, "Limit stawki CPC musi wynosić co najmniej 0,10 zł."));
 
   // Ustawienia kampanii
-  if (g.locations.length === 0) err("google.locations", "Wybierz co najmniej jedną lokalizację.");
-  for (const l of g.locations) if (!geoOf(l.id)) err("google.locations", "Nieznana lokalizacja.");
-  if (g.languages.length === 0) err("google.languages", "Wybierz co najmniej jeden język.");
-  if (g.audienceMode === "targeting" && g.audiences.length > 0) warn("google.audiences", "Kierowanie na segmenty zawęża zasięg w sieci wyszukiwania. Zwykle wystarczy obserwacja.");
-  if (g.schedule && (g.schedule.days.length === 0 || g.schedule.from >= g.schedule.to)) err("google.schedule", "Harmonogram nie obejmuje żadnej godziny.");
-  if (g.start < today) err("google.start", "Data rozpoczęcia jest w przeszłości.");
-  if (g.end && g.end < g.start) err("google.end", "Data zakończenia jest wcześniejsza niż data rozpoczęcia.");
-  if (g.end && g.end < today) err("google.end", "Data zakończenia jest w przeszłości.");
-  if (g.trackingTemplate && !g.trackingTemplate.includes("{lpurl}")) err("google.trackingTemplate", "Szablon śledzenia musi zawierać {lpurl}.");
-  if (g.urlSuffix && /^[?&]/.test(g.urlSuffix)) err("google.urlSuffix", "Sufiks końcowego URL wpisz bez „?” na początku.");
-  if (!g.autoTagging && !g.urlSuffix.includes("utm_")) warn("google.urlSuffix", "Automatyczne tagowanie jest wyłączone i brak parametrów UTM: Google Analytics nie odróżni ruchu z reklam.");
+  if (g.locations.length === 0) err("google.locations", tx(lang, "Wybierz co najmniej jedną lokalizację."));
+  for (const l of g.locations) if (!geoOf(l.id)) err("google.locations", tx(lang, "Nieznana lokalizacja."));
+  if (g.languages.length === 0) err("google.languages", tx(lang, "Wybierz co najmniej jeden język."));
+  if (g.audienceMode === "targeting" && g.audiences.length > 0) warn("google.audiences", tx(lang, "Kierowanie na segmenty zawęża zasięg w sieci wyszukiwania. Zwykle wystarczy obserwacja."));
+  if (g.schedule && (g.schedule.days.length === 0 || g.schedule.from >= g.schedule.to)) err("google.schedule", tx(lang, "Harmonogram nie obejmuje żadnej godziny."));
+  if (g.start < today) err("google.start", tx(lang, "Data rozpoczęcia jest w przeszłości."));
+  if (g.end && g.end < g.start) err("google.end", tx(lang, "Data zakończenia jest wcześniejsza niż data rozpoczęcia."));
+  if (g.end && g.end < today) err("google.end", tx(lang, "Data zakończenia jest w przeszłości."));
+  if (g.trackingTemplate && !g.trackingTemplate.includes("{lpurl}")) err("google.trackingTemplate", tx(lang, "Szablon śledzenia musi zawierać {lpurl}."));
+  if (g.urlSuffix && /^[?&]/.test(g.urlSuffix)) err("google.urlSuffix", tx(lang, "Sufiks końcowego URL wpisz bez „?” na początku."));
+  if (!g.autoTagging && !g.urlSuffix.includes("utm_")) warn("google.urlSuffix", tx(lang, "Automatyczne tagowanie jest wyłączone i brak parametrów UTM: Google Analytics nie odróżni ruchu z reklam."));
 
   // Zasoby
   g.sitelinks.forEach((s, i) => {
     const p = `google.sitelinks.${i}`;
-    if (!s.text.trim()) err(p, "Wpisz tekst linku do podstrony.");
-    if (s.text.length > LIMITS.sitelink) err(p, `Tekst linku do podstrony może mieć najwyżej ${LIMITS.sitelink} znaków.`);
-    if (s.line1.length > LIMITS.sitelinkLine || s.line2.length > LIMITS.sitelinkLine) err(p, `Wiersz opisu może mieć najwyżej ${LIMITS.sitelinkLine} znaków.`);
-    if (!validUrl(s.url)) err(p, "Link do podstrony ma nieprawidłowy adres URL.");
+    if (!s.text.trim()) err(p, tx(lang, "Wpisz tekst linku do podstrony."));
+    if (s.text.length > LIMITS.sitelink) err(p, tx(lang, "Tekst linku do podstrony może mieć najwyżej {n} znaków.", { n: LIMITS.sitelink }));
+    if (s.line1.length > LIMITS.sitelinkLine || s.line2.length > LIMITS.sitelinkLine) err(p, tx(lang, "Wiersz opisu może mieć najwyżej {n} znaków.", { n: LIMITS.sitelinkLine }));
+    if (!validUrl(s.url)) err(p, tx(lang, "Link do podstrony ma nieprawidłowy adres URL."));
   });
-  if (g.sitelinks.length > 0 && g.sitelinks.length < 2) warn("google.sitelinks", "Linki do podstron wyświetlają się, gdy są co najmniej 2.");
+  if (g.sitelinks.length > 0 && g.sitelinks.length < 2) warn("google.sitelinks", tx(lang, "Linki do podstron wyświetlają się, gdy są co najmniej 2."));
   g.callouts.forEach((t, i) => {
-    if (t.length > LIMITS.callout) err(`google.callouts.${i}`, `Objaśnienie może mieć najwyżej ${LIMITS.callout} znaków.`);
+    if (t.length > LIMITS.callout) err(`google.callouts.${i}`, tx(lang, "Objaśnienie może mieć najwyżej {n} znaków.", { n: LIMITS.callout }));
   });
   if (g.snippet) {
-    if (!SNIPPET_HEADERS.includes(g.snippet.header)) err("google.snippet", "Wybierz nagłówek rozszerzenia informacji.");
-    if (g.snippet.values.filter((v) => v.trim()).length < 3) err("google.snippet", "Rozszerzenie informacji wymaga co najmniej 3 wartości.");
-    if (g.snippet.values.some((v) => v.length > LIMITS.snippet)) err("google.snippet", `Wartość rozszerzenia informacji może mieć najwyżej ${LIMITS.snippet} znaków.`);
+    if (!SNIPPET_HEADERS.includes(g.snippet.header)) err("google.snippet", tx(lang, "Wybierz nagłówek rozszerzenia informacji."));
+    if (g.snippet.values.filter((v) => v.trim()).length < 3) err("google.snippet", tx(lang, "Rozszerzenie informacji wymaga co najmniej 3 wartości."));
+    if (g.snippet.values.some((v) => v.length > LIMITS.snippet)) err("google.snippet", tx(lang, "Wartość rozszerzenia informacji może mieć najwyżej {n} znaków.", { n: LIMITS.snippet }));
   }
-  if (g.phone && !/^\+?[\d\s-]{9,15}$/.test(g.phone.trim())) err("google.phone", "Numer telefonu jest nieprawidłowy.");
-  if (g.sitelinks.length === 0 && g.callouts.length === 0 && !g.phone) warn("google.sitelinks", "Kampania nie ma zasobów: reklama zajmie mniej miejsca i będzie miała niższy ranking.");
+  if (g.phone && !/^\+?[\d\s-]{9,15}$/.test(g.phone.trim())) err("google.phone", tx(lang, "Numer telefonu jest nieprawidłowy."));
+  if (g.sitelinks.length === 0 && g.callouts.length === 0 && !g.phone) warn("google.sitelinks", tx(lang, "Kampania nie ma zasobów: reklama zajmie mniej miejsca i będzie miała niższy ranking."));
 
   const negatives = g.negatives.map(parseKeyword);
-  if (negatives.some((k) => !k)) err("google.negatives", "Nieprawidłowe wykluczające słowo kluczowe.");
+  if (negatives.some((k) => !k)) err("google.negatives", tx(lang, "Nieprawidłowe wykluczające słowo kluczowe."));
 
   // Budżet
-  if (!c.budget || !(c.budget.amount > 0)) err("budget", "Wpisz średni budżet dzienny.");
+  if (!c.budget || !(c.budget.amount > 0)) err("budget", tx(lang, "Wpisz średni budżet dzienny."));
   else {
     const bid = g.maxCpc ?? (g.focus === "conversions" && g.target ? g.target / 8 : null);
-    if (bid && c.budget.amount < bid * 10) warn("budget", `Budżet ${c.budget.amount} zł wystarczy na kilka kliknięć dziennie przy tej stawce. Reklama będzie się wyświetlać tylko przez część dnia.`);
+    if (bid && c.budget.amount < bid * 10) warn("budget", tx(lang, "Budżet {amount} zł wystarczy na kilka kliknięć dziennie przy tej stawce. Reklama będzie się wyświetlać tylko przez część dnia.", { amount: c.budget.amount }));
   }
 
   // Grupy reklam
-  if (c.adSets.length === 0) err("adSets", "Dodaj co najmniej jedną grupę reklam.");
-  else if (!isLive(c)) err("adSets", "Nic się nie wyświetli: włącz kampanię, co najmniej jedną grupę reklam i reklamę w niej.");
+  if (c.adSets.length === 0) err("adSets", tx(lang, "Dodaj co najmniej jedną grupę reklam."));
+  else if (!isLive(c)) err("adSets", tx(lang, "Nic się nie wyświetli: włącz kampanię, co najmniej jedną grupę reklam i reklamę w niej."));
   // Sieci, „zainteresowanie” i same dopasowania przybliżone bez wykluczeń to pułapki, przed którymi Google NIE ostrzega
   // (oznacza je nawet jako „zalecane”), więc walidacja też milczy: wyłapuje je dopiero ocena.
   c.adSets.forEach((s, i) => {
     const p = `adSets.${i}`;
-    if (!s.name.trim()) err(`${p}.name`, "Wpisz nazwę grupy reklam.");
+    if (!s.name.trim()) err(`${p}.name`, tx(lang, "Wpisz nazwę grupy reklam."));
     const kws = s.keywords ?? [];
-    if (kws.length === 0) err(`${p}.keywords`, "Dodaj słowa kluczowe do grupy reklam.");
-    if (kws.some((k) => !parseKeyword(k))) err(`${p}.keywords`, "Nieprawidłowe słowo kluczowe.");
-    if (kws.some((k) => (parseKeyword(k)?.text.split(" ").length ?? 0) > 10)) err(`${p}.keywords`, "Słowo kluczowe może mieć najwyżej 10 wyrazów.");
-    if (s.bidAmount !== null && !(s.bidAmount >= 0.1)) err(`${p}.bidAmount`, "Domyślna maks. stawka CPC musi wynosić co najmniej 0,10 zł.");
-    if (s.ads.length === 0) err(`${p}.ads`, "Grupa reklam musi mieć co najmniej jedną reklamę.");
-    s.ads.forEach((ad, j) => validateAd(ad, kws, `${p}.ads.${j}`, err, warn));
+    if (kws.length === 0) err(`${p}.keywords`, tx(lang, "Dodaj słowa kluczowe do grupy reklam."));
+    if (kws.some((k) => !parseKeyword(k))) err(`${p}.keywords`, tx(lang, "Nieprawidłowe słowo kluczowe."));
+    if (kws.some((k) => (parseKeyword(k)?.text.split(" ").length ?? 0) > 10)) err(`${p}.keywords`, tx(lang, "Słowo kluczowe może mieć najwyżej 10 wyrazów."));
+    if (s.bidAmount !== null && !(s.bidAmount >= 0.1)) err(`${p}.bidAmount`, tx(lang, "Domyślna maks. stawka CPC musi wynosić co najmniej 0,10 zł."));
+    if (s.ads.length === 0) err(`${p}.ads`, tx(lang, "Grupa reklam musi mieć co najmniej jedną reklamę."));
+    s.ads.forEach((ad, j) => validateAd(ad, kws, `${p}.ads.${j}`, err, warn, lang));
   });
   return out;
 }
 
-function validateAd(ad: Ad, keywords: string[], q: string, err: (p: string, m: string) => void, warn: (p: string, m: string) => void): void {
+function validateAd(ad: Ad, keywords: string[], q: string, err: (p: string, m: string) => void, warn: (p: string, m: string) => void, lang?: Lang): void {
   const rsa = ad.rsa;
-  if (!rsa) return err(q, "Reklama nie jest elastyczną reklamą w wyszukiwarce.");
-  if (!ad.url.trim()) err(`${q}.url`, "Wpisz końcowy URL.");
-  else if (!validUrl(ad.url)) err(`${q}.url`, "Końcowy URL jest nieprawidłowy.");
+  if (!rsa) return err(q, tx(lang, "Reklama nie jest elastyczną reklamą w wyszukiwarce."));
+  if (!ad.url.trim()) err(`${q}.url`, tx(lang, "Wpisz końcowy URL."));
+  else if (!validUrl(ad.url)) err(`${q}.url`, tx(lang, "Końcowy URL jest nieprawidłowy."));
   const heads = rsa.headlines.filter((h) => h.text.trim());
   const descs = rsa.descriptions.filter((d) => d.text.trim());
-  if (heads.length < 3) err(`${q}.headlines`, "Dodaj co najmniej 3 nagłówki.");
-  if (descs.length < 2) err(`${q}.descriptions`, "Dodaj co najmniej 2 teksty reklamy.");
+  if (heads.length < 3) err(`${q}.headlines`, tx(lang, "Dodaj co najmniej 3 nagłówki."));
+  if (descs.length < 2) err(`${q}.descriptions`, tx(lang, "Dodaj co najmniej 2 teksty reklamy."));
   rsa.headlines.forEach((h, k) => {
-    if (h.text.length > LIMITS.headline) err(`${q}.headlines.${k}`, `Nagłówek może mieć najwyżej ${LIMITS.headline} znaków.`);
+    if (h.text.length > LIMITS.headline) err(`${q}.headlines.${k}`, tx(lang, "Nagłówek może mieć najwyżej {n} znaków.", { n: LIMITS.headline }));
   });
   rsa.descriptions.forEach((d, k) => {
-    if (d.text.length > LIMITS.description) err(`${q}.descriptions.${k}`, `Tekst reklamy może mieć najwyżej ${LIMITS.description} znaków.`);
+    if (d.text.length > LIMITS.description) err(`${q}.descriptions.${k}`, tx(lang, "Tekst reklamy może mieć najwyżej {n} znaków.", { n: LIMITS.description }));
   });
-  if (rsa.path1.length > LIMITS.path || rsa.path2.length > LIMITS.path) err(`${q}.path`, `Ścieżka może mieć najwyżej ${LIMITS.path} znaków.`);
-  if (rsa.path2 && !rsa.path1) err(`${q}.path`, "Najpierw wypełnij pierwszą część ścieżki.");
-  if ([...heads, ...descs].some((x) => /!.*!|!!/.test(x.text))) err(`${q}.headlines`, "Wykrzyknik może wystąpić najwyżej raz i nie w nagłówku (zasady redakcyjne Google).");
-  else if (heads.some((h) => h.text.includes("!"))) err(`${q}.headlines`, "Nagłówek nie może zawierać wykrzyknika (zasady redakcyjne Google).");
-  if (heads.some((h) => { const l = h.text.replace(/[^\p{L}]/gu, ""); return l.length > 6 && l === l.toUpperCase(); })) err(`${q}.headlines`, "Nadmierne użycie wielkich liter (zasady redakcyjne Google).");
+  if (rsa.path1.length > LIMITS.path || rsa.path2.length > LIMITS.path) err(`${q}.path`, tx(lang, "Ścieżka może mieć najwyżej {n} znaków.", { n: LIMITS.path }));
+  if (rsa.path2 && !rsa.path1) err(`${q}.path`, tx(lang, "Najpierw wypełnij pierwszą część ścieżki."));
+  if ([...heads, ...descs].some((x) => /!.*!|!!/.test(x.text))) err(`${q}.headlines`, tx(lang, "Wykrzyknik może wystąpić najwyżej raz i nie w nagłówku (zasady redakcyjne Google)."));
+  else if (heads.some((h) => h.text.includes("!"))) err(`${q}.headlines`, tx(lang, "Nagłówek nie może zawierać wykrzyknika (zasady redakcyjne Google)."));
+  if (heads.some((h) => { const l = h.text.replace(/[^\p{L}]/gu, ""); return l.length > 6 && l === l.toUpperCase(); })) err(`${q}.headlines`, tx(lang, "Nadmierne użycie wielkich liter (zasady redakcyjne Google)."));
   const dups = duplicates(rsa.headlines);
-  if (dups.length) warn(`${q}.headlines`, `Powtórzony nagłówek: „${dups[0]}”. Google pokaże mniej różnych kombinacji.`);
-  if (allPinned(rsa)) warn(`${q}.headlines`, "Wszystkie nagłówki są przypięte: Google nie może testować kombinacji.");
-  if (keywords.length > 0 && heads.length >= 3 && keywordInHeadlines(rsa, keywords) === 0) warn(`${q}.headlines`, "Żaden nagłówek nie zawiera słowa kluczowego z grupy reklam.");
+  if (dups.length) warn(`${q}.headlines`, tx(lang, "Powtórzony nagłówek: „{text}”. Google pokaże mniej różnych kombinacji.", { text: dups[0] }));
+  if (allPinned(rsa)) warn(`${q}.headlines`, tx(lang, "Wszystkie nagłówki są przypięte: Google nie może testować kombinacji."));
+  if (keywords.length > 0 && heads.length >= 3 && keywordInHeadlines(rsa, keywords) === 0) warn(`${q}.headlines`, tx(lang, "Żaden nagłówek nie zawiera słowa kluczowego z grupy reklam."));
 }
 
 export const googlePlatform: PlatformDef = {
@@ -434,5 +435,5 @@ export const googlePlatform: PlatformDef = {
     url: { deck: "paid-ads", slide: 32 },
     quality: { deck: "rec-2", slide: 25 },
   },
-  validate: (c, today) => validate(c, today),
+  validate: (c, today, _aspectOf, lang) => validate(c, today, lang),
 };
