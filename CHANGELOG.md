@@ -11,12 +11,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie:
 
 ### Changed
 - Puste drużyny nie pojawiają się w rankingu gry, na podium rzutnika ani wśród celów kart chaosu (w lobby rzutnik nadal pokazuje wszystkie).
+- Migracja `0010_team_mode`: `game_sessions.team_mode` (`fixed`/`open`, domyślnie `fixed`), `game_sessions.max_teams` (1–12, domyślnie 8), `game_teams.self_made`. Tylko dodanie kolumn; istniejące gry działają jak dotąd.
 
 ### Security
 - Nazwy drużyn i nicki z przekleństwami są odrzucane (ten sam filtr co na czacie, wcześniej nicki nie były sprawdzane). Zakładanie drużyn ma osobny limit prób (10 na 15 min z jednej sieci), a limit liczby drużyn i unikalność nazwy są sprawdzane pod blokadą sesji.
-
-### Migracje
-- `0010_team_mode.sql`: `game_sessions.team_mode` (`fixed`/`open`, domyślnie `fixed`), `game_sessions.max_teams` (1–12, domyślnie 8), `game_teams.self_made`. Tylko dodawanie kolumn; istniejące gry działają jak dotąd.
 
 ## [0.41.0] - 2026-11-15
 
