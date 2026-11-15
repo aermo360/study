@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
 import { Modal, Radio } from "../ui";
+import { useDialogKeys } from "./helpers";
 
 /** Okno „Wybierz cel kampanii”: lista celów po lewej, opis i „Dobre do” po prawej. */
 export function ObjectiveDialog({ platform, current, onClose, onPick, change }: { platform: PlatformDef; current: string | null; onClose: () => void; onPick: (id: string) => void; change?: boolean }) {
+  useDialogKeys(onClose);
   const [sel, setSel] = useState(current ?? platform.objectives[0].id);
+  const list = useRef<HTMLDivElement>(null);
+  // Fokus na zaznaczonym celu: strzałki zmieniają cel, Enter zatwierdza.
+  useEffect(() => list.current?.querySelector<HTMLElement>("input:checked")?.focus({ preventScroll: true }), []);
   const o = platform.objectives.find((x) => x.id === sel)!;
   return (
     <Modal
@@ -26,7 +31,7 @@ export function ObjectiveDialog({ platform, current, onClose, onPick, change }: 
     >
       <h3 className="ads-modal__sub">Wybierz cel kampanii</h3>
       <div className="ads-objectives">
-        <div className="ads-stack">
+        <div className="ads-stack" ref={list} onKeyDown={(e) => e.key === "Enter" && onPick(sel)} onDoubleClick={() => onPick(sel)}>
           {platform.objectives.map((x) => (
             <Radio key={x.id} name="objective" label={x.label} checked={sel === x.id} onChange={() => setSel(x.id)} />
           ))}

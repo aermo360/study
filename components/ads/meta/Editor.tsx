@@ -1,10 +1,11 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { duplicateAd, duplicateAdSet, emptyAd, newId } from "@/lib/ads/draft";
 import type { Campaign, Issue } from "@/lib/ads/model";
 import type { PlatformDef } from "@/lib/ads/platforms/types";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
-import { Icon } from "../ui";
+import { Icon, Toggle } from "../ui";
 import { AdPreview } from "./AdPreview";
 import { AudienceGauge } from "./AudienceGauge";
 import { AdForm, AdSetForm, CampaignForm, CampaignScore } from "./forms";
@@ -26,6 +27,20 @@ const same = (a: Selection, b: Selection) => JSON.stringify(a) === JSON.stringif
 
 export type SaveState = "saved" | "saving" | "dirty" | "error";
 
+/** Komunikaty, które nie mają własnego pola w formularzu (np. „nic się nie wyświetli”). */
+function LooseIssues({ issues }: { issues: Issue[] }) {
+  if (!issues.length) return null;
+  return (
+    <div className="ads-issues">
+      {issues.map((i, n) => (
+        <div key={n} className={`ads-field__msg ads-field__msg--${i.level === "error" ? "error" : "warn"}`}>
+          <Icon name={i.level === "error" ? "error" : "warn"} size={14} /> {i.message}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function Editor({
   draft,
   onChange,
@@ -38,6 +53,8 @@ export function Editor({
   onClose,
   onReview,
   onChangeObjective,
+  jump,
+  onJumped,
 }: {
   draft: Campaign;
   onChange: (c: Campaign) => void;
@@ -50,6 +67,9 @@ export function Editor({
   onClose: () => void;
   onReview: () => void;
   onChangeObjective: () => void;
+  /** Problem kliknięty w „Przejrzyj i opublikuj”: przewiń do jego pola. */
+  jump?: Issue | null;
+  onJumped?: (v: null) => void;
 }) {
   const hasIssue = (prefix: string, level: Issue["level"] = "error") => issues.some((i) => i.level === level && (prefix === "" ? !i.path.startsWith("adSets.") : i.path === prefix || i.path.startsWith(`${prefix}.`)));
   const steps = order(draft);
@@ -57,6 +77,30 @@ export function Editor({
   const sel = steps[at] ?? { level: "campaign" };
   const set = sel.level !== "campaign" ? draft.adSets[sel.s] : undefined;
   const ad = sel.level === "ad" && set ? set.ads[sel.a] : undefined;
+
+  const formRef = useRef<HTMLDivElement>(null);
+  const shown = useRef<string | null>(null);
+  const selKey = JSON.stringify(sel);
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    if (jump) {
+      // Pole z tym komunikatem (albo pierwsze z błędem): przewiń do niego i ustaw fokus.
+      const msgs = [...form.querySelectorAll<HTMLElement>(".ads-field__msg")];
+      const hit = msgs.find((m) => m.textContent?.includes(jump.message)) ?? msgs.find((m) => m.matches(jump.level === "error" ? ".ads-field__msg--error" : ".ads-field__msg--warn"));
+      const box = hit?.closest<HTMLElement>(".ads-field, .ads-issues, .ads-section") ?? hit;
+      box?.scrollIntoView({ block: "center" });
+      box?.querySelector<HTMLElement>("input:not([type=hidden]), select, textarea, button")?.focus({ preventScroll: true });
+      onJumped?.(null);
+    } else if (shown.current !== null && shown.current !== selKey) {
+      // Nowy element (Dalej, drzewo): pokaż formularz od początku, a nie od miejsca, gdzie był poprzedni.
+      const top = form.getBoundingClientRect().top;
+      if (top < 40) window.scrollTo({ top: window.scrollY + top - 40 });
+    }
+    shown.current = selKey;
+  }, [selKey, jump, onJumped]);
+
+  const loose = issues.filter((i) => (sel.level === "campaign" ? i.path === "adSets" : sel.level === "adSet" ? i.path === `adSets.${sel.s}.ads` : false));
 
   const updateSet = (i: number, v: Campaign["adSets"][number]) => onChange({ ...draft, adSets: draft.adSets.map((x, j) => (j === i ? v : x)) });
 
@@ -74,6 +118,7 @@ export function Editor({
         <button type="button" className={`ads-tree__item${sel.level === "campaign" ? " is-active" : ""}`} onClick={() => onSelect({ level: "campaign" })}>
           <Icon name="campaign" />
           <span className="ads-tree__name">{draft.name || "Nowa kampania"}</span>
+          {!draft.on && <small className="ads-muted">wył.</small>}
           {hasIssue("") && <span className="ads-dot" aria-label="Błędy" />}
         </button>
         {draft.adSets.map((s, i) => (
@@ -90,7 +135,7 @@ export function Editor({
                   <Icon name="copy" size={14} />
                 </button>
                 {draft.adSets.length > 1 && (
-                  <button type="button" className="ads-iconbtn" title="Usuń zestaw" aria-label="Usuń zestaw" onClick={() => (onChange({ ...draft, adSets: draft.adSets.filter((_, j) => j !== i) }), onSelect({ level: "campaign" }))}>
+                  <button type="button" className="ads-iconbtn" title="Usuń zestaw" aria-label="Usuń zestaw" onClick={() => window.confirm(`Usunąć zestaw „${s.name || "Zestaw reklam"}” razem z ${s.ads.length === 1 ? "reklamą" : "reklamami"}?`) && (onChange({ ...draft, adSets: draft.adSets.filter((_, j) => j !== i) }), onSelect({ level: "campaign" }))}>
                     <Icon name="trash" size={14} />
                   </button>
                 )}
@@ -109,7 +154,7 @@ export function Editor({
                     <Icon name="copy" size={14} />
                   </button>
                   {s.ads.length > 1 && (
-                    <button type="button" className="ads-iconbtn" title="Usuń reklamę" aria-label="Usuń reklamę" onClick={() => (updateSet(i, { ...s, ads: s.ads.filter((_, k) => k !== j) }), onSelect({ level: "adSet", s: i }))}>
+                    <button type="button" className="ads-iconbtn" title="Usuń reklamę" aria-label="Usuń reklamę" onClick={() => window.confirm(`Usunąć reklamę „${a.name || "Reklama"}”?`) && (updateSet(i, { ...s, ads: s.ads.filter((_, k) => k !== j) }), onSelect({ level: "adSet", s: i }))}>
                       <Icon name="trash" size={14} />
                     </button>
                   )}
@@ -126,21 +171,26 @@ export function Editor({
         </button>
       </nav>
 
-      <div className="ads-form" key={JSON.stringify(sel)}>
+      <div className="ads-form" key={selKey} ref={formRef}>
         <div className="ads-form__level">
           <Icon name={sel.level === "campaign" ? "campaign" : sel.level === "adSet" ? "adset" : "ad"} />
           {sel.level === "campaign" ? platform.levels.campaign : sel.level === "adSet" ? platform.levels.adSet : platform.levels.ad}
-          {sel.level !== "campaign" && set && (
-            <label className="ads-form__onoff">
-              <span>{(sel.level === "ad" ? ad?.on : set.on) ? "Włączone" : "Wyłączone"}</span>
-              <input
-                type="checkbox"
-                checked={!!(sel.level === "ad" ? ad?.on : set.on)}
-                onChange={(e) => (sel.level === "ad" && ad ? updateSet(sel.s, { ...set, ads: set.ads.map((x, k) => (k === sel.a ? { ...x, on: e.target.checked } : x)) }) : updateSet(sel.s, { ...set, on: e.target.checked }))}
-              />
-            </label>
-          )}
+          {(() => {
+            const on = sel.level === "campaign" ? draft.on : sel.level === "ad" ? !!ad?.on : !!set?.on;
+            const toggle = (v: boolean) => {
+              if (sel.level === "campaign") onChange({ ...draft, on: v });
+              else if (sel.level === "ad" && set && ad) updateSet(sel.s, { ...set, ads: set.ads.map((x, k) => (k === sel.a ? { ...x, on: v } : x)) });
+              else if (set) updateSet(sel.s, { ...set, on: v });
+            };
+            return (
+              <label className="ads-form__onoff">
+                <span>{on ? "Włączone" : "Wyłączone"}</span>
+                <Toggle label={`Włącz lub wyłącz: ${sel.level === "campaign" ? "kampania" : sel.level === "adSet" ? "zestaw reklam" : "reklama"}`} on={on} onChange={toggle} />
+              </label>
+            );
+          })()}
         </div>
+        <LooseIssues issues={loose} />
         {sel.level === "campaign" && <CampaignForm value={draft} onChange={onChange} issues={issues} base="" platform={platform} scenario={scenario} campaign={draft} onChangeObjective={onChangeObjective} />}
         {sel.level === "adSet" && set && <AdSetForm value={set} onChange={(v) => updateSet(sel.s, v)} issues={issues} base={`adSets.${sel.s}`} platform={platform} scenario={scenario} campaign={draft} />}
         {sel.level === "ad" && set && ad && (

@@ -2,10 +2,14 @@
 
 import { useState } from "react";
 import { Field, Modal } from "../ui";
+import { useDialogKeys } from "./helpers";
 
 /** Kreator parametrów UTM (jak „Utwórz parametr adresu URL” w menedżerze reklam). */
 export function UrlParamsDialog({ value, campaignName, onClose, onDone, source = "facebook" }: { value: string; campaignName: string; onClose: () => void; onDone: (v: string) => void; source?: string }) {
+  useDialogKeys(onClose);
   const current = new URLSearchParams(value);
+  /** Pozostałe parametry (np. ref=…, utm_term) zostają w adresie. */
+  const other = [...current].filter(([k]) => !["utm_source", "utm_medium", "utm_campaign", "utm_content"].includes(k));
   const slug = (s: string) =>
     s
       .toLowerCase()
@@ -20,13 +24,12 @@ export function UrlParamsDialog({ value, campaignName, onClose, onDone, source =
     utm_campaign: current.get("utm_campaign") ?? slug(campaignName),
     utm_content: current.get("utm_content") ?? "",
   });
-  const out = Object.entries(p)
-    .filter(([, v]) => v.trim())
+  const out = [...Object.entries(p).filter(([, v]) => v.trim()), ...other]
     .map(([k, v]) => `${k}=${encodeURIComponent(v.trim())}`)
     .join("&");
   const row = (key: keyof typeof p, label: string, hint: string) => (
     <Field label={label} hint={hint}>
-      <input className="ads-input" value={p[key]} onChange={(e) => setP({ ...p, [key]: e.target.value })} />
+      <input className="ads-input" value={p[key]} onChange={(e) => setP({ ...p, [key]: e.target.value })} onKeyDown={(e) => e.key === "Enter" && onDone(out)} aria-label={label} />
     </Field>
   );
   return (

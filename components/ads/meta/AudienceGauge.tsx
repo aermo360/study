@@ -22,9 +22,9 @@ export function AudienceGauge({ adSet, campaign, platform }: { adSet: AdSet; cam
         </h4>
         <svg viewBox="0 0 200 110" className="ads-gauge" role="img" aria-label={`Grupa odbiorców: ${est.label}`}>
           <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--ads-line)" strokeWidth="14" />
-          <path d="M20 100 A80 80 0 0 1 60 31" fill="none" stroke="#f5b400" strokeWidth="14" />
+          <path d="M20 100 A80 80 0 0 1 60 31" fill="none" stroke="var(--ads-yellow)" strokeWidth="14" />
           <path d="M60 31 A80 80 0 0 1 140 31" fill="none" stroke="var(--ads-green)" strokeWidth="14" />
-          <path d="M140 31 A80 80 0 0 1 180 100" fill="none" stroke="#f5b400" strokeWidth="14" />
+          <path d="M140 31 A80 80 0 0 1 180 100" fill="none" stroke="var(--ads-yellow)" strokeWidth="14" />
           <line x1="100" y1="100" x2={100 + 70 * Math.cos(((angle - 90) * Math.PI) / 180)} y2={100 + 70 * Math.sin(((angle - 90) * Math.PI) / 180)} stroke="var(--ads-ink)" strokeWidth="3" strokeLinecap="round" />
           <circle cx="100" cy="100" r="5" fill="var(--ads-ink)" />
         </svg>

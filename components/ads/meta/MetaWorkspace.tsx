@@ -4,12 +4,12 @@ import { useMemo, useState } from "react";
 import type { OpenedScenario } from "@/app/gra/ads-actions";
 import type { AdsBackend } from "../backend";
 import { libraryAspect } from "@/lib/ads/creatives/library";
-import { changeObjective, createWithObjective, newId } from "@/lib/ads/draft";
+import { applyAll, changeObjective, createWithObjective, newId } from "@/lib/ads/draft";
 import { zl } from "@/lib/ads/format";
-import type { Campaign, Decision } from "@/lib/ads/model";
+import type { Campaign, Decision, Issue } from "@/lib/ads/model";
 import { metaPlatform } from "@/lib/ads/platforms/meta";
 import { BriefPanel, DailyBreakdown, GradeView, PolicyReport, StoreReport } from "../Report";
-import { Icon } from "../ui";
+import { Icon, Unavailable } from "../ui";
 import { useWorkspace } from "../useWorkspace";
 import { CampaignTable } from "./CampaignTable";
 import { Editor, selectionOf, type Selection } from "./Editor";
@@ -27,6 +27,8 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
   const [objective, setObjective] = useState<null | "create" | "change">(null);
   const [review, setReview] = useState(false);
   const [brief, setBrief] = useState(!opened.published);
+  /** Problem wybrany w „Przejrzyj i opublikuj”: edytor przewija do jego pola. */
+  const [jump, setJump] = useState<Issue | null>(null);
 
   const issues = useMemo(() => platform.validate(draft, s.today, (id) => libraryAspect(id)), [draft, platform, s.today]);
 
@@ -55,33 +57,45 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
     setSelection({ level: "campaign" });
   };
 
+  /** Wiersz tabeli (kampania, zestaw albo reklama) → miejsce w edytorze. */
+  const editAt = (id?: string) => {
+    let sel: Selection = { level: "campaign" };
+    draft.adSets.forEach((x, i) => {
+      if (x.id === id) sel = { level: "adSet", s: i };
+      const j = x.ads.findIndex((a) => a.id === id);
+      if (j >= 0) sel = { level: "ad", s: i, a: j };
+    });
+    setSelection(sel);
+    setMode("editor");
+  };
+
   const tableCampaign = rounds ? results?.current ?? null : published && mode === "table" && results ? results.current : draft.objective ? draft : null;
   const names = Object.fromEntries((results?.current ?? draft).adSets.flatMap((x) => x.ads.map((a) => [a.id, a.name])));
   const pendingDecisions = rounds && results ? results.decisions.filter((d) => d.day > results.day) : [];
 
   return (
-    <div className="ads-app">
+    <div className={`ads-app ads-meta${brief ? " has-brief" : ""}`}>
       <aside className="ads-rail" aria-label="Menu">
         <button type="button" className="ads-rail__btn" title="Wróć do listy zadań" aria-label="Wróć do listy zadań" onClick={() => void flush().then(onBack)}>
           <Icon name="back" size={20} />
         </button>
-        <span className="ads-rail__btn is-active" title="Kampanie">
+        <button type="button" className="ads-rail__btn is-active" title="Kampanie" aria-label="Kampanie: tabela kampanii" aria-current="page" onClick={() => mode === "editor" && void flush().then(() => setMode("table"))}>
           <Icon name="chart" size={20} />
-        </span>
-        <span className="ads-rail__btn" title="Grupy odbiorców (niedostępne w symulatorze)">
+        </button>
+        <Unavailable side="right" className="ads-rail__btn" label="Grupy odbiorców" why="Biblioteka grup odbiorców (niestandardowe, podobne) jest poza symulatorem. Grupę odbiorców ustawiasz w zestawie reklam.">
           <Icon name="people" size={20} />
-        </span>
-        <span className="ads-rail__btn" title="Ustawienia (niedostępne w symulatorze)">
+        </Unavailable>
+        <Unavailable side="right" className="ads-rail__btn" label="Ustawienia konta" why="Ustawienia konta, płatności i uprawnienia są poza symulatorem. Budżety są wirtualne.">
           <Icon name="gear" size={20} />
-        </span>
+        </Unavailable>
       </aside>
       <div className="ads-main">
         <header className="ads-top">
           <div className="ads-top__title">
             <strong>Menedżer reklam</strong>
-            <span className="ads-account">
-              {s.client.name} (konto symulacyjne) <Icon name="chevron" size={12} />
-            </span>
+            <Unavailable className="ads-account" why="W zadaniu masz jedno konto reklamowe: konto klienta z briefu. Przełączanie kont jest poza symulatorem.">
+              {s.client.name} (konto symulacyjne) <Icon name="chevron" size={12} className="ads-rot90" />
+            </Unavailable>
           </div>
           <div className="ads-top__actions">
             {!rounds && (opened.published || published || draft.objective) && (
@@ -118,6 +132,8 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
                 saveState={saveState}
                 onClose={() => void flush().then(() => setMode("table"))}
                 onReview={() => (setServerIssues(null), setReview(true))}
+                jump={jump}
+                onJumped={setJump}
                 onChangeObjective={() => setObjective("change")}
               />
             ) : (
@@ -158,7 +174,9 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
                   platform={platform}
                   draftOnly={!rounds && (!published || (mode === "table" && !results))}
                   onCreate={!rounds && !draft.objective ? () => setObjective("create") : undefined}
-                  onEdit={!rounds && draft.objective ? () => setMode("editor") : undefined}
+                  onEdit={!rounds && draft.objective ? editAt : undefined}
+                  onToggle={!rounds && tableCampaign === draft ? (id, on) => setDraft(applyAll(draft, [{ day: 0, kind: "toggle", target: id, on }], 0)) : undefined}
+                  onNote={(text) => setMessage({ kind: "info", text })}
                   rounds={rounds && results ? { day: results.day, lastDay: results.lastDay, final: results.final } : undefined}
                   onDecide={doDecide}
                   available={s.creatives}
@@ -225,8 +243,9 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
           busy={busy}
           publishes={publishes}
           onClose={() => setReview(false)}
-          onGo={(path) => {
+          onGo={(path, issue) => {
             setSelection(selectionOf(path));
+            setJump(issue ?? null);
             setReview(false);
             setMode("editor");
           }}

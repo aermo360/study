@@ -5,6 +5,7 @@ import { creativeOf } from "@/lib/ads/creatives/library";
 import type { Aspect, CreativeStyle, MediaRef } from "@/lib/ads/model";
 import { CreativeArt } from "../creative/CreativeArt";
 import { Check, Field, Icon, Modal } from "../ui";
+import { useDialogKeys } from "./helpers";
 
 const ASPECTS: [Aspect, number][] = [
   ["1:1", 1],
@@ -85,7 +86,10 @@ export function MediaPicker({
   allowUpload?: boolean;
 }) {
   const [tab, setTab] = useState<"library" | "upload">("library");
+  useDialogKeys(onClose);
   const [picked, setPicked] = useState<MediaRef[]>(selected);
+  /** Własne pliki z tego okna i z reklamy: widać je w siatce, więc da się je odznaczyć i zaznaczyć ponownie. */
+  const [uploads, setUploads] = useState<Extract<MediaRef, { kind: "upload" }>[]>(selected.filter((m) => m.kind === "upload"));
   const [upload, setUpload] = useState<{ thumb: string; aspect: Aspect; video: boolean; name: string } | null>(null);
   const [style, setStyle] = useState<CreativeStyle>("product");
   const [hook, setHook] = useState(false);
@@ -126,6 +130,31 @@ export function MediaPicker({
       </div>
       {tab === "library" ? (
         <div className="ads-library">
+          {available.length === 0 && uploads.length === 0 && (
+            <p className="ads-muted ads-library__empty">
+              {allowUpload ? "W bibliotece tego konta nie ma pasujących plików. Prześlij własny plik w drugiej zakładce." : "Na tym koncie nie ma pasujących plików."}
+            </p>
+          )}
+          {uploads.map((m) => {
+            const on = picked.some((p) => p.id === m.id);
+            return (
+              <button key={m.id} type="button" className={`ads-library__item${on ? " is-on" : ""}`} onClick={() => toggle(m)} aria-pressed={on}>
+                <span className="ads-library__img">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={m.thumb} alt="" />
+                </span>
+                <span className="ads-library__name">{m.name}</span>
+                <span className="ads-library__meta">
+                  Twój plik · {m.declared.video ? "Film" : "Obraz"} · {m.aspect}
+                </span>
+                {on && (
+                  <span className="ads-library__check">
+                    <Icon name="check" size={14} />
+                  </span>
+                )}
+              </button>
+            );
+          })}
           {available.map((id) => {
             const c = creativeOf(id);
             if (!c) return null;
@@ -193,6 +222,7 @@ export function MediaPicker({
                   onClick={() => {
                     const m: MediaRef = { kind: "upload", id: `u${Date.now().toString(36)}`, aspect: upload.aspect, thumb: upload.thumb, name: upload.name, declared: { style, video: upload.video, hook } };
                     setPicked(multiple ? [...picked, m].slice(0, 10) : [m]);
+                    setUploads([m, ...uploads]);
                     setUpload(null);
                     setTab("library");
                   }}
@@ -202,7 +232,7 @@ export function MediaPicker({
               </div>
             </div>
           )}
-          {picked.filter((p) => p.kind === "upload").length > 0 && <p className="ads-muted">Dodane pliki: {picked.filter((p) => p.kind === "upload").map((p) => (p.kind === "upload" ? p.name : "")).join(", ")}</p>}
+          {uploads.length > 0 && <p className="ads-muted">Przesłane pliki ({uploads.length}) są w zakładce „{libraryLabel}”: tam je zaznaczysz albo odznaczysz.</p>}
         </div>
       )}
     </Modal>

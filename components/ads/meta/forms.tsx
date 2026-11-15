@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { creativeOf } from "@/lib/ads/creatives/library";
 import { GEOS, INTERESTS, geoOf, interestOf } from "@/lib/ads/geo";
-import type { Ad, AdSet, Audience, Budget, Campaign, Issue } from "@/lib/ads/model";
+import type { Ad, AdSet, Audience, Budget, Campaign, Issue, MediaRef } from "@/lib/ads/model";
 import { objectiveOf, type PlatformDef } from "@/lib/ads/platforms/types";
 import type { PublicScenario } from "@/lib/ads/scenario-types";
 import { MediaThumb } from "../creative/CreativeArt";
 import { AdvantagePill, Check, Counter, Field, Icon, Radio, Section, Toggle } from "../ui";
+import { useDismiss } from "./helpers";
 import { MediaPicker } from "./MediaPicker";
 import { UrlParamsDialog } from "./UrlParamsDialog";
 
@@ -109,7 +110,15 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
         aside={
           <label className="ads-row">
             <span className="ads-muted">Pokaż kategorie</span>
-            <Toggle label="Pokaż kategorie" on={showSpecial || c.specialCategories.length > 0} onChange={setShowSpecial} />
+            <Toggle
+              label="Pokaż kategorie"
+              on={showSpecial || c.specialCategories.length > 0}
+              onChange={(v) => {
+                setShowSpecial(v);
+                // Wyłączenie przełącznika = „reklamy nie dotyczą tych kategorii”: odznaczamy zaznaczone.
+                if (!v && c.specialCategories.length) onChange({ ...c, specialCategories: [] });
+              }}
+            />
           </label>
         }
       >
@@ -147,7 +156,7 @@ export function CampaignScore({ campaign: c }: { campaign: Campaign }) {
       <div className="ads-score">
         <svg viewBox="0 0 44 44" width="52" height="52" aria-hidden>
           <circle cx="22" cy="22" r="19" fill="none" stroke="var(--ads-line-2)" strokeWidth="4" />
-          <circle cx="22" cy="22" r="19" fill="none" stroke={score >= 85 ? "#1d7f3a" : "#f5b400"} strokeWidth="4" strokeDasharray={`${(score / 100) * 119.4} 119.4`} transform="rotate(-90 22 22)" strokeLinecap="round" />
+          <circle cx="22" cy="22" r="19" fill="none" stroke={score >= 85 ? "var(--ads-green)" : "var(--ads-yellow)"} strokeWidth="4" strokeDasharray={`${(score / 100) * 119.4} 119.4`} transform="rotate(-90 22 22)" strokeLinecap="round" />
           <text x="22" y="26" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--ads-ink)">
             {score}
           </text>
@@ -217,8 +226,22 @@ function Locations({ value, onChange, error, warning }: { value: Audience["locat
       </div>
       <div className="ads-search">
         <Icon name="search" size={14} />
-        <input className="ads-input ads-input--bare" placeholder="Wyszukaj lokalizacje" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Wyszukaj lokalizacje" />
+        <input
+          className="ads-input ads-input--bare"
+          placeholder="Wyszukaj lokalizacje"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setQ("");
+            if (e.key !== "Enter" || !found[0]) return;
+            e.preventDefault();
+            onChange([...value, { id: found[0].id }]);
+            setQ("");
+          }}
+          aria-label="Wyszukaj lokalizacje"
+        />
       </div>
+      {q.trim().length >= 2 && found.length === 0 && <div className="ads-field__hint">Brak pasujących lokalizacji (albo już są dodane).</div>}
       {found.length > 0 && (
         <ul className="ads-dropdown">
           {found.map((g) => (
@@ -260,8 +283,22 @@ function Interests({ value, onChange, label }: { value: string[]; onChange: (v: 
       </div>
       <div className="ads-search">
         <Icon name="search" size={14} />
-        <input className="ads-input ads-input--bare" placeholder="Dodaj dane demograficzne, zainteresowania lub zachowania" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Szukaj zainteresowań" />
+        <input
+          className="ads-input ads-input--bare"
+          placeholder="Dodaj dane demograficzne, zainteresowania lub zachowania"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setQ("");
+            if (e.key !== "Enter" || !found[0]) return;
+            e.preventDefault();
+            onChange([...value, found[0].id]);
+            setQ("");
+          }}
+          aria-label="Szukaj zainteresowań"
+        />
       </div>
+      {q.trim() && found.length === 0 && <div className="ads-field__hint">Brak pasujących pozycji (albo już są dodane).</div>}
       {found.length > 0 && (
         <ul className="ads-dropdown">
           {found.map((i) => (
@@ -305,7 +342,7 @@ export function AdSetForm({ value: s, onChange, issues, base, platform, scenario
   const setA = (patch: Partial<Audience>) => onChange({ ...s, audience: { ...a, ...patch } });
   const groups = [...new Set(platform.placements.map((p) => p.group))];
   const needsBid = campaign.bidStrategy === "cost_cap" || campaign.bidStrategy === "bid_cap" || campaign.bidStrategy === "roas_goal";
-  const [moreControls, setMoreControls] = useState(a.ageMin !== 18);
+  const [moreControls, setMoreControls] = useState(a.ageMin !== 18 || !!errOf(issues, `${base}.audience.age`) || !!warnOf(issues, `${base}.audience.age`));
   const [suggest, setSuggest] = useState(a.interests.length > 0 || a.ageMax !== 65 || a.gender !== "all" || a.ageMin !== 18);
   const has = (prefix: string) => issues.some((i) => i.level === "error" && i.path.startsWith(`${base}.${prefix}`));
   const showPixel = goal?.needsPixel || s.conversionLocation === "website";
@@ -323,6 +360,11 @@ export function AdSetForm({ value: s, onChange, issues, base, platform, scenario
         done={!has("conversionLocation") && !has("performanceGoal") && !has("pixel") && !has("event")}
         tip="Lokalizacja konwersji to miejsce, w którym ma się wydarzyć wynik. Cel skuteczności mówi systemowi, kogo dokładnie szukać."
       >
+        {objective?.hiddenLocation && errOf(issues, `${base}.conversionLocation`) && (
+          <div className="ads-field__msg ads-field__msg--error">
+            <Icon name="error" size={14} /> {errOf(issues, `${base}.conversionLocation`)} Zmień cel kampanii na poziomie kampanii.
+          </div>
+        )}
         {objective && !objective.hiddenLocation && (
           <Field label="Lokalizacja konwersji" tip="Gdzie ma się wydarzyć wynik: na stronie, w formularzu, w rozmowie, przez telefon." error={errOf(issues, `${base}.conversionLocation`)} hint={location?.help}>
             <select
@@ -380,7 +422,9 @@ export function AdSetForm({ value: s, onChange, issues, base, platform, scenario
 
       <Section title="Budżet i harmonogram" done={!has("budget") && !has("start") && !has("end") && !has("bidAmount")} tip="Budżet dzienny = średnio tyle dziennie. Budżet całkowity = tyle na cały okres (wymaga daty zakończenia).">
         {campaign.campaignBudget ? (
-          <p className="ads-muted">Budżet ustawiasz na poziomie kampanii (Budżet kampanii Advantage+).</p>
+          <Field label="" error={errOf(issues, `${base}.budget`)}>
+            <p className="ads-muted">Budżet ustawiasz na poziomie kampanii (Budżet kampanii Advantage+).</p>
+          </Field>
         ) : (
           <Field label="Budżet" error={errOf(issues, `${base}.budget`)}>
             <BudgetInput id={`${s.id}-budget`} value={s.budget} onChange={(b) => onChange({ ...s, budget: b })} />
@@ -396,11 +440,11 @@ export function AdSetForm({ value: s, onChange, issues, base, platform, scenario
         )}
         <div className="ads-row">
           <Field label="Data rozpoczęcia" error={errOf(issues, `${base}.start`)}>
-            <input className="ads-input" type="date" value={s.start} onChange={(e) => onChange({ ...s, start: e.target.value })} />
+            <input className="ads-input" type="date" min={scenario.today} value={s.start} onChange={(e) => e.target.value && onChange({ ...s, start: e.target.value })} aria-label="Data rozpoczęcia" />
           </Field>
           <Field label="Data zakończenia" error={errOf(issues, `${base}.end`)}>
             <Check label="Ustaw datę zakończenia" checked={s.end !== null} onChange={(v) => onChange({ ...s, end: v ? s.start : null })} />
-            {s.end !== null && <input className="ads-input" type="date" value={s.end} onChange={(e) => onChange({ ...s, end: e.target.value })} />}
+            {s.end !== null && <input className="ads-input" type="date" min={s.start} value={s.end} onChange={(e) => e.target.value && onChange({ ...s, end: e.target.value })} aria-label="Data zakończenia" />}
           </Field>
         </div>
         <p className="ads-muted">Dziś w kalendarzu zadania: {scenario.today}.</p>
@@ -557,6 +601,8 @@ function GenderRadios({ id, value, onChange, error }: { id: string; value: Audie
 export function AdForm({ value: ad, onChange, issues, base, platform, scenario, campaign, adSet }: FormProps<Ad> & { adSet: AdSet }) {
   const [picker, setPicker] = useState<false | "all" | "image" | "video">(false);
   const [menu, setMenu] = useState(false);
+  const menuRef = useRef<HTMLSpanElement>(null);
+  useDismiss(menuRef, menu, () => setMenu(false));
   const [params, setParams] = useState(false);
   const website = adSet.conversionLocation === "website";
   const set = (patch: Partial<Ad>) => onChange({ ...ad, ...patch });
@@ -577,18 +623,15 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
             <option value={scenario.client.page}>{scenario.client.page}</option>
           </select>
         </Field>
-        <Field label="Konto na Instagramie">
-          <select className="ads-select" defaultValue={igHandle}>
-            <option value={igHandle}>{igHandle}</option>
-            <option value="page">Użyj strony na Facebooku</option>
-          </select>
+        <Field label="Konto na Instagramie" hint="W symulatorze reklama zawsze używa konta na Instagramie połączonego ze stroną klienta.">
+          <div className="ads-input ads-input--static">{igHandle}</div>
         </Field>
       </Section>
 
       <Section title="Konfiguracja reklamy" done>
         <Field label="Format">
           <div className="ads-stack">
-            <Radio name={`${ad.id}-fmt`} label="Pojedynczy obraz lub film" help="Jeden obraz albo jeden film." checked={ad.format !== "carousel"} onChange={() => set({ format: "single", media: ad.media.slice(0, 1) })} />
+            <Radio name={`${ad.id}-fmt`} label="Pojedynczy obraz lub film" help="Jeden obraz albo jeden film." checked={ad.format !== "carousel"} onChange={() => set({ format: formatOf(ad.media.slice(0, 1), false), media: ad.media.slice(0, 1) })} />
             <Radio name={`${ad.id}-fmt`} label="Karuzela" help="Od 2 do 10 przewijanych obrazów lub filmów, każdy z własnym linkiem." checked={ad.format === "carousel"} onChange={() => set({ format: "carousel" })} />
           </div>
         </Field>
@@ -610,7 +653,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
                 <Icon name="pencil" size={14} /> Edytuj multimedia
               </button>
             ) : (
-              <span className="ads-menu">
+              <span className="ads-menu" ref={menuRef}>
                 <button type="button" className="ads-btn ads-btn--soft" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
                   Skonfiguruj kreację <Icon name="chevron" size={12} className="ads-rot90" />
                 </button>
@@ -620,7 +663,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
                       <Icon name="ad" size={16} /> Reklama z obrazem
                     </button>
                     <button type="button" role="menuitem" onClick={() => (setPicker("video"), setMenu(false))}>
-                      <Icon name="chart" size={16} /> Reklama wideo
+                      <Icon name="megaphone" size={16} /> Reklama wideo
                     </button>
                   </span>
                 )}
@@ -676,8 +719,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
           multiple={ad.format === "carousel"}
           onClose={() => setPicker(false)}
           onDone={(media) => {
-            const video = media.length === 1 && ((media[0].kind === "library" && media[0].id && isVideo(media[0].id)) || (media[0].kind === "upload" && media[0].declared.video));
-            set({ media, format: ad.format === "carousel" ? "carousel" : video ? "video" : "single" });
+            set({ media, format: formatOf(media, ad.format === "carousel") });
             setPicker(false);
           }}
         />
@@ -687,6 +729,10 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
   );
 }
 
-function isVideo(id: string): boolean {
-  return creativeOf(id)?.kind === "video";
+/** Format reklamy po wyborze multimediów: karuzela zostaje karuzelą, jeden film = „video”, reszta = „single”. */
+function formatOf(media: MediaRef[], carousel: boolean): Ad["format"] {
+  if (carousel) return "carousel";
+  const m = media[0];
+  const video = media.length === 1 && ((m.kind === "library" && creativeOf(m.id)?.kind === "video") || (m.kind === "upload" && m.declared.video));
+  return video ? "video" : "single";
 }

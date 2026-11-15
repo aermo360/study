@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 /** Proste kontrolki w stylu menedżerów reklam (klasy w app/gra/ads.css, zakres .ads-root). */
 
@@ -100,7 +100,7 @@ export function InfoTip({ children, label = "Co to znaczy?" }: { children: React
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
-    <span className="ads-tip" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+    <span className="ads-tip" onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)} onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}>
       <button type="button" className="ads-tip__btn" aria-label={label} aria-describedby={open ? id : undefined} onClick={() => setOpen((o) => !o)} onBlur={() => setOpen(false)}>
         <Icon name="info" size={14} />
       </button>
@@ -208,5 +208,43 @@ export function Modal({ title, onClose, children, footer, wide }: { title: strin
         {footer && <footer className="ads-modal__foot">{footer}</footer>}
       </div>
     </div>
+  );
+}
+
+/**
+ * Element poza zakresem symulatora: wygląda na wyłączony, a kliknięcie (także dotykiem, na projektorze)
+ * pokazuje krótkie wyjaśnienie zamiast niczego.
+ */
+export function Unavailable({ why, label, className = "", side, children }: { why: ReactNode; label?: string; className?: string; side?: "right"; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const box = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    // Safari nie daje fokusu przyciskom po kliknięciu, więc samo onBlur nie wystarczy.
+    const down = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("pointerdown", down);
+    return () => document.removeEventListener("pointerdown", down);
+  }, [open]);
+  return (
+    <span ref={box} className={`ads-na${side ? ` ads-na--${side}` : ""}`}>
+      <button
+        type="button"
+        className={`${className} is-na`}
+        aria-disabled="true"
+        aria-label={label}
+        aria-describedby={open ? id : undefined}
+        onClick={() => setOpen((o) => !o)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      >
+        {children}
+      </button>
+      {open && (
+        <span role="tooltip" id={id} className="ads-tip__box ads-na__box">
+          {why}
+        </span>
+      )}
+    </span>
   );
 }
