@@ -239,7 +239,6 @@ export const RU: Record<string, string> = {
   "Gra jeszcze się nie zaczęła. Czekamy na start prowadzącego.": "Игра ещё не началась. Ждём, пока ведущий её запустит.",
   "Pauza. Ręce od klawiatury, słuchamy prowadzącego. ✋": "Пауза. Руки прочь от клавиатуры, слушаем ведущего. ✋",
   "Koniec gry! Zobacz wyniki.": "Конец игры! Смотри результаты.",
-  "Za dużo prób z tej sieci. Odczekaj chwilę.": "Слишком много попыток из этой сети. Подожди немного.",
   "Kod gry to 4 litery.": "Код игры — это 4 буквы.",
   "Zły nick.": "Неправильный ник.",
   "Nie ma gry o takim kodzie.": "Игры с таким кодом нет.",

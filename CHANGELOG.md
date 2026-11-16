@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.48.1] - 2026-11-16
+
+### Fixed
+- Dołączanie do gry i zakładanie drużyn nie ma już limitu na sieć („Za dużo prób z tej sieci”). Cała sala na jednym Wi-Fi uczelni ma jeden adres IP, więc limit 10 nowych drużyn na 15 minut blokował studentów. Liczbę drużyn dalej ogranicza ustawienie gry (maks. drużyn), a próby PIN-u nadal mają limit na nick.
+
 ## [0.48.0] - 2026-11-15
 
 ### Added

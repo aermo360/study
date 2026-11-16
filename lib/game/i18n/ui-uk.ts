@@ -239,7 +239,6 @@ export const UK: Record<string, string> = {
   "Gra jeszcze się nie zaczęła. Czekamy na start prowadzącego.": "Гра ще не почалася. Чекаємо, поки ведучий її запустить.",
   "Pauza. Ręce od klawiatury, słuchamy prowadzącego. ✋": "Пауза. Руки геть від клавіатури, слухаємо ведучого. ✋",
   "Koniec gry! Zobacz wyniki.": "Кінець гри! Дивись результати.",
-  "Za dużo prób z tej sieci. Odczekaj chwilę.": "Забагато спроб із цієї мережі. Зачекай трохи.",
   "Kod gry to 4 litery.": "Код гри — це 4 літери.",
   "Zły nick.": "Неправильний нік.",
   "Nie ma gry o takim kodzie.": "Гри з таким кодом немає.",

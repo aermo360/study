@@ -1,7 +1,6 @@
 "use server";
 
 import { and, eq, isNull, ne, sql } from "drizzle-orm";
-import { headers } from "next/headers";
 import { z } from "zod";
 import { gameAnswers, gameCards, gameEvents as gameEventsTable, gameMessages, gamePlayers, gameSessions, gameTeams } from "@/db/schema";
 import { db } from "@/lib/db";
@@ -51,7 +50,7 @@ import { tr } from "@/lib/game/i18n/ui";
 import { packMeta } from "@/lib/game/packs";
 import { taskOf, tasksOf } from "@/lib/game/packs/tasks";
 import { worldOf, type PackMeta } from "@/lib/game/packs/types";
-import { clientKey, takeAttempt } from "@/lib/rate-limit";
+import { takeAttempt } from "@/lib/rate-limit";
 import { ACHIEVEMENTS, isAchievement } from "@/lib/game/adventure/achievements";
 import { markHelp } from "@/lib/game/presence";
 import { censor, isOffensive } from "@/lib/game/censor";
@@ -164,8 +163,6 @@ async function hasRoom(tx: Tx, session: GameSessionRow, teamId: number, except?:
 export async function joinGame(input: { code: string; nickname: string; emoji: string; teamId?: number; newTeam?: NewTeam; lang?: string }): Promise<Result<{ pin: string }>> {
   // Przed dołączeniem język z formularza (paczka zawęża go niżej, przy zapisie gracza).
   const lang: Lang = isLang(input.lang) ? input.lang : "pl";
-  const ip = clientKey(await headers());
-  if (!takeAttempt(`gra-join:${ip}`, 100, 15 * 60_000)) return fail(tr(lang, "Za dużo prób z tej sieci. Odczekaj chwilę."));
   const code = codeSchema.safeParse(input.code);
   const nick = nicknameSchema(lang).safeParse(input.nickname);
   if (!code.success) return fail(tr(lang, "Kod gry to 4 litery."));
@@ -177,7 +174,6 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
   if (!session) return fail(tr(lang, "Nie ma gry o takim kodzie."));
   if (clockOf(session).status === "finished") return fail(tr(lang, "Ta gra już się skończyła."));
   const creating = !!input.newTeam;
-  if (creating && !takeAttempt(`gra-team:${ip}`, 10, 15 * 60_000)) return fail(tr(lang, "Za dużo prób z tej sieci. Odczekaj chwilę."));
   const [chosen] = creating
     ? []
     : await db
@@ -231,7 +227,6 @@ export async function switchTeam(code: string, input: { teamId?: number; newTeam
   const { session, player, lang } = ctx;
   if (clockOf(session).status !== "lobby") return fail(tr(lang, "Drużynę zmienisz tylko przed startem gry."));
   const creating = !!input.newTeam;
-  if (creating && !takeAttempt(`gra-team:${clientKey(await headers())}`, 10, 15 * 60_000)) return fail(tr(lang, "Za dużo prób z tej sieci. Odczekaj chwilę."));
   const out = await db.transaction(async (tx) => {
     let team: GameTeamRow | undefined;
     if (creating) {
