@@ -45,6 +45,7 @@ Za wysoka treść slajdu jest proporcjonalnie pomniejszana (min. 70%). Przykład
 
 Nowa prezentacja: dodaj `content/decks/<slug>.mdx` (wzór: `prezentacja-1.mdx`, warsztat: `prezentacja-2.mdx`).
 Wartości z dwukropkiem we frontmatterze (np. `description`) bierz w cudzysłów — test `lib/decks.test.ts` to sprawdza.
+Frontmatter `owner: e-mail` przypisuje prezentację kontu (panel → Konta); bez niego należy do właściciela aplikacji. Każde konto widzi w panelu tylko swoje prezentacje.
 Frontmatter `folder: Nazwa` grupuje prezentacje w folder w panelu (Prezentacje); bez niego prezentacja trafia do „Bez folderu”. `order: N` ustawia miejsce w folderze (np. kolejność zajęć w semestrze); prezentacje bez `order` idą na koniec, alfabetycznie po tytule.
 Notatki prelegenta (`<Notes>`) widać w oknie prelegenta (P), na slajdzie (N) oraz jako scenariusz w panelu: Prezentacje → „Notatki” (`/panel/decks/<slug>/notes`, do druku przez Ctrl/Cmd+P).
 
@@ -159,6 +160,6 @@ Logowanie e-mailem i hasłem. Konto właściciela (id 1) bierze e-mail i hasło 
 (synchronizowane przy każdym starcie). Właściciel zakłada kolejne konta w panelu → „Konta”: hasło startowe pokazuje się
 raz, można je zresetować („Nowe hasło”) albo wyłączyć konto (działa od razu, także dla zalogowanych sesji).
 Każde konto ma własne przedmioty, grupy, zajęcia, stawki i zarobki (`owner_id` na `courses`, `groups`, `rates`; tematy
-i zajęcia dziedziczą przez przedmiot i grupę). Prezentacje, gry i symulator widzi tylko właściciel (`requireOwner`).
+i zajęcia dziedziczą przez przedmiot i grupę). Gry i symulator widzi tylko właściciel (`requireOwner`); prezentacje każde konto swoje (frontmatter `owner`, `canSeeDeck`).
 Członek zmienia swoje hasło w „Moje konto” (link z imieniem nad „Wyloguj się”).
 Sieć compose ma jawną podsieć `172.31.250.0/24`, bo domyślne pule Dockera na serwerze są wyczerpane.

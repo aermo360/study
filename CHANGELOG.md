@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.50.0] - 2026-11-18
+
+### Added
+- Prezentacje przypisane do kont: frontmatter `owner: e-mail` daje prezentację temu kontu. Każde konto widzi w „Prezentacjach”, w notatkach i przy wyborze slajdów do tematu tylko swoje (bez `owner` = właściciel aplikacji). Zakładka „Prezentacje” jest teraz widoczna dla wszystkich kont. Link `/s/<slug>` pozostaje publiczny jak dotąd.
+- Deck `nowoczesna-administracja-1` (Nowoczesna administracja, ćwiczenia 1: wprowadzenie do przedmiotu) przeniesiony z PowerPointa na nasz projekt slajdów, z notatkami prelegenta; należy do konta mateusz@kozielski.it.
+
 ## [0.49.0] - 2026-11-18
 
 ### Added
