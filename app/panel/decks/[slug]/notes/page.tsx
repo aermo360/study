@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/panel/ui";
 import { deckOutline, noteParts, type SlideKind } from "@/lib/deck-notes";
-import { slidesLabel } from "@/lib/deck-library";
+import { canSeeDeck, slidesLabel } from "@/lib/deck-library";
+import { requireUser } from "@/lib/auth-guard";
 import { getDeck } from "@/lib/decks";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,8 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Notatki prelegenta jako scenariusz: slajd po slajdzie, do czytania przed zajęciami i do druku (Ctrl+P). */
 export default async function DeckNotesPage({ params }: Props) {
   const { slug } = await params;
+  const user = await requireUser();
   const deck = await getDeck(slug);
-  if (!deck) notFound();
+  if (!deck || !canSeeDeck(deck, user)) notFound();
   const slides = deckOutline(deck.slides);
   const withNotes = slides.filter((s) => s.notes.length > 0).length;
 

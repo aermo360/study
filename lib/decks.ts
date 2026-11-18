@@ -19,6 +19,8 @@ export type DeckMeta = {
   folder?: string;
   /** Miejsce w folderze (frontmatter `order`), np. kolejność zajęć w semestrze. */
   order?: number;
+  /** E-mail konta, do którego należy prezentacja (frontmatter `owner`). Brak = prezentacja właściciela aplikacji. */
+  owner?: string;
 };
 
 /** Pozycja na liście prezentacji: metadane plus liczba slajdów i slajdów z notatkami prelegenta. */
@@ -55,7 +57,7 @@ export async function listDecks(): Promise<DeckListItem[]> {
   );
   return decks
     .filter((d): d is Deck => d !== null)
-    .map(({ slug, title, course, description, status, folder, order, slides }) => ({
+    .map(({ slug, title, course, description, status, folder, order, owner, slides }) => ({
       slug,
       title,
       course,
@@ -63,6 +65,7 @@ export async function listDecks(): Promise<DeckListItem[]> {
       status,
       folder,
       order,
+      owner,
       slideCount: slides.length,
       notesCount: slides.filter((slide) => slide.includes("<Notes>")).length,
     }))
@@ -87,6 +90,7 @@ export async function getDeck(slug: string): Promise<Deck | null> {
     footer: typeof data.footer === "string" ? data.footer : undefined,
     folder: typeof data.folder === "string" && data.folder.trim() ? data.folder.trim() : undefined,
     order: typeof data.order === "number" && Number.isFinite(data.order) ? data.order : undefined,
+    owner: typeof data.owner === "string" && data.owner.trim() ? data.owner.trim().toLowerCase() : undefined,
     slides: splitSlides(content),
   };
 }

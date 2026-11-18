@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { requireOwner } from "@/lib/auth-guard";
+import { requireUser } from "@/lib/auth-guard";
 
-/** Prezentacje (content/decks) są treścią właściciela aplikacji; inne konta dostają 404. */
+/** Prezentacje: każde konto widzi tylko swoje (frontmatter `owner`, lib/deck-library.ts → canSeeDeck). */
 export default async function DecksLayout({ children }: { children: ReactNode }) {
-  await requireOwner();
+  await requireUser();
   return children;
 }

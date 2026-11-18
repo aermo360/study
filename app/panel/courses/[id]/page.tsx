@@ -3,8 +3,11 @@ import { notFound } from "next/navigation";
 import { ConfirmButton } from "@/components/panel/ConfirmButton";
 import { Card, Empty, Field, PageTitle, btnCls } from "@/components/panel/ui";
 import { getCourse, listUniversities } from "@/lib/data";
+import { canSeeDeck } from "@/lib/deck-library";
 import { listDecks } from "@/lib/decks";
 import { addTopics, archiveCourse, archiveTopic, renameCourse, restoreCourse, updateTopic } from "../../actions";
+
+const topicsHaveDecks = (data: Awaited<ReturnType<typeof getCourse>>) => Boolean(data?.topics.some((t) => t.deckSlug));
 
 export const metadata = { title: "Przedmiot · Study" };
 
@@ -12,13 +15,10 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
   const courseId = Number((await params).id);
   if (!Number.isInteger(courseId)) notFound();
   const user = await requireUser();
-  // Prezentacje są tylko u właściciela aplikacji; inne konta nie widzą wyboru slajdów.
-  const showDecks = user.role === "owner";
-  const [data, decks, unis] = await Promise.all([
-    getCourse(user.id, courseId),
-    showDecks ? listDecks() : Promise.resolve([]),
-    listUniversities(),
-  ]);
+  const [data, allDecks, unis] = await Promise.all([getCourse(user.id, courseId), listDecks(), listUniversities()]);
+  // Do tematu można przypiąć tylko własne prezentacje; bez żadnej wybór slajdów jest ukryty.
+  const decks = allDecks.filter((d) => canSeeDeck(d, user));
+  const showDecks = decks.length > 0 || topicsHaveDecks(data);
   if (!data) notFound();
   const { course, topics } = data;
   const withDeck = topics.filter((t) => t.deckSlug).length;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeckListItem } from "./decks";
-import { compareDecks, decksLabel, filterDecks, groupByFolder, normalize, slidesLabel } from "./deck-library";
+import { canSeeDeck, compareDecks, decksLabel, filterDecks, groupByFolder, normalize, slidesLabel } from "./deck-library";
 
 const deck = (slug: string, title: string, folder?: string, description?: string): DeckListItem => ({
   slug,
@@ -82,5 +82,19 @@ describe("compareDecks", () => {
       "Prezentacja 2",
       "Prezentacja 10",
     ]);
+  });
+});
+
+describe("canSeeDeck", () => {
+  const owner = { email: "wlasciciel@example.com", role: "owner" as const };
+  const member = { email: "Kolega@Example.com", role: "member" as const };
+  it("gives decks without an owner only to the app owner", () => {
+    expect(canSeeDeck({}, owner)).toBe(true);
+    expect(canSeeDeck({}, member)).toBe(false);
+  });
+  it("gives an owned deck only to that account (e-mail case-insensitive)", () => {
+    expect(canSeeDeck({ owner: "kolega@example.com" }, member)).toBe(true);
+    expect(canSeeDeck({ owner: "kolega@example.com" }, owner)).toBe(false);
+    expect(canSeeDeck({ owner: "inny@example.com" }, member)).toBe(false);
   });
 });

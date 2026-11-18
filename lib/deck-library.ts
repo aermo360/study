@@ -1,5 +1,13 @@
 import type { DeckListItem } from "./decks";
 
+/**
+ * Czyja jest prezentacja: bez `owner` należy do właściciela aplikacji, z `owner: e-mail` do tego konta.
+ * Każde konto widzi w panelu tylko swoje prezentacje (link /s/<slug> pozostaje publiczny, jak dotąd).
+ */
+export function canSeeDeck(deck: { owner?: string }, user: { email: string; role: "owner" | "member" }): boolean {
+  return deck.owner ? deck.owner === user.email.toLowerCase() : user.role === "owner";
+}
+
 /** Tekst do porównań w wyszukiwarce: małe litery, bez polskich znaków („Ćw” znajdzie się po wpisaniu „cw”). */
 export function normalize(text: string): string {
   return text

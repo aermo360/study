@@ -8,6 +8,8 @@ import { z } from "zod";
 import { courses, groups, rates, sessions, topics } from "@/db/schema";
 import { requireUser } from "@/lib/auth-guard";
 import { toSession, toTopic } from "@/lib/data";
+import { canSeeDeck } from "@/lib/deck-library";
+import { getDeck } from "@/lib/decks";
 import { db } from "@/lib/db";
 import { UNIVERSITY_CODES } from "@/lib/universities";
 import { planSeries, unscheduledTopics } from "@/lib/teaching";
@@ -129,8 +131,9 @@ export async function addTopics(courseId: number, form: FormData) {
 export async function updateTopic(topicId: number, form: FormData) {
   const user = await requireUser();
   const input = parse(z.object({ title: text(), position: z.coerce.number().int().min(0), deckSlug }), form);
-  // Prezentacje są tylko u właściciela aplikacji; pozostałe konta nie przypinają slajdów do tematów.
-  const values = user.role === "owner" ? input : { title: input.title, position: input.position };
+  // Do tematu wolno przypiąć tylko własną prezentację (canSeeDeck); cudza lub nieistniejąca = bez prezentacji.
+  const deck = input.deckSlug ? await getDeck(input.deckSlug) : null;
+  const values = { ...input, deckSlug: deck && canSeeDeck(deck, user) ? deck.slug : null };
   const [topic] = await db
     .update(topics)
     .set(values)
