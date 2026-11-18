@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { ColorModeSwitch } from "@/components/panel/ColorModeSwitch";
 import { NavLinks } from "@/components/panel/NavLinks";
 import { requireUser } from "@/lib/auth-guard";
 import { logout } from "../login/actions";
@@ -26,6 +27,9 @@ export default async function PanelLayout({ children }: { children: ReactNode })
           <NavLinks variant="side" isOwner={isOwner} />
         </nav>
         <div className="mt-auto px-3">
+          <div className="mb-4">
+            <ColorModeSwitch />
+          </div>
           <Link href="/panel/konto" className="block truncate text-sm text-ink-2 hover:text-ink" title={user.email}>
             {user.name || user.email}
           </Link>
@@ -41,11 +45,14 @@ export default async function PanelLayout({ children }: { children: ReactNode })
         <header className="sticky top-0 z-10 border-b border-line bg-paper/90 backdrop-blur lg:hidden print:hidden">
           <div className="flex items-center justify-between px-4 pt-3">
             <Wordmark />
-            <form action={logout}>
-              <button type="submit" className="text-sm text-muted">
-                Wyloguj
-              </button>
-            </form>
+            <div className="flex items-center gap-3">
+              <ColorModeSwitch compact />
+              <form action={logout}>
+                <button type="submit" className="text-sm text-muted">
+                  Wyloguj
+                </button>
+              </form>
+            </div>
           </div>
           <nav className="flex gap-1 overflow-x-auto py-2 pr-10 pl-3 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none]">
             <NavLinks variant="top" isOwner={isOwner} />
