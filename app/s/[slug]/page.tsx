@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function DeckPage({ params, searchParams }: Props) {
-  const [{ slug }, { uni, theme, view, course }] = await Promise.all([params, searchParams]);
+  const [{ slug }, { uni, theme, view, course, print }] = await Promise.all([params, searchParams]);
   const deck = await getDeck(slug);
   if (!deck) notFound();
 
@@ -73,6 +73,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
       initialUni={isUniversityCode(uni) ? uni : "wsb"}
       initialTheme={theme === "dark" ? "dark" : "light"}
       view={view === "presenter" ? "presenter" : "audience"}
+      autoPrint={print === "1"}
     />
   );
 }

@@ -31,7 +31,7 @@ Powstaje szkic `content/decks/<slug>.mdx` (status: draft) i obrazy w `public/dec
 zredagować: dobrać layouty, poprawić podział na slajdy, usunąć `status: draft`.
 
 Prezentacja: `/s/<slug>?uni=wsb|dsw|pwr` (opcjonalnie `&theme=dark`). Klawisze: ←/→ nawigacja, T uczelnia, D tryb ciemny,
-P okno prelegenta (bieżący i następny slajd, notatki, zegar; synchronizuje się z prezentacją), N notatki na slajdzie, F pełny ekran. Ctrl/Cmd+P eksportuje PDF (1 slajd = 1 strona 1920×1080).
+P okno prelegenta (bieżący i następny slajd, notatki, zegar; synchronizuje się z prezentacją), N notatki na slajdzie, F pełny ekran. Ctrl/Cmd+P eksportuje PDF (1 slajd = 1 strona 1920×1080). W panelu (Prezentacje → uczelnia) przy każdym przedmiocie jest „PDF”: otwiera prezentację z `?print=1`, która po wczytaniu krojów i obrazków sama otwiera okno druku (wybierz „Zapisz jako PDF”).
 
 Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 1920×1080). Layouty MDX
 (`components/slides/layouts.tsx`): `TitleSlide`, `Section`, `Head`, `TwoCol`/`Col`, `Agenda`/`AgendaItem`, `Stat`,
@@ -137,6 +137,12 @@ Drużynowa gra na ok. 70 minut zbudowana na symulatorze kampanii. Drużyny to ag
 **Języki (PL/UA/RU):** gracz przełącza język w pasku gry (`LangSwitch`, zapis w `game_players.lang`). Przekłady symulatora i gry agencji są w `lib/ads/i18n/`: `tx(lang, "polski tekst {x}", vars)` po stronie serwera, `useTx()`/`useFmt()` (`components/ads/i18n.tsx`) w interfejsie; polski tekst jest kluczem, słowniki UA/RU per obszar (`agency`, `common`, `meta`, `tiktok`, `google`, `reddit`, `content`, `grade`). Klucze z danych (rundy, usługi, klienci, wydarzenia) rejestruje `lib/ads/i18n/keys.ts`. Test `lib/ads/i18n/i18n.test.ts` wymaga przekładu UA i RU każdego klucza z tymi samymi `{zmiennymi}` i odrzuca martwe wpisy. Bez dostawcy języka (symulator, piaskownica) wszystko jest po polsku. Ocena zapisuje się po polsku z numerem próby (`grade.attempt`) i przy odczycie jest przeliczana w języku widza; punkty pochodzą z zapisu. Kampanie są na polski rynek: teksty reklam i słowa kluczowe wpisuje się po polsku.
 
 **Kod:** klienci w `lib/agency/clients.ts` (scenariusz symulatora, runda, honorarium, miejsce na mapie), baza w `lib/agency/data.ts` (tabele `agency_state`, `agency_contracts`, `agency_purchases`; kampanie zleceń w `ad_campaigns` z `contract_id`), runda z zegara w `lib/agency/phase.ts`, ranking w `lib/agency/ranking.ts`. Akcje gracza `app/gra/agency-actions.ts` (komunikaty przez `tx(ctx.lang, …)`), stan co 3 s `GET /api/gra/[code]/agencje`, rzutnik `GET /api/gra/[code]/agencje/ekran`. Interfejs `components/agency/` (`AgencyClient`, `CityMap`, `AgencyProjector`, `AgencyPanel`, `teamBackend` dla workspace'ów symulatora), style `app/gra/agency.css` (zakres `.agency-root`, tokeny `--agency-*`). Wariant scenariusza i ziarno symulacji liczą się od drużyny, nie od gracza.
+
+## Motyw panelu
+
+Przełącznik w panelu (pod menu, na telefonie w górnym pasku): jasny, ciemny albo jak w systemie. Wybór jest w
+`localStorage` (`study:color-mode`) i trafia na `<html data-color-mode>` skryptem w `<head>` przed pierwszym malowaniem
+(`lib/color-mode.ts`, `app/layout.tsx`). Tokeny ciemne są w `app/globals.css`. Slajdy mają osobny motyw (klawisz D, `?theme=dark`).
 
 ## Losowacz grup
 

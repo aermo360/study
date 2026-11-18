@@ -196,10 +196,13 @@ export function Deck({
   initialUni,
   initialTheme,
   view = "audience",
+  autoPrint = false,
 }: {
   slides: DeckSlide[];
   initialUni: UniversityCode;
   initialTheme: Theme;
+  /** `?print=1`: po wczytaniu krojów i obrazków otwiera okno druku (zapis do PDF, 1 slajd = 1 strona). */
+  autoPrint?: boolean;
   /** "presenter" = osobne okno prelegenta: bieżący i następny slajd, notatki, zegar. */
   view?: "audience" | "presenter";
 }) {
@@ -248,8 +251,28 @@ export function Deck({
     url.searchParams.set("uni", uni);
     if (theme === "dark") url.searchParams.set("theme", "dark");
     else url.searchParams.delete("theme");
+    url.searchParams.delete("print"); // odświeżenie strony nie otwiera druku drugi raz
     if (url.search !== before) history.replaceState(null, "", url);
   }, [uni, theme]);
+
+  // Eksport do PDF: druk dopiero, gdy kroje są wczytane (dopasowanie slajdów zależy od łamania tekstu)
+  // i wszystkie obrazki, także na niewidocznych slajdach, są pobrane.
+  useEffect(() => {
+    if (!autoPrint || presenterView) return;
+    let cancelled = false;
+    void (async () => {
+      await document.fonts.ready;
+      const imgs = [...(stageRef.current?.querySelectorAll("img") ?? [])];
+      for (const img of imgs) img.loading = "eager";
+      await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
+      // Dwie klatki: najpierw dopasowanie slajdów (fitSlides po fonts.ready), potem druk.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (!cancelled) window.print();
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [autoPrint, presenterView]);
 
   // W trybie czytania link z #numerem przewija do slajdu.
   useEffect(() => {

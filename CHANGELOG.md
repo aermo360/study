@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.52.0] - 2026-11-18
+
+### Added
+- Przełącznik motywu panelu: jasny, ciemny albo jak w systemie (pod menu bocznym, na telefonie w górnym pasku). Wybór zostaje w przeglądarce i działa od pierwszego malowania strony, bez mignięcia.
+- Prezentacje do PDF: w „Prezentacjach” przy każdym przedmiocie (i „bez przedmiotu”) jest przycisk „PDF”. Otwiera prezentację w wybranej skórce, czeka na kroje i obrazki i sama otwiera okno druku; „Zapisz jako PDF” daje plik 1 slajd = 1 strona 16:9.
+
 ## [0.51.0] - 2026-11-18
 
 ### Added
