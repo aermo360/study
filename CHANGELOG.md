@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.51.0] - 2026-11-18
+
+### Added
+- Losowacz grup (panel → „Losowacz”, dla wszystkich kont). Wklejasz listę osób (kolumna z Excela, numerowana lista albo nazwiska po przecinku), wybierasz liczbę grup albo liczbę osób w grupie (z wyborem, co zrobić z resztą: dołożyć do grup albo utworzyć mniejszą grupę) i losujesz. Wynik można skopiować jako tekst albo pokazać na rzutniku (pełny ekran, Esc zamyka). Losowanie i lista zostają w przeglądarce (localStorage), nic nie trafia na serwer.
+
 ## [0.50.0] - 2026-11-18
 
 ### Added

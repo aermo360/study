@@ -138,6 +138,13 @@ Drużynowa gra na ok. 70 minut zbudowana na symulatorze kampanii. Drużyny to ag
 
 **Kod:** klienci w `lib/agency/clients.ts` (scenariusz symulatora, runda, honorarium, miejsce na mapie), baza w `lib/agency/data.ts` (tabele `agency_state`, `agency_contracts`, `agency_purchases`; kampanie zleceń w `ad_campaigns` z `contract_id`), runda z zegara w `lib/agency/phase.ts`, ranking w `lib/agency/ranking.ts`. Akcje gracza `app/gra/agency-actions.ts` (komunikaty przez `tx(ctx.lang, …)`), stan co 3 s `GET /api/gra/[code]/agencje`, rzutnik `GET /api/gra/[code]/agencje/ekran`. Interfejs `components/agency/` (`AgencyClient`, `CityMap`, `AgencyProjector`, `AgencyPanel`, `teamBackend` dla workspace'ów symulatora), style `app/gra/agency.css` (zakres `.agency-root`, tokeny `--agency-*`). Wariant scenariusza i ziarno symulacji liczą się od drużyny, nie od gracza.
 
+## Losowacz grup
+
+Panel → „Losowacz” (każde konto). Lista osób, jedna w wierszu (numeracja „1.”, tabulatory z arkusza i pojedyncza linia
+z przecinkami są obsługiwane), podział na N grup albo po N osób (resztę dokłada do grup albo tworzy z niej mniejszą grupę).
+Losowanie kryptograficznym Fisher–Yates w przeglądarce; logika w `lib/draw.ts` (testy `lib/draw.test.ts`).
+Lista i ostatni wynik są tylko w `localStorage` (`study:losowacz:v1`), serwer nie widzi nazwisk.
+
 ## Wdrożenie (Hetzner 157.180.18.130)
 
 Aplikacja: `/opt/study` (docker compose), kontener `study-app` na `127.0.0.1:4370`, przed nim nginx
