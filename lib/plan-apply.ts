@@ -11,11 +11,16 @@ type Ctx = {
 };
 
 /** Zapisuje różnice z importu planu w jednej transakcji (przedmioty → grupy → zajęcia → aktualizacje). */
-export async function applyPlanDiff(diff: PlanDiff, ctx: Ctx, target: { universityCode: string; semester: string }) {
+export async function applyPlanDiff(
+  ownerId: number,
+  diff: PlanDiff,
+  ctx: Ctx,
+  target: { universityCode: string; semester: string },
+) {
   return db.transaction(async (tx) => {
     const courseIds = new Map(ctx.courses.map((c) => [c.name.toLowerCase(), c.id]));
     for (const name of diff.newCourses) {
-      const [row] = await tx.insert(courses).values({ name, universityCode: target.universityCode }).returning({ id: courses.id });
+      const [row] = await tx.insert(courses).values({ ownerId, name, universityCode: target.universityCode }).returning({ id: courses.id });
       courseIds.set(name.toLowerCase(), row.id);
     }
 
@@ -24,6 +29,7 @@ export async function applyPlanDiff(diff: PlanDiff, ctx: Ctx, target: { universi
       const [row] = await tx
         .insert(groups)
         .values({
+          ownerId,
           name: g.name,
           universityCode: target.universityCode,
           courseId: courseIds.get(g.courseName.toLowerCase())!,

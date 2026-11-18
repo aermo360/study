@@ -9,13 +9,24 @@ export function LoginForm({ next }: { next?: string }) {
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="next" value={next ?? "/panel"} />
       <label className="flex flex-col gap-1.5">
+        <span className="text-xs font-semibold text-ink-2">E-mail</span>
+        <input
+          name="email"
+          type="email"
+          autoComplete="username"
+          required
+          autoFocus
+          className="input"
+          aria-invalid={state.error ? true : undefined}
+        />
+      </label>
+      <label className="flex flex-col gap-1.5">
         <span className="text-xs font-semibold text-ink-2">Hasło</span>
         <input
           name="password"
           type="password"
           autoComplete="current-password"
           required
-          autoFocus
           className="input"
           aria-invalid={state.error ? true : undefined}
         />

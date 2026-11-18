@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.49.0] - 2026-11-18
+
+### Added
+- Konta prowadzących. Logowanie e-mailem i hasłem; właściciel zakłada konta w panelu → „Konta” (hasło startowe pokazane raz, reset hasła, wyłączanie konta). Każde konto jest „czyste”: własne przedmioty, grupy, zajęcia, stawki i zarobki, bez prezentacji, gier i symulatora właściciela. „Moje konto”: zmiana hasła dla kont członków.
+- Migracja `0014_accounts`: tabela `users` (konto właściciela id 1), kolumna `owner_id` na `courses`, `groups` i `rates` (istniejące dane przypisane właścicielowi), unikalność stawki per konto.
+
+### Changed
+- Konto właściciela bierze e-mail z nowej zmiennej `ADMIN_EMAIL` (hasło jak dotąd z `ADMIN_PASSWORD_HASH`); synchronizowane przy starcie serwera.
+
+### Security
+- Token sesji zawiera id użytkownika (`<userId>.<wygasa>.<hmac>`); stare sesje wygasają, trzeba zalogować się ponownie. Każde żądanie panelu sprawdza, czy konto istnieje i jest aktywne. Wszystkie akcje panelu (przedmioty, tematy, grupy, zajęcia, stawki, import planu, CSV zarobków) działają tylko na rekordach zalogowanego konta; gry, prezentacje i symulator wymagają roli właściciela.
+
 ## [0.48.1] - 2026-11-16
 
 ### Fixed

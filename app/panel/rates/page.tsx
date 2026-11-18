@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth-guard";
 import { connection } from "next/server";
 import type { CSSProperties } from "react";
 import { Card, Empty, Field, PageTitle, UniBadge, btnCls, formatPln } from "@/components/panel/ui";
@@ -8,7 +9,8 @@ export const metadata = { title: "Stawki · Study" };
 
 export default async function RatesPage() {
   await connection(); // dane z bazy tylko w czasie żądania, bez prerenderu przy buildzie
-  const [unis, allRates] = await Promise.all([listUniversities(), listRates()]);
+  const user = await requireUser();
+  const [unis, allRates] = await Promise.all([listUniversities(), listRates(user.id)]);
   const today = new Date().toISOString().slice(0, 10);
 
   return (

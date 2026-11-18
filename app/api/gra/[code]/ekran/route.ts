@@ -1,15 +1,14 @@
-import { cookies } from "next/headers";
 import { CODE_RE } from "@/lib/game/clock";
 import { packMeta } from "@/lib/game/packs";
 import { tasksOf } from "@/lib/game/packs/tasks";
 import { clockOf, feedOf, playersOf, sessionAnswers, sessionByCode, sessionCards, standingsOf } from "@/lib/game/data";
 import { positions } from "@/lib/game/presence";
 import { computeAwards } from "@/lib/game/standings";
-import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
+import { currentUser } from "@/lib/auth-guard";
 
 /** Stan na rzutnik (tylko dla zalogowanego prowadzącego): ranking, top 10, feed, nagrody na koniec. */
 export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/ekran">) {
-  if (!(await verifySessionToken((await cookies()).get(SESSION_COOKIE)?.value))) return Response.json({ error: "Brak dostępu" }, { status: 401 });
+  if ((await currentUser())?.role !== "owner") return Response.json({ error: "Brak dostępu" }, { status: 401 });
   const { code } = await ctx.params;
   if (!CODE_RE.test(code)) return Response.json({ error: "Zły kod." }, { status: 404 });
   const session = await sessionByCode(code);

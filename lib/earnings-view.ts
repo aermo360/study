@@ -1,8 +1,8 @@
 import { computeEarnings, type EarningsRow } from "./teaching";
 import { earningsInputs } from "./data";
 
-export async function earningsForYear(year: number) {
-  const inputs = await earningsInputs();
+export async function earningsForYear(ownerId: number, year: number) {
+  const inputs = await earningsInputs(ownerId);
   const { rows, missingRate } = computeEarnings(inputs.sessions, inputs.groups, inputs.rates);
   const prefix = `${year}-`;
   return {

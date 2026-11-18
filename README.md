@@ -151,5 +151,14 @@ healthcheck → przy błędzie powrót do poprzedniego obrazu. Zostają dwa osta
 Backup: codziennie 03:17 (`/etc/cron.d/study-backup` → `deploy/backup.sh`), `/root/backups/study/` (700), rotacja 14 dni.
 Migracje uruchamiają się same przy starcie kontenera (`RUN_MIGRATIONS=true`).
 
-Zmiana hasła: `npm run hash-password`, podmień `ADMIN_PASSWORD_HASH` w `/opt/study/.env`, potem `docker compose up -d`.
+Zmiana hasła właściciela: `npm run hash-password`, podmień `ADMIN_PASSWORD_HASH` w `/opt/study/.env`, potem `docker compose up -d`.
+
+### Konta
+
+Logowanie e-mailem i hasłem. Konto właściciela (id 1) bierze e-mail i hasło z `ADMIN_EMAIL` i `ADMIN_PASSWORD_HASH`
+(synchronizowane przy każdym starcie). Właściciel zakłada kolejne konta w panelu → „Konta”: hasło startowe pokazuje się
+raz, można je zresetować („Nowe hasło”) albo wyłączyć konto (działa od razu, także dla zalogowanych sesji).
+Każde konto ma własne przedmioty, grupy, zajęcia, stawki i zarobki (`owner_id` na `courses`, `groups`, `rates`; tematy
+i zajęcia dziedziczą przez przedmiot i grupę). Prezentacje, gry i symulator widzi tylko właściciel (`requireOwner`).
+Członek zmienia swoje hasło w „Moje konto” (link z imieniem nad „Wyloguj się”).
 Sieć compose ma jawną podsieć `172.31.250.0/24`, bo domyślne pule Dockera na serwerze są wyczerpane.

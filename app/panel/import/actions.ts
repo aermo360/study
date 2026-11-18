@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireAuth } from "@/lib/auth-guard";
+import { requireUser } from "@/lib/auth-guard";
 import { planImportContext } from "@/lib/data";
 import { applyPlanDiff } from "@/lib/plan-apply";
 import { decodePlanFile, diffPlan, parseDswPlan, type PlanDiff } from "@/lib/plan-import";
@@ -37,9 +37,9 @@ export type PreviewState =
     }
   | { stage: "done"; created: { courses: number; groups: number; sessions: number }; updated: number };
 
-async function computeDiff(text: string, universityCode: string, semester: string) {
+async function computeDiff(ownerId: number, text: string, universityCode: string, semester: string) {
   const plan = parseDswPlan(text);
-  const ctx = await planImportContext(universityCode, semester);
+  const ctx = await planImportContext(ownerId, universityCode, semester);
   const diff = diffPlan(plan.rows, {
     universityCode,
     semester,
@@ -61,7 +61,7 @@ const whenFmt = new Intl.DateTimeFormat("pl-PL", {
 });
 
 export async function previewPlanImport(_prev: PreviewState, form: FormData): Promise<PreviewState> {
-  await requireAuth();
+  const user = await requireUser();
   const settings = settingsSchema.safeParse(Object.fromEntries(form));
   const file = form.get("file");
   if (!settings.success) return { stage: "idle", error: "Wybierz uczelnię i podaj semestr." };
@@ -69,7 +69,7 @@ export async function previewPlanImport(_prev: PreviewState, form: FormData): Pr
   if (file.size > MAX_BYTES) return { stage: "idle", error: "Plik jest za duży (limit 1 MB)." };
 
   const text = decodePlanFile(new Uint8Array(await file.arrayBuffer()));
-  const { plan, ctx, diff } = await computeDiff(text, settings.data.universityCode, settings.data.semester);
+  const { plan, ctx, diff } = await computeDiff(user.id, text, settings.data.universityCode, settings.data.semester);
   if (plan.rows.length === 0) {
     return { stage: "idle", error: "Nie znalazłem w pliku żadnych zajęć. Czy to eksport „Plan dla prowadzącego”?" };
   }
@@ -97,12 +97,12 @@ export async function previewPlanImport(_prev: PreviewState, form: FormData): Pr
 }
 
 export async function applyPlanImport(_prev: PreviewState, form: FormData): Promise<PreviewState> {
-  await requireAuth();
+  const user = await requireUser();
   const input = settingsSchema.extend({ text: z.string().min(1).max(MAX_BYTES) }).parse(Object.fromEntries(form));
   // Diff liczony od nowa na serwerze — nie ufamy podsumowaniu z przeglądarki.
-  const { ctx, diff } = await computeDiff(input.text, input.universityCode, input.semester);
+  const { ctx, diff } = await computeDiff(user.id, input.text, input.universityCode, input.semester);
 
-  const result = await applyPlanDiff(diff, ctx, input);
+  const result = await applyPlanDiff(user.id, diff, ctx, input);
 
   revalidatePath("/panel", "layout");
   return { stage: "done", ...result };

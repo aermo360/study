@@ -6,7 +6,7 @@
  */
 import { z } from "zod";
 import type { OpenedScenario, PublishOutcome } from "@/app/gra/ads-actions";
-import { requireAuth } from "@/lib/auth-guard";
+import { requireOwner } from "@/lib/auth-guard";
 import { gradeFor, validateFor } from "@/lib/ads/engine";
 import { resultsView, clampRoundsDay, type ResultsView } from "@/lib/ads/results";
 import { validDecision } from "@/lib/ads/rounds";
@@ -45,7 +45,7 @@ function lenientState(stored: unknown): SandboxState {
 }
 
 async function scenario(id: unknown): Promise<Scenario | null> {
-  await requireAuth();
+  await requireOwner();
   const parsed = z.string().max(80).safeParse(id);
   return parsed.success ? (scenarioFor(parsed.data, VARIANT) ?? null) : null;
 }

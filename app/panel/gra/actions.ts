@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { gameMessages, gamePlayers, gameSessions, gameTeams } from "@/db/schema";
-import { requireAuth } from "@/lib/auth-guard";
+import { requireOwner } from "@/lib/auth-guard";
 import { db } from "@/lib/db";
 import { applyClock, randomCode } from "@/lib/game/clock";
 import { TEAM_EMOJIS } from "@/lib/game/copy";
@@ -18,7 +18,7 @@ import { addEvent, invalidateStandings, sessionById } from "@/lib/game/data";
 const id = z.coerce.number().int().positive();
 
 export async function createGame(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const input = z
     .object({
       title: z.string().trim().min(1).max(120),
@@ -55,7 +55,7 @@ export async function createGame(form: FormData) {
 // Teksty w lib/game/i18n/dynamic.ts (feed u graczy jest tłumaczony); „start” bierze tekst z paczki gry.
 
 export async function clockAction(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const gameId = id.parse(form.get("id"));
   const action = z.enum(["start", "pause", "resume", "extend", "finish"]).parse(form.get("action"));
   const session = await sessionById(gameId);
@@ -70,7 +70,7 @@ export async function clockAction(form: FormData) {
 }
 
 export async function toggleCards(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const gameId = id.parse(form.get("id"));
   const session = await sessionById(gameId);
   if (!session) return;
@@ -79,7 +79,7 @@ export async function toggleCards(form: FormData) {
 }
 
 export async function updatePlayer(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const input = z
     .object({
       id,
@@ -102,7 +102,7 @@ export async function updatePlayer(form: FormData) {
 }
 
 export async function deleteGame(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const gameId = id.parse(form.get("id"));
   await db.delete(gameSessions).where(eq(gameSessions.id, gameId));
   revalidatePath("/panel/gra");
@@ -110,7 +110,7 @@ export async function deleteGame(form: FormData) {
 }
 
 export async function toggleChat(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const gameId = id.parse(form.get("id"));
   const session = await sessionById(gameId);
   if (!session) return;
@@ -120,7 +120,7 @@ export async function toggleChat(form: FormData) {
 
 /** Ukrycie (albo przywrócenie) wiadomości z czatu. Nic nie jest kasowane. */
 export async function toggleMessage(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const input = z.object({ id, gameId: id, hidden: z.enum(["0", "1"]) }).parse(Object.fromEntries(form));
   await db
     .update(gameMessages)
@@ -133,7 +133,7 @@ export async function toggleMessage(form: FormData) {
 
 /** Przełącznik „Studenci mogą zakładać drużyny” i limit liczby drużyn. */
 export async function setTeamMode(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const gameId = id.parse(form.get("id"));
   const input = z.object({ teamMode: z.enum(TEAM_MODES), maxTeams: z.coerce.number().int().min(1).max(12) }).parse({ teamMode: form.get("teamMode"), maxTeams: form.get("maxTeams") });
   await db.update(gameSessions).set(input).where(eq(gameSessions.id, gameId));
@@ -141,7 +141,7 @@ export async function setTeamMode(form: FormData) {
 }
 
 export async function addTeam(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const gameId = id.parse(form.get("id"));
   const name = String(form.get("name") ?? "");
   const teams = await db.select().from(gameTeams).where(eq(gameTeams.sessionId, gameId));
@@ -153,7 +153,7 @@ export async function addTeam(form: FormData) {
 }
 
 export async function renameTeam(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const gameId = id.parse(form.get("id"));
   const teamId = id.parse(form.get("teamId"));
   const name = String(form.get("name") ?? "");
@@ -167,7 +167,7 @@ export async function renameTeam(form: FormData) {
 
 /** Usuwa tylko drużynę bez graczy (z graczami najpierw trzeba ich przenieść). */
 export async function deleteTeam(form: FormData) {
-  await requireAuth();
+  await requireOwner();
   const gameId = id.parse(form.get("id"));
   const teamId = id.parse(form.get("teamId"));
   await db.execute(sql`DELETE FROM game_teams t WHERE t.id = ${teamId} AND t.session_id = ${gameId} AND NOT EXISTS (SELECT 1 FROM game_players p WHERE p.team_id = t.id)`);

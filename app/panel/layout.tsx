@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { NavLinks } from "@/components/panel/NavLinks";
-import { requireAuth } from "@/lib/auth-guard";
+import { requireUser } from "@/lib/auth-guard";
 import { logout } from "../login/actions";
 
 function Wordmark() {
@@ -13,7 +13,8 @@ function Wordmark() {
 }
 
 export default async function PanelLayout({ children }: { children: ReactNode }) {
-  await requireAuth(); // obrona w głąb: proxy.ts już pilnuje /panel
+  const user = await requireUser(); // obrona w głąb: proxy.ts już pilnuje /panel
+  const isOwner = user.role === "owner";
   return (
     <div className="flex min-h-dvh flex-1">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-canvas px-4 py-6 lg:flex print:!hidden">
@@ -22,13 +23,18 @@ export default async function PanelLayout({ children }: { children: ReactNode })
           <div className="mt-2 text-xs text-muted">WSB · DSW · PWr</div>
         </div>
         <nav className="flex flex-col gap-1">
-          <NavLinks variant="side" />
+          <NavLinks variant="side" isOwner={isOwner} />
         </nav>
-        <form action={logout} className="mt-auto px-3">
-          <button type="submit" className="text-sm text-muted hover:text-ink">
-            Wyloguj się
-          </button>
-        </form>
+        <div className="mt-auto px-3">
+          <Link href="/panel/konto" className="block truncate text-sm text-ink-2 hover:text-ink" title={user.email}>
+            {user.name || user.email}
+          </Link>
+          <form action={logout} className="mt-1">
+            <button type="submit" className="text-sm text-muted hover:text-ink">
+              Wyloguj się
+            </button>
+          </form>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -42,7 +48,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
             </form>
           </div>
           <nav className="flex gap-1 overflow-x-auto py-2 pr-10 pl-3 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none]">
-            <NavLinks variant="top" />
+            <NavLinks variant="top" isOwner={isOwner} />
           </nav>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">{children}</main>

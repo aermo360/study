@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { AdsProjector } from "@/components/ads/panel/AdsProjector";
 import { AgencyProjector } from "@/components/agency/AgencyProjector";
 import { Projector } from "@/components/game/Projector";
-import { requireAuth } from "@/lib/auth-guard";
+import { requireOwner } from "@/lib/auth-guard";
 import { sessionById } from "@/lib/game/data";
 import { packMeta } from "@/lib/game/packs";
 import "@/app/gra/gra.css";
@@ -15,7 +15,7 @@ export const metadata = { title: "Rzutnik · Gra" };
 
 export default async function ProjectorPage({ params }: { params: Promise<{ id: string }> }) {
   await connection();
-  await requireAuth();
+  await requireOwner();
   const session = await sessionById(Number((await params).id));
   if (!session) notFound();
   const host = (await headers()).get("host") ?? "study.growthhacking.pl";

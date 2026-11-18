@@ -1,11 +1,11 @@
-import { requireAuth } from "@/lib/auth-guard";
+import { requireUser } from "@/lib/auth-guard";
 import { earningsForYear } from "@/lib/earnings-view";
 
 export async function GET(request: Request) {
-  await requireAuth();
+  const user = await requireUser();
   const requested = Number(new URL(request.url).searchParams.get("year"));
   const year = Number.isInteger(requested) && requested > 2000 ? requested : new Date().getFullYear();
-  const { rows } = await earningsForYear(year);
+  const { rows } = await earningsForYear(user.id, year);
   const pln = (grosze: number) => (grosze / 100).toFixed(2).replace(".", ",");
   const lines = [
     "miesiac;uczelnia;godziny_przeprowadzone;kwota_przeprowadzone;godziny_zaplanowane;kwota_zaplanowane",

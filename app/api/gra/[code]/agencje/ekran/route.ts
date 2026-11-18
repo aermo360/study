@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import { clientsFor } from "@/lib/agency/clients";
 import { agencyEvent } from "@/lib/agency/events";
 import { phaseOf } from "@/lib/agency/phase";
@@ -7,11 +6,11 @@ import { ROUNDS } from "@/lib/agency/rules";
 import * as data from "@/lib/agency/data";
 import { CODE_RE } from "@/lib/game/clock";
 import { clockOf, feedOf, sessionByCode } from "@/lib/game/data";
-import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
+import { currentUser } from "@/lib/auth-guard";
 
 /** Rzutnik „Wojny agencji” (tylko zalogowany prowadzący): mapa z flagami agencji, wyścig, wydarzenie, feed, gala. */
 export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/agencje/ekran">) {
-  if (!(await verifySessionToken((await cookies()).get(SESSION_COOKIE)?.value))) return Response.json({ error: "Brak dostępu" }, { status: 401 });
+  if ((await currentUser())?.role !== "owner") return Response.json({ error: "Brak dostępu" }, { status: 401 });
   const { code } = await ctx.params;
   if (!CODE_RE.test(code)) return Response.json({ error: "Zły kod." }, { status: 404 });
   const session = await sessionByCode(code);

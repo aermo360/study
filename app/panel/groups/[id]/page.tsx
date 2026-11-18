@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth-guard";
 import Link from "next/link";
 import { deckUrl } from "@/lib/deck-url";
 import { notFound } from "next/navigation";
@@ -86,7 +87,8 @@ function SessionItem({ s, topics, topicById }: { s: SessionRow; topics: TopicRow
 export default async function GroupPage({ params }: { params: Promise<{ id: string }> }) {
   const groupId = Number((await params).id);
   if (!Number.isInteger(groupId)) notFound();
-  const data = await getGroup(groupId);
+  const user = await requireUser();
+  const data = await getGroup(user.id, groupId);
   if (!data) notFound();
   const { group, course, topics, sessions } = data;
   const now = new Date();

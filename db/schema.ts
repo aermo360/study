@@ -19,6 +19,33 @@ import type { Campaign, Decision, Grade } from "../lib/ads/model";
 /** Wszystkie znaczniki czasu w UTC (timestamptz). Konwersja na Europe/Warsaw tylko w UI. */
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
+/**
+ * Konta prowadzących. `owner` = właściciel aplikacji (prezentacje, gry, symulator); `member` = osobne,
+ * „czyste” konto: widzi tylko własne przedmioty, grupy, zajęcia i stawki. Konto właściciela (id 1)
+ * synchronizuje się przy starcie z ADMIN_EMAIL / ADMIN_PASSWORD_HASH (lib/migrate.ts).
+ */
+export const userRole = pgEnum("user_role", ["owner", "member"]);
+
+export const users = pgTable(
+  "users",
+  {
+    id: serial("id").primaryKey(),
+    email: text("email").notNull(),
+    name: text("name").notNull().default(""),
+    passwordHash: text("password_hash"),
+    role: userRole("role").notNull().default("member"),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("users_email_idx").on(sql`lower(${t.email})`)],
+);
+
+/** Właściciel rekordu. Tematy i zajęcia dziedziczą go przez przedmiot i grupę. */
+const ownerId = () =>
+  integer("owner_id")
+    .notNull()
+    .references(() => users.id);
+
 export const universities = pgTable("universities", {
   code: text("code").primaryKey(), // wsb | dsw | pwr, zgodne z lib/universities.ts
   name: text("name").notNull(),
@@ -29,6 +56,7 @@ export const rates = pgTable(
   "rates",
   {
     id: serial("id").primaryKey(),
+    ownerId: ownerId(),
     universityCode: text("university_code")
       .notNull()
       .references(() => universities.code),
@@ -37,13 +65,14 @@ export const rates = pgTable(
     createdAt: createdAt(),
   },
   (t) => [
-    uniqueIndex("rates_university_valid_from_idx").on(t.universityCode, t.validFrom),
+    uniqueIndex("rates_owner_university_valid_from_idx").on(t.ownerId, t.universityCode, t.validFrom),
     check("rates_positive", sql`${t.rateGrosze} > 0`),
   ],
 );
 
 export const courses = pgTable("courses", {
   id: serial("id").primaryKey(),
+  ownerId: ownerId(),
   name: text("name").notNull(),
   // Uczelnia, na której prowadzony jest przedmiot (wybór przedmiotu przy otwieraniu prezentacji).
   universityCode: text("university_code").references(() => universities.code),
@@ -71,6 +100,7 @@ export const groups = pgTable(
   "groups",
   {
     id: serial("id").primaryKey(),
+    ownerId: ownerId(),
     universityCode: text("university_code")
       .notNull()
       .references(() => universities.code),

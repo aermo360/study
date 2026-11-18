@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth-guard";
 import { connection } from "next/server";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -9,7 +10,8 @@ export const metadata = { title: "Przedmioty · Study" };
 
 export default async function CoursesPage() {
   await connection(); // dane z bazy tylko w czasie żądania, bez prerenderu przy buildzie
-  const [allCourses, archived, unis] = await Promise.all([listCourses(), listArchived(), listUniversities()]);
+  const user = await requireUser();
+  const [allCourses, archived, unis] = await Promise.all([listCourses(user.id), listArchived(user.id), listUniversities()]);
   return (
     <>
       <PageTitle eyebrow="Programy zajęć" sub="Jeden przedmiot może być prowadzony w wielu grupach i na różnych uczelniach.">

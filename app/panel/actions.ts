@@ -1,12 +1,12 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
-import { and, eq, max } from "drizzle-orm";
+import { and, eq, inArray, max } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { courses, groups, rates, sessions, topics } from "@/db/schema";
-import { requireAuth } from "@/lib/auth-guard";
+import { requireUser } from "@/lib/auth-guard";
 import { toSession, toTopic } from "@/lib/data";
 import { db } from "@/lib/db";
 import { UNIVERSITY_CODES } from "@/lib/universities";
@@ -32,6 +32,18 @@ function parse<T extends z.ZodType>(schema: T, form: FormData): z.infer<T> {
   return schema.parse(Object.fromEntries(form));
 }
 
+/** Podzapytania „rekordy tego użytkownika” — każda zmiana dotyka tylko własnych danych. */
+const ownCourseIds = (ownerId: number) => db.select({ id: courses.id }).from(courses).where(eq(courses.ownerId, ownerId));
+const ownGroupIds = (ownerId: number) => db.select({ id: groups.id }).from(groups).where(eq(groups.ownerId, ownerId));
+
+async function assertOwnCourse(ownerId: number, courseId: number) {
+  const [row] = await db
+    .select({ id: courses.id })
+    .from(courses)
+    .where(and(eq(courses.id, courseId), eq(courses.ownerId, ownerId)));
+  if (!row) notFound();
+}
+
 function done(path = "/panel") {
   revalidatePath("/panel", "layout");
   revalidatePath("/g", "layout");
@@ -41,7 +53,7 @@ function done(path = "/panel") {
 // ---- Stawki ----------------------------------------------------------------
 
 export async function createRate(form: FormData) {
-  await requireAuth();
+  const user = await requireUser();
   const input = parse(
     z.object({
       universityCode: z.enum(UNIVERSITY_CODES),
@@ -53,8 +65,8 @@ export async function createRate(form: FormData) {
   const rateGrosze = Math.round(Number(input.rate.replace(",", ".")) * 100);
   await db
     .insert(rates)
-    .values({ universityCode: input.universityCode, rateGrosze, validFrom: input.validFrom })
-    .onConflictDoUpdate({ target: [rates.universityCode, rates.validFrom], set: { rateGrosze } });
+    .values({ ownerId: user.id, universityCode: input.universityCode, rateGrosze, validFrom: input.validFrom })
+    .onConflictDoUpdate({ target: [rates.ownerId, rates.universityCode, rates.validFrom], set: { rateGrosze } });
   done("/panel/rates");
 }
 
@@ -66,28 +78,38 @@ const optionalUniversity = z
   .transform((v) => (v === "" ? null : v));
 
 export async function createCourse(form: FormData) {
-  await requireAuth();
+  const user = await requireUser();
   const input = parse(z.object({ name: text(), universityCode: optionalUniversity }), form);
-  const [course] = await db.insert(courses).values(input).returning({ id: courses.id });
+  const [course] = await db
+    .insert(courses)
+    .values({ ...input, ownerId: user.id })
+    .returning({ id: courses.id });
   done(`/panel/courses/${course.id}`);
 }
 
 export async function renameCourse(courseId: number, form: FormData) {
-  await requireAuth();
+  const user = await requireUser();
   const input = parse(z.object({ name: text(), universityCode: optionalUniversity }), form);
-  await db.update(courses).set(input).where(eq(courses.id, id.parse(courseId)));
+  await db
+    .update(courses)
+    .set(input)
+    .where(and(eq(courses.id, id.parse(courseId)), eq(courses.ownerId, user.id)));
   done(`/panel/courses/${courseId}`);
 }
 
 export async function archiveCourse(courseId: number) {
-  await requireAuth();
-  await db.update(courses).set({ isActive: false }).where(eq(courses.id, id.parse(courseId)));
+  const user = await requireUser();
+  await db
+    .update(courses)
+    .set({ isActive: false })
+    .where(and(eq(courses.id, id.parse(courseId)), eq(courses.ownerId, user.id)));
   done("/panel/courses");
 }
 
 export async function addTopics(courseId: number, form: FormData) {
-  await requireAuth();
+  const user = await requireUser();
   const cid = id.parse(courseId);
+  await assertOwnCourse(user.id, cid);
   // Jedna linia = jeden temat; pozwala wkleić cały program przedmiotu naraz.
   const { titles } = parse(z.object({ titles: z.string().max(20_000) }), form);
   const lines = titles
@@ -105,19 +127,25 @@ export async function addTopics(courseId: number, form: FormData) {
 }
 
 export async function updateTopic(topicId: number, form: FormData) {
-  await requireAuth();
+  const user = await requireUser();
   const input = parse(z.object({ title: text(), position: z.coerce.number().int().min(0), deckSlug }), form);
-  const [topic] = await db.update(topics).set(input).where(eq(topics.id, id.parse(topicId))).returning();
+  // Prezentacje są tylko u właściciela aplikacji; pozostałe konta nie przypinają slajdów do tematów.
+  const values = user.role === "owner" ? input : { title: input.title, position: input.position };
+  const [topic] = await db
+    .update(topics)
+    .set(values)
+    .where(and(eq(topics.id, id.parse(topicId)), inArray(topics.courseId, ownCourseIds(user.id))))
+    .returning();
   if (!topic) notFound();
   done(`/panel/courses/${topic.courseId}`);
 }
 
 export async function archiveTopic(topicId: number) {
-  await requireAuth();
+  const user = await requireUser();
   const [topic] = await db
     .update(topics)
     .set({ isActive: false })
-    .where(eq(topics.id, id.parse(topicId)))
+    .where(and(eq(topics.id, id.parse(topicId)), inArray(topics.courseId, ownCourseIds(user.id))))
     .returning();
   if (!topic) notFound();
   done(`/panel/courses/${topic.courseId}`);
@@ -126,7 +154,7 @@ export async function archiveTopic(topicId: number) {
 // ---- Grupy -----------------------------------------------------------------
 
 export async function createGroup(form: FormData) {
-  await requireAuth();
+  const user = await requireUser();
   const input = parse(
     z.object({
       name: text(),
@@ -137,36 +165,46 @@ export async function createGroup(form: FormData) {
     }),
     form,
   );
+  await assertOwnCourse(user.id, input.courseId);
   const shareId = randomBytes(9).toString("base64url");
   const [group] = await db
     .insert(groups)
-    .values({ ...input, shareId })
+    .values({ ...input, ownerId: user.id, shareId })
     .returning({ id: groups.id });
   done(`/panel/groups/${group.id}`);
 }
 
 export async function archiveGroup(groupId: number) {
-  await requireAuth();
-  await db.update(groups).set({ isActive: false }).where(eq(groups.id, id.parse(groupId)));
+  const user = await requireUser();
+  await db
+    .update(groups)
+    .set({ isActive: false })
+    .where(and(eq(groups.id, id.parse(groupId)), eq(groups.ownerId, user.id)));
   done("/panel/groups");
 }
 
 export async function restoreGroup(groupId: number) {
-  await requireAuth();
-  await db.update(groups).set({ isActive: true }).where(eq(groups.id, id.parse(groupId)));
+  const user = await requireUser();
+  await db
+    .update(groups)
+    .set({ isActive: true })
+    .where(and(eq(groups.id, id.parse(groupId)), eq(groups.ownerId, user.id)));
   done(`/panel/groups/${groupId}`);
 }
 
 export async function restoreCourse(courseId: number) {
-  await requireAuth();
-  await db.update(courses).set({ isActive: true }).where(eq(courses.id, id.parse(courseId)));
+  const user = await requireUser();
+  await db
+    .update(courses)
+    .set({ isActive: true })
+    .where(and(eq(courses.id, id.parse(courseId)), eq(courses.ownerId, user.id)));
   done(`/panel/courses/${courseId}`);
 }
 
 // ---- Zajęcia ---------------------------------------------------------------
 
 export async function addSessionSeries(groupId: number, form: FormData) {
-  await requireAuth();
+  const user = await requireUser();
   const gid = id.parse(groupId);
   const input = parse(
     z.object({
@@ -179,7 +217,10 @@ export async function addSessionSeries(groupId: number, form: FormData) {
     }),
     form,
   );
-  const [group] = await db.select().from(groups).where(eq(groups.id, gid));
+  const [group] = await db
+    .select()
+    .from(groups)
+    .where(and(eq(groups.id, gid), eq(groups.ownerId, user.id)));
   if (!group) throw new Error("Nie ma takiej grupy");
 
   let topicPool: ReturnType<typeof toTopic>[] = [];
@@ -221,7 +262,7 @@ export async function addSessionSeries(groupId: number, form: FormData) {
 }
 
 export async function updateSession(sessionId: number, form: FormData) {
-  await requireAuth();
+  const user = await requireUser();
   const input = parse(
     z.object({
       startsAt: localDateTime,
@@ -236,10 +277,17 @@ export async function updateSession(sessionId: number, form: FormData) {
     }),
     form,
   );
+  if (input.topicId !== null) {
+    const [own] = await db
+      .select({ id: topics.id })
+      .from(topics)
+      .where(and(eq(topics.id, input.topicId), inArray(topics.courseId, ownCourseIds(user.id))));
+    if (!own) notFound();
+  }
   const [row] = await db
     .update(sessions)
     .set({ ...input, startsAt: warsawLocalToUtc(input.startsAt) })
-    .where(eq(sessions.id, id.parse(sessionId)))
+    .where(and(eq(sessions.id, id.parse(sessionId)), inArray(sessions.groupId, ownGroupIds(user.id))))
     .returning({ groupId: sessions.groupId });
   if (!row) notFound();
   done(`/panel/groups/${row.groupId}`);
@@ -247,11 +295,11 @@ export async function updateSession(sessionId: number, form: FormData) {
 
 /** Szybka zmiana statusu z pulpitu (bez przekierowania). */
 export async function setSessionStatus(sessionId: number, status: "planned" | "done" | "cancelled") {
-  await requireAuth();
+  const user = await requireUser();
   const parsedStatus = z.enum(["planned", "done", "cancelled"]).parse(status);
   await db
     .update(sessions)
     .set({ status: parsedStatus })
-    .where(eq(sessions.id, id.parse(sessionId)));
+    .where(and(eq(sessions.id, id.parse(sessionId)), inArray(sessions.groupId, ownGroupIds(user.id))));
   done("");
 }

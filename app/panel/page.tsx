@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth-guard";
 import { connection } from "next/server";
 import { deckUrl } from "@/lib/deck-url";
 import Link from "next/link";
@@ -123,12 +124,13 @@ function AgendaRow({ row, actions }: { row: Row; actions?: boolean }) {
 
 export default async function Dashboard() {
   await connection(); // dane z bazy tylko w czasie żądania, bez prerenderu przy buildzie
+  const user = await requireUser();
   const now = new Date();
   const in14 = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
   const [upcoming, overdue, inputs] = await Promise.all([
-    sessionsBetween(now, in14),
-    overdueSessions(now),
-    earningsInputs(),
+    sessionsBetween(user.id, now, in14),
+    overdueSessions(user.id, now),
+    earningsInputs(user.id),
   ]);
   const month = warsawMonth(now);
   const monthRows = computeEarnings(inputs.sessions, inputs.groups, inputs.rates).rows.filter((r) => r.month === month);

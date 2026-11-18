@@ -23,17 +23,24 @@ describe("password", () => {
 describe("session token", () => {
   it("accepts a fresh token and rejects expired or tampered ones", async () => {
     const now = Date.now();
-    const token = await createSessionToken(now);
-    expect(await verifySessionToken(token, now)).toBe(true);
-    expect(await verifySessionToken(token, now + SESSION_TTL_MS + 1)).toBe(false);
-    const [exp, sig] = token.split(".");
-    expect(await verifySessionToken(`${Number(exp) + 1000}.${sig}`, now)).toBe(false);
-    expect(await verifySessionToken(undefined, now)).toBe(false);
+    const token = await createSessionToken(7, now);
+    expect(await verifySessionToken(token, now)).toBe(7);
+    expect(await verifySessionToken(token, now + SESSION_TTL_MS + 1)).toBe(null);
+    const [user, exp, sig] = token.split(".");
+    expect(await verifySessionToken(`${user}.${Number(exp) + 1000}.${sig}`, now)).toBe(null);
+    expect(await verifySessionToken(undefined, now)).toBe(null);
+  });
+  it("binds the token to the user (no swapping the user id)", async () => {
+    const now = Date.now();
+    const [, exp, sig] = (await createSessionToken(7, now)).split(".");
+    expect(await verifySessionToken(`1.${exp}.${sig}`, now)).toBe(null);
+    // Stary format sprzed kont (`<exp>.<sig>`) nie jest już przyjmowany.
+    expect(await verifySessionToken(`${exp}.${sig}`, now)).toBe(null);
   });
   it("rejects tokens signed with another secret", async () => {
-    const token = await createSessionToken();
+    const token = await createSessionToken(1);
     process.env.SESSION_SECRET = "y".repeat(32);
-    expect(await verifySessionToken(token)).toBe(false);
+    expect(await verifySessionToken(token)).toBe(null);
     process.env.SESSION_SECRET = "x".repeat(32);
   });
 });

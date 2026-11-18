@@ -1,5 +1,5 @@
 /**
- * Stateless session token: `<expiresAtMs>.<hmac>` signed with SESSION_SECRET.
+ * Stateless session token: `<userId>.<expiresAtMs>.<hmac>` signed with SESSION_SECRET.
  * Uses Web Crypto so it works both in proxy.ts and in server code.
  */
 export const SESSION_COOKIE = "study_session";
@@ -28,14 +28,17 @@ function timingSafeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-export async function createSessionToken(now = Date.now()): Promise<string> {
-  const expires = String(now + SESSION_TTL_MS);
-  return `${expires}.${await hmac(expires)}`;
+/** Token: `<userId>.<expiresAtMs>.<hmac>`. Konto (aktywne, istniejące) sprawdza dalej lib/auth-guard.ts. */
+export async function createSessionToken(userId: number, now = Date.now()): Promise<string> {
+  const payload = `${userId}.${now + SESSION_TTL_MS}`;
+  return `${payload}.${await hmac(payload)}`;
 }
 
-export async function verifySessionToken(token: string | undefined, now = Date.now()): Promise<boolean> {
-  if (!token) return false;
-  const [expires, sig] = token.split(".");
-  if (!expires || !sig || !/^\d+$/.test(expires) || Number(expires) < now) return false;
-  return timingSafeEqual(sig, await hmac(expires));
+/** Zwraca id użytkownika z ważnego tokenu albo null. */
+export async function verifySessionToken(token: string | undefined, now = Date.now()): Promise<number | null> {
+  if (!token) return null;
+  const [userId, expires, sig] = token.split(".");
+  if (!userId || !expires || !sig || !/^\d+$/.test(userId) || !/^\d+$/.test(expires)) return null;
+  if (Number(expires) < now) return null;
+  return timingSafeEqual(sig, await hmac(`${userId}.${expires}`)) ? Number(userId) : null;
 }

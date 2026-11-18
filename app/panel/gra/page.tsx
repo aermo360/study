@@ -1,3 +1,4 @@
+import { requireOwner } from "@/lib/auth-guard";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Card, Empty, PageTitle } from "@/components/panel/ui";
@@ -17,7 +18,8 @@ const STATUS = { lobby: "Lobby", running: "Trwa", paused: "Pauza", finished: "Ko
 
 export default async function GamesPage() {
   await connection();
-  const [sessions, groups] = await Promise.all([listSessions(), listGroupsOverview(new Date())]);
+  const user = await requireOwner();
+  const [sessions, groups] = await Promise.all([listSessions(), listGroupsOverview(user.id, new Date())]);
   const counts = await Promise.all(sessions.map((s) => playersOf(s.id).then((p) => p.filter((x) => !x.kicked).length)));
   const packs: PackChoice[] = availablePacks().map((p) => {
     if (p.kind === "agency") {

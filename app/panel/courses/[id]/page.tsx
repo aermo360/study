@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth-guard";
 import { notFound } from "next/navigation";
 import { ConfirmButton } from "@/components/panel/ConfirmButton";
 import { Card, Empty, Field, PageTitle, btnCls } from "@/components/panel/ui";
@@ -10,7 +11,14 @@ export const metadata = { title: "Przedmiot · Study" };
 export default async function CoursePage({ params }: { params: Promise<{ id: string }> }) {
   const courseId = Number((await params).id);
   if (!Number.isInteger(courseId)) notFound();
-  const [data, decks, unis] = await Promise.all([getCourse(courseId), listDecks(), listUniversities()]);
+  const user = await requireUser();
+  // Prezentacje są tylko u właściciela aplikacji; inne konta nie widzą wyboru slajdów.
+  const showDecks = user.role === "owner";
+  const [data, decks, unis] = await Promise.all([
+    getCourse(user.id, courseId),
+    showDecks ? listDecks() : Promise.resolve([]),
+    listUniversities(),
+  ]);
   if (!data) notFound();
   const { course, topics } = data;
   const withDeck = topics.filter((t) => t.deckSlug).length;
@@ -19,7 +27,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
     <>
       <PageTitle
         eyebrow="Przedmiot"
-        sub={`${topics.length} tematów · ${withDeck} z prezentacją`}
+        sub={showDecks ? `${topics.length} tematów · ${withDeck} z prezentacją` : `${topics.length} tematów`}
         actions={
           course.isActive ? (
             <form action={archiveCourse.bind(null, course.id)}>
@@ -48,7 +56,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
               <li key={t.id} className="px-2 py-2">
                 <form
                   action={updateTopic.bind(null, t.id)}
-                  className="grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5 md:grid-cols-[2.75rem_minmax(0,1fr)_15rem_auto]"
+                  className={`grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5 ${showDecks ? "md:grid-cols-[2.75rem_minmax(0,1fr)_15rem_auto]" : ""}`}
                 >
                   <input
                     name="position"
@@ -58,6 +66,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
                     className="input input-quiet num px-1 text-center font-semibold text-muted"
                   />
                   <input name="title" defaultValue={t.title} aria-label="Temat" className="input input-quiet col-span-2 font-medium md:col-span-1" required />
+                  {showDecks && (
                   <select
                     name="deckSlug"
                     defaultValue={t.deckSlug ?? ""}
@@ -71,7 +80,10 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
                       </option>
                     ))}
                   </select>
-                  <div className="col-start-3 row-start-2 flex items-center gap-2 md:col-start-4 md:row-start-1">
+                  )}
+                  <div
+                    className={`flex items-center gap-2 ${showDecks ? "col-start-3 row-start-2 md:col-start-4 md:row-start-1" : ""}`}
+                  >
                     <button type="submit" className="btn btn-secondary btn-sm">
                       Zapisz
                     </button>

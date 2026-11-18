@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth-guard";
 import { connection } from "next/server";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -11,12 +12,13 @@ export const metadata = { title: "Grupy · Study" };
 
 export default async function GroupsPage() {
   await connection(); // dane z bazy tylko w czasie żądania, bez prerenderu przy buildzie
+  const user = await requireUser();
   const now = new Date();
   const [rows, allCourses, unis, archived] = await Promise.all([
-    listGroupsOverview(now),
-    listCourses(),
+    listGroupsOverview(user.id, now),
+    listCourses(user.id),
     listUniversities(),
-    listArchived(),
+    listArchived(user.id),
   ]);
 
   return (

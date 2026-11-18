@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { CampaignReadonly } from "@/components/ads/panel/CampaignReadonly";
 import { PageTitle } from "@/components/panel/ui";
-import { requireAuth } from "@/lib/auth-guard";
+import { requireOwner } from "@/lib/auth-guard";
 import { campaignById, configOf, decisionsOf, parseCampaign } from "@/lib/ads/data";
 import { applyAll } from "@/lib/ads/draft";
 import { roundsFor, simulateFor } from "@/lib/ads/engine";
@@ -20,7 +20,7 @@ export const metadata = { title: "Kampania studenta · Study" };
 /** Podgląd kampanii studenta (tylko do odczytu): ocena, opublikowana konfiguracja, wyniki i decyzje. */
 export default async function CampaignView({ params }: { params: Promise<{ id: string; campaignId: string }> }) {
   await connection();
-  await requireAuth();
+  await requireOwner();
   const p = await params;
   const row = await campaignById(Number(p.campaignId));
   if (!row || row.sessionId !== Number(p.id)) notFound();

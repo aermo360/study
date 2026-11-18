@@ -1,5 +1,4 @@
-import { cookies } from "next/headers";
-import { SESSION_COOKIE, verifySessionToken } from "@/lib/session";
+import { currentUser } from "@/lib/auth-guard";
 import { campaignsOfSession, configOf } from "@/lib/ads/data";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
 import { clientById } from "@/lib/agency/clients";
@@ -14,7 +13,7 @@ const cell = (v: string | number) => {
 
 /** Wyniki gry do arkusza: gracz, drużyna, punkty, zadania, światy. */
 export async function GET(_req: Request, ctx: RouteContext<"/panel/gra/[id]/csv">) {
-  if (!(await verifySessionToken((await cookies()).get(SESSION_COOKIE)?.value))) return new Response("Brak dostępu", { status: 401 });
+  if ((await currentUser())?.role !== "owner") return new Response("Brak dostępu", { status: 401 });
   const id = Number((await ctx.params).id);
   const session = Number.isInteger(id) ? await sessionById(id) : null;
   if (!session) return new Response("Nie ma takiej gry", { status: 404 });

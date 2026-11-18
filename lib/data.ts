@@ -37,16 +37,23 @@ export async function listUniversities() {
   return db.select().from(universities).orderBy(asc(universities.code));
 }
 
-export async function listRates() {
-  return db.select().from(rates).orderBy(asc(rates.universityCode), asc(rates.validFrom));
+export async function listRates(ownerId: number) {
+  return db.select().from(rates).where(eq(rates.ownerId, ownerId)).orderBy(asc(rates.universityCode), asc(rates.validFrom));
 }
 
-export async function listCourses() {
-  return db.select().from(courses).where(eq(courses.isActive, true)).orderBy(asc(courses.name));
+export async function listCourses(ownerId: number) {
+  return db
+    .select()
+    .from(courses)
+    .where(and(eq(courses.ownerId, ownerId), eq(courses.isActive, true)))
+    .orderBy(asc(courses.name));
 }
 
-export async function getCourse(id: number) {
-  const [course] = await db.select().from(courses).where(eq(courses.id, id));
+export async function getCourse(ownerId: number, id: number) {
+  const [course] = await db
+    .select()
+    .from(courses)
+    .where(and(eq(courses.id, id), eq(courses.ownerId, ownerId)));
   if (!course) return null;
   const courseTopics = await db
     .select()
@@ -56,12 +63,12 @@ export async function getCourse(id: number) {
   return { course, topics: courseTopics };
 }
 
-export async function listGroups() {
+export async function listGroups(ownerId: number) {
   return db
     .select({ group: groups, courseName: courses.name })
     .from(groups)
     .innerJoin(courses, eq(courses.id, groups.courseId))
-    .where(eq(groups.isActive, true))
+    .where(and(eq(groups.ownerId, ownerId), eq(groups.isActive, true)))
     .orderBy(asc(groups.universityCode), asc(groups.name));
 }
 
@@ -80,8 +87,11 @@ async function loadGroupDetails(group: GroupRow) {
   return { group, course, topics: courseTopics, sessions: groupSessions };
 }
 
-export async function getGroup(id: number) {
-  const [group] = await db.select().from(groups).where(eq(groups.id, id));
+export async function getGroup(ownerId: number, id: number) {
+  const [group] = await db
+    .select()
+    .from(groups)
+    .where(and(eq(groups.id, id), eq(groups.ownerId, ownerId)));
   return group ? loadGroupDetails(group) : null;
 }
 
@@ -94,7 +104,7 @@ export async function getGroupByShareId(shareId: string) {
 }
 
 /** Zajęcia z danymi do wyświetlenia na pulpicie. */
-export async function sessionsBetween(from: Date, to: Date) {
+export async function sessionsBetween(ownerId: number, from: Date, to: Date) {
   return db
     .select({ session: sessions, group: groups, courseName: courses.name, topic: topics })
     .from(sessions)
@@ -106,6 +116,7 @@ export async function sessionsBetween(from: Date, to: Date) {
         gte(sessions.startsAt, from),
         lt(sessions.startsAt, to),
         ne(sessions.status, "cancelled"),
+        eq(groups.ownerId, ownerId),
         eq(groups.isActive, true),
       ),
     )
@@ -113,22 +124,29 @@ export async function sessionsBetween(from: Date, to: Date) {
 }
 
 /** Zaplanowane zajęcia z przeszłości, jeszcze nieoznaczone jako przeprowadzone. */
-export async function overdueSessions(now: Date) {
+export async function overdueSessions(ownerId: number, now: Date) {
   return db
     .select({ session: sessions, group: groups, courseName: courses.name, topic: topics })
     .from(sessions)
     .innerJoin(groups, eq(groups.id, sessions.groupId))
     .innerJoin(courses, eq(courses.id, groups.courseId))
     .leftJoin(topics, eq(topics.id, sessions.topicId))
-    .where(and(lt(sessions.startsAt, now), eq(sessions.status, "planned"), eq(groups.isActive, true)))
+    .where(
+      and(lt(sessions.startsAt, now), eq(sessions.status, "planned"), eq(groups.ownerId, ownerId), eq(groups.isActive, true)),
+    )
     .orderBy(asc(sessions.startsAt));
 }
 
-export async function earningsInputs() {
+export async function earningsInputs(ownerId: number) {
   const [allSessions, allGroups, allRates] = await Promise.all([
-    db.select().from(sessions),
-    db.select().from(groups),
-    db.select().from(rates),
+    db
+      .select({ session: sessions })
+      .from(sessions)
+      .innerJoin(groups, eq(groups.id, sessions.groupId))
+      .where(eq(groups.ownerId, ownerId))
+      .then((rows) => rows.map((r) => r.session)),
+    db.select().from(groups).where(eq(groups.ownerId, ownerId)),
+    db.select().from(rates).where(eq(rates.ownerId, ownerId)),
   ]);
   return {
     sessions: allSessions.map(toSession),
@@ -138,11 +156,21 @@ export async function earningsInputs() {
 }
 
 /** Grupy z postępem programu i najbliższym terminem (do listy grup). */
-export async function listGroupsOverview(now: Date) {
+export async function listGroupsOverview(ownerId: number, now: Date) {
   const [rows, allTopics, allSessions] = await Promise.all([
-    listGroups(),
-    db.select().from(topics).where(eq(topics.isActive, true)),
-    db.select().from(sessions),
+    listGroups(ownerId),
+    db
+      .select({ topic: topics })
+      .from(topics)
+      .innerJoin(courses, eq(courses.id, topics.courseId))
+      .where(and(eq(courses.ownerId, ownerId), eq(topics.isActive, true)))
+      .then((r) => r.map((x) => x.topic)),
+    db
+      .select({ session: sessions })
+      .from(sessions)
+      .innerJoin(groups, eq(groups.id, sessions.groupId))
+      .where(eq(groups.ownerId, ownerId))
+      .then((r) => r.map((x) => x.session)),
   ]);
   return rows.map(({ group, courseName }) => {
     const courseTopics = allTopics.filter((t) => t.courseId === group.courseId);
@@ -163,17 +191,30 @@ export async function listGroupsOverview(now: Date) {
 }
 
 /** Dane do porównania importowanego planu z bazą (lib/plan-import.ts). */
-export async function planImportContext(universityCode: string, semester: string) {
+export async function planImportContext(ownerId: number, universityCode: string, semester: string) {
   const [allCourses, groupRows] = await Promise.all([
     db
       .select({ id: courses.id, name: courses.name })
       .from(courses)
-      .where(and(eq(courses.isActive, true), or(eq(courses.universityCode, universityCode), isNull(courses.universityCode)))),
+      .where(
+        and(
+          eq(courses.ownerId, ownerId),
+          eq(courses.isActive, true),
+          or(eq(courses.universityCode, universityCode), isNull(courses.universityCode)),
+        ),
+      ),
     db
       .select({ group: groups, courseName: courses.name })
       .from(groups)
       .innerJoin(courses, eq(courses.id, groups.courseId))
-      .where(and(eq(groups.universityCode, universityCode), eq(groups.semester, semester), eq(groups.isActive, true))),
+      .where(
+          and(
+            eq(groups.ownerId, ownerId),
+            eq(groups.universityCode, universityCode),
+            eq(groups.semester, semester),
+            eq(groups.isActive, true),
+          ),
+        ),
   ]);
   const groupIds = groupRows.map((g) => g.group.id);
   const groupSessions = groupIds.length
@@ -193,25 +234,29 @@ export async function planImportContext(universityCode: string, semester: string
 }
 
 /** Zarchiwizowane grupy i przedmioty (do przywracania w panelu). */
-export async function listArchived() {
+export async function listArchived(ownerId: number) {
   const [archivedGroups, archivedCourses] = await Promise.all([
     db
       .select({ id: groups.id, name: groups.name, universityCode: groups.universityCode, courseName: courses.name })
       .from(groups)
       .innerJoin(courses, eq(courses.id, groups.courseId))
-      .where(eq(groups.isActive, false))
+      .where(and(eq(groups.ownerId, ownerId), eq(groups.isActive, false)))
       .orderBy(asc(groups.name)),
-    db.select({ id: courses.id, name: courses.name }).from(courses).where(eq(courses.isActive, false)).orderBy(asc(courses.name)),
+    db
+      .select({ id: courses.id, name: courses.name })
+      .from(courses)
+      .where(and(eq(courses.ownerId, ownerId), eq(courses.isActive, false)))
+      .orderBy(asc(courses.name)),
   ]);
   return { groups: archivedGroups, courses: archivedCourses };
 }
 
 /** Przedmioty do wyboru przy otwieraniu prezentacji: dla każdej uczelni jej przedmioty + wspólne (bez uczelni). */
-export async function coursesByUniversity() {
+export async function coursesByUniversity(ownerId: number) {
   const rows = await db
     .select({ id: courses.id, name: courses.name, universityCode: courses.universityCode })
     .from(courses)
-    .where(eq(courses.isActive, true))
+    .where(and(eq(courses.ownerId, ownerId), eq(courses.isActive, true)))
     .orderBy(asc(courses.name));
   const result: Record<string, { id: number; name: string }[]> = {};
   for (const code of ["wsb", "dsw", "pwr"]) {

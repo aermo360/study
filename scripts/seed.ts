@@ -14,15 +14,15 @@ async function main() {
   await pool.query("TRUNCATE sessions, groups, topics, courses, rates RESTART IDENTITY CASCADE");
 
   await db.insert(rates).values([
-    { universityCode: "wsb", rateGrosze: 15000, validFrom: "2026-01-01" },
-    { universityCode: "wsb", rateGrosze: 16000, validFrom: "2026-10-01" },
-    { universityCode: "dsw", rateGrosze: 13000, validFrom: "2026-01-01" },
-    { universityCode: "pwr", rateGrosze: 12000, validFrom: "2026-01-01" },
+    { ownerId: 1, universityCode: "wsb", rateGrosze: 15000, validFrom: "2026-01-01" },
+    { ownerId: 1, universityCode: "wsb", rateGrosze: 16000, validFrom: "2026-10-01" },
+    { ownerId: 1, universityCode: "dsw", rateGrosze: 13000, validFrom: "2026-01-01" },
+    { ownerId: 1, universityCode: "pwr", rateGrosze: 12000, validFrom: "2026-01-01" },
   ]);
 
   const [mkt, ux] = await db
     .insert(courses)
-    .values([{ name: "Marketing internetowy" }, { name: "Projektowanie UX" }])
+    .values([{ ownerId: 1, name: "Marketing internetowy" }, { ownerId: 1, name: "Projektowanie UX" }])
     .returning();
 
   const mktTopics = await db
@@ -40,9 +40,9 @@ async function main() {
   const [g1, g2, g3] = await db
     .insert(groups)
     .values([
-      { name: "NZ-MRK-2", universityCode: "wsb", courseId: mkt.id, semester: "2026/27 Z", mode: "niestacjonarne", shareId: "demo-wsb-mrk2" },
-      { name: "ST-MRK-1", universityCode: "dsw", courseId: mkt.id, semester: "2026/27 Z", mode: "stacjonarne", shareId: "demo-dsw-mrk1" },
-      { name: "INF-UX-3", universityCode: "pwr", courseId: ux.id, semester: "2026/27 Z", mode: "stacjonarne", shareId: "demo-pwr-ux3" },
+      { ownerId: 1, name: "NZ-MRK-2", universityCode: "wsb", courseId: mkt.id, semester: "2026/27 Z", mode: "niestacjonarne", shareId: "demo-wsb-mrk2" },
+      { ownerId: 1, name: "ST-MRK-1", universityCode: "dsw", courseId: mkt.id, semester: "2026/27 Z", mode: "stacjonarne", shareId: "demo-dsw-mrk1" },
+      { ownerId: 1, name: "INF-UX-3", universityCode: "pwr", courseId: ux.id, semester: "2026/27 Z", mode: "stacjonarne", shareId: "demo-pwr-ux3" },
     ])
     .returning();
 

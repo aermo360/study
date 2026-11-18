@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth-guard";
 import Link from "next/link";
 import { EarningsChart, type MonthPoint } from "@/components/panel/EarningsChart";
 import { Card, Empty, Notice, PageTitle, Stat, UniBadge, formatPln } from "@/components/panel/ui";
@@ -11,7 +12,8 @@ const MONTHS = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "l
 export default async function EarningsPage({ searchParams }: { searchParams: Promise<{ year?: string }> }) {
   const requested = Number((await searchParams).year);
   const year = Number.isInteger(requested) && requested > 2000 ? requested : new Date().getFullYear();
-  const { rows, missingRate, years } = await earningsForYear(year);
+  const user = await requireUser();
+  const { rows, missingRate, years } = await earningsForYear(user.id, year);
   const total = sumRows(rows);
   const unis = [...new Set(rows.map((r) => r.universityId))].sort();
   const byUni = unis.map((code) => ({ code, ...sumRows(rows.filter((r) => r.universityId === code)) }));
