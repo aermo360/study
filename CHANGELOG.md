@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.53.1] - 2026-11-19
+
+### Changed
+- Deck `nowoczesna-administracja-2` według nowej wersji Mateusza („styl PDF”): materiał uzupełniający jest wpleciony w główny tok (71 slajdów, bez slajdu sekcji „Materiał uzupełniający”), notatki mają jego dodatkowe wskazówki dla prowadzącego (29 slajdów; wskazówki z jego slajdów 13–20 przypięte do slajdów, których dotyczą). Notatka na pierwszym slajdzie ostrzega, że czasy z notatek dają ok. 190 minut materiału przy 135 w planie, i wskazuje slajdy rozszerzające do skrócenia.
+
 ## [0.53.0] - 2026-11-19
 
 ### Added
