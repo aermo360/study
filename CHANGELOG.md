@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.53.0] - 2026-11-19
+
+### Added
+- Deck `nowoczesna-administracja-2` (Nowoczesna administracja, blok 1: „Zmieniający się urząd: organizacja i sposób zarządzania”, 72 slajdy) przeniesiony z PowerPointa na nasz projekt slajdów: część merytoryczna (struktura i procesy, zarządzanie przez cele, strategia, kultura i przywództwo, zmiana, polityka kadrowa i wynagrodzenia, dialog społeczny), studium przypadku z Wodzisławia Śląskiego, ćwiczenie w parach i materiał uzupełniający. Notatki prelegenta rozwijają pojęcia (RACI, kontrola zarządcza, wartościowanie stanowisk, spór zbiorowy i in.). Należy do konta mateusz@kozielski.it.
+
 ## [0.52.0] - 2026-11-18
 
 ### Added
