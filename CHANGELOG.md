@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.55.0] - 2026-11-21
+
+### Changed
+- „Reklama w sieci · Wykład rozszerzony” (`/s/reklama-wyklad`) ma nowy storytelling i 101 slajdów zamiast 75.
+  - Przez cały wykład przewija się sklep Kaptur z budżetem 10 tys. zł miesięcznie, a każda część zaczyna się pytaniem właściciela.
+  - Doszło 13 slajdów z przykładem Kaptura:
+    - modele rozliczeń;
+    - poprawa wyniku jakości (pierwsza pozycja i kliknięcie tańsze o 2,50 zł);
+    - porządek w danych;
+    - podział budżetu na markę i sprzedaż;
+    - konto Google Ads;
+    - kampanie Meta;
+    - wybór kanałów;
+    - cztery koncepcje kreacji;
+    - raport po miesiącu, w którym panele przypisują sobie więcej, niż sklep sprzedał;
+    - test geograficzny;
+    - plan na kwartał.
+  - Po każdej części jest „Mapa reklamy” z jednym nowym punktem. Na koniec cała mapa zastąpiła „Siedem zasad”.
+
 ## [0.54.0] - 2026-11-21
 
 ### Added
