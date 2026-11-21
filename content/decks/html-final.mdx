@@ -1,0 +1,537 @@
+---
+title: "HTML i CSS · Finał · Kreatywna powtórka"
+footer: "Podstawy HTML i CSS · finał"
+folder: Podstawy HTML i CSS
+order: 11.5
+description: "Ostatnie zajęcia (45 min): powtórka semestru w pięciu rundach w drużynach. Tabu z pojęciami, „Ile pikseli?”, „Kto wygra?” (specyficzność), „Znajdź błąd” w piaskownicy i speedrun z kartą. Na koniec: co umiecie i co dalej."
+---
+
+<TitleSlide
+  title="Finał"
+  badge="Kreatywna powtórka"
+  subtitle="Pięć rund, drużyny i cały semestr w 45 minut"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**W skrócie:** Ostatnie zajęcia z HTML i CSS jako turniej drużyn: pięć krótkich rund, w każdej inny sposób powtórki. Na koniec podsumowanie semestru i co dalej.
+
+**O czym mówisz:** Dziś bez nowego materiału. Powtarzamy cały semestr, ale w formie gry: drużyny zbierają punkty, a Ty zapisujesz je na tablicy. Każda runda sprawdza co innego: słownictwo, liczenie, kaskadę, czytanie kodu i pisanie kodu.
+
+**Czas:** start 3 · Tabu 8 · Ile pikseli 6 · Kto wygra 7 · Znajdź błąd 10 · Speedrun 8 · zamknięcie 3. Razem około 45 minut.
+
+**Przygotuj:** tablicę albo kartkę na punkty, podział na 3–5 drużyn, najprościej według rzędów w sali.
+
+</Notes>
+
+---
+
+<Head kicker="Zasady">Pięć rund, jedna tablica</Head>
+
+<Agenda>
+  <AgendaItem title="Tabu" note="Wyjaśnij pojęcie bez zakazanych słów" />
+  <AgendaItem title="Ile pikseli?" note="Policz w głowie, jak szeroki będzie element" />
+  <AgendaItem title="Kto wygra?" note="Która reguła CSS ustawi kolor" />
+  <AgendaItem title="Znajdź błąd" note="Jedna zmiana i strona działa" />
+  <AgendaItem title="Speedrun" note="Odtwórz kartę w piaskownicy na czas" />
+</Agenda>
+
+<Caption>Za każdą dobrą odpowiedź punkt dla drużyny. W speedrunie punkty za pierwsze trzy miejsca.</Caption>
+
+<Notes>
+
+**W skrócie:** Przedstawiasz pięć rund i zasady punktacji. Drużyny to rzędy w sali albo grupy z gry.
+
+**O czym mówisz:** Pięć rund po kilka minut. Drużyna, która pierwsza poda dobrą odpowiedź, dostaje punkt. W rundach „Ile pikseli?” i „Kto wygra?” drużyny mogą też pisać odpowiedzi na kartce, a wtedy punkt dostaje każda drużyna z dobrą odpowiedzią.
+
+**Co widać:** pięć rund z krótkim opisem i zasada punktacji pod spodem.
+
+**Rada:** zapisuj punkty na tablicy na bieżąco. Widoczny wynik sam napędza zaangażowanie.
+
+</Notes>
+
+---
+
+<Section number="01" title="Tabu" note="Wyjaśnij pojęcie, nie używając zakazanych słów" />
+
+<Notes>
+
+**W skrócie:** Pierwsza runda, rozgrzewka ze słownictwa. Jedna osoba z drużyny tłumaczy pojęcie, nie używając zakazanych słów, a jej drużyna zgaduje.
+
+**Jak prowadzić:** tłumaczący stoi przodem do ekranu i widzi kartę, a jego drużyna siedzi tyłem do ekranu albo zamyka oczy. Drużyny grają po kolei, każda dostaje jedną kartę. Na kartę jest minuta, a użycie zakazanego słowa oznacza jej utratę.
+
+**Czas:** około 8 minut, osiem kart.
+
+</Notes>
+
+---
+
+<Head kicker="Tabu · karty 1–4">Wyjaśnij bez zakazanych słów</Head>
+
+<Tools>
+  <Tool name="Flexbox" by="Zakazane" tag="karta 1">
+    rząd · kontener · display · kolumna
+  </Tool>
+  <Tool name="Margin" by="Zakazane" tag="karta 2">
+    odstęp · padding · zewnętrzny · odsunąć
+  </Tool>
+  <Tool name="Alt" by="Zakazane" tag="karta 3">
+    obrazek · opis · tekst · niewidomy
+  </Tool>
+  <Tool name="Specyficzność" by="Zakazane" tag="karta 4">
+    wygrywa · selektor · waga · id
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Cztery pierwsze karty. Tłumaczący musi opisać pojęcie innymi słowami, np. przykładem albo skutkiem.
+
+**Co widać, karta po karcie, z przykładowym dobrym wyjaśnieniem:**
+Flexbox: „to, co wpisujesz rodzicowi, żeby jego dzieci stanęły obok siebie jak książki na półce”.
+Margin: „przestrzeń wokół pudełka, która trzyma sąsiadów z daleka, jak dystans w kolejce”.
+Alt: „to, co przeczyta program czytający stronę na głos, kiedy trafi na zdjęcie”.
+Specyficzność: „kiedy dwie reguły chcą pomalować ten sam napis, to decyduje, która jest mocniejsza”.
+
+**Pojęcia przypomnienie:** flexbox to układ elementów w rzędzie albo kolumnie. margin to odstęp zewnętrzny pudełka. alt to tekst alternatywny obrazu. Specyficzność to waga selektora w kaskadzie.
+
+**Punktacja:** punkt dla drużyny, która zgadła w minutę. Jeśli tłumaczący użył zakazanego słowa, karta przechodzi do następnej drużyny.
+
+</Notes>
+
+---
+
+<Head kicker="Tabu · karty 5–8">Wyjaśnij bez zakazanych słów</Head>
+
+<Tools>
+  <Tool name="Semantyka" by="Zakazane" tag="karta 5">
+    znaczenie · znacznik · section · div
+  </Tool>
+  <Tool name="Media query" by="Zakazane" tag="karta 6">
+    telefon · ekran · szerokość · @media
+  </Tool>
+  <Tool name="Title" by="Zakazane" tag="karta 7">
+    tytuł · Google · karta · head
+  </Tool>
+  <Tool name="Kaskada" by="Zakazane" tag="karta 8">
+    reguła · kolejność · nadpisać · CSS
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Cztery kolejne karty, trochę trudniejsze. Jeśli czasu jest mało, zagraj tylko dwie.
+
+**Przykładowe dobre wyjaśnienia:**
+Semantyka: „dobieranie nazw dla części strony tak, żeby program wiedział, co jest nawigacją, a co stopką, nawet bez patrzenia”.
+Media query: „warunek w arkuszu: jeśli okno jest wąskie jak w komórce, zmień wygląd”.
+Title: „napis, który widzisz na zakładce przeglądarki i jako niebieski nagłówek w wynikach wyszukiwarki”.
+Kaskada: „zasady, według których przeglądarka rozstrzyga, który styl obowiązuje, gdy kilka mówi co innego”.
+
+**Pojęcia przypomnienie:** semantyka to znaczenie znaczników HTML. Media query to reguła `@media` z warunkiem, np. szerokości okna. title to znacznik w `head` z tytułem strony. Kaskada to sposób rozstrzygania konfliktów w CSS: ważność, specyficzność, kolejność.
+
+</Notes>
+
+---
+
+<Section number="02" title="Ile pikseli?" note="Policz w głowie" />
+
+<Notes>
+
+**W skrócie:** Druga runda: liczenie rozmiarów pudełek. Drużyny piszą wynik na kartce, potem odkrywasz odpowiedzi.
+
+**Czas:** około 6 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Ile pikseli?">Pięć pytań, piszcie na kartce</Head>
+
+1. `width: 200px; padding: 20px; border: 4px solid;` Ile ma całe pudełko szerokości?
+2. To samo, ale z `box-sizing: border-box`. Ile teraz?
+3. Karta ma 300 px, a obraz w niej `width: 50%`. Ile ma obraz?
+4. `font-size: 1.5rem`, ustawienia domyślne. Ile pikseli?
+5. Dwa akapity jeden pod drugim, oba mają `margin: 16px`. Ile pikseli między nimi?
+
+<Notes>
+
+**W skrócie:** Pięć pytań o model pudełkowy i jednostki. Daj około 2 minut na wszystkie, potem przejdź do odpowiedzi.
+
+**Co widać:** pięć pytań. Pierwsze dwa to model pudełkowy, trzecie procenty, czwarte rem, piąte to pułapka z łączeniem marginesów.
+
+**Jak prowadzić:** drużyny zapisują pięć liczb na kartce. Po 2 minutach zbierz albo poproś o odczytanie, potem pokaż odpowiedzi na następnym slajdzie.
+
+**Podpowiedź, jeśli sala utknie:** przy pierwszym pytaniu narysuj pudełko na tablicy i dopisz padding i ramkę po obu stronach.
+
+</Notes>
+
+---
+
+<Head kicker="Ile pikseli? · odpowiedzi">Odpowiedzi</Head>
+
+| Pytanie | Odpowiedź | Dlaczego |
+| --- | --- | --- |
+| 1. Pudełko | **248 px** | 200 + 2 × 20 + 2 × 4 |
+| 2. Z border-box | **200 px** | Padding i ramka mieszczą się w 200 |
+| 3. Obraz 50% | **150 px** | Procent liczy się od rodzica, czyli karty |
+| 4. 1.5rem | **24 px** | 1rem to domyślnie 16 px |
+| 5. Między akapitami | **16 px** | Pionowe marginesy się łączą, większy wygrywa |
+
+<Notes>
+
+**W skrócie:** Odpowiedzi z wyjaśnieniem. Najwięcej osób myli się zwykle w pytaniu 1 i 5.
+
+**Co widać, wiersz po wierszu:** Pudełko ma 248 pikseli, bo padding i ramka dokładają się z obu stron do szerokości treści. Z box-sizing: border-box szerokość 200 obejmuje padding i ramkę, więc całość ma 200. Obraz z width: 50% w karcie na 300 pikseli ma 150, bo procent liczy się od rodzica. 1.5rem to 24 piksele, bo rem to wielokrotność rozmiaru tekstu strony, domyślnie 16 pikseli. Między dwoma akapitami z marginesem 16 pikseli jest 16, a nie 32, bo pionowe marginesy sąsiadów łączą się w jeden, większy.
+
+**Pojęcia:** box-sizing: border-box to sposób liczenia szerokości z paddingiem i ramką w środku. Łączenie marginesów, po angielsku margin collapsing, dotyczy tylko marginesów pionowych zwykłych bloków. We flexie i gridzie nie występuje.
+
+**Punktacja:** punkt za każdą dobrą odpowiedź, czyli maksymalnie pięć dla drużyny.
+
+</Notes>
+
+---
+
+<Section number="03" title="Kto wygra?" note="Dwie reguły, jeden kolor" />
+
+<Notes>
+
+**W skrócie:** Trzecia runda: pojedynki selektorów. Drużyny głosują, który kolor dostanie tekst.
+
+**Czas:** około 7 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Kto wygra?">Cztery pojedynki</Head>
+
+| | HTML | Reguła A | Reguła B, niżej w pliku |
+| --- | --- | --- | --- |
+| 1 | `<p class="cena">` | `.cena` czerwony | `p` niebieski |
+| 2 | `<p class="cena promocja">` | `.promocja` zielony | `.cena` czarny |
+| 3 | `<p id="tekst" class="lead">` | `#tekst` pomarańczowy | `.box .lead` fioletowy |
+| 4 | `<p id="tekst" style="color: black">` | `#tekst` pomarańczowy | `.lead` szary |
+
+<Notes>
+
+**W skrócie:** Cztery pojedynki: w każdym dwie reguły ustawiają kolor tego samego akapitu. Drużyny wskazują zwycięską regułę.
+
+**Co widać:** w każdym wierszu kod HTML akapitu i dwie reguły. Reguła B zawsze stoi w pliku niżej. W ostatnim wierszu jest dodatkowo atrybut style w samym znaczniku.
+
+**Jak prowadzić:** przy każdym pojedynku drużyny podnoszą jedną albo dwie ręce: A albo B. Po wszystkich czterech przejdź do odpowiedzi.
+
+**Podpowiedź:** przypomnij kolejność rozstrzygania: najpierw style w znaczniku, potem specyficzność, czyli id, klasy, znaczniki, a przy remisie wygrywa reguła niżej w pliku.
+
+</Notes>
+
+---
+
+<Head kicker="Kto wygra? · odpowiedzi">Odpowiedzi</Head>
+
+| | Wygrywa | Dlaczego |
+| --- | --- | --- |
+| 1 | **A, czerwony** | Klasa 0-1-0 bije znacznik 0-0-1, choć stoi wyżej |
+| 2 | **B, czarny** | Remis 0-1-0, wygrywa reguła niżej w pliku |
+| 3 | **A, pomarańczowy** | Id 1-0-0 bije dwie klasy 0-2-0 |
+| 4 | **Czarny ze style** | Styl w znaczniku bije każdy selektor z arkusza |
+
+<Notes>
+
+**W skrócie:** Odpowiedzi z liczbami specyficzności. Kolejność w pliku decyduje tylko przy remisie.
+
+**Co widać, wiersz po wierszu:** W pierwszym klasa wygrywa ze znacznikiem, mimo że stoi wyżej, bo kolejność liczy się dopiero przy remisie. W drugim dwie klasy to remis, więc wygrywa reguła niżej. W trzecim id ma wyższą wagę niż dowolna liczba klas. W czwartym atrybut style w znaczniku wygrywa z każdym selektorem z arkusza, także z id.
+
+**Pojęcia:** specyficzność zapisuje się jako trzy liczby: id, klasy, znaczniki. Porównuje się je od lewej. Atrybut style to styl wpisany bezpośrednio w znacznik HTML.
+
+**Pokaz, jeśli jest czas:** otwórz dowolny przykład w piaskownicy i w narzędziach przeglądarki pokaż przekreśloną regułę, która przegrała.
+
+**Punktacja:** punkt za każdy dobrze wskazany pojedynek.
+
+</Notes>
+
+---
+
+<Section number="04" title="Znajdź błąd" note="Jedna zmiana i strona działa" />
+
+<Notes>
+
+**W skrócie:** Czwarta runda: trzy przykłady z błędem. Drużyna, która pierwsza poda poprawkę, dostaje punkt, a Ty wpisujesz ją na żywo w piaskownicy.
+
+**Czas:** około 10 minut, po trzy minuty na przykład.
+
+</Notes>
+
+---
+
+<Head kicker="Znajdź błąd · 1 z 3">Karty miały stać w rzędzie</Head>
+
+<CodeDemo id="blad-flex" title="Karty">
+
+```html
+<div class="karty">
+  <div>Kawa</div><div>Sernik</div><div>Rogal</div>
+</div>
+```
+
+```css
+.karty div {
+  display: flex;
+  gap: 16px;
+  border: 2px solid teal;
+  padding: 12px;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**W skrócie:** Błąd: display: flex dostały dzieci zamiast rodzica, więc karty stoją jedna pod drugą. Poprawka: przenieść display: flex i gap na `.karty`.
+
+**Co widać:** trzy karty w kontenerze. Reguła z display: flex i gap jest na selektorze `.karty div`, czyli na samych kartach. Karty stoją jedna pod drugą.
+
+**Dobra odpowiedź:** dopisać osobną regułę `.karty` z display: flex i gap: 16px, a z kart je usunąć. Flex wpisuje się rodzicowi, a ustawiają się jego bezpośrednie dzieci.
+
+**Pokaz:** otwórz przykład w piaskownicy przyciskiem nad podglądem i wpisz poprawkę zaproponowaną przez drużynę. Sala widzi efekt od razu.
+
+**To był najczęstszy błąd w grze:** prawie połowa osób myliła, komu wpisać display: flex.
+
+</Notes>
+
+---
+
+<Head kicker="Znajdź błąd · 2 z 3">Linki miały być na środku wysokości logo</Head>
+
+<CodeDemo id="blad-align" title="Nagłówek">
+
+```html
+<header class="pasek">
+  <b class="logo">BREW</b>
+  <a href="#">Menu</a>
+</header>
+```
+
+```css
+.pasek {
+  display: flex;
+  justify-content: space-between;
+  vertical-align: middle;
+}
+.logo { font-size: 48px; }
+```
+
+</CodeDemo>
+
+<Notes>
+
+**W skrócie:** Błąd: vertical-align nie działa w kontenerze flex, więc link jest przyklejony do góry. Poprawka: align-items: center.
+
+**Co widać:** nagłówek z dużym logo i linkiem. Kontener ma display: flex i space-between, a do wyrównania w pionie użyto vertical-align: middle. Link stoi u góry.
+
+**Dobra odpowiedź:** zamienić vertical-align: middle na align-items: center. W rzędzie align-items działa w pionie, w poprzek osi głównej.
+
+**Pułapka do omówienia:** justify-content: center to też częsta błędna odpowiedź. Zbiłaby wszystko na środku w poziomie, a space-between zniknęłoby.
+
+**Pojęcia:** vertical-align działa tylko w tekście i w komórkach tabeli. align-items to właściwość kontenera flex.
+
+</Notes>
+
+---
+
+<Head kicker="Znajdź błąd · 3 z 3">Karty miały się nie dotykać</Head>
+
+<CodeDemo id="blad-margin" title="Dwie karty">
+
+```html
+<div class="karta">Karta 1</div>
+<div class="karta">Karta 2</div>
+```
+
+```css
+.karta {
+  border: 2px solid teal;
+  padding: 40px;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**W skrócie:** Błąd: karty mają duży padding, ale nie mają marginesu, więc ramki się dotykają. Poprawka: margin-bottom, np. 16px.
+
+**Co widać:** dwie karty jedna pod drugą. Mają po 40 pikseli paddingu, więc są duże w środku, ale ramki się stykają.
+
+**Dobra odpowiedź:** dopisać margin-bottom: 16px albo opakować karty w kontener z display: flex, flex-direction: column i gap: 16px. Obie odpowiedzi są dobre.
+
+**Pułapka:** zwiększenie paddingu nic nie da, bo padding powiększa kartę od środka. To był drugi najczęstszy błąd w grze.
+
+**Punktacja:** punkt za każdą działającą poprawkę. Dodatkowy punkt dla drużyny, która poda drugi, inny sposób.
+
+</Notes>
+
+---
+
+<Section number="05" title="Speedrun" note="Odtwórzcie kartę na czas" />
+
+<Notes>
+
+**W skrócie:** Piąta runda, finałowa: drużyny odtwarzają w piaskownicy kartę według opisu. Punkty za pierwsze trzy miejsca.
+
+**Czas:** około 8 minut: 6 minut kodowania i 2 minuty pokazu.
+
+</Notes>
+
+---
+
+<Head kicker="Speedrun · 6 minut">Zróbcie taką kartę</Head>
+
+<CodeDemo id="speedrun" title="Start" small>
+
+```html
+<div class="karta">
+  <h2>Kawa dnia</h2>
+  <p>Etiopia, jagody i czekolada.</p>
+  <a class="btn" href="#">Zamów · 14 zł</a>
+</div>
+```
+
+```css
+/* Karta:
+   szerokość 280px, padding 24px,
+   ramka 1px #ddd, rogi 16px, cień.
+   Przycisk .btn:
+   tło, biały tekst, padding,
+   zaokrąglenie, bez podkreślenia,
+   nie na całą szerokość. */
+```
+
+</CodeDemo>
+
+<Notes>
+
+**W skrócie:** Drużyny otwierają przykład w piaskownicy i w 6 minut piszą CSS według opisu w komentarzu. Pierwsza drużyna, która pokaże działającą kartę, wygrywa.
+
+**Co widać:** gotowy HTML karty i pusty arkusz z opisem celu w komentarzu: karta 280 pikseli, padding 24 piksele, jasna ramka, zaokrąglone rogi, delikatny cień, a przycisk z tłem, białym tekstem, paddingiem, zaokrągleniem i bez podkreślenia.
+
+**Jak prowadzić:** studenci otwierają przykład u siebie przyciskiem „Otwórz w piaskownicy”, a jedna osoba z drużyny pisze. Po 6 minutach drużyny podnoszą ręce w kolejności skończenia, a Ty oglądasz 2–3 wyniki na rzutniku albo na ich ekranach.
+
+**Kryteria:** wszystkie punkty z komentarza spełnione. Kolory dowolne. Dodatkowy punkt za :hover na przycisku.
+
+**Potrzebne właściwości, gdyby ktoś utknął:** width albo max-width, padding, border, border-radius, box-shadow, a dla przycisku display: inline-block, background, color, text-decoration: none.
+
+</Notes>
+
+---
+
+<Head kicker="Speedrun · rozwiązanie">Jedno z możliwych rozwiązań</Head>
+
+<CodeDemo id="speedrun-rozwiazanie" title="Karta" small>
+
+```html
+<div class="karta">
+  <h2>Kawa dnia</h2>
+  <p>Etiopia, jagody i czekolada.</p>
+  <a class="btn" href="#">Zamów · 14 zł</a>
+</div>
+```
+
+```css
+.karta {
+  width: 280px; padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.1);
+}
+.btn {
+  display: inline-block; color: white;
+  padding: 10px 16px; border-radius: 8px;
+  background: #1f6feb; text-decoration: none;
+}
+```
+
+</CodeDemo>
+
+<Notes>
+
+**W skrócie:** Jedno poprawne rozwiązanie do porównania. Każde rozwiązanie, które spełnia opis, jest dobre.
+
+**Co widać:** reguła karty z szerokością, paddingiem, ramką, zaokrągleniem i cieniem oraz reguła przycisku z display: inline-block, paddingiem, tłem, białym tekstem, zaokrągleniem i bez podkreślenia.
+
+**Pojęcia przypomnienie:** box-shadow to cień: przesunięcie w poziomie, w pionie, rozmycie i kolor, tu czarny z 10% krycia. inline-block pozwala linkowi przyjąć padding, a nie rozciąga go na całą szerokość. rgba to kolor z kanałem przezroczystości.
+
+**Na koniec rundy:** policz punkty i ogłoś zwycięzcę turnieju.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie semestru">Co umiecie po tym semestrze</Head>
+
+<Agenda>
+  <AgendaItem title="Czytać i pisać HTML" note="Ze strukturą dla ludzi, Google i czytnika ekranu" />
+  <AgendaItem title="Stylować w CSS" note="Kolory, tekst, pudełka, kaskada" />
+  <AgendaItem title="Układać stronę" note="Flexbox i wersja na telefon" />
+  <AgendaItem title="Pracować z AI" note="Opisać zadanie i ocenić kod" />
+  <AgendaItem title="Łączyć stronę z innymi programami" note="API, formularz, automatyzacja" />
+  <AgendaItem title="Opublikować stronę" note="I naprawić, gdy coś nie działa" />
+</Agenda>
+
+<Notes>
+
+**W skrócie:** Podsumowanie całego przedmiotu w sześciu umiejętnościach. Każdy na sali zbudował własną stronę od pustego pliku.
+
+**O czym mówisz:** Przypomnij pierwsze ćwiczenia: gotowa strona kawiarni i obietnica „taką zbudujecie sami”. Dziś każdy ma własną stronę pod publicznym adresem, umie ją poprawić i ocenić kod od AI.
+
+**Co widać:** sześć umiejętności z całego semestru: HTML, CSS, układ i telefon, praca z AI, API i automatyzacja, publikacja.
+
+</Notes>
+
+---
+
+<Head kicker="Co dalej">Gdzie ćwiczyć dalej, też w formie gry</Head>
+
+<Tools>
+  <Tool name="CSS Battle" by="Gra" tag="cssbattle.dev">
+    Odtwórz obrazek w CSS jak najkrótszym kodem.
+  </Tool>
+  <Tool name="Flexbox Froggy" by="Gra" tag="flexboxfroggy.com">
+    Żaby, liście i wszystkie właściwości flexboksa.
+  </Tool>
+  <Tool name="Frontend Mentor" by="Projekty" tag="frontendmentor.io">
+    Gotowe projekty stron do odtworzenia, z ocenami innych.
+  </Tool>
+  <Tool name="MDN" by="Dokumentacja" tag="developer.mozilla.org/pl">
+    Opis każdego znacznika i właściwości z przykładami.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Cztery miejsca do dalszej nauki, trzy z nich w formie gry albo wyzwań, dla tych, którym się spodobało.
+
+**Co widać, karta po karcie:** CSS Battle: codzienne wyzwania, w których odtwarza się obrazek w CSS. Flexbox Froggy: gra z ćwiczeń 6 z 24 poziomami. Frontend Mentor: projekty stron do odtworzenia, darmowe na start, z recenzjami innych. MDN: dokumentacja od Mozilli z opisem każdego znacznika i właściwości.
+
+**Dla osób z marketingu:** najbardziej praktyczne kolejne kroki to WordPress albo inny system zarządzania treścią, podstawy SEO technicznego i analityka. HTML i CSS z tego semestru są do nich fundamentem.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Koniec semestru"
+  title="Macie własną stronę w internecie"
+  lead="Zbudowaliście ją od pustego pliku. Wyślijcie link komuś, kto nie wierzył, że to potraficie."
+/>
+
+<Notes>
+
+**W skrócie:** Zakończenie przedmiotu. Ogłoś zwycięską drużynę turnieju i podziękuj za semestr.
+
+**O czym mówisz:** Każdy ma stronę, którą zbudował sam, i rozumie, jak działa każda jej linijka. To więcej niż większość osób, które klikają w kreatorach.
+
+**Na koniec:** ogłoś wynik turnieju, przypomnij, gdzie i do kiedy są oceny, jeśli to dotyczy grupy.
+
+</Notes>

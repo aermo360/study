@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.54.0] - 2026-11-21
+
+### Added
+- Prezentacja „HTML i CSS · Finał · Kreatywna powtórka” (`/s/html-final`, folder Podstawy HTML i CSS): ostatnie zajęcia na 45 minut, 21 slajdów.
+  - Pięć rund w drużynach:
+    - Tabu z ośmioma pojęciami;
+    - „Ile pikseli?”;
+    - „Kto wygra?” (specyficzność);
+    - „Znajdź błąd” w piaskownicy;
+    - speedrun z kartą.
+  - Na koniec podsumowanie semestru i miejsca do dalszej nauki.
+
 ## [0.53.1] - 2026-11-19
 
 ### Changed
