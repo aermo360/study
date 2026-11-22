@@ -1,0 +1,644 @@
+---
+title: "Obraz, wideo i muzyka z AI: Google Flow i Flow Music"
+footer: "AI w marketingu · obraz, wideo, muzyka"
+folder: AI w marketingu
+order: 9
+description: "Wykład (30–45 min) o generowaniu grafiki, wideo i muzyki z AI, ze szczególnym uwzględnieniem Google Flow (Veo) i Google Flow Music (Lyria). Jak działają modele, ekosystem Google (Nano Banana, Veo, Lyria), polecenie obrazowe, edycja i spójność produktu, Flow: tryby, polecenie ujęcia, kredyty, droga od pomysłu do spotu, ograniczenia, Flow Music: polecenie muzyczne, muzyka w marketingu, prawa, oznaczanie i SynthID. Dwa krótkie pokazy na żywo."
+---
+
+<TitleSlide
+  title="Obraz, wideo i muzyka z AI"
+  badge="Wykład"
+  subtitle="Google Flow i Google Flow Music w pracy marketera"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**W skrócie:** Krótki wykład o tym, jak AI tworzy obrazy, filmy i muzykę, z naciskiem na dwa narzędzia Google: Flow do wideo i Flow Music do muzyki. Teoria w pigułce, dużo przykładów i dwa pokazy na żywo.
+
+**O czym mówisz:** W ciągu dwóch lat generowanie obrazu, wideo i muzyki przeszło od ciekawostki do codziennego narzędzia marketera. Dziś pokażemy, jak to działa, jak pisać polecenia i gdzie są granice: techniczne i prawne.
+
+**Czas:** start 2 · jak to działa 6 · obraz 7 · wideo we Flow 13 · muzyka we Flow Music 8 · zasady 4 · zamknięcie 2. Razem około 42 minut. Przy 30 minutach skróć pokazy do 3 minut każdy i pomiń slajd o ograniczeniach wideo.
+
+**Stan wiedzy:** listopad 2026. Nazwy modeli, limity i ceny zmieniają się co kilka miesięcy. Przed wykładem sprawdź aktualny stan na labs.google/flow i flowmusic.app.
+
+**Przygotuj:** konto Google z dostępem do Flow i Flow Music, jedno zdjęcie produktu i gotowe polecenia w notatniku, żeby nie pisać ich na żywo.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Cztery części</Head>
+
+<Agenda>
+  <AgendaItem title="Jak to działa" note="Od szumu do obrazu, ruchu i dźwięku" />
+  <AgendaItem title="Obraz" note="Polecenie, edycja i spójny produkt" />
+  <AgendaItem title="Wideo w Google Flow" note="Tryby, polecenie ujęcia, kredyty, pokaz" />
+  <AgendaItem title="Muzyka w Google Flow Music" note="Polecenie muzyczne, jingle, pokaz" />
+</Agenda>
+
+<Caption>Na koniec zasady: prawa, oznaczanie i znaki wodne.</Caption>
+
+<Notes>
+
+**W skrócie:** Plan: najpierw ogólna zasada, potem trzy media po kolei, na końcu prawo i etyka.
+
+**O czym mówisz:** Najwięcej czasu dostaje wideo, bo to najtrudniejsze i najdroższe medium, a Flow to dziś jedno z najmocniejszych narzędzi do niego. Obraz jest krótko, bo jest punktem startu dla wideo. Muzyka zamyka część praktyczną.
+
+**Co widać:** cztery części wykładu i dopisek o zasadach na końcu.
+
+</Notes>
+
+---
+
+<Section number="01" title="Jak to działa" note="Jedna zasada dla obrazu, wideo i muzyki" />
+
+<Notes>
+
+**W skrócie:** Pierwsza część: wspólna zasada działania modeli generujących obraz, wideo i muzykę oraz to, czym te trzy media się różnią.
+
+**Czas:** około 6 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Jak to działa">Od szumu do treści</Head>
+
+<NodeFlow nodes="Polecenie:opis tego, co ma powstać|Szum:losowy start, jak śnieg w telewizorze|Odszumianie:krok po kroku model usuwa szum zgodnie z opisem|Wynik:obraz, klatki wideo albo dźwięk" />
+
+<Explain>
+  <Term word="Model dyfuzyjny">Model nauczony na milionach przykładów odwracać szum: z losowego „śniegu” krok po kroku wydobywa treść pasującą do polecenia.</Term>
+</Explain>
+
+<Notes>
+
+**W skrócie:** Większość dzisiejszych modeli obrazu, wideo i muzyki działa podobnie: zaczyna od losowego szumu i krok po kroku zamienia go w treść pasującą do polecenia.
+
+**O czym mówisz:** Model nie wkleja gotowych zdjęć z internetu. Na etapie uczenia widział miliony par „opis i obraz” i nauczył się, jak z szumu wydobywać kształty pasujące do opisu. Przy generowaniu robi to od nowa za każdym razem.
+
+**Co widać, krok po kroku:** Polecenie opisuje, co ma powstać. Start to losowy szum. Model w wielu krokach usuwa szum tak, żeby wynik coraz bardziej pasował do polecenia. Na końcu jest obraz, seria klatek wideo albo nagranie dźwięku.
+
+**Pojęcia:** Model dyfuzyjny, po angielsku diffusion model, to rodzaj modelu, który uczy się odwracać dodawanie szumu. Seed, po polsku ziarno, to liczba startowa losowania: ten sam seed i to samo polecenie dają podobny wynik. Polecenie, po angielsku prompt, to opis zadania dla modelu.
+
+**Dlaczego to ważne dla marketera:** losowy start oznacza, że ten sam opis daje za każdym razem inny wynik. Dlatego generuje się kilka wersji i wybiera najlepszą, a spójność produktu trzeba zapewnić osobno.
+
+**Związek z innymi zajęciami:** to ta sama zasada, którą studenci widzieli w ComfyUI, gdzie kroki odszumiania widać w ustawieniach.
+
+</Notes>
+
+---
+
+<Head kicker="Jak to działa">Trzy media, trzy trudności</Head>
+
+| | Obraz | Wideo | Muzyka |
+| --- | --- | --- | --- |
+| Co model musi umieć | Jedna spójna scena | Spójność w czasie, ruch, fizyka | Rytm, harmonia, struktura utworu |
+| Typowe błędy | Ręce, tekst, detale produktu | Znikające przedmioty, dziwny ruch | Monotonia, nienaturalny wokal |
+| Koszt jednej próby | Niski | Wysoki | Średni |
+| Długość wyniku | Jeden kadr | Kilka sekund na ujęcie | Od kilkudziesięciu sekund do kilku minut |
+
+<Notes>
+
+**W skrócie:** Wszystkie trzy media generuje się podobnie, ale każde ma inną trudność: obraz musi być spójny w przestrzeni, wideo w czasie, a muzyka w rytmie i strukturze.
+
+**O czym mówisz:** Obraz to jedna scena, więc najłatwiej. Wideo to dziesiątki klatek na sekundę, które muszą do siebie pasować, dlatego jest najtrudniejsze i najdroższe. Muzyka musi trzymać tempo i strukturę, czyli zwrotki, refren i zakończenie.
+
+**Co widać, wiersz po wierszu:** Co model musi umieć: obraz jedną scenę, wideo spójność w czasie i fizykę, muzyka rytm i strukturę. Typowe błędy: w obrazie ręce, tekst i detale, w wideo przedmioty, które znikają, i dziwny ruch, w muzyce monotonia i sztuczny wokal. Koszt próby: wideo najdroższe. Długość: obraz to kadr, wideo kilka sekund na ujęcie, muzyka nawet kilka minut.
+
+**Pojęcia:** Spójność czasowa, po angielsku temporal consistency, to utrzymanie tych samych obiektów i postaci w kolejnych klatkach. Struktura utworu to kolejność części: wstęp, zwrotka, refren, zakończenie.
+
+**Wniosek:** w praktyce marketingowej najczęściej zaczyna się od obrazu, bo jest tani i łatwy do poprawienia, a potem ten obraz ożywia się jako wideo.
+
+</Notes>
+
+---
+
+<Head kicker="Ekosystem Google">Trzy modele, kilka narzędzi</Head>
+
+<Tools>
+  <Tool name="Nano Banana" by="Obraz" tag="Gemini, AI Studio, Flow">
+    Generowanie i edycja obrazów poleceniem. Wersja Pro do 4K.
+  </Tool>
+  <Tool name="Veo" by="Wideo" tag="Google Flow">
+    Ujęcia wideo z dźwiękiem, z tekstu albo z obrazu.
+  </Tool>
+  <Tool name="Lyria" by="Muzyka" tag="Google Flow Music">
+    Utwory z tekstem i wokalem, podkłady, remiksy.
+  </Tool>
+</Tools>
+
+<Caption>Każdy wynik ma niewidoczny znak wodny SynthID, po którym da się rozpoznać treść z AI Google.</Caption>
+
+<Notes>
+
+**W skrócie:** Google ma trzy rodziny modeli: Nano Banana do obrazu, Veo do wideo i Lyria do muzyki. Dla marketera najważniejsze narzędzia to Flow do wideo i Flow Music do muzyki.
+
+**O czym mówisz:** Te same modele są dostępne w kilku miejscach. Obraz zrobimy w aplikacji Gemini, w AI Studio albo bezpośrednio we Flow. Wideo najwygodniej robi się we Flow, a muzykę we Flow Music.
+
+**Co widać, karta po karcie:** Nano Banana, oficjalnie Gemini Image, generuje i edytuje obrazy. Wersja Pro, oparta na Gemini 3 Pro, robi obrazy w 2K i 4K i daje kontrolę nad kamerą i światłem. Veo generuje ujęcia wideo z dźwiękiem, z opisu albo z obrazu. Lyria generuje muzykę, także z tekstem i wokalem. Pod spodem SynthID, czyli niewidoczny znak wodny w każdym wyniku.
+
+**Pojęcia:** Google Flow to narzędzie Google do tworzenia filmów z AI, pod adresem labs.google/flow. Google Flow Music to narzędzie do muzyki z AI, pod adresem flowmusic.app. SynthID to technologia Google DeepMind, która ukrywa w obrazie, wideo i dźwięku znak niewidoczny dla człowieka, ale wykrywalny przez program.
+
+**Alternatywy do wspomnienia:** do obrazu Midjourney i modele w ComfyUI, do wideo Runway, Kling i Sora, do muzyki Suno i Udio.
+
+**Źródła:** blog Google (Nano Banana Pro, listopad 2025; Veo 3.1 i Flow, październik i listopad 2025; Lyria 3.5 we Flow Music, lipiec 2026), Google DeepMind (SynthID).
+
+</Notes>
+
+---
+
+<Section number="02" title="Obraz" note="Punkt startu dla wideo i większości kreacji" />
+
+<Notes>
+
+**W skrócie:** Druga część: jak pisać polecenie obrazowe, czym edycja różni się od generowania i jak utrzymać spójny produkt.
+
+**Czas:** około 7 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Obraz">Polecenie z pięciu części</Head>
+
+<Anatomy
+  lang="Polecenie obrazowe"
+  parts="Niebieska bluza z kapturem:podmiot|na drewnianym krześle w loftowym studiu:scena|miękkie światło z okna:światło|zdjęcie produktowe, płytka głębia:styl|format 4:5:format"
+/>
+
+<Caption>Opisuj jak fotograf, nie jak klient: co, gdzie, jakie światło, jaki styl i format.</Caption>
+
+<Notes>
+
+**W skrócie:** Dobre polecenie obrazowe ma pięć części: podmiot, scenę, światło, styl i format. Im konkretniej, tym mniej przypadku.
+
+**O czym mówisz:** Model nie zgadnie, czego chcemy. Ogólne polecenie „ładna bluza” da ładny, ale przypadkowy obraz. Polecenie, które opisuje scenę jak fotograf, daje przewidywalny wynik.
+
+**Co widać, część po części:** Podmiot: niebieska bluza z kapturem. Scena: drewniane krzesło w loftowym studiu. Światło: miękkie, z okna. Styl: zdjęcie produktowe z płytką głębią ostrości. Format: 4:5, czyli pionowy post na Instagramie.
+
+**Pojęcia:** Głębia ostrości to zakres ostrości na zdjęciu: płytka oznacza ostry produkt i rozmyte tło. Format 4:5 to proporcje posta w Instagramie i Facebooku, 9:16 to pełny ekran telefonu, 1:1 kwadrat.
+
+**Rada:** zamiast wymyślać polecenie od zera, opisz model słowami, a potem poproś Gemini, żeby zamienił opis w polecenie obrazowe. Potem poprawiaj jedną rzecz naraz.
+
+</Notes>
+
+---
+
+<Head kicker="Obraz">Generowanie a edycja</Head>
+
+<TwoCol>
+<Col label="Generowanie od zera">
+
+- Obraz powstaje tylko z opisu
+- Dużo swobody, mała kontrola
+- Produkt za każdym razem trochę inny
+- Dobre do teł, nastroju, pomysłów
+
+</Col>
+<Col label="Edycja z obrazem referencyjnym" panel>
+
+- Start od prawdziwego zdjęcia produktu
+- Polecenie zmienia tło, światło, scenę
+- Produkt zostaje taki sam
+- Podstawa kreacji z prawdziwym produktem
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** W reklamie produktu prawie zawsze lepiej edytować prawdziwe zdjęcie niż generować od zera, bo produkt musi wyglądać tak jak w rzeczywistości.
+
+**O czym mówisz:** Najczęstszy błąd: generowanie produktu z samego opisu. Model wymyśli bluzę, która jest podobna, ale nie ta sama: inne szwy, inne logo, inny odcień. Do reklamy prawdziwego produktu bierze się prawdziwe zdjęcie i zmienia wokół niego scenę.
+
+**Co widać:** Po lewej generowanie od zera: swoboda, ale produkt za każdym razem inny, dobre do teł i pomysłów. Po prawej edycja: start od zdjęcia produktu, polecenie zmienia otoczenie, produkt zostaje ten sam.
+
+**Pojęcia:** Obraz referencyjny to zdjęcie załączone do polecenia, które model ma zachować albo naśladować. Spójność produktu, po angielsku product consistency, to utrzymanie tego samego wyglądu w serii kreacji.
+
+**Prawo:** produkt na grafice musi wyglądać tak jak w rzeczywistości. Ulepszenie wyglądu, którego produkt nie ma, może być wprowadzaniem w błąd.
+
+</Notes>
+
+---
+
+<Head kicker="Obraz">Co potrafi Nano Banana Pro</Head>
+
+<TwoCol>
+<Col label="Mocne strony" panel>
+
+- Obrazy w 2K i 4K
+- Czytelny tekst na grafice, także po polsku
+- Kontrola kąta kamery, światła, ostrości
+- Łączenie kilku zdjęć w jedną scenę
+
+</Col>
+<Col label="O czym pamiętać">
+
+- Wolniejszy i droższy niż zwykła wersja
+- Ceny i daty dalej lepiej dodać ręcznie
+- Detale produktu trzeba sprawdzić
+- Limity w darmowym planie
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Nano Banana Pro to mocniejsza wersja modelu obrazu Google: wyższa rozdzielczość, lepszy tekst i kontrola kadru, ale wolniejsza i z mniejszym darmowym limitem.
+
+**O czym mówisz:** Od listopada 2025 roku Google ma dwie wersje modelu obrazu. Zwykła jest szybka i tania, Pro daje jakość bliższą sesji zdjęciowej.
+
+**Co widać:** Po lewej mocne strony: rozdzielczość do 4K, czytelny tekst, kontrola kamery, światła i ostrości, łączenie kilku zdjęć. Po prawej ograniczenia: wolniejsza i droższa, ceny i daty lepiej dodać w programie graficznym, detale produktu wymagają sprawdzenia, a darmowe limity są małe.
+
+**Pojęcia:** 4K to obraz o szerokości około 4000 pikseli, wystarczający nawet do druku plakatu. Kontrola kamery to możliwość opisania kąta, obiektywu i ostrości tak, jak robi to fotograf.
+
+**Związek z wideo:** we Flow obraz z Nano Banana może być pierwszą klatką ujęcia. Dlatego dobry obraz to połowa dobrego wideo.
+
+**Źródła:** blog Google, „Introducing Nano Banana Pro” (listopad 2025), dokumentacja Gemini API (gemini-3-pro-image).
+
+</Notes>
+
+---
+
+<Section number="03" title="Wideo w Google Flow" note="Ujęcia z Veo, sceny i pierwszy spot" />
+
+<Notes>
+
+**W skrócie:** Trzecia, najdłuższa część: co potrafi Flow, jak opisać ujęcie, ile to kosztuje i jak z ujęć złożyć spot. Na koniec pokaz na żywo.
+
+**Czas:** około 13 minut razem z pokazem.
+
+</Notes>
+
+---
+
+<Head kicker="Google Flow">Co potrafi Flow</Head>
+
+<Tools>
+  <Tool name="Tekst do wideo" by="Text to video" tag="od zera">
+    Ujęcie z samego opisu, z dźwiękiem.
+  </Tool>
+  <Tool name="Klatki do wideo" by="Frames to video" tag="start i koniec">
+    Ruch między obrazem początkowym a końcowym.
+  </Tool>
+  <Tool name="Składniki do wideo" by="Ingredients to video" tag="spójność">
+    Kilka obrazów: postać, produkt, miejsce w jednej scenie.
+  </Tool>
+  <Tool name="Przedłużanie i edycja" by="Extend, insert, remove" tag="montaż">
+    Dłuższe ujęcia, dodawanie i usuwanie obiektów w klipie.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Flow to warsztat filmowy z AI: robi ujęcia z tekstu albo z obrazów, łączy kilka obrazów w jedną scenę, przedłuża ujęcia i pozwala dodawać lub usuwać obiekty.
+
+**O czym mówisz:** Flow nie jest tylko okienkiem „wpisz opis, dostań film”. To narzędzie, w którym buduje się film z ujęć, kontrolując, co jest na początku i na końcu, kto i co występuje w scenie i jak ujęcia się łączą.
+
+**Co widać, karta po karcie:** Tekst do wideo: ujęcie z samego opisu, od Veo 3 także z dźwiękiem i dialogiem. Klatki do wideo: podajesz obraz początkowy i końcowy, a model tworzy ruch między nimi, np. płynne przejście. Składniki do wideo: kilka obrazów, np. postać, produkt i miejsce, które model łączy w spójną scenę. Przedłużanie i edycja: wydłużanie ujęcia o kolejne sekundy oraz wstawianie i usuwanie obiektów, z dopasowaniem cieni i światła.
+
+**Pojęcia:** Veo 3.1 to model wideo Google, od października 2025 roku z dźwiękiem we wszystkich trybach Flow. Ujęcie, po angielsku shot, to jeden ciągły fragment filmu bez cięcia. Scena to kilka ujęć w jednym miejscu i czasie.
+
+**Dla marketera najważniejsze:** składniki do wideo. Załączasz zdjęcie produktu i postaci, a produkt zostaje taki sam w całym ujęciu.
+
+**Źródła:** blog Google, „Introducing Veo 3.1 and advanced capabilities in Flow” (październik 2025), BGR i TechCrunch o aktualizacjach Flow (listopad 2025).
+
+</Notes>
+
+---
+
+<Head kicker="Google Flow">Jak opisać ujęcie</Head>
+
+<Anatomy
+  lang="Polecenie ujęcia"
+  parts="Powolny najazd kamery:plan i ruch kamery|na kobietę w niebieskiej bluzie:obiekt|która zakłada kaptur i uśmiecha się:jedna akcja|deszczowa ulica, neony, wieczór:miejsce i nastrój|szum deszczu, cicha muzyka:dźwięk"
+/>
+
+<Caption>Jedno ujęcie, jedna akcja, kilka sekund. Dłuższą historię składa się z kilku ujęć.</Caption>
+
+<Notes>
+
+**W skrócie:** Polecenie wideo opisuje jedno ujęcie: ruch kamery, obiekt, jedną akcję, miejsce i nastrój oraz dźwięk.
+
+**O czym mówisz:** Najczęstszy błąd to opisanie całej reklamy w jednym poleceniu: „kobieta wychodzi z domu, idzie do kawiarni, spotyka przyjaciółkę i pokazuje bluzę”. Model zrobi z tego chaos. Jedno polecenie to jedno ujęcie z jedną akcją.
+
+**Co widać, część po części:** Plan i ruch kamery: powolny najazd. Obiekt: kobieta w niebieskiej bluzie. Jedna akcja: zakłada kaptur i się uśmiecha. Miejsce i nastrój: deszczowa ulica z neonami wieczorem. Dźwięk: szum deszczu i cicha muzyka.
+
+**Pojęcia:** Najazd, po angielsku dolly in, to kamera zbliżająca się do obiektu. Panorama to obrót kamery w poziomie. Plan to wielkość kadru: plan ogólny, średni, zbliżenie. Veo generuje dźwięk razem z obrazem, więc warto go opisać, inaczej model doda go sam.
+
+**Rada:** zacznij od obrazu startowego z Nano Banana, a w poleceniu wideo opisuj tylko ruch i akcję. Wygląd sceny jest już na obrazie.
+
+</Notes>
+
+---
+
+<Head kicker="Google Flow">Kredyty: ile kosztuje ujęcie</Head>
+
+| Model Veo 3.1 | Kredyty za ujęcie | Do czego |
+| --- | --- | --- |
+| Lite | około 10 | Próby i szkice |
+| Fast | około 20 | Większość ujęć |
+| Quality | około 100 | Najważniejsze ujęcie spotu |
+
+<Caption>Każdy dostaje 50 kredytów dziennie. Google AI Pro daje 1000 kredytów miesięcznie, czyli około 100 prób Lite albo 10 ujęć Quality.</Caption>
+
+<Notes>
+
+**W skrócie:** Flow rozlicza się w kredytach. Tanie ujęcia robi się do prób, drogie tylko do finału, a darmowa dzienna pula wystarcza na kilka prób.
+
+**O czym mówisz:** Wideo z AI jest drogie w obliczeniach, więc Google limituje je kredytami. Trzeba planować: najpierw próby w najtańszym modelu, a najlepszą jakość tylko dla ujęcia, które naprawdę trafi do reklamy.
+
+**Co widać, wiersz po wierszu:** Veo 3.1 Lite, około 10 kredytów, do prób. Fast, około 20, do większości ujęć. Quality, około 100, do najważniejszego ujęcia. Pod spodem limity: 50 kredytów dziennie dla każdego i 1000 miesięcznie w Google AI Pro.
+
+**Pojęcia:** Kredyt to jednostka rozliczenia w narzędziu. Google AI Pro to płatny plan Google za około 20 dolarów miesięcznie, w Polsce dostępny także w ofertach dla studentów. Wyższe plany Ultra dają kilka razy więcej kredytów.
+
+**Rachunek dla spotu 15 sekund:** 4–5 ujęć po 2–3 próby to 10–15 generacji, czyli 100–150 kredytów w Lite albo 200–300 w Fast. To kilka dni darmowej puli albo część miesiąca w AI Pro.
+
+**Uwaga:** liczby kredytów pochodzą z opisów cenników z 2026 roku i zmieniają się często. Sprawdź je w pomocy Flow przed wykładem.
+
+**Źródła:** pomoc Google Flow (kredyty), mindstudio.ai, cloudzero.com i veo3ai.io (cenniki Flow, 2026).
+
+</Notes>
+
+---
+
+<Head kicker="Google Flow">Od pomysłu do spotu</Head>
+
+<NodeFlow nodes="Scenariusz:Gemini rozpisuje spot na 4–5 ujęć|Obrazy:Nano Banana robi kadr startowy każdego ujęcia|Ujęcia:Flow ożywia kadry, kilka prób każdego|Łączenie:przejścia, przedłużenia, kolejność|Montaż:napisy, logo, muzyka z Flow Music" />
+
+<Notes>
+
+**W skrócie:** Spot z AI nie powstaje z jednego polecenia. Najpierw scenariusz, potem obrazy startowe, potem ujęcia we Flow, a na końcu montaż z napisami i muzyką.
+
+**O czym mówisz:** To przepis, który działa najlepiej w 2026 roku. Każdy krok robi inne narzędzie, a człowiek wybiera najlepsze wersje i pilnuje całości.
+
+**Co widać, krok po kroku:** Scenariusz: Gemini rozpisuje spot na 4–5 ujęć po 2–4 sekundy, z hakiem na początku i wezwaniem do działania na końcu. Obrazy: Nano Banana robi kadr startowy każdego ujęcia, z prawdziwym produktem jako referencją. Ujęcia: Flow ożywia kadry, kilka prób każdego. Łączenie: przejścia przez klatki do wideo, przedłużenia, ustawienie kolejności. Montaż: napisy, logo i muzyka, np. w CapCut, z utworem z Flow Music.
+
+**Pojęcia:** Storyboard to rozpisanie filmu na kolejne kadry z opisem. Hak, po angielsku hook, to pierwsze 2–3 sekundy, które mają zatrzymać przewijanie. Napisy są konieczne, bo duża część wideo w social media jest oglądana bez dźwięku.
+
+**Wniosek:** najważniejsza praca człowieka to scenariusz i wybór ujęć. Model robi materiał, ale nie wie, co sprzedaje.
+
+</Notes>
+
+---
+
+<Head kicker="Google Flow">Co działa, a co się psuje</Head>
+
+<TwoCol>
+<Col label="Działa dobrze" panel>
+
+- Krótkie ujęcia z jedną akcją
+- Ruch kamery: najazd, odjazd, panorama
+- Nastrój, światło, pogoda, przyroda
+- Produkt na podstawie zdjęcia referencyjnego
+
+</Col>
+<Col label="Często się psuje" alt>
+
+- Ręce i chwytanie przedmiotów
+- Tekst i logo w ruchu
+- Ta sama postać w wielu ujęciach
+- Złożona fizyka: płyny, tłum, sport
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Flow świetnie robi krótkie, nastrojowe ujęcia z prostym ruchem. Słabo radzi sobie z rękami, tekstem w ruchu, spójnością postaci między ujęciami i złożoną fizyką.
+
+**O czym mówisz:** Znajomość ograniczeń oszczędza kredyty. Zamiast walczyć z modelem, projektuje się ujęcia tak, żeby omijały jego słabe strony.
+
+**Co widać:** Po lewej, co działa: krótkie ujęcia, proste ruchy kamery, nastrój i natura, produkt z referencji. Po prawej, co się psuje: dłonie trzymające produkt, tekst i logo w ruchu, ta sama osoba w wielu ujęciach, płyny, tłum i sport.
+
+**Jak to obchodzić:** logo i tekst dodaje się w montażu, a nie w wideo. Dłonie pokazuje się krótko albo poza kadrem. Spójną postać utrzymuje się przez te same składniki w każdym ujęciu. Złożone akcje dzieli się na kilka prostych ujęć.
+
+**Pojęcia:** Artefakt to błąd w wygenerowanym obrazie albo wideo, np. szósty palec albo przedmiot, który zmienia kształt.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 5 min">Jedno ujęcie we Flow</Head>
+
+1. **Flow**: nowy projekt, zdjęcie produktu jako składnik.
+2. **Polecenie** z pięciu części, model Lite.
+3. **Dwie próby**: co się różni, co się zepsuło.
+4. **Poprawka**: prostsza akcja, druga generacja w Fast.
+5. **Przedłużenie** albo kolejne ujęcie z klatką końcową.
+
+<Notes>
+
+**W skrócie:** Pokazujesz na żywo, jak z jednego zdjęcia i jednego polecenia powstaje ujęcie we Flow, i jak poprawia się je drugą próbą.
+
+**Co pokazujesz, krok po kroku:** Otwórz labs.google/flow i nowy projekt. Wgraj zdjęcie produktu jako składnik. Wpisz przygotowane wcześniej polecenie z pięciu części i wygeneruj dwie wersje w modelu Lite. Pokaż, co się różni i co się zepsuło, np. dłonie albo logo. Uprość akcję i wygeneruj w Fast. Na koniec pokaż przedłużenie ujęcia albo przejście do kolejnego przez klatkę końcową.
+
+**Pojęcia przypomnienie:** Lite to najtańszy model do prób, Fast do większości ujęć.
+
+**Rada:** generowanie trwa od kilkudziesięciu sekund do kilku minut. W tym czasie omów polecenie albo pokaż gotowe ujęcia przygotowane przed wykładem.
+
+**Plan B:** jeśli Flow nie działa albo skończyły się kredyty, pokaż ujęcia wygenerowane wcześniej i omów, co się w nich udało, a co nie.
+
+**Czas:** 5 minut.
+
+</Notes>
+
+---
+
+<Section number="04" title="Muzyka w Google Flow Music" note="Jingle, podkład i dźwięk marki" />
+
+<Notes>
+
+**W skrócie:** Czwarta część: czym jest Flow Music, jak opisać muzykę i do czego marketer może jej użyć. Na koniec krótki pokaz.
+
+**Czas:** około 8 minut razem z pokazem.
+
+</Notes>
+
+---
+
+<Head kicker="Google Flow Music">Co potrafi Flow Music</Head>
+
+<Tools>
+  <Tool name="Utwór z opisu" by="Lyria 3.5" tag="od zera">
+    Podkład albo piosenka z tekstem i wokalem.
+  </Tool>
+  <Tool name="Własny tekst" by="Lyrics" tag="słowa">
+    Wklejasz tekst, model śpiewa go w wybranym stylu.
+  </Tool>
+  <Tool name="Własny bit" by="Upload i remiks" tag="materiał">
+    Wgrywasz nagranie, model je przerabia albo rozwija.
+  </Tool>
+  <Tool name="Edycja" by="Przedłużenie, wersje" tag="dopracowanie">
+    Dłuższa wersja, zmiana fragmentu, inna aranżacja.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Flow Music to narzędzie Google do muzyki z AI, oparte na modelu Lyria 3.5. Robi podkłady i piosenki z wokalem, śpiewa podany tekst, przerabia wgrane nagrania i pozwala dopracowywać utwór.
+
+**O czym mówisz:** Google przejął i przemianował narzędzie, z którego powstało Flow Music, w kwietniu 2026 roku, a w lipcu 2026 dodał do niego model Lyria 3.5. Jest też aplikacja na iOS. Dla marketera to najprostszy sposób na własny podkład do spotu albo jingle marki bez szukania muzyki w bibliotekach.
+
+**Co widać, karta po karcie:** Utwór z opisu: instrumentalny podkład albo piosenka z wokalem. Własny tekst: wklejasz słowa, a model je śpiewa. Własny bit: wgrywasz swoje nagranie i model je rozwija albo przerabia. Edycja: dłuższa wersja, zmiana fragmentu, inna aranżacja.
+
+**Pojęcia:** Lyria to rodzina modeli muzycznych Google DeepMind. Jingle to krótki, rozpoznawalny motyw muzyczny marki. Stem to osobna ścieżka jednego instrumentu, przydatna przy miksie, w płatnych planach.
+
+**Dostęp:** konto Google osoby pełnoletniej w obsługiwanym kraju. Darmowy plan ma kredyty odnawiane codziennie, płatne plany dają ich więcej i więcej równoległych generacji. Lyria jest dostępna też w aplikacji Gemini i w AI Studio.
+
+**Źródła:** blog Google, „Lyria 3.5” (lipiec 2026), opisy Flow Music z 2026 roku (pasqualepillitteri.it, flowith.io).
+
+</Notes>
+
+---
+
+<Head kicker="Google Flow Music">Jak opisać muzykę</Head>
+
+<Anatomy
+  lang="Polecenie muzyczne"
+  parts="Lo-fi hip-hop:gatunek|ciepły, wieczorny, spokojny:nastrój|85 BPM:tempo|pianino elektryczne, miękki bas, winyl:instrumenty|30 sekund, bez wokalu, wyciszenie na końcu:struktura"
+/>
+
+<Caption>Opisuj brzmienie i nastrój. Nie podawaj nazwisk artystów: narzędzie to zablokuje, a naśladowanie to ryzyko prawne.</Caption>
+
+<Notes>
+
+**W skrócie:** Polecenie muzyczne ma pięć części: gatunek, nastrój, tempo, instrumenty i strukturę. Opisujemy brzmienie, a nie konkretnych wykonawców.
+
+**O czym mówisz:** Tak jak przy obrazie, ogólne polecenie „fajna muzyka do reklamy” daje przypadkowy wynik. Konkretne polecenie daje muzykę, która pasuje do marki i do montażu.
+
+**Co widać, część po części:** Gatunek: lo-fi hip-hop. Nastrój: ciepły, wieczorny, spokojny. Tempo: 85 uderzeń na minutę, czyli spokojnie. Instrumenty: elektryczne pianino, miękki bas, trzaski winylu. Struktura: 30 sekund, bez wokalu, z wyciszeniem na końcu.
+
+**Pojęcia:** BPM (Beats Per Minute) to tempo w uderzeniach na minutę: około 70–90 spokojnie, 120–130 jak muzyka taneczna. Wyciszenie, po angielsku fade-out, to stopniowe ściszanie na końcu utworu.
+
+**Dlaczego bez nazwisk:** narzędzia blokują polecenia z nazwiskami artystów, a utwór łudząco podobny do cudzej piosenki może naruszać prawa autorskie i zostać zablokowany przez systemy rozpoznawania muzyki, np. Content ID na YouTube.
+
+</Notes>
+
+---
+
+<Head kicker="Google Flow Music">Muzyka z AI w marketingu</Head>
+
+<TwoCol>
+<Col label="Gdzie się sprawdza" panel>
+
+- Podkład do spotu i Reels
+- Jingle marki w kilku nastrojach
+- Wersje sezonowe: święta, lato
+- Muzyka do podcastu i wideo na stronę
+
+</Col>
+<Col label="O czym pamiętać">
+
+- Sprawdź, czy plan pozwala na użytek komercyjny
+- Utwór tylko z AI zwykle nie jest chroniony
+- Bez cudzych głosów i stylu znanych artystów
+- Lektor ma być zawsze głośniejszy niż muzyka
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Muzyka z AI świetnie sprawdza się jako podkład do reklam, jingle i wersje sezonowe, ale trzeba sprawdzić licencję narzędzia i pamiętać, że taki utwór zwykle nie jest chroniony prawem autorskim.
+
+**O czym mówisz:** Dawniej mała firma brała muzykę z darmowych bibliotek, którą miała połowa internetu, albo płaciła kompozytorowi. Dziś może mieć własny podkład w kilka minut. Ale są warunki.
+
+**Co widać:** Po lewej zastosowania: podkład do spotów i Reels, jingle w kilku nastrojach, wersje sezonowe, muzyka do podcastu. Po prawej zasady: sprawdzić regulamin planu pod kątem użytku komercyjnego, pamiętać, że utwór wygenerowany wyłącznie przez AI zwykle nie jest utworem w rozumieniu prawa autorskiego, więc konkurencja może go też użyć, unikać cudzych głosów i naśladowania artystów, a w miksie lektor zawsze nad muzyką.
+
+**Pojęcia:** Licencja to zgoda na określony sposób korzystania z utworu. Sonic branding to dźwiękowa identyfikacja marki: jingle, logo dźwiękowe, głos.
+
+**Przykład:** jeden motyw muzyczny marki w trzech wersjach: spokojnej do poradników, dynamicznej do promocji i świątecznej w grudniu. Rozpoznawalność rośnie, a koszt jest minimalny.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 4 min">Jingle we Flow Music</Head>
+
+1. **Flow Music**: polecenie z pięciu części dla marki.
+2. **Dwie wersje**: spokojna i dynamiczna.
+3. **Przedłużenie** albo zmiana fragmentu.
+4. **Eksport** i podłożenie pod ujęcie z Flow.
+
+<Notes>
+
+**W skrócie:** Pokazujesz na żywo, jak w kilka minut powstaje jingle marki w dwóch nastrojach i jak pasuje do ujęcia z Flow.
+
+**Co pokazujesz, krok po kroku:** Otwórz flowmusic.app. Wpisz przygotowane polecenie z pięciu części, np. dla marki z pokazu wideo. Wygeneruj wersję spokojną i dynamiczną, zmieniając nastrój i tempo. Pokaż przedłużenie albo zmianę fragmentu. Pobierz plik i, jeśli masz czas, puść go pod ujęciem z pierwszego pokazu.
+
+**Pojęcia przypomnienie:** BPM to tempo. Wyciszenie na końcu ułatwia montaż.
+
+**Rada:** w sali puść muzykę głośno, ale krótko, po 15 sekund każdej wersji. Zapytaj salę, która lepiej pasuje do marki i dlaczego.
+
+**Plan B:** jeśli Flow Music nie działa, użyj Lyrii w aplikacji Gemini albo puść utwory przygotowane wcześniej.
+
+**Czas:** 4 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zasady">Prawa, oznaczanie i znaki wodne</Head>
+
+| Zasada | Co to znaczy w praktyce |
+| --- | --- |
+| Oznaczanie | Realistyczne treści z AI w reklamie oznaczamy, AI Act art. 50 od sierpnia 2026 |
+| SynthID | Treści z modeli Google mają niewidoczny znak wodny |
+| Wizerunek i głos | Prawdziwe osoby tylko za zgodą, nigdy celebryci bez umowy |
+| Prawo autorskie | Treść tylko z AI zwykle nie jest chroniona, wkład człowieka pomaga |
+| Prawda o produkcie | Produkt na grafice i w wideo musi wyglądać jak naprawdę |
+
+<Notes>
+
+**W skrócie:** Pięć zasad: oznaczać realistyczne treści z AI, pamiętać o znakach wodnych, nie używać cudzego wizerunku i głosu bez zgody, wiedzieć, że treść tylko z AI zwykle nie jest chroniona, i nie ulepszać produktu ponad rzeczywistość.
+
+**O czym mówisz:** Narzędzia zrobią prawie wszystko, ale odpowiedzialność za reklamę ponosi firma, która ją publikuje.
+
+**Co widać, wiersz po wierszu:** Oznaczanie: unijny AI Act od 2 sierpnia 2026 roku wymaga oznaczania treści typu deepfake i realistycznych treści generowanych przez AI, a platformy mają własne etykiety. SynthID: każdy obraz, film i utwór z modeli Google ma niewidoczny znak wodny. Wizerunek i głos: prawdziwe osoby tylko za zgodą, a podrabianie znanych osób to naruszenie ich praw i częsty schemat oszustw. Prawo autorskie: według przeważającego stanowiska treść wygenerowana wyłącznie przez AI nie jest utworem, ale wkład człowieka, np. własne zdjęcie, wybór, montaż, zwiększa szansę na ochronę. Prawda o produkcie: wprowadzanie w błąd co do wyglądu produktu to nieuczciwa praktyka rynkowa.
+
+**Pojęcia:** AI Act to unijne rozporządzenie o sztucznej inteligencji. Deepfake to realistyczna treść przedstawiająca osobę mówiącą lub robiącą coś, czego nie zrobiła. Wizerunek to rozpoznawalna podobizna osoby, chroniona prawem.
+
+**Źródła:** AI Act (rozporządzenie 2024/1689, art. 50), Google DeepMind (SynthID), ustawa o prawie autorskim i prawach pokrewnych, zasady reklamowe Meta, Google i TikTok.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie">Pięć rzeczy do zapamiętania</Head>
+
+1. Modele zaczynają od **szumu**, więc każdy wynik jest inny: generuj kilka wersji.
+2. Prawdziwy produkt to **edycja zdjęcia**, nie generowanie od zera.
+3. Wideo powstaje z **krótkich ujęć**: obraz startowy, jedna akcja, montaż.
+4. Kredyty planuj: **próby tanio**, finał w lepszej jakości.
+5. Muzyka i obraz z AI wymagają **sprawdzenia licencji i oznaczenia**.
+
+<Notes>
+
+**W skrócie:** Podsumowanie w pięciu zdaniach: losowość, edycja zamiast generowania produktu, krótkie ujęcia, planowanie kredytów i zasady prawne.
+
+**O czym mówisz:** Narzędzia będą się zmieniać co kilka miesięcy: nowe wersje Veo, Lyrii i Nano Banany, nowe limity. Te pięć zasad zostanie, bo wynikają z tego, jak działają modele, i z prawa.
+
+**Co widać, zdanie po zdaniu:** Losowy start oznacza, że generuje się kilka wersji i wybiera najlepszą. Reklama prawdziwego produktu to edycja jego zdjęcia. Wideo składa się z krótkich ujęć z jedną akcją, zaczynających się od dobrego obrazu. Kredyty planuje się tak, żeby próby były tanie, a drogie tylko najlepsze ujęcia. Licencja i oznaczanie to obowiązek, a nie formalność.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="AI robi materiał. Pomysł i wybór są Wasze"
+  lead="Flow i Flow Music wygenerują dziesiątki wersji w kilka minut. O tym, która z nich sprzedaje, decyduje człowiek."
+/>
+
+<Notes>
+
+**W skrócie:** Zamknięcie: narzędzia AI dają nieskończenie dużo materiału, ale wartość reklamy dalej zależy od pomysłu, scenariusza i wyboru człowieka.
+
+**O czym mówisz:** Dziś każdy może wygenerować ładny obraz, ujęcie i podkład. Dlatego sama technika przestaje wyróżniać. Wyróżnia pomysł, prawdziwy produkt, spójna marka i dobry wybór spośród wielu wersji.
+
+**Pytanie do sali na koniec:** jaką reklamę Waszej ulubionej marki dałoby się dziś zrobić w całości we Flow i Flow Music? A czego nie dałoby się zrobić i dlaczego?
+
+</Notes>

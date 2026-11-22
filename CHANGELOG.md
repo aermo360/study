@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.56.0] - 2026-11-23
+
+### Added
+- Prezentacja „Obraz, wideo i muzyka z AI: Google Flow i Flow Music” (`/s/ai-obraz-wideo-muzyka`, folder AI w marketingu): wykład na 30–45 minut, 25 slajdów, z dwoma pokazami na żywo.
+  - Jak działają modele dyfuzyjne i trzy media.
+  - Ekosystem Google: Nano Banana, Veo, Lyria.
+  - Polecenie obrazowe, generowanie a edycja, Nano Banana Pro.
+  - Flow: tryby, polecenie ujęcia, kredyty, droga od pomysłu do spotu, ograniczenia.
+  - Flow Music: możliwości, polecenie muzyczne, muzyka w marketingu.
+  - Prawa, oznaczanie i SynthID.
+
 ## [0.55.0] - 2026-11-21
 
 ### Changed
