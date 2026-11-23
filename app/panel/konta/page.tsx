@@ -3,7 +3,7 @@ import { Card, PageTitle } from "@/components/panel/ui";
 import { requireOwner } from "@/lib/auth-guard";
 import { formatWarsawDay } from "@/lib/time";
 import { listUsers } from "@/lib/users";
-import { setAccountActive } from "./actions";
+import { setAccountActive, setGamesAccess } from "./actions";
 import { CreateAccountForm, ResetPasswordForm } from "./AccountForms";
 
 export const metadata = { title: "Konta · Study" };
@@ -17,7 +17,7 @@ export default async function AccountsPage() {
     <>
       <PageTitle
         eyebrow="Administracja"
-        sub="Każde konto ma własne przedmioty, grupy, zajęcia, stawki i zarobki. Prezentacje, gry i symulator widzi tylko właściciel."
+        sub="Każde konto ma własne przedmioty, grupy, zajęcia, stawki, zarobki i prezentacje. Gry i symulator włączasz kontu przyciskiem; każde konto widzi wtedy tylko swoje gry i swoich graczy."
       >
         Konta
       </PageTitle>
@@ -35,6 +35,7 @@ export default async function AccountsPage() {
                   {a.email}
                   {a.role === "owner" && <span className="ml-2 text-xs text-muted">właściciel</span>}
                   {!a.isActive && <span className="ml-2 text-xs text-muted">wyłączone</span>}
+                  {a.role === "member" && a.canGames && <span className="ml-2 text-xs text-muted">gry i symulator</span>}
                 </div>
                 <div className="text-xs text-muted">
                   {a.name && `${a.name} · `}od {formatWarsawDay(a.createdAt)}
@@ -43,6 +44,11 @@ export default async function AccountsPage() {
               {a.role === "member" && (
                 <div className="flex flex-wrap items-start gap-2">
                   <ResetPasswordForm userId={a.id} email={a.email} />
+                  <form action={setGamesAccess.bind(null, a.id, !a.canGames)}>
+                    <button type="submit" className="btn btn-ghost btn-sm">
+                      {a.canGames ? "Zabierz gry i symulator" : "Daj gry i symulator"}
+                    </button>
+                  </form>
                   <form action={setAccountActive.bind(null, a.id, !a.isActive)}>
                     <button type="submit" className="btn btn-ghost btn-sm">
                       {a.isActive ? "Wyłącz" : "Włącz"}

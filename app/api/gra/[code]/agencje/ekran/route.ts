@@ -7,14 +7,16 @@ import * as data from "@/lib/agency/data";
 import { CODE_RE } from "@/lib/game/clock";
 import { clockOf, feedOf, sessionByCode } from "@/lib/game/data";
 import { currentUser } from "@/lib/auth-guard";
+import { ownsGame } from "@/lib/game/lecturer";
 
 /** Rzutnik „Wojny agencji” (tylko zalogowany prowadzący): mapa z flagami agencji, wyścig, wydarzenie, feed, gala. */
 export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/agencje/ekran">) {
-  if ((await currentUser())?.role !== "owner") return Response.json({ error: "Brak dostępu" }, { status: 401 });
+  const user = await currentUser();
+  if (!user) return Response.json({ error: "Brak dostępu" }, { status: 401 });
   const { code } = await ctx.params;
   if (!CODE_RE.test(code)) return Response.json({ error: "Zły kod." }, { status: 404 });
   const session = await sessionByCode(code);
-  if (!session || session.game !== "agencje") return Response.json({ error: "Nie ma takiej gry." }, { status: 404 });
+  if (!ownsGame(user, session) || session.game !== "agencje") return Response.json({ error: "Nie ma takiej gry." }, { status: 404 });
   const clock = clockOf(session);
   const { round, event, state } = await phaseOf(session, await data.stateOf(session.id));
   const limits = data.limitsOf(state);

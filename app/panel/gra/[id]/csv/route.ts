@@ -1,4 +1,5 @@
 import { currentUser } from "@/lib/auth-guard";
+import { ownsGame } from "@/lib/game/lecturer";
 import { campaignsOfSession, configOf } from "@/lib/ads/data";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
 import { clientById } from "@/lib/agency/clients";
@@ -13,10 +14,11 @@ const cell = (v: string | number) => {
 
 /** Wyniki gry do arkusza: gracz, drużyna, punkty, zadania, światy. */
 export async function GET(_req: Request, ctx: RouteContext<"/panel/gra/[id]/csv">) {
-  if ((await currentUser())?.role !== "owner") return new Response("Brak dostępu", { status: 401 });
+  const user = await currentUser();
+  if (!user) return new Response("Brak dostępu", { status: 401 });
   const id = Number((await ctx.params).id);
   const session = Number.isInteger(id) ? await sessionById(id) : null;
-  if (!session) return new Response("Nie ma takiej gry", { status: 404 });
+  if (!ownsGame(user, session)) return new Response("Nie ma takiej gry", { status: 404 });
   const [standings, teams] = await Promise.all([standingsOf(id, session.game), teamsOf(id)]);
   const teamName = new Map(teams.map((t) => [t.id, t.name]));
   let rows: (string | number)[][] = [

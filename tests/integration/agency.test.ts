@@ -28,7 +28,7 @@ describe.skipIf(!url)("Wojna agencji (Postgres)", () => {
   /** Sesja z trzema agencjami po jednym graczu. */
   async function setup() {
     const { db } = dbMod;
-    const [s] = await db.insert(schema.gameSessions).values({ code: "AGEN", title: "Test", game: "agencje", teamMode: "open" }).returning();
+    const [s] = await db.insert(schema.gameSessions).values({ ownerId: 1, code: "AGEN", title: "Test", game: "agencje", teamMode: "open" }).returning();
     const teams = await db.insert(schema.gameTeams).values([0, 1, 2].map((i) => ({ sessionId: s.id, name: `A${i}`, emoji: "🦊", position: i, selfMade: true }))).returning();
     const players = await db.insert(schema.gamePlayers).values(teams.map((t, i) => ({ sessionId: s.id, teamId: t.id, nickname: `P${i}`, emoji: "😎", tokenHash: `t${i}`, pinHash: `p${i}` }))).returning();
     return { s, teams, players };

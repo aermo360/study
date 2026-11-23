@@ -5,14 +5,16 @@ import { clockOf, feedOf, playersOf, sessionAnswers, sessionByCode, sessionCards
 import { positions } from "@/lib/game/presence";
 import { computeAwards } from "@/lib/game/standings";
 import { currentUser } from "@/lib/auth-guard";
+import { ownsGame } from "@/lib/game/lecturer";
 
 /** Stan na rzutnik (tylko dla zalogowanego prowadzącego): ranking, top 10, feed, nagrody na koniec. */
 export async function GET(_req: Request, ctx: RouteContext<"/api/gra/[code]/ekran">) {
-  if ((await currentUser())?.role !== "owner") return Response.json({ error: "Brak dostępu" }, { status: 401 });
+  const user = await currentUser();
+  if (!user) return Response.json({ error: "Brak dostępu" }, { status: 401 });
   const { code } = await ctx.params;
   if (!CODE_RE.test(code)) return Response.json({ error: "Zły kod." }, { status: 404 });
   const session = await sessionByCode(code);
-  if (!session) return Response.json({ error: "Nie ma takiej gry." }, { status: 404 });
+  if (!ownsGame(user, session)) return Response.json({ error: "Nie ma takiej gry." }, { status: 404 });
   const clock = clockOf(session);
   const [standings, feed, players] = await Promise.all([standingsOf(session.id, session.game), feedOf(session.id, null, 14), playersOf(session.id)]);
   let awards = null;

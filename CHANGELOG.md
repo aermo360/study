@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.57.0] - 2026-11-23
+
+### Added
+- Dostęp do gier i symulatora dla innych kont: w panelu → „Konta” przycisk „Daj gry i symulator” (i „Zabierz…”). Konto z dostępem widzi zakładki „Gra” i „Symulator”: wszystkie gry (Bitwa o <body>, Bitwa o TOP 1, Symulator kampanii, Wojna agencji) i piaskownicę konfiguratorów reklam.
+
+### Changed
+- Gry należą do konta, które je założyło: lista gier, strona gry, rzutnik, podgląd kampanii i eksport CSV pokazują tylko własne gry; cudza gra daje 404. Grupę przy zakładaniu gry można wybrać tylko spośród własnych. Migracja `0015_game_owners`: `game_sessions.owner_id` (istniejące gry → właściciel aplikacji) i `users.can_games`.
+
 ## [0.56.0] - 2026-11-23
 
 ### Added

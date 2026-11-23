@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ColorModeSwitch } from "@/components/panel/ColorModeSwitch";
 import { NavLinks } from "@/components/panel/NavLinks";
 import { requireUser } from "@/lib/auth-guard";
+import { canUseGames } from "@/lib/users";
 import { logout } from "../login/actions";
 
 function Wordmark() {
@@ -16,6 +17,7 @@ function Wordmark() {
 export default async function PanelLayout({ children }: { children: ReactNode }) {
   const user = await requireUser(); // obrona w głąb: proxy.ts już pilnuje /panel
   const isOwner = user.role === "owner";
+  const canGames = canUseGames(user);
   return (
     <div className="flex min-h-dvh flex-1">
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-canvas px-4 py-6 lg:flex print:!hidden">
@@ -24,7 +26,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
           <div className="mt-2 text-xs text-muted">WSB · DSW · PWr</div>
         </div>
         <nav className="flex flex-col gap-1">
-          <NavLinks variant="side" isOwner={isOwner} />
+          <NavLinks variant="side" isOwner={isOwner} canGames={canGames} />
         </nav>
         <div className="mt-auto px-3">
           <div className="mb-4">
@@ -55,7 +57,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
             </div>
           </div>
           <nav className="flex gap-1 overflow-x-auto py-2 pr-10 pl-3 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none]">
-            <NavLinks variant="top" isOwner={isOwner} />
+            <NavLinks variant="top" isOwner={isOwner} canGames={canGames} />
           </nav>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">{children}</main>

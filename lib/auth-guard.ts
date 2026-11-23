@@ -2,7 +2,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { SESSION_COOKIE, verifySessionToken } from "./session";
-import { getActiveUser, type CurrentUser } from "./users";
+import { canUseGames, getActiveUser, type CurrentUser } from "./users";
 
 /** Zalogowany i aktywny użytkownik albo null. Jedno zapytanie na żądanie (React cache). */
 export const currentUser = cache(async (): Promise<CurrentUser | null> => {
@@ -17,9 +17,16 @@ export async function requireUser(): Promise<CurrentUser> {
   return user;
 }
 
-/** Prezentacje, gry i symulator należą do właściciela aplikacji; inne konta ich nie widzą. */
+/** Konta i prezentacje bez właściciela należą do właściciela aplikacji; inne konta ich nie widzą. */
 export async function requireOwner(): Promise<CurrentUser> {
   const user = await requireUser();
   if (user.role !== "owner") notFound();
+  return user;
+}
+
+/** Gry i symulator: właściciel albo konto z włączonym dostępem (users.can_games). */
+export async function requireGames(): Promise<CurrentUser> {
+  const user = await requireUser();
+  if (!canUseGames(user)) notFound();
   return user;
 }

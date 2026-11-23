@@ -3,17 +3,15 @@
 /** Akcje prowadzącego dla symulatora kampanii: scenariusze, tempo, przewijanie czasu w rundach. */
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireOwner } from "@/lib/auth-guard";
+import { requireOwnGame } from "@/lib/game/lecturer";
 import { configOf, updateConfig } from "@/lib/ads/data";
 import { presets, SCENARIO_LIST } from "@/lib/ads/scenarios";
-import { sessionById } from "@/lib/game/data";
 
 const id = z.coerce.number().int().positive();
 
 async function adsSession(form: FormData) {
-  await requireOwner();
   const gameId = id.parse(form.get("id"));
-  const session = await sessionById(gameId);
+  const { session } = await requireOwnGame(gameId);
   if (!session || session.game !== "ads") throw new Error("To nie jest sesja symulatora.");
   return gameId;
 }

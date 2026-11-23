@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { CampaignReadonly } from "@/components/ads/panel/CampaignReadonly";
 import { PageTitle } from "@/components/panel/ui";
-import { requireOwner } from "@/lib/auth-guard";
+import { requireOwnGame } from "@/lib/game/lecturer";
 import { campaignById, configOf, decisionsOf, parseCampaign } from "@/lib/ads/data";
 import { applyAll } from "@/lib/ads/draft";
 import { roundsFor, simulateFor } from "@/lib/ads/engine";
@@ -11,7 +11,7 @@ import { hashSeed } from "@/lib/ads/rng";
 import { marketOf } from "@/lib/ads/market-events";
 import { publicScenario } from "@/lib/ads/scenario-types";
 import { scenarioFor } from "@/lib/ads/scenarios";
-import { playersByIds, sessionById } from "@/lib/game/data";
+import { playersByIds } from "@/lib/game/data";
 import { contractById, scenarioOfCampaign } from "@/lib/agency/data";
 import "@/app/gra/ads.css";
 
@@ -20,11 +20,10 @@ export const metadata = { title: "Kampania studenta · Study" };
 /** Podgląd kampanii studenta (tylko do odczytu): ocena, opublikowana konfiguracja, wyniki i decyzje. */
 export default async function CampaignView({ params }: { params: Promise<{ id: string; campaignId: string }> }) {
   await connection();
-  await requireOwner();
   const p = await params;
+  const { session } = await requireOwnGame(Number(p.id));
   const row = await campaignById(Number(p.campaignId));
-  if (!row || row.sessionId !== Number(p.id)) notFound();
-  const session = await sessionById(row.sessionId);
+  if (!row || row.sessionId !== session.id) notFound();
   const [player] = await playersByIds([row.playerId]);
   // „Wojna agencji”: kampania należy do zlecenia drużyny (wariant i ziarno symulacji z drużyny, nie z gracza).
   const contract = row.contractId ? await contractById(row.contractId) : null;

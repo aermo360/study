@@ -35,6 +35,8 @@ export const users = pgTable(
     passwordHash: text("password_hash"),
     role: userRole("role").notNull().default("member"),
     isActive: boolean("is_active").notNull().default(true),
+    // Konto „member” z dostępem do gier i symulatora (właściciel ma go zawsze).
+    canGames: boolean("can_games").notNull().default(false),
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("users_email_idx").on(sql`lower(${t.email})`)],
@@ -154,6 +156,10 @@ export const gameSessions = pgTable(
     id: serial("id").primaryKey(),
     code: text("code").notNull(), // 4 litery do dołączenia, unikalne
     title: text("title").notNull(),
+    // Konto prowadzącego, który założył grę; każdy widzi tylko swoje gry.
+    ownerId: integer("owner_id")
+      .notNull()
+      .references(() => users.id),
     // Która gra (paczka treści): html = „Bitwa o <body>”, seo = „Bitwa o TOP 1”, ads = „Symulator kampanii”.
     game: text("game").notNull().default("html"),
     chatEnabled: boolean("chat_enabled").notNull().default(true),

@@ -9,19 +9,19 @@ export const NAV = [
   { href: "/panel/courses", label: "Przedmioty", icon: "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11" },
   { href: "/panel/decks", label: "Prezentacje", icon: "M3 5h18v11H3zM12 16v4M8 20h8" },
   { href: "/panel/losowacz", label: "Losowacz", icon: "M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" },
-  { href: "/panel/gra", ownerOnly: true, label: "Gra", icon: "M6 9h4M8 7v4M15 10h.01M18 8h.01M7 4h10a5 5 0 0 1 5 5v2a6 6 0 0 1-10.2 4.3L11 14.5l-.8.8A6 6 0 0 1 2 11V9a5 5 0 0 1 5-5" },
-  { href: "/symulator", ownerOnly: true, label: "Symulator", icon: "M3 6h6l2 2h10v11H3zM8 13h3M8 16h6" },
+  { href: "/panel/gra", games: true, label: "Gra", icon: "M6 9h4M8 7v4M15 10h.01M18 8h.01M7 4h10a5 5 0 0 1 5 5v2a6 6 0 0 1-10.2 4.3L11 14.5l-.8.8A6 6 0 0 1 2 11V9a5 5 0 0 1 5-5" },
+  { href: "/symulator", games: true, label: "Symulator", icon: "M3 6h6l2 2h10v11H3zM8 13h3M8 16h6" },
   { href: "/panel/earnings", label: "Zarobki", icon: "M4 19V9M10 19V5M16 19v-7M22 19H2" },
   { href: "/panel/rates", label: "Stawki", icon: "M12 3v18M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H6" },
   { href: "/panel/konta", ownerOnly: true, label: "Konta", icon: "M15 19v-1a4 4 0 0 0-8 0v1M11 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19 8v6M22 11h-6" },
 ];
 
-/** `isOwner`: gry, symulator i konta widzi tylko właściciel aplikacji (prezentacje każdy swoje). */
-export function NavLinks({ variant, isOwner }: { variant: "side" | "top"; isOwner: boolean }) {
+/** Konta widzi tylko właściciel; gry i symulator właściciel i konta z dostępem (`canGames`); prezentacje każdy swoje. */
+export function NavLinks({ variant, isOwner, canGames }: { variant: "side" | "top"; isOwner: boolean; canGames: boolean }) {
   const pathname = usePathname();
   return (
     <>
-      {NAV.filter((item) => isOwner || !("ownerOnly" in item)).map((item) => {
+      {NAV.filter((item) => ("ownerOnly" in item ? isOwner : "games" in item ? canGames : true)).map((item) => {
         const active = item.href === "/panel" ? pathname === "/panel" : pathname.startsWith(item.href);
         return variant === "side" ? (
           <Link

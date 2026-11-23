@@ -3,18 +3,17 @@
 /** Akcje prowadzącego w „Wojnie agencji”: przyspieszenie rundy i wybór wydarzenia kryzysu. */
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireOwner } from "@/lib/auth-guard";
+import { requireOwnGame } from "@/lib/game/lecturer";
 import * as data from "@/lib/agency/data";
 import { agencyEvent } from "@/lib/agency/events";
 import { CRISIS_EVENTS, LIMIT_RANGE, ROUNDS } from "@/lib/agency/rules";
-import { addEvent, sessionById } from "@/lib/game/data";
+import { addEvent } from "@/lib/game/data";
 
 const id = z.coerce.number().int().positive();
 
 async function agencySession(form: FormData) {
-  await requireOwner();
   const gameId = id.parse(form.get("id"));
-  const session = await sessionById(gameId);
+  const { session } = await requireOwnGame(gameId);
   if (!session || session.game !== "agencje") throw new Error("To nie jest sesja „Wojny agencji”.");
   return gameId;
 }

@@ -25,7 +25,7 @@ describe.skipIf(!url)("symulator kampanii (Postgres)", () => {
 
   async function setup() {
     const { db } = dbMod;
-    const [s] = await db.insert(schema.gameSessions).values({ code: "ADSX", title: "Symulator", game: "ads" }).returning();
+    const [s] = await db.insert(schema.gameSessions).values({ ownerId: 1, code: "ADSX", title: "Symulator", game: "ads" }).returning();
     const [t] = await db.insert(schema.gameTeams).values({ sessionId: s.id, name: "A", emoji: "🦊", position: 0 }).returning();
     const [p] = await db.insert(schema.gamePlayers).values({ sessionId: s.id, teamId: t.id, nickname: "Ola", emoji: "😎", tokenHash: "a", pinHash: "b" }).returning();
     return { s, t, p };
@@ -33,7 +33,7 @@ describe.skipIf(!url)("symulator kampanii (Postgres)", () => {
 
   it("przyjmuje grę „ads” i odrzuca nieznaną", async () => {
     await setup();
-    await expect(dbMod.db.insert(schema.gameSessions).values({ code: "ZZZZ", title: "x", game: "tiktok" })).rejects.toThrow();
+    await expect(dbMod.db.insert(schema.gameSessions).values({ ownerId: 1, code: "ZZZZ", title: "x", game: "tiktok" })).rejects.toThrow();
   });
 
   it("tworzy ustawienia z presetem i podbija wersję przy zmianie", async () => {

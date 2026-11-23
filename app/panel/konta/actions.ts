@@ -40,6 +40,16 @@ export async function resetAccountPassword(_prev: AccountState, form: FormData):
   return { created: { email: user.email, password } };
 }
 
+/** Dostęp konta „member” do gier i symulatora. Gry są osobne dla każdego konta; cudzych nie widać. */
+export async function setGamesAccess(userId: number, canGames: boolean) {
+  await requireOwner();
+  await db
+    .update(users)
+    .set({ canGames: z.boolean().parse(canGames) })
+    .where(and(eq(users.id, id.parse(userId)), eq(users.role, "member")));
+  revalidatePath("/panel/konta");
+}
+
 /** Wyłączenie konta: logowanie i aktywne sesje przestają działać od razu, dane zostają. */
 export async function setAccountActive(userId: number, isActive: boolean) {
   await requireOwner();

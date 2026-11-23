@@ -173,6 +173,6 @@ Logowanie e-mailem i hasłem. Konto właściciela (id 1) bierze e-mail i hasło 
 (synchronizowane przy każdym starcie). Właściciel zakłada kolejne konta w panelu → „Konta”: hasło startowe pokazuje się
 raz, można je zresetować („Nowe hasło”) albo wyłączyć konto (działa od razu, także dla zalogowanych sesji).
 Każde konto ma własne przedmioty, grupy, zajęcia, stawki i zarobki (`owner_id` na `courses`, `groups`, `rates`; tematy
-i zajęcia dziedziczą przez przedmiot i grupę). Gry i symulator widzi tylko właściciel (`requireOwner`); prezentacje każde konto swoje (frontmatter `owner`, `canSeeDeck`).
+i zajęcia dziedziczą przez przedmiot i grupę). Gry i symulator ma właściciel i konta, którym włączysz je w „Konta” („Daj gry i symulator”, `users.can_games`, `requireGames`). Każda gra należy do konta, które ją założyło (`game_sessions.owner_id`): lista gier, strona gry, rzutnik i CSV pokazują tylko własne gry (`requireOwnGame`, reguły w `lib/access.ts`). Prezentacje każde konto swoje (frontmatter `owner`, `canSeeDeck`).
 Członek zmienia swoje hasło w „Moje konto” (link z imieniem nad „Wyloguj się”).
 Sieć compose ma jawną podsieć `172.31.250.0/24`, bo domyślne pule Dockera na serwerze są wyczerpane.

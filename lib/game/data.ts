@@ -77,8 +77,9 @@ export async function sessionById(id: number): Promise<GameSessionRow | null> {
   return s ?? null;
 }
 
-export async function listSessions(): Promise<GameSessionRow[]> {
-  return db.select().from(gameSessions).orderBy(desc(gameSessions.createdAt));
+/** Gry jednego prowadzącego, najnowsze najpierw. */
+export async function listSessions(ownerId: number): Promise<GameSessionRow[]> {
+  return db.select().from(gameSessions).where(eq(gameSessions.ownerId, ownerId)).orderBy(desc(gameSessions.createdAt));
 }
 
 export async function teamsOf(sessionId: number): Promise<GameTeamRow[]> {

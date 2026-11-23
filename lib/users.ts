@@ -7,17 +7,18 @@ import { hashPassword } from "./password";
 
 export type UserRow = typeof users.$inferSelect;
 /** Zalogowany użytkownik bez hasha hasła (to, co dostają strony i akcje). */
-export type CurrentUser = Pick<UserRow, "id" | "email" | "name" | "role">;
+export type CurrentUser = Pick<UserRow, "id" | "email" | "name" | "role" | "canGames">;
+export { canUseGames } from "./access";
 
 export const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
 export async function getActiveUser(id: number): Promise<CurrentUser | null> {
   const [row] = await db
-    .select({ id: users.id, email: users.email, name: users.name, role: users.role, isActive: users.isActive })
+    .select({ id: users.id, email: users.email, name: users.name, role: users.role, canGames: users.canGames, isActive: users.isActive })
     .from(users)
     .where(eq(users.id, id));
   if (!row?.isActive) return null;
-  return { id: row.id, email: row.email, name: row.name, role: row.role };
+  return { id: row.id, email: row.email, name: row.name, role: row.role, canGames: row.canGames };
 }
 
 export async function findUserByEmail(email: string): Promise<UserRow | null> {
@@ -30,7 +31,7 @@ export async function findUserByEmail(email: string): Promise<UserRow | null> {
 
 export async function listUsers() {
   return db
-    .select({ id: users.id, email: users.email, name: users.name, role: users.role, isActive: users.isActive, createdAt: users.createdAt })
+    .select({ id: users.id, email: users.email, name: users.name, role: users.role, isActive: users.isActive, canGames: users.canGames, createdAt: users.createdAt })
     .from(users)
     .orderBy(asc(users.id));
 }

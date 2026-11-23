@@ -9,7 +9,8 @@ import { Card, Empty, PageTitle } from "@/components/panel/ui";
 import { packMeta } from "@/lib/game/packs";
 import { tasksOf } from "@/lib/game/packs/tasks";
 import { formatClock } from "@/lib/game/clock";
-import { chatLog, clockOf, playersOf, sessionAnswers, sessionById, standingsOf, teamsOf } from "@/lib/game/data";
+import { chatLog, clockOf, playersOf, sessionAnswers, standingsOf, teamsOf } from "@/lib/game/data";
+import { requireOwnGame } from "@/lib/game/lecturer";
 import { taskNumber } from "@/lib/game/progress";
 import { classInsights } from "@/lib/game/standings";
 import { addTeam, clockAction, deleteGame, deleteTeam, renameTeam, setTeamMode, toggleCards, toggleChat, toggleMessage, updatePlayer } from "../actions";
@@ -34,8 +35,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   await connection();
   const gameId = Number((await params).id);
   if (!Number.isInteger(gameId)) notFound();
-  const session = await sessionById(gameId);
-  if (!session) notFound();
+  const { session } = await requireOwnGame(gameId);
   const [teams, players, standings, answers, chat] = await Promise.all([
     teamsOf(gameId),
     playersOf(gameId),

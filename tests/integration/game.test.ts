@@ -23,7 +23,7 @@ describe.skipIf(!url)("gra (Postgres)", () => {
 
   async function setup() {
     const { db } = dbMod;
-    const [s] = await db.insert(schema.gameSessions).values({ code: "ABCD", title: "Test" }).returning();
+    const [s] = await db.insert(schema.gameSessions).values({ ownerId: 1, code: "ABCD", title: "Test" }).returning();
     const [t] = await db.insert(schema.gameTeams).values({ sessionId: s.id, name: "Divy", emoji: "🦊", position: 0 }).returning();
     const [p] = await db.insert(schema.gamePlayers).values({ sessionId: s.id, teamId: t.id, nickname: "Ola", emoji: "😎", tokenHash: "a", pinHash: "b" }).returning();
     return { s, t, p };
@@ -46,7 +46,7 @@ describe.skipIf(!url)("gra (Postgres)", () => {
   it("pilnuje zakresu podpowiedzi i czasu gry", async () => {
     const { p } = await setup();
     await expect(dbMod.db.insert(schema.gameAnswers).values({ playerId: p.id, taskId: "x", hintsUsed: 3 })).rejects.toThrow();
-    await expect(dbMod.db.insert(schema.gameSessions).values({ code: "ZZZZ", title: "x", durationMin: 1 })).rejects.toThrow();
+    await expect(dbMod.db.insert(schema.gameSessions).values({ ownerId: 1, code: "ZZZZ", title: "x", durationMin: 1 })).rejects.toThrow();
   });
 
   it("usuwa grę razem z drużynami, graczami, odpowiedziami, kartami i zdarzeniami", async () => {
@@ -73,9 +73,9 @@ describe.skipIf(!url)("gra (Postgres)", () => {
     expect(s.game).toBe("html");
     expect(s.chatEnabled).toBe(true);
     expect(p.muted).toBe(false);
-    const [seo] = await dbMod.db.insert(schema.gameSessions).values({ code: "SEOO", title: "SEO", game: "seo" }).returning();
+    const [seo] = await dbMod.db.insert(schema.gameSessions).values({ ownerId: 1, code: "SEOO", title: "SEO", game: "seo" }).returning();
     expect(seo.game).toBe("seo");
-    await expect(dbMod.db.insert(schema.gameSessions).values({ code: "QQQQ", title: "x", game: "php" })).rejects.toThrow();
+    await expect(dbMod.db.insert(schema.gameSessions).values({ ownerId: 1, code: "QQQQ", title: "x", game: "php" })).rejects.toThrow();
   });
 
   it("drużyny: domyślnie ustala prowadzący, tryb i limit mają ograniczenia", async () => {
