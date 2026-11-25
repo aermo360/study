@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.59.0] - 2026-11-25
+
+### Changed
+- Prezentacja „Agencja w jeden dzień: Pomelli” (`/s/ai-pomelli`) rozbudowana na 2 × 90 minut, 30 slajdów. Zadanie ma teraz siedem etapów.
+  - Blok 1: brief i DNA marki z personą i celem, strategia z Gemini jako adwokatem diabła, 6 postów.
+  - Blok 2: „Mail od klienta”, czyli 6 kart ze zmianą do wprowadzenia; wideo, zdjęcia i grafika w Recraft; wersja polska; reklama z testem A/B i kalendarz publikacji w Arkuszach Google; prezentacje.
+  - Nowe slajdy: role w agencji i wspólny folder, kontrola przed przerwą, kryteria oceny w 8 punktach.
+
 ## [0.58.0] - 2026-11-25
 
 ### Added
