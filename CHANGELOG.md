@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.60.0] - 2026-11-25
+
+### Added
+- Prezentacja „Marka od zera: Ideogram i Recraft” (`/s/ai-marka-od-zera`, folder AI w marketingu): zajęcia na 2 × 90 minut, 31 slajdów.
+  - Wykład około 20 minut: sześć elementów marki, rodzaje nazw i logo, łańcuch narzędzi, Ideogram i Recraft z darmowymi planami, polecenie na logo, pułapki AI, prawo autorskie a znak towarowy.
+  - Zadanie w siedmiu etapach: produkt i pozycjonowanie, nazwa sprawdzona w TMview i domenie, logo w Ideogram z wektorem SVG w Recraft, mini brand book, opakowanie z mockupami i zdjęciami w Nano Bananie, wideo produktowe we Flow, premiera i pitch dla inwestora.
+  - Losowanie kategorii z klientem, test pięciu sekund, głosowanie sali, kryteria oceny na 10 punktów.
+
 ## [0.59.0] - 2026-11-25
 
 ### Changed
