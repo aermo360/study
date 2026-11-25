@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.58.0] - 2026-11-25
+
+### Added
+- Prezentacja „Agencja w jeden dzień: Pomelli” (`/s/ai-pomelli`, folder AI w marketingu): zajęcia na około 3 godziny, 23 slajdy.
+  - Wykład około 30 minut: Google Pomelli, Business DNA, kampanie, Animate i Photoshoot, granice AI, prawo i etyka.
+  - Narzędzia pomocnicze: Gemini, Nano Banana, Recraft (z ograniczeniami darmowego planu), Google Flow, Prezentacje Google.
+  - Pokaz na żywo i zadanie w czterech etapach: DNA marki, kampania, wersja polska, prezentacja dla klienta.
+  - Kryteria oceny na 10 punktów.
+
 ## [0.57.0] - 2026-11-23
 
 ### Added
