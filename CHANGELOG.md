@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.62.0] - 2026-11-27
+
+### Added
+- Gra „Menedżer tagów” (zakładka „Gra” → Nowa gra): studenci wchodzą kodem na `/gra`, każdy pracuje we własnym kontenerze, publikacja daje ocenę i punkty. Panel: presety („Social media Ads: piksele i konwersje”, „Analityka social media: UTM, GA4…”), wybór zadań, postępy studentów z podglądem kontenera, najczęstsze błędy z linkiem do slajdu, rzutnik bez rankingu, CSV z procentem, punktami i liczbą publikacji za każde zadanie.
+- Migracja `0016_gtm`: tabele `gtm_workspaces` i `gtm_session_config`, gra „gtm” w `game_sessions`.
+
 ## [0.61.0] - 2026-11-27
 
 ### Added
