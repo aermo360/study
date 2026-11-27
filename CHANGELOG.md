@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.61.0] - 2026-11-27
+
+### Added
+- Symulator Menedżera tagów Google (piaskownica prowadzącego: `/symulator/tagi`, link w symulatorze kampanii). Wygląd zbliżony do GTM, bez logotypów:
+  - obszar roboczy: tagi, reguły (z wbudowanymi „Wszystkie strony”, „Zdarzenie inicjujące”, „Inicjacja zgody”), zmienne wbudowane i użytkownika (warstwa danych, stała, URL ze źródłem, tabela przeglądowa), wstawianie {{zmiennych}}, przesyłanie wersji, wersje, administracja z kodem instalacji;
+  - typy tagów: tag Google, zdarzenie GA4 (z danymi e-commerce), konwersja Google Ads, tag łączący konwersje, Facebook Pixel i TikTok Pixel (szablony z galerii), własny HTML (niewykonywany);
+  - podgląd z Tag Assistantem: strona demo w przeglądarce (sklep rowerowy Szprycha, marka świec Lumi z blogiem i linkiem w bio, baner zgód), oś zdarzeń, tagi uruchomione i nie, sprawdzenie warunków reguł, zmienne, warstwa danych, zgoda, błędy oraz odbiorniki: GA4 DebugView ze źródłem i kanałem, Meta „Testuj zdarzenia” z deduplikacją piksel + Conversions API, TikTok, Google Ads;
+  - 7 zadań: piksel Meta, napraw kontener, trzy platformy (Social media Ads) oraz linki UTM, GA4 od zera, zakup w GA4, napraw GA4 (Analityka social media). Ocena po zachowaniu kontenera na kilku ścieżkach (dwa zamówienia z różną kwotą, odmowa zgody, wejście z gclid).
+- Etykiety do potwierdzenia na koncie prowadzącego (tłumaczenia, nie ze zrzutów): „Kliknięcie – wszystkie elementy / tylko linki”, „Przesłanie formularza”, „Głębokość przewijania”, operatory poza „równa się / zawiera / jest mniejsze niż / pasuje do wyrażenia regularnego”, „Raz na zdarzenie / Raz na stronę / Bez ograniczeń”, nazwy pól tagu GA4 i Google Ads, zakładki Tag Assistanta.
+
 ## [0.60.0] - 2026-11-25
 
 ### Added
