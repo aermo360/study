@@ -1,0 +1,831 @@
+/**
+ * Silnik symulatora GTM: przechodzi przez stronę demo krok po kroku (wejście, kliknięcie, formularz, przewinięcie),
+ * buduje zdarzenia warstwy danych, liczy zmienne, sprawdza reguły i zgody, uruchamia tagi i zapisuje trafienia.
+ * Ten sam kod działa w podglądzie (przeglądarka) i w ocenie (serwer).
+ */
+import { TAG_DEFS, TRIGGER_DEFS, refsIn } from "./defs";
+import {
+  DENIED,
+  GRANTED,
+  type BuiltIn,
+  type Condition,
+  type ConditionCheck,
+  type ConsentState,
+  type Container,
+  type DlObject,
+  type DlValue,
+  type ElementInfo,
+  type FiredTag,
+  type FormInfo,
+  type GtmEvent,
+  type Hit,
+  type ParamRow,
+  type Run,
+  type RunError,
+  type Tag,
+  type Trigger,
+  type TriggerCheck,
+  type Variable,
+} from "./model";
+import { SITES, initialState, type ActionResult, type ConsentChoice, type PageModel, type SiteEl, type SiteForm, type SiteId, type SiteState } from "./sites";
+
+export type Step =
+  | { kind: "visit"; url: string; referrer?: string }
+  | { kind: "click"; key: string }
+  | { kind: "submit"; key: string }
+  | { kind: "scroll"; percent: number };
+
+/** Stan sesji podglądu. Kopiowany przy każdym kroku (funkcje nie zmieniają wejścia). */
+export type Session = {
+  siteId: SiteId;
+  container: Container;
+  state: SiteState;
+  page: PageModel | null;
+  pageIndex: number;
+  referrer: string;
+  consent: ConsentState;
+  model: DlObject;
+  events: GtmEvent[];
+  hits: Hit[];
+  errors: RunError[];
+  /** Na bieżącej stronie: tagi już uruchomione (Raz na stronę), reguły, które zaszły (grupy), maks. przewinięcie. */
+  firedOnPage: string[];
+  seenOnPage: string[];
+  groupsOnPage: string[];
+  scrollMax: number;
+  /** Kliknięcie reklamy Google zapisane przez tag łączący konwersje. */
+  gclidStored: boolean;
+  /** Ostatnie zewnętrzne otwarcie (np. Instagram w nowej karcie), do pokazania w podglądzie. */
+  lastExternal: string | null;
+};
+
+const MAX_EVENTS = 400;
+
+export function startSession(container: Container, siteId: SiteId, init?: Partial<SiteState>): Session {
+  return {
+    siteId,
+    container,
+    state: { ...initialState(), ...init },
+    page: null,
+    pageIndex: -1,
+    referrer: "",
+    consent: { ...DENIED },
+    model: {},
+    events: [],
+    hits: [],
+    errors: [],
+    firedOnPage: [],
+    seenOnPage: [],
+    groupsOnPage: [],
+    scrollMax: 0,
+    gclidStored: false,
+    lastExternal: null,
+  };
+}
+
+/** Cała ścieżka od zera: używana w ocenie i testach. */
+export function runJourney(container: Container, siteId: SiteId, steps: Step[], init?: Partial<SiteState>): Run {
+  let s = startSession(container, siteId, init);
+  for (const st of steps) s = step(s, st);
+  return { events: s.events, hits: s.hits, errors: s.errors };
+}
+
+export function step(prev: Session, st: Step): Session {
+  const s: Session = {
+    ...prev,
+    events: [...prev.events],
+    hits: [...prev.hits],
+    errors: [...prev.errors],
+    firedOnPage: [...prev.firedOnPage],
+    seenOnPage: [...prev.seenOnPage],
+    groupsOnPage: [...prev.groupsOnPage],
+    model: prev.model,
+    lastExternal: null,
+  };
+  if (s.events.length > MAX_EVENTS) return s;
+  const site = SITES[s.siteId];
+  if (st.kind === "visit") {
+    load(s, st.url, st.referrer ?? "");
+    return s;
+  }
+  if (!s.page) return s;
+  if (st.kind === "scroll") {
+    scroll(s, st.percent);
+    return s;
+  }
+  if (st.kind === "click") {
+    const e = s.page.elements.find((x) => x.key === st.key);
+    if (!e) return s;
+    const info = elementInfo(e, s.page);
+    process(s, { event: "gtm.click", label: "Kliknięcie", push: { event: "gtm.click" }, element: info });
+    if (isLink(e)) process(s, { event: "gtm.linkClick", label: "Kliknięcie linku", push: { event: "gtm.linkClick" }, element: info });
+    const res = site.click(st.key, s.page, s.state);
+    return after(s, res, s.page);
+  }
+  const form = s.page.forms.find((f) => f.key === st.key);
+  if (!form) return s;
+  const res = site.submit(st.key, s.page, s.state);
+  return after(s, { ...res, formKey: st.key }, s.page);
+}
+
+/* ------------------------------------------------------------------ przebieg strony */
+
+function load(s: Session, url: string, referrer: string) {
+  const site = SITES[s.siteId];
+  const page = site.page(url, s.state);
+  s.page = page;
+  s.pageIndex += 1;
+  s.referrer = referrer;
+  s.model = {};
+  s.firedOnPage = [];
+  s.seenOnPage = [];
+  s.groupsOnPage = [];
+  s.scrollMax = 0;
+  s.consent = { ...DENIED };
+  message(s, "Zgoda (domyślna)", "consent_default");
+  if (s.state.consent) {
+    s.consent = consentFor(s.state.consent);
+    message(s, "Zgoda (aktualizacja)", "consent_update_restore");
+  }
+  process(s, { event: "gtm.init_consent", label: "Inicjacja zgody", push: { event: "gtm.init_consent" } });
+  process(s, { event: "gtm.init", label: "Zdarzenie inicjujące", push: { event: "gtm.init" } });
+  process(s, { event: "gtm.js", label: "Kontener wczytany", push: { "gtm.start": 1, event: "gtm.js" } });
+  for (const p of page.onLoad) pushObject(s, p);
+  process(s, { event: "gtm.dom", label: "Element DOM dostępny", push: { event: "gtm.dom" } });
+  process(s, { event: "gtm.load", label: "Wczytanie okna", push: { event: "gtm.load" } });
+  if (/[?&]gclid=/.test(page.url) && s.firedOnPage.some((id) => s.container.tags.find((t) => t.id === id)?.type === "conversionLinker")) s.gclidStored = true;
+}
+
+function after(s: Session, res: ActionResult, page: PageModel): Session {
+  s.state = res.state;
+  if (res.formKey) {
+    const f = page.forms.find((x) => x.key === res.formKey);
+    if (f) process(s, { event: "gtm.formSubmit", label: "Przesłanie formularza", push: { event: "gtm.formSubmit" }, form: formInfo(f, page) });
+  }
+  if (res.consent) {
+    s.consent = consentFor(res.consent);
+    message(s, "Zgoda (aktualizacja)", "consent_update");
+    pushObject(s, {
+      event: "consent_update",
+      consent_analytics: s.consent.analytics_storage,
+      consent_ads: s.consent.ad_storage,
+    });
+  }
+  for (const p of res.pushes) pushObject(s, p);
+  for (const sv of res.server ?? []) {
+    if (s.state.consent !== "all") continue;
+    s.hits.push({
+      n: s.hits.length + 1,
+      platform: "meta",
+      account: "serwer sklepu (Conversions API)",
+      event: sv.event,
+      params: { value: sv.value, currency: sv.currency, event_id: sv.eventId },
+      tagId: "",
+      tagName: "Serwer sklepu (Conversions API)",
+      eventN: s.events.length,
+      pageIndex: s.pageIndex,
+      url: page.url,
+      consentOk: true,
+      server: true,
+    });
+  }
+  if (res.external) s.lastExternal = res.external;
+  if (res.navigate) {
+    const site = SITES[s.siteId];
+    const target = new URL(res.navigate, `https://${site.domain}`).toString();
+    load(s, target, page.url);
+  } else if (res.consent || res.pushes.length) {
+    // strona się nie zmienia, ale koszyk mógł (licznik w nagłówku)
+    s.page = { ...SITES[s.siteId].page(page.url, s.state), url: page.url };
+  }
+  return s;
+}
+
+function scroll(s: Session, percent: number) {
+  if (!s.page) return;
+  const thresholds = [
+    ...new Set(
+      s.container.triggers.filter((t) => t.type === "scrollDepth").flatMap((t) => t.scrollPercents ?? []),
+    ),
+  ]
+    .filter((p) => p > 0 && p <= 100)
+    .sort((a, b) => a - b);
+  for (const t of thresholds) {
+    if (t > s.scrollMax && t <= percent) {
+      process(s, { event: "gtm.scrollDepth", label: "Głębokość przewijania", push: { event: "gtm.scrollDepth", "gtm.scrollThreshold": t, "gtm.scrollUnits": "percent", "gtm.scrollDirection": "vertical" }, scroll: t });
+    }
+  }
+  s.scrollMax = Math.max(s.scrollMax, percent);
+}
+
+function consentFor(choice: ConsentChoice): ConsentState {
+  if (choice === "all") return { ...GRANTED };
+  if (choice === "analytics") return { ...DENIED, analytics_storage: "granted" };
+  return { ...DENIED };
+}
+
+/** Komunikat bez zdarzenia (np. zmiana zgody): pojawia się w osi, nie uruchamia reguł. */
+function message(s: Session, label: string, event: string) {
+  s.events.push(baseEvent(s, event, label, {}));
+}
+
+function pushObject(s: Session, p: DlObject) {
+  const ev = typeof p.event === "string" ? p.event : null;
+  if (!ev) {
+    s.model = merge(s.model, p);
+    s.events.push({ ...baseEvent(s, "", "Komunikat", p) });
+    return;
+  }
+  process(s, { event: ev, label: ev, push: p });
+}
+
+function baseEvent(s: Session, event: string, label: string, push: DlObject): GtmEvent {
+  return {
+    n: s.events.length + 1,
+    event,
+    label,
+    pageIndex: s.pageIndex,
+    url: s.page?.url ?? "",
+    push,
+    model: s.model,
+    consent: { ...s.consent },
+    vars: {},
+    fired: [],
+    notFired: [],
+  };
+}
+
+/* ------------------------------------------------------------------ jedno zdarzenie */
+
+type Incoming = { event: string; label: string; push: DlObject; element?: ElementInfo; form?: FormInfo; scroll?: number };
+
+type Ctx = { s: Session; ev: Incoming; cache: Map<string, DlValue | undefined>; depth: number };
+
+function process(s: Session, inc: Incoming) {
+  s.model = merge(s.model, inc.push);
+  const ev: GtmEvent = { ...baseEvent(s, inc.event, inc.label, inc.push), element: inc.element, form: inc.form, scroll: inc.scroll };
+  const ctx: Ctx = { s, ev: inc, cache: new Map(), depth: 0 };
+
+  // reguły, które zaszły przy tym zdarzeniu
+  const matched = new Map<string, TriggerCheck>();
+  for (const t of s.container.triggers) {
+    if (t.type === "group") continue;
+    const chk = checkTrigger(t, ctx);
+    matched.set(t.id, chk);
+    if (chk.ok && !s.seenOnPage.includes(t.id)) s.seenOnPage.push(t.id);
+  }
+  for (const t of s.container.triggers) {
+    if (t.type !== "group") continue;
+    const members = t.groupIds ?? [];
+    const done = members.length > 0 && members.every((id) => s.seenOnPage.includes(id));
+    const justNow = done && !s.groupsOnPage.includes(t.id) && members.some((id) => matched.get(id)?.ok);
+    if (justNow) s.groupsOnPage.push(t.id);
+    matched.set(t.id, {
+      triggerId: t.id,
+      name: t.name,
+      ok: justNow,
+      reason: justNow ? undefined : done ? "Grupa już się uruchomiła na tej stronie" : "Nie wszystkie reguły z grupy zaszły",
+      checks: [],
+    });
+  }
+
+  for (const tag of s.container.tags) {
+    const checks = tag.firing.map((id) => matched.get(id) ?? missingTrigger(id));
+    const firing = checks.filter((c) => c.ok);
+    if (tag.paused) {
+      if (firing.length) ev.notFired.push({ tagId: tag.id, name: tag.name, reason: "paused", triggers: checks });
+      else ev.notFired.push({ tagId: tag.id, name: tag.name, reason: "trigger", triggers: checks });
+      continue;
+    }
+    if (!firing.length) {
+      ev.notFired.push({ tagId: tag.id, name: tag.name, reason: "trigger", triggers: checks });
+      continue;
+    }
+    const blockers = tag.blocking.map((id) => matched.get(id) ?? missingTrigger(id)).filter((c) => c.ok);
+    if (blockers.length) {
+      ev.notFired.push({ tagId: tag.id, name: tag.name, reason: "blocked", triggers: [...checks, ...blockers] });
+      continue;
+    }
+    if (tag.firingOption === "oncePerLoad" && s.firedOnPage.includes(tag.id)) {
+      ev.notFired.push({ tagId: tag.id, name: tag.name, reason: "once", triggers: checks });
+      continue;
+    }
+    if (tag.consent.mode === "require" && tag.consent.types.some((t) => s.consent[t] !== "granted")) {
+      ev.notFired.push({ tagId: tag.id, name: tag.name, reason: "consent", triggers: checks });
+      continue;
+    }
+    const times = tag.firingOption === "unlimited" ? firing.length : 1;
+    const builtIn = TAG_DEFS[tag.type].builtInConsent;
+    const ping = builtIn.length > 0 && builtIn.some((t) => s.consent[t] !== "granted");
+    const fired: FiredTag = { tagId: tag.id, name: tag.name, status: ping ? "consent-ping" : "ok", via: firing.map((c) => c.name), hits: [] };
+    for (let i = 0; i < times; i++) fired.hits.push(...fire(tag, ctx, !ping));
+    if (!s.firedOnPage.includes(tag.id)) s.firedOnPage.push(tag.id);
+    ev.fired.push(fired);
+  }
+
+  // wartości zmiennych do zakładki „Zmienne”
+  const vars: Record<string, string> = {};
+  for (const b of s.container.builtIns) vars[b] = show(builtIn(b, ctx));
+  for (const v of s.container.variables) vars[v.name] = show(resolveVar(v.name, ctx));
+  ev.vars = vars;
+  ev.model = s.model;
+  s.events.push(ev);
+}
+
+function missingTrigger(id: string): TriggerCheck {
+  return { triggerId: id, name: "(usunięta reguła)", ok: false, reason: "Reguła nie istnieje", checks: [] };
+}
+
+function checkTrigger(t: Trigger, ctx: Ctx): TriggerCheck {
+  const ev = ctx.ev.event;
+  const def = TRIGGER_DEFS[t.type];
+  const base = { triggerId: t.id, name: t.name };
+  let typeOk: boolean;
+  let reason: string | undefined;
+  if (t.type === "customEvent") {
+    const name = (t.eventName ?? "").trim();
+    if (!name) typeOk = false;
+    else if (t.eventRegex) {
+      try {
+        typeOk = new RegExp(name).test(ev);
+      } catch {
+        typeOk = false;
+      }
+    } else typeOk = name === ev;
+    if (!typeOk) reason = `Zdarzenie „${ev || "Komunikat"}” to nie „${name}”`;
+  } else if (t.type === "scrollDepth") {
+    typeOk = ev === "gtm.scrollDepth" && (t.scrollPercents ?? []).includes(ctx.ev.scroll ?? -1);
+    if (!typeOk) reason = "To nie przewinięcie do progu tej reguły";
+  } else {
+    typeOk = ev === def.gtmEvent;
+    if (!typeOk) reason = `Reguła czeka na „${def.label}”`;
+  }
+  if (!typeOk) return { ...base, ok: false, reason, checks: [] };
+  if (t.fireOn === "all" || def.allLabel === null) return { ...base, ok: true, checks: [] };
+  const checks = t.conditions.map((c) => checkCondition(c, ctx));
+  const ok = checks.every((c) => c.ok);
+  return { ...base, ok, reason: ok ? undefined : "Nie wszystkie warunki są spełnione", checks };
+}
+
+function checkCondition(c: Condition, ctx: Ctx): ConditionCheck {
+  const raw = resolveVar(c.variable, ctx);
+  const actual = show(raw);
+  return { condition: c, actual, ok: compare(c, actual, ctx) };
+}
+
+export function compare(c: Condition, actual: string, ctx?: Ctx): boolean {
+  const v = c.value;
+  const neg = c.op.startsWith("not");
+  const res = ((): boolean => {
+    switch (c.op) {
+      case "equals":
+      case "notEquals":
+        return actual === v;
+      case "contains":
+      case "notContains":
+        return actual.includes(v);
+      case "startsWith":
+      case "notStartsWith":
+        return actual.startsWith(v);
+      case "endsWith":
+      case "notEndsWith":
+        return actual.endsWith(v);
+      case "regex":
+      case "notRegex":
+      case "regexI":
+      case "notRegexI":
+        try {
+          return new RegExp(v, c.op === "regexI" || c.op === "notRegexI" ? "i" : "").test(actual);
+        } catch {
+          return false;
+        }
+      case "css":
+      case "notCss": {
+        const target = c.variable.startsWith("Form") ? ctx?.ev.form : ctx?.ev.element;
+        return target ? cssMatch(v, target) : false;
+      }
+      case "lt":
+        return num(actual) < num(v);
+      case "lte":
+        return num(actual) <= num(v);
+      case "gt":
+        return num(actual) > num(v);
+      case "gte":
+        return num(actual) >= num(v);
+    }
+  })();
+  return neg ? !res : res;
+}
+
+function num(x: string): number {
+  const n = Number(String(x).replace(",", "."));
+  return Number.isFinite(n) ? n : NaN;
+}
+
+/** Prosty selektor CSS: znacznik, #id, .klasa, [atrybut], [atrybut="x"], ^=, *=, $=; lista po przecinku; przodkowie pomijani. */
+export function cssMatch(selector: string, el: ElementInfo | FormInfo): boolean {
+  return selector
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .some((sel) => {
+      const last = sel.split(/\s+|>/).filter(Boolean).pop() ?? "";
+      return compound(last, el);
+    });
+}
+
+function compound(sel: string, el: ElementInfo | FormInfo): boolean {
+  const tag = "tag" in el ? el.tag : "form";
+  const href = "href" in el ? el.href : "action" in el ? el.action : "";
+  const attrs: Record<string, string> = { id: el.id, class: el.classes, href, target: el.target };
+  const re = /^([a-zA-Z*]+)?((?:#[\w-]+|\.[\w-]+|\[[^\]]+\])*)$/;
+  const m = sel.match(re);
+  if (!m) return false;
+  if (m[1] && m[1] !== "*" && m[1].toLowerCase() !== tag) return false;
+  const parts = m[2].match(/#[\w-]+|\.[\w-]+|\[[^\]]+\]/g) ?? [];
+  const classes = el.classes.split(/\s+/).filter(Boolean);
+  return parts.every((p) => {
+    if (p.startsWith("#")) return el.id === p.slice(1);
+    if (p.startsWith(".")) return classes.includes(p.slice(1));
+    const a = p.slice(1, -1).match(/^([\w-]+)\s*(?:([\^*$]?=)\s*["']?([^"']*)["']?)?$/);
+    if (!a) return false;
+    const val = attrs[a[1]] ?? "";
+    if (!a[2]) return val !== "";
+    if (a[2] === "=") return val === a[3];
+    if (a[2] === "^=") return val.startsWith(a[3]);
+    if (a[2] === "$=") return val.endsWith(a[3]);
+    return val.includes(a[3]);
+  });
+}
+
+/* ------------------------------------------------------------------ zmienne */
+
+function builtIn(name: BuiltIn, ctx: Ctx): DlValue | undefined {
+  const s = ctx.s;
+  const page = s.page;
+  const u = page ? new URL(page.url) : null;
+  const el = ctx.ev.element;
+  const f = ctx.ev.form;
+  switch (name) {
+    case "Page URL":
+      return page?.url;
+    case "Page Hostname":
+      return u?.hostname;
+    case "Page Path":
+      return u?.pathname;
+    case "Referrer":
+      return s.referrer;
+    case "Event":
+      return ctx.ev.event;
+    case "Container ID":
+      return s.container.publicId;
+    case "Click Element":
+      return el ? describe(el) : undefined;
+    case "Click Classes":
+      return el?.classes;
+    case "Click ID":
+      return el?.id;
+    case "Click Target":
+      return el?.target;
+    case "Click URL":
+      return el?.href;
+    case "Click Text":
+      return el?.text;
+    case "Form Element":
+      return f ? `HTMLFormElement: form#${f.id}` : undefined;
+    case "Form Classes":
+      return f?.classes;
+    case "Form ID":
+      return f?.id;
+    case "Form Target":
+      return f?.target;
+    case "Form URL":
+      return f?.action;
+    case "Form Text":
+      return f?.text;
+    case "Scroll Depth Threshold":
+      return ctx.ev.scroll;
+    case "Scroll Depth Units":
+      return ctx.ev.scroll !== undefined ? "percent" : undefined;
+    case "Scroll Direction":
+      return ctx.ev.scroll !== undefined ? "vertical" : undefined;
+  }
+}
+
+function describe(el: ElementInfo): string {
+  const tagName = el.tag === "a" ? "HTMLAnchorElement" : el.tag === "button" ? "HTMLButtonElement" : "HTMLElement";
+  return `${tagName}: ${el.tag}${el.id ? `#${el.id}` : ""}${el.classes ? `.${el.classes.split(/\s+/).join(".")}` : ""}`;
+}
+
+export function resolveVar(name: string, ctx: Ctx): DlValue | undefined {
+  if (ctx.cache.has(name)) return ctx.cache.get(name);
+  if (ctx.depth > 8) return undefined;
+  const c = ctx.s.container;
+  let val: DlValue | undefined;
+  if ((c.builtIns as string[]).includes(name)) val = builtIn(name as BuiltIn, ctx);
+  else {
+    const v = c.variables.find((x) => x.name === name);
+    val = v ? userVar(v, { ...ctx, depth: ctx.depth + 1 }) : undefined;
+  }
+  ctx.cache.set(name, val);
+  return val;
+}
+
+function userVar(v: Variable, ctx: Ctx): DlValue | undefined {
+  switch (v.type) {
+    case "constant":
+      return v.value ?? "";
+    case "dlv": {
+      const key = (v.dlvName ?? "").trim();
+      if (!key) return v.defaultValue || undefined;
+      const val = v.dlvVersion === 1 ? ctx.s.model[key] : getPath(ctx.s.model, key);
+      if (val === undefined || val === null) return v.defaultValue ? v.defaultValue : val ?? undefined;
+      return val;
+    }
+    case "url": {
+      const page = ctx.s.page;
+      if (!page) return undefined;
+      const src = v.urlSource?.trim() ? show(interpolate(v.urlSource, ctx)) : page.url;
+      let u: URL;
+      try {
+        u = new URL(src, page.url);
+      } catch {
+        return undefined;
+      }
+      switch (v.urlComponent ?? "full") {
+        case "full":
+          return u.toString();
+        case "protocol":
+          return u.protocol.replace(":", "");
+        case "host":
+          return u.hostname;
+        case "port":
+          return u.port || "";
+        case "path":
+          return u.pathname;
+        case "query":
+          return v.queryKey ? (u.searchParams.get(v.queryKey) ?? undefined) : u.search.replace(/^\?/, "");
+        case "fragment":
+          return u.hash.replace(/^#/, "");
+      }
+      return undefined;
+    }
+    case "lookup": {
+      const input = show(interpolate(v.input ?? "", ctx));
+      const row = (v.rows ?? []).find((r) => r.in === input);
+      if (row) return interpolate(row.out, ctx);
+      return v.lookupDefault ? interpolate(v.lookupDefault, ctx) : undefined;
+    }
+  }
+}
+
+export function getPath(obj: DlValue | undefined, path: string): DlValue | undefined {
+  let cur: DlValue | undefined = obj;
+  for (const part of path.split(".")) {
+    if (cur === null || cur === undefined || typeof cur !== "object") return undefined;
+    cur = Array.isArray(cur) ? cur[Number(part)] : (cur as DlObject)[part];
+  }
+  return cur;
+}
+
+/** Tekst z odwołaniami {{…}}. Gdy tekst to jedno odwołanie, zwraca surową wartość (liczba, tablica). */
+export function interpolate(text: string, ctx: Ctx): DlValue | undefined {
+  const t = text.trim();
+  const single = t.match(/^\{\{([^{}]+)\}\}$/);
+  if (single) return resolveVar(single[1].trim(), ctx);
+  if (!t.includes("{{")) return text;
+  return text.replace(/\{\{([^{}]+)\}\}/g, (_, n: string) => show(resolveVar(n.trim(), ctx)));
+}
+
+export function show(v: DlValue | undefined): string {
+  if (v === undefined) return "undefined";
+  if (v === null) return "null";
+  if (Array.isArray(v)) return v.map((x) => (typeof x === "object" && x !== null ? JSON.stringify(x) : String(x))).join(",");
+  if (typeof v === "object") return JSON.stringify(v);
+  return String(v);
+}
+
+/** Łączenie modelu danych jak w GTM: obiekty rekurencyjnie, tablice i wartości proste nadpisane. */
+export function merge(model: DlObject, push: DlObject): DlObject {
+  const out: DlObject = { ...model };
+  for (const [k, v] of Object.entries(push)) {
+    const prev = out[k];
+    if (v && typeof v === "object" && !Array.isArray(v) && prev && typeof prev === "object" && !Array.isArray(prev)) out[k] = merge(prev as DlObject, v as DlObject);
+    else out[k] = v;
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ uruchomienie tagu */
+
+function str(tag: Tag, key: string): string {
+  const v = tag.params[key];
+  return typeof v === "string" ? v : "";
+}
+
+function rows(tag: Tag, key: string): ParamRow[] {
+  const v = tag.params[key];
+  return Array.isArray(v) ? v : [];
+}
+
+function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
+  const s = ctx.s;
+  const out: number[] = [];
+  const err = (message: string) => s.errors.push({ eventN: s.events.length + 1, tagName: tag.name, message });
+  const val = (text: string) => interpolate(text, ctx);
+  for (const ref of Object.values(tag.params).flatMap((p) => (typeof p === "string" ? refsIn(p) : Array.isArray(p) ? p.flatMap((r) => [...refsIn(r.name), ...refsIn(r.value)]) : []))) {
+    if (!knownVar(s.container, ref)) err(`Nieznana zmienna {{${ref}}}`);
+  }
+  const hit = (platform: Hit["platform"], account: string, event: string, params: Record<string, DlValue>) => {
+    const h: Hit = {
+      n: s.hits.length + 1,
+      platform,
+      account,
+      event,
+      params,
+      tagId: tag.id,
+      tagName: tag.name,
+      eventN: s.events.length + 1,
+      pageIndex: s.pageIndex,
+      url: s.page?.url ?? "",
+      consentOk,
+    };
+    s.hits.push(h);
+    out.push(h.n);
+  };
+  const resolvedRows = (key: string): Record<string, DlValue> => {
+    const r: Record<string, DlValue> = {};
+    for (const row of rows(tag, key)) {
+      const name = row.name.trim();
+      if (!name) continue;
+      const v = val(row.value);
+      if (v !== undefined) r[name] = v;
+    }
+    return r;
+  };
+  switch (tag.type) {
+    case "googleTag": {
+      const id = show(val(str(tag, "tagId"))).trim();
+      if (!/^G-[A-Z0-9]{4,}$/i.test(id)) {
+        err(`Identyfikator tagu „${id === "undefined" ? "" : id}” nie wygląda jak identyfikator GA4 (G-…)`);
+        break;
+      }
+      const cfg = resolvedRows("config");
+      const send = cfg.send_page_view;
+      delete cfg.send_page_view;
+      if (send === false || send === "false") break;
+      hit("ga4", id.toUpperCase(), "page_view", {
+        page_location: s.page?.url ?? "",
+        page_title: s.page?.title ?? "",
+        page_referrer: s.referrer,
+        ...cfg,
+      });
+      break;
+    }
+    case "ga4Event": {
+      const id = show(val(str(tag, "measurementId"))).trim();
+      const name = show(val(str(tag, "eventName"))).trim();
+      if (!/^G-[A-Z0-9]{4,}$/i.test(id)) {
+        err(`Identyfikator pomiaru „${id === "undefined" ? "" : id}” nie wygląda jak G-…`);
+        break;
+      }
+      if (!name || name === "undefined") {
+        err("Brak nazwy zdarzenia");
+        break;
+      }
+      const params: Record<string, DlValue> = { page_location: s.page?.url ?? "" };
+      if (tag.params.sendEcommerce === true) {
+        const ec = s.model.ecommerce;
+        if (ec && typeof ec === "object" && !Array.isArray(ec)) Object.assign(params, ec);
+        else err("Wysyłanie danych e-commerce: w warstwie danych nie ma obiektu ecommerce");
+      }
+      Object.assign(params, resolvedRows("eventParams"));
+      hit("ga4", id.toUpperCase(), name, params);
+      break;
+    }
+    case "adsConversion": {
+      const id = show(val(str(tag, "conversionId"))).trim().replace(/^AW-/i, "");
+      const label = show(val(str(tag, "conversionLabel"))).trim();
+      if (!/^\d{6,}$/.test(id) || !label || label === "undefined") {
+        err("Brak poprawnego identyfikatora albo etykiety konwersji");
+        break;
+      }
+      const p: Record<string, DlValue> = { conversion_label: label };
+      const value = val(str(tag, "value"));
+      const tid = val(str(tag, "transactionId"));
+      const cur = val(str(tag, "currency"));
+      if (str(tag, "value")) p.value = value ?? "undefined";
+      if (str(tag, "transactionId")) p.transaction_id = tid ?? "undefined";
+      if (str(tag, "currency")) p.currency = cur ?? "undefined";
+      p.gclid_cookie = s.gclidStored || /[?&]gclid=/.test(s.page?.url ?? "");
+      hit("ads", `AW-${id}`, "conversion", p);
+      break;
+    }
+    case "conversionLinker":
+      if (/[?&]gclid=/.test(s.page?.url ?? "")) s.gclidStored = true;
+      break;
+    case "metaPixel": {
+      const ids = show(val(str(tag, "pixelId")))
+        .split(",")
+        .map((x) => x.trim())
+        .filter((x) => x && x !== "undefined");
+      if (!ids.length || ids.some((x) => !/^\d{10,20}$/.test(x))) {
+        err("Identyfikator piksela Meta to 15–16 cyfr");
+        break;
+      }
+      const ename = str(tag, "eventName") === "custom" ? show(val(str(tag, "customEventName"))).trim() : str(tag, "eventName") || "PageView";
+      if (!ename || ename === "undefined") {
+        err("Brak nazwy zdarzenia niestandardowego");
+        break;
+      }
+      const params = resolvedRows("objectProps");
+      const eid = str(tag, "eventId") ? val(str(tag, "eventId")) : undefined;
+      if (eid !== undefined) params.event_id = eid;
+      for (const id of ids) hit("meta", id, ename, params);
+      break;
+    }
+    case "tiktokPixel": {
+      const id = show(val(str(tag, "pixelId"))).trim();
+      if (!/^C[A-Z0-9]{10,}$/i.test(id)) {
+        err("Identyfikator piksela TikTok zaczyna się od C i ma około 20 znaków");
+        break;
+      }
+      const params = resolvedRows("eventParams");
+      const eid = str(tag, "eventId") ? val(str(tag, "eventId")) : undefined;
+      if (eid !== undefined) params.event_id = eid;
+      hit("tiktok", id.toUpperCase(), str(tag, "eventName") || "PageView", params);
+      break;
+    }
+    case "html":
+      err("Symulator nie wykonuje własnego kodu HTML: użyj gotowego typu tagu");
+      break;
+  }
+  return out;
+}
+
+export function knownVar(c: Container, name: string): boolean {
+  return (c.builtIns as string[]).includes(name) || c.variables.some((v) => v.name === name);
+}
+
+/* ------------------------------------------------------------------ elementy */
+
+function isLink(e: SiteEl): boolean {
+  return e.tag === "a" && !!e.href;
+}
+
+function absolute(href: string, page: PageModel): string {
+  if (!href) return "";
+  try {
+    return new URL(href, page.url).toString();
+  } catch {
+    return href;
+  }
+}
+
+function elementInfo(e: SiteEl, page: PageModel): ElementInfo {
+  return { tag: e.tag, id: e.id, classes: e.classes, href: absolute(e.href, page), target: e.target, text: e.text };
+}
+
+function formInfo(f: SiteForm, page: PageModel): FormInfo {
+  return { id: f.id, classes: f.classes, action: absolute(f.action, page), target: f.target, text: f.text };
+}
+
+/* ------------------------------------------------------------------ walidacja (przed publikacją) */
+
+export type ContainerIssue = { level: "error" | "warning"; where: string; message: string };
+
+export function validateContainer(c: Container): ContainerIssue[] {
+  const out: ContainerIssue[] = [];
+  const names = new Set<string>();
+  for (const t of c.tags) {
+    if (names.has(`tag:${t.name}`)) out.push({ level: "error", where: `Tag „${t.name}”`, message: "Dwa tagi mają tę samą nazwę" });
+    names.add(`tag:${t.name}`);
+    for (const f of TAG_DEFS[t.type].fields) {
+      if (f.kind === "text" && f.required && !String(t.params[f.key] ?? "").trim()) out.push({ level: "error", where: `Tag „${t.name}”`, message: `Pole „${f.label}” jest wymagane` });
+    }
+    for (const p of Object.values(t.params)) {
+      const texts = typeof p === "string" ? [p] : Array.isArray(p) ? p.flatMap((r) => [r.name, r.value]) : [];
+      for (const ref of texts.flatMap(refsIn)) if (!knownVar(c, ref)) out.push({ level: "error", where: `Tag „${t.name}”`, message: `Nieznana zmienna {{${ref}}}` });
+    }
+    if (!t.firing.length) out.push({ level: "warning", where: `Tag „${t.name}”`, message: "Tag nie ma reguły uruchamiającej i nigdy się nie uruchomi" });
+    for (const id of [...t.firing, ...t.blocking]) if (!c.triggers.some((x) => x.id === id)) out.push({ level: "error", where: `Tag „${t.name}”`, message: "Tag używa usuniętej reguły" });
+  }
+  for (const t of c.triggers) {
+    if (names.has(`trigger:${t.name}`)) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Dwie reguły mają tę samą nazwę" });
+    names.add(`trigger:${t.name}`);
+    if (t.type === "customEvent" && !(t.eventName ?? "").trim()) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Podaj nazwę zdarzenia" });
+    if (t.type === "scrollDepth" && !(t.scrollPercents ?? []).length) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Podaj progi przewijania" });
+    if (t.type === "group" && !(t.groupIds ?? []).length) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Wybierz reguły do grupy" });
+    if (t.fireOn === "some") {
+      for (const cnd of t.conditions) if (!knownVar(c, cnd.variable)) out.push({ level: "error", where: `Reguła „${t.name}”`, message: `Nieznana zmienna {{${cnd.variable}}}` });
+    }
+  }
+  for (const v of c.variables) {
+    if (names.has(`var:${v.name}`) || (c.builtIns as string[]).includes(v.name)) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: "Ta nazwa jest już zajęta" });
+    names.add(`var:${v.name}`);
+    if (v.type === "dlv" && !(v.dlvName ?? "").trim()) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: "Podaj nazwę zmiennej warstwy danych" });
+  }
+  return out;
+}
+
+export type { Run };

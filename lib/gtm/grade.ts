@@ -1,0 +1,57 @@
+/**
+ * Ocena kontenera: kontener przechodzi przez ścieżki scenariusza, a sprawdzenia patrzą na wysłane trafienia.
+ * Wynik w tym samym kształcie co w symulatorze reklam (Grade z lib/ads/model), żeby panel i CSV działały tak samo.
+ */
+import type { Grade, GradeItem } from "../ads/model";
+import { runJourney, validateContainer } from "./engine";
+import type { GtmDoc } from "./model";
+import type { GtmScenario, Runs } from "./scenario-types";
+
+export function runsFor(s: GtmScenario, doc: GtmDoc): Runs {
+  const runs: Runs = {};
+  for (const j of s.journeys) runs[j.id] = runJourney(doc.container, s.site, j.steps, j.init);
+  return runs;
+}
+
+export function gradeDoc(s: GtmScenario, doc: GtmDoc): Grade {
+  const runs = runsFor(s, doc);
+  const items: GradeItem[] = s.checks.map((c) => {
+    let r: number;
+    try {
+      const t = c.test(runs, doc);
+      r = typeof t === "boolean" ? (t ? 1 : 0) : Math.max(0, Math.min(1, t));
+    } catch {
+      r = 0;
+    }
+    const earned = Math.round(c.points * r * 10) / 10;
+    return { id: c.id, label: c.label, earned, max: c.points, ok: r >= 0.999, why: c.why, fix: r >= 0.999 ? undefined : c.fix, slide: c.slide };
+  });
+  const issues = validateContainer(doc.container).filter((i) => i.level === "error");
+  if (issues.length && s.kind !== "utm") {
+    items.push({
+      id: "valid",
+      label: "Kontener bez błędów",
+      earned: 0,
+      max: 0,
+      ok: false,
+      why: `W kontenerze są błędy: ${issues
+        .slice(0, 3)
+        .map((i) => `${i.where}: ${i.message}`)
+        .join("; ")}.`,
+      fix: "Popraw błędy pokazane przy „Prześlij”.",
+    });
+  }
+  const max = items.reduce((a, i) => a + i.max, 0);
+  const earned = items.reduce((a, i) => a + i.earned, 0);
+  const pct = max ? Math.round((earned / max) * 100) : 0;
+  return { pct, points: Math.round((pct / 100) * s.maxPoints), items };
+}
+
+/** Kara za kolejne publikacje jak w symulatorze reklam (od drugiej −10%, najwyżej −30%). */
+export function publishFactor(publishes: number): number {
+  return Math.max(0.7, 1 - 0.1 * Math.max(0, publishes - 1));
+}
+
+export function withPublishPenalty(g: Grade, publishes: number, maxPoints: number): Grade {
+  return { ...g, points: Math.round((g.pct / 100) * maxPoints * publishFactor(publishes)), attempt: publishes };
+}
