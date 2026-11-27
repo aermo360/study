@@ -133,7 +133,7 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
       points: w("meta-pageview", 15),
       why: "PageView to podstawa piksela: buduje grupy odbiorców z odwiedzających. Dwa PageView na stronie podwajają ruch w Menedżerze zdarzeń.",
       fix: "Jeden tag Meta PageView na regule „Wszystkie strony” (plus zdarzenie consent_update, jeśli chcesz liczyć pierwszą stronę). Usuń zdublowane tagi z tym samym pikselem.",
-      slide: SLIDE(9),
+      slide: SLIDE(10),
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["a", "b"]) {
@@ -210,7 +210,7 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
       points: w("meta-purchase-once", 15),
       why: "Purchase na każdej stronie albo dwa razy na stronie podziękowania mnoży zakupy, a algorytm uczy się na fałszywych konwersjach.",
       fix: "Tag Meta Purchase tylko na zdarzeniu niestandardowym purchase (wypychanym na stronie podziękowania).",
-      slide: SLIDE(11),
+      slide: SLIDE(12),
       test: (runs) => oncePerPageType(runs, ["a", "b"], meta("Purchase"), isThanks),
     },
     {
@@ -219,7 +219,7 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
       points: w("meta-purchase-value", 15),
       why: "Bez prawdziwej wartości nie policzysz ROAS, a kampanie z celem „wartość” nie zadziałają. Wartość wpisana na sztywno pasuje tylko do jednego zamówienia.",
       fix: "Zmienna warstwy danych ecommerce.value jako value i ecommerce.currency (albo stałe PLN) jako currency.",
-      slide: SLIDE(11),
+      slide: SLIDE(12),
       test: (runs) => share(valueMatches(runs, ["a", "b"], meta("Purchase"), isThanks, (r, p) => purchaseOn(r, p)?.value ?? null)),
     },
     {
@@ -228,7 +228,7 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
       points: w("meta-event-id", 10),
       why: "Sklep wysyła ten sam zakup z serwera (Conversions API). Meta usuwa duplikat tylko wtedy, gdy oba zdarzenia mają ten sam identyfikator.",
       fix: "W tagu Purchase pole Event ID = {{zmienna z ecommerce.transaction_id}}.",
-      slide: SLIDE(12),
+      slide: SLIDE(13),
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["a", "b"]) {
@@ -248,7 +248,7 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
       points: w("meta-consent", 15),
       why: "Bez zgody na ad_storage piksel nie może się uruchomić (RODO, Consent Mode). Szablon Meta nie ma wbudowanego sprawdzania zgody, więc ustawiasz to w tagu.",
       fix: "W każdym tagu Meta: Ustawienia zaawansowane → Ustawienia dotyczące wyrażania zgody → „Wymagaj dodatkowej zgody na uruchomienie tagu”: ad_storage.",
-      slide: SLIDE(13),
+      slide: SLIDE(14),
       test: (runs) => {
         const rejected = browserHits(runs.odmowa, "meta").length === 0;
         const before = ["a", "b"].every((id) => browserHits(runs[id], "meta").every((h) => consentAt(runs[id], h)?.ad_storage === "granted"));

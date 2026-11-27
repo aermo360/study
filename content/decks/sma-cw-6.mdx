@@ -1,0 +1,575 @@
+---
+title: "Social media Ads · Ćw. 6 · Piksele i konwersje w Tag Managerze"
+footer: "Social media Ads · ćwiczenia 6"
+course: Social media Ads
+folder: Social media Ads
+description: "Ćwiczenia (90 min): skąd reklama wie o zakupie, piksel Meta i TikTok, zdarzenia standardowe, Google Tag Manager (tag, reguła, zmienna, warstwa danych), wartość zakupu, deduplikacja z Conversions API, zgody, tryb podglądu. Potem zadania w symulatorze Menedżera tagów: piksel Meta dla Szprychy, napraw kontener, trzy platformy."
+---
+
+<TitleSlide
+  title="Piksele i konwersje w Tag Managerze"
+  badge="Ćwiczenia 6"
+  subtitle="Skąd reklama wie, że ktoś kupił, i jak to ustawić bez programisty"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**W skrócie:** Zajęcia o pomiarze konwersji: piksel, zdarzenia, Google Tag Manager i zgody. Najpierw około 25 minut wyjaśnień, potem praca w symulatorze Menedżera tagów na sklepie Szprycha, który studenci znają z briefu Meta.
+
+**O czym mówisz:** W konfiguratorach reklam zaznaczaliście „piksel” i „zdarzenie Zakup” jako jedną z opcji. Dziś zobaczycie, co jest po drugiej stronie: jak piksel trafia na stronę sklepu, kiedy wysyła zdarzenie i skąd bierze wartość zamówienia. Bez tego kampania z celem „Sprzedaż” optymalizuje się na ślepo.
+
+**Czas:** wykład 25 min · pokaz 8 · zadanie 1: 30 · zadanie 2: 20 · omówienie 7. Zadanie 3 dla szybszych albo na kolejne zajęcia.
+
+**Przed zajęciami:** w panelu: Gra → Nowa gra → „Menedżer tagów”, preset „Social media Ads: piksele i konwersje”, Start. Zadania przejrzysz bez gry w piaskownicy: Symulator → Menedżer tagów (jest tam też wzorcowe rozwiązanie).
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Co dziś robimy</Head>
+
+<Agenda>
+  <AgendaItem title="Skąd reklama wie o zakupie" note="Piksel, zdarzenia, sygnały dla algorytmu" />
+  <AgendaItem title="Tag Manager w trzech klockach" note="Tag, reguła, zmienna i warstwa danych" />
+  <AgendaItem title="Wartość, deduplikacja, zgoda" note="Trzy rzeczy, które psują najwięcej kont" />
+  <AgendaItem title="Symulator" note="Piksel Meta, napraw kontener, trzy platformy" />
+</Agenda>
+
+<Notes>
+
+**W skrócie:** Cztery części: po co jest piksel, jak działa Tag Manager, trzy najczęstsze źródła błędów i praca w symulatorze.
+
+**O czym mówisz:** Teoria jest krótka, bo większość nauczycie się w podglądzie symulatora: tam widać każde zdarzenie, każdy tag i każdą wartość. Na koniec omówimy błędy, które najczęściej pojawią się w grupie.
+
+**Czas:** 1 minuta.
+
+</Notes>
+
+---
+
+<Section number="01" title="Skąd reklama wie o zakupie" note="Piksel, zdarzenia i sygnały dla algorytmu" />
+
+<Notes>
+
+**W skrócie:** Pierwsza część: droga od kliknięcia w reklamę do zakupu, który widzi Meta, i po co algorytmowi te dane.
+
+**Czas:** około 7 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Droga danych">Od kliknięcia do zakupu w Menedżerze reklam</Head>
+
+<NodeFlow nodes="Kliknięcie:reklama prowadzi na stronę sklepu|Strona:sklep wypycha zdarzenie do warstwy danych|Tag Manager:uruchamia tag piksela|Piksel:wysyła Purchase z wartością|Meta:przypisuje zakup reklamie i uczy algorytm" />
+
+<Notes>
+
+**W skrócie:** Zakup w Menedżerze reklam to efekt łańcucha: kliknięcie, strona sklepu, Tag Manager, piksel i Meta. Każde ogniwo może się zepsuć.
+
+**O czym mówisz:** Meta nie widzi, co dzieje się w sklepie. Wie o zakupie tylko dlatego, że na stronie podziękowania uruchomił się piksel i wysłał zdarzenie Purchase. Dziś ustawiamy środkowe ogniwa: Tag Manager i piksel.
+
+**Co widać, krok po kroku:** Kliknięcie w reklamę otwiera stronę sklepu z identyfikatorem kliknięcia w adresie (fbclid). Sklep po zakupie wypycha do warstwy danych informację o zamówieniu. Tag Manager widzi to zdarzenie i uruchamia tag piksela. Piksel wysyła do Meta zdarzenie Purchase z wartością i walutą. Meta łączy zakup z reklamą i uczy algorytm, komu pokazywać reklamy dalej.
+
+**Pojęcia:** Piksel (w Meta: zbiór danych) to kod JavaScript na stronie, który wysyła zdarzenia do platformy reklamowej. Konwersja to działanie, na którym zależy reklamodawcy, np. zakup. fbclid to parametr dopisywany przez Meta do linku z reklamy.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Po co">Piksel karmi algorytm</Head>
+
+<TwoCol>
+<Col label="Bez danych o zakupach" alt>
+
+- Optymalizacja pod kliknięcia, nie pod zakup
+- Brak ROAS i kosztu zakupu w raportach
+- Brak odbiorców „oglądał, nie kupił”
+- Advantage+ zgaduje na ślepo
+
+</Col>
+<Col label="Z poprawnym pikselem" panel>
+
+- Optymalizacja pod Purchase z wartością
+- ROAS i koszt zakupu w Menedżerze reklam
+- Remarketing: koszyki porzucone dziś
+- Algorytm uczy się na prawdziwych klientach
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Bez piksela kampania sprzedażowa nie ma sygnału, na którym mogłaby się uczyć. Z pikselem algorytm optymalizuje pod zakupy, a Ty widzisz ROAS i masz odbiorców do remarketingu.
+
+**O czym mówisz:** Pamiętacie suwaki z konfiguratorów: coraz mniej ręcznego targetowania, coraz więcej sygnałów. Sygnałem jest właśnie zdarzenie z piksela. Zły piksel to gorszy sygnał niż brak piksela: algorytm uczy się na fałszywych zakupach.
+
+**Co widać:** Po lewej, co się dzieje bez danych: optymalizacja pod kliknięcia, brak ROAS, brak odbiorców, Advantage+ bez wskazówek. Po prawej, co daje poprawny piksel: optymalizacja pod zakup z wartością, ROAS w raportach, remarketing i nauka na prawdziwych klientach.
+
+**Pojęcia:** ROAS (Return On Ad Spend) to przychód z reklam podzielony przez wydatek. Remarketing to reklamy do osób, które już odwiedziły stronę. Faza nauki zestawu reklam potrzebuje około 50 zdarzeń optymalizacji w tygodniu.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zdarzenia">Ten sam lejek, trzy słowniki</Head>
+
+| Krok w sklepie | Meta | TikTok | GA4 |
+| --- | --- | --- | --- |
+| Wyświetlenie strony | `PageView` | `PageView` | `page_view` |
+| Strona produktu | `ViewContent` | `ViewContent` | `view_item` |
+| Dodanie do koszyka | `AddToCart` | `AddToCart` | `add_to_cart` |
+| Rozpoczęcie zamówienia | `InitiateCheckout` | `InitiateCheckout` | `begin_checkout` |
+| Zakup | `Purchase` | `CompletePayment` | `purchase` |
+
+<Notes>
+
+**W skrócie:** Każda platforma nazywa te same kroki lejka trochę inaczej. Sklep zwykle wypycha zdarzenia w formacie GA4, a w Tag Managerze tłumaczymy je na Meta i TikToka.
+
+**O czym mówisz:** To ściąga na całe zajęcia. W symulatorze sklep Szprycha wypycha do warstwy danych zdarzenia z prawej kolumny (view_item, add_to_cart, begin_checkout, purchase), a Waszym zadaniem jest wysłać do Meta odpowiedniki z drugiej kolumny.
+
+**Co widać, wiersz po wierszu:** Wyświetlenie strony to PageView w Meta i TikToku oraz page_view w GA4. Strona produktu to ViewContent i view_item. Koszyk to AddToCart i add_to_cart. Kasa to InitiateCheckout i begin_checkout. Zakup to Purchase w Meta, CompletePayment w TikToku (TikTok przyjmuje też Purchase) i purchase w GA4.
+
+**Pojęcia:** Zdarzenie standardowe to zdarzenie o nazwie znanej platformie, które można wybrać jako cel optymalizacji. Zdarzenie niestandardowe ma własną nazwę i służy głównie do analiz i odbiorców.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Section number="02" title="Tag Manager w trzech klockach" note="Tag, reguła, zmienna i warstwa danych" />
+
+<Notes>
+
+**W skrócie:** Druga część: jak działa Google Tag Manager i jak wygląda w nim piksel Meta.
+
+**Czas:** około 8 minut.
+
+</Notes>
+
+---
+
+<Head kicker="GTM">Tag, reguła, zmienna</Head>
+
+<Tools>
+  <Tool name="Tag" by="co wysłać" tag="np. piksel">
+    Kod, który coś wysyła: piksel Meta, tag Google, konwersja Google Ads.
+  </Tool>
+  <Tool name="Reguła" by="kiedy" tag="trigger">
+    Moment uruchomienia: każda strona, kliknięcie, zdarzenie z warstwy danych.
+  </Tool>
+  <Tool name="Zmienna" by="z czym" tag="wartość">
+    Dane do tagu i reguł: identyfikator piksela, wartość zamówienia, adres strony.
+  </Tool>
+</Tools>
+
+<Caption>Wszystko leży w kontenerze (GTM-…), który programista wkleja na stronę raz. Potem zmiany robi marketer.</Caption>
+
+<Notes>
+
+**W skrócie:** Tag Manager składa się z trzech klocków: tag mówi, co wysłać, reguła mówi, kiedy, a zmienna dostarcza dane. Wszystko jest w kontenerze wklejonym na stronę jeden raz.
+
+**O czym mówisz:** Bez Tag Managera każda zmiana piksela to zlecenie dla programisty. Z Tag Managerem marketer sam dodaje tagi, testuje je w podglądzie i publikuje nową wersję kontenera. Każda publikacja to wersja, do której można wrócić.
+
+**Co widać:** Tag: piksel Meta, tag Google, konwersja Google Ads. Reguła, po angielsku trigger: każda strona, kliknięcie, zdarzenie z warstwy danych. Zmienna: identyfikator piksela, wartość zamówienia, adres strony. Pod spodem: kontener z identyfikatorem GTM-… wkleja się na stronę raz.
+
+**Pojęcia:** Kontener to zestaw tagów, reguł i zmiennych jednej strony. Obszar roboczy to wersja robocza kontenera; zmiany widzą odwiedzający dopiero po „Prześlij” i „Opublikuj”. Szablon z galerii to gotowy typ tagu dodany przez społeczność, np. Facebook Pixel.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Warstwa danych">Sklep mówi, co się stało</Head>
+
+```js title="Strona podziękowania w sklepie Szprycha"
+dataLayer.push({ ecommerce: null });
+dataLayer.push({
+  event: "purchase",
+  ecommerce: {
+    transaction_id: "SZ-1041",
+    value: 4299,
+    currency: "PLN",
+    items: [{ item_id: "SZ-GR-02", item_name: "Rower gravel Szuter 2", price: 4299, quantity: 1 }]
+  }
+});
+```
+
+<Caption>Reguła „Zdarzenie niestandardowe: purchase” uruchamia tag. Zmienna warstwy danych `ecommerce.value` daje wartość.</Caption>
+
+<Notes>
+
+**W skrócie:** Warstwa danych to miejsce, w którym sklep zapisuje, co się stało. Tag Manager z niej czyta: zdarzenie uruchamia regułę, a zmienne biorą wartość, walutę i numer zamówienia.
+
+**O czym mówisz:** Programista sklepu dodaje takie wypchnięcia raz, w formacie GA4. Potem marketer w Tag Managerze robi z nich dowolne tagi. Pierwsza linia czyści poprzedni obiekt ecommerce, żeby dane z koszyka nie pomieszały się z zakupem.
+
+**Co widać, linijka po linijce:** Czyszczenie ecommerce. Zdarzenie purchase z obiektem ecommerce: numer zamówienia SZ-1041, wartość 4299, waluta PLN i lista produktów. Pod spodem: reguła typu „Zdarzenie niestandardowe” z nazwą purchase i zmienna warstwy danych ecommerce.value.
+
+**Pojęcia:** dataLayer to tablica JavaScript na stronie, do której strona „wypycha” obiekty. Zmienna warstwy danych w GTM czyta wartość po ścieżce z kropkami, np. ecommerce.value albo ecommerce.items.0.item_id.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="W praktyce">Piksel Meta w Tag Managerze: pięć tagów</Head>
+
+| Tag (Facebook Pixel) | Reguła | Parametry |
+| --- | --- | --- |
+| PageView | Wszystkie strony | – |
+| ViewContent | Zdarzenie niestandardowe `view_item` | value, currency |
+| AddToCart | Zdarzenie niestandardowe `add_to_cart` | value, currency |
+| InitiateCheckout | Zdarzenie niestandardowe `begin_checkout` | value, currency |
+| Purchase | Zdarzenie niestandardowe `purchase` | value, currency, Event ID |
+
+<Notes>
+
+**W skrócie:** Pełny lejek Meta to pięć tagów typu Facebook Pixel, każdy na swojej regule. Identyfikator piksela trzymamy w jednej zmiennej typu „Stała”.
+
+**O czym mówisz:** To dokładnie pierwsze zadanie w symulatorze. Kolejność pracy: najpierw zmienne (stała z identyfikatorem piksela i zmienne warstwy danych), potem reguły, na końcu tagi. Wtedy w tagu wystarczy kliknąć klocek i wybrać zmienną.
+
+**Co widać, wiersz po wierszu:** PageView na wbudowanej regule „Wszystkie strony”. ViewContent, AddToCart, InitiateCheckout na zdarzeniach niestandardowych z warstwy danych, z wartością i walutą. Purchase na zdarzeniu purchase z wartością, walutą i Event ID.
+
+**Pojęcia:** Zmienna typu „Stała” przechowuje wartość, która się nie zmienia, np. identyfikator piksela; gdy go zmienisz, zmieni się we wszystkich tagach. Wbudowana reguła „Wszystkie strony” uruchamia się przy każdym wczytaniu strony.
+
+**Pułapki:** Ten sam piksel w dwóch tagach PageView to podwójne wyświetlenia. Częsty efekt wklejenia kodu piksela w szablon strony i jednocześnie w GTM.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Section number="03" title="Wartość, deduplikacja, zgoda" note="Trzy rzeczy, które psują najwięcej kont" />
+
+<Notes>
+
+**W skrócie:** Trzecia część: trzy najczęstsze źródła złych danych w kontach reklamowych.
+
+**Czas:** około 8 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Wartość">Wartość z warstwy danych, nie na sztywno</Head>
+
+<TwoCol>
+<Col label="Źle" alt>
+
+- `value = 4299` wpisane w tagu
+- Purchase na regule „Wyświetlenie strony /dziekujemy”
+- Purchase na każdej stronie
+
+</Col>
+<Col label="Dobrze" panel>
+
+- `value = {{DLV - ecommerce.value}}`
+- Purchase na zdarzeniu niestandardowym `purchase`
+- Purchase tylko po złożeniu zamówienia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Wartość zamówienia musi pochodzić z warstwy danych, a tag zakupu musi czekać na zdarzenie purchase. Wpisana kwota i zła reguła to dwa najczęstsze błędy.
+
+**O czym mówisz:** Wartość wpisana na sztywno pasuje tylko do jednego zamówienia: kask za 249 zł zostanie zaraportowany jako rower za 4299 zł. Reguła „Wyświetlenie strony” na stronie podziękowania to pułapka czasu: uruchamia się przy wczytaniu kontenera, zanim sklep wypchnie obiekt ecommerce, więc wartość jest pusta. Symulator to wyłapie, bo ocenia dwa zamówienia z różną kwotą.
+
+**Co widać:** Po lewej trzy złe wzorce: kwota wpisana w tag, zakup na wyświetleniu strony podziękowania, zakup na każdej stronie. Po prawej poprawne odpowiedniki: zmienna warstwy danych, zdarzenie niestandardowe purchase, zakup tylko po zamówieniu.
+
+**Pojęcia:** W Tag Assistancie widać kolejność zdarzeń na stronie: Inicjacja zgody, Zdarzenie inicjujące, Kontener wczytany, potem wypchnięcia strony (np. purchase), Element DOM dostępny i Wczytanie okna.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Deduplikacja">Piksel i Conversions API: ten sam zakup raz</Head>
+
+<NodeFlow nodes="Przeglądarka:piksel wysyła Purchase z Event ID SZ-1041|Serwer sklepu:Conversions API wysyła Purchase z Event ID SZ-1041|Meta:te same nazwy i Event ID = jeden zakup" />
+
+<Caption>Bez Event ID Meta widzi dwa zakupy albo musi zgadywać. W tagu Purchase: Event ID = numer zamówienia.</Caption>
+
+<Notes>
+
+**W skrócie:** Sklep często wysyła zakup dwiema drogami: z przeglądarki (piksel) i z serwera (Conversions API). Meta liczy go raz tylko wtedy, gdy oba zdarzenia mają ten sam Event ID.
+
+**O czym mówisz:** Conversions API powstało, bo piksel w przeglądarce gubi zdarzenia: blokery reklam, odmowa zgody, Safari i iPhone. Serwer wysyła zakup niezależnie. Żeby go nie liczyć podwójnie, oba źródła przekazują ten sam identyfikator zdarzenia, zwykle numer zamówienia.
+
+**Co widać, krok po kroku:** Przeglądarka: piksel wysyła Purchase z Event ID SZ-1041. Serwer sklepu: Conversions API wysyła Purchase z tym samym Event ID. Meta: ta sama nazwa i Event ID, więc jeden zakup. W symulatorze zakładka Meta w podglądzie pokazuje oba zdarzenia i plakietkę „Deduplikowane”.
+
+**Pojęcia:** Conversions API (CAPI) to wysyłanie zdarzeń z serwera sklepu bezpośrednio do Meta. Deduplikacja to usuwanie duplikatów. TikTok ma odpowiednik: Events API, też z identyfikatorem zdarzenia.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zgoda">Piksel dopiero po zgodzie na reklamy</Head>
+
+<TwoCol>
+<Col label="Tagi Google">
+
+- Wbudowane sprawdzanie zgody (Consent Mode)
+- Bez zgody wysyłają sygnał bez plików cookie
+- Nie trzeba ich blokować ręcznie
+
+</Col>
+<Col label="Piksel Meta i TikTok" panel>
+
+- Szablon nie sprawdza zgody sam
+- Ustawienia zaawansowane → zgoda
+- „Wymagaj dodatkowej zgody”: `ad_storage`
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Piksel Meta i TikToka nie może działać, zanim użytkownik zgodzi się na pliki cookie reklamowe. Tagi Google sprawdzają zgodę same, a przy pikselach trzeba to ustawić w każdym tagu.
+
+**O czym mówisz:** Baner zgód ustawia stan zgody: na starcie wszystko jest „denied”, po kliknięciu „Akceptuję” zmienia się na „granted”. Tag Manager przy każdym tagu sprawdza, czy wymagana zgoda jest. W symulatorze strona Szprychy ma taki baner, a ocena sprawdza ścieżkę, w której ktoś odmawia.
+
+**Co widać:** Po lewej tagi Google: wbudowane sprawdzanie zgody, bez zgody wysyłają tylko anonimowy sygnał. Po prawej piksele Meta i TikToka: trzeba w tagu wybrać „Wymagaj dodatkowej zgody na uruchomienie tagu” i ad_storage.
+
+**Pojęcia:** Consent Mode v2 to mechanizm Google, w którym tagi dostosowują się do zgody: ad_storage (pliki cookie reklam), analytics_storage (analityka), ad_user_data i ad_personalization. Baner zgód (CMP) to narzędzie zbierające zgody, np. Cookiebot.
+
+**Pułapki:** Po kliknięciu w baner pierwsza strona jest już wczytana, więc PageView na regule „Wszystkie strony” jej nie złapie. Strona wypycha wtedy zdarzenie consent_update, które można dodać jako drugą regułę.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Test">Podgląd: sprawdź, zanim opublikujesz</Head>
+
+<Tools>
+  <Tool name="Oś zdarzeń" by="Tag Assistant" tag="lewa kolumna">
+    Każde zdarzenie na stronie po kolei: wczytanie, kliknięcia, purchase.
+  </Tool>
+  <Tool name="Tagi" by="uruchomione i nie" tag="dlaczego">
+    Przy każdym tagu reguła i warunki z ✓ albo ✗ i bieżącą wartością.
+  </Tool>
+  <Tool name="Zmienne i warstwa danych" by="wartości" tag="w chwili zdarzenia">
+    Co dokładnie było w ecommerce.value przy tym zdarzeniu.
+  </Tool>
+  <Tool name="Meta: testuj zdarzenia" by="odbiornik" tag="efekt">
+    Co dotarło do Meta, z jakimi parametrami i czy zdeduplikowane.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Tryb podglądu pokazuje stronę i Tag Assistanta obok siebie: każde zdarzenie, każdy tag i każdą wartość. To podstawowe narzędzie pracy w Tag Managerze.
+
+**O czym mówisz:** Zasada na dziś: najpierw podgląd, potem publikacja. W symulatorze druga publikacja obniża maksimum punktów, tak jak w prawdziwym koncie zły tag kosztuje złe dane.
+
+**Co widać, karta po karcie:** Oś zdarzeń z numerami. Tagi uruchomione i nieuruchomione, a po kliknięciu: reguła z warunkami i bieżącymi wartościami. Zmienne i warstwa danych w chwili zdarzenia. Odbiornik Meta, czyli odpowiednik „Testuj zdarzenia” w Menedżerze zdarzeń.
+
+**Pojęcia:** Tag Assistant to narzędzie Google do debugowania tagów. Menedżer zdarzeń Meta (Events Manager) ma zakładkę „Testuj zdarzenia”, w której widać zdarzenia z przeglądarki i serwera na żywo.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki">Sześć błędów, które zobaczycie dziś</Head>
+
+| Błąd | Objaw w danych |
+| --- | --- |
+| Ten sam piksel w dwóch tagach | Dwa razy więcej PageView niż odsłon w GA4 |
+| Purchase na każdej stronie | Więcej zakupów niż zamówień |
+| Wartość wpisana na sztywno | Każdy zakup ma tę samą kwotę |
+| AddToCart na każdym kliknięciu | Dodania do koszyka przy „Do ulubionych” |
+| Brak wymogu zgody | Piksel działa przed kliknięciem w baner |
+| Brak Event ID | Podwójne zakupy z pikselem i CAPI |
+
+<Notes>
+
+**W skrócie:** Sześć typowych błędów i ich objawy w danych. Pięć z nich jest w zadaniu „Napraw kontener Szprychy”.
+
+**O czym mówisz:** W pracy rzadko dostajecie czysty kontener. Zwykle ktoś już coś ustawił, a klient mówi tylko, że „liczby się nie zgadzają”. Trzeba umieć przejść od objawu do przyczyny.
+
+**Co widać, wiersz po wierszu:** Zdublowany piksel, czyli podwójne PageView. Purchase na każdej stronie, czyli więcej zakupów niż zamówień. Kwota na sztywno. AddToCart na regule „wszystkie kliknięcia”. Brak wymogu zgody. Brak Event ID przy pikselu i Conversions API.
+
+**Czas:** 1 minuta.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 8 min">Pierwszy tag w symulatorze</Head>
+
+1. **Zmienna:** stała z identyfikatorem piksela.
+2. **Tag:** Facebook Pixel, PageView, reguła „Wszystkie strony”, zgoda `ad_storage`.
+3. **Podgląd:** baner → „Akceptuję wszystkie”, przejście na produkt.
+4. **Tag Assistant:** tag uruchomiony i nieuruchomiony, warunki reguły.
+5. **Zakładka Meta:** PageView dotarł do piksela.
+
+<Notes>
+
+**W skrócie:** Pokaz na żywo pierwszego tagu: zmienna, tag z regułą i zgodą, podgląd i sprawdzenie, co dotarło do Meta.
+
+**Co pokazujesz, krok po kroku:** Otwórz piaskownicę Menedżera tagów i zadanie „Piksel Meta dla Szprychy”. Zmienne → Nowa → Stała, wklej identyfikator z briefu. Tagi → Nowy → Facebook Pixel, w polu identyfikatora kliknij klocek i wybierz zmienną. Reguła: wbudowana „Wszystkie strony”. Ustawienia zaawansowane → zgoda → ad_storage. Zapisz, kliknij Podgląd, Połącz. Pokaż, że przed kliknięciem w baner tag jest „zablokowany: brak zgody”, a po akceptacji i przejściu na kolejną stronę uruchamia się. Zakładka Meta pokazuje PageView.
+
+**Pułapki:** Nie publikuj w pokazie. Pokaż za to, że w Tag Assistancie da się kliknąć tag i zobaczyć, dlaczego się nie uruchomił.
+
+**Czas:** 8 minut.
+
+</Notes>
+
+---
+
+<Section number="04" title="Symulator Menedżera tagów" note="Wdrożenie, naprawa, trzy platformy" />
+
+<Notes>
+
+**W skrócie:** Czwarta część: samodzielna praca w symulatorze, każdy we własnym kontenerze.
+
+**Czas:** około 55 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Start">Jak dołączyć</Head>
+
+1. Wejdź na **study.growthhacking.pl/gra**
+2. Wpisz **kod z rzutnika**, podaj nick, wybierz grupę
+3. **Zapisz PIN**: z nim wrócisz z innego komputera
+4. Otwórz zadanie i przeczytaj **brief i plan pomiaru**
+5. Pracuj w **Podglądzie**, publikuj przyciskiem **Prześlij**
+
+<Notes>
+
+**W skrócie:** Dołączenie kodem jak przy symulatorze kampanii. Każdy pracuje we własnym kontenerze, zapisywanym automatycznie.
+
+**O czym mówisz:** Grupa nie ma znaczenia, nie ma rankingu. Kontener zapisuje się sam, ale ocenę daje dopiero publikacja: „Prześlij” → „Opublikuj”.
+
+**Co widać:** Lista zadań z czasem i stanem. Po otwarciu: obszar roboczy jak w Tag Managerze (Przegląd, Tagi, Reguły, Zmienne) i brief z planem pomiaru oraz identyfikatorami do skopiowania.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zasady">Jak symulator ocenia</Head>
+
+<Agenda>
+  <AgendaItem title="Liczy się, co tagi wysłały" note="Kontener przechodzi kilka ścieżek po sklepie" />
+  <AgendaItem title="Dwa zamówienia, różne kwoty" note="Rower za 4 299 zł i kask z lampką za 338 zł" />
+  <AgendaItem title="Ścieżka z odmową zgody" note="Piksel nie może wtedy nic wysłać" />
+  <AgendaItem title="Kolejna publikacja kosztuje" note="Druga = maks. 90% punktów, najniżej 70%" />
+</Agenda>
+
+<Notes>
+
+**W skrócie:** Ocena nie patrzy na nazwy tagów, tylko na zachowanie kontenera: co i kiedy wysłał na kilku ścieżkach po sklepie.
+
+**O czym mówisz:** Dzięki temu dobre są różne poprawne rozwiązania, np. AddToCart na zdarzeniu add_to_cart albo na kliknięciu przycisku z warunkiem Click ID. Dwa zamówienia z różną kwotą wyłapią wartość wpisaną na sztywno, a ścieżka z odmową wyłapie brak wymogu zgody.
+
+**Co widać:** Cztery zasady: liczy się zachowanie, dwa zamówienia, ścieżka z odmową, koszt kolejnej publikacji.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 1 · Piksel Meta dla Szprychy" time="30 min" result="Opublikowany kontener z pięcioma zdarzeniami Meta, wartością zakupu, Event ID i wymogiem zgody.">
+
+1. Przeczytaj **brief i plan pomiaru**.
+2. Utwórz **zmienne**: stała z pikselem, `ecommerce.value`, `ecommerce.currency`, `ecommerce.transaction_id`.
+3. Utwórz **reguły** dla `view_item`, `add_to_cart`, `begin_checkout`, `purchase`.
+4. Dodaj **pięć tagów** Facebook Pixel z parametrami i zgodą `ad_storage`.
+5. Przejdź zakup w **Podglądzie** i sprawdź zakładkę **Meta**.
+6. **Prześlij** i opublikuj.
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Pierwsze zadanie: piksel Meta od zera, pięć zdarzeń lejka z wartością, Event ID i wymogiem zgody.
+
+**Na co zwrócić uwagę:** Czy studenci zaczynają od zmiennych. Czy w podglądzie przechodzą cały zakup i patrzą na zakładkę Meta. Czy Purchase ma plakietkę „Deduplikowane”.
+
+**Typowe problemy:** PageView nie działa na pierwszej stronie, bo baner jeszcze nie był kliknięty: to normalne, ocena tego nie wymaga. Zmienna warstwy danych z literówką, np. ecomerce: w zakładce „Zmienne” ma wartość undefined. Purchase na regule „Wyświetlenie strony /dziekujemy”: wartość jest pusta.
+
+**Czas:** 30 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 2 · Napraw kontener Szprychy" time="20 min" result="Pięć błędów poprzedniej agencji znalezionych w podglądzie i poprawionych.">
+
+Poprzednia agencja wdrożyła piksel, ale w Menedżerze zdarzeń jest dwa razy więcej wyświetleń niż w GA4, każdy zakup ma wartość 4 299 zł, a dodań do koszyka jest tyle, ile kliknięć. Znajdź pięć błędów w podglądzie, popraw je i opublikuj.
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Drugie zadanie: diagnoza cudzego kontenera, od objawów do przyczyn.
+
+**Na co zwrócić uwagę:** Czy studenci zaczynają od podglądu, a nie od klikania w tagi. Tag Assistant przy każdym zdarzeniu pokazuje, co się uruchomiło: na stronie głównej widać dwa PageView, na każdej stronie Purchase, przy kliknięciu w „Do ulubionych” AddToCart.
+
+**Błędy w kontenerze:** zdublowany piksel („FB Pixel (stary)”), Purchase na regule „All Pages”, wartość 4299 wpisana w tag, AddToCart na regule „wszystkie kliknięcia”, brak wymogu zgody w tagach Meta.
+
+**Czas:** 20 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 3 · Trzy platformy" time="25 min" result="Piksel TikTok z zakupem, konwersja Google Ads z wartością i tag łączący konwersje.">
+
+Piksel Meta już działa. Dodaj piksel TikTok (PageView i CompletePayment z wartością i Event ID), konwersję zakupu w Google Ads i tag łączący konwersje. Sprawdź w podglądzie wejście z reklamy Google (adres z gclid).
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Trzecie zadanie dla szybszych albo na kolejne zajęcia: druga i trzecia platforma bez psucia pierwszej.
+
+**Na co zwrócić uwagę:** Czy studenci używają istniejących zmiennych warstwy danych zamiast tworzyć nowe. Czy tag łączący konwersje jest na wszystkich stronach: bez niego zakup kilka stron dalej nie połączy się z kliknięciem w reklamę Google.
+
+**Pojęcia:** gclid to identyfikator kliknięcia w reklamę Google dopisywany do adresu. Tag łączący konwersje zapisuje go w pliku cookie. Etykieta konwersji wskazuje konkretną akcję konwersji w koncie Google Ads.
+
+**Czas:** 25 minut.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Zły piksel jest gorszy niż brak piksela"
+  lead="Algorytm uczy się na tym, co mu wyślesz. Dlatego tagi najpierw testujemy w podglądzie, a dopiero potem publikujemy."
+/>
+
+<Notes>
+
+**W skrócie:** Zamknięcie: jakość danych z piksela decyduje o tym, czego uczy się algorytm.
+
+**O czym mówisz:** Otwórz rzutnik albo panel: najczęstsze błędy grupy z linkami do slajdów. Omów dwa, trzy najczęstsze. Zwykle są to wartość zakupu i zgoda.
+
+**Pytanie do sali:** klient mówi, że Meta pokazuje 120 zakupów w miesiącu, a sklep miał 80 zamówień. Od czego zaczniecie sprawdzanie?
+
+**Czas:** 7 minut.
+
+</Notes>

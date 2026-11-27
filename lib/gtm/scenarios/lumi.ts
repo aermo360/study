@@ -150,7 +150,7 @@ function socialChecks(): GtmCheck[] {
       points: 20,
       why: "Lumi chce wiedzieć, ile osób ze strony przechodzi na Instagram, TikTok i Pinterest. Zdarzenie przy każdym kliknięciu nic nie mówi.",
       fix: "Reguła „Kliknięcie – tylko linki”, niektóre kliknięcia: Click URL pasuje do wyrażenia regularnego instagram|tiktok|pinterest. Włącz zmienne wbudowane kliknięć.",
-      slide: SLIDE(16),
+      slide: SLIDE(15),
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["social", "analityczne"]) {
@@ -205,7 +205,7 @@ function socialChecks(): GtmCheck[] {
       points: 15,
       why: "Zapis do newslettera to cel Lumi. Zdarzenie wysłane dwa razy podwaja leady, a na każdej stronie jest bezużyteczne.",
       fix: "Jeden tag zdarzenia GA4 generate_lead na regule „Przesłanie formularza” (Form ID równa się newsletter-form) albo na zdarzeniu newsletter_signup, nie na obu naraz.",
-      slide: SLIDE(17),
+      slide: SLIDE(16),
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["social", "analityczne"]) {
@@ -229,7 +229,7 @@ function ecommerceChecks(): GtmCheck[] {
       points: 15,
       why: "view_item zaczyna lejek zakupowy w GA4: bez niego nie widać, które produkty oglądano.",
       fix: "Tag zdarzenia GA4 view_item na zdarzeniu niestandardowym view_item, z zaznaczonym „Wysyłaj dane e-commerce”.",
-      slide: SLIDE(18),
+      slide: SLIDE(17),
       test: (runs) => {
         const once = oncePer(runs, ids, "view_item", isProduct);
         const items = ids.flatMap((id) => ga("view_item")(runs[id])).map((h) => Array.isArray(h.params.items) && h.params.items.length > 0);
@@ -267,7 +267,7 @@ function ecommerceChecks(): GtmCheck[] {
       points: 15,
       why: "Zakup wysłany dwa razy albo na każdej stronie fałszuje przychód i współczynnik konwersji.",
       fix: "Tag GA4 purchase tylko na zdarzeniu niestandardowym purchase.",
-      slide: SLIDE(18),
+      slide: SLIDE(17),
       test: (runs) => oncePer(runs, ids, "purchase", isThanks),
     },
     {
@@ -546,7 +546,7 @@ function utmChecks(): GtmCheck[] {
     const l = link(d, id);
     return l ? channelGroup(l.source, l.medium) : "";
   };
-  const SL = { deck: "asm-cw-1", slide: 8 };
+  const SL = { deck: "asm-cw-1", slide: 9 };
   return [
     {
       id: "utm-ig-channel",

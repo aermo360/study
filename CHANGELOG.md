@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.63.0] - 2026-11-27
+
+### Added
+- Prezentacja „Social media Ads · Ćw. 6 · Piksele i konwersje w Tag Managerze” (`/s/sma-cw-6`, 24 slajdy, 90 min): droga danych od kliknięcia do zakupu, zdarzenia Meta/TikTok/GA4, tag–reguła–zmienna, warstwa danych, piksel Meta w pięciu tagach, wartość z warstwy danych, deduplikacja piksel + Conversions API, zgoda (ad_storage), tryb podglądu, sześć typowych błędów, pokaz i trzy zadania w symulatorze.
+- Nowy folder „Analityka social media” i prezentacja „Ćw. 1 · Pomiar: tagi, zdarzenia i UTM” (`/s/asm-cw-1`, 26 slajdów, 90 min, od zera): trzy źródła danych, metryki próżności i biznesu, źródło/medium/kanał, UTM i kanały GA4 dla social mediów, słownik UTM, zdarzenia i parametry, Tag Manager, tag Google, kliknięcia w linki do social mediów, generate_lead, lejek e-commerce, podgląd i DebugView, pokaz i cztery zadania w symulatorze.
+- Najczęstsze błędy w panelu gry „Menedżer tagów” linkują do slajdów tych prezentacji.
+
+### Changed
+- Kreator UTM w symulatorze: neutralne podpowiedzi w polach (nie zdradzają odpowiedzi).
+
 ## [0.62.0] - 2026-11-27
 
 ### Added

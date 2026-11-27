@@ -754,10 +754,10 @@ function UtmView({ doc, tasks, onChange, onPreview }: { doc: GtmDoc; tasks: { id
               </p>
               <div className="gtm-utm">
                 {f("url", "Adres URL witryny *", "https://lumiswiece.pl/…", true)}
-                {f("source", "Źródło kampanii (utm_source) *", "np. instagram")}
-                {f("medium", "Medium kampanii (utm_medium) *", "np. social")}
-                {f("campaign", "Nazwa kampanii (utm_campaign) *", "np. swieta_2026")}
-                {f("content", "Treść kampanii (utm_content)", "np. przycisk")}
+                {f("source", "Źródło kampanii (utm_source) *", "np. google, facebook")}
+                {f("medium", "Medium kampanii (utm_medium) *", "np. cpc, referral")}
+                {f("campaign", "Nazwa kampanii (utm_campaign) *", "np. promocja_wiosna")}
+                {f("content", "Treść kampanii (utm_content)", "rozróżnia linki i kreacje")}
                 {f("term", "Hasło kampanii (utm_term)", "")}
               </div>
               <div className="gtm-utm__result">

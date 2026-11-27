@@ -1,0 +1,625 @@
+---
+title: "Analityka social media · Ćw. 1 · Pomiar: tagi, zdarzenia i UTM"
+footer: "Analityka social media · ćwiczenia 1"
+course: Analityka social media
+folder: Analityka social media
+description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o social media, metryki próżności i biznesu, ruch z social w GA4 (źródło, medium, kanał, UTM, ruch z aplikacji jako Direct), zdarzenia i kluczowe zdarzenia, Google Tag Manager (tag, reguła, zmienna), kliknięcia w linki do social mediów, newsletter, lejek e-commerce, tryb podglądu. Potem zadania w symulatorze Menedżera tagów na stronie marki Lumi."
+---
+
+<TitleSlide
+  title="Skąd wiemy, że social media działają?"
+  badge="Ćwiczenia 1"
+  subtitle="Pomiar od zera: UTM, zdarzenia i Tag Manager"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**W skrócie:** Pierwsze zajęcia przedmiotu, od zera: jak sprawdzić, czy działania w social mediach przynoszą ruch, leady i sprzedaż na stronie. Około 30 minut wyjaśnień, potem praca w symulatorze Menedżera tagów na stronie marki świec Lumi.
+
+**O czym mówisz:** Statystyki Instagrama czy TikToka pokazują zasięg i polubienia, ale nie mówią, czy ktoś potem kupił. Żeby to wiedzieć, trzeba połączyć social media z analityką strony. Dziś zrobimy to od podstaw: linki z UTM, zdarzenia w GA4 i Tag Manager.
+
+**Czas:** wykład 30 min · pokaz 7 · zadanie 1 (UTM): 15 · zadanie 2 (GA4 od zera): 30 · omówienie 8. Zadania 3 i 4 dla szybszych albo na kolejne zajęcia.
+
+**Jeśli grupa zna GA4:** slajdy 6–10 (źródło, medium, UTM, kanały, słownik) można przejść szybko i zacząć od części o Tag Managerze.
+
+**Przed zajęciami:** w panelu: Gra → Nowa gra → „Menedżer tagów”, preset „Analityka social media: UTM, GA4 od zera, zakup, naprawa”, Start. Zadania z wzorcami przejrzysz w piaskownicy: Symulator → Menedżer tagów.
+
+</Notes>
+
+---
+
+<Head kicker="Plan">Co dziś robimy</Head>
+
+<Agenda>
+  <AgendaItem title="Trzy źródła danych" note="Statystyki platformy, analityka strony, piksel" />
+  <AgendaItem title="Ruch z social w GA4" note="Źródło, medium, kanał i linki z UTM" />
+  <AgendaItem title="Zdarzenia i Tag Manager" note="Kliknięcia, newsletter, zakup" />
+  <AgendaItem title="Symulator" note="Linki UTM i GA4 od zera dla marki Lumi" />
+</Agenda>
+
+<Notes>
+
+**W skrócie:** Cztery części: skąd brać dane, jak GA4 rozpoznaje ruch z social mediów, jak mierzyć działania na stronie i praca w symulatorze.
+
+**Czas:** 1 minuta.
+
+</Notes>
+
+---
+
+<Section number="01" title="Trzy źródła danych" note="Co mówi platforma, a co strona" />
+
+<Notes>
+
+**W skrócie:** Pierwsza część: czym różnią się statystyki w aplikacji, analityka strony i piksel reklamowy.
+
+**Czas:** około 5 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Dane">Kto co wie</Head>
+
+<Tools>
+  <Tool name="Statystyki platformy" by="Instagram, TikTok" tag="w aplikacji">
+    Zasięg, wyświetlenia, polubienia, zapisania, kliknięcia w link w bio.
+  </Tool>
+  <Tool name="Analityka strony" by="GA4" tag="na stronie">
+    Kto wszedł, skąd, co robił: odsłony, kliknięcia, zapisy, zakupy.
+  </Tool>
+  <Tool name="Piksel" by="Meta, TikTok" tag="dla reklam">
+    Zdarzenia ze strony wracają do platformy: optymalizacja i remarketing.
+  </Tool>
+</Tools>
+
+<Caption>Instagram wie, ile osób kliknęło link. Tylko strona wie, ile z nich kupiło.</Caption>
+
+<Notes>
+
+**W skrócie:** Są trzy źródła danych: statystyki w aplikacji, analityka strony (GA4) i piksel platformy reklamowej. Każde widzi inny kawałek ścieżki klienta.
+
+**O czym mówisz:** Statystyki platformy kończą się na kliknięciu w link. Co dzieje się dalej, wie tylko strona: GA4 zapisuje wejście i działania, a piksel odsyła informację do platformy reklamowej. Analityka social media to łączenie tych trzech źródeł.
+
+**Co widać, karta po karcie:** Statystyki platformy, czyli zasięg, wyświetlenia, reakcje i kliknięcia w link. Analityka strony, czyli wejścia, źródła i działania na stronie. Piksel, czyli zdarzenia ze strony wysyłane do Meta albo TikToka.
+
+**Pojęcia:** GA4 (Google Analytics 4) to bezpłatne narzędzie Google do analityki stron i aplikacji. Piksel to kod reklamowy na stronie, który wysyła zdarzenia do platformy. Link w bio to jedyny klikalny link w profilu na Instagramie czy TikToku.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Metryki">Metryki próżności i metryki biznesu</Head>
+
+| Metryka | Co mówi | Czy coś zarabia? |
+| --- | --- | --- |
+| Zasięg, wyświetlenia | Ile osób zobaczyło post | Nie wiadomo |
+| Polubienia, komentarze | Czy treść się podoba | Nie wiadomo |
+| Kliknięcia w link | Ile osób chciało wiedzieć więcej | Pierwszy krok |
+| Sesje z social w GA4 | Ile osób weszło na stronę | Ruch |
+| Zapisy, zakupy z social | Ile osób zostało klientami | Tak |
+
+<Notes>
+
+**W skrócie:** Zasięg i polubienia są łatwe do pokazania, ale nie mówią, czy marka zarabia. Metryki biznesu to zapisy i zakupy na stronie, przypisane do social mediów.
+
+**O czym mówisz:** Metryki próżności, po angielsku vanity metrics, dobrze wyglądają w raporcie, ale nie pomagają podejmować decyzji. Dziś ustawimy pomiar, który pozwala zejść niżej w tabeli: od kliknięcia do zapisu i zakupu.
+
+**Co widać, wiersz po wierszu:** Zasięg i wyświetlenia. Reakcje. Kliknięcia w link jako pierwszy krok. Sesje z social mediów w GA4 jako ruch. Zapisy i zakupy jako wynik biznesowy.
+
+**Pojęcia:** Sesja to jedna wizyta na stronie. Lead to kontakt potencjalnego klienta, np. zapis do newslettera. Konwersja to działanie, na którym zależy marce.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Section number="02" title="Ruch z social w GA4" note="Źródło, medium, kanał i UTM" />
+
+<Notes>
+
+**W skrócie:** Druga część: skąd GA4 wie, że wizyta przyszła z Instagrama, i co zrobić, żeby wiedział zawsze.
+
+**Czas:** około 10 minut. Jeśli grupa zna GA4, przejdź szybko.
+
+</Notes>
+
+---
+
+<Head kicker="GA4">Źródło, medium, kanał</Head>
+
+<Explain>
+  <Term word="Źródło (source)">Skąd przyszła wizyta: instagram, tiktok, newsletter, google.</Term>
+  <Term word="Medium">Jakiego rodzaju to ruch: social, paid_social, email, cpc, referral.</Term>
+  <Term word="Kanał (channel)">Grupa, do której GA4 przypisuje wizytę na podstawie źródła i medium, np. Organic Social, Paid Social, Email, Direct.</Term>
+</Explain>
+
+<Notes>
+
+**W skrócie:** GA4 opisuje każdą wizytę źródłem i medium, a z tej pary wylicza kanał. Raporty o social mediach opierają się na kanałach Organic Social i Paid Social.
+
+**O czym mówisz:** Źródło odpowiada na pytanie „skąd?”, medium na pytanie „jak?”, a kanał to szuflada, do której GA4 wrzuca wizytę według stałych reguł. Jeśli źródło i medium są złe, wizyta trafi do złej szuflady albo do „Unassigned”.
+
+**Co widać:** Trzy pojęcia z przykładami wartości.
+
+**Pojęcia:** Domyślne grupy kanałów to reguły GA4, np. Paid Social to źródło z serwisu społecznościowego i medium zawierające „paid”, „cpc” albo „ppc”. Unassigned, czyli nieprzypisane, to wizyty, których reguły nie rozpoznały.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="UTM">Link, który mówi, skąd jesteś</Head>
+
+<Anatomy
+  lang="Link w bio na Instagramie"
+  parts="lumiswiece.pl/link-w-bio?:adres strony|utm_source=instagram:źródło|&utm_medium=social:medium|&utm_campaign=bio:kampania"
+/>
+
+<Caption>Do tego opcjonalnie: utm_content (który link albo kreacja) i utm_term (słowo kluczowe).</Caption>
+
+<Notes>
+
+**W skrócie:** UTM to parametry dopisane do linku. GA4 odczytuje z nich źródło, medium i kampanię, więc wizyta z linku w bio zawsze trafi do social mediów.
+
+**O czym mówisz:** UTM-y dopisujemy do każdego linku, który publikujemy poza stroną: w bio, w poście, w reklamie, w newsletterze. Linki buduje się w kreatorze adresów kampanii, a w symulatorze jest jego odpowiednik.
+
+**Co widać, część po części:** Adres strony z bio Lumi. utm_source=instagram, czyli źródło. utm_medium=social, czyli medium. utm_campaign=bio, czyli nazwa kampanii. Pod spodem dwa parametry opcjonalne.
+
+**Pojęcia:** UTM (Urchin Tracking Module) to standard parametrów w adresie, nazwany od firmy Urchin, którą kupił Google. utm_content rozróżnia linki w jednym miejscu, np. przycisk i baner w tym samym mailu.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Kanały">Jak GA4 przypisze social media</Head>
+
+| Link | utm_source / utm_medium | Kanał w GA4 |
+| --- | --- | --- |
+| Link w bio na Instagramie | instagram / social | Organic Social |
+| Reklama na TikToku | tiktok / paid_social | Paid Social |
+| Przycisk w newsletterze | newsletter / email | Email |
+| Link bez UTM z aplikacji | (direct) / (none) | Direct |
+| Literówka: `Instagram` / `Social` | Instagram / Social | inne źródło niż „instagram” |
+
+<Notes>
+
+**W skrócie:** Para źródło i medium decyduje o kanale. Organiczne posty to medium social, reklamy to paid_social albo cpc, newsletter to email. Bez UTM ruch z aplikacji często trafia do Direct.
+
+**O czym mówisz:** Ta tabela to klucz do pierwszego zadania w symulatorze. Zwróć uwagę na ostatni wiersz: GA4 rozróżnia wielkość liter, więc „Instagram” i „instagram” to w raportach dwa różne źródła.
+
+**Co widać, wiersz po wierszu:** Bio na Instagramie to Organic Social. Reklama na TikToku to Paid Social. Newsletter to Email. Link bez UTM klikany w aplikacji to Direct. Wielkie litery tworzą osobne źródło.
+
+**Pojęcia:** Ruch bezpośredni (Direct) to wizyty, przy których GA4 nie zna źródła. Aplikacje mobilne często otwierają linki we wbudowanej przeglądarce, która nie przekazuje strony odsyłającej.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zasady">Słownik UTM marki</Head>
+
+<TwoCol>
+<Col label="Zasady" panel>
+
+- Tylko małe litery
+- Podkreślenia zamiast spacji, bez polskich znaków
+- Jeden słownik źródeł i mediów dla całego zespołu
+- Ta sama nazwa kampanii we wszystkich kanałach
+
+</Col>
+<Col label="Przykład słownika">
+
+- source: instagram, tiktok, facebook, newsletter
+- medium: social, paid_social, email, influencer
+- campaign: swieta_2026, bio, premiera_zestawu
+- content: przycisk, baner, story_1
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** UTM-y działają tylko wtedy, gdy cały zespół pisze je tak samo. Dlatego marka ma swój słownik i stałe zasady zapisu.
+
+**O czym mówisz:** Najczęstszy problem w raportach to ten sam kanał zapisany na pięć sposobów: Instagram, instagram, IG, insta, ig_story. Wspólny słownik w arkuszu rozwiązuje to raz na zawsze.
+
+**Co widać:** Po lewej zasady: małe litery, podkreślenia, bez polskich znaków, wspólny słownik, ta sama nazwa kampanii wszędzie. Po prawej przykładowy słownik dla Lumi.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Section number="03" title="Zdarzenia i Tag Manager" note="Co ludzie robią na stronie" />
+
+<Notes>
+
+**W skrócie:** Trzecia część: jak mierzyć działania na stronie (kliknięcia, zapisy, zakupy) i jak ustawić to bez programisty w Google Tag Managerze.
+
+**Czas:** około 13 minut.
+
+</Notes>
+
+---
+
+<Head kicker="GA4">Zdarzenie i parametry</Head>
+
+| Część | Przykład | Co to jest |
+| --- | --- | --- |
+| Nazwa zdarzenia | `social_click` | Co się stało: kliknięcie w link do social mediów |
+| Parametr `platform` | `instagram` | Do którego serwisu |
+| Parametr `link_url` | `https://www.instagram.com/lumi.swiece` | Dokąd prowadził link |
+
+<Caption>Najważniejsze zdarzenia oznaczamy w GA4 jako kluczowe (np. generate_lead, purchase).</Caption>
+
+<Notes>
+
+**W skrócie:** GA4 zapisuje wszystko jako zdarzenia z parametrami. Zdarzenia, które są celem marki, oznacza się jako kluczowe.
+
+**O czym mówisz:** Wyświetlenie strony to zdarzenie page_view, zapis do newslettera to generate_lead, zakup to purchase. Własne zdarzenia, np. social_click, nazywamy małymi literami z podkreśleniami. Parametry dodają szczegóły: który serwis, jaki adres.
+
+**Co widać:** Zdarzenie social_click i dwa parametry: platform z nazwą serwisu i link_url z adresem klikniętego linku.
+
+**Pojęcia:** Kluczowe zdarzenie (dawniej konwersja) to zdarzenie oznaczone w GA4 jako ważne dla biznesu. Parametr to dodatkowa informacja przy zdarzeniu.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="GTM">Tag Manager w trzech klockach</Head>
+
+<Tools>
+  <Tool name="Tag" by="co wysłać" tag="np. zdarzenie GA4">
+    Kod, który wysyła dane: tag Google, zdarzenie GA4, piksel.
+  </Tool>
+  <Tool name="Reguła" by="kiedy" tag="trigger">
+    Każda strona, kliknięcie w link, wysłanie formularza.
+  </Tool>
+  <Tool name="Zmienna" by="z czym" tag="wartość">
+    Identyfikator pomiaru, adres klikniętego linku, numer formularza.
+  </Tool>
+</Tools>
+
+<Caption>Kontener GTM wkleja się na stronę raz. Potem tagi dodaje marketer i testuje je w podglądzie.</Caption>
+
+<Notes>
+
+**W skrócie:** Google Tag Manager to narzędzie do dodawania kodów pomiarowych bez programisty. Składa się z tagów (co wysłać), reguł (kiedy) i zmiennych (z czym).
+
+**O czym mówisz:** Zamiast prosić programistę o każdy kod, marketer dodaje tagi w Tag Managerze, sprawdza je w trybie podglądu i publikuje wersję kontenera. Każdą wersję można cofnąć.
+
+**Co widać, karta po karcie:** Tag, czyli co wysłać. Reguła, czyli kiedy. Zmienna, czyli jakie dane. Pod spodem: kontener wklejony raz.
+
+**Pojęcia:** Kontener to zestaw tagów, reguł i zmiennych jednej strony, z identyfikatorem GTM-…. Obszar roboczy to wersja robocza; odwiedzający widzą zmiany dopiero po publikacji.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 1">Tag Google: GA4 na każdej stronie</Head>
+
+<TwoCol>
+<Col label="Ustawienia" panel>
+
+- Typ tagu: **Tag Google**
+- Identyfikator tagu: `G-…` ze strumienia danych
+- Reguła: wbudowana **Wszystkie strony**
+- Sam wysyła `page_view`
+
+</Col>
+<Col label="Dobra praktyka">
+
+- Identyfikator w zmiennej typu **Stała**
+- Jeden tag Google, nie dwa
+- Zgoda: wbudowana (Consent Mode)
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Pierwszy tag każdego wdrożenia GA4 to tag Google z identyfikatorem pomiaru na regule „Wszystkie strony”. Sam wysyła page_view przy każdym wczytaniu strony.
+
+**O czym mówisz:** Identyfikator G-… znajdziesz w GA4: Administracja → Strumienie danych. Zapisz go w zmiennej typu „Stała”, bo użyjesz go też w każdym tagu zdarzenia. Dwa tagi Google na stronie to podwójne odsłony.
+
+**Co widać:** Po lewej ustawienia tagu, po prawej dobre praktyki: identyfikator w zmiennej, jeden tag Google, wbudowane sprawdzanie zgody.
+
+**Pojęcia:** Identyfikator pomiaru (Measurement ID) wskazuje strumień danych w usłudze GA4. Consent Mode to mechanizm, w którym tagi Google przy braku zgody wysyłają tylko anonimowy sygnał bez plików cookie.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 2">Kliknięcie w link do social mediów</Head>
+
+<TwoCol>
+<Col label="Reguła" panel>
+
+- Typ: **Kliknięcie – tylko linki**
+- Niektóre kliknięcia linków
+- `Click URL` pasuje do wyrażenia regularnego `instagram|tiktok|pinterest`
+
+</Col>
+<Col label="Tag">
+
+- **Google Analytics: zdarzenie GA4**
+- Nazwa: `social_click`
+- Parametry: `platform`, `link_url = {{Click URL}}`
+
+</Col>
+</TwoCol>
+
+<Caption>Zmienne kliknięć są domyślnie wyłączone: Zmienne → Zmienne wbudowane → Skonfiguruj.</Caption>
+
+<Notes>
+
+**W skrócie:** Kliknięcie w link do Instagrama mierzymy regułą „Kliknięcie – tylko linki” z warunkiem na adres linku i tagiem zdarzenia GA4 social_click.
+
+**O czym mówisz:** Reguła „wszystkie kliknięcia” bez warunku uruchomi zdarzenie przy każdym kliknięciu na stronie, co psuje dane. Warunek na Click URL ogranicza je do linków do serwisów społecznościowych. Parametr platform można wypełnić tabelą przeglądową, która z adresu robi nazwę serwisu.
+
+**Co widać:** Po lewej reguła: tylko linki, warunek z wyrażeniem regularnym. Po prawej tag zdarzenia GA4 z nazwą i parametrami. Pod spodem przypomnienie o włączeniu zmiennych kliknięć.
+
+**Pojęcia:** Wyrażenie regularne (RegEx) to wzorzec tekstu; znak | oznacza „albo”. Click URL to wbudowana zmienna z adresem klikniętego linku. Tabela przeglądowa zamienia wartość wejściową na inną według tabeli.
+
+**Pułapki:** Link do Instagrama w artykule ma tekst „nasz Instagram”, więc parametr z Click Text nie zawsze da „instagram”.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 3">Zapis do newslettera: generate_lead</Head>
+
+<TwoCol>
+<Col label="Reguła" panel>
+
+- Typ: **Przesłanie formularza**
+- Niektóre formularze: `Form ID` równa się `newsletter-form`
+
+</Col>
+<Col label="Tag">
+
+- Zdarzenie GA4: `generate_lead`
+- W GA4 oznacz jako **kluczowe zdarzenie**
+- Jeden tag, nie dwa na to samo działanie
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Zapis do newslettera mierzymy regułą „Przesłanie formularza” z warunkiem na identyfikator formularza i zdarzeniem GA4 generate_lead.
+
+**O czym mówisz:** generate_lead to zalecana przez Google nazwa zdarzenia leadu. Strona Lumi wypycha też zdarzenie newsletter_signup, więc można użyć reguły „Zdarzenie niestandardowe”. Ważne, żeby wybrać jedną drogę: dwa tagi na to samo działanie podwoją leady.
+
+**Co widać:** Po lewej reguła z warunkiem Form ID. Po prawej tag zdarzenia generate_lead, oznaczenie jako kluczowe i zasada jednego tagu.
+
+**Pojęcia:** Form ID to wbudowana zmienna z atrybutem id formularza. Lead to kontakt potencjalnego klienta.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Krok 4">Sklep: lejek zakupowy z warstwy danych</Head>
+
+<NodeFlow nodes="view_item:strona produktu|add_to_cart:dodanie do koszyka|begin_checkout:strona zamówienia|purchase:zakup z przychodem" />
+
+<Caption>Sklep wypycha te zdarzenia do warstwy danych. Tag GA4 z opcją „Wysyłaj dane e-commerce” bierze produkty, wartość i numer zamówienia.</Caption>
+
+<Notes>
+
+**W skrócie:** Lejek zakupowy w GA4 to cztery zdarzenia: produkt, koszyk, zamówienie, zakup. Sklep wypycha je do warstwy danych, a Tag Manager przekazuje je do GA4 z danymi e-commerce.
+
+**O czym mówisz:** Warstwa danych (dataLayer) to miejsce, w którym strona zapisuje, co się stało, np. zakup z numerem, wartością i produktami. W tagu zdarzenia GA4 wystarczy zaznaczyć „Wysyłaj dane e-commerce”. Purchase musi być na regule „Zdarzenie niestandardowe: purchase”, a nie na wyświetleniu strony podziękowania, bo wtedy danych jeszcze nie ma.
+
+**Co widać, krok po kroku:** view_item na stronie produktu, add_to_cart po dodaniu do koszyka, begin_checkout na stronie zamówienia, purchase po zakupie z przychodem.
+
+**Pojęcia:** transaction_id to numer zamówienia; GA4 po nim usuwa duplikaty. items to lista produktów z nazwą, ceną i ilością.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Test">Podgląd i DebugView</Head>
+
+<Tools>
+  <Tool name="Tag Assistant" by="podgląd GTM" tag="co się uruchomiło">
+    Oś zdarzeń, tagi uruchomione i nie, wartości zmiennych.
+  </Tool>
+  <Tool name="DebugView" by="GA4" tag="co dotarło">
+    Zdarzenia z parametrami, źródło i medium wizyty.
+  </Tool>
+</Tools>
+
+<Caption>W symulatorze wejdź do podglądu z linku z UTM i sprawdź kanał w zakładce GA4.</Caption>
+
+<Notes>
+
+**W skrócie:** Przed publikacją każdy tag sprawdzamy w trybie podglądu: Tag Assistant pokazuje, co się uruchomiło, a DebugView w GA4, co dotarło.
+
+**O czym mówisz:** W symulatorze oba widoki są obok strony: po lewej strona Lumi, po prawej Tag Assistant z zakładkami, w tym zakładką GA4, która pokazuje źródło, medium i kanał wizyty.
+
+**Co widać:** Dwa narzędzia: Tag Assistant z osią zdarzeń i DebugView z zdarzeniami i źródłem wizyty.
+
+**Pojęcia:** DebugView to widok w GA4 (Administracja → DebugView), który pokazuje zdarzenia z urządzeń w trybie debugowania na żywo.
+
+**Czas:** 1 minuta.
+
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 7 min">Od linku w bio do zdarzenia</Head>
+
+1. **Kreator UTM:** link w bio, potem „Otwórz w podglądzie”.
+2. **Zakładka GA4:** źródło, medium i kanał wizyty.
+3. **Tag Google** na regule „Wszystkie strony”.
+4. **Podgląd:** kliknięcie w link do TikToka i oś zdarzeń.
+5. **Zmienne:** Click URL przy zdarzeniu „Kliknięcie linku”.
+
+<Notes>
+
+**W skrócie:** Pokaz na żywo: link z UTM, kanał w GA4, tag Google i podgląd kliknięcia w link do social mediów.
+
+**Co pokazujesz, krok po kroku:** W piaskownicy otwórz zadanie „Linki do kampanii”. Wypełnij link w bio i kliknij „Otwórz w podglądzie”: zakładka GA4 pokaże źródło instagram, medium social i kanał Organic Social. Potem w zadaniu „GA4 od zera” utwórz tag Google na regule „Wszystkie strony”, otwórz podgląd i kliknij link do TikToka w stopce. Pokaż w osi zdarzenia „Kliknięcie” i „Kliknięcie linku”, a w zakładce „Zmienne” wartość Click URL (najpierw trzeba ją włączyć).
+
+**Czas:** 7 minut.
+
+</Notes>
+
+---
+
+<Section number="04" title="Symulator Menedżera tagów" note="Lumi: UTM, GA4 od zera, zakup, naprawa" />
+
+<Notes>
+
+**W skrócie:** Czwarta część: samodzielna praca w symulatorze, każdy we własnym kontenerze.
+
+**Czas:** około 50 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Start">Jak dołączyć</Head>
+
+1. Wejdź na **study.growthhacking.pl/gra**
+2. Wpisz **kod z rzutnika**, podaj nick, wybierz grupę
+3. **Zapisz PIN**: z nim wrócisz z innego komputera
+4. Otwórz zadanie i przeczytaj **brief i plan pomiaru**
+5. Testuj w **Podglądzie**, publikuj przyciskiem **Prześlij**
+
+<Notes>
+
+**W skrócie:** Dołączenie kodem z rzutnika. Każdy pracuje we własnym kontenerze, zapisywanym automatycznie; ocenę daje publikacja.
+
+**O czym mówisz:** Ocena sprawdza, co tagi naprawdę wysłały na kilku ścieżkach po stronie Lumi. Druga publikacja obniża maksimum punktów o 10%, więc najpierw podgląd.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 1 · Linki do kampanii" time="15 min" result="Trzy linki z UTM: bio na Instagramie (Organic Social), reklama TikTok (Paid Social), newsletter (Email).">
+
+1. Otwórz **Linki UTM** w menu po lewej.
+2. Zbuduj link w bio, link reklamy TikTok i link przycisku w newsletterze.
+3. Każdy otwórz w **Podglądzie** i sprawdź kanał w zakładce **GA4**.
+4. Popraw, aż kanały się zgadzają, i **opublikuj**.
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Pierwsze zadanie: trzy linki z UTM i sprawdzenie w podglądzie, do którego kanału GA4 je przypisze.
+
+**Na co zwrócić uwagę:** Czy reklama TikTok ma medium z „paid” albo „cpc” (Paid Social), a nie social. Czy newsletter ma utm_content, który odróżnia przycisk od baneru. Czy wszystko jest małymi literami.
+
+**Typowe problemy:** utm_source=Instagram z wielkiej litery, utm_medium=tiktok_ads (nie zawiera „paid” ani „cpc”, więc kanał Unassigned), spacje w nazwie kampanii.
+
+**Czas:** 15 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 2 · GA4 od zera" time="30 min" result="Opublikowany kontener: page_view na każdej stronie, social_click z platform i link_url, generate_lead z newslettera.">
+
+1. Zmienna **Stała** z identyfikatorem pomiaru.
+2. **Tag Google** na regule „Wszystkie strony”.
+3. Włącz zmienne **Click URL** i **Form ID**.
+4. **social_click** na „Kliknięcie – tylko linki” z warunkiem na Click URL.
+5. **generate_lead** na „Przesłanie formularza” newslettera.
+6. Sprawdź w **Podglądzie** linki w stopce i w artykule, potem **opublikuj**.
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Drugie zadanie: pełne wdrożenie GA4 od zera dla Lumi.
+
+**Na co zwrócić uwagę:** Czy social_click nie uruchamia się przy kliknięciu w zwykły link (np. „Czytaj na blogu”). Czy parametr platform daje „instagram” także dla linku w artykule. Czy generate_lead jest raz, a nie dwa razy.
+
+**Typowe problemy:** Brak zmiennej Click URL na liście warunków, bo jest wyłączona. Reguła „Kliknięcie – wszystkie elementy” bez warunku. Dwa tagi generate_lead (formularz i zdarzenie newsletter_signup).
+
+**Czas:** 30 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 3 · Zakup w GA4" time="25 min" result="view_item, add_to_cart, begin_checkout i purchase z przychodem, numerem zamówienia i produktami.">
+
+Tag Google już działa. Dodaj zdarzenia lejka zakupowego z danymi e-commerce z warstwy danych. Przejdź w podglądzie dwa różne zakupy i sprawdź w zakładce GA4, czy purchase ma właściwą wartość i numer zamówienia.
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Trzecie zadanie dla szybszych albo na kolejne zajęcia: lejek zakupowy w GA4.
+
+**Na co zwrócić uwagę:** Czy purchase jest na zdarzeniu niestandardowym, a nie na wyświetleniu strony podziękowania. Można zrobić cztery tagi albo jeden z nazwą zdarzenia `{{Event}}` i regułą z wyrażeniem regularnym.
+
+**Czas:** 25 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 4 · Napraw GA4 w Lumi" time="20 min" result="Pięć błędów znalezionych w podglądzie i poprawionych.">
+
+Znajomy „ustawił GA4”, ale w raportach są odsłony tylko strony głównej, zdarzenia trafiają gdzie indziej, kliknięć jest za dużo, leadów podwójnie, a zakupy są bez przychodu. Znajdź pięć błędów i je popraw.
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Czwarte zadanie: diagnoza zepsutego wdrożenia GA4.
+
+**Błędy w kontenerze:** tag Google na regule „Strona główna”, identyfikator w zdarzeniach z literówką (Z zamiast 2), social_click na wszystkich kliknięciach, dwa tagi generate_lead, purchase na wyświetleniu strony podziękowania.
+
+**Czas:** 20 minut.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec"
+  title="Zasięg to dopiero początek"
+  lead="Analityka social media zaczyna się tam, gdzie kończą się statystyki aplikacji: na stronie, przy zapisie i zakupie."
+/>
+
+<Notes>
+
+**W skrócie:** Zamknięcie: statystyki platform pokazują zasięg, a o wyniku biznesowym mówi pomiar na stronie: UTM, zdarzenia i konwersje.
+
+**O czym mówisz:** Otwórz panel albo rzutnik i omów najczęstsze błędy grupy. Zwykle są to medium reklamy TikTok, wielkie litery w UTM i social_click na wszystkich kliknięciach.
+
+**Pytanie do sali:** Lumi publikuje 5 postów tygodniowo na Instagramie i 3 filmy na TikToku. Jakie trzy liczby pokazalibyście właścicielce co miesiąc?
+
+**Czas:** 8 minut.
+
+</Notes>
