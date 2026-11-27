@@ -217,3 +217,12 @@ describe("schemat obszaru roboczego", () => {
     expect(parseDoc({ container: { tags: "x" } })).toBeNull();
   });
 });
+
+describe("reguły wbudowane", () => {
+  it("tag na wbudowanej regule „Wszystkie strony” działa bez własnej reguły", () => {
+    const c = container("GTM-T", "t", { tags: [tag("g1", "PV", "metaPixel", { pixelId: P, eventName: "PageView" }, ["_all_pages"], { consent: "none" })] });
+    expect(validateContainer(c).filter((i) => i.level === "error")).toEqual([]);
+    const run = runJourney(c, "szprycha", [{ kind: "visit", url: "https://szprycha.pl/" }, { kind: "click", key: "nav-list" }]);
+    expect(run.hits.filter((h) => h.event === "PageView")).toHaveLength(2);
+  });
+});

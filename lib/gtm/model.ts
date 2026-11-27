@@ -257,5 +257,20 @@ export function newId(prefix: string, taken: { id: string }[]): string {
   return `${prefix}${i}`;
 }
 
+/** Reguły wbudowane, dostępne w każdym kontenerze (jak „All Pages” w GTM). Nie zapisujemy ich w kontenerze. */
+export const BUILT_IN_TRIGGERS: Trigger[] = [
+  { id: "_all_pages", name: "Wszystkie strony", type: "pageview", fireOn: "all", conditions: [] },
+  { id: "_init", name: "Zdarzenie inicjujące – wszystkie strony", type: "init", fireOn: "all", conditions: [] },
+  { id: "_consent_init", name: "Inicjacja zgody – wszystkie strony", type: "consentInit", fireOn: "all", conditions: [] },
+];
+
+export function allTriggers(c: Container): Trigger[] {
+  return [...BUILT_IN_TRIGGERS, ...c.triggers];
+}
+
+export function isBuiltInTrigger(id: string): boolean {
+  return BUILT_IN_TRIGGERS.some((t) => t.id === id);
+}
+
 export const DENIED: ConsentState = { ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
 export const GRANTED: ConsentState = { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" };

@@ -7,6 +7,7 @@ import { TAG_DEFS, TRIGGER_DEFS, refsIn } from "./defs";
 import {
   DENIED,
   GRANTED,
+  allTriggers,
   type BuiltIn,
   type Condition,
   type ConditionCheck,
@@ -268,13 +269,13 @@ function process(s: Session, inc: Incoming) {
 
   // reguły, które zaszły przy tym zdarzeniu
   const matched = new Map<string, TriggerCheck>();
-  for (const t of s.container.triggers) {
+  for (const t of allTriggers(s.container)) {
     if (t.type === "group") continue;
     const chk = checkTrigger(t, ctx);
     matched.set(t.id, chk);
     if (chk.ok && !s.seenOnPage.includes(t.id)) s.seenOnPage.push(t.id);
   }
-  for (const t of s.container.triggers) {
+  for (const t of allTriggers(s.container)) {
     if (t.type !== "group") continue;
     const members = t.groupIds ?? [];
     const done = members.length > 0 && members.every((id) => s.seenOnPage.includes(id));
@@ -808,7 +809,7 @@ export function validateContainer(c: Container): ContainerIssue[] {
       for (const ref of texts.flatMap(refsIn)) if (!knownVar(c, ref)) out.push({ level: "error", where: `Tag „${t.name}”`, message: `Nieznana zmienna {{${ref}}}` });
     }
     if (!t.firing.length) out.push({ level: "warning", where: `Tag „${t.name}”`, message: "Tag nie ma reguły uruchamiającej i nigdy się nie uruchomi" });
-    for (const id of [...t.firing, ...t.blocking]) if (!c.triggers.some((x) => x.id === id)) out.push({ level: "error", where: `Tag „${t.name}”`, message: "Tag używa usuniętej reguły" });
+    for (const id of [...t.firing, ...t.blocking]) if (!allTriggers(c).some((x) => x.id === id)) out.push({ level: "error", where: `Tag „${t.name}”`, message: "Tag używa usuniętej reguły" });
   }
   for (const t of c.triggers) {
     if (names.has(`trigger:${t.name}`)) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Dwie reguły mają tę samą nazwę" });
