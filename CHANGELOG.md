@@ -2,6 +2,20 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.63.1] - 2026-11-27
+
+### Security
+- Symulator Menedżera tagów: wyrażenia regularne studentów sprawdzane przed oceną na serwerze (bez zagnieżdżonych kwantyfikatorów i odwołań wstecznych, maks. 200 znaków), wartości zmiennych ucinane do 2000 znaków, obszar roboczy maks. 200 KB i 10 wersji. Ocena kontenera, którego nie da się przejść, daje 0 zamiast błędu.
+- CSV wyników: escapowanie wartości zaczynających się od tabulatora i CR.
+
+### Fixed
+- Silnik zgodny z GTM: warstwa danych łączy tablice po indeksach i zagnieżdża klucze z kropką; zmienne Click/Form trzymają ostatni element; selektor CSS tylko dla Click Element / Form Element; zmienna URL ze źródłem bez wartości daje undefined; tag łączący konwersje zapisuje gclid dopiero po zgodzie ad_storage.
+- Walidacja przy „Prześlij”: błędne i niebezpieczne wyrażenia regularne, „Niektóre…” bez warunków, nieznane zmienne w zmiennych, usunięte reguły w grupie.
+- Ocena: social_click na „Kliknięcie – wszystkie elementy” z warunkiem jest poprawny; generate_lead na wszystkich formularzach traci punkty; UTM wpisane od razu w adres i ukośnik na końcu są akceptowane; InitiateCheckout sprawdza wartość; kanały GA4 w kolejności reguł GA4 (Paid Other, formy domenowe).
+- „Napraw GA4” bez ukrytego szóstego błędu; TikTok: zdarzenie Purchase (dawniej CompletePayment) i Lead na liście.
+- Panel, rzutnik i CSV nie pobierają szkiców i wersji; publikacja z blokadą optymistyczną; kopia lokalna szkicu z kodem gry i nickiem.
+- Decki sma-cw-6 i asm-cw-1: TikTok Purchase, Consent Mode (tryb zaawansowany i podstawowy), kanał przy `tiktok_ads`, reguła Paid Social, bilans czasu do 90 minut, drobne poprawki językowe. Raport: `AUDYT-gtm-2026-11-27.md`.
+
 ## [0.63.0] - 2026-11-27
 
 ### Added

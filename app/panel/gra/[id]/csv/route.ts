@@ -10,7 +10,7 @@ import { sessionById, standingsOf, teamsOf } from "@/lib/game/data";
 
 /** Komórka CSV. Tekst zaczynający się od = + - @ dostaje apostrof, żeby arkusz nie potraktował go jak formuły (nick „-2+3”). */
 const cell = (v: string | number) => {
-  const text = typeof v === "string" && /^[=+\-@]/.test(v) ? `'${v}` : String(v);
+  const text = typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v);
   return `"${text.replaceAll('"', '""')}"`;
 };
 

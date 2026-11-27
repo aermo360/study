@@ -29,9 +29,11 @@ const BUY = [
 ];
 
 describe("silnik GTM", () => {
-  it("łączy model danych jak GTM: obiekty rekurencyjnie, null i tablice nadpisują", () => {
+  it("łączy model danych jak GTM: obiekty i tablice rekurencyjnie (tablice po indeksach), null nadpisuje, klucze z kropką zagnieżdża", () => {
     const m = merge(merge({ a: { x: 1, y: [1, 2] } }, { a: { y: [3] } }), { b: 1 });
-    expect(m).toEqual({ a: { x: 1, y: [3] }, b: 1 });
+    expect(m).toEqual({ a: { x: 1, y: [3, 2] }, b: 1 });
+    expect(merge({ items: [{ id: "a", name: "x" }, { id: "b" }] }, { items: [{ id: "c" }] })).toEqual({ items: [{ id: "c", name: "x" }, { id: "b" }] });
+    expect(merge({}, { "gtm.scrollThreshold": 50, event: "gtm.scrollDepth" })).toEqual({ gtm: { scrollThreshold: 50 }, event: "gtm.scrollDepth" });
     expect(merge(m, { a: null }).a).toBeNull();
     expect(getPath({ e: { items: [{ id: "k" }] } }, "e.items.0.id")).toBe("k");
   });
@@ -224,5 +226,108 @@ describe("reguły wbudowane", () => {
     expect(validateContainer(c).filter((i) => i.level === "error")).toEqual([]);
     const run = runJourney(c, "szprycha", [{ kind: "visit", url: "https://szprycha.pl/" }, { kind: "click", key: "nav-list" }]);
     expect(run.hits.filter((h) => h.event === "PageView")).toHaveLength(2);
+  });
+});
+
+describe("poprawki z audytu", () => {
+  it("odrzuca niebezpieczne i błędne wyrażenia regularne, a walidacja je zgłasza", async () => {
+    const { safeRegex } = await import("./engine");
+    expect(safeRegex("(a+)+$", "")).toBeNull();
+    expect(safeRegex("(.*)*x", "")).toBeNull();
+    expect(safeRegex("([", "")).toBeNull();
+    expect(safeRegex("instagram\\.com|tiktok\\.com", "")).not.toBeNull();
+    expect(safeRegex("^(.*cp.*|ppc)$", "")).not.toBeNull();
+    const c = shopContainer((c) => c.triggers.push(trig.pages("t9", "zła", [cond("Page URL", "regex", "(a+)+$")])));
+    expect(validateContainer(c).some((i) => i.message.includes("wyrażeniem regularnym"))).toBe(true);
+  });
+
+  it("długie wartości zmiennych są obcinane (brak rozdmuchania pamięci)", () => {
+    const big = "x".repeat(1000);
+    const c = container("GTM-T", "t", {
+      variables: [v.constant("v1", "A", big), v.lookup("v2", "B", "{{Page Path}}", [], "{{A}}{{A}}{{A}}{{A}}{{A}}"), v.lookup("v3", "C", "{{Page Path}}", [], "{{B}}{{B}}{{B}}{{B}}")],
+      tags: [tag("g1", "x", "metaPixel", { pixelId: P, eventName: "PageView", objectProps: rows(["c", "{{C}}"]) }, ["_all_pages"], { consent: "none" })],
+    });
+    const run = runJourney(c, "szprycha", [{ kind: "visit", url: "https://szprycha.pl/" }]);
+    expect(String(run.hits[0].params.c).length).toBeLessThanOrEqual(2000);
+  });
+
+  it("tag łączący konwersje nie zapisuje gclid bez zgody ad_storage", () => {
+    const c = container("GTM-T", "t", {
+      triggers: [trig.custom("t1", "purchase", "purchase")],
+      tags: [
+        tag("g1", "linker", "conversionLinker", {}, ["_all_pages"]),
+        tag("g2", "ads", "adsConversion", { conversionId: "1083746529", conversionLabel: "abc" }, ["t1"]),
+      ],
+    });
+    const steps = [
+      { kind: "visit" as const, url: "https://szprycha.pl/produkt/kask-lekki-mips?gclid=X" },
+      { kind: "click" as const, key: "consent-reject" },
+      { kind: "click" as const, key: "add-to-cart" },
+      { kind: "click" as const, key: "go-cart" },
+      { kind: "click" as const, key: "checkout" },
+      { kind: "submit" as const, key: "checkout" },
+    ];
+    expect(runJourney(c, "szprycha", steps).hits.find((h) => h.platform === "ads")?.params.gclid_cookie).toBe(false);
+    const ok = runJourney(c, "szprycha", steps.map((x) => (x.kind === "click" && x.key === "consent-reject" ? { ...x, key: "consent-all" } : x)));
+    expect(ok.hits.find((h) => h.platform === "ads")?.params.gclid_cookie).toBe(true);
+  });
+
+  it("zmienne kliknięcia trzymają ostatni element (custom event add_to_cart z warunkiem Click ID)", () => {
+    const c = container("GTM-T", "t", {
+      builtIns: ["Click ID"],
+      triggers: [trig.custom("t1", "atc", "add_to_cart", [cond("Click ID", "equals", "add-to-cart")])],
+      tags: [tag("g1", "x", "metaPixel", { pixelId: P, eventName: "AddToCart" }, ["t1"], { consent: "none" })],
+    });
+    const run = runJourney(c, "szprycha", [{ kind: "visit", url: "https://szprycha.pl/produkt/kask-lekki-mips" }, { kind: "click", key: "add-to-cart" }]);
+    expect(run.hits.filter((h) => h.event === "AddToCart")).toHaveLength(1);
+  });
+
+  it("selektor CSS działa tylko na Click Element, nie na Click Classes", () => {
+    const el = { tag: "button", id: "x", classes: "btn add-to-cart", href: "", target: "", text: "" };
+    expect(compare({ variable: "Click Classes", op: "css", value: ".add-to-cart" }, "btn add-to-cart")).toBe(false);
+    expect(cssMatch(".add-to-cart", el)).toBe(true);
+  });
+});
+
+describe("poprawki scenariuszy z audytu", () => {
+  it("social_click na „Kliknięcie – wszystkie elementy” z warunkiem Click URL jest dobry", () => {
+    const s = gtmScenario("gtm-ga4-lumi")!;
+    const d = clone(s.reference);
+    d.container.triggers.push(trig.clickAll("t9", "klik social", [cond("Click URL", "regex", "instagram|tiktok|pinterest")]));
+    d.container.tags.find((t) => t.name === "GA4 - social_click")!.firing = ["t9"];
+    const g = gradeDoc(s, d);
+    expect(g.items.filter((i) => !i.ok).map((i) => i.id)).toEqual([]);
+  });
+
+  it("generate_lead na wszystkich formularzach traci punkty (zamówienie to też formularz)", () => {
+    const s = gtmScenario("gtm-ga4-lumi")!;
+    const d = clone(s.reference);
+    d.container.triggers.find((t) => t.name === "Formularz - newsletter")!.fireOn = "all";
+    expect(gradeDoc(s, d).items.find((i) => i.id === "ga-lead")!.ok).toBe(false);
+  });
+
+  it("UTM wpisane od razu w adres i ukośnik na końcu są akceptowane", () => {
+    const s = gtmScenario("gtm-utm-lumi")!;
+    const d = clone(s.reference);
+    const ig = d.utm.find((l) => l.id === "ig-bio")!;
+    Object.assign(ig, { url: "https://lumiswiece.pl/link-w-bio/?utm_source=instagram&utm_medium=social&utm_campaign=bio", source: "", medium: "", campaign: "" });
+    expect(gradeDoc(s, d).pct).toBe(100);
+  });
+
+  it("kanały GA4 w kolejności reguł GA4", () => {
+    expect(channelGroup("facebook", "email")).toBe("Organic Social");
+    expect(channelGroup("email", "cpc")).toBe("Paid Other");
+    expect(channelGroup("tiktok.com", "paid_social")).toBe("Paid Social");
+    expect(channelGroup("instagram.com", "referral")).toBe("Organic Social");
+    expect(channelGroup("yahoo", "cpc")).toBe("Paid Search");
+    expect(channelGroup("tiktok", "social_paid")).toBe("Organic Social");
+    expect(channelGroup("tiktok", "tiktok_ads")).toBe("Organic Social");
+  });
+
+  it("InitiateCheckout bez wartości traci część punktów", () => {
+    const s = gtmScenario("gtm-meta-szprycha")!;
+    const d = clone(s.reference);
+    d.container.tags.find((t) => t.name === "Meta - InitiateCheckout")!.params.objectProps = [];
+    expect(gradeDoc(s, d).items.find((i) => i.id === "meta-checkout")!.ok).toBe(false);
   });
 });

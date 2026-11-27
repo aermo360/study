@@ -58,6 +58,9 @@ export type Session = {
   gclidStored: boolean;
   /** Ostatnie zewnętrzne otwarcie (np. Instagram w nowej karcie), do pokazania w podglądzie. */
   lastExternal: string | null;
+  /** Jak w GTM: zmienne Click … i Form … trzymają ostatni element do następnego kliknięcia (na tej stronie). */
+  lastClick: ElementInfo | null;
+  lastForm: FormInfo | null;
 };
 
 const MAX_EVENTS = 400;
@@ -81,6 +84,8 @@ export function startSession(container: Container, siteId: SiteId, init?: Partia
     scrollMax: 0,
     gclidStored: false,
     lastExternal: null,
+    lastClick: null,
+    lastForm: null,
   };
 }
 
@@ -118,6 +123,7 @@ export function step(prev: Session, st: Step): Session {
     const e = s.page.elements.find((x) => x.key === st.key);
     if (!e) return s;
     const info = elementInfo(e, s.page);
+    s.lastClick = info;
     process(s, { event: "gtm.click", label: "Kliknięcie", push: { event: "gtm.click" }, element: info });
     if (isLink(e)) process(s, { event: "gtm.linkClick", label: "Kliknięcie linku", push: { event: "gtm.linkClick" }, element: info });
     const res = site.click(st.key, s.page, s.state);
@@ -142,6 +148,8 @@ function load(s: Session, url: string, referrer: string) {
   s.seenOnPage = [];
   s.groupsOnPage = [];
   s.scrollMax = 0;
+  s.lastClick = null;
+  s.lastForm = null;
   s.consent = { ...DENIED };
   message(s, "Zgoda (domyślna)", "consent_default");
   if (s.state.consent) {
@@ -154,18 +162,23 @@ function load(s: Session, url: string, referrer: string) {
   for (const p of page.onLoad) pushObject(s, p);
   process(s, { event: "gtm.dom", label: "Element DOM dostępny", push: { event: "gtm.dom" } });
   process(s, { event: "gtm.load", label: "Wczytanie okna", push: { event: "gtm.load" } });
-  if (/[?&]gclid=/.test(page.url) && s.firedOnPage.some((id) => s.container.tags.find((t) => t.id === id)?.type === "conversionLinker")) s.gclidStored = true;
 }
 
 function after(s: Session, res: ActionResult, page: PageModel): Session {
   s.state = res.state;
   if (res.formKey) {
     const f = page.forms.find((x) => x.key === res.formKey);
-    if (f) process(s, { event: "gtm.formSubmit", label: "Przesłanie formularza", push: { event: "gtm.formSubmit" }, form: formInfo(f, page) });
+    if (f) {
+      s.lastForm = formInfo(f, page);
+      process(s, { event: "gtm.formSubmit", label: "Przesłanie formularza", push: { event: "gtm.formSubmit" }, form: s.lastForm });
+    }
   }
   if (res.consent) {
     s.consent = consentFor(res.consent);
     message(s, "Zgoda (aktualizacja)", "consent_update");
+    // Consent Mode: tag łączący, który już się uruchomił na tej stronie, po zgodzie ad_storage zapisuje gclid z adresu.
+    const linkerFired = s.firedOnPage.some((id) => s.container.tags.find((t) => t.id === id)?.type === "conversionLinker");
+    if (s.consent.ad_storage === "granted" && linkerFired && /[?&]gclid=/.test(page.url)) s.gclidStored = true;
     pushObject(s, {
       event: "consent_update",
       consent_analytics: s.consent.analytics_storage,
@@ -348,7 +361,7 @@ function checkTrigger(t: Trigger, ctx: Ctx): TriggerCheck {
     if (!name) typeOk = false;
     else if (t.eventRegex) {
       try {
-        typeOk = new RegExp(name).test(ev);
+        typeOk = safeRegex(name, "")?.test(ev) ?? false;
       } catch {
         typeOk = false;
       }
@@ -395,14 +408,11 @@ export function compare(c: Condition, actual: string, ctx?: Ctx): boolean {
       case "notRegex":
       case "regexI":
       case "notRegexI":
-        try {
-          return new RegExp(v, c.op === "regexI" || c.op === "notRegexI" ? "i" : "").test(actual);
-        } catch {
-          return false;
-        }
+        return safeRegex(v, c.op === "regexI" || c.op === "notRegexI" ? "i" : "")?.test(actual.slice(0, MAX_TEXT)) ?? false;
       case "css":
       case "notCss": {
-        const target = c.variable.startsWith("Form") ? ctx?.ev.form : ctx?.ev.element;
+        if (c.variable !== "Click Element" && c.variable !== "Form Element") return false;
+        const target = c.variable === "Form Element" ? (ctx?.ev.form ?? ctx?.s.lastForm) : (ctx?.ev.element ?? ctx?.s.lastClick);
         return target ? cssMatch(v, target) : false;
       }
       case "lt":
@@ -465,8 +475,8 @@ function builtIn(name: BuiltIn, ctx: Ctx): DlValue | undefined {
   const s = ctx.s;
   const page = s.page;
   const u = page ? new URL(page.url) : null;
-  const el = ctx.ev.element;
-  const f = ctx.ev.form;
+  const el = ctx.ev.element ?? s.lastClick ?? undefined;
+  const f = ctx.ev.form ?? s.lastForm ?? undefined;
   switch (name) {
     case "Page URL":
       return page?.url;
@@ -546,7 +556,9 @@ function userVar(v: Variable, ctx: Ctx): DlValue | undefined {
     case "url": {
       const page = ctx.s.page;
       if (!page) return undefined;
-      const src = v.urlSource?.trim() ? show(interpolate(v.urlSource, ctx)) : page.url;
+      const srcVal = v.urlSource?.trim() ? interpolate(v.urlSource, ctx) : page.url;
+      if (srcVal === undefined || srcVal === null || srcVal === "") return undefined;
+      const src = show(srcVal);
       let u: URL;
       try {
         u = new URL(src, page.url);
@@ -594,27 +606,68 @@ export function interpolate(text: string, ctx: Ctx): DlValue | undefined {
   const t = text.trim();
   const single = t.match(/^\{\{([^{}]+)\}\}$/);
   if (single) return resolveVar(single[1].trim(), ctx);
-  if (!t.includes("{{")) return text;
-  return text.replace(/\{\{([^{}]+)\}\}/g, (_, n: string) => show(resolveVar(n.trim(), ctx)));
+  if (!t.includes("{{")) return text.slice(0, MAX_TEXT);
+  return text.replace(/\{\{([^{}]+)\}\}/g, (_, n: string) => show(resolveVar(n.trim(), ctx))).slice(0, MAX_TEXT);
 }
 
 export function show(v: DlValue | undefined): string {
   if (v === undefined) return "undefined";
   if (v === null) return "null";
-  if (Array.isArray(v)) return v.map((x) => (typeof x === "object" && x !== null ? JSON.stringify(x) : String(x))).join(",");
-  if (typeof v === "object") return JSON.stringify(v);
-  return String(v);
+  if (Array.isArray(v)) return v.map((x) => (typeof x === "object" && x !== null ? JSON.stringify(x) : String(x))).join(",").slice(0, MAX_TEXT);
+  if (typeof v === "object") return JSON.stringify(v).slice(0, MAX_TEXT);
+  return String(v).slice(0, MAX_TEXT);
 }
 
-/** Łączenie modelu danych jak w GTM: obiekty rekurencyjnie, tablice i wartości proste nadpisane. */
+/** Najdłuższy tekst zmiennej i najdłuższe wyrażenie regularne (ochrona serwera przy ocenie). */
+export const MAX_TEXT = 2000;
+const MAX_REGEX = 200;
+
+/**
+ * Wyrażenie regularne ucznia albo null. Ocena działa na serwerze, więc odrzucamy wzorce, które mogą liczyć się
+ * wykładniczo (zagnieżdżone kwantyfikatory, np. (a+)+), i zbyt długie.
+ */
+export function safeRegex(pattern: string, flags: string): RegExp | null {
+  if (pattern.length > MAX_REGEX || riskyRegex(pattern)) return null;
+  try {
+    return new RegExp(pattern, flags);
+  } catch {
+    return null;
+  }
+}
+
+export function riskyRegex(pattern: string): boolean {
+  // grupa z kwantyfikatorem w środku, po której stoi kolejny kwantyfikator: (a+)+, (.*)*, (\w+){2,}
+  return /\((?:[^()\\]|\\.)*[+*}](?:[^()\\]|\\.)*\)[+*{]/.test(pattern) || /\\[1-9]/.test(pattern);
+}
+
+/**
+ * Łączenie modelu danych jak w GTM (data-layer-helper): obiekty i tablice łączone rekurencyjnie (tablice po indeksach),
+ * wartości proste i null nadpisują, klucze z kropką („gtm.start”) stają się zagnieżdżonymi obiektami.
+ * Dlatego sklepy wypychają { ecommerce: null } przed każdym zdarzeniem e-commerce.
+ */
 export function merge(model: DlObject, push: DlObject): DlObject {
   const out: DlObject = { ...model };
-  for (const [k, v] of Object.entries(push)) {
-    const prev = out[k];
-    if (v && typeof v === "object" && !Array.isArray(v) && prev && typeof prev === "object" && !Array.isArray(prev)) out[k] = merge(prev as DlObject, v as DlObject);
-    else out[k] = v;
+  for (const [rawKey, v] of Object.entries(push)) {
+    const parts = rawKey.split(".");
+    if (parts.length > 1 && parts.every(Boolean)) {
+      let nested: DlValue = v;
+      for (const part of parts.slice(1).reverse()) nested = { [part]: nested };
+      const head = parts[0];
+      out[head] = mergeValue(out[head], nested);
+      continue;
+    }
+    out[rawKey] = mergeValue(out[rawKey], v);
   }
   return out;
+}
+
+function mergeValue(prev: DlValue | undefined, v: DlValue): DlValue {
+  if (Array.isArray(v) && Array.isArray(prev)) {
+    const len = Math.max(prev.length, v.length);
+    return Array.from({ length: len }, (_, i) => (i < v.length && v[i] !== undefined ? mergeValue(prev[i], v[i]) : (prev[i] as DlValue)));
+  }
+  if (v && typeof v === "object" && !Array.isArray(v) && prev && typeof prev === "object" && !Array.isArray(prev)) return merge(prev as DlObject, v as DlObject);
+  return v;
 }
 
 /* ------------------------------------------------------------------ uruchomienie tagu */
@@ -723,7 +776,8 @@ function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
       break;
     }
     case "conversionLinker":
-      if (/[?&]gclid=/.test(s.page?.url ?? "")) s.gclidStored = true;
+      // Bez zgody ad_storage tag łączący nie zapisuje pliku cookie z gclid.
+      if (consentOk && /[?&]gclid=/.test(s.page?.url ?? "")) s.gclidStored = true;
       break;
     case "metaPixel": {
       const ids = show(val(str(tag, "pixelId")))
@@ -817,14 +871,28 @@ export function validateContainer(c: Container): ContainerIssue[] {
     if (t.type === "customEvent" && !(t.eventName ?? "").trim()) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Podaj nazwę zdarzenia" });
     if (t.type === "scrollDepth" && !(t.scrollPercents ?? []).length) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Podaj progi przewijania" });
     if (t.type === "group" && !(t.groupIds ?? []).length) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Wybierz reguły do grupy" });
-    if (t.fireOn === "some") {
-      for (const cnd of t.conditions) if (!knownVar(c, cnd.variable)) out.push({ level: "error", where: `Reguła „${t.name}”`, message: `Nieznana zmienna {{${cnd.variable}}}` });
+    if (t.type === "customEvent" && t.eventRegex && (t.eventName ?? "").trim() && !safeRegex((t.eventName ?? "").trim(), ""))
+      out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Nazwa zdarzenia nie jest poprawnym albo bezpiecznym wyrażeniem regularnym" });
+    if (t.type === "group") for (const id of t.groupIds ?? []) if (!allTriggers(c).some((x) => x.id === id)) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Grupa zawiera usuniętą regułę" });
+    if (t.fireOn === "some" && TRIGGER_DEFS[t.type].allLabel !== null) {
+      if (!t.conditions.length) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Wybrano „Niektóre…”, ale nie ma żadnego warunku" });
+      for (const cnd of t.conditions) {
+        if (!knownVar(c, cnd.variable)) out.push({ level: "error", where: `Reguła „${t.name}”`, message: `Nieznana zmienna {{${cnd.variable}}}` });
+        if (/regex/i.test(cnd.op) && !safeRegex(cnd.value, "")) out.push({ level: "error", where: `Reguła „${t.name}”`, message: `„${cnd.value.slice(0, 40)}” nie jest poprawnym albo bezpiecznym wyrażeniem regularnym` });
+        if (/css/i.test(cnd.op) && cnd.variable !== "Click Element" && cnd.variable !== "Form Element")
+          out.push({ level: "warning", where: `Reguła „${t.name}”`, message: `Selektor CSS działa tylko ze zmienną Click Element albo Form Element, nie z {{${cnd.variable}}}` });
+      }
     }
   }
   for (const v of c.variables) {
     if (names.has(`var:${v.name}`) || (c.builtIns as string[]).includes(v.name)) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: "Ta nazwa jest już zajęta" });
     names.add(`var:${v.name}`);
     if (v.type === "dlv" && !(v.dlvName ?? "").trim()) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: "Podaj nazwę zmiennej warstwy danych" });
+    const texts = [v.input ?? "", v.urlSource ?? "", v.lookupDefault ?? "", ...(v.rows ?? []).flatMap((r) => [r.in, r.out])];
+    for (const ref of texts.flatMap(refsIn)) {
+      if (ref === v.name) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: "Zmienna odwołuje się do samej siebie" });
+      else if (!knownVar(c, ref)) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: `Nieznana zmienna {{${ref}}}` });
+    }
   }
   return out;
 }

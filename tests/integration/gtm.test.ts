@@ -58,9 +58,10 @@ describe.skipIf(!url)("symulator Menedżera tagów (Postgres)", () => {
     const sc = registry.gtmScenario("gtm-meta-szprycha")!;
     const row = await data.ensureWorkspace(s.id, p.id, sc);
     const g1 = grade.withPublishPenalty(grade.gradeDoc(sc, sc.start), 1, sc.maxPoints);
-    const v1 = await data.publishGtm(row, sc.start, { name: "pusta", description: "" }, g1);
+    const v1 = (await data.publishGtm(row, sc.start, { name: "pusta", description: "" }, g1))!;
     const g2 = grade.withPublishPenalty(grade.gradeDoc(sc, sc.reference), 2, sc.maxPoints);
-    const v2 = await data.publishGtm(v1, sc.reference, { name: "wzór", description: "opis" }, g2);
+    const v2 = (await data.publishGtm(v1, sc.reference, { name: "wzór", description: "opis" }, g2))!;
+    expect(await data.publishGtm(v1, sc.reference, { name: "stara karta", description: "" }, g2)).toBeNull();
     expect(data.versionsOf(v2).map((v) => [v.n, v.name])).toEqual([
       [1, "pusta"],
       [2, "wzór"],

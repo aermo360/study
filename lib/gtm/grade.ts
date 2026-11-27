@@ -14,7 +14,13 @@ export function runsFor(s: GtmScenario, doc: GtmDoc): Runs {
 }
 
 export function gradeDoc(s: GtmScenario, doc: GtmDoc): Grade {
-  const runs = runsFor(s, doc);
+  let runs: Runs;
+  try {
+    runs = runsFor(s, doc);
+  } catch {
+    // Kontener, którego nie da się przejść (np. skrajnie długie wartości): zero, zamiast błędu akcji.
+    return { pct: 0, points: 0, items: s.checks.map((c) => ({ id: c.id, label: c.label, earned: 0, max: c.points, ok: false, why: "Nie udało się przejść ścieżek z tym kontenerem.", fix: c.fix })) };
+  }
   const items: GradeItem[] = s.checks.map((c) => {
     let r: number;
     try {

@@ -13,7 +13,7 @@ import { GTM_PRESETS } from "./scenarios";
 export type GtmWorkspaceRow = typeof gtmWorkspaces.$inferSelect;
 export type GtmConfigRow = typeof gtmSessionConfig.$inferSelect;
 
-const MAX_VERSIONS = 20;
+const MAX_VERSIONS = 10;
 
 /** Ustawienia sesji (tworzone przy pierwszym odczycie z pierwszym presetem). */
 export async function gtmConfigOf(sessionId: number): Promise<GtmConfigRow> {
@@ -48,8 +48,15 @@ export async function workspacesOfPlayer(playerId: number): Promise<GtmWorkspace
   return db.select().from(gtmWorkspaces).where(eq(gtmWorkspaces.playerId, playerId));
 }
 
-export async function workspacesOfSession(sessionId: number): Promise<GtmWorkspaceRow[]> {
-  return db.select().from(gtmWorkspaces).where(eq(gtmWorkspaces.sessionId, sessionId)).orderBy(asc(gtmWorkspaces.id));
+export type GtmWorkspaceSummary = Pick<GtmWorkspaceRow, "id" | "playerId" | "scenarioId" | "grade" | "publishes">;
+
+/** Panel, rzutnik i CSV: tylko ocena i liczba publikacji (bez szkiców i wersji, które bywają duże). */
+export async function workspacesOfSession(sessionId: number): Promise<GtmWorkspaceSummary[]> {
+  return db
+    .select({ id: gtmWorkspaces.id, playerId: gtmWorkspaces.playerId, scenarioId: gtmWorkspaces.scenarioId, grade: gtmWorkspaces.grade, publishes: gtmWorkspaces.publishes })
+    .from(gtmWorkspaces)
+    .where(eq(gtmWorkspaces.sessionId, sessionId))
+    .orderBy(asc(gtmWorkspaces.id));
 }
 
 export async function workspaceById(id: number): Promise<GtmWorkspaceRow | null> {
@@ -74,7 +81,8 @@ export async function saveGtmDraft(id: number, revision: number, draft: GtmDoc):
   return row?.revision ?? null;
 }
 
-export async function publishGtm(row: GtmWorkspaceRow, draft: GtmDoc, meta: { name: string; description: string }, grade: Grade): Promise<GtmWorkspaceRow> {
+/** Publikacja z blokadą optymistyczną: null = w międzyczasie zapisała inna karta (trzeba spróbować ponownie). */
+export async function publishGtm(row: GtmWorkspaceRow, draft: GtmDoc, meta: { name: string; description: string }, grade: Grade): Promise<GtmWorkspaceRow | null> {
   const versions = versionsOf(row);
   const n = (versions.at(-1)?.n ?? 0) + 1;
   const next = [...versions, { n, name: meta.name, description: meta.description, at: new Date().toISOString(), doc: draft }].slice(-MAX_VERSIONS);
@@ -89,9 +97,9 @@ export async function publishGtm(row: GtmWorkspaceRow, draft: GtmDoc, meta: { na
       publishedAt: new Date(),
       updatedAt: new Date(),
     })
-    .where(eq(gtmWorkspaces.id, row.id))
+    .where(and(eq(gtmWorkspaces.id, row.id), eq(gtmWorkspaces.revision, row.revision)))
     .returning();
-  return saved;
+  return saved ?? null;
 }
 
 export async function resetGtm(id: number, start: GtmDoc): Promise<void> {

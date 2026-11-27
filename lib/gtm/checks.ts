@@ -71,42 +71,58 @@ export function countWhere(hits: Hit[], run: Run, pred: (p: PageLoad) => boolean
 
 const SOCIAL = [
   "instagram",
-  "ig",
+  "instagram.com",
   "l.instagram.com",
+  "ig",
   "facebook",
-  "fb",
+  "facebook.com",
   "m.facebook.com",
   "l.facebook.com",
+  "fb",
   "tiktok",
+  "tiktok.com",
   "pinterest",
+  "pinterest.com",
   "pl.pinterest.com",
   "linkedin",
+  "linkedin.com",
+  "lnkd.in",
   "youtube",
+  "youtube.com",
   "twitter",
+  "twitter.com",
   "x",
+  "x.com",
   "t.co",
   "reddit",
+  "reddit.com",
   "snapchat",
   "threads",
+  "threads.net",
 ];
+const SEARCH = ["google", "bing", "duckduckgo", "yahoo", "ecosia", "yandex", "baidu", "google.com", "google.pl", "bing.com"];
+const EMAIL = ["email", "e-mail", "e_mail", "e mail"];
 
-/** Kanał wg domyślnego grupowania GA4 (uproszczone reguły z pomocy GA4, 2026). */
+/**
+ * Kanał wg domyślnego grupowania GA4, w kolejności reguł z pomocy GA4 (2026), w wersji uproszczonej:
+ * bez list zakupowych i wideo; YouTube liczymy jako social.
+ */
 export function channelGroup(source: string, medium: string): string {
   const s = source.trim().toLowerCase();
   const m = medium.trim().toLowerCase();
-  if (!s && !m) return "Direct";
-  if (s === "(direct)" && (m === "(none)" || m === "(not set)")) return "Direct";
+  if ((!s || s === "(direct)") && (!m || m === "(none)" || m === "(not set)")) return "Direct";
   const social = SOCIAL.includes(s);
+  const search = SEARCH.includes(s);
   const paid = /^(.*cp.*|ppc|retargeting|paid.*)$/.test(m);
-  if (["email", "e-mail", "e_mail", "e mail"].includes(s) || ["email", "e-mail", "e_mail", "e mail"].includes(m)) return "Email";
+  if (search && paid) return "Paid Search";
   if (social && paid) return "Paid Social";
-  if (social || ["social", "social-network", "social-media", "sm", "social network", "social media"].includes(m)) return "Organic Social";
-  if (["google", "bing", "duckduckgo"].includes(s) && paid) return "Paid Search";
-  if (["google", "bing", "duckduckgo"].includes(s) && m === "organic") return "Organic Search";
   if (["display", "banner", "expandable", "interstitial", "cpm"].includes(m)) return "Display";
-  if (m === "affiliate") return "Affiliates";
+  if (paid) return "Paid Other";
+  if (social || ["social", "social-network", "social-media", "sm", "social network", "social media"].includes(m)) return "Organic Social";
+  if (search || m === "organic") return "Organic Search";
   if (["referral", "app", "link"].includes(m)) return "Referral";
-  if (m === "organic") return "Organic Search";
+  if (EMAIL.includes(s) || EMAIL.includes(m)) return "Email";
+  if (m === "affiliate") return "Affiliates";
   return "Unassigned";
 }
 
@@ -118,6 +134,7 @@ export const CHANNEL_LABELS: Record<string, string> = {
   "Paid Search": "Płatne wyszukiwanie (Paid Search)",
   "Organic Search": "Bezpłatne wyszukiwanie (Organic Search)",
   Display: "Display",
+  "Paid Other": "Inne płatne (Paid Other)",
   Affiliates: "Afilianci (Affiliates)",
   Referral: "Witryny odsyłające (Referral)",
   Unassigned: "Nieprzypisane (Unassigned)",

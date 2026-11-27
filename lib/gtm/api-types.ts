@@ -30,6 +30,8 @@ export type GtmBackend = {
   reset: (scenarioId: string) => Promise<OpenResult>;
   /** Piaskownica: zapis kończy się w przeglądarce. */
   local?: boolean;
+  /** Przedrostek klucza kopii w localStorage (gra: kod sesji i gracz), żeby szkic nie trafił do innej osoby na tym samym komputerze. */
+  localKey?: string;
 };
 
 export type GtmHome = { scenarios: (GtmScenarioSummary & { status: "new" | "draft" | "published"; pct: number | null; points: number | null })[] };

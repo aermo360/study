@@ -50,7 +50,7 @@ const tag = z.object({
   id,
   name,
   type: z.enum(["googleTag", "ga4Event", "adsConversion", "conversionLinker", "metaPixel", "tiktokPixel", "html"]),
-  params: z.record(z.string().max(40), paramValue),
+  params: z.record(z.string().max(40), paramValue).refine((p) => Object.keys(p).length <= 20, "Za dużo pól tagu"),
   firing: z.array(id).max(20),
   blocking: z.array(id).max(20),
   firingOption: z.enum(["oncePerEvent", "oncePerLoad", "unlimited"]),
@@ -93,7 +93,17 @@ export const docSchema = z.object({
   utm: z.array(utm).max(10),
 });
 
+/** Największy obszar roboczy w bajtach JSON (z zapasem: wzorcowe kontenery mają kilka KB). */
+export const MAX_DOC_BYTES = 200_000;
+
 export function parseDoc(x: unknown): GtmDoc | null {
+  let size = 0;
+  try {
+    size = JSON.stringify(x ?? null).length;
+  } catch {
+    return null;
+  }
+  if (size > MAX_DOC_BYTES) return null;
   const r = docSchema.safeParse(x);
   return r.success ? (r.data as GtmDoc) : null;
 }

@@ -36,7 +36,9 @@ function forget(id: string) {
  * Gdy połączenie zniknie, szkic leży w localStorage i zapis jest ponawiany.
  */
 export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBackend; opened: OpenedGtm; onChanged?: () => void }) {
-  const id = opened.scenario.id;
+  const scenarioId = opened.scenario.id;
+  // Klucz kopii lokalnej: scenariusz w danej sesji i u danego gracza.
+  const id = backend.localKey ? `${backend.localKey}:${scenarioId}` : scenarioId;
   const [doc, setDocState] = useState<GtmDoc>(opened.draft);
   const [saveState, setSaveState] = useState<SaveState>("saved");
   const [message, setMessage] = useState<Message>(null);
@@ -69,7 +71,7 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
       const run = (async () => {
         let r: Awaited<ReturnType<GtmBackend["save"]>>;
         try {
-          r = await backend.save(id, revRef.current, snapshot);
+          r = await backend.save(scenarioId, revRef.current, snapshot);
         } catch {
           setSaveState("error");
           setMessage({ kind: "info", text: "Brak połączenia z serwerem. Zmiany są bezpieczne w tej przeglądarce, ponawiam zapis…", offline: true });
@@ -101,7 +103,7 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
       inflight.current = null;
       if (docRef.current !== savedRef.current && !timer.current) timer.current = setTimeout(() => void flushRef.current(), AUTOSAVE_MS);
     };
-  }, [backend, id]);
+  }, [backend, id, scenarioId]);
 
   const setDoc = useCallback(
     (next: GtmDoc | ((d: GtmDoc) => GtmDoc)) => {
@@ -153,7 +155,7 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
         await flushRef.current();
         let r: Awaited<ReturnType<GtmBackend["publish"]>>;
         try {
-          r = await backend.publish(id, docRef.current, meta);
+          r = await backend.publish(scenarioId, docRef.current, meta);
         } catch {
           setMessage({ kind: "error", text: "Brak połączenia z serwerem: spróbuj opublikować za chwilę." });
           return false;
@@ -175,7 +177,7 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
         setBusy(false);
       }
     },
-    [backend, id, onChanged],
+    [backend, scenarioId, onChanged],
   );
 
   return { doc, setDoc, saveState, message, setMessage, versions, live, publishes, grade, busy, issues, setIssues, publish, flush };

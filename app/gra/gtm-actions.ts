@@ -115,6 +115,7 @@ export async function gtmPublish(code: string, scenarioId: string, draft: unknow
   const row = await data.ensureWorkspace(ctx.session.id, ctx.player.id, s);
   const grade = withPublishPenalty(gradeDoc(s, doc), row.publishes + 1, s.maxPoints);
   const saved = await data.publishGtm(row, doc, m.data, grade);
+  if (!saved) return fail("Obszar roboczy zmienił się w innej karcie. Spróbuj opublikować jeszcze raz.");
   await data.recordGtmPoints(ctx.session.id, ctx.player.id, s.id, grade, saved.publishes);
   await addEvent({
     sessionId: ctx.session.id,

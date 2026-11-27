@@ -52,13 +52,15 @@ export const TIKTOK_EVENTS = [
   "AddToWishlist",
   "InitiateCheckout",
   "AddPaymentInfo",
-  "PlaceAnOrder",
   "Purchase",
-  "CompletePayment",
-  "SubmitForm",
+  "Lead",
+  "CompleteRegistration",
   "Contact",
   "Subscribe",
-  "CompleteRegistration",
+  // Starsze nazwy, nadal przyjmowane przez TikTok (Purchase zastąpił CompletePayment, Lead zastąpił SubmitForm).
+  "CompletePayment",
+  "SubmitForm",
+  "PlaceAnOrder",
 ];
 
 export const TAG_DEFS: Record<TagType, TagDef> = {

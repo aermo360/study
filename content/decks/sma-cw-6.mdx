@@ -19,7 +19,7 @@ description: "Ćwiczenia (90 min): skąd reklama wie o zakupie, piksel Meta i Ti
 
 **O czym mówisz:** W konfiguratorach reklam zaznaczaliście „piksel” i „zdarzenie Zakup” jako jedną z opcji. Dziś zobaczycie, co jest po drugiej stronie: jak piksel trafia na stronę sklepu, kiedy wysyła zdarzenie i skąd bierze wartość zamówienia. Bez tego kampania z celem „Sprzedaż” optymalizuje się na ślepo.
 
-**Czas:** wykład 25 min · pokaz 8 · zadanie 1: 30 · zadanie 2: 20 · omówienie 7. Zadanie 3 dla szybszych albo na kolejne zajęcia.
+**Czas:** wykład około 23 min · pokaz 8 · dołączenie i zasady 5 · zadanie 1: 30 · zadanie 2: 20 · omówienie 4. Razem 90 minut. Zadanie 3 dla szybszych albo na kolejne zajęcia.
 
 **Przed zajęciami:** w panelu: Gra → Nowa gra → „Menedżer tagów”, preset „Social media Ads: piksele i konwersje”, Start. Zadania przejrzysz bez gry w piaskownicy: Symulator → Menedżer tagów (jest tam też wzorcowe rozwiązanie).
 
@@ -54,7 +54,7 @@ description: "Ćwiczenia (90 min): skąd reklama wie o zakupie, piksel Meta i Ti
 
 **W skrócie:** Pierwsza część: droga od kliknięcia w reklamę do zakupu, który widzi Meta, i po co algorytmowi te dane.
 
-**Czas:** około 7 minut.
+**Czas:** około 6 minut.
 
 </Notes>
 
@@ -125,7 +125,7 @@ description: "Ćwiczenia (90 min): skąd reklama wie o zakupie, piksel Meta i Ti
 | Strona produktu | `ViewContent` | `ViewContent` | `view_item` |
 | Dodanie do koszyka | `AddToCart` | `AddToCart` | `add_to_cart` |
 | Rozpoczęcie zamówienia | `InitiateCheckout` | `InitiateCheckout` | `begin_checkout` |
-| Zakup | `Purchase` | `CompletePayment` | `purchase` |
+| Zakup | `Purchase` | `Purchase` (dawniej `CompletePayment`) | `purchase` |
 
 <Notes>
 
@@ -133,7 +133,7 @@ description: "Ćwiczenia (90 min): skąd reklama wie o zakupie, piksel Meta i Ti
 
 **O czym mówisz:** To ściąga na całe zajęcia. W symulatorze sklep Szprycha wypycha do warstwy danych zdarzenia z prawej kolumny (view_item, add_to_cart, begin_checkout, purchase), a Waszym zadaniem jest wysłać do Meta odpowiedniki z drugiej kolumny.
 
-**Co widać, wiersz po wierszu:** Wyświetlenie strony to PageView w Meta i TikToku oraz page_view w GA4. Strona produktu to ViewContent i view_item. Koszyk to AddToCart i add_to_cart. Kasa to InitiateCheckout i begin_checkout. Zakup to Purchase w Meta, CompletePayment w TikToku (TikTok przyjmuje też Purchase) i purchase w GA4.
+**Co widać, wiersz po wierszu:** Wyświetlenie strony to PageView w Meta i TikToku oraz page_view w GA4. Strona produktu to ViewContent i view_item. Koszyk to AddToCart i add_to_cart. Kasa to InitiateCheckout i begin_checkout. Zakup to Purchase w Meta i w TikToku oraz purchase w GA4. TikTok w 2025 roku zmienił nazwę CompletePayment na Purchase (i SubmitForm na Lead); stare nazwy nadal działają, ale do nowych wdrożeń zaleca nowe.
 
 **Pojęcia:** Zdarzenie standardowe to zdarzenie o nazwie znanej platformie, które można wybrać jako cel optymalizacji. Zdarzenie niestandardowe ma własną nazwę i służy głównie do analiz i odbiorców.
 
@@ -149,7 +149,7 @@ description: "Ćwiczenia (90 min): skąd reklama wie o zakupie, piksel Meta i Ti
 
 **W skrócie:** Druga część: jak działa Google Tag Manager i jak wygląda w nim piksel Meta.
 
-**Czas:** około 8 minut.
+**Czas:** około 6 minut.
 
 </Notes>
 
@@ -254,7 +254,7 @@ dataLayer.push({
 
 **W skrócie:** Trzecia część: trzy najczęstsze źródła złych danych w kontach reklamowych.
 
-**Czas:** około 8 minut.
+**Czas:** około 9 minut.
 
 </Notes>
 
@@ -283,7 +283,7 @@ dataLayer.push({
 
 **W skrócie:** Wartość zamówienia musi pochodzić z warstwy danych, a tag zakupu musi czekać na zdarzenie purchase. Wpisana kwota i zła reguła to dwa najczęstsze błędy.
 
-**O czym mówisz:** Wartość wpisana na sztywno pasuje tylko do jednego zamówienia: kask za 249 zł zostanie zaraportowany jako rower za 4299 zł. Reguła „Wyświetlenie strony” na stronie podziękowania to pułapka czasu: uruchamia się przy wczytaniu kontenera, zanim sklep wypchnie obiekt ecommerce, więc wartość jest pusta. Symulator to wyłapie, bo ocenia dwa zamówienia z różną kwotą.
+**O czym mówisz:** Wartość wpisana na sztywno pasuje tylko do jednego zamówienia: kask za 249 zł zostanie zaraportowany jako rower za 4299 zł. Reguła „Wyświetlenie strony” na stronie podziękowania to pułapka czasu: uruchamia się przy wczytaniu kontenera. Gdy sklep wypycha zakup dopiero po kontenerze (jak Szprycha), obiektu ecommerce jeszcze nie ma i wartość jest pusta. Symulator to wyłapie, bo ocenia dwa zamówienia z różną kwotą.
 
 **Co widać:** Po lewej trzy złe wzorce: kwota wpisana w tag, zakup na wyświetleniu strony podziękowania, zakup na każdej stronie. Po prawej poprawne odpowiedniki: zmienna warstwy danych, zdarzenie niestandardowe purchase, zakup tylko po zamówieniu.
 
@@ -323,7 +323,7 @@ dataLayer.push({
 <Col label="Tagi Google">
 
 - Wbudowane sprawdzanie zgody (Consent Mode)
-- Bez zgody wysyłają sygnał bez plików cookie
+- W trybie zaawansowanym bez zgody wysyłają sygnał bez plików cookie
 - Nie trzeba ich blokować ręcznie
 
 </Col>
@@ -342,7 +342,7 @@ dataLayer.push({
 
 **O czym mówisz:** Baner zgód ustawia stan zgody: na starcie wszystko jest „denied”, po kliknięciu „Akceptuję” zmienia się na „granted”. Tag Manager przy każdym tagu sprawdza, czy wymagana zgoda jest. W symulatorze strona Szprychy ma taki baner, a ocena sprawdza ścieżkę, w której ktoś odmawia.
 
-**Co widać:** Po lewej tagi Google: wbudowane sprawdzanie zgody, bez zgody wysyłają tylko anonimowy sygnał. Po prawej piksele Meta i TikToka: trzeba w tagu wybrać „Wymagaj dodatkowej zgody na uruchomienie tagu” i ad_storage.
+**Co widać:** Po lewej tagi Google: wbudowane sprawdzanie zgody; w trybie zaawansowanym Consent Mode bez zgody wysyłają tylko anonimowy sygnał, w trybie podstawowym w ogóle się nie uruchamiają. Po prawej piksele Meta i TikToka: trzeba w tagu wybrać „Wymagaj dodatkowej zgody na uruchomienie tagu” i ad_storage.
 
 **Pojęcia:** Consent Mode v2 to mechanizm Google, w którym tagi dostosowują się do zgody: ad_storage (pliki cookie reklam), analytics_storage (analityka), ad_user_data i ad_personalization. Baner zgód (CMP) to narzędzie zbierające zgody, np. Cookiebot.
 
@@ -538,7 +538,7 @@ Poprzednia agencja wdrożyła piksel, ale w Menedżerze zdarzeń jest dwa razy w
 
 <Exercise title="Zadanie 3 · Trzy platformy" time="25 min" result="Piksel TikTok z zakupem, konwersja Google Ads z wartością i tag łączący konwersje.">
 
-Piksel Meta już działa. Dodaj piksel TikTok (PageView i CompletePayment z wartością i Event ID), konwersję zakupu w Google Ads i tag łączący konwersje. Sprawdź w podglądzie wejście z reklamy Google (adres z gclid).
+Piksel Meta już działa. Dodaj piksel TikTok (PageView i Purchase z wartością i Event ID), konwersję zakupu w Google Ads i tag łączący konwersje. Sprawdź w podglądzie wejście z reklamy Google (adres z gclid).
 
 </Exercise>
 
@@ -570,6 +570,6 @@ Piksel Meta już działa. Dodaj piksel TikTok (PageView i CompletePayment z wart
 
 **Pytanie do sali:** klient mówi, że Meta pokazuje 120 zakupów w miesiącu, a sklep miał 80 zamówień. Od czego zaczniecie sprawdzanie?
 
-**Czas:** 7 minut.
+**Czas:** 4 minuty.
 
 </Notes>

@@ -101,6 +101,11 @@ function socialClicks(r: Run) {
   return r.events.filter((e) => e.event === "gtm.linkClick" && e.element && networkOf(e.element.href));
 }
 
+/** Trafienie social_click dla kliknięcia: reguła „tylko linki” (gtm.linkClick) albo „wszystkie elementy” (gtm.click tuż przed). */
+function hitFor(r: Run, c: { n: number }) {
+  return ga("social_click")(r).find((h) => h.eventN === c.n || h.eventN === c.n - 1);
+}
+
 /** Zdarzenie dokładnie raz na każdej stronie danego typu; trafienia na innych stronach obcinają wynik o połowę. */
 function oncePer(runs: Runs, ids: string[], ev: string, pred: (p: PageLoad) => boolean): number {
   const ok: boolean[] = [];
@@ -149,7 +154,7 @@ function socialChecks(): GtmCheck[] {
       label: "social_click przy kliknięciu w link do social mediów (i tylko wtedy)",
       points: 20,
       why: "Lumi chce wiedzieć, ile osób ze strony przechodzi na Instagram, TikTok i Pinterest. Zdarzenie przy każdym kliknięciu nic nie mówi.",
-      fix: "Reguła „Kliknięcie – tylko linki”, niektóre kliknięcia: Click URL pasuje do wyrażenia regularnego instagram|tiktok|pinterest. Włącz zmienne wbudowane kliknięć.",
+      fix: "Reguła „Kliknięcie – tylko linki” (albo „wszystkie elementy”) z warunkiem: Click URL pasuje do wyrażenia regularnego instagram|tiktok|pinterest. Włącz zmienne wbudowane kliknięć.",
       slide: SLIDE(15),
       test: (runs) => {
         const out: boolean[] = [];
@@ -158,7 +163,7 @@ function socialChecks(): GtmCheck[] {
           const hs = ga("social_click")(r);
           const clicks = socialClicks(r);
           out.push(hs.length === clicks.length);
-          for (const c of clicks) out.push(hs.some((h) => h.eventN === c.n));
+          for (const c of clicks) out.push(!!hitFor(r, c));
         }
         return share(out);
       },
@@ -168,13 +173,13 @@ function socialChecks(): GtmCheck[] {
       label: "social_click: parametr platform z nazwą serwisu",
       points: 10,
       why: "Bez parametru platform w raporcie widać tylko liczbę kliknięć, a nie to, który serwis działa.",
-      fix: "Parametr platform: tabela przeglądowa albo Click Text. Wartości: instagram, tiktok, pinterest (małymi literami).",
+      fix: "Parametr platform z tabeli przeglądowej (np. wejście: host z {{Click URL}}). Click Text nie wystarczy: link w artykule ma tekst „nasz Instagram”. Wartości: instagram, tiktok, pinterest.",
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["social", "analityczne"]) {
           const r = runs[id];
           for (const c of socialClicks(r)) {
-            const h = ga("social_click")(r).find((x) => x.eventN === c.n);
+            const h = hitFor(r, c);
             out.push(!!h && String(h.params.platform ?? "").toLowerCase() === networkOf(c.element!.href));
           }
         }
@@ -192,7 +197,7 @@ function socialChecks(): GtmCheck[] {
         for (const id of ["social", "analityczne"]) {
           const r = runs[id];
           for (const c of socialClicks(r)) {
-            const h = ga("social_click")(r).find((x) => x.eventN === c.n);
+            const h = hitFor(r, c);
             out.push(!!h && String(h.params.link_url ?? "") === c.element!.href);
           }
         }
@@ -204,7 +209,7 @@ function socialChecks(): GtmCheck[] {
       label: "generate_lead raz po zapisie do newslettera",
       points: 15,
       why: "Zapis do newslettera to cel Lumi. Zdarzenie wysłane dwa razy podwaja leady, a na każdej stronie jest bezużyteczne.",
-      fix: "Jeden tag zdarzenia GA4 generate_lead na regule „Przesłanie formularza” (Form ID równa się newsletter-form) albo na zdarzeniu newsletter_signup, nie na obu naraz.",
+      fix: "Jeden tag zdarzenia GA4 generate_lead na regule „Przesłanie formularza” z warunkiem Form ID równa się newsletter-form (nie na wszystkich formularzach: zamówienie też jest formularzem) albo na zdarzeniu newsletter_signup, nie na obu naraz.",
       slide: SLIDE(16),
       test: (runs) => {
         const out: boolean[] = [];
@@ -214,6 +219,8 @@ function socialChecks(): GtmCheck[] {
           const subs = r.events.filter((e) => e.event === "gtm.formSubmit" && e.form?.id === "newsletter-form");
           out.push(hs.length === subs.length && subs.length > 0);
         }
+        // Zakupy wysyłają formularz zamówienia: tam generate_lead nie może się pojawić.
+        for (const id of ["zakup1", "zakup2"]) if (runs[id]) out.push(ga("generate_lead")(runs[id]).length === 0);
         return share(out);
       },
     },
@@ -386,7 +393,7 @@ export function gaSocial(): GtmScenario {
     },
     start: doc(container(LU.container, "lumiswiece.pl", {})),
     reference: doc(reference),
-    journeys: [J_SOCIAL, J_ANALYTICS],
+    journeys: [J_SOCIAL, J_ANALYTICS, J_BUY1],
     checks: [pageViewCheck(["social", "analityczne"]), idCheck(["social", "analityczne"]), ...socialChecks()],
   };
 }
@@ -431,7 +438,16 @@ export function gaShop(): GtmScenario {
 export function gaFix(): GtmScenario {
   const start = container(LU.container, "lumiswiece.pl", {
     builtIns: ["Click URL", "Click Text", "Form ID"],
-    variables: [v.constant("v1", "GA4 ID", LU.ga4), v.constant("v2", "GA4 ID - zdarzenia", "G-LUMI5WZX9P")],
+    variables: [
+      v.constant("v1", "GA4 ID", LU.ga4),
+      v.constant("v2", "GA4 ID - zdarzenia", "G-LUMI5WZX9P"),
+      v.url("v3", "Click - host", "host", undefined, "{{Click URL}}"),
+      v.lookup("v4", "Social - platforma", "{{Click - host}}", [
+        ["www.instagram.com", "instagram"],
+        ["www.tiktok.com", "tiktok"],
+        ["pl.pinterest.com", "pinterest"],
+      ]),
+    ],
     triggers: [
       trig.pages("t1", "Strona główna", [cond("Page Path", "equals", "/")]),
       trig.clickAll("t2", "Wszystkie kliknięcia"),
@@ -442,7 +458,7 @@ export function gaFix(): GtmScenario {
   });
   start.tags = [
     tag("g1", "GA4 - konfiguracja", "googleTag", { tagId: "{{GA4 ID}}" }, ["t1"]),
-    tag("g2", "GA4 - social_click", "ga4Event", { measurementId: "{{GA4 ID - zdarzenia}}", eventName: "social_click", eventParams: rows(["platform", "{{Click Text}}"], ["link_url", "{{Click URL}}"]) }, ["t2"]),
+    tag("g2", "GA4 - social_click", "ga4Event", { measurementId: "{{GA4 ID - zdarzenia}}", eventName: "social_click", eventParams: rows(["platform", "{{Social - platforma}}"], ["link_url", "{{Click URL}}"]) }, ["t2"]),
     tag("g3", "GA4 - lead (formularz)", "ga4Event", { measurementId: "{{GA4 ID - zdarzenia}}", eventName: "generate_lead" }, ["t3"]),
     tag("g4", "GA4 - lead (newsletter)", "ga4Event", { measurementId: "{{GA4 ID - zdarzenia}}", eventName: "generate_lead" }, ["t4"]),
     tag("g5", "GA4 - purchase", "ga4Event", { measurementId: "{{GA4 ID - zdarzenia}}", eventName: "purchase", sendEcommerce: true }, ["t5"]),
@@ -455,19 +471,10 @@ export function gaFix(): GtmScenario {
     trig.clickLinks("t7", "Klik - social", [cond("Click URL", "regex", "instagram\\.com|tiktok\\.com|pinterest\\.com")]),
     trig.custom("t8", "purchase", "purchase"),
   );
-  reference.variables.push(
-    v.url("v3", "Click - host", "host", undefined, "{{Click URL}}"),
-    v.lookup("v4", "Social - platforma", "{{Click - host}}", [
-      ["www.instagram.com", "instagram"],
-      ["www.tiktok.com", "tiktok"],
-      ["pl.pinterest.com", "pinterest"],
-    ]),
-  );
   for (const t of reference.tags) if (t.params.measurementId) t.params.measurementId = "{{GA4 ID}}";
   reference.tags.find((t) => t.id === "g1")!.firing = ["t6"];
   const sc = reference.tags.find((t) => t.id === "g2")!;
   sc.firing = ["t7"];
-  sc.params.eventParams = rows(["platform", "{{Social - platforma}}"], ["link_url", "{{Click URL}}"]);
   reference.tags = reference.tags.filter((t) => t.id !== "g4");
   reference.tags.find((t) => t.id === "g3")!.firing = ["t9"];
   reference.triggers.push(trig.form("t9", "Formularz - newsletter", [cond("Form ID", "equals", "newsletter-form")]));
@@ -535,16 +542,27 @@ function urlOk(l: UtmLink | undefined, path: (p: string) => boolean): boolean {
   if (!l) return false;
   try {
     const u = new URL(buildUtmUrl(l));
-    return (u.hostname === "lumiswiece.pl" || u.hostname === "www.lumiswiece.pl") && path(u.pathname);
+    return (u.hostname === "lumiswiece.pl" || u.hostname === "www.lumiswiece.pl") && path(u.pathname.replace(/\/+$/, "") || "/");
   } catch {
     return false;
   }
 }
 
+/** Wartości UTM z gotowego adresu (pola kreatora albo parametry wpisane od razu w adres). */
+function eff(l: UtmLink | undefined): { source: string; medium: string; campaign: string; content: string } | null {
+  if (!l) return null;
+  try {
+    const q = new URL(buildUtmUrl(l)).searchParams;
+    return { source: q.get("utm_source") ?? "", medium: q.get("utm_medium") ?? "", campaign: q.get("utm_campaign") ?? "", content: q.get("utm_content") ?? "" };
+  } catch {
+    return null;
+  }
+}
+
 function utmChecks(): GtmCheck[] {
   const ch = (d: GtmDoc, id: string) => {
-    const l = link(d, id);
-    return l ? channelGroup(l.source, l.medium) : "";
+    const e = eff(link(d, id));
+    return e && (e.source || e.medium) ? channelGroup(e.source, e.medium) : "";
   };
   const SL = { deck: "asm-cw-1", slide: 9 };
   return [
@@ -569,7 +587,7 @@ function utmChecks(): GtmCheck[] {
       id: "utm-tt-channel",
       label: "Reklama TikTok trafia do kanału Paid Social",
       points: 15,
-      why: "GA4 odróżnia płatne social media od bezpłatnych po medium: musi zawierać „paid”, „cpc” albo „ppc”.",
+      why: "GA4 odróżnia płatne social media od bezpłatnych po medium: musi zaczynać się od „paid” (np. paid_social) albo zawierać „cp” (cpc, cpm), ewentualnie być „ppc” lub „retargeting”.",
       fix: "utm_source=tiktok, utm_medium=paid_social (albo cpc).",
       slide: SL,
       test: (_r, d) => ch(d, "tiktok-ad") === "Paid Social",
@@ -580,7 +598,7 @@ function utmChecks(): GtmCheck[] {
       points: 10,
       why: "Ta sama nazwa kampanii w każdym kanale pozwala zsumować wyniki akcji świątecznej.",
       fix: `utm_campaign=${LU.campaign}`,
-      test: (_r, d) => link(d, "tiktok-ad")?.campaign.trim() === LU.campaign && urlOk(link(d, "tiktok-ad"), (p) => p.startsWith("/sklep")),
+      test: (_r, d) => eff(link(d, "tiktok-ad"))?.campaign === LU.campaign && urlOk(link(d, "tiktok-ad"), (p) => p.startsWith("/sklep")),
     },
     {
       id: "utm-nl-channel",
@@ -599,7 +617,8 @@ function utmChecks(): GtmCheck[] {
       fix: `utm_campaign=${LU.campaign}, utm_content np. przycisk.`,
       test: (_r, d) => {
         const l = link(d, "newsletter");
-        return !!l && l.campaign.trim() === LU.campaign && l.content.trim() !== "" && urlOk(l, (p) => p.startsWith("/sklep"));
+        const e = eff(l);
+        return !!e && e.campaign === LU.campaign && e.content !== "" && urlOk(l, (p) => p.startsWith("/sklep"));
       },
     },
     {
@@ -609,7 +628,10 @@ function utmChecks(): GtmCheck[] {
       why: "GA4 rozróżnia wielkość liter: „Instagram” i „instagram” to dwa różne źródła. Spacje i polskie znaki psują adresy.",
       fix: "Same małe litery, podkreślenia zamiast spacji, bez ą, ę, ł…",
       test: (_r, d) => {
-        const vals = d.utm.flatMap((l) => [l.source, l.medium, l.campaign, l.content].filter((x) => x.trim() !== ""));
+        const vals = d.utm.flatMap((l) => {
+          const e = eff(l);
+          return e ? [e.source, e.medium, e.campaign, e.content].filter((x) => x !== "") : [];
+        });
         return vals.length >= 6 && vals.every(isCleanUtm);
       },
     },

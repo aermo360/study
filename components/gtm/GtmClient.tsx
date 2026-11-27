@@ -10,8 +10,9 @@ type Home = Extract<Awaited<ReturnType<typeof gtmHome>>, { ok: true }>["home"];
 const KIND: Record<string, string> = { brief: "Wdrożenie", fix: "Napraw kontener", utm: "Linki UTM" };
 const STATUS: Record<string, string> = { lobby: "Czekamy na start prowadzącego", running: "", paused: "Pauza: słuchamy prowadzącego", finished: "Zajęcia zakończone, wyniki zapisane" };
 
-export function gameGtmBackend(code: string): GtmBackend {
+export function gameGtmBackend(code: string, player = ""): GtmBackend {
   return {
+    localKey: `${code}:${player}`,
     open: (id) => gtmOpen(code, id),
     save: (id, revision, draft) => gtmSave(code, id, revision, draft),
     publish: (id, draft, meta) => gtmPublish(code, id, draft, meta),
@@ -30,7 +31,7 @@ export function GtmClient({ code }: { code: string }) {
   const [opened, setOpened] = useState<OpenedGtm | null>(null);
   const [error, setError] = useState("");
   const [state, setState] = useState<{ status: string; rev: number } | null>(null);
-  const backend = useMemo(() => gameGtmBackend(code), [code]);
+  const backend = useMemo(() => gameGtmBackend(code, home?.nickname ?? ""), [code, home?.nickname]);
 
   const loadHome = useCallback(async () => {
     const r = await gtmHome(code);
@@ -94,7 +95,8 @@ export function GtmClient({ code }: { code: string }) {
 
   const status = state?.status ?? home?.status ?? "running";
 
-  if (opened) {
+  // Obszar roboczy dopiero z listą zadań (nick gracza jest częścią klucza kopii lokalnej).
+  if (opened && home) {
     return (
       <>
         {STATUS[status] && <div className="gtm-root" style={{ minHeight: 0 }}><div className="gtm-msg" style={{ margin: 0, borderRadius: 0 }}>{STATUS[status]}</div></div>}

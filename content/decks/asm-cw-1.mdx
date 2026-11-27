@@ -19,7 +19,7 @@ description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o socia
 
 **O czym mówisz:** Statystyki Instagrama czy TikToka pokazują zasięg i polubienia, ale nie mówią, czy ktoś potem kupił. Żeby to wiedzieć, trzeba połączyć social media z analityką strony. Dziś zrobimy to od podstaw: linki z UTM, zdarzenia w GA4 i Tag Manager.
 
-**Czas:** wykład 30 min · pokaz 7 · zadanie 1 (UTM): 15 · zadanie 2 (GA4 od zera): 30 · omówienie 8. Zadania 3 i 4 dla szybszych albo na kolejne zajęcia.
+**Czas:** wykład około 26 min · pokaz 7 · dołączenie 3 · zadanie 1 (UTM): 15 · zadanie 2 (GA4 od zera): 30 · omówienie 9. Razem 90 minut. Zadania 3 i 4 dla szybszych albo na kolejne zajęcia.
 
 **Jeśli grupa zna GA4:** slajdy 6–10 (źródło, medium, UTM, kanały, słownik) można przejść szybko i zacząć od części o Tag Managerze.
 
@@ -54,7 +54,7 @@ description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o socia
 
 **W skrócie:** Pierwsza część: czym różnią się statystyki w aplikacji, analityka strony i piksel reklamowy.
 
-**Czas:** około 5 minut.
+**Czas:** około 4 minut.
 
 </Notes>
 
@@ -84,7 +84,7 @@ description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o socia
 
 **Co widać, karta po karcie:** Statystyki platformy, czyli zasięg, wyświetlenia, reakcje i kliknięcia w link. Analityka strony, czyli wejścia, źródła i działania na stronie. Piksel, czyli zdarzenia ze strony wysyłane do Meta albo TikToka.
 
-**Pojęcia:** GA4 (Google Analytics 4) to bezpłatne narzędzie Google do analityki stron i aplikacji. Piksel to kod reklamowy na stronie, który wysyła zdarzenia do platformy. Link w bio to jedyny klikalny link w profilu na Instagramie czy TikToku.
+**Pojęcia:** GA4 (Google Analytics 4) to bezpłatne narzędzie Google do analityki stron i aplikacji. Piksel to kod reklamowy na stronie, który wysyła zdarzenia do platformy. Link w bio to główny klikalny link w profilu na Instagramie czy TikToku (Instagram pozwala dziś dodać kilka).
 
 **Czas:** 2 minuty.
 
@@ -124,7 +124,7 @@ description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o socia
 
 **W skrócie:** Druga część: skąd GA4 wie, że wizyta przyszła z Instagrama, i co zrobić, żeby wiedział zawsze.
 
-**Czas:** około 10 minut. Jeśli grupa zna GA4, przejdź szybko.
+**Czas:** około 8 minut. Jeśli grupa zna GA4, przejdź szybko.
 
 </Notes>
 
@@ -146,7 +146,7 @@ description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o socia
 
 **Co widać:** Trzy pojęcia z przykładami wartości.
 
-**Pojęcia:** Domyślne grupy kanałów to reguły GA4, np. Paid Social to źródło z serwisu społecznościowego i medium zawierające „paid”, „cpc” albo „ppc”. Unassigned, czyli nieprzypisane, to wizyty, których reguły nie rozpoznały.
+**Pojęcia:** Domyślne grupy kanałów to reguły GA4, np. Paid Social to źródło z serwisu społecznościowego i medium zaczynające się od „paid” (paid_social) albo zawierające „cp” (cpc, cpm), ewentualnie „ppc” lub „retargeting”. Unassigned, czyli nieprzypisane, to wizyty, których reguły nie rozpoznały.
 
 **Czas:** 2 minuty.
 
@@ -338,7 +338,7 @@ description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o socia
 
 **Co widać:** Po lewej ustawienia tagu, po prawej dobre praktyki: identyfikator w zmiennej, jeden tag Google, wbudowane sprawdzanie zgody.
 
-**Pojęcia:** Identyfikator pomiaru (Measurement ID) wskazuje strumień danych w usłudze GA4. Consent Mode to mechanizm, w którym tagi Google przy braku zgody wysyłają tylko anonimowy sygnał bez plików cookie.
+**Pojęcia:** Identyfikator pomiaru (Measurement ID) wskazuje strumień danych w usłudze GA4. Consent Mode to mechanizm, w którym tagi Google dostosowują się do zgody: w trybie zaawansowanym bez zgody wysyłają tylko anonimowy sygnał bez plików cookie, w podstawowym czekają na zgodę.
 
 **Czas:** 2 minuty.
 
@@ -460,7 +460,7 @@ description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o socia
 
 **O czym mówisz:** W symulatorze oba widoki są obok strony: po lewej strona Lumi, po prawej Tag Assistant z zakładkami, w tym zakładką GA4, która pokazuje źródło, medium i kanał wizyty.
 
-**Co widać:** Dwa narzędzia: Tag Assistant z osią zdarzeń i DebugView z zdarzeniami i źródłem wizyty.
+**Co widać:** Dwa narzędzia: Tag Assistant z osią zdarzeń i DebugView ze zdarzeniami i źródłem wizyty.
 
 **Pojęcia:** DebugView to widok w GA4 (Administracja → DebugView), który pokazuje zdarzenia z urządzeń w trybie debugowania na żywo.
 
@@ -496,7 +496,7 @@ description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o socia
 
 **W skrócie:** Czwarta część: samodzielna praca w symulatorze, każdy we własnym kontenerze.
 
-**Czas:** około 50 minut.
+**Czas:** około 48 minut.
 
 </Notes>
 
@@ -537,7 +537,7 @@ description: "Pierwsze zajęcia (90 min), od zera: trzy źródła danych o socia
 
 **Na co zwrócić uwagę:** Czy reklama TikTok ma medium z „paid” albo „cpc” (Paid Social), a nie social. Czy newsletter ma utm_content, który odróżnia przycisk od baneru. Czy wszystko jest małymi literami.
 
-**Typowe problemy:** utm_source=Instagram z wielkiej litery, utm_medium=tiktok_ads (nie zawiera „paid” ani „cpc”, więc kanał Unassigned), spacje w nazwie kampanii.
+**Typowe problemy:** utm_source=Instagram z wielkiej litery, utm_medium=tiktok_ads (nie zaczyna się od „paid” i nie zawiera „cp”, więc GA4 uzna to za Organic Social zamiast Paid Social), spacje w nazwie kampanii.
 
 **Czas:** 15 minut.
 
@@ -620,6 +620,6 @@ Znajomy „ustawił GA4”, ale w raportach są odsłony tylko strony głównej,
 
 **Pytanie do sali:** Lumi publikuje 5 postów tygodniowo na Instagramie i 3 filmy na TikToku. Jakie trzy liczby pokazalibyście właścicielce co miesiąc?
 
-**Czas:** 8 minut.
+**Czas:** 9 minut.
 
 </Notes>

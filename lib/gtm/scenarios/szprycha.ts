@@ -201,8 +201,16 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
       label: L("meta-checkout", "InitiateCheckout na stronie zamówienia"),
       points: w("meta-checkout", 10),
       why: "Rozpoczęcie zamówienia to sygnał bliski zakupu: przydaje się do optymalizacji, gdy zakupów jest jeszcze mało.",
-      fix: "Tag Meta InitiateCheckout na zdarzeniu niestandardowym begin_checkout.",
-      test: (runs) => oncePerPageType(runs, ["a", "b"], meta("InitiateCheckout"), isCheckout),
+      fix: "Tag Meta InitiateCheckout na zdarzeniu niestandardowym begin_checkout, z value i currency z warstwy danych.",
+      test: (runs) => {
+        const once = oncePerPageType(runs, ["a", "b"], meta("InitiateCheckout"), isCheckout);
+        const val = valueMatches(runs, ["a", "b"], meta("InitiateCheckout"), isCheckout, (r, p) => {
+          const e = r.events.find((x) => x.pageIndex === p.index && x.event === "begin_checkout");
+          const ec = e?.push.ecommerce as Record<string, unknown> | undefined;
+          return ec ? num(ec.value as number) : null;
+        });
+        return once * 0.6 + share(val) * 0.4;
+      },
     },
     {
       id: "meta-purchase-once",
@@ -246,7 +254,7 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
       id: "meta-consent",
       label: L("meta-consent", "Piksel Meta tylko po zgodzie na reklamy"),
       points: w("meta-consent", 15),
-      why: "Bez zgody na ad_storage piksel nie może się uruchomić (RODO, Consent Mode). Szablon Meta nie ma wbudowanego sprawdzania zgody, więc ustawiasz to w tagu.",
+      why: "Bez zgody na ad_storage piksel nie może się uruchomić (RODO, Consent Mode). Szablon Meta nie ma wbudowanych mechanizmów sprawdzania zgody (Consent Mode), więc wymóg zgody ustawiasz w tagu.",
       fix: "W każdym tagu Meta: Ustawienia zaawansowane → Ustawienia dotyczące wyrażania zgody → „Wymagaj dodatkowej zgody na uruchomienie tagu”: ad_storage.",
       slide: SLIDE(14),
       test: (runs) => {
@@ -445,7 +453,7 @@ function threeChecks(): GtmCheck[] {
       label: "TikTok: PageView raz na każdej stronie",
       points: 10,
       why: "Wyświetlenia strony budują odbiorców do retargetingu na TikToku.",
-      fix: "Tag TikTok Pixel z zdarzeniem PageView na regule „Wszystkie strony”, z wymogiem zgody ad_storage.",
+      fix: "Tag TikTok Pixel ze zdarzeniem PageView na regule „Wszystkie strony”, z wymogiem zgody ad_storage.",
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["a", "b"]) {
@@ -472,8 +480,8 @@ function threeChecks(): GtmCheck[] {
       id: "tt-purchase",
       label: "TikTok: zakup raz, z wartością i walutą",
       points: 15,
-      why: "Kampanie TikTok z celem „Sprzedaż w witrynie” optymalizują pod zakup (Purchase albo CompletePayment).",
-      fix: "Tag TikTok Pixel, zdarzenie CompletePayment (albo Purchase), reguła purchase, parametry value i currency z warstwy danych.",
+      why: "Kampanie TikTok z celem „Sprzedaż w witrynie” optymalizują pod zakup: zdarzenie Purchase (dawniej CompletePayment, nadal przyjmowane).",
+      fix: "Tag TikTok Pixel, zdarzenie Purchase (albo starsze CompletePayment), reguła purchase, parametry value i currency z warstwy danych.",
       test: (runs) => {
         const once = oncePerPageType(runs, ["a", "b"], tt(ttPurchase), isThanks);
         const val = valueMatches(runs, ["a", "b"], tt(ttPurchase), isThanks, (r, p) => purchaseOn(r, p)?.value ?? null);
@@ -569,11 +577,11 @@ export function threePlatforms(): GtmScenario {
     tag("g6", "TikTok - PageView", "tiktokPixel", { pixelId: "{{TikTok Pixel ID}}", eventName: "PageView" }, ["t1", "t2"], { consent: ad }),
     tag(
       "g7",
-      "TikTok - CompletePayment",
+      "TikTok - Purchase",
       "tiktokPixel",
       {
         pixelId: "{{TikTok Pixel ID}}",
-        eventName: "CompletePayment",
+        eventName: "Purchase",
         eventParams: rows(["value", "{{DLV - ecommerce.value}}"], ["currency", "{{DLV - ecommerce.currency}}"], ["content_type", "product"]),
         eventId: "{{DLV - ecommerce.transaction_id}}",
       },
@@ -609,7 +617,7 @@ export function threePlatforms(): GtmScenario {
       ],
       plan: [
         { event: "PageView", when: "Każde wyświetlenie strony (po zgodzie)", params: "–", where: "TikTok" },
-        { event: "CompletePayment", when: "Strona podziękowania (purchase)", params: "value, currency, Event ID", where: "TikTok" },
+        { event: "Purchase (dawniej CompletePayment)", when: "Strona podziękowania (purchase)", params: "value, currency, Event ID", where: "TikTok" },
         { event: "Konwersja „Zakup”", when: "Strona podziękowania (purchase)", params: "wartość, waluta, identyfikator transakcji", where: "Google Ads" },
         { event: "Tag łączący konwersje", when: "Każda strona", params: "–", where: "Google Ads" },
       ],
@@ -622,6 +630,7 @@ export function threePlatforms(): GtmScenario {
       tips: [
         "Wykorzystaj istniejące zmienne warstwy danych: nie twórz ich drugi raz.",
         "W podglądzie wejdź z adresu z gclid (podpowiedź w oknie połączenia) i sprawdź diagnostykę Google Ads.",
+        "W prawdziwym GTM tag konwersji Google Ads pokaże ostrzeżenie „nie znaleziono tagu Google”: Google zaleca dodać tag Google z identyfikatorem AW-…. W symulatorze ocena tego nie wymaga.",
       ],
     },
     start: doc(start),
