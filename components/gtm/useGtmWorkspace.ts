@@ -5,6 +5,7 @@ import type { Grade } from "@/lib/ads/model";
 import type { GtmBackend, OpenedGtm, VersionMeta } from "@/lib/gtm/api-types";
 import type { ContainerIssue } from "@/lib/gtm/engine";
 import type { GtmDoc } from "@/lib/gtm/model";
+import { stable } from "@/lib/gtm/stable";
 
 const AUTOSAVE_MS = 1200;
 const RETRY_MS = 4000;
@@ -122,7 +123,7 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
       const raw = localStorage.getItem(LOCAL(id));
       if (!raw) return;
       const local = JSON.parse(raw) as GtmDoc;
-      if (JSON.stringify(local) !== JSON.stringify(opened.draft)) {
+      if (stable(local) !== stable(opened.draft)) {
         queueMicrotask(() => {
           setDoc(local);
           setMessage({ kind: "info", text: "Przywróciłem niezapisane zmiany z tej przeglądarki." });

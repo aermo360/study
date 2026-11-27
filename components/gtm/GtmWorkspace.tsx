@@ -6,6 +6,7 @@ import type { GtmBackend, OpenedGtm } from "@/lib/gtm/api-types";
 import { buildUtmUrl } from "@/lib/gtm/checks";
 import { TAG_DEFS, TRIGGER_DEFS, VARIABLE_DEFS } from "@/lib/gtm/defs";
 import { validateContainer } from "@/lib/gtm/engine";
+import { stable } from "@/lib/gtm/stable";
 import { allTriggers, type Container, type GtmDoc, type Tag, type Trigger, type UtmLink, type Variable } from "@/lib/gtm/model";
 import { BuiltInsConfig, TagEditor, TriggerEditor, VariableEditor, triggerSummary } from "./editors";
 import { Preview, PreviewConnect } from "./Preview";
@@ -24,7 +25,7 @@ export function changesOf(doc: GtmDoc, base: GtmDoc | null): Change[] {
     for (const x of now) {
       const b = before.find((y) => y.id === x.id);
       if (!b) out.push({ kind, name: label(x), change: "Dodano" });
-      else if (JSON.stringify(b) !== JSON.stringify(x)) out.push({ kind, name: label(x), change: "Zmieniono" });
+      else if (stable(b) !== stable(x)) out.push({ kind, name: label(x), change: "Zmieniono" });
     }
     for (const b of before) if (!now.some((x) => x.id === b.id)) out.push({ kind, name: label(b), change: "Usunięto" });
   };
@@ -32,7 +33,7 @@ export function changesOf(doc: GtmDoc, base: GtmDoc | null): Change[] {
   cmp("Tag", doc.container.tags, bc?.tags ?? [], (x) => x.name);
   cmp("Reguła", doc.container.triggers, bc?.triggers ?? [], (x) => x.name);
   cmp("Zmienna", doc.container.variables, bc?.variables ?? [], (x) => x.name);
-  if (base && JSON.stringify(base.container.builtIns) !== JSON.stringify(doc.container.builtIns)) out.push({ kind: "Zmienna", name: "Zmienne wbudowane", change: "Zmieniono" });
+  if (base && stable([...base.container.builtIns].sort()) !== stable([...doc.container.builtIns].sort())) out.push({ kind: "Zmienna", name: "Zmienne wbudowane", change: "Zmieniono" });
   cmp("Link UTM", doc.utm, base?.utm ?? [], (x) => x.id);
   return out;
 }

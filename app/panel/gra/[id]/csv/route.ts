@@ -2,6 +2,8 @@ import { currentUser } from "@/lib/auth-guard";
 import { ownsGame } from "@/lib/game/lecturer";
 import { campaignsOfSession, configOf } from "@/lib/ads/data";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
+import { gtmConfigOf, workspacesOfSession } from "@/lib/gtm/data";
+import { GTM_SCENARIO_LIST } from "@/lib/gtm/scenarios";
 import { clientById } from "@/lib/agency/clients";
 import { rankingOf } from "@/lib/agency/ranking";
 import { sessionById, standingsOf, teamsOf } from "@/lib/game/data";
@@ -38,6 +40,23 @@ export async function GET(_req: Request, ctx: RouteContext<"/panel/gra/[id]/csv"
         ...scenarios.flatMap((s) => {
           const c = campaigns.find((x) => x.playerId === p.id && x.scenarioId === s.id);
           return [c?.grade?.pct ?? "", c?.grade?.points ?? "", c?.publishes ?? 0];
+        }),
+      ]),
+    ];
+  }
+  if (session.game === "gtm") {
+    // Menedżer tagów: procent, punkty i liczba publikacji za każde zadanie.
+    const [config, ws] = await Promise.all([gtmConfigOf(id), workspacesOfSession(id)]);
+    const scenarios = GTM_SCENARIO_LIST.filter((s) => config.scenarios.includes(s.id));
+    rows = [
+      ["nick", "grupa", "punkty razem", ...scenarios.flatMap((s) => [`${s.title}: %`, `${s.title}: pkt`, `${s.title}: publikacje`])],
+      ...standings.players.map((p) => [
+        p.nickname,
+        teamName.get(p.teamId) ?? "",
+        p.points,
+        ...scenarios.flatMap((s) => {
+          const w = ws.find((x) => x.playerId === p.id && x.scenarioId === s.id);
+          return [w?.grade?.pct ?? "", w?.grade?.points ?? "", w?.publishes ?? 0];
         }),
       ]),
     ];

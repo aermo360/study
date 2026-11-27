@@ -9,6 +9,7 @@ import { availablePacks, packMeta } from "@/lib/game/packs";
 import { tasksOf } from "@/lib/game/packs/tasks";
 import { CLIENTS } from "@/lib/agency/clients";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
+import { GTM_SCENARIO_LIST } from "@/lib/gtm/scenarios";
 import { formatWarsaw } from "@/lib/time";
 import { createGame } from "./actions";
 
@@ -28,6 +29,9 @@ export default async function GamesPage() {
     if (p.kind === "sim") {
       return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: SCENARIO_LIST.length, minutes: SCENARIO_LIST.reduce((s, x) => s + x.minutes, 0) };
     }
+    if (p.kind === "gtm") {
+      return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: GTM_SCENARIO_LIST.length, minutes: GTM_SCENARIO_LIST.reduce((s, x) => s + x.minutes, 0) };
+    }
     const main = tasksOf(p.id).filter((t) => !t.rematch);
     return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: main.length, minutes: Math.round(main.reduce((s, t) => s + t.minutes, 0)) };
   });
@@ -36,7 +40,7 @@ export default async function GamesPage() {
     <>
       <PageTitle
         eyebrow="Gry na zajęcia"
-        sub={packs.map((p) => `${p.name}: ${p.tasks} ${p.kind === "sim" ? "scenariusze" : "zadań"}, ok. ${p.minutes} min`).join(" · ")}
+        sub={packs.map((p) => `${p.name}: ${p.tasks} ${p.kind === "sim" || p.kind === "gtm" ? "scenariusze" : "zadań"}, ok. ${p.minutes} min`).join(" · ")}
         actions={
           <Link href="/panel/gra/sprawdz" className="btn btn-ghost">
             Sprawdź bank zadań

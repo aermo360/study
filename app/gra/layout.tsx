@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import "./gra.css";
 import "./ads.css";
 import "./agency.css";
+import "./gtm.css";
+import "./gtm-site.css";
 
 export const metadata: Metadata = {
   title: "Bitwa · gra drużynowa z zajęć",

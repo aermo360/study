@@ -15,6 +15,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 import type { Campaign, Decision, Grade } from "../lib/ads/model";
+import type { GtmDoc, GtmVersion } from "../lib/gtm/model";
 
 /** Wszystkie znaczniki czasu w UTC (timestamptz). Konwersja na Europe/Warsaw tylko w UI. */
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -181,7 +182,7 @@ export const gameSessions = pgTable(
     uniqueIndex("game_sessions_code_idx").on(t.code),
     check("game_sessions_duration", sql`${t.durationMin} BETWEEN 5 AND 240`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
-    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje')`),
+    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm')`),
     check("game_sessions_team_mode", sql`${t.teamMode} IN ('fixed', 'open')`),
     check("game_sessions_max_teams", sql`${t.maxTeams} BETWEEN 1 AND 12`),
   ],
@@ -486,3 +487,39 @@ export const agencyPurchases = pgTable(
   },
   (t) => [index("agency_purchases_team_idx").on(t.teamId), check("agency_purchases_kind", sql`${t.kind} IN ('strategist', 'retry', 'research')`)],
 );
+
+/** Symulator Menedżera tagów (paczka „gtm”): obszar roboczy ucznia w scenariuszu, z wersjami i oceną ostatniej publikacji. */
+export const gtmWorkspaces = pgTable(
+  "gtm_workspaces",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    playerId: integer("player_id")
+      .notNull()
+      .references(() => gamePlayers.id, { onDelete: "cascade" }),
+    scenarioId: text("scenario_id").notNull(),
+    draft: jsonb("draft").$type<GtmDoc>().notNull(),
+    // Optymistyczna blokada autozapisu, jak w ad_campaigns.
+    revision: integer("revision").notNull().default(0),
+    // Opublikowane wersje (ostatnia = aktywna), najwyżej 20 ostatnich.
+    versions: jsonb("versions").$type<GtmVersion[]>().notNull().default(sql`'[]'::jsonb`),
+    publishes: integer("publishes").notNull().default(0),
+    grade: jsonb("grade").$type<Grade>(),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("gtm_workspaces_player_scenario_idx").on(t.playerId, t.scenarioId), index("gtm_workspaces_session_idx").on(t.sessionId)],
+);
+
+/** Scenariusze GTM w sesji (presety z lib/gtm/scenarios/registry.ts). */
+export const gtmSessionConfig = pgTable("gtm_session_config", {
+  sessionId: integer("session_id")
+    .primaryKey()
+    .references(() => gameSessions.id, { onDelete: "cascade" }),
+  scenarios: text("scenarios").array().notNull().default(sql`'{}'::text[]`),
+  rev: integer("rev").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

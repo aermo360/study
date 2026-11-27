@@ -1,3 +1,4 @@
+import { GtmPanel } from "@/components/gtm/panel/GtmPanel";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -187,6 +188,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
 
       {pack.kind === "sim" && <AdsPanel gameId={gameId} players={players} />}
       {pack.kind === "agency" && <AgencyPanel session={session} />}
+      {pack.kind === "gtm" && <GtmPanel gameId={gameId} players={players} />}
 
       {pack.kind === "quest" && (
         <Card title="Co sprawia problem" i={3} aside="Odsetek błędów, kilku prób i podpowiedzi">
