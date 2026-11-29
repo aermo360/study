@@ -29,7 +29,7 @@ export default async function GraSession({ params }: { params: Promise<{ code: s
   if (player) {
     // Symulator kampanii ma własnego klienta (menedżer reklam zamiast mapy i zadań).
     if (packMeta(session.game).kind === "sim") return <AdsClient code={code} />;
-    if (packMeta(session.game).kind === "gtm") return <GtmClient code={code} />;
+    if (packMeta(session.game).kind === "gtm") return <GtmClient code={code} lang={isLang(player.lang) ? player.lang : "pl"} />;
     if (packMeta(session.game).kind === "agency") return <AgencyClient code={code} lang={isLang(player.lang) ? player.lang : "pl"} />;
     return <GameClient code={code} packId={session.game} lang={player.lang} />;
   }

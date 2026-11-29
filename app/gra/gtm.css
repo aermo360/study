@@ -1327,3 +1327,174 @@
   background: transparent;
   padding: 0;
 }
+
+/* ------------------------------------------------------------------ kroki zadania i podpowiedzi */
+.gtm-lang {
+  display: inline-flex;
+  gap: 2px;
+}
+.gtm-learn .gtm-lang button {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.gtm-learn .gtm-lang button.is-on {
+  background: #fff;
+  color: var(--gtm-ink);
+  border-color: #fff;
+}
+.gtm-steps {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.gtm-step {
+  background: var(--gtm-paper);
+  border: 1px solid var(--gtm-line);
+  border-radius: var(--gtm-radius);
+  padding: 12px 14px;
+}
+.gtm-step--next {
+  border-color: var(--gtm-blue);
+  box-shadow: 0 0 0 1px var(--gtm-blue);
+}
+.gtm-step--done {
+  background: var(--gtm-green-soft);
+  border-color: transparent;
+}
+.gtm-step__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gtm-step__head strong {
+  font-weight: 500;
+}
+.gtm-step__n {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--gtm-hover);
+  color: var(--gtm-muted);
+}
+.gtm-step__n--done {
+  background: var(--gtm-green);
+  color: #fff;
+}
+.gtm-step__n--next {
+  background: var(--gtm-blue);
+  color: #fff;
+}
+.gtm-step__n--info {
+  background: var(--gtm-yellow-soft);
+  color: #b06000;
+}
+.gtm-step__detail {
+  list-style: disc;
+  margin: 8px 0 4px;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gtm-step__detail li + li {
+  margin-top: 3px;
+}
+.gtm-step__tip {
+  margin: 8px 0 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--gtm-red-soft);
+  font-size: 13px;
+}
+.gtm-step__hint {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--gtm-yellow-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gtm-next {
+  border-left: 4px solid var(--gtm-blue);
+  margin-bottom: 16px;
+}
+.gtm-brief-steps {
+  list-style: decimal;
+  margin: 4px 0 0;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.gtm-brief-steps > li + li {
+  margin-top: 8px;
+}
+.gtm-brief-steps strong {
+  font-weight: 500;
+}
+.gtm-brief-steps ul {
+  list-style: disc;
+  margin: 2px 0 0;
+  padding-left: 18px;
+  color: var(--gtm-muted);
+  font-size: 13px;
+}
+.gtm-grade-step {
+  margin-top: 14px;
+}
+.gtm-grade-step__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--gtm-rail);
+  border-radius: 6px;
+}
+.gtm-grade-step__head strong {
+  flex: 1;
+  font-weight: 500;
+}
+.gtm-grade-step .gtm-grade-item {
+  padding-left: 10px;
+}
+
+/* ------------------------------------------------------------------ kod strony (instalacja kontenera) */
+.gtm-sitecode {
+  width: 100%;
+  min-height: 340px;
+  font-family: var(--gtm-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre;
+  tab-size: 2;
+}
+.gtm-sitecode__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.gtm-ta:has(> .gtm-ta__missing) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.gtm-ta__missing {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin: 12px;
+  padding: 12px 14px;
+  border-radius: var(--gtm-radius);
+  background: var(--gtm-yellow-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gtm-ta__missing p {
+  margin: 6px 0 0;
+}

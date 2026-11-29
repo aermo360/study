@@ -4,6 +4,7 @@
  * Ten sam kod działa w podglądzie (przeglądarka) i w ocenie (serwer).
  */
 import { TAG_DEFS, TRIGGER_DEFS, refsIn } from "./defs";
+import { gtx, type Lang } from "./i18n";
 import {
   DENIED,
   GRANTED,
@@ -61,11 +62,17 @@ export type Session = {
   /** Jak w GTM: zmienne Click … i Form … trzymają ostatni element do następnego kliknięcia (na tej stronie). */
   lastClick: ElementInfo | null;
   lastForm: FormInfo | null;
+  /** Język komunikatów w osi Tag Assistanta i błędów (ocena na serwerze: polski). */
+  lang: Lang;
+  /** Kontener wklejony na stronę (zadanie z instalacją kodu GTM); bez niego GTM w ogóle nie działa. */
+  installed: boolean;
 };
+
+export type SessionOpts = { lang?: Lang; installed?: boolean };
 
 const MAX_EVENTS = 400;
 
-export function startSession(container: Container, siteId: SiteId, init?: Partial<SiteState>): Session {
+export function startSession(container: Container, siteId: SiteId, init?: Partial<SiteState>, opts: SessionOpts = {}): Session {
   return {
     siteId,
     container,
@@ -86,12 +93,14 @@ export function startSession(container: Container, siteId: SiteId, init?: Partia
     lastExternal: null,
     lastClick: null,
     lastForm: null,
+    lang: opts.lang ?? "pl",
+    installed: opts.installed ?? true,
   };
 }
 
 /** Cała ścieżka od zera: używana w ocenie i testach. */
-export function runJourney(container: Container, siteId: SiteId, steps: Step[], init?: Partial<SiteState>): Run {
-  let s = startSession(container, siteId, init);
+export function runJourney(container: Container, siteId: SiteId, steps: Step[], init?: Partial<SiteState>, opts: SessionOpts = {}): Run {
+  let s = startSession(container, siteId, init, opts);
   for (const st of steps) s = step(s, st);
   return { events: s.events, hits: s.hits, errors: s.errors };
 }
@@ -124,8 +133,8 @@ export function step(prev: Session, st: Step): Session {
     if (!e) return s;
     const info = elementInfo(e, s.page);
     s.lastClick = info;
-    process(s, { event: "gtm.click", label: "Kliknięcie", push: { event: "gtm.click" }, element: info });
-    if (isLink(e)) process(s, { event: "gtm.linkClick", label: "Kliknięcie linku", push: { event: "gtm.linkClick" }, element: info });
+    process(s, { event: "gtm.click", label: gtx(s.lang, "Kliknięcie"), push: { event: "gtm.click" }, element: info });
+    if (isLink(e)) process(s, { event: "gtm.linkClick", label: gtx(s.lang, "Kliknięcie linku"), push: { event: "gtm.linkClick" }, element: info });
     const res = site.click(st.key, s.page, s.state);
     return after(s, res, s.page);
   }
@@ -151,17 +160,17 @@ function load(s: Session, url: string, referrer: string) {
   s.lastClick = null;
   s.lastForm = null;
   s.consent = { ...DENIED };
-  message(s, "Zgoda (domyślna)", "consent_default");
+  message(s, gtx(s.lang, "Zgoda (domyślna)"), "consent_default");
   if (s.state.consent) {
     s.consent = consentFor(s.state.consent);
-    message(s, "Zgoda (aktualizacja)", "consent_update_restore");
+    message(s, gtx(s.lang, "Zgoda (aktualizacja)"), "consent_update_restore");
   }
-  process(s, { event: "gtm.init_consent", label: "Inicjacja zgody", push: { event: "gtm.init_consent" } });
-  process(s, { event: "gtm.init", label: "Zdarzenie inicjujące", push: { event: "gtm.init" } });
-  process(s, { event: "gtm.js", label: "Kontener wczytany", push: { "gtm.start": 1, event: "gtm.js" } });
+  process(s, { event: "gtm.init_consent", label: gtx(s.lang, "Inicjacja zgody"), push: { event: "gtm.init_consent" } });
+  process(s, { event: "gtm.init", label: gtx(s.lang, "Zdarzenie inicjujące"), push: { event: "gtm.init" } });
+  process(s, { event: "gtm.js", label: gtx(s.lang, "Kontener wczytany"), push: { "gtm.start": 1, event: "gtm.js" } });
   for (const p of page.onLoad) pushObject(s, p);
-  process(s, { event: "gtm.dom", label: "Element DOM dostępny", push: { event: "gtm.dom" } });
-  process(s, { event: "gtm.load", label: "Wczytanie okna", push: { event: "gtm.load" } });
+  process(s, { event: "gtm.dom", label: gtx(s.lang, "Element DOM dostępny"), push: { event: "gtm.dom" } });
+  process(s, { event: "gtm.load", label: gtx(s.lang, "Wczytanie okna"), push: { event: "gtm.load" } });
 }
 
 function after(s: Session, res: ActionResult, page: PageModel): Session {
@@ -170,12 +179,12 @@ function after(s: Session, res: ActionResult, page: PageModel): Session {
     const f = page.forms.find((x) => x.key === res.formKey);
     if (f) {
       s.lastForm = formInfo(f, page);
-      process(s, { event: "gtm.formSubmit", label: "Przesłanie formularza", push: { event: "gtm.formSubmit" }, form: s.lastForm });
+      process(s, { event: "gtm.formSubmit", label: gtx(s.lang, "Przesłanie formularza"), push: { event: "gtm.formSubmit" }, form: s.lastForm });
     }
   }
   if (res.consent) {
     s.consent = consentFor(res.consent);
-    message(s, "Zgoda (aktualizacja)", "consent_update");
+    message(s, gtx(s.lang, "Zgoda (aktualizacja)"), "consent_update");
     // Consent Mode: tag łączący, który już się uruchomił na tej stronie, po zgodzie ad_storage zapisuje gclid z adresu.
     const linkerFired = s.firedOnPage.some((id) => s.container.tags.find((t) => t.id === id)?.type === "conversionLinker");
     if (s.consent.ad_storage === "granted" && linkerFired && /[?&]gclid=/.test(page.url)) s.gclidStored = true;
@@ -191,11 +200,11 @@ function after(s: Session, res: ActionResult, page: PageModel): Session {
     s.hits.push({
       n: s.hits.length + 1,
       platform: "meta",
-      account: "serwer sklepu (Conversions API)",
+      account: gtx(s.lang, "serwer sklepu (Conversions API)"),
       event: sv.event,
       params: { value: sv.value, currency: sv.currency, event_id: sv.eventId },
       tagId: "",
-      tagName: "Serwer sklepu (Conversions API)",
+      tagName: gtx(s.lang, "Serwer sklepu (Conversions API)"),
       eventN: s.events.length,
       pageIndex: s.pageIndex,
       url: page.url,
@@ -226,7 +235,7 @@ function scroll(s: Session, percent: number) {
     .sort((a, b) => a - b);
   for (const t of thresholds) {
     if (t > s.scrollMax && t <= percent) {
-      process(s, { event: "gtm.scrollDepth", label: "Głębokość przewijania", push: { event: "gtm.scrollDepth", "gtm.scrollThreshold": t, "gtm.scrollUnits": "percent", "gtm.scrollDirection": "vertical" }, scroll: t });
+      process(s, { event: "gtm.scrollDepth", label: gtx(s.lang, "Głębokość przewijania"), push: { event: "gtm.scrollDepth", "gtm.scrollThreshold": t, "gtm.scrollUnits": "percent", "gtm.scrollDirection": "vertical" }, scroll: t });
     }
   }
   s.scrollMax = Math.max(s.scrollMax, percent);
@@ -240,14 +249,16 @@ function consentFor(choice: ConsentChoice): ConsentState {
 
 /** Komunikat bez zdarzenia (np. zmiana zgody): pojawia się w osi, nie uruchamia reguł. */
 function message(s: Session, label: string, event: string) {
+  if (!s.installed) return;
   s.events.push(baseEvent(s, event, label, {}));
 }
 
 function pushObject(s: Session, p: DlObject) {
+  if (!s.installed) return;
   const ev = typeof p.event === "string" ? p.event : null;
   if (!ev) {
     s.model = merge(s.model, p);
-    s.events.push({ ...baseEvent(s, "", "Komunikat", p) });
+    s.events.push({ ...baseEvent(s, "", gtx(s.lang, "Komunikat"), p) });
     return;
   }
   process(s, { event: ev, label: ev, push: p });
@@ -276,6 +287,8 @@ type Incoming = { event: string; label: string; push: DlObject; element?: Elemen
 type Ctx = { s: Session; ev: Incoming; cache: Map<string, DlValue | undefined>; depth: number };
 
 function process(s: Session, inc: Incoming) {
+  // Bez kodu kontenera na stronie GTM nie działa: żadnych zdarzeń, reguł ani tagów.
+  if (!s.installed) return;
   s.model = merge(s.model, inc.push);
   const ev: GtmEvent = { ...baseEvent(s, inc.event, inc.label, inc.push), element: inc.element, form: inc.form, scroll: inc.scroll };
   const ctx: Ctx = { s, ev: inc, cache: new Map(), depth: 0 };
@@ -298,13 +311,13 @@ function process(s: Session, inc: Incoming) {
       triggerId: t.id,
       name: t.name,
       ok: justNow,
-      reason: justNow ? undefined : done ? "Grupa już się uruchomiła na tej stronie" : "Nie wszystkie reguły z grupy zaszły",
+      reason: justNow ? undefined : done ? gtx(s.lang, "Grupa już się uruchomiła na tej stronie") : gtx(s.lang, "Nie wszystkie reguły z grupy zaszły"),
       checks: [],
     });
   }
 
   for (const tag of s.container.tags) {
-    const checks = tag.firing.map((id) => matched.get(id) ?? missingTrigger(id));
+    const checks = tag.firing.map((id) => matched.get(id) ?? missingTrigger(id, s.lang));
     const firing = checks.filter((c) => c.ok);
     if (tag.paused) {
       if (firing.length) ev.notFired.push({ tagId: tag.id, name: tag.name, reason: "paused", triggers: checks });
@@ -315,7 +328,7 @@ function process(s: Session, inc: Incoming) {
       ev.notFired.push({ tagId: tag.id, name: tag.name, reason: "trigger", triggers: checks });
       continue;
     }
-    const blockers = tag.blocking.map((id) => matched.get(id) ?? missingTrigger(id)).filter((c) => c.ok);
+    const blockers = tag.blocking.map((id) => matched.get(id) ?? missingTrigger(id, s.lang)).filter((c) => c.ok);
     if (blockers.length) {
       ev.notFired.push({ tagId: tag.id, name: tag.name, reason: "blocked", triggers: [...checks, ...blockers] });
       continue;
@@ -346,8 +359,8 @@ function process(s: Session, inc: Incoming) {
   s.events.push(ev);
 }
 
-function missingTrigger(id: string): TriggerCheck {
-  return { triggerId: id, name: "(usunięta reguła)", ok: false, reason: "Reguła nie istnieje", checks: [] };
+function missingTrigger(id: string, lang: Lang): TriggerCheck {
+  return { triggerId: id, name: gtx(lang, "(usunięta reguła)"), ok: false, reason: gtx(lang, "Reguła nie istnieje"), checks: [] };
 }
 
 function checkTrigger(t: Trigger, ctx: Ctx): TriggerCheck {
@@ -366,19 +379,19 @@ function checkTrigger(t: Trigger, ctx: Ctx): TriggerCheck {
         typeOk = false;
       }
     } else typeOk = name === ev;
-    if (!typeOk) reason = `Zdarzenie „${ev || "Komunikat"}” to nie „${name}”`;
+    if (!typeOk) reason = gtx(ctx.s.lang, "Zdarzenie „{ev}” to nie „{name}”", { ev: ev || gtx(ctx.s.lang, "Komunikat"), name });
   } else if (t.type === "scrollDepth") {
     typeOk = ev === "gtm.scrollDepth" && (t.scrollPercents ?? []).includes(ctx.ev.scroll ?? -1);
-    if (!typeOk) reason = "To nie przewinięcie do progu tej reguły";
+    if (!typeOk) reason = gtx(ctx.s.lang, "To nie przewinięcie do progu tej reguły");
   } else {
     typeOk = ev === def.gtmEvent;
-    if (!typeOk) reason = `Reguła czeka na „${def.label}”`;
+    if (!typeOk) reason = gtx(ctx.s.lang, "Reguła czeka na „{label}”", { label: gtx(ctx.s.lang, def.label) });
   }
   if (!typeOk) return { ...base, ok: false, reason, checks: [] };
   if (t.fireOn === "all" || def.allLabel === null) return { ...base, ok: true, checks: [] };
   const checks = t.conditions.map((c) => checkCondition(c, ctx));
   const ok = checks.every((c) => c.ok);
-  return { ...base, ok, reason: ok ? undefined : "Nie wszystkie warunki są spełnione", checks };
+  return { ...base, ok, reason: ok ? undefined : gtx(ctx.s.lang, "Nie wszystkie warunki są spełnione"), checks };
 }
 
 function checkCondition(c: Condition, ctx: Ctx): ConditionCheck {
@@ -688,7 +701,7 @@ function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
   const err = (message: string) => s.errors.push({ eventN: s.events.length + 1, tagName: tag.name, message });
   const val = (text: string) => interpolate(text, ctx);
   for (const ref of Object.values(tag.params).flatMap((p) => (typeof p === "string" ? refsIn(p) : Array.isArray(p) ? p.flatMap((r) => [...refsIn(r.name), ...refsIn(r.value)]) : []))) {
-    if (!knownVar(s.container, ref)) err(`Nieznana zmienna {{${ref}}}`);
+    if (!knownVar(s.container, ref)) err(gtx(s.lang, "Nieznana zmienna {ref}", { ref: `{{${ref}}}` }));
   }
   const hit = (platform: Hit["platform"], account: string, event: string, params: Record<string, DlValue>) => {
     const h: Hit = {
@@ -721,7 +734,7 @@ function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
     case "googleTag": {
       const id = show(val(str(tag, "tagId"))).trim();
       if (!/^G-[A-Z0-9]{4,}$/i.test(id)) {
-        err(`Identyfikator tagu „${id === "undefined" ? "" : id}” nie wygląda jak identyfikator GA4 (G-…)`);
+        err(gtx(s.lang, "Identyfikator tagu „{id}” nie wygląda jak identyfikator GA4 (G-…)", { id: id === "undefined" ? "" : id }));
         break;
       }
       const cfg = resolvedRows("config");
@@ -740,18 +753,18 @@ function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
       const id = show(val(str(tag, "measurementId"))).trim();
       const name = show(val(str(tag, "eventName"))).trim();
       if (!/^G-[A-Z0-9]{4,}$/i.test(id)) {
-        err(`Identyfikator pomiaru „${id === "undefined" ? "" : id}” nie wygląda jak G-…`);
+        err(gtx(s.lang, "Identyfikator pomiaru „{id}” nie wygląda jak G-…", { id: id === "undefined" ? "" : id }));
         break;
       }
       if (!name || name === "undefined") {
-        err("Brak nazwy zdarzenia");
+        err(gtx(s.lang, "Brak nazwy zdarzenia"));
         break;
       }
       const params: Record<string, DlValue> = { page_location: s.page?.url ?? "" };
       if (tag.params.sendEcommerce === true) {
         const ec = s.model.ecommerce;
         if (ec && typeof ec === "object" && !Array.isArray(ec)) Object.assign(params, ec);
-        else err("Wysyłanie danych e-commerce: w warstwie danych nie ma obiektu ecommerce");
+        else err(gtx(s.lang, "Wysyłanie danych e-commerce: w warstwie danych nie ma obiektu ecommerce"));
       }
       Object.assign(params, resolvedRows("eventParams"));
       hit("ga4", id.toUpperCase(), name, params);
@@ -761,7 +774,7 @@ function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
       const id = show(val(str(tag, "conversionId"))).trim().replace(/^AW-/i, "");
       const label = show(val(str(tag, "conversionLabel"))).trim();
       if (!/^\d{6,}$/.test(id) || !label || label === "undefined") {
-        err("Brak poprawnego identyfikatora albo etykiety konwersji");
+        err(gtx(s.lang, "Brak poprawnego identyfikatora albo etykiety konwersji"));
         break;
       }
       const p: Record<string, DlValue> = { conversion_label: label };
@@ -785,12 +798,12 @@ function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
         .map((x) => x.trim())
         .filter((x) => x && x !== "undefined");
       if (!ids.length || ids.some((x) => !/^\d{10,20}$/.test(x))) {
-        err("Identyfikator piksela Meta to 15–16 cyfr");
+        err(gtx(s.lang, "Identyfikator piksela Meta to 15–16 cyfr"));
         break;
       }
       const ename = str(tag, "eventName") === "custom" ? show(val(str(tag, "customEventName"))).trim() : str(tag, "eventName") || "PageView";
       if (!ename || ename === "undefined") {
-        err("Brak nazwy zdarzenia niestandardowego");
+        err(gtx(s.lang, "Brak nazwy zdarzenia niestandardowego"));
         break;
       }
       const params = resolvedRows("objectProps");
@@ -802,7 +815,7 @@ function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
     case "tiktokPixel": {
       const id = show(val(str(tag, "pixelId"))).trim();
       if (!/^C[A-Z0-9]{10,}$/i.test(id)) {
-        err("Identyfikator piksela TikTok zaczyna się od C i ma około 20 znaków");
+        err(gtx(s.lang, "Identyfikator piksela TikTok zaczyna się od C i ma około 20 znaków"));
         break;
       }
       const params = resolvedRows("eventParams");
@@ -812,7 +825,7 @@ function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
       break;
     }
     case "html":
-      err("Symulator nie wykonuje własnego kodu HTML: użyj gotowego typu tagu");
+      err(gtx(s.lang, "Symulator nie wykonuje własnego kodu HTML: użyj gotowego typu tagu"));
       break;
   }
   return out;
@@ -849,52 +862,80 @@ function formInfo(f: SiteForm, page: PageModel): FormInfo {
 
 export type ContainerIssue = { level: "error" | "warning"; where: string; message: string };
 
-export function validateContainer(c: Container): ContainerIssue[] {
+export function validateContainer(c: Container, lang: Lang = "pl"): ContainerIssue[] {
+  const t = (pl: string, vars?: Record<string, string | number>) => gtx(lang, pl, vars);
   const out: ContainerIssue[] = [];
   const names = new Set<string>();
-  for (const t of c.tags) {
-    if (names.has(`tag:${t.name}`)) out.push({ level: "error", where: `Tag „${t.name}”`, message: "Dwa tagi mają tę samą nazwę" });
-    names.add(`tag:${t.name}`);
-    for (const f of TAG_DEFS[t.type].fields) {
-      if (f.kind === "text" && f.required && !String(t.params[f.key] ?? "").trim()) out.push({ level: "error", where: `Tag „${t.name}”`, message: `Pole „${f.label}” jest wymagane` });
+  for (const tg of c.tags) {
+    if (names.has(`tag:${tg.name}`)) out.push({ level: "error", where: t("Tag „{name}”", { name: tg.name }), message: t("Dwa tagi mają tę samą nazwę") });
+    names.add(`tag:${tg.name}`);
+    for (const f of TAG_DEFS[tg.type].fields) {
+      if (f.kind === "text" && f.required && !String(tg.params[f.key] ?? "").trim()) out.push({ level: "error", where: t("Tag „{name}”", { name: tg.name }), message: t("Pole „{label}” jest wymagane", { label: t(f.label) }) });
     }
-    for (const p of Object.values(t.params)) {
+    for (const p of Object.values(tg.params)) {
       const texts = typeof p === "string" ? [p] : Array.isArray(p) ? p.flatMap((r) => [r.name, r.value]) : [];
-      for (const ref of texts.flatMap(refsIn)) if (!knownVar(c, ref)) out.push({ level: "error", where: `Tag „${t.name}”`, message: `Nieznana zmienna {{${ref}}}` });
+      for (const ref of texts.flatMap(refsIn)) if (!knownVar(c, ref)) out.push({ level: "error", where: t("Tag „{name}”", { name: tg.name }), message: t("Nieznana zmienna {ref}", { ref: `{{${ref}}}` }) });
     }
-    if (!t.firing.length) out.push({ level: "warning", where: `Tag „${t.name}”`, message: "Tag nie ma reguły uruchamiającej i nigdy się nie uruchomi" });
-    for (const id of [...t.firing, ...t.blocking]) if (!allTriggers(c).some((x) => x.id === id)) out.push({ level: "error", where: `Tag „${t.name}”`, message: "Tag używa usuniętej reguły" });
+    if (!tg.firing.length) out.push({ level: "warning", where: t("Tag „{name}”", { name: tg.name }), message: t("Tag nie ma reguły uruchamiającej i nigdy się nie uruchomi") });
+    for (const id of [...tg.firing, ...tg.blocking]) if (!allTriggers(c).some((x) => x.id === id)) out.push({ level: "error", where: t("Tag „{name}”", { name: tg.name }), message: t("Tag używa usuniętej reguły") });
   }
-  for (const t of c.triggers) {
-    if (names.has(`trigger:${t.name}`)) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Dwie reguły mają tę samą nazwę" });
-    names.add(`trigger:${t.name}`);
-    if (t.type === "customEvent" && !(t.eventName ?? "").trim()) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Podaj nazwę zdarzenia" });
-    if (t.type === "scrollDepth" && !(t.scrollPercents ?? []).length) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Podaj progi przewijania" });
-    if (t.type === "group" && !(t.groupIds ?? []).length) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Wybierz reguły do grupy" });
-    if (t.type === "customEvent" && t.eventRegex && (t.eventName ?? "").trim() && !safeRegex((t.eventName ?? "").trim(), ""))
-      out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Nazwa zdarzenia nie jest poprawnym albo bezpiecznym wyrażeniem regularnym" });
-    if (t.type === "group") for (const id of t.groupIds ?? []) if (!allTriggers(c).some((x) => x.id === id)) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Grupa zawiera usuniętą regułę" });
-    if (t.fireOn === "some" && TRIGGER_DEFS[t.type].allLabel !== null) {
-      if (!t.conditions.length) out.push({ level: "error", where: `Reguła „${t.name}”`, message: "Wybrano „Niektóre…”, ale nie ma żadnego warunku" });
-      for (const cnd of t.conditions) {
-        if (!knownVar(c, cnd.variable)) out.push({ level: "error", where: `Reguła „${t.name}”`, message: `Nieznana zmienna {{${cnd.variable}}}` });
-        if (/regex/i.test(cnd.op) && !safeRegex(cnd.value, "")) out.push({ level: "error", where: `Reguła „${t.name}”`, message: `„${cnd.value.slice(0, 40)}” nie jest poprawnym albo bezpiecznym wyrażeniem regularnym` });
+  for (const tr of c.triggers) {
+    if (names.has(`trigger:${tr.name}`)) out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("Dwie reguły mają tę samą nazwę") });
+    names.add(`trigger:${tr.name}`);
+    if (tr.type === "customEvent" && !(tr.eventName ?? "").trim()) out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("Podaj nazwę zdarzenia") });
+    if (tr.type === "scrollDepth" && !(tr.scrollPercents ?? []).length) out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("Podaj progi przewijania") });
+    if (tr.type === "group" && !(tr.groupIds ?? []).length) out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("Wybierz reguły do grupy") });
+    if (tr.type === "customEvent" && tr.eventRegex && (tr.eventName ?? "").trim() && !safeRegex((tr.eventName ?? "").trim(), ""))
+      out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("Nazwa zdarzenia nie jest poprawnym albo bezpiecznym wyrażeniem regularnym") });
+    if (tr.type === "group") for (const id of tr.groupIds ?? []) if (!allTriggers(c).some((x) => x.id === id)) out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("Grupa zawiera usuniętą regułę") });
+    if (tr.fireOn === "some" && TRIGGER_DEFS[tr.type].allLabel !== null) {
+      if (!tr.conditions.length) out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("Wybrano „Niektóre…”, ale nie ma żadnego warunku") });
+      for (const cnd of tr.conditions) {
+        if (!knownVar(c, cnd.variable)) out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("Nieznana zmienna {ref}", { ref: `{{${cnd.variable}}}` }) });
+        if (/regex/i.test(cnd.op) && !safeRegex(cnd.value, "")) out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("„{value}” nie jest poprawnym albo bezpiecznym wyrażeniem regularnym", { value: cnd.value.slice(0, 40) }) });
         if (/css/i.test(cnd.op) && cnd.variable !== "Click Element" && cnd.variable !== "Form Element")
-          out.push({ level: "warning", where: `Reguła „${t.name}”`, message: `Selektor CSS działa tylko ze zmienną Click Element albo Form Element, nie z {{${cnd.variable}}}` });
+          out.push({ level: "warning", where: t("Reguła „{name}”", { name: tr.name }), message: t("Selektor CSS działa tylko ze zmienną Click Element albo Form Element, nie z {ref}", { ref: `{{${cnd.variable}}}` }) });
       }
     }
   }
   for (const v of c.variables) {
-    if (names.has(`var:${v.name}`) || (c.builtIns as string[]).includes(v.name)) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: "Ta nazwa jest już zajęta" });
+    if (names.has(`var:${v.name}`) || (c.builtIns as string[]).includes(v.name)) out.push({ level: "error", where: t("Zmienna „{name}”", { name: v.name }), message: t("Ta nazwa jest już zajęta") });
     names.add(`var:${v.name}`);
-    if (v.type === "dlv" && !(v.dlvName ?? "").trim()) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: "Podaj nazwę zmiennej warstwy danych" });
+    if (v.type === "dlv" && !(v.dlvName ?? "").trim()) out.push({ level: "error", where: t("Zmienna „{name}”", { name: v.name }), message: t("Podaj nazwę zmiennej warstwy danych") });
     const texts = [v.input ?? "", v.urlSource ?? "", v.lookupDefault ?? "", ...(v.rows ?? []).flatMap((r) => [r.in, r.out])];
     for (const ref of texts.flatMap(refsIn)) {
-      if (ref === v.name) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: "Zmienna odwołuje się do samej siebie" });
-      else if (!knownVar(c, ref)) out.push({ level: "error", where: `Zmienna „${v.name}”`, message: `Nieznana zmienna {{${ref}}}` });
+      if (ref === v.name) out.push({ level: "error", where: t("Zmienna „{name}”", { name: v.name }), message: t("Zmienna odwołuje się do samej siebie") });
+      else if (!knownVar(c, ref)) out.push({ level: "error", where: t("Zmienna „{name}”", { name: v.name }), message: t("Nieznana zmienna {ref}", { ref: `{{${ref}}}` }) });
     }
   }
   return out;
 }
 
 export type { Run };
+
+/* ------------------------------------------------------------------ instalacja kontenera na stronie */
+
+/**
+ * Czy kod kontenera jest w szablonie strony: skrypt gtm.js z identyfikatorem w <head> (to wystarcza, żeby GTM działał)
+ * i <noscript> z ns.html zaraz po <body> (dla przeglądarek bez JavaScriptu).
+ */
+export function installStatus(html: string, publicId: string): { head: boolean; body: boolean } {
+  // Jak przeglądarka: komentarze HTML nie działają (zakomentowany kod kontenera się nie liczy).
+  const clean = html.slice(0, 50_000).replace(/<!--[\s\S]*?(?:-->|$)/g, "");
+  const lower = clean.toLowerCase();
+  const id = publicId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Identyfikator z granicą: GTM-ABC nie pasuje do GTM-ABCD.
+  const idRe = new RegExp(`${id}(?![A-Za-z0-9_-])`);
+  const hs = lower.search(/<head[\s>]/);
+  const he = lower.indexOf("</head>");
+  const head = hs >= 0 && he > hs ? clean.slice(hs, he) : "";
+  // Jeden element <script>, którego treść albo src wczytuje gtm.js z tym identyfikatorem.
+  const headOk = [...head.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].some(
+    (m) => /googletagmanager\.com\/gtm\.js/i.test(m[1] + m[2]) && idRe.test(m[1] + m[2]),
+  );
+  const bs = lower.search(/<body[\s>]/);
+  const be = lower.indexOf("</body>");
+  const body = bs >= 0 ? clean.slice(bs, be > bs ? be : undefined) : "";
+  const bodyOk = [...body.matchAll(/<noscript\b[^>]*>([\s\S]*?)<\/noscript>/gi)].some((m) => new RegExp(`googletagmanager\\.com/ns\\.html\\?id=${id}(?![A-Za-z0-9_-])`).test(m[1]));
+  return { head: headOk, body: bodyOk };
+}

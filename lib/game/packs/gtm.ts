@@ -24,7 +24,7 @@ export const gtmPack: PackMeta = {
   bossMessage: "",
   censorTheme: "seo",
   duelLang: "html",
-  languages: ["pl"],
+  languages: ["pl", "uk", "ru"],
   sandbox: false,
   rules: { minMinutes: 0, codeEvery: 0, minMechanics: 0 },
 };

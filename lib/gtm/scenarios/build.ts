@@ -10,6 +10,7 @@ import {
   type GtmDoc,
   type Op,
   type ParamValue,
+  type SiteCode,
   type Tag,
   type TagType,
   type Trigger,
@@ -87,8 +88,8 @@ export function container(publicId: string, name: string, parts: { tags?: Tag[];
   };
 }
 
-export function doc(c: Container, utm: UtmLink[] = []): GtmDoc {
-  return { container: c, utm };
+export function doc(c: Container, utm: UtmLink[] = [], site?: SiteCode): GtmDoc {
+  return site ? { container: c, utm, site } : { container: c, utm };
 }
 
 /** Głęboka kopia (scenariusze budują wzorce na bazie innych). */

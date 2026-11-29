@@ -1,6 +1,7 @@
 /**
  * Klocki do sprawdzeń w scenariuszach: strony w przebiegu, trafienia na stronie, kanał GA4 z UTM.
  */
+import { gtx, type Lang } from "./i18n";
 import type { DlValue, GtmEvent, Hit, Platform, Run, UtmLink } from "./model";
 
 export type PageLoad = { index: number; url: string; path: string; consentAtLoad: Record<string, string>; events: GtmEvent[] };
@@ -161,8 +162,8 @@ export function buildUtmUrl(l: UtmLink): string {
   return u.toString();
 }
 
-/** Źródło i medium sesji z adresu wejścia (UTM, gclid, odsyłacz). */
-export function sessionSource(url: string, referrer: string): { source: string; medium: string; campaign: string } {
+/** Źródło i medium sesji z adresu wejścia (UTM, gclid, odsyłacz). `lang` tylko dla opisu kampanii z gclid. */
+export function sessionSource(url: string, referrer: string, lang: Lang = "pl"): { source: string; medium: string; campaign: string } {
   let u: URL;
   try {
     u = new URL(url);
@@ -171,7 +172,7 @@ export function sessionSource(url: string, referrer: string): { source: string; 
   }
   const q = u.searchParams;
   if (q.get("utm_source") || q.get("utm_medium")) return { source: q.get("utm_source") ?? "(not set)", medium: q.get("utm_medium") ?? "(not set)", campaign: q.get("utm_campaign") ?? "(not set)" };
-  if (q.get("gclid")) return { source: "google", medium: "cpc", campaign: "(automatyczne tagowanie)" };
+  if (q.get("gclid")) return { source: "google", medium: "cpc", campaign: gtx(lang, "(automatyczne tagowanie)") };
   if (referrer) {
     try {
       const r = new URL(referrer);

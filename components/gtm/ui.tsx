@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useLang } from "@/components/game/lang-context";
+import { LANG_INFO } from "@/lib/game/i18n";
 import { BUILT_IN_LABELS, TAG_DEFS, TRIGGER_DEFS, VARIABLE_DEFS } from "@/lib/gtm/defs";
-import type { BuiltIn, Container, TagType, TriggerType, VariableType } from "@/lib/gtm/model";
+import { gtx, type Vars } from "@/lib/gtm/i18n";
+import { BUILT_IN_TRIGGERS, type BuiltIn, type Container, type TagType, type TriggerType, type VariableType } from "@/lib/gtm/model";
+import { useGt } from "./i18n";
 
 const TAG_ICON: Record<TagType, { text: string; bg: string }> = {
   googleTag: { text: "G", bg: "var(--gtm-blue)" },
@@ -62,13 +66,21 @@ export function VarIcon({ type, size = 28 }: { type: VariableType | "builtin"; s
   );
 }
 
+const BUILT_IN_TRIGGER_NAMES = new Set(BUILT_IN_TRIGGERS.map((x) => x.name));
+
+/** Nazwa reguły do wyświetlenia: wbudowane („Wszystkie strony”…) w języku ucznia, własne tak, jak je wpisano. */
+export function trigName(name: string, t: (pl: string, vars?: Vars) => string): string {
+  return BUILT_IN_TRIGGER_NAMES.has(name) ? t(name) : name;
+}
+
 export function TriggerChip({ type, name, block }: { type: TriggerType; name: string; block?: boolean }) {
+  const t = useGt();
   return (
-    <span className={`gtm-chip${block ? " gtm-chip--block" : ""}`} title={TRIGGER_DEFS[type].label}>
+    <span className={`gtm-chip${block ? " gtm-chip--block" : ""}`} title={t(TRIGGER_DEFS[type].label)}>
       <span className="gtm-chip__dot" style={block ? undefined : { background: TRIGGER_ICON[type].bg }}>
         {block ? "⊘" : TRIGGER_ICON[type].text}
       </span>
-      <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</span>
+      <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{trigName(name, t)}</span>
     </span>
   );
 }
@@ -86,6 +98,7 @@ export function varTypeLabel(t: VariableType) {
 /* ------------------------------------------------------------------ okna */
 
 export function Modal({ title, onClose, children, footer, wide }: { title: ReactNode; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
+  const t = useGt();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
@@ -107,7 +120,7 @@ export function Modal({ title, onClose, children, footer, wide }: { title: React
       <div className={`gtm-modal${wide ? " gtm-modal--wide" : ""}`} role="dialog" aria-modal="true" tabIndex={-1} ref={ref}>
         <div className="gtm-modal__head">
           <h2>{title}</h2>
-          <button type="button" className="gtm-icon-btn" onClick={onClose} aria-label="Zamknij">
+          <button type="button" className="gtm-icon-btn" onClick={onClose} aria-label={t("Zamknij")}>
             ✕
           </button>
         </div>
@@ -124,7 +137,7 @@ export function Sheet({
   onName,
   onClose,
   onSave,
-  saveLabel = "Zapisz",
+  saveLabel,
   children,
   narrow,
   extra,
@@ -140,6 +153,7 @@ export function Sheet({
   extra?: ReactNode;
   title?: string;
 }) {
+  const t = useGt();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -151,18 +165,18 @@ export function Sheet({
     <div className="gtm-sheet-wrap" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={`gtm-sheet${narrow ? " gtm-sheet--narrow" : ""}`} role="dialog" aria-modal="true">
         <div className="gtm-sheet__head">
-          <button type="button" className="gtm-icon-btn" onClick={onClose} aria-label="Zamknij">
+          <button type="button" className="gtm-icon-btn" onClick={onClose} aria-label={t("Zamknij")}>
             ✕
           </button>
           {onName ? (
-            <input className="gtm-sheet__name" value={name ?? ""} onChange={(e) => onName(e.target.value)} aria-label="Nazwa" />
+            <input className="gtm-sheet__name" value={name ?? ""} onChange={(e) => onName(e.target.value)} aria-label={t("Nazwa")} />
           ) : (
             <strong style={{ flex: 1, fontSize: 20, fontWeight: 400 }}>{title}</strong>
           )}
           {extra}
           {onSave && (
             <button type="button" className="gtm-btn gtm-btn--primary" onClick={onSave}>
-              {saveLabel}
+              {saveLabel ?? t("Zapisz")}
             </button>
           )}
         </div>
@@ -179,14 +193,15 @@ export function variableNames(c: Container): { builtIns: BuiltIn[]; user: { name
 }
 
 export function VarPicker({ container, onPick, onClose }: { container: Container; onPick: (name: string) => void; onClose: () => void }) {
+  const t = useGt();
   const [q, setQ] = useState("");
   const { builtIns, user } = variableNames(container);
   const f = (s: string) => s.toLowerCase().includes(q.toLowerCase());
   return (
-    <Modal title="Wybierz zmienną" onClose={onClose}>
-      <input className="gtm-search" placeholder="Szukaj" value={q} onChange={(e) => setQ(e.target.value)} autoFocus style={{ width: "100%", marginBottom: 8 }} />
+    <Modal title={t("Wybierz zmienną")} onClose={onClose}>
+      <input className="gtm-search" placeholder={t("Szukaj")} value={q} onChange={(e) => setQ(e.target.value)} autoFocus style={{ width: "100%", marginBottom: 8 }} />
       <ul className="gtm-picker">
-        {user.filter((u) => f(u.name)).length > 0 && <li className="gtm-picker__group">Zmienne zdefiniowane przez użytkownika</li>}
+        {user.filter((u) => f(u.name)).length > 0 && <li className="gtm-picker__group">{t("Zmienne zdefiniowane przez użytkownika")}</li>}
         {user
           .filter((u) => f(u.name))
           .map((u) => (
@@ -195,28 +210,28 @@ export function VarPicker({ container, onPick, onClose }: { container: Container
                 <VarIcon type={u.type} />
                 <span>
                   <strong>{u.name}</strong>
-                  <small>{varTypeLabel(u.type)}</small>
+                  <small>{t(varTypeLabel(u.type))}</small>
                 </span>
               </button>
             </li>
           ))}
-        <li className="gtm-picker__group">Zmienne wbudowane</li>
+        <li className="gtm-picker__group">{t("Zmienne wbudowane")}</li>
         {builtIns
-          .filter((b) => f(b) || f(BUILT_IN_LABELS[b]))
+          .filter((b) => f(b) || f(t(BUILT_IN_LABELS[b])))
           .map((b) => (
             <li key={b}>
               <button type="button" onClick={() => onPick(b)}>
                 <VarIcon type="builtin" />
                 <span>
                   <strong>{b}</strong>
-                  <small>{BUILT_IN_LABELS[b] !== b ? BUILT_IN_LABELS[b] : "Zmienna wbudowana"}</small>
+                  <small>{BUILT_IN_LABELS[b] !== b ? t(BUILT_IN_LABELS[b]) : t("Zmienna wbudowana")}</small>
                 </span>
               </button>
             </li>
           ))}
       </ul>
       <p className="gtm-small gtm-muted" style={{ marginTop: 12 }}>
-        Nie widzisz zmiennej kliknięcia albo formularza? Włącz ją w Zmienne → Zmienne wbudowane → Skonfiguruj.
+        {t("Nie widzisz zmiennej kliknięcia albo formularza? Włącz ją w Zmienne → Zmienne wbudowane → Skonfiguruj.")}
       </p>
     </Modal>
   );
@@ -240,6 +255,7 @@ export function VarInput({
   ariaLabel?: string;
   id?: string;
 }) {
+  const t = useGt();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
   const insert = (name: string) => {
@@ -263,7 +279,7 @@ export function VarInput({
         aria-label={ariaLabel}
         onChange={(e) => onChange(e.target.value)}
       />
-      <button type="button" className="gtm-varbtn" title="Wstaw zmienną" aria-label="Wstaw zmienną" onClick={() => setOpen(true)}>
+      <button type="button" className="gtm-varbtn" title={t("Wstaw zmienną")} aria-label={t("Wstaw zmienną")} onClick={() => setOpen(true)}>
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden>
           <path fill="currentColor" d="M4 9h3V6h4v3h2V6h4v3h3v9H4V9zm2 2v5h12v-5H6z" />
         </svg>
@@ -288,11 +304,28 @@ export function useFieldId() {
   return useId();
 }
 
-/** Krótkie „x minut temu”. */
-export function ago(iso: string): string {
+const plain = (pl: string, vars?: Vars) => gtx("pl", pl, vars);
+
+/** Krótkie „x minut temu”; `t` z useGt() daje tekst w języku ucznia (bez niego po polsku). */
+export function ago(iso: string, t: (pl: string, vars?: Vars) => string = plain): string {
   const d = new Date(iso).getTime();
   const s = Math.max(0, Math.round((Date.now() - d) / 1000));
-  if (s < 60) return "przed chwilą";
-  if (s < 3600) return `${Math.round(s / 60)} min temu`;
+  if (s < 60) return t("przed chwilą");
+  if (s < 3600) return t("{n} min temu", { n: Math.round(s / 60) });
   return new Date(iso).toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" });
+}
+
+/** Przełącznik PL / UA / RU w pasku symulatora (gdy dostępny jest więcej niż jeden język). */
+export function GtmLangSwitch() {
+  const { lang, available, setLang } = useLang();
+  if (available.length < 2) return null;
+  return (
+    <span className="gtm-lang" role="group" aria-label="Język / Мова / Язык">
+      {available.map((l) => (
+        <button key={l} type="button" aria-pressed={l === lang} className={l === lang ? "is-on" : ""} title={LANG_INFO[l].name} onClick={() => setLang(l)}>
+          {LANG_INFO[l].label}
+        </button>
+      ))}
+    </span>
+  );
 }

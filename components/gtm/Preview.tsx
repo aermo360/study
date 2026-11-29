@@ -1,13 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CHANNEL_LABELS, buildUtmUrl, channelGroup, sessionSource } from "@/lib/gtm/checks";
-import { OP_LABELS, TAG_DEFS } from "@/lib/gtm/defs";
+import { FIRING_LABELS, OP_LABELS, TAG_DEFS } from "@/lib/gtm/defs";
 import { show, startSession, step, type Session } from "@/lib/gtm/engine";
 import { CONSENT_TYPES, type Container, type FiredTag, type GtmEvent, type Hit, type NotFiredTag, type Platform, type UtmLink } from "@/lib/gtm/model";
 import { SITES, type SiteId } from "@/lib/gtm/sites";
+import { useGt, useGtmLang } from "./i18n";
 import { SiteView } from "./SiteView";
-import { Modal, TagIcon } from "./ui";
+import { Modal, TagIcon, trigName } from "./ui";
 
 /* ------------------------------------------------------------------ połączenie */
 
@@ -24,6 +25,7 @@ export function PreviewConnect({
   onConnect: (url: string) => void;
   onClose: () => void;
 }) {
+  const t = useGt();
   const site = SITES[siteId];
   const [url, setUrl] = useState(defaultUrl);
   const [error, setError] = useState<string | null>(null);
@@ -33,31 +35,31 @@ export function PreviewConnect({
     try {
       u = new URL(/^https?:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`);
     } catch {
-      return setError("To nie jest poprawny adres.");
+      return setError(t("To nie jest poprawny adres."));
     }
-    if (u.hostname.replace(/^www\./, "") !== site.domain) return setError(`Kontener jest zainstalowany na ${site.domain}. Podaj adres z tej domeny.`);
+    if (u.hostname.replace(/^www\./, "") !== site.domain) return setError(t("Kontener jest zainstalowany na {domain}. Podaj adres z tej domeny.", { domain: site.domain }));
     onConnect(u.toString());
   };
   return (
     <Modal
-      title="Połącz Tag Assistant ze swoją witryną"
+      title={t("Połącz Tag Assistant ze swoją witryną")}
       onClose={onClose}
       footer={
         <>
           <button type="button" className="gtm-btn gtm-btn--text" onClick={onClose}>
-            Anuluj
+            {t("Anuluj")}
           </button>
           <button type="button" className="gtm-btn gtm-btn--primary" onClick={connect}>
-            Połącz
+            {t("Połącz")}
           </button>
         </>
       }
     >
       <p className="gtm-muted" style={{ marginTop: 0 }}>
-        Podaj adres witryny, na której jest kontener. Strona otworzy się w trybie podglądu: tagi działają według bieżącego obszaru roboczego, bez publikowania.
+        {t("Podaj adres witryny, na której jest kontener. Strona otworzy się w trybie podglądu: tagi działają według bieżącego obszaru roboczego, bez publikowania.")}
       </p>
       <label className="gtm-field__label" htmlFor="pv-url">
-        Adres URL witryny
+        {t("Adres URL witryny")}
       </label>
       <input
         id="pv-url"
@@ -73,22 +75,22 @@ export function PreviewConnect({
       {error && <div className="gtm-field__err">{error}</div>}
       <label className="gtm-radio" style={{ marginTop: 10 }}>
         <input type="checkbox" defaultChecked />
-        <span>Umieść sygnał debugowania w adresie URL</span>
+        <span>{t("Umieść sygnał debugowania w adresie URL")}</span>
       </label>
       <div className="gtm-field__label" style={{ marginTop: 14 }}>
-        Szybki wybór
+        {t("Szybki wybór")}
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
         {site.suggested.map((s) => (
           <button key={s.url} type="button" className="gtm-btn gtm-btn--small" onClick={() => setUrl(s.url)} title={s.url}>
-            {s.label}
+            {t(s.label)}
           </button>
         ))}
       </div>
       {links.length > 0 && (
         <>
           <div className="gtm-field__label" style={{ marginTop: 14 }}>
-            Twoje linki UTM
+            {t("Twoje linki UTM")}
           </div>
           <div style={{ display: "grid", gap: 4 }}>
             {links.map((l) => (
@@ -108,9 +110,27 @@ export function PreviewConnect({
 type Tab = "tags" | "vars" | "dl" | "consent" | "errors" | Platform;
 
 
-export function Preview({ container, siteId, url, onClose, getContainer }: { container: Container; siteId: SiteId; url: string; onClose: () => void; getContainer: () => Container }) {
+export function Preview({
+  container,
+  siteId,
+  url,
+  installed = true,
+  onClose,
+  getContainer,
+  getInstalled,
+}: {
+  container: Container;
+  siteId: SiteId;
+  url: string;
+  installed?: boolean;
+  onClose: () => void;
+  getContainer: () => Container;
+  getInstalled?: () => boolean;
+}) {
   const site = SITES[siteId];
-  const [session, setSession] = useState<Session>(() => step(startSession(container, siteId), { kind: "visit", url }));
+  const lang = useGtmLang();
+  const t = useGt();
+  const [session, setSession] = useState<Session>(() => step(startSession(container, siteId, undefined, { lang, installed }), { kind: "visit", url }));
   const [selected, setSelected] = useState<number | "summary" | "latest">("latest");
   const [tab, setTab] = useState<Tab>("tags");
   const [layout, setLayout] = useState<"both" | "site" | "ta">("both");
@@ -124,9 +144,21 @@ export function Preview({ container, siteId, url, onClose, getContainer }: { con
 
   const restart = () => {
     const current = session.page?.url ?? url;
-    setSession(step(startSession(getContainer(), siteId), { kind: "visit", url: current }));
+    setSession(step(startSession(getContainer(), siteId, undefined, { lang, installed: getInstalled ? getInstalled() : installed }), { kind: "visit", url: current }));
     setSelected("latest");
   };
+
+  // Zmiana języka w trakcie podglądu: ta sama strona od nowa, opisy zdarzeń i powody w nowym języku.
+  const sessionLang = useRef(lang);
+  const restartRef = useRef(restart);
+  useEffect(() => {
+    restartRef.current = restart;
+  });
+  useEffect(() => {
+    if (sessionLang.current === lang) return;
+    sessionLang.current = lang;
+    restartRef.current();
+  }, [lang]);
 
   const ev: GtmEvent | null = selected === "summary" ? null : selected === "latest" ? (session.events.filter((e) => e.event !== "").at(-1) ?? null) : (session.events.find((e) => e.n === selected) ?? null);
   const page = session.page;
@@ -154,23 +186,23 @@ export function Preview({ container, siteId, url, onClose, getContainer }: { con
           TA
         </span>
         <strong>Tag Assistant</strong>
-        <span className="gtm-badge gtm-badge--ok">Połączono</span>
+        {session.installed ? <span className="gtm-badge gtm-badge--ok">{t("Połączono")}</span> : <span className="gtm-badge gtm-badge--warn">{t("Nie znaleziono kontenera")}</span>}
         <span className="gtm-muted gtm-small" style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {container.publicId} · {site.domain}
         </span>
         <span className="gtm-head__spacer" />
-        <div role="tablist" aria-label="Układ" style={{ display: "flex", gap: 4 }}>
+        <div role="tablist" aria-label={t("Układ")} style={{ display: "flex", gap: 4 }}>
           {(["site", "both", "ta"] as const).map((l) => (
             <button key={l} type="button" className={`gtm-btn gtm-btn--small${layout === l ? " gtm-btn--primary" : ""}`} onClick={() => setLayout(l)}>
-              {l === "site" ? "Strona" : l === "both" ? "Oba" : "Tag Assistant"}
+              {l === "site" ? t("Strona") : l === "both" ? t("Oba") : "Tag Assistant"}
             </button>
           ))}
         </div>
-        <button type="button" className="gtm-btn gtm-btn--small" onClick={restart} title="Wczytaj bieżący obszar roboczy i odśwież stronę">
-          ⟳ Wczytaj zmiany
+        <button type="button" className="gtm-btn gtm-btn--small" onClick={restart} title={t("Wczytaj bieżący obszar roboczy i odśwież stronę")}>
+          ⟳ {t("Wczytaj zmiany")}
         </button>
         <button type="button" className="gtm-btn gtm-btn--small" onClick={onClose}>
-          Przerwij debugowanie
+          {t("Przerwij debugowanie")}
         </button>
       </div>
       <div className={`gtm-preview__split${layout === "site" ? " gtm-preview__split--site" : layout === "ta" ? " gtm-preview__split--ta" : ""}`}>
@@ -181,7 +213,7 @@ export function Preview({ container, siteId, url, onClose, getContainer }: { con
               <i />
               <i />
             </div>
-            <button type="button" className="gtm-icon-btn" aria-label="Odśwież stronę" onClick={() => page && act({ kind: "visit", url: page.url, referrer: session.referrer })} style={{ width: 26, height: 26 }}>
+            <button type="button" className="gtm-icon-btn" aria-label={t("Odśwież stronę")} onClick={() => page && act({ kind: "visit", url: page.url, referrer: session.referrer })} style={{ width: 26, height: 26 }}>
               ⟳
             </button>
             <input
@@ -199,9 +231,9 @@ export function Preview({ container, siteId, url, onClose, getContainer }: { con
                 setAddress(null);
               }}
               onBlur={() => setAddress(null)}
-              aria-label="Adres strony"
+              aria-label={t("Adres strony")}
             />
-            <span className="gtm-browser__badge">Tag Assistant połączony</span>
+            <span className="gtm-browser__badge">{session.installed ? t("Tag Assistant połączony") : t("Brak kodu kontenera")}</span>
           </div>
           <div className="gtm-browser__page">
             {page && (
@@ -214,15 +246,21 @@ export function Preview({ container, siteId, url, onClose, getContainer }: { con
                 onScroll={(percent) => act({ kind: "scroll", percent })}
               />
             )}
-            {session.lastExternal && <div className="gtm-browser__toast">Otwarto w nowej karcie: {session.lastExternal}</div>}
+            {session.lastExternal && <div className="gtm-browser__toast">{t("Otwarto w nowej karcie: {url}", { url: session.lastExternal })}</div>}
           </div>
         </div>
 
         <div className="gtm-ta" style={layout === "site" ? { display: "none" } : undefined}>
+          {!session.installed && (
+            <div className="gtm-ta__missing">
+              <strong>{t("Nie znaleziono kontenera {id} na tej stronie", { id: container.publicId })}</strong>
+              <p>{t("Tag Assistant nie widzi Menedżera tagów, bo w kodzie strony nie ma fragmentu instalacyjnego. Otwórz „Kod strony”, wklej kod z Administracja → Zainstaluj Menedżera tagów do sekcji head, a potem kliknij „Wczytaj zmiany”.")}</p>
+            </div>
+          )}
           <div className="gtm-ta__side">
             <button type="button" className="gtm-ta__summary" style={{ width: "100%", border: 0, background: selected === "summary" ? "var(--gtm-blue-soft)" : "transparent" }} onClick={() => setSelected("summary")}>
-              <span>Podsumowanie</span>
-              <span className="gtm-muted gtm-small">{session.hits.length} trafień</span>
+              <span>{t("Podsumowanie")}</span>
+              <span className="gtm-muted gtm-small">{t("{n} trafień", { n: session.hits.length })}</span>
             </button>
             {pagesList.map((p) => (
               <div key={p.index}>
@@ -244,11 +282,11 @@ export function Preview({ container, siteId, url, onClose, getContainer }: { con
             <div className="gtm-ta__tabs" role="tablist">
               {(
                 [
-                  ["tags", "Tagi"],
-                  ["vars", "Zmienne"],
-                  ["dl", "Warstwa danych"],
-                  ["consent", "Zgoda"],
-                  ["errors", `Błędy${session.errors.length ? ` (${session.errors.length})` : ""}`],
+                  ["tags", t("Tagi")],
+                  ["vars", t("Zmienne")],
+                  ["dl", t("Warstwa danych")],
+                  ["consent", t("Zgoda")],
+                  ["errors", session.errors.length ? t("Błędy ({n})", { n: session.errors.length }) : t("Błędy")],
                   ["ga4", "GA4"],
                   ["meta", "Meta"],
                   ["tiktok", "TikTok"],
@@ -270,12 +308,12 @@ export function Preview({ container, siteId, url, onClose, getContainer }: { con
                   <ul className="gtm-issues">
                     {errorsFor.map((x, i) => (
                       <li key={i}>
-                        <strong>{x.tagName}</strong> (zdarzenie {x.eventN}): {x.message}
+                        <strong>{x.tagName}</strong> {t("(zdarzenie {n})", { n: x.eventN })}: {x.message}
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="gtm-muted">Brak błędów{ev ? " przy tym zdarzeniu" : ""}.</p>
+                  <p className="gtm-muted">{ev ? t("Brak błędów przy tym zdarzeniu.") : t("Brak błędów.")}</p>
                 ))}
               {(tab === "ga4" || tab === "meta" || tab === "tiktok" || tab === "ads") && <Receiver platform={tab} session={session} ev={ev} />}
             </div>
@@ -290,6 +328,7 @@ export function Preview({ container, siteId, url, onClose, getContainer }: { con
 /* ------------------------------------------------------------------ zakładki */
 
 function TagsTab({ session, ev, onDetail }: { session: Session; ev: GtmEvent | null; onDetail: (d: { fired?: FiredTag; notFired?: NotFiredTag }) => void }) {
+  const t = useGt();
   const c = session.container;
   if (!ev) {
     const counts = new Map<string, number>();
@@ -298,65 +337,65 @@ function TagsTab({ session, ev, onDetail }: { session: Session; ev: GtmEvent | n
     const not = c.tags.filter((t) => !counts.has(t.id));
     return (
       <>
-        <h4>Tagi uruchomione</h4>
+        <h4>{t("Tagi uruchomione")}</h4>
         {fired.length ? (
           <div className="gtm-tagcards">
-            {fired.map((t) => (
-              <div key={t.id} className="gtm-tagcard gtm-tagcard--ok">
-                <strong>{t.name}</strong>
-                <small>{TAG_DEFS[t.type].label}</small>
-                <small>Uruchomiono {counts.get(t.id)} {counts.get(t.id) === 1 ? "raz" : "razy"}</small>
+            {fired.map((tg) => (
+              <div key={tg.id} className="gtm-tagcard gtm-tagcard--ok">
+                <strong>{tg.name}</strong>
+                <small>{t(TAG_DEFS[tg.type].label)}</small>
+                <small>{counts.get(tg.id) === 1 ? t("Uruchomiono 1 raz") : t("Uruchomiono {n} razy", { n: counts.get(tg.id) ?? 0 })}</small>
               </div>
             ))}
           </div>
         ) : (
-          <p className="gtm-muted">Żaden tag się jeszcze nie uruchomił.</p>
+          <p className="gtm-muted">{t("Żaden tag się jeszcze nie uruchomił.")}</p>
         )}
-        <h4>Tagi nieuruchomione</h4>
+        <h4>{t("Tagi nieuruchomione")}</h4>
         {not.length ? (
           <div className="gtm-tagcards">
-            {not.map((t) => (
-              <div key={t.id} className="gtm-tagcard gtm-tagcard--no">
-                <strong>{t.name}</strong>
-                <small>{TAG_DEFS[t.type].label}</small>
+            {not.map((tg) => (
+              <div key={tg.id} className="gtm-tagcard gtm-tagcard--no">
+                <strong>{tg.name}</strong>
+                <small>{t(TAG_DEFS[tg.type].label)}</small>
               </div>
             ))}
           </div>
         ) : (
-          <p className="gtm-muted">Brak.</p>
+          <p className="gtm-muted">{t("Brak.")}</p>
         )}
-        <p className="gtm-small gtm-muted">Kliknij zdarzenie po lewej, żeby zobaczyć, dlaczego tag się uruchomił albo nie.</p>
+        <p className="gtm-small gtm-muted">{t("Kliknij zdarzenie po lewej, żeby zobaczyć, dlaczego tag się uruchomił albo nie.")}</p>
       </>
     );
   }
-  if (ev.event === "") return <p className="gtm-muted">To komunikat (np. zmiana zgody), nie zdarzenie: nie uruchamia reguł.</p>;
+  if (ev.event === "") return <p className="gtm-muted">{t("To komunikat (np. zmiana zgody), nie zdarzenie: nie uruchamia reguł.")}</p>;
   const reason: Record<NotFiredTag["reason"], string> = {
-    trigger: "Reguła nie została spełniona",
-    blocked: "Zablokowany przez wyjątek",
-    consent: "Zablokowany: brak wymaganej zgody",
-    paused: "Tag wstrzymany",
-    once: "Już uruchomiony na tej stronie (Raz na stronę)",
+    trigger: t("Reguła nie została spełniona"),
+    blocked: t("Zablokowany przez wyjątek"),
+    consent: t("Zablokowany: brak wymaganej zgody"),
+    paused: t("Tag wstrzymany"),
+    once: t("Już uruchomiony na tej stronie (Raz na stronę)"),
   };
   return (
     <>
-      <h4>Tagi uruchomione przy: {ev.label}</h4>
+      <h4>{t("Tagi uruchomione przy: {label}", { label: ev.label })}</h4>
       {ev.fired.length ? (
         <div className="gtm-tagcards">
           {ev.fired.map((f) => {
-            const t = c.tags.find((x) => x.id === f.tagId);
+            const tg = c.tags.find((x) => x.id === f.tagId);
             return (
               <button key={f.tagId} type="button" className={`gtm-tagcard ${f.status === "ok" ? "gtm-tagcard--ok" : "gtm-tagcard--consent"}`} onClick={() => onDetail({ fired: f })}>
                 <strong>{f.name}</strong>
-                <small>{t ? TAG_DEFS[t.type].label : ""}</small>
-                <small>{f.status === "ok" ? "Uruchomiono" : "Uruchomiono: tryb zgody, bez plików cookie"}</small>
+                <small>{tg ? t(TAG_DEFS[tg.type].label) : ""}</small>
+                <small>{f.status === "ok" ? t("Uruchomiono") : t("Uruchomiono: tryb zgody, bez plików cookie")}</small>
               </button>
             );
           })}
         </div>
       ) : (
-        <p className="gtm-muted">Brak.</p>
+        <p className="gtm-muted">{t("Brak.")}</p>
       )}
-      <h4>Tagi nieuruchomione</h4>
+      <h4>{t("Tagi nieuruchomione")}</h4>
       {ev.notFired.length ? (
         <div className="gtm-tagcards">
           {ev.notFired.map((n) => (
@@ -367,21 +406,22 @@ function TagsTab({ session, ev, onDetail }: { session: Session; ev: GtmEvent | n
           ))}
         </div>
       ) : (
-        <p className="gtm-muted">Brak.</p>
+        <p className="gtm-muted">{t("Brak.")}</p>
       )}
     </>
   );
 }
 
 function VarsTab({ ev }: { ev: GtmEvent | null }) {
-  if (!ev) return <p className="gtm-muted">Wybierz zdarzenie po lewej: zmienne mają wartości w chwili konkretnego zdarzenia.</p>;
-  if (ev.event === "") return <p className="gtm-muted">Komunikat bez zdarzenia: zmienne liczą się przy zdarzeniach.</p>;
+  const t = useGt();
+  if (!ev) return <p className="gtm-muted">{t("Wybierz zdarzenie po lewej: zmienne mają wartości w chwili konkretnego zdarzenia.")}</p>;
+  if (ev.event === "") return <p className="gtm-muted">{t("Komunikat bez zdarzenia: zmienne liczą się przy zdarzeniach.")}</p>;
   return (
     <table className="gtm-kv">
       <thead>
         <tr>
-          <th>Zmienna</th>
-          <th>Wartość</th>
+          <th>{t("Zmienna")}</th>
+          <th>{t("Wartość")}</th>
         </tr>
       </thead>
       <tbody>
@@ -397,31 +437,33 @@ function VarsTab({ ev }: { ev: GtmEvent | null }) {
 }
 
 function DataLayerTab({ ev }: { ev: GtmEvent | null }) {
-  if (!ev) return <p className="gtm-muted">Wybierz zdarzenie po lewej.</p>;
+  const t = useGt();
+  if (!ev) return <p className="gtm-muted">{t("Wybierz zdarzenie po lewej.")}</p>;
   return (
     <>
-      <h4>Wiadomość wypchnięta do warstwy danych (zdarzenie {ev.n})</h4>
+      <h4>{t("Wiadomość wypchnięta do warstwy danych (zdarzenie {n})", { n: ev.n })}</h4>
       <pre className="gtm-json">dataLayer.push({JSON.stringify(ev.push, null, 2)})</pre>
-      <h4>Warstwa danych po tym zdarzeniu</h4>
+      <h4>{t("Warstwa danych po tym zdarzeniu")}</h4>
       <pre className="gtm-json">{JSON.stringify(ev.model, null, 2)}</pre>
     </>
   );
 }
 
 function ConsentTab({ ev, session }: { ev: GtmEvent | null; session: Session }) {
+  const t = useGt();
   const state = ev?.consent ?? session.consent;
   const first = session.events.find((e) => e.pageIndex === (ev?.pageIndex ?? session.pageIndex));
   return (
     <>
       <p className="gtm-muted" style={{ marginTop: 0 }}>
-        Stan zgody {ev ? `przy zdarzeniu ${ev.n}` : "teraz"}. Baner zgody na stronie ustawia wartości domyślne (wszystko „denied”) i aktualizuje je po kliknięciu.
+        {ev ? t("Stan zgody przy zdarzeniu {n}.", { n: ev.n }) : t("Stan zgody teraz.")} {t("Baner zgody na stronie ustawia wartości domyślne (wszystko „denied”) i aktualizuje je po kliknięciu.")}
       </p>
       <table className="gtm-kv">
         <thead>
           <tr>
-            <th>Typ zgody</th>
-            <th>Domyślna na stronie</th>
-            <th>{ev ? "Przy zdarzeniu" : "Bieżąca"}</th>
+            <th>{t("Typ zgody")}</th>
+            <th>{t("Domyślna na stronie")}</th>
+            <th>{ev ? t("Przy zdarzeniu") : t("Bieżąca")}</th>
           </tr>
         </thead>
         <tbody>
@@ -439,16 +481,18 @@ function ConsentTab({ ev, session }: { ev: GtmEvent | null; session: Session }) 
 }
 
 function Receiver({ platform, session, ev }: { platform: Platform; session: Session; ev: GtmEvent | null }) {
+  const t = useGt();
+  const lang = useGtmLang();
   const hits = session.hits.filter((h) => h.platform === platform);
   const landing = session.events.find((e) => e.event === "gtm.js");
-  const src = landing ? sessionSource(landing.url, "") : null;
+  const src = landing ? sessionSource(landing.url, "", lang) : null;
   const serverIds = new Set(hits.filter((h) => h.server).map((h) => String(h.params.event_id)));
   const browserIds = new Set(hits.filter((h) => !h.server && h.params.event_id !== undefined).map((h) => `${h.event}:${String(h.params.event_id)}`));
   const intro: Record<Platform, string> = {
-    ga4: "Zdarzenia, które dotarły do GA4 (jak w widoku DebugView). Sygnały bez zgody na analytics_storage GA4 modeluje i nie pokazuje w DebugView.",
-    meta: "Zdarzenia z przeglądarki (piksel) i z serwera sklepu (Conversions API). Ten sam zakup z tym samym Event ID Meta liczy raz.",
-    tiktok: "Zdarzenia piksela TikTok (jak w narzędziu testowania zdarzeń).",
-    ads: "Konwersje wysłane do Google Ads. gclid zapisuje tag łączący konwersje.",
+    ga4: t("Zdarzenia, które dotarły do GA4 (jak w widoku DebugView). Sygnały bez zgody na analytics_storage GA4 modeluje i nie pokazuje w DebugView."),
+    meta: t("Zdarzenia z przeglądarki (piksel) i z serwera sklepu (Conversions API). Ten sam zakup z tym samym Event ID Meta liczy raz."),
+    tiktok: t("Zdarzenia piksela TikTok (jak w narzędziu testowania zdarzeń)."),
+    ads: t("Konwersje wysłane do Google Ads. gclid zapisuje tag łączący konwersje."),
   };
   return (
     <>
@@ -458,13 +502,13 @@ function Receiver({ platform, session, ev }: { platform: Platform; session: Sess
       {platform === "ga4" && src && (
         <div className="gtm-recv__src">
           <span>
-            Źródło / medium sesji: <strong>{src.source} / {src.medium}</strong>
+            {t("Źródło / medium sesji:")} <strong>{src.source} / {src.medium}</strong>
           </span>
-          <span>Kampania: {src.campaign}</span>
-          <span>Kanał: {CHANNEL_LABELS[src.source === "(direct)" ? "Direct" : channelGroup(src.source, src.medium)]}</span>
+          <span>{t("Kampania: {campaign}", { campaign: src.campaign })}</span>
+          <span>{t("Kanał: {channel}", { channel: t(CHANNEL_LABELS[src.source === "(direct)" ? "Direct" : channelGroup(src.source, src.medium)]) })}</span>
         </div>
       )}
-      {!hits.length && <p className="gtm-muted">Jeszcze nic nie dotarło.</p>}
+      {!hits.length && <p className="gtm-muted">{t("Jeszcze nic nie dotarło.")}</p>}
       <div className="gtm-recv">
         {[...hits].reverse().map((h: Hit) => {
           const dedup = platform === "meta" && ((h.server && browserIds.has(`${h.event}:${String(h.params.event_id)}`)) || (!h.server && h.params.event_id !== undefined && serverIds.has(String(h.params.event_id))));
@@ -473,18 +517,18 @@ function Receiver({ platform, session, ev }: { platform: Platform; session: Sess
             <div key={h.n} className="gtm-recv__hit" style={{ opacity: platform === "ga4" && !h.consentOk ? 0.55 : 1, borderColor: mine ? "var(--gtm-blue)" : undefined }}>
               <header>
                 <strong>{h.event}</strong>
-                <span className="gtm-badge">{h.server ? "Serwer" : "Przeglądarka"}</span>
-                {!h.consentOk && <span className="gtm-badge gtm-badge--warn">bez zgody: sygnał bez cookies</span>}
-                {dedup && <span className="gtm-badge gtm-badge--ok">Deduplikowane</span>}
+                <span className="gtm-badge">{h.server ? t("Serwer") : t("Przeglądarka")}</span>
+                {!h.consentOk && <span className="gtm-badge gtm-badge--warn">{t("bez zgody: sygnał bez cookies")}</span>}
+                {dedup && <span className="gtm-badge gtm-badge--ok">{t("Deduplikowane")}</span>}
                 <span className="gtm-muted gtm-small">
-                  {h.account} · zdarzenie {h.eventN} · {new URL(h.url).pathname}
+                  {h.account} · {t("zdarzenie {n}", { n: h.eventN })} · {new URL(h.url).pathname}
                 </span>
               </header>
               <div className="gtm-recv__params">
                 {Object.entries(h.params)
                   .filter(([k]) => !(platform === "ga4" && ["page_location", "page_title", "page_referrer"].includes(k) && h.event !== "page_view"))
                   .map(([k, v]) => `${k}: ${show(v)}`)
-                  .join(" · ") || "bez parametrów"}
+                  .join(" · ") || t("bez parametrów")}
               </div>
             </div>
           );
@@ -495,8 +539,9 @@ function Receiver({ platform, session, ev }: { platform: Platform; session: Sess
 }
 
 function TagDetail({ container, detail, hits, onClose }: { container: Container; detail: { fired?: FiredTag; notFired?: NotFiredTag; ev: GtmEvent | null }; hits: Hit[]; onClose: () => void }) {
+  const t = useGt();
   const id = detail.fired?.tagId ?? detail.notFired?.tagId;
-  const tag = container.tags.find((t) => t.id === id);
+  const tag = container.tags.find((x) => x.id === id);
   if (!tag) return null;
   const def = TAG_DEFS[tag.type];
   const sent = detail.fired ? hits.filter((h) => detail.fired!.hits.includes(h.n)) : [];
@@ -506,40 +551,40 @@ function TagDetail({ container, detail, hits, onClose }: { container: Container;
       <div className="gtm-type-row">
         <TagIcon type={tag.type} />
         <span>
-          <strong>{def.label}</strong>
+          <strong>{t(def.label)}</strong>
           <br />
-          <small className="gtm-muted">{detail.fired ? (detail.fired.status === "ok" ? "Uruchomiono" : "Uruchomiono w trybie zgody (bez plików cookie)") : "Nie uruchomiono"}</small>
+          <small className="gtm-muted">{detail.fired ? (detail.fired.status === "ok" ? t("Uruchomiono") : t("Uruchomiono w trybie zgody (bez plików cookie)")) : t("Nie uruchomiono")}</small>
         </span>
       </div>
       <h4 className="gtm-field__label" style={{ marginTop: 12 }}>
-        Właściwości
+        {t("Właściwości")}
       </h4>
       <table className="gtm-kv">
         <tbody>
           {def.fields.map((f) => {
             const v = tag.params[f.key];
-            const text = typeof v === "string" ? v : typeof v === "boolean" ? (v ? "tak" : "nie") : (v ?? []).map((r) => `${r.name} = ${r.value}`).join("; ");
+            const text = typeof v === "string" ? v : typeof v === "boolean" ? (v ? t("tak") : t("nie")) : (v ?? []).map((r) => `${r.name} = ${r.value}`).join("; ");
             return text ? (
               <tr key={f.key}>
-                <th>{f.label}</th>
+                <th>{t(f.label)}</th>
                 <td>{text}</td>
               </tr>
             ) : null;
           })}
           <tr>
-            <th>Opcje uruchamiania</th>
-            <td>{tag.firingOption}</td>
+            <th>{t("Opcje uruchamiania")}</th>
+            <td>{t(FIRING_LABELS[tag.firingOption])}</td>
           </tr>
           <tr>
-            <th>Zgoda</th>
-            <td>{tag.consent.mode === "require" ? `wymaga: ${tag.consent.types.join(", ")}` : def.builtInConsent.length ? `wbudowana: ${def.builtInConsent.join(", ")}` : "brak wymogu"}</td>
+            <th>{t("Zgoda")}</th>
+            <td>{tag.consent.mode === "require" ? t("wymaga: {types}", { types: tag.consent.types.join(", ") }) : def.builtInConsent.length ? t("wbudowana: {types}", { types: def.builtInConsent.join(", ") }) : t("brak wymogu")}</td>
           </tr>
         </tbody>
       </table>
       {sent.length > 0 && (
         <>
           <h4 className="gtm-field__label" style={{ marginTop: 12 }}>
-            Wysłane dane (wartości zmiennych w chwili zdarzenia)
+            {t("Wysłane dane (wartości zmiennych w chwili zdarzenia)")}
           </h4>
           {sent.map((h) => (
             <pre key={h.n} className="gtm-json">
@@ -552,29 +597,29 @@ function TagDetail({ container, detail, hits, onClose }: { container: Container;
       )}
       {detail.fired && (
         <p className="gtm-small gtm-muted">
-          Uruchomiony przez: {detail.fired.via.join(", ")}
+          {t("Uruchomiony przez: {via}", { via: detail.fired.via.join(", ") })}
         </p>
       )}
       {checks.length > 0 && (
         <>
           <h4 className="gtm-field__label" style={{ marginTop: 12 }}>
-            Reguły uruchamiające {detail.notFired?.reason === "blocked" ? "i wyjątki" : ""}
+            {detail.notFired?.reason === "blocked" ? t("Reguły uruchamiające i wyjątki") : t("Reguły uruchamiające")}
           </h4>
-          {checks.map((t, i) => (
-            <div key={`${t.triggerId}-${i}`} style={{ marginBottom: 8 }}>
+          {checks.map((tr, i) => (
+            <div key={`${tr.triggerId}-${i}`} style={{ marginBottom: 8 }}>
               <div className="gtm-check">
-                <span className={t.ok ? "gtm-ok" : "gtm-no"}>{t.ok ? "✓" : "✗"}</span>
+                <span className={tr.ok ? "gtm-ok" : "gtm-no"}>{tr.ok ? "✓" : "✗"}</span>
                 <span>
-                  <strong>{t.name}</strong>
-                  {t.reason && <span className="gtm-muted"> · {t.reason}</span>}
+                  <strong>{trigName(tr.name, t)}</strong>
+                  {tr.reason && <span className="gtm-muted"> · {tr.reason}</span>}
                 </span>
               </div>
-              {t.checks.map((c, j) => (
+              {tr.checks.map((c, j) => (
                 <div key={j} className="gtm-check" style={{ paddingLeft: 20 }}>
                   <span className={c.ok ? "gtm-ok" : "gtm-no"}>{c.ok ? "✓" : "✗"}</span>
                   <span>
-                    <code>{c.condition.variable}</code> {OP_LABELS[c.condition.op]} <code>{c.condition.value}</code>
-                    <span className="gtm-muted"> · bieżąca wartość: </span>
+                    <code>{c.condition.variable}</code> {t(OP_LABELS[c.condition.op])} <code>{c.condition.value}</code>
+                    <span className="gtm-muted"> · {t("bieżąca wartość:")} </span>
                     <code>{c.actual}</code>
                   </span>
                 </div>
@@ -585,7 +630,7 @@ function TagDetail({ container, detail, hits, onClose }: { container: Container;
       )}
       {detail.notFired?.reason === "consent" && (
         <div className="gtm-msg">
-          Tag wymaga zgody {tag.consent.types.join(", ")}, a przy tym zdarzeniu jej nie było. To dobrze, jeśli użytkownik jeszcze nie kliknął w baner albo odmówił.
+          {t("Tag wymaga zgody {types}, a przy tym zdarzeniu jej nie było. To dobrze, jeśli użytkownik jeszcze nie kliknął w baner albo odmówił.", { types: tag.consent.types.join(", ") })}
         </div>
       )}
     </Modal>

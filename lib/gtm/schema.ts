@@ -91,6 +91,7 @@ export const docSchema = z.object({
     folders: z.array(z.object({ id, name })).max(30),
   }),
   utm: z.array(utm).max(10),
+  site: z.object({ html: text(20_000) }).optional(),
 });
 
 /** Największy obszar roboczy w bajtach JSON (z zapasem: wzorcowe kontenery mają kilka KB). */

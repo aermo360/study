@@ -17,4 +17,8 @@ export const META_TR: Partial<Record<PackId, Partial<Record<Exclude<Lang, "pl">,
     uk: () => import("./agencje-i18n").then((m) => m.AGENCJE_META_UK),
     ru: () => import("./agencje-i18n").then((m) => m.AGENCJE_META_RU),
   },
+  gtm: {
+    uk: () => import("./gtm-i18n").then((m) => m.GTM_META_UK),
+    ru: () => import("./gtm-i18n").then((m) => m.GTM_META_RU),
+  },
 };

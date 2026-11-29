@@ -33,6 +33,12 @@ export type UtmTask = {
 
 export type Runs = Record<string, Run>;
 
+/**
+ * Krok zadania: co zrobić (punkty w briefie), podpowiedź na żądanie i sprawdzenia, które potwierdzają krok
+ * (postęp w obszarze roboczym i ocena pogrupowana krokami). Krok bez sprawdzeń to krok informacyjny (np. podgląd).
+ */
+export type GtmStep = { title: string; detail: string[]; hint: string; checks: string[] };
+
 export type GtmCheck = {
   id: string;
   label: string;
@@ -60,6 +66,10 @@ export type GtmScenario = {
   /** Adres, od którego zaczyna się podgląd. */
   previewUrl: string;
   utmTasks?: UtmTask[];
+  /** Kroki zadania (brief, postęp, podpowiedzi, ocena). */
+  steps: GtmStep[];
+  /** Zadanie zaczyna się od wklejenia kodu kontenera do szablonu strony (doc.site). */
+  install?: boolean;
   start: GtmDoc;
   /** Wzorcowe rozwiązanie (nigdy do przeglądarki studenta). */
   reference: GtmDoc;

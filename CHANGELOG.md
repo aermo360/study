@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.64.0] - 2026-11-29
+
+### Added
+- Symulator Menedżera tagów po ukraińsku i rosyjsku: przełącznik PL / UA / RU w pasku gry i piaskownicy, cały interfejs (edytory, Tag Assistant, odbiorniki, wersje, administracja), briefy, plany pomiaru, kroki, podpowiedzi, ocena i komunikaty serwera. Etykiety jak w prawdziwym GTM w danym języku. Sklepy Szprycha i Lumi zostają po polsku (ich teksty są w regułach i ocenie). Punkty nie zależą od języka; ocena w bazie po polsku, uczeń widzi ją w swoim języku.
+- Zadanie „Piksel Meta dla Szprychy” zaczyna się od osadzenia kontenera: widok „Kod strony” (szablon sklepu), kod z Administracja → Zainstaluj Menedżera tagów z przyciskami „Kopiuj kod”, status na żywo (head / noscript). Bez kodu w sekcji head Tag Assistant pokazuje „Nie znaleziono kontenera”, tagi nic nie wysyłają, a ocena ma za instalację 10 pkt. Zakomentowany kod i cudzy identyfikator się nie liczą.
+- Kroki zadania (po 7 w każdym scenariuszu): „Krok po kroku” w briefie, karta „Następny krok” na przeglądzie i panel „Kroki i podpowiedzi” z przyciskiem „Sprawdź postęp” (bez publikacji i punktów, maks. 10 razy na minutę, tylko w trakcie zajęć), „Co poprawić” przy niezrobionym kroku i podpowiedzią na żądanie.
+- Ocena pogrupowana krokami: przy każdym kroku ✓ / ◐ / ✗ i punkty, pod nim pozycje z „Jak poprawić”.
+
+### Fixed
+- Szkice zadania z pikselem Meta zapisane przed tą wersją dostają szablon strony przy otwarciu.
+- Licznik zmian w obszarze roboczym uwzględnia kod strony; zmiana języka nie pokazuje fałszywych zmian.
+
 ## [0.63.1] - 2026-11-27
 
 ### Security

@@ -6,6 +6,7 @@ import type { GtmBackend, OpenedGtm, VersionMeta } from "@/lib/gtm/api-types";
 import type { ContainerIssue } from "@/lib/gtm/engine";
 import type { GtmDoc } from "@/lib/gtm/model";
 import { stable } from "@/lib/gtm/stable";
+import { useGt } from "./i18n";
 
 const AUTOSAVE_MS = 1200;
 const RETRY_MS = 4000;
@@ -36,6 +37,12 @@ function forget(id: string) {
  * Gdy połączenie zniknie, szkic leży w localStorage i zapis jest ponawiany.
  */
 export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBackend; opened: OpenedGtm; onChanged?: () => void }) {
+  const t = useGt();
+  // Tłumacz dla efektu przywracania kopii: zmiana języka nie może go uruchomić drugi raz.
+  const tRef = useRef(t);
+  useEffect(() => {
+    tRef.current = t;
+  }, [t]);
   const scenarioId = opened.scenario.id;
   // Klucz kopii lokalnej: scenariusz w danej sesji i u danego gracza.
   const id = backend.localKey ? `${backend.localKey}:${scenarioId}` : scenarioId;
@@ -46,6 +53,12 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
   const [live, setLive] = useState<GtmDoc | null>(opened.live);
   const [publishes, setPublishes] = useState(opened.publishes);
   const [grade, setGrade] = useState<Grade | null>(opened.grade);
+  // Nowa ocena z serwera (np. po zmianie języka) zastępuje wyświetlaną; publikacja ustawia ją sama.
+  const [gradeSrc, setGradeSrc] = useState(opened.grade);
+  if (gradeSrc !== opened.grade) {
+    setGradeSrc(opened.grade);
+    setGrade(opened.grade);
+  }
   const [busy, setBusy] = useState(false);
   const [issues, setIssues] = useState<ContainerIssue[] | null>(null);
 
@@ -74,7 +87,7 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
           r = await backend.save(scenarioId, revRef.current, snapshot);
         } catch {
           setSaveState("error");
-          setMessage({ kind: "info", text: "Brak połączenia z serwerem. Zmiany są bezpieczne w tej przeglądarce, ponawiam zapis…", offline: true });
+          setMessage({ kind: "info", text: t("Brak połączenia z serwerem. Zmiany są bezpieczne w tej przeglądarce, ponawiam zapis…"), offline: true });
           timer.current = setTimeout(() => void flushRef.current(), RETRY_MS);
           return;
         }
@@ -91,10 +104,10 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
           docRef.current = r.draft;
           setDocState(r.draft);
           setSaveState("saved");
-          setMessage({ kind: "info", text: "Obszar roboczy zmienił się w innej karcie: wczytałem najnowszą wersję." });
+          setMessage({ kind: "info", text: t("Obszar roboczy zmienił się w innej karcie: wczytałem najnowszą wersję.") });
         } else {
           setSaveState("error");
-          setMessage({ kind: "error", text: r.error, offline: r.offline });
+          setMessage({ kind: "error", text: t(r.error), offline: r.offline });
           if (r.offline) timer.current = setTimeout(() => void flushRef.current(), RETRY_MS);
         }
       })();
@@ -103,7 +116,7 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
       inflight.current = null;
       if (docRef.current !== savedRef.current && !timer.current) timer.current = setTimeout(() => void flushRef.current(), AUTOSAVE_MS);
     };
-  }, [backend, id, scenarioId]);
+  }, [backend, id, scenarioId, t]);
 
   const setDoc = useCallback(
     (next: GtmDoc | ((d: GtmDoc) => GtmDoc)) => {
@@ -126,9 +139,10 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
       if (!raw) return;
       const local = JSON.parse(raw) as GtmDoc;
       if (stable(local) !== stable(opened.draft)) {
+        const t = tRef.current;
         queueMicrotask(() => {
           setDoc(local);
-          setMessage({ kind: "info", text: "Przywróciłem niezapisane zmiany z tej przeglądarki." });
+          setMessage({ kind: "info", text: t("Przywróciłem niezapisane zmiany z tej przeglądarki.") });
         });
       } else forget(id);
     } catch {
@@ -157,12 +171,12 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
         try {
           r = await backend.publish(scenarioId, docRef.current, meta);
         } catch {
-          setMessage({ kind: "error", text: "Brak połączenia z serwerem: spróbuj opublikować za chwilę." });
+          setMessage({ kind: "error", text: t("Brak połączenia z serwerem: spróbuj opublikować za chwilę.") });
           return false;
         }
         if (!r.ok) {
           if ("issues" in r && r.issues) setIssues(r.issues);
-          setMessage({ kind: "error", text: r.error });
+          setMessage({ kind: "error", text: t(r.error) });
           return false;
         }
         revRef.current = r.revision;
@@ -177,7 +191,7 @@ export function useGtmWorkspace({ backend, opened, onChanged }: { backend: GtmBa
         setBusy(false);
       }
     },
-    [backend, scenarioId, onChanged],
+    [backend, scenarioId, onChanged, t],
   );
 
   return { doc, setDoc, saveState, message, setMessage, versions, live, publishes, grade, busy, issues, setIssues, publish, flush };

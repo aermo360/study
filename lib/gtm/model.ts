@@ -167,8 +167,11 @@ export type Container = {
 /** Link z UTM w scenariuszu „Linki do kampanii”. */
 export type UtmLink = { id: string; url: string; source: string; medium: string; campaign: string; content: string; term: string };
 
-/** Dokument obszaru roboczego: kontener i (w scenariuszu UTM) linki. */
-export type GtmDoc = { container: Container; utm: UtmLink[] };
+/** Szablon strony w zadaniu z instalacją kontenera (edytor motywu sklepu). */
+export type SiteCode = { html: string };
+
+/** Dokument obszaru roboczego: kontener, (w scenariuszu UTM) linki i (w zadaniu z instalacją) szablon strony. */
+export type GtmDoc = { container: Container; utm: UtmLink[]; site?: SiteCode };
 
 export type GtmVersion = { n: number; name: string; description: string; at: string; doc: GtmDoc };
 

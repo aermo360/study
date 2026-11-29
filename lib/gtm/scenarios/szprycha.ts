@@ -2,8 +2,10 @@
  * Scenariusze dla sklepu rowerowego „Szprycha” (Social media Ads): piksel Meta od zera, naprawa kontenera, trzy platformy.
  */
 import { browserHits, num, onPage, pages, purchaseOn, productPrice, share, type PageLoad } from "../checks";
+import { installStatus } from "../engine";
+import { gtx, type Lang, type Vars } from "../i18n";
 import type { Hit, Run } from "../model";
-import type { GtmCheck, GtmScenario, Journey, Runs } from "../scenario-types";
+import type { GtmCheck, GtmScenario, GtmStep, Journey, Runs } from "../scenario-types";
 import { clone, container, doc, rows, tag, trig, v } from "./build";
 
 export const SZ = {
@@ -122,17 +124,18 @@ function valueMatches(runs: Runs, ids: string[], hitsOf: (r: Run) => Hit[], pred
 
 const SLIDE = (n: number) => ({ deck: "sma-cw-6", slide: n });
 
-export function metaChecks(weights: Partial<Record<string, number>> = {}, labels: Partial<Record<string, string>> = {}): GtmCheck[] {
+export function metaChecks(lang: Lang, weights: Partial<Record<string, number>> = {}, labels: Partial<Record<string, string>> = {}): GtmCheck[] {
+  const t = (pl: string, vars?: Vars) => gtx(lang, pl, vars);
   const w = (id: string, d: number) => weights[id] ?? d;
   const L = (id: string, d: string) => labels[id] ?? d;
   const meta = (ev?: string) => (r: Run) => browserHits(r, "meta", ev);
   return [
     {
       id: "meta-pageview",
-      label: L("meta-pageview", "PageView raz na każdej stronie"),
+      label: L("meta-pageview", t("PageView raz na każdej stronie")),
       points: w("meta-pageview", 15),
-      why: "PageView to podstawa piksela: buduje grupy odbiorców z odwiedzających. Dwa PageView na stronie podwajają ruch w Menedżerze zdarzeń.",
-      fix: "Jeden tag Meta PageView na regule „Wszystkie strony” (plus zdarzenie consent_update, jeśli chcesz liczyć pierwszą stronę). Usuń zdublowane tagi z tym samym pikselem.",
+      why: t("PageView to podstawa piksela: buduje grupy odbiorców z odwiedzających. Dwa PageView na stronie podwajają ruch w Menedżerze zdarzeń."),
+      fix: t("Jeden tag Meta PageView na regule „Wszystkie strony” (plus zdarzenie consent_update, jeśli chcesz liczyć pierwszą stronę). Usuń zdublowane tagi z tym samym pikselem."),
       slide: SLIDE(10),
       test: (runs) => {
         const out: boolean[] = [];
@@ -150,10 +153,10 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
     },
     {
       id: "meta-id",
-      label: L("meta-id", "Właściwy identyfikator piksela"),
+      label: L("meta-id", t("Właściwy identyfikator piksela")),
       points: w("meta-id", 5),
-      why: "Zdarzenia z błędnym identyfikatorem trafiają do cudzego albo nieistniejącego zbioru danych.",
-      fix: `Wpisz identyfikator ${SZ.meta} raz, w zmiennej typu „Stała”, i używaj jej we wszystkich tagach Meta.`,
+      why: t("Zdarzenia z błędnym identyfikatorem trafiają do cudzego albo nieistniejącego zbioru danych."),
+      fix: t("Wpisz identyfikator {id} raz, w zmiennej typu „Stała”, i używaj jej we wszystkich tagach Meta.", { id: SZ.meta }),
       test: (runs) => {
         const hs = ["a", "b"].flatMap((id) => browserHits(runs[id], "meta"));
         return hs.length > 0 && hs.every((h) => h.account === SZ.meta);
@@ -161,10 +164,10 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
     },
     {
       id: "meta-viewcontent",
-      label: L("meta-viewcontent", "ViewContent na stronie produktu, z wartością"),
+      label: L("meta-viewcontent", t("ViewContent na stronie produktu, z wartością")),
       points: w("meta-viewcontent", 10),
-      why: "ViewContent pozwala docierać ponownie do osób, które oglądały konkretny produkt.",
-      fix: "Tag Meta ViewContent na zdarzeniu niestandardowym view_item, z value i currency ze zmiennych warstwy danych.",
+      why: t("ViewContent pozwala docierać ponownie do osób, które oglądały konkretny produkt."),
+      fix: t("Tag Meta ViewContent na zdarzeniu niestandardowym view_item, z value i currency ze zmiennych warstwy danych."),
       slide: SLIDE(10),
       test: (runs) => {
         const once = oncePerPageType(runs, ["a", "b"], meta("ViewContent"), isProduct);
@@ -174,10 +177,10 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
     },
     {
       id: "meta-addtocart",
-      label: L("meta-addtocart", "AddToCart tylko po „Dodaj do koszyka”"),
+      label: L("meta-addtocart", t("AddToCart tylko po „Dodaj do koszyka”")),
       points: w("meta-addtocart", 15),
-      why: "AddToCart po każdym kliknięciu (np. w „Do ulubionych”) zawyża dodania do koszyka i psuje optymalizację.",
-      fix: "Reguła: zdarzenie niestandardowe add_to_cart (albo kliknięcie z warunkiem Click ID równa się add-to-cart). Wartość z ecommerce.value.",
+      why: t("AddToCart po każdym kliknięciu (np. w „Do ulubionych”) zawyża dodania do koszyka i psuje optymalizację."),
+      fix: t("Reguła: zdarzenie niestandardowe add_to_cart (albo kliknięcie z warunkiem Click ID równa się add-to-cart). Wartość z ecommerce.value."),
       slide: SLIDE(10),
       test: (runs) => {
         const counts: boolean[] = [];
@@ -198,10 +201,10 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
     },
     {
       id: "meta-checkout",
-      label: L("meta-checkout", "InitiateCheckout na stronie zamówienia"),
+      label: L("meta-checkout", t("InitiateCheckout na stronie zamówienia")),
       points: w("meta-checkout", 10),
-      why: "Rozpoczęcie zamówienia to sygnał bliski zakupu: przydaje się do optymalizacji, gdy zakupów jest jeszcze mało.",
-      fix: "Tag Meta InitiateCheckout na zdarzeniu niestandardowym begin_checkout, z value i currency z warstwy danych.",
+      why: t("Rozpoczęcie zamówienia to sygnał bliski zakupu: przydaje się do optymalizacji, gdy zakupów jest jeszcze mało."),
+      fix: t("Tag Meta InitiateCheckout na zdarzeniu niestandardowym begin_checkout, z value i currency z warstwy danych."),
       test: (runs) => {
         const once = oncePerPageType(runs, ["a", "b"], meta("InitiateCheckout"), isCheckout);
         const val = valueMatches(runs, ["a", "b"], meta("InitiateCheckout"), isCheckout, (r, p) => {
@@ -214,28 +217,28 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
     },
     {
       id: "meta-purchase-once",
-      label: L("meta-purchase-once", "Purchase raz, tylko po złożeniu zamówienia"),
+      label: L("meta-purchase-once", t("Purchase raz, tylko po złożeniu zamówienia")),
       points: w("meta-purchase-once", 15),
-      why: "Purchase na każdej stronie albo dwa razy na stronie podziękowania mnoży zakupy, a algorytm uczy się na fałszywych konwersjach.",
-      fix: "Tag Meta Purchase tylko na zdarzeniu niestandardowym purchase (wypychanym na stronie podziękowania).",
+      why: t("Purchase na każdej stronie albo dwa razy na stronie podziękowania mnoży zakupy, a algorytm uczy się na fałszywych konwersjach."),
+      fix: t("Tag Meta Purchase tylko na zdarzeniu niestandardowym purchase (wypychanym na stronie podziękowania)."),
       slide: SLIDE(12),
       test: (runs) => oncePerPageType(runs, ["a", "b"], meta("Purchase"), isThanks),
     },
     {
       id: "meta-purchase-value",
-      label: L("meta-purchase-value", "Wartość i waluta zakupu z warstwy danych"),
+      label: L("meta-purchase-value", t("Wartość i waluta zakupu z warstwy danych")),
       points: w("meta-purchase-value", 15),
-      why: "Bez prawdziwej wartości nie policzysz ROAS, a kampanie z celem „wartość” nie zadziałają. Wartość wpisana na sztywno pasuje tylko do jednego zamówienia.",
-      fix: "Zmienna warstwy danych ecommerce.value jako value i ecommerce.currency (albo stałe PLN) jako currency.",
+      why: t("Bez prawdziwej wartości nie policzysz ROAS, a kampanie z celem „wartość” nie zadziałają. Wartość wpisana na sztywno pasuje tylko do jednego zamówienia."),
+      fix: t("Zmienna warstwy danych ecommerce.value jako value i ecommerce.currency (albo stałe PLN) jako currency."),
       slide: SLIDE(12),
       test: (runs) => share(valueMatches(runs, ["a", "b"], meta("Purchase"), isThanks, (r, p) => purchaseOn(r, p)?.value ?? null)),
     },
     {
       id: "meta-event-id",
-      label: L("meta-event-id", "Event ID zakupu do deduplikacji z Conversions API"),
+      label: L("meta-event-id", t("Event ID zakupu do deduplikacji z Conversions API")),
       points: w("meta-event-id", 10),
-      why: "Sklep wysyła ten sam zakup z serwera (Conversions API). Meta usuwa duplikat tylko wtedy, gdy oba zdarzenia mają ten sam identyfikator.",
-      fix: "W tagu Purchase pole Event ID = {{zmienna z ecommerce.transaction_id}}.",
+      why: t("Sklep wysyła ten sam zakup z serwera (Conversions API). Meta usuwa duplikat tylko wtedy, gdy oba zdarzenia mają ten sam identyfikator."),
+      fix: t("W tagu Purchase pole Event ID = {{zmienna z ecommerce.transaction_id}}."),
       slide: SLIDE(13),
       test: (runs) => {
         const out: boolean[] = [];
@@ -252,10 +255,10 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
     },
     {
       id: "meta-consent",
-      label: L("meta-consent", "Piksel Meta tylko po zgodzie na reklamy"),
+      label: L("meta-consent", t("Piksel Meta tylko po zgodzie na reklamy")),
       points: w("meta-consent", 15),
-      why: "Bez zgody na ad_storage piksel nie może się uruchomić (RODO, Consent Mode). Szablon Meta nie ma wbudowanych mechanizmów sprawdzania zgody (Consent Mode), więc wymóg zgody ustawiasz w tagu.",
-      fix: "W każdym tagu Meta: Ustawienia zaawansowane → Ustawienia dotyczące wyrażania zgody → „Wymagaj dodatkowej zgody na uruchomienie tagu”: ad_storage.",
+      why: t("Bez zgody na ad_storage piksel nie może się uruchomić (RODO, Consent Mode). Szablon Meta nie ma wbudowanych mechanizmów sprawdzania zgody (Consent Mode), więc wymóg zgody ustawiasz w tagu."),
+      fix: t("W każdym tagu Meta: Ustawienia zaawansowane → Ustawienia dotyczące wyrażania zgody → „Wymagaj dodatkowej zgody na uruchomienie tagu”: ad_storage."),
       slide: SLIDE(14),
       test: (runs) => {
         const rejected = browserHits(runs.odmowa, "meta").length === 0;
@@ -269,7 +272,7 @@ export function metaChecks(weights: Partial<Record<string, number>> = {}, labels
 
 /* ------------------------------------------------------------------ wzorce */
 
-function metaReference() {
+function metaReference(t: (pl: string, vars?: Vars) => string) {
   const c = container(SZ.container, "szprycha.pl", {
     variables: [
       v.constant("v1", "Meta Pixel ID", SZ.meta),
@@ -278,7 +281,7 @@ function metaReference() {
       v.dlv("v4", "DLV - ecommerce.transaction_id", "ecommerce.transaction_id"),
     ],
     triggers: [
-      trig.allPages("t1", "Wszystkie strony"),
+      trig.allPages("t1", t("Wszystkie strony")),
       trig.custom("t2", "CE - consent_update", "consent_update"),
       trig.custom("t3", "CE - view_item", "view_item"),
       trig.custom("t4", "CE - add_to_cart", "add_to_cart"),
@@ -305,74 +308,195 @@ function metaReference() {
   return c;
 }
 
-const CLIENT = {
+const CLIENT = (t: (pl: string, vars?: Vars) => string) => ({
   name: "Szprycha",
-  about: "Sklep rowerowy z Wrocławia: rowery gravel i akcesoria. Sprzedaje online, reklamuje się na Facebooku, Instagramie i TikToku.",
-};
+  about: t("Sklep rowerowy z Wrocławia: rowery gravel i akcesoria. Sprzedaje online, reklamuje się na Facebooku, Instagramie i TikToku."),
+});
 
-const META_PLAN = [
-  { event: "PageView", when: "Każde wyświetlenie strony (po zgodzie)", params: "–", where: "Meta" },
-  { event: "ViewContent", when: "Strona produktu (view_item w warstwie danych)", params: "value, currency", where: "Meta" },
-  { event: "AddToCart", when: "Kliknięcie „Dodaj do koszyka” (add_to_cart)", params: "value, currency", where: "Meta" },
-  { event: "InitiateCheckout", when: "Strona zamówienia (begin_checkout)", params: "value, currency", where: "Meta" },
-  { event: "Purchase", when: "Strona podziękowania (purchase)", params: "value, currency, Event ID = numer zamówienia", where: "Meta" },
+const META_PLAN = (t: (pl: string, vars?: Vars) => string) => [
+  { event: "PageView", when: t("Każde wyświetlenie strony (po zgodzie)"), params: "–", where: "Meta" },
+  { event: "ViewContent", when: t("Strona produktu (view_item w warstwie danych)"), params: "value, currency", where: "Meta" },
+  { event: "AddToCart", when: t("Kliknięcie „Dodaj do koszyka” (add_to_cart)"), params: "value, currency", where: "Meta" },
+  { event: "InitiateCheckout", when: t("Strona zamówienia (begin_checkout)"), params: "value, currency", where: "Meta" },
+  { event: "Purchase", when: t("Strona podziękowania (purchase)"), params: t("value, currency, Event ID = numer zamówienia"), where: "Meta" },
 ];
 
-const DL_TIP =
-  "Sklep wypycha do warstwy danych zdarzenia view_item, add_to_cart, begin_checkout i purchase z obiektem ecommerce (value, currency, transaction_id, items). Zobacz je w podglądzie, w zakładce „Warstwa danych”.";
+const DL_TIP = (t: (pl: string, vars?: Vars) => string) =>
+  t("Sklep wypycha do warstwy danych zdarzenia view_item, add_to_cart, begin_checkout i purchase z obiektem ecommerce (value, currency, transaction_id, items). Zobacz je w podglądzie, w zakładce „Warstwa danych”.");
 
-export function metaBrief(): GtmScenario {
-  const reference = metaReference();
+/** Szablon strony sklepu w edytorze motywu (zadanie z instalacją kontenera). */
+export function szprychaTemplate(t: (pl: string, vars?: Vars) => string, withGtm: boolean): string {
+  const head = withGtm
+    ? `  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','${SZ.container}');</script>
+  <!-- End Google Tag Manager -->`
+    : `  <!-- ${t("Tu wklej kod Menedżera tagów do sekcji head")} -->`;
+  const body = withGtm
+    ? `  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${SZ.container}"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->`
+    : `  <!-- ${t("Tu wklej kod noscript Menedżera tagów (zaraz po otwarciu body)")} -->`;
+  return `<!DOCTYPE html>
+<html lang="pl">
+<head>
+${head}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szprycha · sklep rowerowy z Wrocławia</title>
+  <link rel="stylesheet" href="/motyw/szprycha.css">
+  <script src="/motyw/zgody.js"></script>
+</head>
+<body>
+${body}
+  <header class="naglowek">{% include "naglowek.html" %}</header>
+  <main>{% block tresc %}{% endblock %}</main>
+  <footer class="stopka">{% include "stopka.html" %}</footer>
+</body>
+</html>
+`;
+}
+
+function installCheck(t: (pl: string, vars?: Vars) => string): GtmCheck {
+  return {
+    id: "install",
+    label: t("Kontener wklejony na stronę"),
+    points: 10,
+    why: t("Bez kodu kontenera w szablonie strony GTM się nie wczyta i żaden tag nie zadziała: Tag Assistant nie znajdzie kontenera."),
+    fix: t("Administracja → Zainstaluj Menedżera tagów: pierwszy kod jak najwyżej w sekcji head, drugi (noscript) zaraz po otwarciu body. Wklej oba w widoku „Kod strony”."),
+    slide: SLIDE(9),
+    test: (_r, d) => {
+      const st = installStatus(d.site?.html ?? "", SZ.container);
+      return (st.head ? 0.7 : 0) + (st.body ? 0.3 : 0);
+    },
+  };
+}
+
+function metaSteps(t: (pl: string, vars?: Vars) => string, install: boolean): GtmStep[] {
+  const steps: GtmStep[] = [];
+  if (install)
+    steps.push({
+      title: t("Wklej kontener na stronę"),
+      detail: [
+        t("Administracja → Zainstaluj Menedżera tagów: skopiuj pierwszy kod (script)."),
+        t("Kod strony: wklej go jak najwyżej w sekcji head, w miejsce komentarza."),
+        t("Drugi kod (noscript) wklej zaraz po otwarciu body."),
+        t("Podgląd → Połącz: Tag Assistant powinien znaleźć kontener {id}.", { id: SZ.container }),
+      ],
+      hint: t("Bez kodu kontenera na stronie żaden tag nie zadziała. W prawdziwym sklepie wkleja go programista albo wtyczka; tu robisz to sam w edytorze motywu."),
+      checks: ["install"],
+    });
+  steps.push(
+    {
+      title: t("Utwórz zmienne"),
+      detail: [
+        t("Zmienne → Nowa → Stała: identyfikator piksela {id}.", { id: SZ.meta }),
+        t("Zmienne → Nowa → Zmienna warstwy danych: ecommerce.value, ecommerce.currency i ecommerce.transaction_id (trzy zmienne)."),
+      ],
+      hint: t("Zmienna to pudełko na wartość. Identyfikator piksela wpisany raz w stałej użyjesz we wszystkich tagach, klikając klocek obok pola."),
+      checks: ["meta-id"],
+    },
+    {
+      title: t("PageView po zgodzie"),
+      detail: [
+        t("Tagi → Nowy → Facebook Pixel, zdarzenie PageView, identyfikator: zmienna z pikselem."),
+        t("Reguła: wbudowana „Wszystkie strony”."),
+        t("Ustawienia zaawansowane → Ustawienia dotyczące wyrażania zgody → „Wymagaj dodatkowej zgody”: ad_storage."),
+      ],
+      hint: t("Szablon Meta nie sprawdza zgody sam. Bez wymogu ad_storage piksel uruchomi się, zanim ktoś kliknie w baner."),
+      checks: ["meta-pageview", "meta-consent"],
+    },
+    {
+      title: t("Zdarzenia lejka: produkt, koszyk, kasa"),
+      detail: [
+        t("Reguły → Nowa → Zdarzenie niestandardowe: view_item, add_to_cart, begin_checkout (trzy reguły)."),
+        t("Tagi ViewContent, AddToCart i InitiateCheckout na tych regułach."),
+        t("W każdym tagu Object Properties: value i currency ze zmiennych warstwy danych, zgoda ad_storage."),
+      ],
+      hint: t("Nazwy zdarzeń w regułach muszą być dokładnie takie, jak w warstwie danych sklepu. Sprawdzisz je w podglądzie w osi zdarzeń."),
+      checks: ["meta-viewcontent", "meta-addtocart", "meta-checkout"],
+    },
+    {
+      title: t("Purchase z wartością i Event ID"),
+      detail: [
+        t("Reguła: zdarzenie niestandardowe purchase."),
+        t("Tag Purchase: value i currency ze zmiennych warstwy danych."),
+        t("Event ID: zmienna z ecommerce.transaction_id (deduplikacja z Conversions API)."),
+      ],
+      hint: t("Nie ustawiaj zakupu na wyświetleniu strony /dziekujemy: kontener wczytuje się, zanim sklep wypchnie dane zamówienia."),
+      checks: ["meta-purchase-once", "meta-purchase-value", "meta-event-id"],
+    },
+    {
+      title: t("Sprawdź w podglądzie"),
+      detail: [
+        t("Podgląd → Połącz, kliknij „Akceptuję wszystkie” w banerze."),
+        t("Przejdź zakup: produkt, koszyk, kasa, „Zamawiam i płacę”."),
+        t("Zakładka Meta: zdarzenia z wartością, Purchase z plakietką „Deduplikowane”."),
+      ],
+      hint: t("Kliknij zdarzenie w osi po lewej i tag w zakładce „Tagi”: zobaczysz warunki reguły z ✓ i ✗ oraz wartości zmiennych."),
+      checks: [],
+    },
+    {
+      title: t("Opublikuj"),
+      detail: [t("Prześlij → nazwa wersji → Opublikuj. Każda kolejna publikacja obniża maksimum punktów o 10%.")],
+      hint: t("Przed publikacją użyj „Sprawdź postęp”: pokaże, które kroki są już zrobione."),
+      checks: [],
+    },
+  );
+  return steps;
+}
+
+export function metaBrief(lang: Lang = "pl"): GtmScenario {
+  const t = (pl: string, vars?: Vars) => gtx(lang, pl, vars);
+  const reference = metaReference(t);
+  const start = container(SZ.container, "szprycha.pl", {});
   return {
     id: "gtm-meta-szprycha",
     course: "sma",
     kind: "brief",
-    title: "Piksel Meta dla Szprychy",
-    lead: "Wdróż piksel Meta przez Tag Managera: pięć zdarzeń lejka zakupowego, wartość zakupu i deduplikacja z Conversions API.",
-    minutes: 30,
+    title: t("Piksel Meta dla Szprychy"),
+    lead: t("Wklej kontener GTM na stronę, a potem wdróż piksel Meta: pięć zdarzeń lejka zakupowego, wartość zakupu i deduplikacja z Conversions API."),
+    minutes: 35,
     maxPoints: 100,
     ready: true,
     site: "szprycha",
-    client: CLIENT,
+    client: CLIENT(t),
     previewUrl: HOME,
+    install: true,
     brief: {
       paragraphs: [
-        "Przed Black Friday Szprycha chce kampanię Meta z celem „Sprzedaż” i optymalizacją pod zakup. Algorytm potrzebuje zdarzeń z piksela, a dziś na stronie nie ma żadnego kodu Meta.",
-        "Kontener GTM jest już zainstalowany na stronie, ale pusty. Wdróż piksel zgodnie z planem pomiaru. Piksel może działać tylko po zgodzie na pliki cookie reklamowe (ad_storage).",
-        "Sklep wysyła zakupy także z serwera (Conversions API) z identyfikatorem równym numerowi zamówienia. Zadbaj, żeby Meta nie liczyła zakupu dwa razy.",
+        t("Przed Black Friday Szprycha chce kampanię Meta z celem „Sprzedaż” i optymalizacją pod zakup. Algorytm potrzebuje zdarzeń z piksela, a dziś na stronie nie ma żadnego kodu: ani piksela, ani Menedżera tagów."),
+        t("Najpierw wklej kod kontenera GTM do szablonu strony (widok „Kod strony”). Potem wdróż piksel zgodnie z planem pomiaru. Piksel może działać tylko po zgodzie na pliki cookie reklamowe (ad_storage)."),
+        t("Sklep wysyła zakupy także z serwera (Conversions API) z identyfikatorem równym numerowi zamówienia. Zadbaj, żeby Meta nie liczyła zakupu dwa razy."),
       ],
-      plan: META_PLAN,
+      plan: META_PLAN(t),
       ids: [
-        { label: "Identyfikator piksela Meta", value: SZ.meta },
-        { label: "Kontener", value: SZ.container },
+        { label: t("Identyfikator piksela Meta"), value: SZ.meta },
+        { label: t("Kontener"), value: SZ.container },
       ],
-      tips: [
-        DL_TIP,
-        "Zacznij od zmiennych: stała z identyfikatorem piksela i zmienne warstwy danych (ecommerce.value, ecommerce.currency, ecommerce.transaction_id).",
-        "Po kliknięciu w baner zgody strona wypycha zdarzenie consent_update.",
-        "Zanim opublikujesz, przejdź ścieżkę zakupu w podglądzie i sprawdź Menedżera zdarzeń Meta.",
-      ],
+      tips: [DL_TIP(t), t("Po kliknięciu w baner zgody strona wypycha zdarzenie consent_update."), t("Strona sklepu jest po polsku: teksty przycisków i linków zostają polskie.")],
     },
-    start: doc(container(SZ.container, "szprycha.pl", {})),
-    reference: doc(reference),
+    steps: metaSteps(t, true),
+    start: doc(start, [], { html: szprychaTemplate(t, false) }),
+    reference: doc(reference, [], { html: szprychaTemplate(t, true) }),
     journeys: [J_A, J_B, J_REJECT],
-    checks: metaChecks(),
+    checks: [installCheck(t), ...metaChecks(lang)],
   };
 }
 
-export function metaFix(): GtmScenario {
+export function metaFix(lang: Lang = "pl"): GtmScenario {
+  const t = (pl: string, vars?: Vars) => gtx(lang, pl, vars);
   const start = container(SZ.container, "szprycha.pl", {
     variables: [v.constant("v1", "Meta Pixel ID", SZ.meta), v.dlv("v4", "DLV - transaction_id", "ecommerce.transaction_id")],
-    triggers: [
-      trig.allPages("t1", "All Pages"),
-      trig.custom("t2", "view_item", "view_item"),
-      trig.clickAll("t3", "Kliknięcia"),
-      trig.custom("t4", "begin_checkout", "begin_checkout"),
-    ],
+    triggers: [trig.allPages("t1", "All Pages"), trig.custom("t2", "view_item", "view_item"), trig.clickAll("t3", t("Kliknięcia")), trig.custom("t4", "begin_checkout", "begin_checkout")],
   });
   start.tags = [
     tag("g1", "Meta - PageView", "metaPixel", { pixelId: "{{Meta Pixel ID}}", eventName: "PageView" }, ["t1"]),
-    tag("g2", "FB Pixel (stary)", "metaPixel", { pixelId: SZ.meta, eventName: "PageView" }, ["t1"]),
+    tag("g2", t("FB Pixel (stary)"), "metaPixel", { pixelId: SZ.meta, eventName: "PageView" }, ["t1"]),
     tag("g3", "Meta - ViewContent", "metaPixel", { pixelId: "{{Meta Pixel ID}}", eventName: "ViewContent", objectProps: rows(["value", "{{Ecommerce Value}}"], ["currency", "PLN"]) }, ["t2"]),
     tag("g4", "Meta - AddToCart", "metaPixel", { pixelId: "{{Meta Pixel ID}}", eventName: "AddToCart", objectProps: rows(["value", "{{Ecommerce Value}}"], ["currency", "PLN"]) }, ["t3"]),
     tag("g5", "Meta - InitiateCheckout", "metaPixel", { pixelId: "{{Meta Pixel ID}}", eventName: "InitiateCheckout", objectProps: rows(["value", "{{Ecommerce Value}}"], ["currency", "PLN"]) }, ["t4"]),
@@ -389,53 +513,97 @@ export function metaFix(): GtmScenario {
   const reference = clone(start);
   const ad = { mode: "require" as const, types: ["ad_storage" as const] };
   reference.triggers.push(trig.custom("t5", "purchase", "purchase"), trig.custom("t6", "add_to_cart", "add_to_cart"));
-  reference.tags = reference.tags.filter((t) => t.id !== "g2");
-  for (const t of reference.tags) t.consent = ad;
-  const purchase = reference.tags.find((t) => t.id === "g6")!;
+  reference.tags = reference.tags.filter((x) => x.id !== "g2");
+  for (const x of reference.tags) x.consent = ad;
+  const purchase = reference.tags.find((x) => x.id === "g6")!;
   purchase.firing = ["t5"];
   purchase.params.objectProps = rows(["value", "{{Ecommerce Value}}"], ["currency", "PLN"]);
-  reference.tags.find((t) => t.id === "g4")!.firing = ["t6"];
+  reference.tags.find((x) => x.id === "g4")!.firing = ["t6"];
 
   return {
     id: "gtm-meta-fix-szprycha",
     course: "sma",
     kind: "fix",
-    title: "Napraw kontener Szprychy",
-    lead: "Poprzednia agencja wdrożyła piksel Meta, ale liczby się nie zgadzają. Znajdź pięć błędów w kontenerze i je popraw.",
+    title: t("Napraw kontener Szprychy"),
+    lead: t("Poprzednia agencja wdrożyła piksel Meta, ale liczby się nie zgadzają. Znajdź pięć błędów w kontenerze i je popraw."),
     minutes: 20,
     maxPoints: 100,
     ready: true,
     site: "szprycha",
-    client: CLIENT,
+    client: CLIENT(t),
     previewUrl: HOME,
     brief: {
       paragraphs: [
-        "Szprycha przejęła konto od poprzedniej agencji. W Menedżerze zdarzeń Meta jest dwa razy więcej wyświetleń strony niż w GA4, zakupów jest więcej niż zamówień w sklepie, a każdy zakup ma wartość 4 299 zł.",
-        "Dodań do koszyka jest tyle, ile kliknięć na stronie. Prawnik zwrócił też uwagę, że piksel działa, zanim użytkownik kliknie w baner zgody.",
-        "Popraw kontener tak, żeby zgadzał się z planem pomiaru. Nie zaczynaj od zera: znajdź i napraw błędy, a resztę zostaw.",
+        t("Szprycha przejęła konto od poprzedniej agencji. W Menedżerze zdarzeń Meta jest dwa razy więcej wyświetleń strony niż w GA4, zakupów jest więcej niż zamówień w sklepie, a każdy zakup ma wartość 4 299 zł."),
+        t("Dodań do koszyka jest tyle, ile kliknięć na stronie. Prawnik zwrócił też uwagę, że piksel działa, zanim użytkownik kliknie w baner zgody."),
+        t("Popraw kontener tak, żeby zgadzał się z planem pomiaru. Nie zaczynaj od zera: znajdź i napraw błędy, a resztę zostaw."),
       ],
-      plan: META_PLAN,
+      plan: META_PLAN(t),
       ids: [
-        { label: "Identyfikator piksela Meta", value: SZ.meta },
-        { label: "Kontener", value: SZ.container },
+        { label: t("Identyfikator piksela Meta"), value: SZ.meta },
+        { label: t("Kontener"), value: SZ.container },
       ],
-      tips: [
-        "Otwórz podgląd i przejdź ścieżkę zakupu: zakładka „Tagi” przy każdym zdarzeniu pokaże, które tagi się uruchomiły i dlaczego.",
-        "Szukaj pięciu błędów: zdublowany piksel, zakup na każdej stronie, wartość wpisana na sztywno, dodanie do koszyka przy każdym kliknięciu, brak wymogu zgody.",
-        DL_TIP,
-      ],
+      tips: [t("Szukaj pięciu błędów: zdublowany piksel, zakup na każdej stronie, wartość wpisana na sztywno, dodanie do koszyka przy każdym kliknięciu, brak wymogu zgody."), DL_TIP(t)],
     },
+    steps: [
+      {
+        title: t("Zobacz objawy w podglądzie"),
+        detail: [
+          t("Podgląd → Połącz. Zanim klikniesz w baner, zobacz, które tagi już się uruchomiły."),
+          t("Przejdź zakup i przy każdym zdarzeniu sprawdź zakładkę „Tagi” i zakładkę „Meta”."),
+        ],
+        hint: t("Objaw „dwa razy więcej wyświetleń” oznacza dwa tagi PageView z tym samym pikselem na jednej stronie."),
+        checks: [],
+      },
+      {
+        title: t("Usuń zdublowany piksel"),
+        detail: [t("Na stronie głównej uruchamiają się dwa tagi PageView. Zostaw jeden, drugi usuń albo wstrzymaj.")],
+        hint: t("Tagi → szukaj tagów typu Facebook Pixel ze zdarzeniem PageView."),
+        checks: ["meta-pageview"],
+      },
+      {
+        title: t("Purchase tylko po zamówieniu"),
+        detail: [t("Tag Purchase uruchamia się na każdej stronie. Utwórz regułę „Zdarzenie niestandardowe: purchase” i podepnij ją zamiast „All Pages”.")],
+        hint: t("Reguła „All Pages” to wyświetlenie każdej strony, a zakup jest tylko na stronie podziękowania."),
+        checks: ["meta-purchase-once"],
+      },
+      {
+        title: t("Prawdziwa wartość zakupu"),
+        detail: [t("W tagu Purchase value = 4299 wpisane na sztywno. Wstaw zmienną warstwy danych z ecommerce.value.")],
+        hint: t("Kask kosztuje 249 zł, a z tym tagiem Meta dostanie 4 299 zł."),
+        checks: ["meta-purchase-value"],
+      },
+      {
+        title: t("AddToCart tylko po przycisku"),
+        detail: [t("AddToCart jest na regule „wszystkie kliknięcia”. Zmień regułę na zdarzenie niestandardowe add_to_cart (albo kliknięcie z warunkiem Click ID).")],
+        hint: t("Kliknij w podglądzie „Do ulubionych”: AddToCart nie powinien się uruchomić."),
+        checks: ["meta-addtocart"],
+      },
+      {
+        title: t("Wymóg zgody w każdym tagu Meta"),
+        detail: [t("W każdym tagu Meta: Ustawienia zaawansowane → zgoda → „Wymagaj dodatkowej zgody”: ad_storage.")],
+        hint: t("W podglądzie przed kliknięciem w baner tagi Meta powinny mieć status „Zablokowany: brak wymaganej zgody”."),
+        checks: ["meta-consent"],
+      },
+      {
+        title: t("Sprawdź całość i opublikuj"),
+        detail: [t("Przejdź zakup jeszcze raz w podglądzie, potem Prześlij → Opublikuj.")],
+        hint: t("„Sprawdź postęp” pokaże, czy któryś z pięciu błędów wciąż jest w kontenerze."),
+        checks: ["meta-id", "meta-viewcontent", "meta-checkout", "meta-event-id"],
+      },
+    ],
     start: doc(start),
     reference: doc(reference),
     journeys: [J_A, J_B, J_REJECT],
     checks: metaChecks(
+      lang,
       { "meta-pageview": 15, "meta-id": 4, "meta-viewcontent": 4, "meta-addtocart": 15, "meta-checkout": 4, "meta-purchase-once": 15, "meta-purchase-value": 15, "meta-event-id": 4, "meta-consent": 15 },
       {
-        "meta-pageview": "Błąd: zdublowany piksel (PageView dwa razy)",
-        "meta-addtocart": "Błąd: AddToCart przy każdym kliknięciu",
-        "meta-purchase-once": "Błąd: Purchase na każdej stronie",
-        "meta-purchase-value": "Błąd: wartość zakupu wpisana na sztywno",
-        "meta-consent": "Błąd: piksel działa bez zgody",
+        "meta-pageview": t("Błąd: zdublowany piksel (PageView dwa razy)"),
+        "meta-addtocart": t("Błąd: AddToCart przy każdym kliknięciu"),
+        "meta-purchase-once": t("Błąd: Purchase na każdej stronie"),
+        "meta-purchase-value": t("Błąd: wartość zakupu wpisana na sztywno"),
+        "meta-consent": t("Błąd: piksel działa bez zgody"),
       },
     ),
   };
@@ -443,17 +611,18 @@ export function metaFix(): GtmScenario {
 
 /* ------------------------------------------------------------------ trzy platformy */
 
-function threeChecks(): GtmCheck[] {
+function threeChecks(lang: Lang): GtmCheck[] {
+  const t = (pl: string, vars?: Vars) => gtx(lang, pl, vars);
   const tt = (ev?: string | RegExp) => (r: Run) => browserHits(r, "tiktok", ev);
   const ttPurchase = /^(CompletePayment|Purchase)$/;
   const ads = (r: Run) => browserHits(r, "ads", "conversion");
   return [
     {
       id: "tt-pageview",
-      label: "TikTok: PageView raz na każdej stronie",
+      label: t("TikTok: PageView raz na każdej stronie"),
       points: 10,
-      why: "Wyświetlenia strony budują odbiorców do retargetingu na TikToku.",
-      fix: "Tag TikTok Pixel ze zdarzeniem PageView na regule „Wszystkie strony”, z wymogiem zgody ad_storage.",
+      why: t("Wyświetlenia strony budują odbiorców do retargetingu na TikToku."),
+      fix: t("Tag TikTok Pixel ze zdarzeniem PageView na regule „Wszystkie strony”, z wymogiem zgody ad_storage."),
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["a", "b"]) {
@@ -467,10 +636,10 @@ function threeChecks(): GtmCheck[] {
     },
     {
       id: "tt-id",
-      label: "TikTok: właściwy identyfikator piksela",
+      label: t("TikTok: właściwy identyfikator piksela"),
       points: 5,
-      why: "Zły identyfikator to zdarzenia w cudzym albo nieistniejącym pikselu.",
-      fix: `Identyfikator ${SZ.tiktok} w zmiennej typu „Stała”.`,
+      why: t("Zły identyfikator to zdarzenia w cudzym albo nieistniejącym pikselu."),
+      fix: t("Identyfikator {id} w zmiennej typu „Stała”.", { id: SZ.tiktok }),
       test: (runs) => {
         const hs = ["a", "b"].flatMap((id) => tt()(runs[id]));
         return hs.length > 0 && hs.every((h) => h.account === SZ.tiktok);
@@ -478,10 +647,10 @@ function threeChecks(): GtmCheck[] {
     },
     {
       id: "tt-purchase",
-      label: "TikTok: zakup raz, z wartością i walutą",
+      label: t("TikTok: zakup raz, z wartością i walutą"),
       points: 15,
-      why: "Kampanie TikTok z celem „Sprzedaż w witrynie” optymalizują pod zakup: zdarzenie Purchase (dawniej CompletePayment, nadal przyjmowane).",
-      fix: "Tag TikTok Pixel, zdarzenie Purchase (albo starsze CompletePayment), reguła purchase, parametry value i currency z warstwy danych.",
+      why: t("Kampanie TikTok z celem „Sprzedaż w witrynie” optymalizują pod zakup: zdarzenie Purchase (dawniej CompletePayment, nadal przyjmowane)."),
+      fix: t("Tag TikTok Pixel, zdarzenie Purchase (albo starsze CompletePayment), reguła purchase, parametry value i currency z warstwy danych."),
       test: (runs) => {
         const once = oncePerPageType(runs, ["a", "b"], tt(ttPurchase), isThanks);
         const val = valueMatches(runs, ["a", "b"], tt(ttPurchase), isThanks, (r, p) => purchaseOn(r, p)?.value ?? null);
@@ -490,10 +659,10 @@ function threeChecks(): GtmCheck[] {
     },
     {
       id: "tt-event-id",
-      label: "TikTok: Event ID zakupu",
+      label: t("TikTok: Event ID zakupu"),
       points: 5,
-      why: "Gdy sklep wyśle zakup też przez Events API, TikTok usunie duplikat po identyfikatorze zdarzenia.",
-      fix: "Event ID = {{zmienna z ecommerce.transaction_id}}.",
+      why: t("Gdy sklep wyśle zakup też przez Events API, TikTok usunie duplikat po identyfikatorze zdarzenia."),
+      fix: t("Event ID = {{zmienna z ecommerce.transaction_id}}."),
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["a", "b"]) {
@@ -509,10 +678,10 @@ function threeChecks(): GtmCheck[] {
     },
     {
       id: "ads-conversion",
-      label: "Google Ads: konwersja raz na zamówienie",
+      label: t("Google Ads: konwersja raz na zamówienie"),
       points: 15,
-      why: "Konwersja na każdej stronie albo podwójna zawyża wyniki i myli inteligentne ustalanie stawek.",
-      fix: "Tag „Śledzenie konwersji Google Ads” na regule purchase, identyfikator i etykieta z briefu.",
+      why: t("Konwersja na każdej stronie albo podwójna zawyża wyniki i myli inteligentne ustalanie stawek."),
+      fix: t("Tag „Śledzenie konwersji Google Ads” na regule purchase, identyfikator i etykieta z briefu."),
       test: (runs) => {
         const ok = oncePerPageType(runs, ["a", "b"], ads, isThanks);
         const ids = ["a", "b"].flatMap((id) => ads(runs[id])).every((h) => h.account === `AW-${SZ.adsId}` && h.params.conversion_label === SZ.adsLabel);
@@ -521,10 +690,10 @@ function threeChecks(): GtmCheck[] {
     },
     {
       id: "ads-value",
-      label: "Google Ads: wartość, waluta i identyfikator transakcji",
+      label: t("Google Ads: wartość, waluta i identyfikator transakcji"),
       points: 10,
-      why: "Wartość pozwala ustawiać stawki pod ROAS, a identyfikator transakcji chroni przed podwójnym liczeniem tego samego zamówienia.",
-      fix: "Pola „Wartość konwersji”, „Identyfikator transakcji” i „Kod waluty” ze zmiennych warstwy danych.",
+      why: t("Wartość pozwala ustawiać stawki pod ROAS, a identyfikator transakcji chroni przed podwójnym liczeniem tego samego zamówienia."),
+      fix: t("Pola „Wartość konwersji”, „Identyfikator transakcji” i „Kod waluty” ze zmiennych warstwy danych."),
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["a", "b"]) {
@@ -540,26 +709,26 @@ function threeChecks(): GtmCheck[] {
     },
     {
       id: "ads-linker",
-      label: "Tag łączący konwersje na wszystkich stronach",
+      label: t("Tag łączący konwersje na wszystkich stronach"),
       points: 10,
-      why: "Tag łączący zapisuje gclid z adresu reklamy. Bez niego zakup kilka stron dalej nie połączy się z kliknięciem w reklamę.",
-      fix: "Tag łączący konwersje na regule „Wszystkie strony”.",
+      why: t("Tag łączący zapisuje gclid z adresu reklamy. Bez niego zakup kilka stron dalej nie połączy się z kliknięciem w reklamę."),
+      fix: t("Tag łączący konwersje na regule „Wszystkie strony”."),
       test: (runs) => ads(runs.gclid).length > 0 && ads(runs.gclid).every((h) => h.params.gclid_cookie === true),
     },
     {
       id: "tt-consent",
-      label: "TikTok tylko po zgodzie na reklamy",
+      label: t("TikTok tylko po zgodzie na reklamy"),
       points: 10,
-      why: "Szablon TikTok nie sprawdza zgody sam: bez wymogu ad_storage piksel uruchomi się mimo odmowy.",
-      fix: "W tagach TikTok: Wymagaj dodatkowej zgody na uruchomienie tagu → ad_storage.",
+      why: t("Szablon TikTok nie sprawdza zgody sam: bez wymogu ad_storage piksel uruchomi się mimo odmowy."),
+      fix: t("W tagach TikTok: Wymagaj dodatkowej zgody na uruchomienie tagu → ad_storage."),
       test: (runs) => tt()(runs.a).length > 0 && tt()(runs.odmowa).length === 0,
     },
     {
       id: "meta-still",
-      label: "Piksel Meta nadal działa (zakup raz, z wartością)",
+      label: t("Piksel Meta nadal działa (zakup raz, z wartością)"),
       points: 10,
-      why: "Nowe tagi nie mogą zepsuć tego, co już działało.",
-      fix: "Sprawdź tag Meta Purchase i jego regułę.",
+      why: t("Nowe tagi nie mogą zepsuć tego, co już działało."),
+      fix: t("Sprawdź tag Meta Purchase i jego regułę."),
       test: (runs) => {
         const meta = (r: Run) => browserHits(r, "meta", "Purchase");
         return oncePerPageType(runs, ["a", "b"], meta, isThanks) * 0.5 + share(valueMatches(runs, ["a", "b"], meta, isThanks, (r, p) => purchaseOn(r, p)?.value ?? null)) * 0.5;
@@ -568,11 +737,12 @@ function threeChecks(): GtmCheck[] {
   ];
 }
 
-export function threePlatforms(): GtmScenario {
-  const start = metaReference();
+export function threePlatforms(lang: Lang = "pl"): GtmScenario {
+  const t = (pl: string, vars?: Vars) => gtx(lang, pl, vars);
+  const start = metaReference(t);
   const reference = clone(start);
   reference.variables.push(v.constant("v5", "TikTok Pixel ID", SZ.tiktok));
-  const ad = ["ad_storage"] as ("ad_storage")[];
+  const ad = ["ad_storage"] as "ad_storage"[];
   reference.tags.push(
     tag("g6", "TikTok - PageView", "tiktokPixel", { pixelId: "{{TikTok Pixel ID}}", eventName: "PageView" }, ["t1", "t2"], { consent: ad }),
     tag(
@@ -590,52 +760,98 @@ export function threePlatforms(): GtmScenario {
     ),
     tag(
       "g8",
-      "Google Ads - Zakup",
+      t("Google Ads - Zakup"),
       "adsConversion",
       { conversionId: SZ.adsId, conversionLabel: SZ.adsLabel, value: "{{DLV - ecommerce.value}}", transactionId: "{{DLV - ecommerce.transaction_id}}", currency: "{{DLV - ecommerce.currency}}" },
       ["t6"],
     ),
-    tag("g9", "Tag łączący konwersje", "conversionLinker", {}, ["t1"]),
+    tag("g9", t("Tag łączący konwersje"), "conversionLinker", {}, ["t1"]),
   );
   return {
     id: "gtm-three-szprycha",
     course: "sma",
     kind: "brief",
-    title: "Trzy platformy: Meta, TikTok i Google Ads",
-    lead: "Piksel Meta już działa. Dodaj piksel TikTok i konwersję Google Ads z tagiem łączącym konwersje, bez psucia tego, co jest.",
+    title: t("Trzy platformy: Meta, TikTok i Google Ads"),
+    lead: t("Piksel Meta już działa. Dodaj piksel TikTok i konwersję Google Ads z tagiem łączącym konwersje, bez psucia tego, co jest."),
     minutes: 25,
     maxPoints: 100,
     ready: true,
     site: "szprycha",
-    client: CLIENT,
+    client: CLIENT(t),
     previewUrl: `${HOME}produkt/kask-lekki-mips?gclid=Cj0KCQszprycha`,
     brief: {
       paragraphs: [
-        "Szprycha rusza z kampaniami na TikToku i w Google Ads. Piksel Meta jest już wdrożony poprawnie (to Twój punkt wyjścia).",
-        "Dodaj piksel TikTok (wyświetlenia stron i zakup z wartością) oraz konwersję zakupu w Google Ads. Google Ads potrzebuje też tagu łączącego konwersje, żeby zakup połączył się z kliknięciem w reklamę.",
-        "Piksel TikTok tak jak Meta działa tylko po zgodzie ad_storage. Tagi Google mają wbudowane sprawdzanie zgody (Consent Mode), więc ich nie blokujesz.",
+        t("Szprycha rusza z kampaniami na TikToku i w Google Ads. Piksel Meta jest już wdrożony poprawnie (to Twój punkt wyjścia)."),
+        t("Dodaj piksel TikTok (wyświetlenia stron i zakup z wartością) oraz konwersję zakupu w Google Ads. Google Ads potrzebuje też tagu łączącego konwersje, żeby zakup połączył się z kliknięciem w reklamę."),
+        t("Piksel TikTok tak jak Meta działa tylko po zgodzie ad_storage. Tagi Google mają wbudowane sprawdzanie zgody (Consent Mode), więc ich nie blokujesz."),
       ],
       plan: [
-        { event: "PageView", when: "Każde wyświetlenie strony (po zgodzie)", params: "–", where: "TikTok" },
-        { event: "Purchase (dawniej CompletePayment)", when: "Strona podziękowania (purchase)", params: "value, currency, Event ID", where: "TikTok" },
-        { event: "Konwersja „Zakup”", when: "Strona podziękowania (purchase)", params: "wartość, waluta, identyfikator transakcji", where: "Google Ads" },
-        { event: "Tag łączący konwersje", when: "Każda strona", params: "–", where: "Google Ads" },
+        { event: "PageView", when: t("Każde wyświetlenie strony (po zgodzie)"), params: "–", where: "TikTok" },
+        { event: t("Purchase (dawniej CompletePayment)"), when: t("Strona podziękowania (purchase)"), params: "value, currency, Event ID", where: "TikTok" },
+        { event: t("Konwersja „Zakup”"), when: t("Strona podziękowania (purchase)"), params: t("wartość, waluta, identyfikator transakcji"), where: "Google Ads" },
+        { event: t("Tag łączący konwersje"), when: t("Każda strona"), params: "–", where: "Google Ads" },
       ],
       ids: [
-        { label: "Piksel TikTok", value: SZ.tiktok },
-        { label: "Google Ads: identyfikator konwersji", value: SZ.adsId },
-        { label: "Google Ads: etykieta konwersji", value: SZ.adsLabel },
-        { label: "Piksel Meta (już wdrożony)", value: SZ.meta },
+        { label: t("Piksel TikTok"), value: SZ.tiktok },
+        { label: t("Google Ads: identyfikator konwersji"), value: SZ.adsId },
+        { label: t("Google Ads: etykieta konwersji"), value: SZ.adsLabel },
+        { label: t("Piksel Meta (już wdrożony)"), value: SZ.meta },
       ],
       tips: [
-        "Wykorzystaj istniejące zmienne warstwy danych: nie twórz ich drugi raz.",
-        "W podglądzie wejdź z adresu z gclid (podpowiedź w oknie połączenia) i sprawdź diagnostykę Google Ads.",
-        "W prawdziwym GTM tag konwersji Google Ads pokaże ostrzeżenie „nie znaleziono tagu Google”: Google zaleca dodać tag Google z identyfikatorem AW-…. W symulatorze ocena tego nie wymaga.",
+        t("Wykorzystaj istniejące zmienne warstwy danych: nie twórz ich drugi raz."),
+        t("W prawdziwym GTM tag konwersji Google Ads pokaże ostrzeżenie „nie znaleziono tagu Google”: Google zaleca dodać tag Google z identyfikatorem AW-…. W symulatorze ocena tego nie wymaga."),
       ],
     },
+    steps: [
+      {
+        title: t("Zmienna z pikselem TikTok"),
+        detail: [t("Zmienne → Nowa → Stała: {id}.", { id: SZ.tiktok })],
+        hint: t("Zmienne warstwy danych na wartość, walutę i numer zamówienia już są: użyj ich ponownie."),
+        checks: ["tt-id"],
+      },
+      {
+        title: t("TikTok PageView po zgodzie"),
+        detail: [t("Tag TikTok Pixel, zdarzenie PageView, reguła „Wszystkie strony”."), t("Ustawienia zaawansowane → zgoda → ad_storage.")],
+        hint: t("Szablon TikTok, tak jak Meta, nie sprawdza zgody sam."),
+        checks: ["tt-pageview", "tt-consent"],
+      },
+      {
+        title: t("TikTok Purchase"),
+        detail: [t("Tag TikTok Pixel, zdarzenie Purchase, reguła purchase."), t("Parameters: value i currency ze zmiennych, Event ID: numer zamówienia.")],
+        hint: t("TikTok zmienił nazwę CompletePayment na Purchase; stara nazwa też działa."),
+        checks: ["tt-purchase", "tt-event-id"],
+      },
+      {
+        title: t("Konwersja Google Ads"),
+        detail: [
+          t("Tag „Śledzenie konwersji Google Ads”: identyfikator i etykieta z briefu."),
+          t("Wartość, identyfikator transakcji i kod waluty ze zmiennych warstwy danych. Reguła purchase."),
+        ],
+        hint: t("Identyfikator konwersji to same cyfry, bez „AW-”."),
+        checks: ["ads-conversion", "ads-value"],
+      },
+      {
+        title: t("Tag łączący konwersje"),
+        detail: [t("Tag łączący konwersje na regule „Wszystkie strony”.")],
+        hint: t("Zapisuje gclid z adresu reklamy, żeby zakup kilka stron dalej połączył się z kliknięciem."),
+        checks: ["ads-linker"],
+      },
+      {
+        title: t("Meta nadal działa"),
+        detail: [t("Nie zmieniaj tagów Meta. Sprawdź w podglądzie, że Purchase nadal jest raz i z wartością.")],
+        hint: t("Nowe reguły i zmienne nie mogą zepsuć tego, co już działało."),
+        checks: ["meta-still"],
+      },
+      {
+        title: t("Podgląd z gclid i publikacja"),
+        detail: [t("Podgląd z adresu z gclid (szybki wybór „Reklama Google”), zakup, zakładka Google Ads."), t("Prześlij → Opublikuj.")],
+        hint: t("W zakładce Google Ads przy konwersji ma być „gclid zapisany”."),
+        checks: [],
+      },
+    ],
     start: doc(start),
     reference: doc(reference),
     journeys: [J_A, J_B, J_REJECT, J_GCLID],
-    checks: threeChecks(),
+    checks: threeChecks(lang),
   };
 }

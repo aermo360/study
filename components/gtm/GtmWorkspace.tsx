@@ -5,19 +5,25 @@ import type { Grade } from "@/lib/ads/model";
 import type { GtmBackend, OpenedGtm } from "@/lib/gtm/api-types";
 import { buildUtmUrl } from "@/lib/gtm/checks";
 import { TAG_DEFS, TRIGGER_DEFS, VARIABLE_DEFS } from "@/lib/gtm/defs";
-import { validateContainer } from "@/lib/gtm/engine";
+import { installStatus, validateContainer } from "@/lib/gtm/engine";
+import type { StepProgress } from "@/lib/gtm/grade";
+import type { Vars } from "@/lib/gtm/i18n";
+import type { GtmStep } from "@/lib/gtm/scenario-types";
 import { stable } from "@/lib/gtm/stable";
 import { allTriggers, type Container, type GtmDoc, type Tag, type Trigger, type UtmLink, type Variable } from "@/lib/gtm/model";
 import { BuiltInsConfig, TagEditor, TriggerEditor, VariableEditor, triggerSummary } from "./editors";
 import { Preview, PreviewConnect } from "./Preview";
-import { Modal, TagIcon, TriggerChip, TriggerIcon, VarIcon, ago } from "./ui";
+import { useGt, useGtmLang } from "./i18n";
+import { SiteCodeView } from "./SiteCode";
+import { GradeSteps, NextStepCard, StepsPanel } from "./steps";
+import { GtmLangSwitch, Modal, TagIcon, TriggerChip, TriggerIcon, VarIcon, ago } from "./ui";
 import { useGtmWorkspace } from "./useGtmWorkspace";
 
-type View = "overview" | "tags" | "triggers" | "variables" | "folders" | "templates" | "utm";
+type View = "overview" | "tags" | "triggers" | "variables" | "folders" | "templates" | "utm" | "site";
 type Top = "workspace" | "versions" | "admin";
 type Editing = { kind: "tag"; item: Tag | null } | { kind: "trigger"; item: Trigger | null } | { kind: "variable"; item: Variable | null } | null;
 
-type Change = { kind: "Tag" | "Reguła" | "Zmienna" | "Link UTM"; name: string; change: "Dodano" | "Zmieniono" | "Usunięto" };
+type Change = { kind: "Tag" | "Reguła" | "Zmienna" | "Link UTM" | "Kod strony"; name: string; change: "Dodano" | "Zmieniono" | "Usunięto" };
 
 export function changesOf(doc: GtmDoc, base: GtmDoc | null): Change[] {
   const out: Change[] = [];
@@ -35,7 +41,18 @@ export function changesOf(doc: GtmDoc, base: GtmDoc | null): Change[] {
   cmp("Zmienna", doc.container.variables, bc?.variables ?? [], (x) => x.name);
   if (base && stable([...base.container.builtIns].sort()) !== stable([...doc.container.builtIns].sort())) out.push({ kind: "Zmienna", name: "Zmienne wbudowane", change: "Zmieniono" });
   cmp("Link UTM", doc.utm, base?.utm ?? [], (x) => x.id);
+  if ((doc.site?.html ?? "") !== (base?.site?.html ?? "")) out.push({ kind: "Kod strony", name: "szablon.html", change: "Zmieniono" });
   return out;
+}
+
+type T = (pl: string, vars?: Vars) => string;
+
+/** Wiersz tabeli zmian w języku ucznia (nazwy elementów zostają, jak je wpisano). */
+function changeRow(t: T, x: Change): { name: string; kind: string; change: string } {
+  const kind = { Tag: t("Tag"), Reguła: t("Reguła"), Zmienna: t("Zmienna"), "Link UTM": t("Link UTM"), "Kod strony": t("Kod strony") }[x.kind];
+  const change = { Dodano: t("Dodano"), Zmieniono: t("Zmieniono"), Usunięto: t("Usunięto") }[x.change];
+  const builtIns = x.kind === "Zmienna" && x.change === "Zmieniono" && x.name === "Zmienne wbudowane";
+  return { name: builtIns ? t("Zmienne wbudowane") : x.name, kind, change };
 }
 
 export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { backend: GtmBackend; opened: OpenedGtm; onBack?: () => void; extra?: ReactNode; onChanged?: () => void }) {
@@ -51,6 +68,11 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
   const [submit, setSubmit] = useState(false);
   const [brief, setBrief] = useState(opened.versions.length === 0 && opened.publishes === 0);
   const [report, setReport] = useState(false);
+  const [stepsOpen, setStepsOpen] = useState(false);
+  const [progress, setProgress] = useState<StepProgress[] | null>(null);
+  const [progressBusy, setProgressBusy] = useState(false);
+  const [progressError, setProgressError] = useState<string | null>(null);
+  const t = useGt();
   const docRef = useRef(ws.doc);
   useEffect(() => {
     docRef.current = ws.doc;
@@ -59,39 +81,65 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
   const setContainer = useCallback((f: (c: Container) => Container) => ws.setDoc((d) => ({ ...d, container: f(d.container) })), [ws]);
   const upsert = <T extends { id: string }>(list: T[], item: T) => (list.some((x) => x.id === item.id) ? list.map((x) => (x.id === item.id ? item : x)) : [...list, item]);
 
-  const changes = useMemo(() => changesOf(ws.doc, ws.live ?? (opened.versions.length ? null : opened.scenario.start)), [ws.doc, ws.live, opened.versions.length, opened.scenario.start]);
+  // Punkt odniesienia przed pierwszą publikacją: start z chwili otwarcia (po zmianie języka nazwy w starcie są przełożone,
+  // a szkic ma nazwy z pierwszego otwarcia, więc porównanie z nowym startem pokazałoby fałszywe zmiany).
+  const [startBase] = useState(opened.scenario.start);
+  const changes = useMemo(() => changesOf(ws.doc, ws.live ?? (opened.versions.length ? null : startBase)), [ws.doc, ws.live, opened.versions.length, startBase]);
   const liveVersion = ws.versions.at(-1);
 
+  const checkProgress = async () => {
+    setProgressBusy(true);
+    setProgressError(null);
+    try {
+      await ws.flush();
+      const r = await backend.progress(s.id, docRef.current);
+      if (r.ok) setProgress(r.steps);
+      else setProgressError(t(r.error));
+    } catch {
+      setProgressError(t("Brak połączenia z serwerem: spróbuj za chwilę."));
+    } finally {
+      setProgressBusy(false);
+    }
+  };
+  const installed = !s.install || installStatus(ws.doc.site?.html ?? "", c.publicId).head;
+
   const nav: { id: View; label: string; count?: number; hide?: boolean }[] = [
-    { id: "utm", label: "Linki UTM", hide: s.kind !== "utm" },
-    { id: "overview", label: "Przegląd" },
-    { id: "tags", label: "Tagi", count: c.tags.length },
-    { id: "triggers", label: "Reguły", count: c.triggers.length },
-    { id: "variables", label: "Zmienne", count: c.variables.length },
-    { id: "folders", label: "Foldery" },
-    { id: "templates", label: "Szablony" },
+    { id: "site", label: t("Kod strony"), hide: !s.install },
+    { id: "utm", label: t("Linki UTM"), hide: s.kind !== "utm" },
+    { id: "overview", label: t("Przegląd") },
+    { id: "tags", label: t("Tagi"), count: c.tags.length },
+    { id: "triggers", label: t("Reguły"), count: c.triggers.length },
+    { id: "variables", label: t("Zmienne"), count: c.variables.length },
+    { id: "folders", label: t("Foldery") },
+    { id: "templates", label: t("Szablony") },
   ];
 
-  const saveLabel = ws.saveState === "saved" ? "Zapisano" : ws.saveState === "saving" ? "Zapisywanie…" : ws.saveState === "dirty" ? "Niezapisane zmiany" : "Błąd zapisu";
+  const saveLabel = ws.saveState === "saved" ? t("Zapisano") : ws.saveState === "saving" ? t("Zapisywanie…") : ws.saveState === "dirty" ? t("Niezapisane zmiany") : t("Błąd zapisu");
 
   return (
     <div className="gtm-root">
       <div className="gtm-learn">
-        <span className="gtm-learn__badge">Symulator do nauki</span>
+        <span className="gtm-learn__badge">{t("Symulator do nauki")}</span>
         <span className="gtm-learn__title">{s.title}</span>
         <span className={`gtm-learn__save${ws.saveState === "error" ? " gtm-learn__save--error" : ""}`}>{saveLabel}</span>
         <button type="button" onClick={() => setBrief(true)}>
-          Brief i plan pomiaru
+          {t("Brief i plan pomiaru")}
         </button>
+        {s.steps.length > 0 && (
+          <button type="button" onClick={() => setStepsOpen(true)}>
+            {t("Kroki i podpowiedzi")}
+          </button>
+        )}
+        <GtmLangSwitch />
         {ws.grade && (
           <button type="button" onClick={() => setReport(true)}>
-            Ocena: {ws.grade.pct}%
+            {t("Ocena: {pct}%", { pct: ws.grade.pct })}
           </button>
         )}
         {extra}
         {onBack && (
           <button type="button" onClick={async () => (await ws.flush(), onBack())}>
-            ← Lista zadań
+            {t("← Lista zadań")}
           </button>
         )}
       </div>
@@ -101,10 +149,10 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
           <span className="gtm-head__mark" aria-hidden>
             ◆
           </span>
-          <span>Menedżer tagów</span>
+          <span>{t("Menedżer tagów")}</span>
         </div>
         <div className="gtm-head__crumb">
-          <small>Wszystkie konta › {s.client.name}</small>
+          <small>{t("Wszystkie konta › {name}", { name: s.client.name })}</small>
           <strong>{c.name}</strong>
         </div>
         <span className="gtm-head__spacer" />
@@ -114,9 +162,9 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
       <div className="gtm-tabs" role="tablist">
         {(
           [
-            ["workspace", "Obszar roboczy"],
-            ["versions", "Wersje"],
-            ["admin", "Administracja"],
+            ["workspace", t("Obszar roboczy")],
+            ["versions", t("Wersje")],
+            ["admin", t("Administracja")],
           ] as [Top, string][]
         ).map(([k, l]) => (
           <button key={k} type="button" role="tab" aria-selected={top === k} onClick={() => setTop(k)}>
@@ -124,12 +172,12 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
           </button>
         ))}
         <div className="gtm-tabs__right">
-          <span className="gtm-small gtm-muted">Zmiany w obszarze roboczym: {changes.length}</span>
+          <span className="gtm-small gtm-muted">{t("Zmiany w obszarze roboczym: {n}", { n: changes.length })}</span>
           <button type="button" className="gtm-btn" onClick={() => setConnect(s.previewUrl)}>
-            Podgląd
+            {t("Podgląd")}
           </button>
           <button type="button" className="gtm-btn gtm-btn--primary" onClick={() => setSubmit(true)}>
-            Prześlij
+            {t("Prześlij")}
           </button>
         </div>
       </div>
@@ -145,9 +193,9 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
 
       {top === "workspace" && (
         <div className="gtm-body">
-          <nav className="gtm-nav" aria-label="Obszar roboczy">
+          <nav className="gtm-nav" aria-label={t("Obszar roboczy")}>
             <div className="gtm-nav__ws">
-              <small>Bieżący obszar roboczy</small>
+              <small>{t("Bieżący obszar roboczy")}</small>
               <strong>Default Workspace</strong>
             </div>
             {nav
@@ -160,11 +208,12 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
               ))}
           </nav>
           <main className="gtm-main">
+            {view === "overview" && s.steps.length > 0 && <NextStepCard steps={s.steps} progress={progress} onOpen={() => setStepsOpen(true)} />}
             {view === "overview" && (
               <Overview
                 lead={s.lead}
                 changes={changes}
-                liveVersion={liveVersion?.name ? `Wersja ${liveVersion.n}: ${liveVersion.name}` : liveVersion ? `Wersja ${liveVersion.n}` : null}
+                liveVersion={liveVersion?.name ? t("Wersja {n}: {name}", { n: liveVersion.n, name: liveVersion.name }) : liveVersion ? t("Wersja {n}", { n: liveVersion.n }) : null}
                 onNewTag={() => setEditing({ kind: "tag", item: null })}
                 onBrief={() => setBrief(true)}
               />
@@ -174,12 +223,30 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
             {view === "variables" && <VariablesView container={c} onOpen={(v) => setEditing({ kind: "variable", item: v })} onNew={() => setEditing({ kind: "variable", item: null })} onBuiltIns={() => setBuiltIns(true)} />}
             {view === "folders" && <FoldersView container={c} />}
             {view === "templates" && <TemplatesView />}
+            {view === "site" && (
+              <SiteCodeView
+                doc={ws.doc}
+                onChange={(html) => ws.setDoc((d) => ({ ...d, site: { html } }))}
+                onAdmin={() => setTop("admin")}
+                onPreview={() => setConnect(s.previewUrl)}
+              />
+            )}
             {view === "utm" && <UtmView doc={ws.doc} tasks={s.utmTasks ?? []} onChange={(utm) => ws.setDoc((d) => ({ ...d, utm }))} onPreview={(url) => setConnect(url)} />}
           </main>
         </div>
       )}
       {top === "versions" && <VersionsView versions={ws.versions} grade={ws.grade} onReport={() => setReport(true)} />}
-      {top === "admin" && <AdminView container={c} siteDomain={s.site === "szprycha" ? "szprycha.pl" : "lumiswiece.pl"} />}
+      {top === "admin" && (
+        <AdminView
+          container={c}
+          siteDomain={s.site === "szprycha" ? "szprycha.pl" : "lumiswiece.pl"}
+          install={!!s.install}
+          onSite={() => {
+            setTop("workspace");
+            setView("site");
+          }}
+        />
+      )}
 
       {editing?.kind === "tag" && (
         <TagEditor
@@ -254,7 +321,18 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
           }}
         />
       )}
-      {preview && <Preview container={preview.container} siteId={s.site} url={preview.url} onClose={() => setPreview(null)} getContainer={() => docRef.current.container} />}
+      {preview && (
+        <Preview
+          container={preview.container}
+          siteId={s.site}
+          url={preview.url}
+          installed={installed}
+          onClose={() => setPreview(null)}
+          getContainer={() => docRef.current.container}
+          getInstalled={() => !s.install || installStatus(docRef.current.site?.html ?? "", docRef.current.container.publicId).head}
+        />
+      )}
+      {stepsOpen && <StepsPanel steps={s.steps} progress={progress} busy={progressBusy} error={progressError} onCheck={() => void checkProgress()} onClose={() => setStepsOpen(false)} />}
       {submit && (
         <SubmitDialog
           doc={ws.doc}
@@ -275,7 +353,7 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
         />
       )}
       {brief && <BriefModal opened={opened} onClose={() => setBrief(false)} />}
-      {report && ws.grade && <ReportModal grade={ws.grade} maxPoints={s.maxPoints} publishes={ws.publishes} onClose={() => setReport(false)} />}
+      {report && ws.grade && <ReportModal grade={ws.grade} maxPoints={s.maxPoints} publishes={ws.publishes} steps={s.steps} onClose={() => setReport(false)} />}
     </div>
   );
 }
@@ -283,52 +361,53 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
 /* ------------------------------------------------------------------ widoki */
 
 function Overview({ lead, changes, liveVersion, onNewTag, onBrief }: { lead: string; changes: Change[]; liveVersion: string | null; onNewTag: () => void; onBrief: () => void }) {
+  const t = useGt();
   return (
     <>
       <div className="gtm-overview">
         <section className="gtm-card">
           <div className="gtm-card__head">
-            <h3>Nowy tag</h3>
+            <h3>{t("Nowy tag")}</h3>
           </div>
           <div className="gtm-card__body">
             <p className="gtm-muted" style={{ marginTop: 0 }}>
-              Wybierz z ponad 50 typów tagów
+              {t("Wybierz z ponad 50 typów tagów")}
             </p>
             <button type="button" className="gtm-btn" onClick={onNewTag}>
-              Dodaj nowy tag
+              {t("Dodaj nowy tag")}
             </button>
           </div>
         </section>
         <section className="gtm-card">
           <div className="gtm-card__head">
-            <h3>Opis zadania</h3>
+            <h3>{t("Opis zadania")}</h3>
           </div>
           <div className="gtm-card__body">
             <p style={{ marginTop: 0 }}>{lead}</p>
             <button type="button" className="gtm-btn gtm-btn--text" onClick={onBrief}>
-              Brief i plan pomiaru
+              {t("Brief i plan pomiaru")}
             </button>
           </div>
         </section>
         <section className="gtm-card">
           <div className="gtm-card__head">
-            <h3>Wersja kontenera</h3>
+            <h3>{t("Wersja kontenera")}</h3>
           </div>
           <div className="gtm-card__body">
             {liveVersion ? (
               <>
-                <div className="gtm-muted gtm-small">Opublikowana wersja</div>
+                <div className="gtm-muted gtm-small">{t("Opublikowana wersja")}</div>
                 <strong>{liveVersion}</strong>
               </>
             ) : (
-              <span className="gtm-muted">Kontener nie jest jeszcze opublikowany.</span>
+              <span className="gtm-muted">{t("Kontener nie jest jeszcze opublikowany.")}</span>
             )}
           </div>
         </section>
       </div>
       <section className="gtm-card">
         <div className="gtm-card__head">
-          <h3>Zmiany w obszarze roboczym</h3>
+          <h3>{t("Zmiany w obszarze roboczym")}</h3>
           <span className="gtm-stat" style={{ fontSize: 22 }}>
             {changes.length}
           </span>
@@ -337,23 +416,26 @@ function Overview({ lead, changes, liveVersion, onNewTag, onBrief }: { lead: str
           <table className="gtm-table">
             <thead>
               <tr>
-                <th>Nazwa</th>
-                <th>Typ</th>
-                <th>Zmiana</th>
+                <th>{t("Nazwa")}</th>
+                <th>{t("Typ")}</th>
+                <th>{t("Zmiana")}</th>
               </tr>
             </thead>
             <tbody>
-              {changes.map((x, i) => (
-                <tr key={i}>
-                  <td>{x.name}</td>
-                  <td>{x.kind}</td>
-                  <td>{x.change}</td>
-                </tr>
-              ))}
+              {changes.map((ch, i) => {
+                const x = changeRow(t, ch);
+                return (
+                  <tr key={i}>
+                    <td>{x.name}</td>
+                    <td>{x.kind}</td>
+                    <td>{x.change}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         ) : (
-          <div className="gtm-empty">Ten obszar roboczy nie ma zmian.</div>
+          <div className="gtm-empty">{t("Ten obszar roboczy nie ma zmian.")}</div>
         )}
       </section>
     </>
@@ -361,13 +443,14 @@ function Overview({ lead, changes, liveVersion, onNewTag, onBrief }: { lead: str
 }
 
 function ListHead({ title, onNew, q, setQ }: { title: string; onNew?: () => void; q: string; setQ: (v: string) => void }) {
+  const t = useGt();
   return (
     <div className="gtm-card__head">
       <h2>{title}</h2>
-      <input className="gtm-search" placeholder="Szukaj" value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Szukaj: ${title}`} />
+      <input className="gtm-search" placeholder={t("Szukaj")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Szukaj: {title}", { title })} />
       {onNew && (
         <button type="button" className="gtm-btn gtm-btn--primary" onClick={onNew}>
-          Nowy
+          {t("Nowy")}
         </button>
       )}
     </div>
@@ -377,46 +460,47 @@ function ListHead({ title, onNew, q, setQ }: { title: string; onNew?: () => void
 function TagsView({ container, onOpen, onNew }: { container: Container; onOpen: (t: Tag) => void; onNew: () => void }) {
   const [q, setQ] = useState("");
   const list = container.tags.filter((t) => t.name.toLowerCase().includes(q.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name, "pl"));
-  const trig = (id: string) => allTriggers(container).find((t) => t.id === id);
+  const trig = (id: string) => allTriggers(container).find((x) => x.id === id);
+  const t = useGt();
   return (
     <section className="gtm-card">
-      <ListHead title="Tagi" onNew={onNew} q={q} setQ={setQ} />
+      <ListHead title={t("Tagi")} onNew={onNew} q={q} setQ={setQ} />
       {list.length ? (
         <div style={{ overflowX: "auto" }}>
           <table className="gtm-table">
             <thead>
               <tr>
-                <th>Nazwa</th>
-                <th>Typ</th>
-                <th>Reguły uruchamiające</th>
+                <th>{t("Nazwa")}</th>
+                <th>{t("Typ")}</th>
+                <th>{t("Reguły uruchamiające")}</th>
               </tr>
             </thead>
             <tbody>
-              {list.map((t) => (
-                <tr key={t.id} className="gtm-row" onClick={() => onOpen(t)}>
+              {list.map((tg) => (
+                <tr key={tg.id} className="gtm-row" onClick={() => onOpen(tg)}>
                   <td>
-                    <button type="button" className="gtm-link" onClick={() => onOpen(t)}>
-                      {t.name}
+                    <button type="button" className="gtm-link" onClick={() => onOpen(tg)}>
+                      {tg.name}
                     </button>
-                    {t.paused && <span className="gtm-badge gtm-badge--warn">Wstrzymany</span>}
-                    {t.consent.mode === "require" && <span className="gtm-badge">zgoda: {t.consent.types.join(", ")}</span>}
+                    {tg.paused && <span className="gtm-badge gtm-badge--warn">{t("Wstrzymany")}</span>}
+                    {tg.consent.mode === "require" && <span className="gtm-badge">{t("zgoda: {types}", { types: tg.consent.types.join(", ") })}</span>}
                   </td>
                   <td>
                     <span style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
-                      <TagIcon type={t.type} size={22} />
-                      {TAG_DEFS[t.type].label}
+                      <TagIcon type={tg.type} size={22} />
+                      {t(TAG_DEFS[tg.type].label)}
                     </span>
                   </td>
                   <td>
-                    {t.firing.map((id) => {
+                    {tg.firing.map((id) => {
                       const x = trig(id);
                       return x ? <TriggerChip key={id} type={x.type} name={x.name} /> : null;
                     })}
-                    {t.blocking.map((id) => {
+                    {tg.blocking.map((id) => {
                       const x = trig(id);
                       return x ? <TriggerChip key={id} type={x.type} name={x.name} block /> : null;
                     })}
-                    {!t.firing.length && <span className="gtm-badge gtm-badge--warn">brak reguły</span>}
+                    {!tg.firing.length && <span className="gtm-badge gtm-badge--warn">{t("brak reguły")}</span>}
                   </td>
                 </tr>
               ))}
@@ -425,9 +509,9 @@ function TagsView({ container, onOpen, onNew }: { container: Container; onOpen: 
         </div>
       ) : (
         <div className="gtm-empty">
-          Ten kontener nie ma tagów.{" "}
+          {t("Ten kontener nie ma tagów.")}{" "}
           <button type="button" className="gtm-btn gtm-btn--text" onClick={onNew}>
-            Dodaj nowy tag
+            {t("Dodaj nowy tag")}
           </button>
         </div>
       )}
@@ -438,35 +522,36 @@ function TagsView({ container, onOpen, onNew }: { container: Container; onOpen: 
 function TriggersView({ container, onOpen, onNew }: { container: Container; onOpen: (t: Trigger) => void; onNew: () => void }) {
   const [q, setQ] = useState("");
   const list = container.triggers.filter((t) => t.name.toLowerCase().includes(q.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name, "pl"));
+  const t = useGt();
   return (
     <section className="gtm-card">
-      <ListHead title="Reguły" onNew={onNew} q={q} setQ={setQ} />
+      <ListHead title={t("Reguły")} onNew={onNew} q={q} setQ={setQ} />
       {list.length ? (
         <div style={{ overflowX: "auto" }}>
           <table className="gtm-table">
             <thead>
               <tr>
-                <th>Nazwa</th>
-                <th>Typ zdarzenia</th>
-                <th>Filtry</th>
-                <th>Tagi</th>
+                <th>{t("Nazwa")}</th>
+                <th>{t("Typ zdarzenia")}</th>
+                <th>{t("Filtry")}</th>
+                <th>{t("Tagi")}</th>
               </tr>
             </thead>
             <tbody>
-              {list.map((t) => {
-                const tags = container.tags.filter((x) => x.firing.includes(t.id) || x.blocking.includes(t.id)).length;
+              {list.map((tr) => {
+                const tags = container.tags.filter((x) => x.firing.includes(tr.id) || x.blocking.includes(tr.id)).length;
                 return (
-                  <tr key={t.id} className="gtm-row" onClick={() => onOpen(t)}>
+                  <tr key={tr.id} className="gtm-row" onClick={() => onOpen(tr)}>
                     <td>
                       <span style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
-                        <TriggerIcon type={t.type} size={22} />
-                        <button type="button" className="gtm-link" onClick={() => onOpen(t)}>
-                          {t.name}
+                        <TriggerIcon type={tr.type} size={22} />
+                        <button type="button" className="gtm-link" onClick={() => onOpen(tr)}>
+                          {tr.name}
                         </button>
                       </span>
                     </td>
-                    <td>{TRIGGER_DEFS[t.type].label}</td>
-                    <td className="gtm-small">{triggerSummary(t).replace(`${TRIGGER_DEFS[t.type].label}: `, "").replace(TRIGGER_DEFS[t.type].label, "")}</td>
+                    <td>{t(TRIGGER_DEFS[tr.type].label)}</td>
+                    <td className="gtm-small">{triggerSummary(tr, t).replace(`${t(TRIGGER_DEFS[tr.type].label)}: `, "").replace(t(TRIGGER_DEFS[tr.type].label), "")}</td>
                     <td>{tags}</td>
                   </tr>
                 );
@@ -476,9 +561,9 @@ function TriggersView({ container, onOpen, onNew }: { container: Container; onOp
         </div>
       ) : (
         <div className="gtm-empty">
-          Ten kontener nie ma reguł.{" "}
+          {t("Ten kontener nie ma reguł.")}{" "}
           <button type="button" className="gtm-btn gtm-btn--text" onClick={onNew}>
-            Utwórz regułę
+            {t("Utwórz regułę")}
           </button>
         </div>
       )}
@@ -489,13 +574,14 @@ function TriggersView({ container, onOpen, onNew }: { container: Container; onOp
 function VariablesView({ container, onOpen, onNew, onBuiltIns }: { container: Container; onOpen: (v: Variable) => void; onNew: () => void; onBuiltIns: () => void }) {
   const [q, setQ] = useState("");
   const list = container.variables.filter((v) => v.name.toLowerCase().includes(q.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name, "pl"));
+  const t = useGt();
   return (
     <>
       <section className="gtm-card">
         <div className="gtm-card__head">
-          <h2>Zmienne wbudowane</h2>
+          <h2>{t("Zmienne wbudowane")}</h2>
           <button type="button" className="gtm-btn" onClick={onBuiltIns}>
-            Skonfiguruj
+            {t("Skonfiguruj")}
           </button>
         </div>
         <div className="gtm-card__body" style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -508,14 +594,14 @@ function VariablesView({ container, onOpen, onNew, onBuiltIns }: { container: Co
         </div>
       </section>
       <section className="gtm-card">
-        <ListHead title="Zmienne zdefiniowane przez użytkownika" onNew={onNew} q={q} setQ={setQ} />
+        <ListHead title={t("Zmienne zdefiniowane przez użytkownika")} onNew={onNew} q={q} setQ={setQ} />
         {list.length ? (
           <table className="gtm-table">
             <thead>
               <tr>
-                <th>Nazwa</th>
-                <th>Typ</th>
-                <th>Wartość</th>
+                <th>{t("Nazwa")}</th>
+                <th>{t("Typ")}</th>
+                <th>{t("Wartość")}</th>
               </tr>
             </thead>
             <tbody>
@@ -529,9 +615,9 @@ function VariablesView({ container, onOpen, onNew, onBuiltIns }: { container: Co
                       </button>
                     </span>
                   </td>
-                  <td>{VARIABLE_DEFS[v.type].label}</td>
+                  <td>{t(VARIABLE_DEFS[v.type].label)}</td>
                   <td className="gtm-small" style={{ fontFamily: "var(--gtm-mono)", wordBreak: "break-all" }}>
-                    {v.type === "dlv" ? v.dlvName : v.type === "constant" ? v.value : v.type === "url" ? `${v.urlComponent}${v.queryKey ? `: ${v.queryKey}` : ""}${v.urlSource ? ` (${v.urlSource})` : ""}` : `${v.input} → ${(v.rows ?? []).length} wierszy`}
+                    {v.type === "dlv" ? v.dlvName : v.type === "constant" ? v.value : v.type === "url" ? `${v.urlComponent}${v.queryKey ? `: ${v.queryKey}` : ""}${v.urlSource ? ` (${v.urlSource})` : ""}` : t("{input} → {n} wierszy", { input: v.input ?? "", n: (v.rows ?? []).length })}
                   </td>
                 </tr>
               ))}
@@ -539,9 +625,9 @@ function VariablesView({ container, onOpen, onNew, onBuiltIns }: { container: Co
           </table>
         ) : (
           <div className="gtm-empty">
-            Ten kontener nie ma zmiennych zdefiniowanych przez użytkownika.{" "}
+            {t("Ten kontener nie ma zmiennych zdefiniowanych przez użytkownika.")}{" "}
             <button type="button" className="gtm-btn gtm-btn--text" onClick={onNew}>
-              Utwórz zmienną
+              {t("Utwórz zmienną")}
             </button>
           </div>
         )}
@@ -551,28 +637,29 @@ function VariablesView({ container, onOpen, onNew, onBuiltIns }: { container: Co
 }
 
 function FoldersView({ container }: { container: Container }) {
+  const t = useGt();
   return (
     <section className="gtm-card">
       <div className="gtm-card__head">
-        <h2>Foldery</h2>
-        <button type="button" className="gtm-btn" disabled title="Foldery są poza symulatorem">
-          Nowy folder
+        <h2>{t("Foldery")}</h2>
+        <button type="button" className="gtm-btn" disabled title={t("Foldery są poza symulatorem")}>
+          {t("Nowy folder")}
         </button>
       </div>
       <div className="gtm-card__body">
         <p className="gtm-muted" style={{ marginTop: 0 }}>
-          Foldery porządkują tagi, reguły i zmienne (np. „Meta”, „GA4”). W symulatorze wszystko jest w folderze „Elementy bez przypisanego folderu”.
+          {t("Foldery porządkują tagi, reguły i zmienne (np. „Meta”, „GA4”). W symulatorze wszystko jest w folderze „Elementy bez przypisanego folderu”.")}
         </p>
-        <strong>Elementy bez przypisanego folderu</strong>
+        <strong>{t("Elementy bez przypisanego folderu")}</strong>
         <ul>
-          {container.tags.map((t) => (
-            <li key={t.id}>Tag: {t.name}</li>
+          {container.tags.map((tg) => (
+            <li key={tg.id}>{t("Tag: {name}", { name: tg.name })}</li>
           ))}
-          {container.triggers.map((t) => (
-            <li key={t.id}>Reguła: {t.name}</li>
+          {container.triggers.map((tr) => (
+            <li key={tr.id}>{t("Reguła: {name}", { name: tr.name })}</li>
           ))}
           {container.variables.map((v) => (
-            <li key={v.id}>Zmienna: {v.name}</li>
+            <li key={v.id}>{t("Zmienna: {name}", { name: v.name })}</li>
           ))}
         </ul>
       </div>
@@ -581,53 +668,55 @@ function FoldersView({ container }: { container: Container }) {
 }
 
 function TemplatesView() {
+  const t = useGt();
   return (
     <>
       <section className="gtm-card">
         <div className="gtm-card__head">
-          <h2>Szablony tagów</h2>
-          <button type="button" className="gtm-btn" disabled title="Galeria jest poza symulatorem">
-            Wyszukaj w galerii
+          <h2>{t("Szablony tagów")}</h2>
+          <button type="button" className="gtm-btn" disabled title={t("Galeria jest poza symulatorem")}>
+            {t("Wyszukaj w galerii")}
           </button>
         </div>
         <table className="gtm-table">
           <thead>
             <tr>
-              <th>Nazwa</th>
-              <th>Autor</th>
+              <th>{t("Nazwa")}</th>
+              <th>{t("Autor")}</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Facebook Pixel</td>
-              <td>facebookarchive (Galeria szablonów społeczności)</td>
+              <td>facebookarchive ({t("Galeria szablonów społeczności")})</td>
             </tr>
             <tr>
               <td>TikTok Pixel</td>
-              <td>TikTok (Galeria szablonów społeczności)</td>
+              <td>TikTok ({t("Galeria szablonów społeczności")})</td>
             </tr>
           </tbody>
         </table>
       </section>
       <section className="gtm-card">
         <div className="gtm-card__head">
-          <h2>Szablony zmiennych</h2>
+          <h2>{t("Szablony zmiennych")}</h2>
         </div>
-        <div className="gtm-empty">Brak szablonów zmiennych.</div>
+        <div className="gtm-empty">{t("Brak szablonów zmiennych.")}</div>
       </section>
     </>
   );
 }
 
 function VersionsView({ versions, grade, onReport }: { versions: OpenedGtm["versions"]; grade: Grade | null; onReport: () => void }) {
+  const t = useGt();
   return (
     <main className="gtm-main" style={{ maxWidth: 1100, margin: "0 auto" }}>
       <section className="gtm-card">
         <div className="gtm-card__head">
-          <h2>Wersje</h2>
+          <h2>{t("Wersje")}</h2>
           {grade && (
             <button type="button" className="gtm-btn" onClick={onReport}>
-              Ocena ostatniej publikacji
+              {t("Ocena ostatniej publikacji")}
             </button>
           )}
         </div>
@@ -635,10 +724,10 @@ function VersionsView({ versions, grade, onReport }: { versions: OpenedGtm["vers
           <table className="gtm-table">
             <thead>
               <tr>
-                <th>Wersja</th>
-                <th>Nazwa</th>
-                <th>Opis</th>
-                <th>Opublikowano</th>
+                <th>{t("Wersja")}</th>
+                <th>{t("Nazwa")}</th>
+                <th>{t("Opis")}</th>
+                <th>{t("Opublikowano")}</th>
               </tr>
             </thead>
             <tbody>
@@ -646,24 +735,47 @@ function VersionsView({ versions, grade, onReport }: { versions: OpenedGtm["vers
                 <tr key={v.n}>
                   <td>
                     {v.n}
-                    {i === 0 && <span className="gtm-badge gtm-badge--ok">Aktywna</span>}
+                    {i === 0 && <span className="gtm-badge gtm-badge--ok">{t("Aktywna")}</span>}
                   </td>
-                  <td>{v.name || <span className="gtm-muted">(bez nazwy)</span>}</td>
+                  <td>{v.name || <span className="gtm-muted">{t("(bez nazwy)")}</span>}</td>
                   <td className="gtm-small">{v.description}</td>
-                  <td className="gtm-small">{ago(v.at)}</td>
+                  <td className="gtm-small">{ago(v.at, t)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         ) : (
-          <div className="gtm-empty">Nie ma jeszcze żadnej wersji. Kliknij „Prześlij”, żeby opublikować kontener.</div>
+          <div className="gtm-empty">{t("Nie ma jeszcze żadnej wersji. Kliknij „Prześlij”, żeby opublikować kontener.")}</div>
         )}
       </section>
     </main>
   );
 }
 
-function AdminView({ container, siteDomain }: { container: Container; siteDomain: string }) {
+function CopyButton({ text }: { text: string }) {
+  const t = useGt();
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      className="gtm-btn gtm-btn--small"
+      onClick={() => {
+        void navigator.clipboard
+          ?.writeText(text)
+          .then(() => {
+            setDone(true);
+            setTimeout(() => setDone(false), 1500);
+          })
+          .catch(() => undefined);
+      }}
+    >
+      {done ? t("Skopiowano ✓") : t("Kopiuj kod")}
+    </button>
+  );
+}
+
+function AdminView({ container, siteDomain, install, onSite }: { container: Container; siteDomain: string; install: boolean; onSite: () => void }) {
+  const t = useGt();
   const head = `<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -679,38 +791,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <main className="gtm-main" style={{ maxWidth: 1100, margin: "0 auto" }}>
       <section className="gtm-card">
         <div className="gtm-card__head">
-          <h2>Zainstaluj Menedżera tagów Google</h2>
+          <h2>{t("Zainstaluj Menedżera tagów Google")}</h2>
         </div>
         <div className="gtm-card__body">
           <p>
-            Wklej ten kod jak najwyżej w sekcji <code>&lt;head&gt;</code> każdej strony:
+            {t("Wklej ten kod jak najwyżej w sekcji <head> każdej strony:")} <CopyButton text={head} />
           </p>
           <pre className="gtm-code">{head}</pre>
           <p>
-            Ten kod wklej zaraz po otwierającym tagu <code>&lt;body&gt;</code>:
+            {t("Ten kod wklej zaraz po otwierającym tagu <body>:")} <CopyButton text={body} />
           </p>
           <pre className="gtm-code">{body}</pre>
-          <p className="gtm-muted gtm-small">W symulatorze kontener jest już zainstalowany na {siteDomain}. W prawdziwym sklepie robi to programista albo wtyczka (np. do WooCommerce, Shopera, Shopify).</p>
+          {install ? (
+            <p>
+              {t("W tym zadaniu kontenera jeszcze nie ma na stronie {domain}. Skopiuj oba kody i wklej je w szablonie sklepu.", { domain: siteDomain })}{" "}
+              <button type="button" className="gtm-btn gtm-btn--primary gtm-btn--small" onClick={onSite}>
+                {t("Otwórz kod strony")}
+              </button>
+            </p>
+          ) : (
+            <p className="gtm-muted gtm-small">{t("W symulatorze kontener jest już zainstalowany na {domain}. W prawdziwym sklepie robi to programista albo wtyczka (np. do WooCommerce, Shopera, Shopify).", { domain: siteDomain })}</p>
+          )}
         </div>
       </section>
       <section className="gtm-card">
         <div className="gtm-card__head">
-          <h2>Ustawienia kontenera</h2>
+          <h2>{t("Ustawienia kontenera")}</h2>
         </div>
         <div className="gtm-card__body">
           <table className="gtm-kv">
             <tbody>
               <tr>
-                <th>Nazwa kontenera</th>
+                <th>{t("Nazwa kontenera")}</th>
                 <td>{container.name}</td>
               </tr>
               <tr>
-                <th>Identyfikator kontenera</th>
+                <th>{t("Identyfikator kontenera")}</th>
                 <td>{container.publicId}</td>
               </tr>
               <tr>
-                <th>Platforma docelowa</th>
-                <td>Sieć</td>
+                <th>{t("Platforma docelowa")}</th>
+                <td>{t("Sieć")}</td>
               </tr>
             </tbody>
           </table>
@@ -728,47 +849,48 @@ function UtmView({ doc, tasks, onChange, onPreview }: { doc: GtmDoc; tasks: { id
     const base: UtmLink = { id, url: "", source: "", medium: "", campaign: "", content: "", term: "" };
     onChange(exists ? doc.utm.map((l) => (l.id === id ? { ...l, ...patch } : l)) : [...doc.utm, { ...base, ...patch }]);
   };
+  const t = useGt();
   return (
     <>
-      <h1>Kreator adresów URL kampanii</h1>
+      <h1>{t("Kreator adresów URL kampanii")}</h1>
       <p className="gtm-muted" style={{ marginTop: -8 }}>
-        Uzupełnij pola, a kreator doda parametry UTM do adresu. Sprawdź każdy link w podglądzie: zakładka GA4 pokaże źródło, medium i kanał.
+        {t("Uzupełnij pola, a kreator doda parametry UTM do adresu. Sprawdź każdy link w podglądzie: zakładka GA4 pokaże źródło, medium i kanał.")}
       </p>
-      {tasks.map((t) => {
-        const l = doc.utm.find((x) => x.id === t.id) ?? { id: t.id, url: "", source: "", medium: "", campaign: "", content: "", term: "" };
+      {tasks.map((task) => {
+        const l = doc.utm.find((x) => x.id === task.id) ?? { id: task.id, url: "", source: "", medium: "", campaign: "", content: "", term: "" };
         const url = buildUtmUrl(l);
         const f = (key: keyof UtmLink, label: string, help: string, wide?: boolean) => (
           <div className={`gtm-field${wide ? " gtm-utm__url" : ""}`}>
-            <label htmlFor={`${t.id}-${key}`}>{label}</label>
-            <input id={`${t.id}-${key}`} className="gtm-input gtm-input--mono" value={l[key]} onChange={(e) => set(t.id, { [key]: e.target.value })} placeholder={help} />
+            <label htmlFor={`${task.id}-${key}`}>{label}</label>
+            <input id={`${task.id}-${key}`} className="gtm-input gtm-input--mono" value={l[key]} onChange={(e) => set(task.id, { [key]: e.target.value })} placeholder={help} />
           </div>
         );
         return (
-          <section key={t.id} className="gtm-card">
+          <section key={task.id} className="gtm-card">
             <div className="gtm-card__head">
-              <h3>{t.label}</h3>
+              <h3>{task.label}</h3>
             </div>
             <div className="gtm-card__body">
               <p className="gtm-muted" style={{ marginTop: 0 }}>
-                {t.context}
+                {task.context}
               </p>
               <div className="gtm-utm">
-                {f("url", "Adres URL witryny *", "https://lumiswiece.pl/…", true)}
-                {f("source", "Źródło kampanii (utm_source) *", "np. google, facebook")}
-                {f("medium", "Medium kampanii (utm_medium) *", "np. cpc, referral")}
-                {f("campaign", "Nazwa kampanii (utm_campaign) *", "np. promocja_wiosna")}
-                {f("content", "Treść kampanii (utm_content)", "rozróżnia linki i kreacje")}
-                {f("term", "Hasło kampanii (utm_term)", "")}
+                {f("url", t("Adres URL witryny *"), "https://lumiswiece.pl/…", true)}
+                {f("source", t("Źródło kampanii (utm_source) *"), t("np. google, facebook"))}
+                {f("medium", t("Medium kampanii (utm_medium) *"), t("np. cpc, referral"))}
+                {f("campaign", t("Nazwa kampanii (utm_campaign) *"), t("np. promocja_wiosna"))}
+                {f("content", t("Treść kampanii (utm_content)"), t("rozróżnia linki i kreacje"))}
+                {f("term", t("Hasło kampanii (utm_term)"), "")}
               </div>
               <div className="gtm-utm__result">
-                <span className="gtm-small gtm-muted">Wygenerowany adres URL kampanii</span>
-                <code>{url || "Uzupełnij adres witryny."}</code>
+                <span className="gtm-small gtm-muted">{t("Wygenerowany adres URL kampanii")}</span>
+                <code>{url || t("Uzupełnij adres witryny.")}</code>
                 <div style={{ display: "flex", gap: 8 }}>
                   <button type="button" className="gtm-btn gtm-btn--small" disabled={!url} onClick={() => navigator.clipboard?.writeText(url)}>
-                    Kopiuj adres URL
+                    {t("Kopiuj adres URL")}
                   </button>
                   <button type="button" className="gtm-btn gtm-btn--small" disabled={!url} onClick={() => onPreview(url)}>
-                    Otwórz w podglądzie
+                    {t("Otwórz w podglądzie")}
                   </button>
                 </div>
               </div>
@@ -805,21 +927,23 @@ function SubmitDialog({
 }) {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const issues = serverIssues ?? validateContainer(doc.container);
+  const t = useGt();
+  const lang = useGtmLang();
+  const issues = serverIssues ?? validateContainer(doc.container, lang);
   const errors = utmOnly ? [] : issues.filter((i) => i.level === "error");
   const warnings = utmOnly ? [] : issues.filter((i) => i.level === "warning");
   return (
     <Modal
-      title="Przesyłanie zmian"
+      title={t("Przesyłanie zmian")}
       onClose={onClose}
       wide
       footer={
         <>
           <button type="button" className="gtm-btn gtm-btn--text" onClick={onClose}>
-            Anuluj
+            {t("Anuluj")}
           </button>
           <button type="button" className="gtm-btn gtm-btn--primary" disabled={busy || errors.length > 0} onClick={() => onPublish({ name, description })}>
-            {busy ? "Publikowanie…" : "Opublikuj"}
+            {busy ? t("Publikowanie…") : t("Opublikuj")}
           </button>
         </>
       }
@@ -827,23 +951,23 @@ function SubmitDialog({
       <label className="gtm-radio">
         <input type="radio" checked readOnly />
         <span>
-          <strong>Opublikuj i utwórz wersję</strong>
+          <strong>{t("Opublikuj i utwórz wersję")}</strong>
           <br />
-          <span className="gtm-small gtm-muted">Zmiany trafią na stronę ({`Wersja ${nextVersion}`}) i zostaną ocenione.</span>
+          <span className="gtm-small gtm-muted">{t("Zmiany trafią na stronę (Wersja {n}) i zostaną ocenione.", { n: nextVersion })}</span>
         </span>
       </label>
       <div className="gtm-field">
-        <label htmlFor="v-name">Nazwa wersji</label>
-        <input id="v-name" className="gtm-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="np. Piksel Meta: lejek zakupowy" />
+        <label htmlFor="v-name">{t("Nazwa wersji")}</label>
+        <input id="v-name" className="gtm-input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("np. Piksel Meta: lejek zakupowy")} />
       </div>
       <div className="gtm-field">
-        <label htmlFor="v-desc">Opis wersji</label>
-        <textarea id="v-desc" className="gtm-textarea" style={{ minHeight: 70, fontFamily: "inherit" }} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Co i dlaczego zmieniono" />
+        <label htmlFor="v-desc">{t("Opis wersji")}</label>
+        <textarea id="v-desc" className="gtm-textarea" style={{ minHeight: 70, fontFamily: "inherit" }} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={t("Co i dlaczego zmieniono")} />
       </div>
       {errors.length > 0 && (
         <>
           <div className="gtm-field__label" style={{ color: "var(--gtm-red)" }}>
-            Popraw błędy przed publikacją
+            {t("Popraw błędy przed publikacją")}
           </div>
           <ul className="gtm-issues">
             {errors.map((i, k) => (
@@ -864,46 +988,50 @@ function SubmitDialog({
         </ul>
       )}
       <div className="gtm-field__label" style={{ marginTop: 12 }}>
-        Zmiany w obszarze roboczym ({changes.length})
+        {t("Zmiany w obszarze roboczym ({n})", { n: changes.length })}
       </div>
       {changes.length ? (
         <table className="gtm-table">
           <tbody>
-            {changes.map((x, i) => (
-              <tr key={i}>
-                <td>{x.name}</td>
-                <td>{x.kind}</td>
-                <td>{x.change}</td>
-              </tr>
-            ))}
+            {changes.map((ch, i) => {
+              const x = changeRow(t, ch);
+              return (
+                <tr key={i}>
+                  <td>{x.name}</td>
+                  <td>{x.kind}</td>
+                  <td>{x.change}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       ) : (
-        <p className="gtm-muted">Brak zmian od ostatniej wersji.</p>
+        <p className="gtm-muted">{t("Brak zmian od ostatniej wersji.")}</p>
       )}
-      {publishes > 0 && <p className="gtm-small gtm-muted">Każda kolejna publikacja obniża maksymalną liczbę punktów o 10% (najwyżej o 30%). Najpierw sprawdź wszystko w podglądzie.</p>}
+      {publishes > 0 && <p className="gtm-small gtm-muted">{t("Każda kolejna publikacja obniża maksymalną liczbę punktów o 10% (najwyżej o 30%). Najpierw sprawdź wszystko w podglądzie.")}</p>}
     </Modal>
   );
 }
 
 function BriefModal({ opened, onClose }: { opened: OpenedGtm; onClose: () => void }) {
   const s = opened.scenario;
+  const t = useGt();
   return (
-    <Modal title={`Brief: ${s.client.name}`} onClose={onClose} wide footer={<button type="button" className="gtm-btn gtm-btn--primary" onClick={onClose}>Do pracy</button>}>
+    <Modal title={t("Brief: {name}", { name: s.client.name })} onClose={onClose} wide footer={<button type="button" className="gtm-btn gtm-btn--primary" onClick={onClose}>{t("Do pracy")}</button>}>
       <div className="gtm-brief">
         <p className="gtm-muted">{s.client.about}</p>
         {s.brief.paragraphs.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
-        <h3 style={{ fontSize: 15, fontWeight: 500, margin: "16px 0 4px" }}>Plan pomiaru</h3>
+        <h3 style={{ fontSize: 15, fontWeight: 500, margin: "16px 0 4px" }}>{t("Plan pomiaru")}</h3>
         <div style={{ overflowX: "auto" }}>
           <table>
             <thead>
               <tr>
-                <th>Zdarzenie</th>
-                <th>Kiedy</th>
-                <th>Parametry</th>
-                <th>Dokąd</th>
+                <th>{t("Zdarzenie")}</th>
+                <th>{t("Kiedy")}</th>
+                <th>{t("Parametry")}</th>
+                <th>{t("Dokąd")}</th>
               </tr>
             </thead>
             <tbody>
@@ -926,15 +1054,32 @@ function BriefModal({ opened, onClose }: { opened: OpenedGtm; onClose: () => voi
               <span>{x.label}</span>
               <code>{x.value}</code>
               <button type="button" className="gtm-btn gtm-btn--small gtm-btn--text" onClick={() => navigator.clipboard?.writeText(x.value)}>
-                Kopiuj
+                {t("Kopiuj")}
               </button>
             </div>
           ))}
         </div>
-        <h3 style={{ fontSize: 15, fontWeight: 500, margin: "16px 0 4px" }}>Wskazówki</h3>
+        {s.steps.length > 0 && (
+          <>
+            <h3 style={{ fontSize: 15, fontWeight: 500, margin: "16px 0 4px" }}>{t("Krok po kroku")}</h3>
+            <ol className="gtm-brief-steps">
+              {s.steps.map((st, i) => (
+                <li key={i}>
+                  <strong>{st.title}</strong>
+                  <ul>
+                    {st.detail.map((d, k) => (
+                      <li key={k}>{d}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+        <h3 style={{ fontSize: 15, fontWeight: 500, margin: "16px 0 4px" }}>{t("Wskazówki")}</h3>
         <ul className="gtm-tips">
-          {s.brief.tips.map((t, i) => (
-            <li key={i}>{t}</li>
+          {s.brief.tips.map((tip, i) => (
+            <li key={i}>{tip}</li>
           ))}
         </ul>
       </div>
@@ -942,50 +1087,31 @@ function BriefModal({ opened, onClose }: { opened: OpenedGtm; onClose: () => voi
   );
 }
 
-export function ReportModal({ grade, maxPoints, publishes, onClose }: { grade: Grade; maxPoints: number; publishes: number; onClose: () => void }) {
+export function ReportModal({ grade, maxPoints, publishes, steps, onClose }: { grade: Grade; maxPoints: number; publishes: number; steps?: GtmStep[]; onClose: () => void }) {
+  const t = useGt();
   return (
-    <Modal title="Ocena opublikowanej wersji" onClose={onClose} wide footer={<button type="button" className="gtm-btn gtm-btn--primary" onClick={onClose}>Zamknij</button>}>
-      <GradeView grade={grade} maxPoints={maxPoints} publishes={publishes} />
+    <Modal title={t("Ocena opublikowanej wersji")} onClose={onClose} wide footer={<button type="button" className="gtm-btn gtm-btn--primary" onClick={onClose}>{t("Zamknij")}</button>}>
+      <GradeView grade={grade} maxPoints={maxPoints} publishes={publishes} steps={steps} />
     </Modal>
   );
 }
 
-export function GradeView({ grade, maxPoints, publishes }: { grade: Grade; maxPoints: number; publishes?: number }) {
+export function GradeView({ grade, maxPoints, publishes, steps }: { grade: Grade; maxPoints: number; publishes?: number; steps?: GtmStep[] }) {
+  const t = useGt();
   return (
     <>
       <div className="gtm-score">
         <span className="gtm-score__pct">{grade.pct}%</span>
         <span>
-          <strong>
-            {grade.points} / {maxPoints} pkt
-          </strong>
+          <strong>{t("{points} / {max} pkt", { points: grade.points, max: maxPoints })}</strong>
           <br />
           <span className="gtm-small gtm-muted">
-            Ocena sprawdza, co tagi naprawdę wysłały na kilku ścieżkach po sklepie (różne produkty, zgoda i odmowa).
-            {publishes && publishes > 1 ? ` Publikacja nr ${publishes}: punkty pomniejszone o ${Math.min(30, (publishes - 1) * 10)}%.` : ""}
+            {t("Ocena sprawdza, co tagi naprawdę wysłały na kilku ścieżkach po sklepie (różne produkty, zgoda i odmowa).")}
+            {publishes && publishes > 1 ? " " + t("Publikacja nr {n}: punkty pomniejszone o {pct}%.", { n: publishes, pct: Math.min(30, (publishes - 1) * 10) }) : ""}
           </span>
         </span>
       </div>
-      {grade.items.map((i) => {
-        const part = !i.ok && i.earned > 0;
-        return (
-          <div key={i.id} className="gtm-grade-item">
-            <span className={i.ok ? "gtm-ok" : part ? "gtm-part" : "gtm-no"}>{i.ok ? "✓" : part ? "◐" : "✗"}</span>
-            <div>
-              <strong style={{ fontWeight: 500 }}>{i.label}</strong>
-              <p>{i.why}</p>
-              {i.fix && (
-                <p>
-                  <strong>Jak poprawić:</strong> {i.fix}
-                </p>
-              )}
-            </div>
-            <span className="gtm-small gtm-muted">
-              {i.earned}/{i.max}
-            </span>
-          </div>
-        );
-      })}
+      <GradeSteps grade={grade} steps={steps} />
     </>
   );
 }
