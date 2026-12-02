@@ -126,6 +126,9 @@ export function SandboxClient({ scenarios }: { scenarios: ScenarioSummary[] }) {
           <a className="ads-btn ads-btn--small" href="/symulator/tagi">
             Menedżer tagów
           </a>
+          <a className="ads-btn ads-btn--small" href="/symulator/automatyzacje">
+            Automatyzacje z AI
+          </a>
           <a className="ads-btn ads-btn--small" href="/panel">
             <Icon name="back" size={14} /> Panel
           </a>

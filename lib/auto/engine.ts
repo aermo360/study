@@ -325,7 +325,11 @@ const isAggregator = (m: Module) => m.type === "tools.textAggregator" || m.type 
 
 function runModule(x: Exec, m: Module, ctx: Ctx): Bundle[] | null {
   const input: Bundle = {};
-  for (const [k, val] of Object.entries(m.params)) if (typeof val === "string") input[k] = fill(val, ctx.values);
+  for (const [k, val] of Object.entries(m.params)) {
+    if (typeof val === "string") input[k] = fill(val, ctx.values);
+    else if (typeof val === "number" || typeof val === "boolean") input[k] = val;
+    else if (Array.isArray(val)) input[k] = val.map((r) => ({ ...r, value: fill(r.value ?? "", ctx.values) }));
+  }
   let tries = 0;
   for (;;) {
     tries++;

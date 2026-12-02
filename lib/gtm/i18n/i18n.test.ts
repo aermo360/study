@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { GTM_DICT, gtx } from "./index";
 import { gtmDynamicKeys } from "./keys";
 
-const ROOTS = ["components/gtm", "lib/gtm", "app/gra/gtm-actions.ts", "app/symulator/gtm-actions.ts"];
+const ROOTS = ["components/gtm", "components/sim", "lib/gtm", "app/gra/gtm-actions.ts", "app/symulator/gtm-actions.ts"];
 const SKIP = /\.test\.tsx?$|\/lib\/gtm\/i18n\/(uk|ru)\.ts$|\/components\/gtm\/panel\//;
 
 function files(p: string): string[] {

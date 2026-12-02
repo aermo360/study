@@ -1087,16 +1087,17 @@ function BriefModal({ opened, onClose }: { opened: OpenedGtm; onClose: () => voi
   );
 }
 
-export function ReportModal({ grade, maxPoints, publishes, steps, onClose }: { grade: Grade; maxPoints: number; publishes: number; steps?: GtmStep[]; onClose: () => void }) {
+export function ReportModal({ grade, maxPoints, publishes, steps, note, onClose }: { grade: Grade; maxPoints: number; publishes: number; steps?: GtmStep[]; note?: string; onClose: () => void }) {
   const t = useGt();
   return (
     <Modal title={t("Ocena opublikowanej wersji")} onClose={onClose} wide footer={<button type="button" className="gtm-btn gtm-btn--primary" onClick={onClose}>{t("Zamknij")}</button>}>
-      <GradeView grade={grade} maxPoints={maxPoints} publishes={publishes} steps={steps} />
+      <GradeView grade={grade} maxPoints={maxPoints} publishes={publishes} steps={steps} note={note} />
     </Modal>
   );
 }
 
-export function GradeView({ grade, maxPoints, publishes, steps }: { grade: Grade; maxPoints: number; publishes?: number; steps?: GtmStep[] }) {
+/** `note`: opis, co sprawdza ocena (domyślnie tekst symulatora GTM; inne symulatory podają własny). */
+export function GradeView({ grade, maxPoints, publishes, steps, note }: { grade: Grade; maxPoints: number; publishes?: number; steps?: GtmStep[]; note?: string }) {
   const t = useGt();
   return (
     <>
@@ -1106,7 +1107,7 @@ export function GradeView({ grade, maxPoints, publishes, steps }: { grade: Grade
           <strong>{t("{points} / {max} pkt", { points: grade.points, max: maxPoints })}</strong>
           <br />
           <span className="gtm-small gtm-muted">
-            {t("Ocena sprawdza, co tagi naprawdę wysłały na kilku ścieżkach po sklepie (różne produkty, zgoda i odmowa).")}
+            {note ?? t("Ocena sprawdza, co tagi naprawdę wysłały na kilku ścieżkach po sklepie (różne produkty, zgoda i odmowa).")}
             {publishes && publishes > 1 ? " " + t("Publikacja nr {n}: punkty pomniejszone o {pct}%.", { n: publishes, pct: Math.min(30, (publishes - 1) * 10) }) : ""}
           </span>
         </span>
