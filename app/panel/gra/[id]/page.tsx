@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { AdsPanel } from "@/components/ads/panel/AdsPanel";
 import { AgencyPanel } from "@/components/agency/AgencyPanel";
+import { AutoPanel } from "@/components/auto/panel/AutoPanel";
 import { ConfirmButton } from "@/components/panel/ConfirmButton";
 import { CopyLink } from "@/components/panel/CopyLink";
 import { Card, Empty, PageTitle } from "@/components/panel/ui";
@@ -189,6 +190,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
       {pack.kind === "sim" && <AdsPanel gameId={gameId} players={players} />}
       {pack.kind === "agency" && <AgencyPanel session={session} />}
       {pack.kind === "gtm" && <GtmPanel gameId={gameId} players={players} />}
+      {pack.kind === "auto" && <AutoPanel gameId={gameId} players={players} />}
 
       {pack.kind === "quest" && (
         <Card title="Co sprawia problem" i={3} aside="Odsetek błędów, kilku prób i podpowiedzi">

@@ -384,14 +384,20 @@ function PublishDialog({
           <button type="button" className="gtm-btn" onClick={onClose}>
             Anuluj
           </button>
-          <button type="button" className="gtm-btn gtm-btn--primary" disabled={busy || errors.length > 0} onClick={() => onPublish({ name: name.trim() || `Wersja ${nextN}`, description: description.trim() })}>
+          <button
+            type="button"
+            className="gtm-btn gtm-btn--primary"
+            disabled={busy || errors.length > 0}
+            onClick={() => onPublish({ name: name.trim() || `Wersja ${nextN}`, description: description.trim() })}
+          >
             {busy ? "Włączanie…" : "Włącz i wyślij do oceny"}
           </button>
         </>
       }
     >
       <p className="gtm-small gtm-muted" style={{ marginTop: 0 }}>
-        Włączony scenariusz działa na prawdziwych danych: ocena uruchomi go na wszystkich zgłoszeniach, także tych, których nie widać w danych testowych. Każde kolejne włączenie zmniejsza punkty o 10% (najwyżej o 30%).
+        Włączony scenariusz działa na prawdziwych danych: ocena uruchomi go na wszystkich zgłoszeniach, także tych, których nie widać w danych testowych. Każde kolejne włączenie zmniejsza punkty o 10%
+        (najwyżej o 30%).
       </p>
       <Field label="Nazwa wersji" htmlFor="pub-name">
         <input id="pub-name" className="gtm-input" value={name} onChange={(e) => setName(e.target.value)} maxLength={200} />
@@ -510,4 +516,3 @@ function BriefModal({ opened, onClose }: { opened: OpenedAuto; onClose: () => vo
     </Modal>
   );
 }
-

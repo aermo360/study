@@ -8,7 +8,7 @@ import type { CensorTheme } from "../censor";
 import type { Lang } from "../i18n";
 import type { World } from "../types";
 
-export const PACK_IDS = ["html", "seo", "ads", "agencje", "gtm"] as const;
+export const PACK_IDS = ["html", "seo", "ads", "agencje", "gtm", "auto"] as const;
 export type PackId = (typeof PACK_IDS)[number];
 
 export type PackMeta = {
@@ -18,8 +18,9 @@ export type PackMeta = {
    * „sim”: symulator (reklamy): własny klient, bez zadań z banku, bez rankingu.
    * „agency”: „Wojna agencji”: drużyny-agencje robią kampanie w symulatorze, ranking przychodu agencji.
    * „gtm”: symulator Menedżera tagów: własny klient (components/gtm), punkty z publikacji kontenera, bez rankingu.
+   * „auto”: symulator automatyzacji z AI (w stylu Make): własny klient (components/auto), punkty z włączenia scenariusza, bez rankingu.
    */
-  kind: "quest" | "sim" | "agency" | "gtm";
+  kind: "quest" | "sim" | "agency" | "gtm" | "auto";
   /** Pełna nazwa gry, np. „Bitwa o <body>”. */
   name: string;
   /** Logo w dwóch częściach: zwykły tekst i wyróżnienie („Bitwa o ” + „<body>”). */

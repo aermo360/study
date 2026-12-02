@@ -15,6 +15,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 import type { Campaign, Decision, Grade } from "../lib/ads/model";
+import type { AutoDoc, AutoVersion } from "../lib/auto/model";
 import type { GtmDoc, GtmVersion } from "../lib/gtm/model";
 
 /** Wszystkie znaczniki czasu w UTC (timestamptz). Konwersja na Europe/Warsaw tylko w UI. */
@@ -182,7 +183,7 @@ export const gameSessions = pgTable(
     uniqueIndex("game_sessions_code_idx").on(t.code),
     check("game_sessions_duration", sql`${t.durationMin} BETWEEN 5 AND 240`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
-    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm')`),
+    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm', 'auto')`),
     check("game_sessions_team_mode", sql`${t.teamMode} IN ('fixed', 'open')`),
     check("game_sessions_max_teams", sql`${t.maxTeams} BETWEEN 1 AND 12`),
   ],
@@ -516,6 +517,42 @@ export const gtmWorkspaces = pgTable(
 
 /** Scenariusze GTM w sesji (presety z lib/gtm/scenarios/registry.ts). */
 export const gtmSessionConfig = pgTable("gtm_session_config", {
+  sessionId: integer("session_id")
+    .primaryKey()
+    .references(() => gameSessions.id, { onDelete: "cascade" }),
+  scenarios: text("scenarios").array().notNull().default(sql`'{}'::text[]`),
+  rev: integer("rev").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Symulator automatyzacji z AI (paczka „auto”): obszar roboczy ucznia w zadaniu, z wersjami i oceną ostatniego włączenia. */
+export const autoWorkspaces = pgTable(
+  "auto_workspaces",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    playerId: integer("player_id")
+      .notNull()
+      .references(() => gamePlayers.id, { onDelete: "cascade" }),
+    scenarioId: text("scenario_id").notNull(),
+    draft: jsonb("draft").$type<AutoDoc>().notNull(),
+    // Optymistyczna blokada autozapisu, jak w gtm_workspaces.
+    revision: integer("revision").notNull().default(0),
+    // Włączone wersje scenariusza (ostatnia = aktywna), najwyżej 10 ostatnich.
+    versions: jsonb("versions").$type<AutoVersion[]>().notNull().default(sql`'[]'::jsonb`),
+    publishes: integer("publishes").notNull().default(0),
+    grade: jsonb("grade").$type<Grade>(),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("auto_workspaces_player_scenario_idx").on(t.playerId, t.scenarioId), index("auto_workspaces_session_idx").on(t.sessionId)],
+);
+
+/** Zadania automatyzacji w sesji (presety z lib/auto/scenarios/registry.ts). */
+export const autoSessionConfig = pgTable("auto_session_config", {
   sessionId: integer("session_id")
     .primaryKey()
     .references(() => gameSessions.id, { onDelete: "cascade" }),

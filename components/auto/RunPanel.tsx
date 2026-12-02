@@ -135,7 +135,9 @@ export function RunPanel({ run, records, onClose }: { run: Run; records: FormRec
                     <strong>
                       Moduł {e.module} · {who(records, e.record)}
                     </strong>{" "}
-                    <span className="gtm-badge">{e.handled === "none" ? "przebieg zatrzymany" : e.handled === "ignore" ? "pakiet pominięty" : e.handled === "resume" ? "wartości zastępcze" : e.handled}</span>
+                    <span className="gtm-badge">
+                      {e.handled === "none" ? "przebieg zatrzymany" : e.handled === "ignore" ? "pakiet pominięty" : e.handled === "resume" ? "wartości zastępcze" : e.handled}
+                    </span>
                     <p>{e.message}</p>
                   </li>
                 ))}
@@ -187,7 +189,13 @@ export function Inspector({ id, run, scenario, records, onClose }: { id: number;
               </div>
               <div>
                 <h3>{t.error ? "Błąd" : `Wyjście (${t.output.length} ${t.output.length === 1 ? "pakiet" : "pakiety"})`}</h3>
-                {t.error ? <div className="gtm-msg gtm-msg--error" style={{ margin: 0 }}>{t.error}</div> : <JsonView value={t.output.length === 1 ? t.output[0] : t.output} />}
+                {t.error ? (
+                  <div className="gtm-msg gtm-msg--error" style={{ margin: 0 }}>
+                    {t.error}
+                  </div>
+                ) : (
+                  <JsonView value={t.output.length === 1 ? t.output[0] : t.output} />
+                )}
               </div>
             </div>
           )}

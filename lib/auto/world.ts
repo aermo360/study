@@ -35,6 +35,7 @@ export const SHEETS: SheetDef[] = [
     tab: "Raporty",
     headers: ["Data", "Tytuł", "Treść"],
   },
+  { id: "nowosci", file: "Ziarno · Marketing", tab: "Nowości", headers: ["nazwa", "pochodzenie", "nuty", "cena_zl", "link"] },
 ];
 
 export const sheetById = (id: string): SheetDef | undefined => SHEETS.find((s) => s.id === id);
@@ -140,3 +141,15 @@ export const SHOP_FACTS = [
   "Wysyłka: 1–2 dni robocze, darmowa od 150 zł.",
   "Kontakt: kontakt@ziarno.pl, pon.–pt. 9–17.",
 ];
+
+/** Nowe kawy w ofercie (arkusz „Nowości”): dane do postów. */
+export const NEW_PRODUCTS: Record<string, string>[] = [
+  { nazwa: "Etiopia Guji", pochodzenie: "Etiopia, region Guji, obróbka naturalna", nuty: "truskawka, jaśmin, czekolada mleczna", cena_zl: "62", link: "https://ziarno.pl/etiopia-guji" },
+  { nazwa: "Kenia Nyeri AA", pochodzenie: "Kenia, region Nyeri, obróbka myta", nuty: "czarna porzeczka, grejpfrut, trzcina cukrowa", cena_zl: "68", link: "https://ziarno.pl/kenia-nyeri" },
+  { nazwa: "Gwatemala Huehuetenango", pochodzenie: "Gwatemala, wysokość 1800 m n.p.m.", nuty: "kakao, orzech laskowy, śliwka", cena_zl: "54", link: "https://ziarno.pl/gwatemala-huehue" },
+  { nazwa: "Brazylia Cerrado Decaf", pochodzenie: "Brazylia, Cerrado, bezkofeinowa (metoda Swiss Water)", nuty: "karmel, orzechy, kakao", cena_zl: "49", link: "https://ziarno.pl/brazylia-decaf" },
+  { nazwa: "Zestaw Świąteczny", pochodzenie: "trzy kawy po 100 g w pudełku prezentowym", nuty: "piernik, pomarańcza, czekolada", cena_zl: "89", link: "https://ziarno.pl/zestaw-swiateczny" },
+];
+
+/** Dane arkuszy do „Pobierz wiersze”. */
+export const SHEET_DATA: Record<string, Record<string, string>[]> = { kampanie: CAMPAIGN_ROWS, nowosci: NEW_PRODUCTS };

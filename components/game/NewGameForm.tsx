@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Field, btnCls } from "@/components/panel/ui";
 
-export type PackChoice = { id: string; kind: "quest" | "sim" | "agency" | "gtm"; name: string; course: string; defaultTitle: string; defaultMinutes: number; teamNames: string[]; tasks: number; minutes: number };
+export type PackChoice = { id: string; kind: "quest" | "sim" | "agency" | "gtm" | "auto"; name: string; course: string; defaultTitle: string; defaultMinutes: number; teamNames: string[]; tasks: number; minutes: number };
 
 /** Formularz nowej gry: wybór gry podstawia domyślny tytuł, czas i nazwy drużyn. */
 export function NewGameForm({
@@ -32,7 +32,7 @@ export function NewGameForm({
                 }} /> {p.name}
             </span>
             <span className="text-xs text-muted">
-              {p.course} · {p.tasks} {p.kind === "sim" || p.kind === "gtm" ? "scenariuszy" : p.kind === "agency" ? "klientów" : "zadań"}, ok. {p.minutes} min
+              {p.course} · {p.tasks} {p.kind === "sim" || p.kind === "gtm" || p.kind === "auto" ? "scenariuszy" : p.kind === "agency" ? "klientów" : "zadań"}, ok. {p.minutes} min
             </span>
           </label>
         ))}
@@ -54,7 +54,7 @@ export function NewGameForm({
         <input name="durationMin" type="number" min={5} max={240} defaultValue={pack.defaultMinutes} className="input" required />
       </Field>
       <Field label="Maks. osób w drużynie">
-        <input name="maxTeamSize" type="number" min={1} max={12} defaultValue={pack.kind === "sim" || pack.kind === "gtm" ? 12 : 4} className="input" required />
+        <input name="maxTeamSize" type="number" min={1} max={12} defaultValue={pack.kind === "sim" || pack.kind === "gtm" || pack.kind === "auto" ? 12 : 4} className="input" required />
       </Field>
       {pack.kind === "quest" && (
         <label className="flex items-center gap-2 text-sm sm:col-span-2">
@@ -81,7 +81,7 @@ export function NewGameForm({
       </fieldset>
       <fieldset className="grid gap-2 sm:col-span-2 sm:grid-cols-2" key={teamMode}>
         <legend className="mb-2 text-xs font-semibold text-ink-2">
-          {open ? "Drużyny na start (opcjonalnie; puste pola pomijam)" : pack.kind === "sim" || pack.kind === "gtm" ? "Grupy (symulator nie ma rankingu drużyn; min. 2 grupy po maks. 12 osób)" : "Drużyny (puste pola pomijam, min. 2)"}
+          {open ? "Drużyny na start (opcjonalnie; puste pola pomijam)" : pack.kind === "sim" || pack.kind === "gtm" || pack.kind === "auto" ? "Grupy (symulator nie ma rankingu drużyn; min. 2 grupy po maks. 12 osób)" : "Drużyny (puste pola pomijam, min. 2)"}
         </legend>
         {pack.teamNames.map((name, i) => (
           <input key={i} name={`team${i}`} className="input" defaultValue={!open && i < 6 ? name : ""} placeholder={name} maxLength={40} />

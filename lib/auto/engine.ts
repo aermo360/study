@@ -6,7 +6,7 @@
 import { MODULE_DEFS } from "./modules";
 import { complete, schemaOf } from "./llm-sim";
 import { emptyRun, type Bundle, type Condition, type Filter, type FormRecord, type Link, type Module, type ParamRow, type Run, type Scenario, type Value } from "./model";
-import { CAMPAIGN_ROWS, sheetById } from "./world";
+import { SHEET_DATA, sheetById } from "./world";
 
 export const MAX_TEXT = 4000;
 const MAX_BUNDLES = 200;
@@ -249,9 +249,9 @@ function execModule(x: Exec, m: Module, ctx: Ctx): Bundle[] {
       return [{ row: x.run.sheets.filter((r) => r.sheet === sheet.id).length + 1 }];
     }
     case "sheets.searchRows": {
-      const sheet = str(m, "sheet");
-      if (sheet !== "kampanie") throw new Error("W tym arkuszu nie ma jeszcze danych.");
-      return CAMPAIGN_ROWS.map((r) => ({ ...r }));
+      const data = SHEET_DATA[str(m, "sheet")];
+      if (!data) throw new Error("W tym arkuszu nie ma jeszcze danych.");
+      return data.map((r) => ({ ...r }));
     }
     case "gmail.draft":
     case "gmail.send": {

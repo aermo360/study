@@ -68,7 +68,14 @@ function SchemaEditor({ rows, onChange }: { rows: ParamRow[]; onChange: (r: Para
             <option value="boolean">Prawda/fałsz</option>
             <option value="number">Liczba</option>
           </select>
-          <input className="gtm-input" value={r.values ?? ""} placeholder={r.type === "boolean" ? "—" : "np. tak, nie"} disabled={r.type === "boolean"} aria-label="Dozwolone wartości" onChange={(e) => set(i, { values: e.target.value })} />
+          <input
+            className="gtm-input"
+            value={r.values ?? ""}
+            placeholder={r.type === "boolean" ? "—" : "np. tak, nie"}
+            disabled={r.type === "boolean"}
+            aria-label="Dozwolone wartości"
+            onChange={(e) => set(i, { values: e.target.value })}
+          />
           <button type="button" className="gtm-icon-btn" aria-label="Usuń pole" onClick={() => onChange(rows.filter((_, k) => k !== i))}>
             🗑
           </button>
@@ -90,7 +97,15 @@ function FieldEditor({ f, m, scenario, onParam }: { f: FieldDef; m: Module; scen
     case "area":
       return (
         <Field label={f.label + ("required" in f && f.required ? " *" : "")} help={f.help} htmlFor={id}>
-          <MapInput id={id} value={String(v ?? "")} onChange={(x) => onParam(f.key, x)} sources={sources} multiline={f.kind === "area"} rows={f.kind === "area" ? (f.rows ?? 4) : undefined} placeholder={f.placeholder} />
+          <MapInput
+            id={id}
+            value={String(v ?? "")}
+            onChange={(x) => onParam(f.key, x)}
+            sources={sources}
+            multiline={f.kind === "area"}
+            rows={f.kind === "area" ? (f.rows ?? 4) : undefined}
+            placeholder={f.placeholder}
+          />
         </Field>
       );
     case "select":
@@ -108,7 +123,17 @@ function FieldEditor({ f, m, scenario, onParam }: { f: FieldDef; m: Module; scen
     case "number":
       return (
         <Field label={f.label} help={f.help} htmlFor={id}>
-          <input id={id} className="gtm-input" type="number" min={f.min} max={f.max} step={f.step} value={Number(v ?? f.min)} onChange={(e) => onParam(f.key, Math.max(f.min, Math.min(f.max, Number(e.target.value) || 0)))} style={{ maxWidth: 160 }} />
+          <input
+            id={id}
+            className="gtm-input"
+            type="number"
+            min={f.min}
+            max={f.max}
+            step={f.step}
+            value={Number(v ?? f.min)}
+            onChange={(e) => onParam(f.key, Math.max(f.min, Math.min(f.max, Number(e.target.value) || 0)))}
+            style={{ maxWidth: 160 }}
+          />
         </Field>
       );
     case "rows":
@@ -306,7 +331,8 @@ export function FilterEditor({ link, scenario, onSave, onClose }: { link: Link; 
       }
     >
       <p className="gtm-small gtm-muted" style={{ marginTop: 0 }}>
-        Między {from ? `${from.id}. ${moduleTitle(from)}` : "?"} a {to ? `${to.id}. ${moduleTitle(to)}` : "?"}. Pakiet przechodzi dalej, gdy spełnia wszystkie warunki z którejś grupy („i” w grupie, „lub” między grupami).
+        Między {from ? `${from.id}. ${moduleTitle(from)}` : "?"} a {to ? `${to.id}. ${moduleTitle(to)}` : "?"}. Pakiet przechodzi dalej, gdy spełnia wszystkie warunki z którejś grupy („i” w grupie,
+        „lub” między grupami).
       </p>
       <Field label="Nazwa filtra" htmlFor="flt-label">
         <input id="flt-label" className="gtm-input" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="np. Pilne reklamacje" />
@@ -325,8 +351,17 @@ export function FilterEditor({ link, scenario, onSave, onClose }: { link: Link; 
                   </option>
                 ))}
               </select>
-              {!NO_RIGHT.has(c.op) ? <MapInput value={c.right} onChange={(v) => setCond(gi, ci, { right: v })} sources={sources} placeholder="np. reklamacja" ariaLabel="Porównywana wartość" /> : <span />}
-              <button type="button" className="gtm-icon-btn" aria-label="Usuń warunek" onClick={() => setGroups(groups.map((gr, k) => (k === gi ? gr.filter((_, j) => j !== ci) : gr)).filter((gr) => gr.length))}>
+              {!NO_RIGHT.has(c.op) ? (
+                <MapInput value={c.right} onChange={(v) => setCond(gi, ci, { right: v })} sources={sources} placeholder="np. reklamacja" ariaLabel="Porównywana wartość" />
+              ) : (
+                <span />
+              )}
+              <button
+                type="button"
+                className="gtm-icon-btn"
+                aria-label="Usuń warunek"
+                onClick={() => setGroups(groups.map((gr, k) => (k === gi ? gr.filter((_, j) => j !== ci) : gr)).filter((gr) => gr.length))}
+              >
                 🗑
               </button>
             </div>

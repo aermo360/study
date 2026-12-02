@@ -127,7 +127,13 @@ export function Canvas({
           return (
             <div key={m.id} className={`auto-node${selected === m.id ? " auto-node--on" : ""}`} style={{ left: p.x, top: p.y }}>
               {b && (
-                <button type="button" className={`auto-bubble${b.errors ? " auto-bubble--error" : ""}`} onClick={() => onBubble(m.id)} title="Pokaż wejście i wyjście" aria-label={`Moduł ${m.id}: ${b.ops} operacji${b.errors ? `, błędy: ${b.errors}` : ""}`}>
+                <button
+                  type="button"
+                  className={`auto-bubble${b.errors ? " auto-bubble--error" : ""}`}
+                  onClick={() => onBubble(m.id)}
+                  title="Pokaż wejście i wyjście"
+                  aria-label={`Moduł ${m.id}: ${b.ops} operacji${b.errors ? `, błędy: ${b.errors}` : ""}`}
+                >
                   {b.ops}
                   {b.errors ? " ⚠" : ""}
                 </button>
@@ -138,7 +144,13 @@ export function Canvas({
               <span className="auto-node__n">{m.id}</span>
               <span className="auto-node__title">{moduleTitle(m)}</span>
               {(!hasNext.has(m.id) || isRouter) && (
-                <button type="button" className="auto-node__add" onClick={() => onAddAfter(m.id)} title={isRouter ? "Dodaj trasę" : "Dodaj kolejny moduł"} aria-label={isRouter ? `Dodaj trasę routera ${m.id}` : `Dodaj moduł po module ${m.id}`}>
+                <button
+                  type="button"
+                  className="auto-node__add"
+                  onClick={() => onAddAfter(m.id)}
+                  title={isRouter ? "Dodaj trasę" : "Dodaj kolejny moduł"}
+                  aria-label={isRouter ? `Dodaj trasę routera ${m.id}` : `Dodaj moduł po module ${m.id}`}
+                >
                   +
                 </button>
               )}

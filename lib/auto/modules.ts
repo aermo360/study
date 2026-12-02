@@ -407,7 +407,7 @@ export const MODULE_DEFS: Record<ModuleType, ModuleDef> = {
         key: "sheet",
         label: "Arkusz",
         kind: "select",
-        options: sheetOptions((id) => id !== "kampanie"),
+        options: sheetOptions((id) => id !== "kampanie" && id !== "nowosci"),
       },
       {
         key: "values",
@@ -429,7 +429,7 @@ export const MODULE_DEFS: Record<ModuleType, ModuleDef> = {
         key: "sheet",
         label: "Arkusz",
         kind: "select",
-        options: sheetOptions((id) => id === "kampanie"),
+        options: sheetOptions((id) => id === "kampanie" || id === "nowosci"),
       },
     ],
     outputs: (m) =>

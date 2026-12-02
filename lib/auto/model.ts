@@ -69,6 +69,9 @@ export type Scenario = {
 
 export type AutoDoc = { scenario: Scenario };
 
+/** Włączona (opublikowana) wersja scenariusza w grze; ostatnia = aktywna. */
+export type AutoVersion = { n: number; name: string; description: string; at: string; doc: AutoDoc };
+
 /* ------------------------------------------------------------------ dane i przebiegi */
 
 export type Value = string | number | boolean | null | Value[] | { [k: string]: Value };

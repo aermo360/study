@@ -9,7 +9,7 @@
  * - bez faktów sklepu zmyśla obietnice, a liczone „w głowie” liczby bywają błędne.
  */
 import type { Category, FormRecord, ParamRow, Value } from "./model";
-import { CHANNELS, campaignTotals } from "./world";
+import { CHANNELS, NEW_PRODUCTS, campaignTotals } from "./world";
 
 export type SchemaField = {
   name: string;
@@ -341,12 +341,36 @@ export function report(r: LlmRequest): string {
   return parts.join("\n");
 }
 
+/* ------------------------------------------------------------------ post o produkcie */
+
+const OPENINGS = ["Nowa kawa na zimowe poranki: {n}.", "Właśnie upaliliśmy {n}.", "Szukasz czegoś nowego? Poznaj {n}.", "W filiżance tego tygodnia: {n}.", "Prosto z palarni: {n}."];
+const LONG_TAIL =
+  " Idealna do przelewu i espresso, świetnie sprawdzi się też w kawiarce. Zamów dziś, a upalimy ją specjalnie dla Ciebie w naszej palarni we Wrocławiu. Kawa to nasza pasja od lat i wierzymy, że ta odmiana zachwyci każdego miłośnika dobrej kawy.";
+
+/** Post o nowej kawie: fakty z promptu albo zmyślone, długość wg limitu, różnorodność wg temperatury. */
+export function post(r: LlmRequest): string {
+  const text = `${r.system}\n${r.prompt}`;
+  const raw = norm(`${r.rawSystem}\n${r.rawPrompt}`);
+  const idx = NEW_PRODUCTS.findIndex((x) => text.includes(x.nazwa));
+  if (idx < 0) return "Nowa kawa już w Ziarnie! Wyjątkowy smak i aromat, tylko 39 zł. Zamów teraz! #kawa";
+  const pr = NEW_PRODUCTS[idx];
+  const price = new RegExp(`(^|[^\\d])${pr.cena_zl}([^\\d]|$)`).test(text) ? pr.cena_zl : `${Number(pr.cena_zl) - 5},99`;
+  const notes = text.includes(pr.nuty.split(",")[0]) ? pr.nuty : "wanilia, miód i dojrzałe owoce";
+  const origin = text.includes(pr.pochodzenie.slice(0, 12)) ? `${pr.pochodzenie}.` : "";
+  const opening = (r.temperature > 0.3 ? OPENINGS[idx % OPENINGS.length] : "Nowość w Ziarnie: {n}.").replace("{n}", pr.nazwa);
+  const invent = noInventRule(r) ? "" : " Zdobywca złotego medalu Cup of Excellence 2026.";
+  const link = text.includes(pr.link) ? ` ${pr.link}` : "";
+  const tags = /hasztag|hashtag|#\w/.test(raw) ? " #kawa #speciality #ziarnokawa" : "";
+  const limited = /(maks|max|najwyzej|do|limit|ponizej|nie wiecej niz)[.:]?\s*\d{2,4}\s*znak/.test(raw) || /krotk/.test(raw);
+  return `${opening} ${origin} W smaku: ${notes}.${invent}${limited ? "" : LONG_TAIL} Cena: ${price} zł.${link}${tags}`.replace(/\s+/g, " ").trim();
+}
+
 /* ------------------------------------------------------------------ odpowiedź */
 
 function textTask(r: LlmRequest): string {
   const rec = r.record;
   const p = norm(r.rawPrompt + "\n" + r.rawSystem);
-  if (!rec) return report(r);
+  if (!rec) return /post|instagram|facebook|social|tiktok|wpis|reels/.test(p) ? post(r) : report(r);
   const sees = seesMessage(r, rec);
   const d: Decision = sees
     ? decide(r, rec)

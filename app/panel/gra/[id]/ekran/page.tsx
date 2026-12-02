@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { connection } from "next/server";
 import { AdsProjector } from "@/components/ads/panel/AdsProjector";
 import { AgencyProjector } from "@/components/agency/AgencyProjector";
+import { AutoProjector } from "@/components/auto/panel/AutoProjector";
 import { GtmProjector } from "@/components/gtm/panel/GtmProjector";
 import { Projector } from "@/components/game/Projector";
 import { requireOwnGame } from "@/lib/game/lecturer";
@@ -10,6 +11,7 @@ import "@/app/gra/gra.css";
 import "@/app/gra/ads.css";
 import "@/app/gra/agency.css";
 import "@/app/gra/gtm.css";
+import "@/app/gra/auto.css";
 
 export const metadata = { title: "Rzutnik · Gra" };
 
@@ -19,6 +21,7 @@ export default async function ProjectorPage({ params }: { params: Promise<{ id: 
   const host = (await headers()).get("host") ?? "study.growthhacking.pl";
   if (packMeta(session.game).kind === "agency") return <AgencyProjector code={session.code} host={host} />;
   if (packMeta(session.game).kind === "gtm") return <GtmProjector gameId={session.id} code={session.code} host={host} title={session.title} />;
+  if (packMeta(session.game).kind === "auto") return <AutoProjector gameId={session.id} code={session.code} host={host} title={session.title} />;
   if (packMeta(session.game).kind === "sim") return <AdsProjector gameId={session.id} code={session.code} host={host} title={session.title} />;
   return <Projector code={session.code} host={host} packId={session.game} />;
 }

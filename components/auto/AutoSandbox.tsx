@@ -174,7 +174,8 @@ export function AutoSandbox({ scenarios }: { scenarios: AutoScenarioSummary[] })
       <main className="gtm-home">
         <h1 style={{ fontWeight: 400 }}>Symulator automatyzacji z AI</h1>
         <p className="gtm-muted">
-          Scenariusze w stylu Make: formularz, model Gemini, router, arkusze, Slack i Gmail. Model AI jest symulowany (bez prawdziwego API), ale reaguje na prompt jak prawdziwy: listę kategorii, temperaturę, przykłady i ochronę przed poleceniami w treści. Na zajęciach zadania uruchamiasz w zakładce „Gra” (paczka „Automatyzacje z AI”).
+          Scenariusze w stylu Make: formularz, model Gemini, router, arkusze, Slack i Gmail. Model AI jest symulowany (bez prawdziwego API), ale reaguje na prompt jak prawdziwy: listę kategorii,
+          temperaturę, przykłady i ochronę przed poleceniami w treści. Na zajęciach zadania uruchamiasz w zakładce „Gra” (paczka „Automatyzacje z AI”).
         </p>
         {error && (
           <div className="gtm-msg gtm-msg--error">

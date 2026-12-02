@@ -83,7 +83,17 @@ export function MapInput({
   return (
     <div className="auto-map">
       {multiline ? (
-        <textarea ref={ref} id={id} className="gtm-textarea auto-map__input" rows={rows} value={value} placeholder={placeholder} aria-label={ariaLabel} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
+        <textarea
+          ref={ref}
+          id={id}
+          className="gtm-textarea auto-map__input"
+          rows={rows}
+          value={value}
+          placeholder={placeholder}
+          aria-label={ariaLabel}
+          onChange={(e) => onChange(e.target.value)}
+          spellCheck={false}
+        />
       ) : (
         <input ref={ref} id={id} className="gtm-input auto-map__input" value={value} placeholder={placeholder} aria-label={ariaLabel} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
       )}

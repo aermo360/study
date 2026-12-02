@@ -17,6 +17,8 @@ import { calc, conditionOk, fill, runScenario, validateScenario } from "./engine
 import { categoryLabels, complete, isGuarded, type LlmRequest } from "./llm-sim";
 import type { AutoDoc, Module } from "./model";
 import { autoScenario } from "./scenarios/registry";
+import { MODULE_DEFS } from "./modules";
+import { SHEET_DATA, sheetById } from "./world";
 import { RECORDS } from "./scenarios/records";
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
@@ -198,6 +200,24 @@ describe("zadanie z raportem", () => {
   });
 });
 
+describe("zadanie z postami", () => {
+  const ref = () => clone(S("auto-posts").reference);
+  const cases: [string[], (d: AutoDoc) => void][] = [
+    [["variety"], (d) => void (m(d, 3).params.temperature = 0)],
+    [["price"], (d) => void (m(d, 3).params.prompt = String(m(d, 3).params.prompt).replace("Cena: {{2.cena_zl}} zł\n", ""))],
+    [["facts"], (d) => void (m(d, 3).params.system = "Jesteś copywriterem palarni Ziarno.")],
+    [["length"], (d) => void (m(d, 3).params.prompt = String(m(d, 3).params.prompt).replace("maks. 300 znaków, ", ""))],
+    [["approval", "perProduct"], (d) => void (m(d, 4).params.channel = "#ogolny")],
+  ];
+  for (const [ids, apply] of cases) {
+    it(ids.join(","), () => {
+      const d = ref();
+      apply(d);
+      expect(failing("auto-posts", d)).toEqual(ids);
+    });
+  }
+});
+
 describe("naprawa: każdy błąd wykrywany osobno", () => {
   const ref = () => clone(S("auto-fix").reference);
   const cases: [string, (d: AutoDoc) => void][] = [
@@ -224,6 +244,19 @@ describe("naprawa: każdy błąd wykrywany osobno", () => {
   it("start ma wszystkie sześć błędów", () => {
     expect(failing("auto-fix", S("auto-fix").start)).toEqual(["categories", "model", "pii", "retry", "send", "temperature"]);
   });
+});
+
+describe("spójność świata i wzorców", () => {
+  it("każdy arkusz z danymi ma definicję (wybór w UI i pola do mapowania)", () => {
+    for (const id of Object.keys(SHEET_DATA)) expect(sheetById(id)?.headers).toEqual(Object.keys(SHEET_DATA[id][0]));
+  });
+  for (const s of allAuto()) {
+    it(`${s.id}: wzorzec bez błędów walidacji, wartości pól z listy opcji`, () => {
+      expect(validateScenario(s.reference.scenario).filter((i) => i.level === "error")).toEqual([]);
+      for (const mm of s.reference.scenario.modules)
+        for (const f of MODULE_DEFS[mm.type].fields) if (f.kind === "select") expect(f.options.map((o) => o.value)).toContain(String(mm.params[f.key]));
+    });
+  }
 });
 
 describe("kroki zadań", () => {

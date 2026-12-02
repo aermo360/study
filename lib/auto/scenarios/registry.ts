@@ -3,9 +3,10 @@
  * kod aplikacji importuje przez lib/auto/scenarios (index.ts), który pilnuje, że wzorce nie trafią do przeglądarki.
  */
 import type { AutoScenario, AutoScenarioSummary } from "../scenario-types";
+import { posts } from "./posts";
 import { fixTickets, report, tickets } from "./ziarno";
 
-const BUILDERS: (() => AutoScenario)[] = [tickets, report, fixTickets];
+const BUILDERS: (() => AutoScenario)[] = [tickets, report, posts, fixTickets];
 const ENTRIES = BUILDERS.map((b) => ({ id: b().id, b }));
 
 /** Świeża kopia zadania (wywołujący może ją zmieniać). */
@@ -37,7 +38,7 @@ export const AUTO_PRESETS: {
 }[] = [
   {
     id: "ai-automatyzacje",
-    label: "AI w marketingu: automatyzacje (zgłoszenia, raport, naprawa)",
-    scenarios: ["auto-tickets", "auto-report", "auto-fix"],
+    label: "AI w marketingu: automatyzacje (zgłoszenia, raport, posty, naprawa)",
+    scenarios: ["auto-tickets", "auto-report", "auto-posts", "auto-fix"],
   },
 ];

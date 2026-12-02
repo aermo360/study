@@ -2,6 +2,19 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.65.0] - 2026-12-02
+
+### Added
+- Symulator automatyzacji z AI (w stylu Make): płótno z modułami, router i filtry na połączeniach (warunki „i”/„lub”), mapowanie `{{n.pole}}` z wyborem pól, pakiety i operacje, agregatory (liczbowy w grupach, tekstowy), obliczenia (`round(x; 2)`), arkusze, Slack, Gmail (wersja robocza / wysyłka), CRM, harmonogram, obsługa błędów (Ignoruj, Wznów z wartościami zastępczymi, Ponów), „Uruchom raz” z bańkami operacji, inspektorem wejścia i wyjścia oraz efektami (arkusze, Slack, skrzynka, koszt AI), włączanie scenariusza = publikacja do oceny. Wspólne z symulatorem GTM: brief, kroki z podpowiedziami i „Sprawdź postęp”, ocena pogrupowana krokami, autozapis.
+- Symulowany model Gemini (bez API i kosztów), deterministyczny, ale reagujący na prompt jak prawdziwy: brak danych w prompcie, lista kategorii (dozwolone wartości w schemacie albo w treści), temperatura, przykłady (few-shot), Flash a Pro (koszt ×5), wstrzykiwanie poleceń (ochrona: instrukcja systemowa i ograniczniki), zmyślanie faktów i liczb, błąd 429.
+- Cztery zadania dla sklepu „Ziarno”: zgłoszenia od klientów (55 min, 12 zgłoszeń widocznych i 8 ukrytych w ocenie), raport z kampanii w poniedziałek o 8:00 (35 min, liczy kod, pisze model), posty o nowościach (30 min, temperatura do kreatywnych tekstów, fakty z arkusza), napraw scenariusz stażysty (30 min, sześć błędów).
+- Paczka gry „Automatyzacje z AI” (kod przez /gra, panel z presetem, postępy studentów, najczęstsze błędy z linkami do slajdów, rzutnik, CSV, podgląd scenariusza studenta), piaskownica prowadzącego /symulator/automatyzacje ze wzorcowymi rozwiązaniami.
+- Migracja 0017_auto: tabele `auto_workspaces` i `auto_session_config`, gra „auto” w ograniczeniu `game_sessions_game`.
+
+### Changed
+- Deck „AI w marketingu · Zaj. 7” (28 slajdów): nowe slajdy pod symulator (pakiety i operacje, router i filtry, sześć zasad promptu w automatyzacji, wstrzykiwanie poleceń, liczy kod–pisze model, pakiety a rachunek, szkic zamiast wysyłki, obsługa błędów), pokaz symulatora i cztery zadania na 150 minut; agent w Antigravity jako zadanie dla szybszych.
+- Autozapis obszaru roboczego wspólny dla symulatorów (`components/sim/useSimWorkspace.ts`); ocena w oknie raportu z opisem właściwym dla symulatora.
+
 ## [0.64.0] - 2026-11-29
 
 ### Added
