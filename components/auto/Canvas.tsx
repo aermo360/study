@@ -76,10 +76,13 @@ export function Canvas({
   onAddAfter,
   onLink,
   onBubble,
+  runKey = 0,
 }: {
   scenario: Scenario;
   selected: number | null;
   run: Run | null;
+  /** Numer przebiegu: każdy nowy przebieg odtwarza animację baniek i przepływu. */
+  runKey?: number;
   onOpen: (id: number) => void;
   onAddAfter: (id: number) => void;
   onLink: (l: Link) => void;
@@ -96,7 +99,16 @@ export function Canvas({
             const a = pos.get(l.from);
             const b = pos.get(l.to);
             if (!a || !b) return null;
-            return <path key={`${l.from}-${l.to}`} d={linkPath(a, b)} className={`auto-link${l.filter?.groups.some((g) => g.length) ? " auto-link--filtered" : ""}`} />;
+            const st = run?.links.find((x) => x.from === l.from && x.to === l.to);
+            const flow = !!st && st.passed > 0;
+            return (
+              <path
+                key={`${l.from}-${l.to}-${flow ? runKey : "x"}`}
+                d={linkPath(a, b)}
+                className={`auto-link${l.filter?.groups.some((g) => g.length) ? " auto-link--filtered" : ""}${flow ? " auto-link--flow" : ""}`}
+                style={flow ? { animationDelay: `${((a.x - 90) / 190) * 0.15}s` } : undefined}
+              />
+            );
           })}
         </svg>
         {scenario.links.map((l) => {
@@ -104,11 +116,14 @@ export function Canvas({
           const b = pos.get(l.to);
           if (!a || !b) return null;
           const filtered = !!l.filter?.groups.some((g) => g.length);
+          const st = run?.links.find((x) => x.from === l.from && x.to === l.to);
+          const blocked = filtered && !!st && st.in > 0 && st.passed === 0;
           return (
             <button
               key={`f${l.from}-${l.to}`}
               type="button"
-              className={`auto-filter${filtered ? " auto-filter--on" : ""}`}
+              data-coach={`filter-${l.from}-${l.to}`}
+              className={`auto-filter${filtered ? " auto-filter--on" : ""}${blocked ? " auto-filter--blocked" : ""}`}
               style={{ left: (a.x + b.x) / 2, top: (a.y + b.y) / 2 }}
               title={filtered ? `Filtr: ${l.filter?.label || "bez nazwy"}` : "Ustaw filtr"}
               aria-label={filtered ? `Filtr między modułem ${l.from} a ${l.to}: ${l.filter?.label || "bez nazwy"}` : `Ustaw filtr między modułem ${l.from} a ${l.to}`}
@@ -116,6 +131,11 @@ export function Canvas({
             >
               {filtered ? "⧩" : "⚲"}
               {filtered && l.filter?.label ? <span className="auto-filter__label">{l.filter.label}</span> : null}
+              {filtered && st ? (
+                <span className="auto-filter__count" title={`Przeszło ${st.passed} z ${st.in} pakietów`}>
+                  {st.passed}/{st.in}
+                </span>
+              ) : null}
             </button>
           );
         })}
@@ -128,7 +148,10 @@ export function Canvas({
             <div key={m.id} className={`auto-node${selected === m.id ? " auto-node--on" : ""}`} style={{ left: p.x, top: p.y }}>
               {b && (
                 <button
+                  key={`b${runKey}`}
                   type="button"
+                  data-coach={`bubble-${m.id}`}
+                  style={{ animationDelay: `${((p.x - 90) / 190) * 0.15}s` }}
                   className={`auto-bubble${b.errors ? " auto-bubble--error" : ""}`}
                   onClick={() => onBubble(m.id)}
                   title="Pokaż wejście i wyjście"
@@ -138,7 +161,7 @@ export function Canvas({
                   {b.errors ? " ⚠" : ""}
                 </button>
               )}
-              <button type="button" className={`auto-node__circle${isRouter ? " auto-node__circle--router" : ""}`} onClick={() => onOpen(m.id)} aria-label={`Moduł ${m.id}: ${moduleTitle(m)}`}>
+              <button type="button" data-coach={`module-${m.id}`} className={`auto-node__circle${isRouter ? " auto-node__circle--router" : ""}`} onClick={() => onOpen(m.id)} aria-label={`Moduł ${m.id}: ${moduleTitle(m)}`}>
                 <ModuleIcon module={m} size={isRouter ? 44 : 64} />
               </button>
               <span className="auto-node__n">{m.id}</span>
@@ -146,6 +169,7 @@ export function Canvas({
               {(!hasNext.has(m.id) || isRouter) && (
                 <button
                   type="button"
+                  data-coach={`add-${m.id}`}
                   className="auto-node__add"
                   onClick={() => onAddAfter(m.id)}
                   title={isRouter ? "Dodaj trasę" : "Dodaj kolejny moduł"}

@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.65.1] - 2026-12-02
+
+### Added
+- Symulator automatyzacji: wyjaśnienia błędów po ludzku (co się stało, jak naprawić) w wyniku przebiegu, w inspektorze modułu i przy włączaniu scenariusza, z przyciskami „👉 Pokaż gdzie” i „Otwórz ustawienia modułu”. Ostrzeżenie o filtrach, które nie przepuściły żadnego pakietu, i o scenariuszu kończącym się na wyzwalaczu; informacja o błędach obsłużonych ponowieniem.
+- Wskazywanie palcem: pulsująca obwódka, animowana dłoń i dymek. „👉 Pokaż gdzie” przy każdym kroku zadania i przy błędach; przewodnik „Jak to działa?” (5 miejsc), sam przy pierwszym otwarciu symulatora w przeglądarce.
+- Liczniki na filtrach po przebiegu (ile pakietów przeszło / ile dotarło), filtr bez przepustu na pomarańczowo.
+
+### Changed
+- Każde „Uruchom raz” jest widoczne: przycisk „Uruchom ponownie”, numer i godzina przebiegu, animacja baniek i przepływu po połączeniach, znacznik „wynik bez zmian”, gdy ten sam scenariusz daje ten sam wynik (model jest deterministyczny).
+- Pusty prompt zgłaszany przed limitem API (spójniejsze komunikaty).
+- Autozapis: po kilku nieudanych próbach (np. po aktualizacji symulatora) prośba o odświeżenie strony; szkic zostaje w przeglądarce i wraca po odświeżeniu.
+
 ## [0.65.0] - 2026-12-02
 
 ### Added

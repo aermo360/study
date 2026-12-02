@@ -267,5 +267,12 @@ describe("kroki zadań", () => {
       expect(used.filter((x) => !ids.has(x))).toEqual([]);
       expect([...ids].filter((x) => !used.includes(x))).toEqual([]);
     });
+    it(`${s.id}: każdy krok wie, gdzie pokazać palcem`, () => {
+      for (const st of s.steps) {
+        expect(st.where, st.title).toBeTruthy();
+        if (st.where!.startsWith("module:")) expect(Object.keys(MODULE_DEFS)).toContain(st.where!.slice(7));
+        else expect(["link:router", "run", "switch", "schedule", "data", "steps"]).toContain(st.where);
+      }
+    });
   }
 });

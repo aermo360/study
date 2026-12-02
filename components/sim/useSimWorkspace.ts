@@ -84,6 +84,7 @@ export function useSimWorkspace<D, I>({ backend, opened, onChanged, prefix }: { 
   const inflight = useRef<Promise<void> | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flushRef = useRef<() => Promise<void>>(async () => {});
+  const failRef = useRef(0);
 
   useEffect(() => {
     flushRef.current = async function flush(): Promise<void> {
@@ -103,11 +104,22 @@ export function useSimWorkspace<D, I>({ backend, opened, onChanged, prefix }: { 
           r = await backend.save(scenarioId, revRef.current, snapshot);
         } catch {
           setSaveState("error");
-          setMessage({ kind: "info", text: t("Brak połączenia z serwerem. Zmiany są bezpieczne w tej przeglądarce, ponawiam zapis…"), offline: true });
+          failRef.current++;
+          // Po kilku nieudanych próbach (np. po aktualizacji symulatora na serwerze) pomaga odświeżenie strony:
+          // kopia szkicu jest w localStorage i wraca sama po wczytaniu.
+          setMessage({
+            kind: "info",
+            text:
+              failRef.current >= 3
+                ? t("Nie mogę zapisać zmian na serwerze (być może symulator został zaktualizowany). Twoje zmiany są bezpieczne w tej przeglądarce: odśwież stronę (F5), a wrócą automatycznie.")
+                : t("Brak połączenia z serwerem. Zmiany są bezpieczne w tej przeglądarce, ponawiam zapis…"),
+            offline: true,
+          });
           timer.current = setTimeout(() => void flushRef.current(), RETRY_MS);
           return;
         }
         if (r.ok) {
+          failRef.current = 0;
           revRef.current = r.revision;
           savedRef.current = snapshot;
           if (docRef.current === snapshot) forget(id);

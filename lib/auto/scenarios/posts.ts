@@ -134,41 +134,47 @@ function checks(): AutoCheck[] {
 const STEPS: AutoStep[] = [
   {
     title: "Pobierz nowości z arkusza",
+    where: "module:sheets.searchRows",
     detail: ["Po harmonogramie: Arkusze Google → Pobierz wiersze → Ziarno · Marketing › Nowości.", "Uruchom raz: 5 pakietów, po jednym na kawę."],
     hint: "Każdy kolejny moduł wykona się 5 razy: tego właśnie chcemy (post dla każdej kawy).",
     checks: [],
   },
   {
     title: "Post w Gemini dla każdej kawy, na Slacka",
+    where: "module:gemini.text",
     detail: ["Gemini → Generuj tekst: w prompcie wstaw {{2.nazwa}}, {{2.pochodzenie}}, {{2.nuty}}.", "Slack → kanał #marketing, tekst: nazwa kawy i {{3.text}}."],
     hint: "Nazwa kawy w wiadomości na Slacku pomaga zespołowi wiedzieć, którego produktu dotyczy post.",
     checks: ["perProduct"],
   },
   {
     title: "Tylko fakty z arkusza",
+    where: "module:gemini.text",
     detail: ["Wstaw cenę {{2.cena_zl}} i napisz: cena dokładnie z danych.", "Instrukcja systemowa: nie wymyślaj faktów, korzystaj tylko z danych produktu."],
     hint: "Bez ceny model ją zgaduje, bez zasady dopisuje medale, których kawa nie ma.",
     checks: ["price", "facts"],
   },
   {
     title: "Format: długość i link",
+    where: "module:gemini.text",
     detail: ["W prompcie: maks. 300 znaków, na końcu link {{2.link}} i 3 hashtagi."],
     hint: "Konkretne liczby w poleceniu („maks. 300 znaków”) działają lepiej niż „krótko”.",
     checks: ["length", "link"],
   },
   {
     title: "Temperatura do tekstów kreatywnych",
+    where: "module:gemini.text",
     detail: ["Temperatura ok. 0,8 w module piszącym posty."],
     hint: "Uruchom przy temperaturze 0 i porównaj początki postów w inspektorze.",
     checks: ["variety"],
   },
   {
     title: "Do akceptacji, nie do publikacji",
+    where: "module:slack.message",
     detail: ["Posty tylko na Slack #marketing: człowiek czyta, poprawia i publikuje."],
     hint: "Żadnych maili ani innych kanałów w tym scenariuszu.",
     checks: ["approval"],
   },
-  { title: "Harmonogram", detail: ["Planowanie: co tydzień, piątek, 10:00."], hint: "Przełącznik WŁ./WYŁ. publikuje scenariusz i wysyła go do oceny.", checks: ["schedule"] },
+  { title: "Harmonogram", where: "schedule", detail: ["Planowanie: co tydzień, piątek, 10:00."], hint: "Przełącznik WŁ./WYŁ. publikuje scenariusz i wysyła go do oceny.", checks: ["schedule"] },
 ];
 
 export function posts(): AutoScenario {

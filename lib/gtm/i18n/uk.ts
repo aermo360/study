@@ -412,6 +412,8 @@ export const UK: Record<string, string> = {
   "Podgląd → Połącz, kliknij „Akceptuję wszystkie” w banerze.": "Попередній перегляд → Підключити, клікни «Akceptuję wszystkie» на банері.",
   "Podgląd → Połącz. Zanim klikniesz w baner, zobacz, które tagi już się uruchomiły.": "Попередній перегляд → Підключити. Перш ніж клікнеш на банер, подивися, які теги вже спрацювали.",
   "Podgląd → Połącz: Tag Assistant powinien znaleźć kontener {id}.": "Попередній перегляд → Підключити: Tag Assistant має знайти контейнер {id}.",
+  "Nie mogę zapisać zmian na serwerze (być może symulator został zaktualizowany). Twoje zmiany są bezpieczne w tej przeglądarce: odśwież stronę (F5), a wrócą automatycznie.": "Не вдається зберегти зміни на сервері (можливо, симулятор оновили). Твої зміни збережені в цьому браузері: онови сторінку (F5), і вони повернуться автоматично.",
+  "Pokaż gdzie": "Показати де",
   "Podpowiedź": "Підказка",
   "Podsumowanie": "Підсумок",
   "Pola „Wartość konwersji”, „Identyfikator transakcji” i „Kod waluty” ze zmiennych warstwy danych.": "Поля «Цінність конверсії», «Ідентифікатор транзакції» і «Код валюти» зі змінних рівня даних.",

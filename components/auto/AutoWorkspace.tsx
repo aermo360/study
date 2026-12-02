@@ -8,11 +8,13 @@ import { useSimWorkspace } from "@/components/sim/useSimWorkspace";
 import type { AutoBackend, OpenedAuto } from "@/lib/auto/api-types";
 import { runScenario, validateScenario, type Issue } from "@/lib/auto/engine";
 import type { StepProgress } from "@/lib/auto/grade";
-import { MODULE_DEFS, SCHEDULE_LABELS, newModule } from "@/lib/auto/modules";
+import { explainError } from "@/lib/auto/explain";
+import { APPS, MODULE_DEFS, SCHEDULE_LABELS, newModule } from "@/lib/auto/modules";
 import type { AutoDoc, Filter, Link, Module, ModuleType, Run, Scenario } from "@/lib/auto/model";
 import { stable } from "@/lib/gtm/stable";
 import { Canvas } from "./Canvas";
 import { AddModule, FilterEditor, ModuleEditor, ScheduleEditor } from "./editors";
+import { Coach, type CoachTarget } from "./Coach";
 import { Inspector, RunPanel } from "./RunPanel";
 
 type Adding = { after: number; insert: boolean } | null;
@@ -23,6 +25,47 @@ const ago = (iso: string) => {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleString("pl-PL", { dateStyle: "short", timeStyle: "short" });
 };
+
+/** Ostatni moduł ścieżki (tam zwykle dodaje się następny krok): liść o najwyższym numerze, inaczej wyzwalacz. */
+function lastLeaf(sc: Scenario): number {
+  const from = new Set(sc.links.map((l) => l.from));
+  const leaves = sc.modules.filter((m) => !from.has(m.id) || m.type === "flow.router").map((m) => m.id);
+  return leaves.length ? Math.max(...leaves) : (sc.modules[0]?.id ?? 1);
+}
+
+/** Miejsce kroku zadania na ekranie (patrz AutoStep.where) jako cel palca. */
+export function resolveWhere(sc: Scenario, where: string | undefined, title: string, text: string): CoachTarget {
+  const add = (msg: string): CoachTarget => ({ key: `add-${lastLeaf(sc)}`, title, text: msg });
+  if (!where) return add(text);
+  if (where.startsWith("module:")) {
+    const type = where.slice(7);
+    const m = sc.modules.find((x) => x.type === type);
+    const def = MODULE_DEFS[type as Module["type"]];
+    if (m) return { key: `module-${m.id}`, title, text: `Kliknij ten moduł, żeby otworzyć ustawienia. ${text}` };
+    return add(`Tego modułu jeszcze nie ma: kliknij „+” i wybierz „${def ? `${APPS[def.app].label} · ${def.label}` : type}”. ${text}`);
+  }
+  if (where === "link:router") {
+    const r = sc.modules.find((x) => x.type === "flow.router");
+    const l = r && sc.links.find((x) => x.from === r.id);
+    if (l) return { key: `filter-${l.from}-${l.to}`, title, text: `Kliknij lejek na połączeniu za routerem, żeby ustawić filtr trasy. ${text}` };
+    if (r) return { key: `add-${r.id}`, title, text: `Dodaj trasę: kliknij „+” przy routerze. ${text}` };
+    return add(`Najpierw dodaj Router: kliknij „+” i wybierz „Sterowanie przepływem · Router”. ${text}`);
+  }
+  return { key: where, title, text };
+}
+
+const TOUR_KEY = "study-auto-tour";
+
+function tourStops(sc: Scenario): CoachTarget[] {
+  const first = sc.modules[0]?.id ?? 1;
+  return [
+    { key: "steps", title: "Kroki i podpowiedzi", text: "Tu jest zadanie krok po kroku. Przy każdym kroku „👉 Pokaż gdzie” wskaże palcem, gdzie kliknąć, a „Sprawdź postęp” powie, co już działa." },
+    { key: `add-${lastLeaf(sc)}`, title: "Dodaj moduł", text: "„+” dodaje kolejny krok scenariusza, np. Gemini, router albo arkusz. Moduły łączą się same, od lewej do prawej." },
+    { key: `module-${first}`, title: "Ustawienia modułu", text: "Kliknięcie w kółko otwiera ustawienia. W polach przycisk „+ Wstaw” dodaje dane z wcześniejszych modułów, np. treść zgłoszenia." },
+    { key: "run", title: "Uruchom raz", text: "Test na danych testowych, bez oceny. Klikaj po każdej zmianie, ile razy chcesz: nad modułami pojawią się bańki z liczbą operacji, a na dole wynik i wyjaśnienia błędów." },
+    { key: "switch", title: "Włącz scenariusz", text: "Gdy wszystko działa: przełącznik WŁ. zapisuje wersję i wysyła ją do oceny. Każde kolejne włączenie obniża punkty o 10%, więc najpierw testuj." },
+  ];
+}
 
 function scheduleText(s: Scenario): string {
   const sc = s.schedule;
@@ -54,6 +97,21 @@ export function AutoWorkspace({ backend, opened, onBack, extra, onChanged }: { b
   const [progressBusy, setProgressBusy] = useState(false);
   const [progressError, setProgressError] = useState<string | null>(null);
   const [nextHidden, setNextHidden] = useState(false);
+  const [runN, setRunN] = useState(0);
+  const [runAt, setRunAt] = useState("");
+  const [runSame, setRunSame] = useState(false);
+  const lastSig = useRef("");
+  const [coach, setCoach] = useState<CoachTarget | null>(null);
+  const [tour, setTour] = useState<CoachTarget[] | null>(null);
+  const [tourI, setTourI] = useState(0);
+  const closeCoach = useCallback(() => {
+    setCoach(null);
+    setTour(null);
+  }, []);
+  const show = useCallback((t: CoachTarget) => {
+    setTour(null);
+    setCoach(t);
+  }, []);
   const docRef = useRef(ws.doc);
   useEffect(() => {
     docRef.current = ws.doc;
@@ -69,12 +127,38 @@ export function AutoWorkspace({ backend, opened, onBack, extra, onChanged }: { b
   const doRun = () => {
     const recs = recordId === "all" ? records : records.filter((r) => r.id === recordId);
     try {
-      setRun(runScenario(docRef.current.scenario, { records: recs }));
+      const r = runScenario(docRef.current.scenario, { records: recs });
+      // Podpis wyniku: ten sam scenariusz na tych samych danych daje ten sam wynik (model jest deterministyczny).
+      const sig = JSON.stringify([recordId, r.operations, r.sheets, r.slack, r.mail, r.crm, r.errors, r.links]);
+      setRunSame(sig === lastSig.current);
+      lastSig.current = sig;
+      setRun(r);
+      setRunN((n) => n + 1);
+      setRunAt(new Date().toLocaleTimeString("pl-PL"));
+      setInspect(null);
     } catch {
       setRun(null);
       ws.setMessage({ kind: "error", text: "Nie udało się uruchomić scenariusza." });
     }
   };
+
+  // Przewodnik przy pierwszym otwarciu symulatora w tej przeglądarce (po briefie).
+  useEffect(() => {
+    if (brief) return;
+    let seen = true;
+    try {
+      seen = localStorage.getItem(TOUR_KEY) === "1";
+      localStorage.setItem(TOUR_KEY, "1");
+    } catch {
+      /* prywatne okno: bez przewodnika */
+    }
+    if (seen) return;
+    const t = setTimeout(() => {
+      setTour(tourStops(docRef.current.scenario));
+      setTourI(0);
+    }, 400);
+    return () => clearTimeout(t);
+  }, [brief]);
 
   const checkProgress = async () => {
     setProgressBusy(true);
@@ -166,14 +250,23 @@ export function AutoWorkspace({ backend, opened, onBack, extra, onChanged }: { b
         <span className="gtm-learn__badge">Symulator do nauki</span>
         <span className="gtm-learn__title">{s.title}</span>
         <span className={`gtm-learn__save${ws.saveState === "error" ? " gtm-learn__save--error" : ""}`}>{saveLabel}</span>
-        <button type="button" onClick={() => setBrief(true)}>
+        <button type="button" data-coach="brief" onClick={() => setBrief(true)}>
           Brief
         </button>
         {s.steps.length > 0 && (
-          <button type="button" onClick={() => setStepsOpen(true)}>
+          <button type="button" data-coach="steps" onClick={() => setStepsOpen(true)}>
             Kroki i podpowiedzi
           </button>
         )}
+        <button
+          type="button"
+          onClick={() => {
+            setTour(tourStops(sc));
+            setTourI(0);
+          }}
+        >
+          Jak to działa?
+        </button>
         {ws.grade && (
           <button type="button" onClick={() => setReport(true)}>
             Ocena: {ws.grade.pct}%
@@ -216,6 +309,7 @@ export function AutoWorkspace({ backend, opened, onBack, extra, onChanged }: { b
           onAddAfter={(id) => setAdding({ after: id, insert: false })}
           onLink={setFilterLink}
           onBubble={setInspect}
+          runKey={runN}
         />
         {s.steps.length > 0 &&
           (nextHidden ? (
@@ -232,11 +326,26 @@ export function AutoWorkspace({ backend, opened, onBack, extra, onChanged }: { b
           ))}
       </div>
 
-      {run && <RunPanel run={run} records={records} onClose={() => setRun(null)} />}
+      {run && (
+        <RunPanel
+          run={run}
+          records={records}
+          scenario={sc}
+          runN={runN}
+          at={runAt}
+          same={runSame}
+          onShow={show}
+          onOpenModule={(id) => {
+            setSelected(id);
+            setEditing(id);
+          }}
+          onClose={() => setRun(null)}
+        />
+      )}
 
       <footer className="auto-toolbar">
-        <button type="button" className="auto-run-btn" onClick={doRun} title="Uruchom scenariusz na danych testowych (bez oceny)">
-          ▶ Uruchom raz
+        <button type="button" data-coach="run" className="auto-run-btn" onClick={doRun} title="Uruchom scenariusz na danych testowych (bez oceny)">
+          {runN ? "▶ Uruchom ponownie" : "▶ Uruchom raz"}
         </button>
         {formTrigger && (
           <select className="gtm-select auto-toolbar__select" value={recordId} onChange={(e) => setRecordId(e.target.value)} aria-label="Dane testowe do uruchomienia">
@@ -249,17 +358,17 @@ export function AutoWorkspace({ backend, opened, onBack, extra, onChanged }: { b
           </select>
         )}
         {formTrigger && (
-          <button type="button" className="gtm-btn gtm-btn--small" onClick={() => setDataOpen(true)}>
+          <button type="button" data-coach="data" className="gtm-btn gtm-btn--small" onClick={() => setDataOpen(true)}>
             Dane testowe
           </button>
         )}
         <span className="auto-toolbar__sep" />
-        <button type="button" className={`auto-switch${active ? " auto-switch--on" : ""}`} onClick={() => setSubmit(true)} title="Włącz scenariusz: zapisuje wersję i wysyła ją do oceny">
+        <button type="button" data-coach="switch" className={`auto-switch${active ? " auto-switch--on" : ""}`} onClick={() => setSubmit(true)} title="Włącz scenariusz: zapisuje wersję i wysyła ją do oceny">
           <span className="auto-switch__knob" />
           {active ? "WŁ." : "WYŁ."}
         </button>
         <span className="gtm-small">{active ? (changed ? "Zmiany nieopublikowane" : "Scenariusz włączony") : "Scenariusz wyłączony"}</span>
-        <button type="button" className="gtm-btn gtm-btn--small" onClick={() => setScheduleOpen(true)}>
+        <button type="button" data-coach="schedule" className="gtm-btn gtm-btn--small" onClick={() => setScheduleOpen(true)}>
           ⏱ {scheduleText(sc)}
         </button>
         <span style={{ flex: 1 }} />
@@ -312,6 +421,11 @@ export function AutoWorkspace({ backend, opened, onBack, extra, onChanged }: { b
             setSubmit(false);
             setEditing(id);
           }}
+          onShowModule={(id, title, text) => {
+            setSubmit(false);
+            ws.setIssues(null);
+            show({ key: `module-${id}`, title, text: `Kliknij ten moduł. ${text}` });
+          }}
           onClose={() => {
             setSubmit(false);
             ws.setIssues(null);
@@ -346,7 +460,36 @@ export function AutoWorkspace({ backend, opened, onBack, extra, onChanged }: { b
           )}
         </Modal>
       )}
-      {stepsOpen && <StepsPanel steps={s.steps} progress={progress} busy={progressBusy} error={progressError} onCheck={() => void checkProgress()} onClose={() => setStepsOpen(false)} />}
+      {stepsOpen && (
+        <StepsPanel
+          steps={s.steps}
+          progress={progress}
+          busy={progressBusy}
+          error={progressError}
+          onCheck={() => void checkProgress()}
+          onClose={() => setStepsOpen(false)}
+          onShow={(i) => {
+            const st = s.steps[i];
+            setStepsOpen(false);
+            show(resolveWhere(sc, st.where, `Krok ${i + 1}: ${st.title}`, st.detail[0] ?? st.hint));
+          }}
+        />
+      )}
+      {(coach || tour) && (
+        <Coach
+          target={tour ? (tour[tourI] ?? null) : coach}
+          onClose={closeCoach}
+          tour={
+            tour
+              ? {
+                  i: tourI,
+                  n: tour.length,
+                  onNext: () => setTourI((k) => k + 1),
+                }
+              : undefined
+          }
+        />
+      )}
     </div>
   );
 }
@@ -358,6 +501,7 @@ function PublishDialog({
   busy,
   serverIssues,
   onOpenModule,
+  onShowModule,
   onClose,
   onPublish,
   nextN,
@@ -366,6 +510,7 @@ function PublishDialog({
   busy: boolean;
   serverIssues: Issue[] | null;
   onOpenModule: (id: number) => void;
+  onShowModule: (id: number, title: string, text: string) => void;
   onClose: () => void;
   onPublish: (meta: { name: string; description: string }) => void;
   nextN: number;
@@ -413,12 +558,24 @@ function PublishDialog({
           <ul className="auto-msgs" style={{ padding: "8px 16px" }}>
             {issues.map((i, k) => (
               <li key={k} className={i.level === "error" ? "auto-msgs--error" : ""}>
+                <strong>
+                  {i.module ? `Moduł ${i.module}: ` : ""}
+                  {explainError(i.message).title}
+                </strong>
+                <p>{explainError(i.message).what}</p>
+                <p>
+                  <strong>Jak naprawić:</strong> {explainError(i.message).fix}
+                </p>
                 {i.module ? (
-                  <button type="button" className="gtm-btn gtm-btn--text gtm-btn--small" onClick={() => onOpenModule(i.module!)}>
-                    Moduł {i.module}
-                  </button>
-                ) : null}{" "}
-                {i.message}
+                  <div className="auto-explain__actions">
+                    <button type="button" className="gtm-btn gtm-btn--small" onClick={() => onShowModule(i.module!, explainError(i.message).title, explainError(i.message).fix)}>
+                      👉 Pokaż gdzie
+                    </button>
+                    <button type="button" className="gtm-btn gtm-btn--small" onClick={() => onOpenModule(i.module!)}>
+                      Otwórz ustawienia modułu {i.module}
+                    </button>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>

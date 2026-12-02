@@ -157,7 +157,11 @@ export type Run = {
   crm: CrmContact[];
   ai: AiCall[];
   errors: RunError[];
+  /** Ile pakietów dotarło do połączenia i ile przepuścił jego filtr (podgląd na płótnie). */
+  links: LinkStat[];
 };
+
+export type LinkStat = { from: number; to: number; in: number; passed: number };
 
 export const emptyRun = (): Run => ({
   operations: 0,
@@ -168,4 +172,5 @@ export const emptyRun = (): Run => ({
   crm: [],
   ai: [],
   errors: [],
+  links: [],
 });

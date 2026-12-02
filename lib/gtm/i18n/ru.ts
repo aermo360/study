@@ -412,6 +412,8 @@ export const RU: Record<string, string> = {
   "Podgląd → Połącz, kliknij „Akceptuję wszystkie” w banerze.": "Предварительный просмотр → Подключить, нажми «Akceptuję wszystkie» в баннере.",
   "Podgląd → Połącz. Zanim klikniesz w baner, zobacz, które tagi już się uruchomiły.": "Предварительный просмотр → Подключить. Прежде чем нажать на баннер, посмотри, какие теги уже сработали.",
   "Podgląd → Połącz: Tag Assistant powinien znaleźć kontener {id}.": "Предварительный просмотр → Подключить: Tag Assistant должен найти контейнер {id}.",
+  "Nie mogę zapisać zmian na serwerze (być może symulator został zaktualizowany). Twoje zmiany są bezpieczne w tej przeglądarce: odśwież stronę (F5), a wrócą automatycznie.": "Не удаётся сохранить изменения на сервере (возможно, симулятор обновили). Твои изменения сохранены в этом браузере: обнови страницу (F5), и они вернутся автоматически.",
+  "Pokaż gdzie": "Показать где",
   "Podpowiedź": "Подсказка",
   "Podsumowanie": "Сводка",
   "Pola „Wartość konwersji”, „Identyfikator transakcji” i „Kod waluty” ze zmiennych warstwy danych.": "Поля «Ценность конверсии», «Идентификатор транзакции» и «Код валюты» из переменных уровня данных.",

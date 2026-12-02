@@ -177,6 +177,8 @@ function execModule(x: Exec, m: Module, ctx: Ctx): Bundle[] {
     case "gemini.text":
     case "gemini.json": {
       const model = str(m, "model") === "pro" ? "pro" : "flash";
+      const prompt = str(m, "prompt");
+      if (!prompt.trim()) throw new Error("Pole „Prompt” jest wymagane.");
       // Limit zapytań: pierwsze wywołanie AI dla tego rekordu odbija się od limitu (HTTP 429).
       if (ctx.record?.rateLimit && !x.limited.has(ctx.recordId)) {
         x.limited.add(ctx.recordId);
@@ -190,8 +192,7 @@ function execModule(x: Exec, m: Module, ctx: Ctx): Bundle[] {
         });
         throw new Error("[429] Resource exhausted: przekroczono limit zapytań do modelu. Spróbuj ponownie za chwilę.");
       }
-      const prompt = str(m, "prompt");
-      if (!prompt.trim()) throw new Error("Pole „Prompt” jest wymagane.");
+
       const res = complete({
         mode: m.type === "gemini.json" ? "json" : "text",
         model,
@@ -370,6 +371,14 @@ function runModule(x: Exec, m: Module, ctx: Ctx): Bundle[] | null {
   }
 }
 
+function countLink(run: Run, l: Link, arrived: number, passed: number): void {
+  const st = run.links.find((s) => s.from === l.from && s.to === l.to);
+  if (st) {
+    st.in += arrived;
+    st.passed += passed;
+  } else run.links.push({ from: l.from, to: l.to, in: arrived, passed });
+}
+
 function visit(x: Exec, m: Module, ctxs: Ctx[]): void {
   if (!ctxs.length) return;
   let outs: Ctx[] = [];
@@ -397,11 +406,9 @@ function visit(x: Exec, m: Module, ctxs: Ctx[]): void {
   for (const l of next) {
     const target = x.scenario.modules.find((mm) => mm.id === l.to);
     if (!target) continue;
-    visit(
-      x,
-      target,
-      outs.filter((c) => filterOk(l.filter, c.values)),
-    );
+    const passed = outs.filter((c) => filterOk(l.filter, c.values));
+    countLink(x.run, l, outs.length, passed.length);
+    visit(x, target, passed);
   }
 }
 
@@ -438,7 +445,9 @@ export function runScenario(s: Scenario, opts: RunOptions = {}): Run {
       const next = s.links.filter((l) => l.from === trigger.id).sort((a, b) => a.to - b.to);
       for (const l of next) {
         const target = s.modules.find((m) => m.id === l.to);
-        if (target && filterOk(l.filter, start.values)) visit(x, target, [start]);
+        const ok = filterOk(l.filter, start.values);
+        countLink(run, l, 1, ok ? 1 : 0);
+        if (target && ok) visit(x, target, [start]);
       }
     } catch (e) {
       if (!(e instanceof StopRecord)) throw e;

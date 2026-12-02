@@ -11,6 +11,11 @@ export type AutoStep = {
   detail: string[];
   hint: string;
   checks: string[];
+  /**
+   * Gdzie pokazać palcem („Pokaż gdzie”): "module:<typ>" (moduł danego typu albo „+”, gdy go jeszcze nie ma),
+   * "link:router" (filtr trasy), albo klucz elementu: run, switch, schedule, data, steps.
+   */
+  where?: string;
 };
 
 export type AutoCheck = {

@@ -26,6 +26,7 @@ export function StepsPanel({
   error,
   onCheck,
   onClose,
+  onShow,
 }: {
   steps: GtmStep[];
   progress: StepProgress[] | null;
@@ -33,6 +34,8 @@ export function StepsPanel({
   error: string | null;
   onCheck: () => void;
   onClose: () => void;
+  /** Symulator z płótnem: „Pokaż gdzie” wskazuje palcem miejsce kroku. */
+  onShow?: (index: number) => void;
 }) {
   const t = useGt();
   const [open, setOpen] = useState<Record<number, boolean>>({});
@@ -77,6 +80,11 @@ export function StepsPanel({
               <button type="button" className="gtm-btn gtm-btn--text gtm-btn--small" onClick={() => setOpen((o) => ({ ...o, [i]: !o[i] }))}>
                 {open[i] ? t("Ukryj podpowiedź") : t("Podpowiedź")}
               </button>
+              {onShow && (
+                <button type="button" className="gtm-btn gtm-btn--text gtm-btn--small" onClick={() => onShow(i)}>
+                  👉 {t("Pokaż gdzie")}
+                </button>
+              )}
               {open[i] && <div className="gtm-step__hint">💡 {st.hint}</div>}
             </li>
           );
