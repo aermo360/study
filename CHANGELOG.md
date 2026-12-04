@@ -2,6 +2,19 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.68.0] - 2026-12-04
+
+### Added
+- Slajdy `PageAnatomy` (jedna podstrona Szprychy z ośmioma ponumerowanymi elementami, klik w legendzie podświetla element) i `GscMock` (makieta raportu Skuteczność z Search Console: kafelki włączają linie wykresu, tabela zapytań z wnioskiem).
+- Deck pem-seo: definicja ZMOT, część „Treści z AI: nie tylko tekst” (Google Labs, Flow, Flow Music, Genie, zasady prawne, pokaz na żywo), warsztat po bloku 1 „Szprycha poza tekstem” (pięć krótkich zadań zamiast jednego dużego), slajd o NAP, pokaz Search Console, omówienia Zadań A i B po ćwiczeniach.
+
+### Changed
+- pem-seo (163 slajdy): oś czasu przed historiami, E-E-A-T przeniesione do bloku o Google, mapa fraz na slajdzie tylko jako wzór (pełna po ćwiczeniu), Zadanie C (brief i artykuł) przeniesione do bloku 3 razem z Zadaniem B, numery telefonu Szprychy spójne z ćwiczeniem.
+- Symulator SEO i treści: czas zadań B i C 20 i 25 minut (razem jeden blok).
+
+### Fixed
+- PageRank na slajdzie: „Policz PageRank” mógł rzucić błąd, gdy pierwsza klatka animacji miała ujemny czas.
+
 ## [0.67.0] - 2026-12-04
 
 ### Added

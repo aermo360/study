@@ -7,7 +7,7 @@ import { DemoFrame } from "./DemoFrame";
 import { FlexLab } from "./FlexLab";
 import { Quiz } from "./Quiz";
 import { ScanDemo } from "./ScanDemo";
-import { ClusterMap, DayMap, PageRankGraph, SerpMock } from "./seo";
+import { ClusterMap, DayMap, GscMock, PageAnatomy, PageRankGraph, SerpMock } from "./seo";
 
 /**
  * Komponenty do zajęć o stronach WWW (app/slides-web.css): kod obok wyniku, okno przeglądarki,
@@ -205,4 +205,4 @@ export function Download({ href, label, note, open }: { href: string; label: str
   );
 }
 
-export const webComponents = { CodeDemo, Browser, Row, Anatomy, Download, Quiz, BoxModel, FlexLab, ScanDemo, DayMap, SerpMock, ClusterMap, PageRankGraph };
+export const webComponents = { CodeDemo, Browser, Row, Anatomy, Download, Quiz, BoxModel, FlexLab, ScanDemo, DayMap, SerpMock, ClusterMap, PageRankGraph, PageAnatomy, GscMock };

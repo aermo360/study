@@ -6,6 +6,8 @@ import {
   boxEdge,
   clusterLayout,
   dayState,
+  hopsAt,
+  rankAt,
   pageRank,
   pageRankSteps,
   parseCurrent,
@@ -130,5 +132,14 @@ describe("ClusterMap geometry", () => {
   it("clips a line to the box edge", () => {
     expect(boxEdge({ x: 0, y: 0, w: 100, h: 50 }, { x: 200, y: 0 })).toEqual({ x: 50, y: 0 });
     expect(boxEdge({ x: 0, y: 0, w: 100, h: 50 }, { x: 0, y: -300 })).toEqual({ x: 0, y: -25 });
+  });
+});
+
+describe("animation clock", () => {
+  // rAF bywa wcześniej niż performance.now(): ujemny czas nie może dać iteracji -1.
+  it("never returns a negative iteration or hop", () => {
+    expect(rankAt(-5)).toBe(0);
+    expect(hopsAt(-5)).toBe(0);
+    expect(Math.floor(rankAt(-0.1))).toBe(0);
   });
 });

@@ -28,9 +28,9 @@ const pct = (v: number) => `${(v * 100).toFixed(1).replace(".", ",")}%`;
 // ==== 1. Mapa dnia ==================================================================
 
 export const DAY_BLOCKS = [
-  { title: "Treści, które przyciągają", kind: "Ćwiczenie", task: "Brief i artykuł" },
+  { title: "Treści, które przyciągają", kind: "Ćwiczenie", task: "Szprycha poza tekstem" },
   { title: "Gdzie szukają klienci: Google", kind: "Ćwiczenie", task: "Frazy i intencje" },
-  { title: "Strona, którą się czyta", kind: "Ćwiczenie", task: "Optymalizacja podstrony" },
+  { title: "Strona, którą się czyta", kind: "Ćwiczenie", task: "Podstrona i artykuł" },
   { title: "Zaufanie, lokalnie, AI i pomiar", kind: "Gra", task: "Bitwa o TOP 1" },
 ] as const;
 
@@ -955,7 +955,8 @@ const RANK_SLOW = 8;
 const RANK_SLOW_MS = 520;
 const RANK_FAST_MS = 60;
 const RANK_MS = RANK_SLOW * RANK_SLOW_MS + (ITER - RANK_SLOW) * RANK_FAST_MS;
-function rankAt(t: number): number {
+export function rankAt(t: number): number {
+  t = Math.max(0, t);
   if (t < RANK_SLOW * RANK_SLOW_MS) return t / RANK_SLOW_MS;
   return Math.min(ITER, RANK_SLOW + (t - RANK_SLOW * RANK_SLOW_MS) / RANK_FAST_MS);
 }
@@ -965,7 +966,8 @@ const SURF_SLOW = 7;
 const SURF_SLOW_MS = 750;
 const SURF_FAST_MS = 7000;
 const SURF_MS = SURF_SLOW * SURF_SLOW_MS + SURF_FAST_MS;
-function hopsAt(t: number): number {
+export function hopsAt(t: number): number {
+  t = Math.max(0, t);
   if (t < SURF_SLOW * SURF_SLOW_MS) return t / SURF_SLOW_MS;
   const f = Math.min(1, (t - SURF_SLOW * SURF_SLOW_MS) / SURF_FAST_MS);
   return Math.min(HOPS, SURF_SLOW + (HOPS - SURF_SLOW) * f * f);
@@ -980,7 +982,9 @@ function useElapsed(key: string, active: boolean, total: number): number {
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const t = reduce ? total : Math.min(total, now - start);
+      // Znacznik rAF bywa wcześniejszy niż performance.now() z efektu: bez Math.max czas wychodził ujemny
+      // i graf sięgał do iteracji -1 (błąd po kliknięciu „Policz PageRank”).
+      const t = reduce ? total : Math.min(total, Math.max(0, now - start));
       setState({ key, t });
       if (t < total) raf = requestAnimationFrame(tick);
     };
@@ -1133,6 +1137,251 @@ export function PageRankGraph({ title }: { title?: string }) {
         ))}
         {dot && <circle className="pr__dot" data-tele={dot.tele ? "" : undefined} cx={dot.x} cy={dot.y} r={16} />}
       </svg>
+    </div>
+  );
+}
+
+// ==== 5. Anatomia podstrony =========================================================
+
+/** Osiem elementów podstrony Szprychy, numery jak na liście kontrolnej w bloku 3. */
+export const ANATOMY_PARTS = [
+  "Title",
+  "Opis (meta description)",
+  "Adres URL",
+  "Nagłówki H1 i H2",
+  "Pierwszy ekran i treść",
+  "Link wewnętrzny",
+  "Obraz z opisem alt",
+  "Dane strukturalne",
+] as const;
+
+function Pin({ n, label }: { n: number; label?: boolean }) {
+  return (
+    <span className="pa__pin" data-n={n}>
+      <b>{n}</b>
+      {label && <em>{ANATOMY_PARTS[n - 1]}</em>}
+    </span>
+  );
+}
+
+/**
+ * Jedna podstrona Szprychy z ponumerowanymi elementami: po lewej wynik w Google (1–3),
+ * po prawej strona w przeglądarce (4–7) i kod, którego klient nie widzi (8).
+ * Kliknięcie numeru w legendzie podświetla element (stan zsynchronizowany z oknem prelegenta).
+ */
+export function PageAnatomy() {
+  const [on, setOn] = useSyncedState<number>("page-anatomy", 0);
+  const lit = (n: number) => (on === n ? "" : undefined);
+  return (
+    <div className="pa" data-lit={on ? "" : undefined}>
+      <div className="pa__col">
+        <div className="pa__label">W wynikach Google</div>
+        <div className="pa__serp">
+          <div className="pa__el" data-on={lit(3)}>
+            <Pin n={3} />
+            <div className="serp__site">
+              <Fav name="Szprycha" />
+              <b>Szprycha</b>
+              <small>szprycha.pl › serwis-rowerowy-wroclaw</small>
+            </div>
+          </div>
+          <div className="pa__el" data-on={lit(1)}>
+            <Pin n={1} />
+            <div className="serp__title">Serwis rowerowy Wrocław: przegląd od 99 zł | Szprycha</div>
+          </div>
+          <div className="pa__el" data-on={lit(2)}>
+            <Pin n={2} />
+            <p className="serp__desc">Przegląd roweru od 99 zł, gotowy w 48 h. Krzyki, ul. Powstańców Śląskich 95. Umów wizytę online albo zadzwoń.</p>
+          </div>
+        </div>
+        <div className="pa__label">W kodzie, niewidoczne dla klienta</div>
+        <div className="pa__el pa__code" data-on={lit(8)}>
+          <Pin n={8} />
+          <code>
+            {'{ "@type": "BicycleStore",'}
+            <br />
+            {'  "name": "Szprycha",'}
+            <br />
+            {'  "telephone": "+48 71 123 45 67" }'}
+          </code>
+        </div>
+      </div>
+      <div className="pa__col">
+        <div className="pa__label">Na stronie</div>
+        <div className="pa__browser">
+          <div className="pa__bar">
+            <i />
+            <i />
+            <i />
+            <span>szprycha.pl/serwis-rowerowy-wroclaw</span>
+          </div>
+          <div className="pa__page">
+            <div className="pa__el" data-on={lit(4)}>
+              <Pin n={4} />
+              <div className="pa__h1">Serwis rowerowy we Wrocławiu</div>
+            </div>
+            <div className="pa__el" data-on={lit(5)}>
+              <Pin n={5} />
+              <p>
+                <strong>Przegląd od 99 zł, rower gotowy w 48 h.</strong> Naprawiamy rowery miejskie, górskie i elektryczne na Krzykach.
+              </p>
+            </div>
+            <div className="pa__row">
+              <div className="pa__el pa__img" data-on={lit(7)}>
+                <Pin n={7} />
+                <span className="pa__photo" aria-hidden>
+                  🚲
+                </span>
+                <small>alt: mechanik centruje koło w warsztacie Szprychy</small>
+              </div>
+              <div className="pa__side">
+                <div className="pa__h2">Cennik</div>
+                <ul>
+                  <li>Przegląd podstawowy: 99 zł</li>
+                  <li>Przegląd pełny: 199 zł</li>
+                  <li>Centrowanie koła: 40 zł</li>
+                </ul>
+                <div className="pa__el" data-on={lit(6)}>
+                  <Pin n={6} />
+                  <span className="pa__link">Zobacz pełny cennik →</span>
+                </div>
+              </div>
+            </div>
+            <span className="pa__cta">Umów wizytę</span>
+          </div>
+        </div>
+      </div>
+      <ol className="pa__legend" aria-label="Elementy podstrony">
+        {ANATOMY_PARTS.map((p, i) => (
+          <li key={p}>
+            <button type="button" aria-pressed={on === i + 1} onClick={() => setOn(on === i + 1 ? 0 : i + 1)}>
+              <b>{i + 1}</b> {p}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+// ==== 6. Search Console: raport Skuteczność ========================================
+
+type GscMetric = "clicks" | "impr" | "ctr" | "pos";
+export const GSC_DAYS = 90;
+
+/** Dzienne dane przykładowe (deterministyczne): wiosną rośnie zainteresowanie serwisem. */
+export function gscSeries(days = GSC_DAYS): { clicks: number; impr: number; pos: number }[] {
+  const r = rng(2026);
+  return Array.from({ length: days }, (_, d) => {
+    const season = 1 + d / days; // ruch rośnie w stronę sezonu
+    const weekend = d % 7 === 5 || d % 7 === 6 ? 0.7 : 1;
+    const impr = Math.round(420 * season * weekend * (0.85 + r() * 0.3));
+    const pos = 16 - (d / days) * 3.5 + (r() - 0.5) * 1.6;
+    const ctr = 0.018 + (d / days) * 0.012 + (r() - 0.5) * 0.006;
+    return { clicks: Math.max(1, Math.round(impr * ctr)), impr, pos };
+  });
+}
+
+/** Sumy jak w kafelkach Search Console: kliknięcia, wyświetlenia, CTR i średnia pozycja ważona wyświetleniami. */
+export function gscTotals(rows: { clicks: number; impr: number; pos: number }[]) {
+  const clicks = rows.reduce((a, r) => a + r.clicks, 0);
+  const impr = rows.reduce((a, r) => a + r.impr, 0);
+  const pos = rows.reduce((a, r) => a + r.pos * r.impr, 0) / (impr || 1);
+  return { clicks, impr, ctr: clicks / (impr || 1), pos };
+}
+
+const nf = (v: number) => v.toLocaleString("pl-PL");
+const GSC_QUERIES: [string, number, number, number, string][] = [
+  ["serwis rowerowy wrocław", 312, 6400, 4.1, "Pozycja 3–5, CTR 4,9%: sprawdź title i opis"],
+  ["szprycha", 205, 372, 1.0, "Zapytanie o markę: klienci już nas znają"],
+  ["przegląd roweru cena", 96, 2900, 6.8, "Klienci gotowi do zakupu: pilnuj cennika"],
+  ["rozmiar ramy roweru", 41, 9800, 17.3, "Pozycja 11–20: rozbudować, linki wewnętrzne"],
+  ["centrowanie koła wrocław", 28, 610, 3.2, "Mała fraza, dobry CTR"],
+];
+
+/**
+ * Makieta raportu Skuteczność z Search Console na danych przykładowych Szprychy:
+ * cztery kafelki (klik włącza i wyłącza linię jak w GSC), wykres 90 dni i tabela zapytań z wnioskiem.
+ */
+export function GscMock() {
+  const [shown, setShown] = useSyncedState<GscMetric[]>("gsc-mock", ["clicks", "impr"]);
+  const uid = svgId(useId());
+  const rows = useMemo(() => gscSeries(), []);
+  const t = gscTotals(rows);
+  const tiles: { id: GscMetric; label: string; value: string }[] = [
+    { id: "clicks", label: "Łączna liczba kliknięć", value: nf(t.clicks) },
+    { id: "impr", label: "Łączna liczba wyświetleń", value: nf(t.impr) },
+    { id: "ctr", label: "Średni CTR", value: `${(t.ctr * 100).toFixed(1).replace(".", ",")}%` },
+    { id: "pos", label: "Średnia pozycja", value: t.pos.toFixed(1).replace(".", ",") },
+  ];
+  const W = 1000;
+  const H = 200;
+  const line = (vals: number[], invert = false) => {
+    const max = Math.max(...vals);
+    const min = Math.min(...vals);
+    return vals
+      .map((v, i) => {
+        const y = invert ? ((v - min) / (max - min || 1)) * H : H - ((v - min) / (max - min || 1)) * H;
+        return `${i ? "L" : "M"}${((i / (vals.length - 1)) * W).toFixed(1)} ${(y * 0.9 + H * 0.05).toFixed(1)}`;
+      })
+      .join(" ");
+  };
+  const series: Record<GscMetric, number[]> = {
+    clicks: rows.map((r) => r.clicks),
+    impr: rows.map((r) => r.impr),
+    ctr: rows.map((r) => r.clicks / r.impr),
+    pos: rows.map((r) => r.pos),
+  };
+  const toggle = (id: GscMetric) => setShown(shown.includes(id) ? shown.filter((x) => x !== id) : [...shown, id]);
+  return (
+    <div className="gsc">
+      <div className="gsc__head">
+        <b>Skuteczność w wynikach wyszukiwania</b>
+        <span>szprycha.pl · ostatnie 3 miesiące · dane przykładowe</span>
+      </div>
+      <div className="gsc__tiles">
+        {tiles.map((x) => (
+          <button key={x.id} type="button" className="gsc__tile" data-m={x.id} aria-pressed={shown.includes(x.id)} onClick={() => toggle(x.id)}>
+            <small>{x.label}</small>
+            <b>{x.value}</b>
+          </button>
+        ))}
+      </div>
+      <svg className="gsc__chart" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-labelledby={`${uid}-t`}>
+        <title id={`${uid}-t`}>Wykres dzienny z wybranych wskaźników</title>
+        {[0.25, 0.5, 0.75].map((f) => (
+          <line key={f} className="gsc__grid" x1="0" x2={W} y1={H * f} y2={H * f} />
+        ))}
+        {tiles
+          .filter((x) => shown.includes(x.id))
+          .map((x) => (
+            <path key={x.id} className="gsc__line" data-m={x.id} d={line(series[x.id], x.id === "pos")} vectorEffect="non-scaling-stroke" />
+          ))}
+      </svg>
+      <table className="gsc__table">
+        <thead>
+          <tr>
+            <th>Najczęstsze zapytania</th>
+            <th>Kliknięcia</th>
+            <th>Wyświetlenia</th>
+            <th>CTR</th>
+            <th>Pozycja</th>
+            <th>Co z tego wynika</th>
+          </tr>
+        </thead>
+        <tbody>
+          {GSC_QUERIES.map(([q, c, i, p, why]) => (
+            <tr key={q}>
+              <td>{q}</td>
+              <td>{nf(c)}</td>
+              <td>{nf(i)}</td>
+              <td>{`${((c / i) * 100).toFixed(1).replace(".", ",")}%`}</td>
+              <td>{p.toFixed(1).replace(".", ",")}</td>
+              <td className="gsc__why">{why}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
