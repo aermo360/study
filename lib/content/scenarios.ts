@@ -45,15 +45,18 @@ export type ContentScenario = {
   start: ContentDoc;
   reference: ContentDoc;
   checks: ContentCheck[];
+  /** Zadania na kartach: wszystkie poprawne odpowiedzi (tylko serwer i panel prowadzącego). */
+  accepted?: Record<string, string[]>;
 };
 
-export type PublicContentScenario = Omit<ContentScenario, "reference" | "checks">;
+export type PublicContentScenario = Omit<ContentScenario, "reference" | "checks" | "accepted">;
 export type ContentScenarioSummary = { id: string; title: string; lead: string; kind: ContentScenario["kind"]; minutes: number; maxPoints: number };
 
 export function publicContentScenario(s: ContentScenario): PublicContentScenario {
   const p: Partial<ContentScenario> = { ...s };
   delete p.reference;
   delete p.checks;
+  delete p.accepted;
   return p as PublicContentScenario;
 }
 

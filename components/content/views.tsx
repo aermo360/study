@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { coverage, stats } from "@/lib/content/analyze";
 import { ARTICLE_TOPICS, auditArticle, auditPage, auditScore, type AuditItem } from "@/lib/content/audit";
-import { PAGES } from "@/lib/content/keywords";
+import { PAGES } from "@/lib/content/model";
 import { INTENT_LABELS, type ArticleDoc, type Intent, type KeywordDoc, type KeywordRow, type PageDoc } from "@/lib/content/model";
 import { AuditPanel, MarkdownEditor, PhonePage, SerpSnippet } from "./preview";
 

@@ -94,6 +94,7 @@ describe("zadania na kartach", () => {
       const p = publicContentScenario(s);
       expect(p).not.toHaveProperty("reference");
       expect(p).not.toHaveProperty("checks");
+      expect(p).not.toHaveProperty("accepted");
       const pub = JSON.stringify(p);
       expect(pub).not.toContain('"hints"');
       expect(pub).not.toContain('"key"');
@@ -140,4 +141,42 @@ describe("wyniki w Google dla podstron", () => {
       expect(failing("seo-snippets", d)).toEqual([id]);
     });
   }
+});
+
+describe("reguły wyników w Google: naturalne polskie tytuły", () => {
+  it("fraza z odmianą, interpunkcją i krótkim słowem przechodzi", async () => {
+    const { keywordUpFront } = await import("./snippet-rules");
+    expect(keywordUpFront("Rowery gravel – 40 modeli od 3500 zł | Szprycha", "rower gravel")).toBe(true);
+    expect(keywordUpFront("Przegląd roweru – cena od 99 zł | Szprycha", "przegląd roweru cena")).toBe(true);
+    expect(keywordUpFront("Naprawa rowerów elektrycznych Wrocław | Szprycha", "naprawa roweru elektrycznego wrocław")).toBe(true);
+    expect(keywordUpFront("Sklep rowerowy we Wrocławiu | Szprycha", "sklep rowerowy wrocław")).toBe(true);
+    expect(keywordUpFront("Serwis rowerowy na Krzykach | Szprycha", "serwis rowerowy krzyki")).toBe(true);
+    expect(keywordUpFront("Jak przygotować rower do zimy | Szprycha", "jak przygotować rower na zimę")).toBe(true);
+    expect(keywordUpFront("Szprycha: sklep rowerowy Wrocław", "sklep rowerowy wrocław")).toBe(true);
+  });
+  it("fraza daleko w tytule albo bez kluczowego słowa nie przechodzi", async () => {
+    const { keywordUpFront } = await import("./snippet-rules");
+    expect(keywordUpFront("Cennik serwisu – przegląd roweru cena | Szprycha", "przegląd roweru cena")).toBe(false);
+    expect(keywordUpFront("Sklep", "sklep rowerowy wrocław")).toBe(false);
+    expect(keywordUpFront("Serwis Szprycha", "serwis rowerowy krzyki")).toBe(false);
+  });
+  it("wezwanie do działania: rozkazujące formy tak, przymiotniki nie", async () => {
+    const { SNIPPET_RULES, SNIPPET_PAGES } = await import("./snippet-rules");
+    const cta = SNIPPET_RULES.find((r) => r.id === "cta")!;
+    const t = (meta: string) => cta.test({ title: "x", meta }, SNIPPET_PAGES[0], []);
+    expect(t("Rezerwuj termin online albo dzwoń.")).toBe(true);
+    expect(t("Odwiedź nas na Krzykach.")).toBe(true);
+    expect(t("Umów się na przegląd.")).toBe(true);
+    expect(t("Sprawdzony serwis od 2012 roku.")).toBe(false);
+  });
+});
+
+describe("zadania na kartach: podpowiedzi", () => {
+  it("puste karty są tylko liczone, bez podpowiedzi", () => {
+    const s = contentScenario("c-zmot")!;
+    const g = gradeDoc(s, { decide: { answers: {} } });
+    const fix = g.items[0].fix;
+    expect(fix).toContain("Bez odpowiedzi: 10");
+    expect(fix).not.toContain("„");
+  });
 });

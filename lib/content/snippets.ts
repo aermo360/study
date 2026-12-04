@@ -8,7 +8,7 @@ import { SNIPPET_PAGES, SNIPPET_RULES, get } from "./snippet-rules";
 import { CLIENT_INFO, type ContentCheck, type ContentScenario } from "./scenarios";
 
 const RULE_TEXT: Record<string, { why: string; fix: string; where: string }> = {
-  kw: { why: "Fraza z przodu tytułu pokazuje Google i człowiekowi, że strona odpowiada dokładnie na to zapytanie; Google pogrubia ją w wyniku.", fix: "Zacznij tytuł od frazy podstrony (najwyżej jedno krótkie słowo przed nią).", where: "snip-list" },
+  kw: { why: "Fraza z przodu tytułu pokazuje Google i człowiekowi, że strona odpowiada dokładnie na to zapytanie; Google pogrubia ją w wyniku.", fix: "Zacznij tytuł od frazy podstrony. Odmiana („rowery”, „we Wrocławiu”) i jedno słowo wtrącone między słowa frazy są w porządku.", where: "snip-list" },
   brand: { why: "Marka na końcu tytułu buduje rozpoznawalność i odróżnia wynik od konkurencji.", fix: "Dodaj na końcu „| Szprycha”.", where: "snip-list" },
   fit: { why: "Za długi tytuł Google ucina „…”, a za krótki opis zastępuje przypadkowym fragmentem strony.", fix: `Tytuł do ${TITLE_PX} px (patrz licznik), opis co najmniej 100 znaków i do ${META_PX} px.`, where: "snip-list" },
   facts: { why: "Konkret (cena, czas, miejsce, liczba) wyróżnia wynik i odpowiada na pytanie, zanim ktoś kliknie.", fix: "Wstaw do opisu jeden z faktów podanych przy podstronie.", where: "snip-list" },
@@ -51,11 +51,11 @@ const START: ContentDoc = {
 const REFERENCE: ContentDoc = {
   snippets: {
     items: {
-      home: { title: "Sklep rowerowy Wrocław – serwis i gravel | Szprycha", meta: "Serwis i sklep w jednym miejscu na Krzykach: rowery gravel i miejskie, przegląd od 99 zł. Od 2014 roku. Wpadnij albo umów wizytę online." },
-      cennik: { title: "Przegląd roweru cena – od 99 zł, cennik 2026 | Szprycha", meta: "Przegląd od 99 zł, wymiana łańcucha 49 zł, naprawa w 48 h. Wycena przed naprawą, bez niespodzianek. Sprawdź pełny cennik i umów wizytę." },
+      home: { title: "Sklep rowerowy Wrocław – serwis i gravel | Szprycha", meta: "Serwis i sklep w jednym miejscu na Krzykach: rowery gravel i miejskie, przegląd od 99 zł. Od 2012 roku. Wpadnij albo umów wizytę online." },
+      cennik: { title: "Przegląd roweru – cena od 99 zł, cennik 2026 | Szprycha", meta: "Przegląd od 99 zł, wymiana łańcucha 49 zł, naprawa w 48 h. Wycena przed naprawą, bez niespodzianek. Sprawdź pełny cennik i umów wizytę." },
       gravel: { title: "Rower gravel – 40 modeli od 3500 zł | Szprycha", meta: "40 rowerów gravel od 3500 zł, jazda próbna na miejscu i pierwszy przegląd gratis. Raty 0%. Zobacz modele i zarezerwuj jazdę próbną." },
       ebike: { title: "Naprawa roweru elektrycznego Wrocław | Szprycha", meta: "Diagnostyka silnika i baterii Bosch i Shimano Steps, wycena w 24 h, odbiór roweru z domu. Zadzwoń albo umów naprawę online." },
-      kontakt: { title: "Serwis rowerowy Krzyki – kontakt i dojazd | Szprycha", meta: "Powstańców Śląskich 95, pon.–pt. 9–18, sob. 10–14. Parking od ul. Gajowickiej. Zadzwoń: 71 123 45 67 albo zarezerwuj termin online." },
+      kontakt: { title: "Serwis rowerowy Krzyki – kontakt i dojazd | Szprycha", meta: "Powstańców Śląskich 95, pon.–pt. 10–18, sob. 10–14. Parking od ul. Gajowickiej. Zadzwoń: 71 123 45 67 albo zarezerwuj termin online." },
       zima: { title: "Jak przygotować rower na zimę? 7 kroków | Szprycha", meta: "7 kroków na 30 minut od mechaników Szprychy: mycie, smar, opony, światła i przechowywanie. Pobierz listę do wydruku i przejdź ją z nami." },
     },
   },
@@ -73,7 +73,7 @@ export function snippetsTask(): ContentScenario {
     client: CLIENT_INFO,
     brief: {
       paragraphs: [
-        "Pięć podstron Szprychy ma w wynikach Google tytuły „Cennik”, „Sklep”, „Usługi” i ten sam opis „Zapraszamy do zapoznania się z naszą ofertą”. Poradnik ma tytuł, którego połowę ucina Google.",
+        "Podstrony Szprychy mają w wynikach Google tytuły „Strona główna”, „Cennik”, „Sklep”, „Usługi” i „Kontakt”. Trzy mają ten sam opis „Zapraszamy do zapoznania się z naszą ofertą.”, dwie nie mają opisu wcale. Poradnik ma tytuł, którego połowę ucina Google.",
         "Napisz dla każdej podstrony title i opis. Przy każdej masz frazę i fakty z firmy, a obok podgląd wyniku w Google na żywo.",
       ],
       requirements: [

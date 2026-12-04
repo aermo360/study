@@ -147,8 +147,8 @@ export function DecideView({ sections, doc, onChange }: { sections: DecideSectio
         const given = sec.items.reduce((a, i) => a + itemFields(sec, i).filter((f) => answers[answerKey(i.id, f.id)]).length, 0);
         const single = sec.items.every((i) => itemFields(sec, i).length === 1) ? itemFields(sec, sec.items[0])[0] : null;
         return (
-          <section key={sec.id} className="ct-card dc-sec" data-coach={`sec-${sec.id}`}>
-            <div className="dc-sec__head">
+          <section key={sec.id} className="ct-card dc-sec">
+            <div className="dc-sec__head" data-coach={`sec-${sec.id}`}>
               <h3>{sec.title}</h3>
               <span className={`dc-count${given === total ? " is-done" : ""}`}>
                 {given} / {total}
@@ -176,8 +176,8 @@ export function SnippetsView({ pages, doc, onChange }: { pages: SnippetPage[]; d
   const set = (id: string, patch: Partial<{ title: string; meta: string }>) => onChange({ items: { ...items, [id]: { ...(items[id] ?? { title: "", meta: "" }), ...patch } } });
   const okCount = pages.reduce((a, p, i) => a + SNIPPET_RULES.filter((r) => r.test(all[i], p, all)).length, 0);
   return (
-    <div className="dc-root" data-coach="snip-list">
-      <div className="ct-card dc-sec">
+    <div className="dc-root">
+      <div className="ct-card dc-sec" data-coach="snip-list">
         <div className="dc-sec__head">
           <h3>Sześć podstron, sześć wyników w Google</h3>
           <span className={`dc-count${okCount === pages.length * SNIPPET_RULES.length ? " is-done" : ""}`}>

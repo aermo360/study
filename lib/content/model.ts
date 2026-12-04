@@ -93,3 +93,14 @@ export type KeywordRow = {
   /** Co widać w wynikach Google (podpowiedź do intencji). */
   serp: string[];
 };
+
+/** Podstrony, do których można przypisać klaster. */
+export const PAGES = [
+  { value: "/", label: "Strona główna (/)" },
+  { value: "/serwis-rowerowy-wroclaw", label: "Serwis (/serwis-rowerowy-wroclaw)" },
+  { value: "/cennik", label: "Cennik (/cennik)" },
+  { value: "/sklep/rowery-gravel", label: "Sklep: rowery gravel (/sklep/rowery-gravel)" },
+  { value: "/sklep/akcesoria", label: "Sklep: akcesoria (/sklep/akcesoria)" },
+  { value: "/kontakt", label: "Kontakt i dojazd (/kontakt)" },
+  { value: "new", label: "Nowy artykuł na blogu" },
+];

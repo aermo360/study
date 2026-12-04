@@ -6,16 +6,8 @@ import type { Intent, KeywordRow } from "./model";
 
 export type KeywordTruth = KeywordRow & { intents: Intent[]; group: string; value: 1 | 2 | 3 };
 
-/** Podstrony, do których można przypisać klaster. */
-export const PAGES = [
-  { value: "/", label: "Strona główna (/)" },
-  { value: "/serwis-rowerowy-wroclaw", label: "Serwis (/serwis-rowerowy-wroclaw)" },
-  { value: "/cennik", label: "Cennik (/cennik)" },
-  { value: "/sklep/rowery-gravel", label: "Sklep: rowery gravel (/sklep/rowery-gravel)" },
-  { value: "/sklep/akcesoria", label: "Sklep: akcesoria (/sklep/akcesoria)" },
-  { value: "/kontakt", label: "Kontakt i dojazd (/kontakt)" },
-  { value: "new", label: "Nowy artykuł na blogu" },
-];
+/** Podstrony do przypisania klastra są w model.ts (bez klucza odpowiedzi, bezpieczne dla klienta). */
+export { PAGES } from "./model";
 
 /** Grupa tematyczna → podstrony, które są dobrym celem dla jej fraz. */
 export const GROUP_PAGES: Record<string, string[]> = {
@@ -71,7 +63,7 @@ export const KEYWORDS: KeywordTruth[] = [
   k("lampka rowerowa ładowana usb", 2400, 42, 0.6, ["🛒 Zakupy: lampki USB od 49 zł", "Ranking lampek rowerowych"], ["transactional", "commercial"], "akcesoria", 2),
   k("kask rowerowy damski", 1600, 48, 0.7, ["🛒 Zakupy: kaski damskie", "Kategorie sklepów: kaski"], ["transactional"], "akcesoria", 2),
   k("błotniki do roweru gravel", 390, 16, 0.5, ["🛒 Zakupy: błotniki gravel", "Jakie błotniki pasują do gravela?"], ["transactional", "commercial"], "akcesoria", 2),
-  k("szprycha wrocław", 210, 2, 0.2, ["Szprycha – serwis i sklep rowerowy (strona)", "📍 Profil firmy: opinie 4,8"], ["navigational"], "marka", 3),
+  k("szprycha wrocław", 210, 2, 0.2, ["Szprycha – serwis i sklep rowerowy (strona)", "📍 Profil firmy: opinie 4,6"], ["navigational"], "marka", 3),
   k("szprycha serwis godziny otwarcia", 70, 1, 0.1, ["📍 Profil firmy: otwarte do 18:00", "Szprycha – kontakt i dojazd"], ["navigational", "local"], "marka", 3),
 ];
 

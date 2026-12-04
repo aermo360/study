@@ -21,15 +21,21 @@ const summary = (s: ContentScenario): ContentScenarioSummary => ({ id: s.id, tit
 
 export const CONTENT_SCENARIO_LIST: ContentScenarioSummary[] = allContent().filter((s) => s.ready).map(summary);
 
+const B1 = ["c-zmot", "c-lejek", "c-kalendarz", "c-glos", "c-brief"];
+const B2 = ["seo-keywords"];
+const B3 = ["seo-page", "seo-snippets"];
+const B4 = ["c-nap", "c-opinie", "c-linki", "c-gsc"];
+
 export const CONTENT_PRESETS: { id: string; label: string; scenarios: string[] }[] = [
   {
     id: "pwr-seo-day",
     label: "PWr: cały dzień (12 zadań w 4 blokach)",
-    scenarios: ["c-zmot", "c-lejek", "c-kalendarz", "c-glos", "c-brief", "seo-keywords", "seo-page", "seo-snippets", "c-nap", "c-opinie", "c-linki", "c-gsc"],
+    scenarios: [...B1, ...B2, ...B3, ...B4],
   },
-  { id: "pwr-b1", label: "Blok 1: plan treści (5 zadań)", scenarios: ["c-zmot", "c-lejek", "c-kalendarz", "c-glos", "c-brief"] },
-  { id: "pwr-b2", label: "Blok 2: frazy i intencje", scenarios: ["seo-keywords"] },
-  { id: "pwr-b3", label: "Blok 3: podstrona i wyniki w Google", scenarios: ["seo-page", "seo-snippets"] },
-  { id: "pwr-b4", label: "Blok 4: lokalnie, linki, Search Console", scenarios: ["c-nap", "c-opinie", "c-linki", "c-gsc"] },
+  // Zestawy blokowe są narastające: przełączenie na kolejny blok nie zabiera studentom zadań z poprzednich (praca i wyniki zostają widoczne).
+  { id: "pwr-b1", label: "Blok 1: plan treści (5 zadań)", scenarios: B1 },
+  { id: "pwr-b2", label: "Bloki 1–2: + frazy i intencje", scenarios: [...B1, ...B2] },
+  { id: "pwr-b3", label: "Bloki 1–3: + podstrona i wyniki w Google", scenarios: [...B1, ...B2, ...B3] },
+  { id: "pwr-b4", label: "Bloki 1–4: + lokalnie, linki, Search Console", scenarios: [...B1, ...B2, ...B3, ...B4] },
   { id: "pwr-seo", label: "Stary zestaw: frazy, podstrona, brief i artykuł", scenarios: ["seo-keywords", "seo-page", "seo-article"] },
 ];

@@ -27,6 +27,7 @@ export function StepsPanel({
   onCheck,
   onClose,
   onShow,
+  note,
 }: {
   steps: GtmStep[];
   progress: StepProgress[] | null;
@@ -36,6 +37,8 @@ export function StepsPanel({
   onClose: () => void;
   /** Symulator z płótnem: „Pokaż gdzie” wskazuje palcem miejsce kroku. */
   onShow?: (index: number) => void;
+  /** Własny opis „Sprawdź postęp” (domyślnie tekst symulatora GTM). */
+  note?: string;
 }) {
   const t = useGt();
   const [open, setOpen] = useState<Record<number, boolean>>({});
@@ -52,7 +55,7 @@ export function StepsPanel({
           </button>
         </div>
         <div className="gtm-card__body gtm-small gtm-muted">
-          {t("„Sprawdź postęp” przechodzi ścieżki po sklepie z Twoim obecnym kontenerem (bez publikacji i bez punktów) i zaznacza zrobione kroki.")}
+          {note ?? t("„Sprawdź postęp” przechodzi ścieżki po sklepie z Twoim obecnym kontenerem (bez publikacji i bez punktów) i zaznacza zrobione kroki.")}
           {error && <div className="gtm-field__err">{error}</div>}
         </div>
       </div>

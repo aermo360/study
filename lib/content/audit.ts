@@ -15,7 +15,7 @@ const has = (s: string, re: RegExp) => re.test(norm(s));
 export const PAGE_KEYWORD = "serwis rowerowy wrocław";
 
 /** Dane z Profilu Firmy w Google (dane strukturalne mają się z nimi zgadzać). */
-export const PROFILE = { name: "Szprycha – serwis rowerowy", street: "ul. Powstańców Śląskich 95", postal: "53-332", city: "Wrocław", phone: "71 123 45 67" };
+export const PROFILE = { name: "Szprycha", street: "ul. Powstańców Śląskich 95", postal: "53-332", city: "Wrocław", phone: "71 123 45 67" };
 
 const digits = (s: string) => s.replace(/\D/g, "");
 

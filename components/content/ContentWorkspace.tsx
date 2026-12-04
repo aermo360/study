@@ -141,6 +141,7 @@ export function ContentWorkspace({ backend, opened, onBack, extra, onChanged }: 
       {stepsOpen && (
         <StepsPanel
           steps={s.steps}
+          note="„Sprawdź postęp” ocenia Twoją bieżącą wersję (bez oddawania i bez punktów), zaznacza zrobione kroki i podpowiada, co poprawić."
           progress={progress}
           busy={progressBusy}
           error={progressError}

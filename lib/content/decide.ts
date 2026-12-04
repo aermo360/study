@@ -43,13 +43,19 @@ function sectionCheck(sec: SectionSpec): ContentCheck {
     test: (d) => 1 - wrong(d).length / pairs.length,
     detail: (d) => {
       const w = wrong(d);
-      const items = [...new Map(w.map((p) => [p.item.id, p.item])).values()];
-      const empty = w.filter((p) => !d.decide?.answers?.[answerKey(p.item.id, p.field)]).length;
+      const answered = (p: { item: DecideItem; field: string }) => !!d.decide?.answers?.[answerKey(p.item.id, p.field)];
+      const empty = w.filter((p) => !answered(p)).length;
+      // Podpowiedzi tylko przy kartach z błędną odpowiedzią: puste karty są tylko liczone, żeby „Sprawdź postęp” nie zastępował myślenia.
+      const items = [...new Map(w.filter(answered).map((p) => [p.item.id, p.item])).values()];
       const list = items
         .slice(0, 3)
         .map((i) => `„${i.title}”${sec.hints[i.id] ? `: ${sec.hints[i.id]}` : ""}`)
         .join(" · ");
-      return `Do poprawy: ${items.length} ${items.length === 1 ? "karta" : items.length < 5 ? "karty" : "kart"}${empty ? ` (bez odpowiedzi: ${empty})` : ""}. ${list}${items.length > 3 ? " · …" : ""}`;
+      const parts = [
+        items.length ? `Błędna odpowiedź: ${items.length} ${items.length === 1 ? "karta" : items.length < 5 ? "karty" : "kart"}. ${list}${items.length > 3 ? " · …" : ""}` : "",
+        empty ? `Bez odpowiedzi: ${empty}.` : "",
+      ];
+      return parts.filter(Boolean).join(" ");
     },
   };
 }
@@ -57,7 +63,12 @@ function sectionCheck(sec: SectionSpec): ContentCheck {
 function build(spec: Spec): () => ContentScenario {
   return () => {
     const answers: Record<string, string> = {};
-    for (const sec of spec.sections) for (const p of sectionPairs(sec)) answers[answerKey(p.item.id, p.field)] = p.ok[0];
+    const accepted: Record<string, string[]> = {};
+    for (const sec of spec.sections)
+      for (const p of sectionPairs(sec)) {
+        answers[answerKey(p.item.id, p.field)] = p.ok[0];
+        accepted[answerKey(p.item.id, p.field)] = p.ok;
+      }
     const checks = spec.sections.map(sectionCheck);
     const steps: ContentStep[] = [
       ...spec.sections.map((sec) => ({ title: sec.title, detail: [sec.intro], hint: sec.stepHint, checks: [sec.id], where: `sec-${sec.id}` })),
@@ -81,6 +92,7 @@ function build(spec: Spec): () => ContentScenario {
       decide: spec.sections.map(({ id, title, intro, fields, items }) => ({ id, title, intro, fields, items })),
       start: { decide: { answers: {} } },
       reference: { decide: { answers } },
+      accepted,
       checks,
     };
   };
@@ -123,21 +135,21 @@ export const zmotTask = build({
         { id: "m4", title: "Ogląda film Szprychy „Łańcuch w 3 minuty” na YouTube", visual: { type: "post", channel: "YouTube", text: "Łańcuch w 3 minuty: czy to już wymiana?" } },
         { id: "m5", title: "Porównuje cennik Szprychy z cennikiem innego serwisu", visual: { type: "text", text: "Przegląd: 99 zł vs 140 zł" } },
         { id: "m6", title: "Przyjeżdża do Szprychy: mechanik od razu mierzy zużycie łańcucha", visual: { type: "text", text: "„Proszę zobaczyć, miarka wchodzi: łańcuch do wymiany.”" } },
-        { id: "m7", title: "Dostaje wycenę na kartce przed naprawą i odbiór tego samego dnia", visual: { type: "text", text: "Wycena: łańcuch + regulacja = 149 zł" } },
+        { id: "m7", title: "Dostaje wycenę na kartce, zanim mechanik zacznie naprawę", visual: { type: "text", text: "Wycena: łańcuch + regulacja = 149 zł" } },
         { id: "m8", title: "Po tygodniu wystawia 5 gwiazdek i wrzuca rower na Instagram", visual: { type: "post", channel: "Instagram", text: "Rower jak nowy, polecam @szprycha 🚲" } },
         { id: "m9", title: "Po 3 miesiącach dostaje SMS „Czas na przegląd po zimie”", visual: { type: "text", text: "SMS: Ola, Twój rower prosi o przegląd po zimie. -15% do końca marca." } },
         { id: "m10", title: "Kolega widzi relację Oli i sam zaczyna myśleć o przeglądzie", visual: { type: "text", text: "„Też mi coś stuka… gdzie to robiłaś?”" } },
       ],
-      key: { m1: { moment: "bodziec" }, m2: { moment: "zmot" }, m3: { moment: "zmot" }, m4: { moment: "zmot" }, m5: { moment: "zmot" }, m6: { moment: "fmot" }, m7: { moment: "fmot" }, m8: { moment: "smot" }, m9: { moment: "smot" }, m10: { moment: "bodziec" } },
+      key: { m1: { moment: "bodziec" }, m2: { moment: "zmot" }, m3: { moment: "zmot" }, m4: { moment: "zmot" }, m5: { moment: "zmot" }, m6: { moment: "fmot" }, m7: { moment: "fmot" }, m8: { moment: "smot" }, m9: { moment: ["smot", "bodziec"] }, m10: { moment: "bodziec" } },
       hints: {
         m1: "Ola jeszcze niczego nie szuka, tylko czuje problem.",
         m2: "Szuka w telefonie, zanim kogokolwiek wybrała.",
         m3: "Opinie czytane PRZED wizytą to część szukania.",
         m4: "Film obejrzany przed wizytą, w trakcie szukania.",
         m5: "Porównanie przed wyborem serwisu.",
-        m6: "Pierwszy kontakt z samą usługą, na miejscu.",
-        m7: "Dzieje się w serwisie, przy pierwszym kontakcie.",
-        m8: "Po skorzystaniu z usługi: doświadczenie i dzielenie się nim.",
+        m6: "Gdzie jest Ola w tej chwili: w telefonie, w serwisie czy już po wizycie?",
+        m7: "Czy Ola już spotkała się z samą usługą? Gdzie to się dzieje?",
+        m8: "Czy usługa już się wydarzyła? Co Ola robi z tym doświadczeniem?",
         m9: "Kontakt po usłudze, który buduje powrót.",
         m10: "Dla kolegi to dopiero początek drogi.",
       },
@@ -195,7 +207,7 @@ export const funnelTask = build({
       key: {
         f1: { stage: "aware", peso: "shared" },
         f2: { stage: "consider", peso: "owned" },
-        f3: { stage: "decide", peso: "paid" },
+        f3: { stage: ["decide", "consider"], peso: "paid" },
         f4: { stage: "aware", peso: "earned" },
         f5: { stage: "loyal", peso: "owned" },
         f6: { stage: ["decide", "consider"], peso: "earned" },
@@ -208,14 +220,14 @@ export const funnelTask = build({
       },
       hints: {
         f1: "Inspiracja dla kogoś, kto jeszcze nie myśli o zakupie; profil na cudzej platformie.",
-        f2: "Porównanie dwóch opcji to typowe rozważanie; blog jest nasz.",
+        f2: "Co myśli ktoś, kto porównuje dwie opcje? I czyja jest strona z tym tekstem?",
         f3: "Ktoś wpisuje usługę i miasto: chce wybrać serwis. Płacimy za kliknięcie.",
         f4: "Nikt nam za to nie płaci i nie my to piszemy.",
         f5: "Wysyłamy do osób, które już były klientami, z naszej listy.",
         f6: "Opinie czyta ktoś tuż przed wyborem; piszą je klienci, nie my.",
-        f7: "Strona, na której się umawia: nasza i na samym dole lejka.",
+        f7: "Co robi ktoś na tej stronie? I kto jest jej właścicielem?",
         f8: "Zimny odbiorca, płatny zasięg.",
-        f9: "Społeczność dla tych, którzy już nas znają; dzieje się w social mediach.",
+        f9: "Kto jest w tej grupie i na czyjej platformie ona działa?",
         f10: "Zaproszenie od mediów, nowi słuchacze.",
         f11: "Ktoś zbiera wiedzę przed decyzją; zapis na naszą listę.",
         f12: "To klientka po usłudze, która mówi o nas sama.",
@@ -283,10 +295,10 @@ export const calendarTask = build({
         k3: "Szukają wiosną, przed komuniami.",
         k4: "Szczyt w grudniu, ale kupują wcześniej.",
         k5: "Szczyt latem: tekst powinien być gotowy na wiosnę.",
-        k6: "Szczyt w styczniu: cofnij się przez grudzień do listopada.",
+        k6: "Gdzie jest najwyższy słupek? Pamiętaj, że rok się zawija.",
         k7: "Najwyższy słupek jesienią, cofnij się o 1–2 miesiące.",
         k8: "Szczyt w maju (akcja „Rowerowy maj”).",
-        k9: "Wykres jest prawie płaski.",
+        k9: "Czy któryś słupek wyraźnie wystaje ponad resztę?",
       },
     },
   ],
@@ -334,13 +346,13 @@ export const voiceTask = build({
       ],
       key: { g1: { voice: "formal" }, g2: { voice: "ok" }, g3: { voice: "jargon" }, g4: { voice: "hype" }, g5: { voice: "ok" }, g6: { voice: "rude" }, g7: { voice: "formal" }, g8: { voice: "ok" }, g9: { voice: "hype" }, g10: { voice: "jargon" } },
       hints: {
-        g1: "„Szanowni Państwo… iż…”: tak pisze urząd.",
+        g1: "Przeczytaj na głos: czy tak mówi mechanik przy ladzie?",
         g2: "Konkret, na „ty”, zaproszenie.",
         g3: "Czy zwykły klient wie, co to PF30 i kgf?",
         g4: "„Najlepszy w Polsce” i „wszystko w 5 minut”: da się to udowodnić?",
         g5: "Krótko, konkretnie, z ceną.",
         g6: "Żart kosztem klienta.",
-        g7: "„Dokonanie rezerwacji za pośrednictwem”: urzędowy styl.",
+        g7: "Brzmi jak rozmowa czy jak pismo? Ile słów da się wyrzucić?",
         g8: "Problem, wyjaśnienie, pomoc.",
         g9: "„Nigdy” to obietnica, której nikt nie dotrzyma.",
         g10: "Fachowe słowa bez wyjaśnienia.",
@@ -497,15 +509,15 @@ export const napTask = build({
       ],
       key: { n1: { nap: "ok" }, n2: { nap: "phone" }, n3: { nap: "name" }, n4: { nap: "address" }, n5: { nap: "ok" }, n6: { nap: "many" }, n7: { nap: "address" }, n8: { nap: "ok" }, n9: { nap: "address" } },
       hints: {
-        n1: "To jest wzorzec.",
-        n2: "Porównaj dwie ostatnie cyfry telefonu.",
+        n1: "Porównaj nazwę, adres i telefon z wzorcem z opisu zadania.",
+        n2: "Czytaj powoli wszystkie cyfry, nie tylko nazwę.",
         n3: "Spółka i dopisek w nazwie, której nie ma w profilu.",
-        n4: "To adres sprzed przeprowadzki.",
+        n4: "Porównaj każdą część NAP z wzorcem.",
         n5: "+48 to tylko kierunkowy kraju.",
         n6: "Sprawdź nazwę i telefon.",
-        n7: "Porównaj kod pocztowy cyfra po cyfrze.",
+        n7: "Czytaj powoli wszystkie cyfry, nie tylko nazwę.",
         n8: "Porównaj wszystko z wzorcem.",
-        n9: "Numer domu: 95 czy 59?",
+        n9: "Porównaj każdą część NAP z wzorcem, cyfra po cyfrze.",
       },
     },
   ],
@@ -645,7 +657,7 @@ export const linksTask = build({
       hints: {
         l1: "Lokalne medium, prawdziwi czytelnicy.",
         l2: "Tematyczny i lokalny.",
-        l3: "Hurt za grosze to zawsze spam.",
+        l3: "Ile kosztuje jeden link i czy ktokolwiek czyta te strony?",
         l4: "Bez związku z tematem, wygląda na spam.",
         l5: "Tematyczny, przydatny czytelnikom.",
         l6: "Ważny dla zgodności NAP, mało dla autorytetu.",
@@ -664,7 +676,7 @@ const GSC_ACTION: DecideField = {
   id: "action",
   label: "Co robisz?",
   options: [
-    opt("title", "Przepisz title i opis (dużo wyświetleń, mało kliknięć)"),
+    opt("title", "Przepisz title i opis (wysoka pozycja, niski CTR)"),
     opt("push", "Rozbuduj treść i dodaj linki wewnętrzne (pozycja ok. 8–20)"),
     opt("tech", "Napraw problem techniczny (indeks, 404)"),
     opt("new", "Napisz nową treść pod to zapytanie"),
@@ -679,7 +691,7 @@ export const gscTask = build({
   lead: "9 wierszy z raportu Szprychy. Przy każdym jedna decyzja: co zrobić w tym tygodniu.",
   minutes: 10,
   paragraphs: [
-    "Raport „Skuteczność” w Search Console pokazuje kliknięcia, wyświetlenia, CTR (kliknięcia / wyświetlenia) i średnią pozycję. Raport „Strony” mówi, co jest w indeksie.",
+    "Raport z ostatnich 3 miesięcy, już po wdrożeniu pierwszej części planu (dane wymyślone). Raport „Skuteczność” w Search Console pokazuje kliknięcia, wyświetlenia, CTR (kliknięcia / wyświetlenia) i średnią pozycję. Raport „Strony” mówi, co jest w indeksie.",
     "Przy każdym wierszu wybierz decyzję. Liczby same nic nie znaczą: znaczenie ma ich układ.",
   ],
   tips: ["Pozycja 1–4 i CTR poniżej 1%: problem jest w wyniku (title, opis), nie w pozycji.", "Pozycja 8–20: strona prawie jest na pierwszej stronie, trzeba ją wzmocnić."],
@@ -709,12 +721,12 @@ export const gscTask = build({
         s1: "Policz CTR: 12 / 2400. Na pozycji 4 to bardzo mało.",
         s2: "CTR ok. 13% na pozycji 2: świetnie.",
         s3: "Pozycja 11: tuż za pierwszą stroną.",
-        s4: "Strony nie ma w indeksie, więc nie ma jej w wynikach.",
+        s4: "Zacznij od statusu strony, liczby przyjdą potem.",
         s5: "Google pokazuje stronę główną, bo nie ma lepszej odpowiedzi.",
-        s6: "Dwie nasze strony walczą o to samo zapytanie.",
+        s6: "Przeczytaj notatkę pod wierszem: ile stron jest w tym wierszu?",
         s7: "Zapytanie o markę, pozycja 1, prawie każdy klika.",
         s8: "Pozycja ok. 10: wzmocnij stronę.",
-        s9: "Błąd 404 z linkami wewnętrznymi.",
+        s9: "Zacznij od statusu: co zobaczy ktoś, kto kliknie link?",
       },
     },
   ],
