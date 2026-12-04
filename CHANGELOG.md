@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.67.0] - 2026-12-04
+
+### Added
+- Nowe slajdy interaktywne: `DayMap` (mapa dnia z czterema blokami i ćwiczeniami), `SerpMock` (makieta strony wyników: reklamy, Przegląd od AI, mapa, wyniki organiczne, „Ludzie pytają też”, wideo, zakupy, wyniki rozszerzone; podpisy stref i podświetlanie kliknięciem), `ClusterMap` (klaster tematyczny na obrazku: strona filarowa, artykuły, linki w obie strony), `PageRankGraph` (prawdziwy PageRank liczony na oczach sali i „losowy internauta”).
+
+### Changed
+- Deck pem-seo (PWr, SEO i content marketing) napisany od nowa jako jedna opowieść o Szprysze: 150 slajdów, zaczyna od content marketingu (definicja, historia, PESO, lejek, formaty i kanały, kalkulatory z Google Antigravity, strategia), potem Google (dlaczego hegemon, założyciele i garaż Susan Wojcicki, PageRank, wizualizacja SERP, intencje, Ahrefs na prawdziwych danych, klastry), strona do czytania i zaufanie, lokalnie, AI i pomiar. Notatki kończą się przejściem do kolejnego slajdu.
+- ScanDemo ma te same dane Szprychy co ćwiczenie (adres, ceny, 48 h, telefon).
+
 ## [0.66.0] - 2026-12-04
 
 ### Added

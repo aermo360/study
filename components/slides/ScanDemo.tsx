@@ -16,23 +16,23 @@ type Seg = { t: string; k?: "txt" | "b" | "lead" };
 
 const WALL: Seg[] = [
   {
-    t: "Witamy na stronie naszego serwisu rowerowego Szprycha, który od wielu lat z pasją i zaangażowaniem zajmuje się kompleksową obsługą rowerów wszelkiego rodzaju, zarówno miejskich, górskich i trekkingowych, jak i elektrycznych oraz dziecięcych, a nasi doświadczeni mechanicy dokładają wszelkich starań, aby każdy klient był zadowolony, dlatego oferujemy między innymi przegląd podstawowy w cenie 99 zł, centrowanie koła od 49 zł oraz wymianę łańcucha za 39 zł plus koszt części, przy czym większość napraw wykonujemy zwykle w ciągu 24 godzin, a rower można zostawić w naszym warsztacie przy ul. Rowerowej 1 we Wrocławiu od poniedziałku do piątku w godzinach 9–18 albo umówić się telefonicznie pod numerem 600 000 000, do czego serdecznie zachęcamy.",
+    t: "Witamy na stronie naszego serwisu rowerowego Szprycha, który od wielu lat z pasją i zaangażowaniem zajmuje się kompleksową obsługą rowerów wszelkiego rodzaju, zarówno miejskich, górskich i trekkingowych, jak i elektrycznych oraz dziecięcych, a nasi doświadczeni mechanicy dokładają wszelkich starań, aby każdy klient był zadowolony, dlatego oferujemy między innymi przegląd podstawowy w cenie 99 zł, przegląd pełny za 199 zł oraz centrowanie koła za 40 zł, przy czym większość napraw wykonujemy zwykle w ciągu 48 godzin, a rower można zostawić w naszym warsztacie przy ul. Powstańców Śląskich 95 we Wrocławiu od poniedziałku do piątku w godzinach 10–18 albo umówić się telefonicznie pod numerem 71 123 45 67, do czego serdecznie zachęcamy.",
   },
 ];
 
-const INTRO: Seg[] = [{ t: "Naprawiamy rowery miejskie, górskie, elektryczne i dziecięce. " }, { t: "Większość napraw w 24 h.", k: "b" }];
+const INTRO: Seg[] = [{ t: "Naprawiamy rowery miejskie, górskie, elektryczne i dziecięce. " }, { t: "Większość napraw w 48 h.", k: "b" }];
 
 const PRICES: Seg[][] = [
   [{ t: "Przegląd", k: "lead" }, { t: " podstawowy: " }, { t: "99 zł", k: "b" }],
-  [{ t: "Centrowanie", k: "lead" }, { t: " koła: " }, { t: "od 49 zł", k: "b" }],
-  [{ t: "Wymiana", k: "lead" }, { t: " łańcucha: " }, { t: "39 zł", k: "b" }, { t: " + część" }],
+  [{ t: "Przegląd", k: "lead" }, { t: " pełny: " }, { t: "199 zł", k: "b" }],
+  [{ t: "Centrowanie", k: "lead" }, { t: " koła: " }, { t: "40 zł", k: "b" }],
 ];
 
 const WHERE: Seg[] = [
-  { t: "ul. Rowerowa 1", k: "b" },
+  { t: "ul. Powstańców Śląskich 95", k: "b" },
   { t: ", Wrocław. Otwarte " },
-  { t: "pn.–pt. 9–18", k: "b" },
-  { t: ", tel. 600 000 000." },
+  { t: "pn.–pt. 10–18", k: "b" },
+  { t: ", tel. 71 123 45 67." },
 ];
 
 function Text({ segs }: { segs: Seg[] }) {
@@ -123,7 +123,7 @@ export function ScanDemo({
           </p>
         </Frame>
 
-        <Frame label={right} aside={controls} verdict={state.blur ? "Zostaje: serwis we Wrocławiu, 24 h, ceny, adres, godziny, przycisk." : "Te same informacje: nagłówki, krótkie akapity, lista, przycisk."}>
+        <Frame label={right} aside={controls} verdict={state.blur ? "Zostaje: serwis we Wrocławiu, 48 h, ceny, adres, godziny, przycisk." : "Te same informacje: nagłówki, krótkie akapity, lista, przycisk."}>
           <h4 className="sd__h">Serwis rowerowy we Wrocławiu</h4>
           <p className="sd__p">
             <Text segs={INTRO} />
