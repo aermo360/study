@@ -51,7 +51,7 @@ export function NewGameForm({
         </select>
       </Field>
       <Field label="Czas gry (min)">
-        <input name="durationMin" type="number" min={5} max={240} defaultValue={pack.defaultMinutes} className="input" required />
+        <input name="durationMin" type="number" min={5} max={720} defaultValue={pack.defaultMinutes} className="input" required />
       </Field>
       <Field label="Maks. osób w drużynie">
         <input name="maxTeamSize" type="number" min={1} max={12} defaultValue={pack.kind === "sim" || pack.kind === "gtm" || pack.kind === "auto" || pack.kind === "content" ? 12 : 4} className="input" required />

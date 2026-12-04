@@ -13,7 +13,7 @@ export const contentPack: PackMeta = {
   subtitle: "Frazy, podstrona i artykuł: SEO i content marketing w praktyce",
   course: "SEO i content marketing",
   defaultTitle: "SEO i treści",
-  defaultMinutes: 180,
+  defaultMinutes: 480,
   worlds: [],
   bossWorld: 0,
   primers: {},

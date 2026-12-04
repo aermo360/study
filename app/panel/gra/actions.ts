@@ -31,7 +31,7 @@ export async function createGame(form: FormData) {
     .object({
       title: z.string().trim().min(1).max(120),
       groupId: z.string().optional().transform((v) => (v ? Number(v) : null)),
-      durationMin: z.coerce.number().int().min(5).max(240),
+      durationMin: z.coerce.number().int().min(5).max(720),
       maxTeamSize: z.coerce.number().int().min(1).max(12),
       cardsEnabled: z.string().optional().transform((v) => v === "on"),
       chatEnabled: z.string().optional().transform((v) => v === "on"),
