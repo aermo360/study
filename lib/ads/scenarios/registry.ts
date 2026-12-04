@@ -73,4 +73,10 @@ export const presets: { id: string; label: string; scenarios: string[] }[] = [
   { id: "zajecia-2027-01-10-google", label: "Zajęcia 10.01.2027: Google Ads (brief + napraw konto)", scenarios: ["google-brief-hydraulik", "google-fix-agd"] },
   { id: "google-rundy", label: "Google Ads: rundy optymalizacji (raport wyszukiwanych haseł)", scenarios: ["google-rounds-hydraulik", "google-brief-hydraulik"] },
   { id: "reddit", label: "Reddit Ads: brief + napraw konto (społeczności, ton, komentarze)", scenarios: ["reddit-brief-klawisz", "reddit-fix-filamentownia"] },
+  // Praktyczny e-marketing (PWr), deck pem-ppc: cały dzień, krótkie briefy z „Wojny agencji” jako zadania dla szybszych i w bloku social.
+  {
+    id: "pwr-ppc",
+    label: "PWr PPC: Google Ads (brief, rundy, napraw konto) + Meta/TikTok",
+    scenarios: ["google-brief-hydraulik", "google-brief-karton", "google-rounds-hydraulik", "google-fix-agd", "meta-brief-pazurek", "tiktok-brief-knot", "meta-fix-kwiaciarnia"],
+  },
 ];

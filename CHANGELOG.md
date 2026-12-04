@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.66.0] - 2026-12-04
+
+### Added
+- Symulator SEO i treści (paczka gry „SEO i treści”, piaskownica /symulator/seo) na przykładzie Szprychy (serwis i sklep rowerowy we Wrocławiu), trzy zadania po ok. 45 min z krokami, podpowiedziami i „👉 Pokaż gdzie”:
+  - „Frazy i intencje”: 30 fraz z wolumenem, trudnością, CPC i miniaturą wyników Google; intencje, klastry, podstrony (kanibalizacja), trzy priorytety.
+  - „Optymalizacja podstrony”: ze ściany tekstu do strony do skanowania; title, opis, URL, nagłówki, akapity, lista, linki, alt, LocalBusiness zgodny z Profilem Firmy, upychanie fraz.
+  - „Brief i artykuł”: brief z pytań „Ludzie pytają też”, artykuł z pokryciem tematu, czytelnością (FOG-PL), krokami, E-E-A-T i CTA.
+- Wizualne podglądy: wynik w Google (desktop i telefon, ucinanie w pikselach), strona w telefonie, „Przed / Po”, „Test 5 sekund” (rozmycie zwykłego tekstu), „Wzorzec F”, audyt na żywo z wynikiem.
+- Decki „Praktyczny e-marketing” (PWr): SEO i content marketing (pem-seo, 70 slajdów, 4 bloki po 45 min teorii + ćwiczenia, nowy interaktywny slajd ScanDemo „ściana tekstu kontra tekst do skanowania”) i Płatne kampanie reklamowe PPC (pem-ppc, 70 slajdów, ćwiczenia w symulatorze reklam i GTM).
+- Preset „PWr PPC” w symulatorze reklam.
+- Migracja 0018_content: tabele `content_workspaces` i `content_session_config`, gra „content”.
+
 ## [0.65.1] - 2026-12-02
 
 ### Added

@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { AdsClient } from "@/components/ads/AdsClient";
 import { AgencyClient } from "@/components/agency/AgencyClient";
 import { AutoClient } from "@/components/auto/AutoClient";
+import { ContentClient } from "@/components/content/ContentClient";
 import { GameClient } from "@/components/game/GameClient";
 import { GtmClient } from "@/components/gtm/GtmClient";
 import { JoinScreen } from "@/components/game/JoinForms";
@@ -32,6 +33,7 @@ export default async function GraSession({ params }: { params: Promise<{ code: s
     if (packMeta(session.game).kind === "sim") return <AdsClient code={code} />;
     if (packMeta(session.game).kind === "gtm") return <GtmClient code={code} lang={isLang(player.lang) ? player.lang : "pl"} />;
     if (packMeta(session.game).kind === "auto") return <AutoClient code={code} />;
+    if (packMeta(session.game).kind === "content") return <ContentClient code={code} />;
     if (packMeta(session.game).kind === "agency") return <AgencyClient code={code} lang={isLang(player.lang) ? player.lang : "pl"} />;
     return <GameClient code={code} packId={session.game} lang={player.lang} />;
   }

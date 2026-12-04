@@ -16,6 +16,7 @@ import {
 } from "drizzle-orm/pg-core";
 import type { Campaign, Decision, Grade } from "../lib/ads/model";
 import type { AutoDoc, AutoVersion } from "../lib/auto/model";
+import type { ContentDoc } from "../lib/content/model";
 import type { GtmDoc, GtmVersion } from "../lib/gtm/model";
 
 /** Wszystkie znaczniki czasu w UTC (timestamptz). Konwersja na Europe/Warsaw tylko w UI. */
@@ -183,7 +184,7 @@ export const gameSessions = pgTable(
     uniqueIndex("game_sessions_code_idx").on(t.code),
     check("game_sessions_duration", sql`${t.durationMin} BETWEEN 5 AND 240`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
-    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm', 'auto')`),
+    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm', 'auto', 'content')`),
     check("game_sessions_team_mode", sql`${t.teamMode} IN ('fixed', 'open')`),
     check("game_sessions_max_teams", sql`${t.maxTeams} BETWEEN 1 AND 12`),
   ],
@@ -553,6 +554,45 @@ export const autoWorkspaces = pgTable(
 
 /** Zadania automatyzacji w sesji (presety z lib/auto/scenarios/registry.ts). */
 export const autoSessionConfig = pgTable("auto_session_config", {
+  sessionId: integer("session_id")
+    .primaryKey()
+    .references(() => gameSessions.id, { onDelete: "cascade" }),
+  scenarios: text("scenarios").array().notNull().default(sql`'{}'::text[]`),
+  rev: integer("rev").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Oddana wersja pracy w symulatorze SEO i treści (ostatnia = oceniona). */
+export type ContentVersion = { n: number; name: string; description: string; at: string; doc: ContentDoc };
+
+/** Symulator SEO i treści (paczka „content”): obszar roboczy ucznia w zadaniu, z wersjami i oceną ostatniego oddania. */
+export const contentWorkspaces = pgTable(
+  "content_workspaces",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    playerId: integer("player_id")
+      .notNull()
+      .references(() => gamePlayers.id, { onDelete: "cascade" }),
+    scenarioId: text("scenario_id").notNull(),
+    draft: jsonb("draft").$type<ContentDoc>().notNull(),
+    // Optymistyczna blokada autozapisu, jak w auto_workspaces.
+    revision: integer("revision").notNull().default(0),
+    // Oddane wersje pracy (ostatnia = oceniona), najwyżej 10 ostatnich.
+    versions: jsonb("versions").$type<ContentVersion[]>().notNull().default(sql`'[]'::jsonb`),
+    publishes: integer("publishes").notNull().default(0),
+    grade: jsonb("grade").$type<Grade>(),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("content_workspaces_player_scenario_idx").on(t.playerId, t.scenarioId), index("content_workspaces_session_idx").on(t.sessionId)],
+);
+
+/** Zadania SEO i treści w sesji (presety z lib/content/registry.ts). */
+export const contentSessionConfig = pgTable("content_session_config", {
   sessionId: integer("session_id")
     .primaryKey()
     .references(() => gameSessions.id, { onDelete: "cascade" }),

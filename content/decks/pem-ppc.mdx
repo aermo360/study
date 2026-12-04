@@ -1,0 +1,2249 @@
+---
+title: "Praktyczny e-marketing · Płatne kampanie reklamowe PPC"
+footer: "Praktyczny e-marketing · kampanie PPC"
+course: Praktyczny e-marketing
+folder: "Praktyczny e-marketing (PWr)"
+order: 2
+description: "Cały dzień online (4 bloki po 90 min): w każdym bloku ok. 45 min teorii i ok. 45 min zadania w symulatorze. Blok 1: czym jest PPC, modele rozliczeń, aukcja Google Ads i Wynik jakości, struktura konta, typy kampanii, słowa kluczowe i dopasowania, RSA i zasoby; zadanie „Szybki Kran”. Blok 2: optymalizacja w wyszukiwarce (raport haseł, wykluczenia, strategie stawek, budżet, lokalizacja i harmonogram, strona docelowa, KPI i rachunki, błędy agencji); rundy „Szybki Kran” i „AGD Medyk”. Blok 3: paid social (popyt a podaż, cele i struktura Meta, odbiorcy, aukcja, kreacja, TikTok i Spark Ads, pułapki); „Pazurek”, „Knot”, „Bukiecik”. Blok 4: pomiar i zwrot (konwersja i wartość, Tag Manager, tagi Google Ads, piksel i Conversions API, Consent Mode, atrybucja, ROAS a ROI, budżet, testy A/B); „Trzy platformy” w Menedżerze tagów."
+---
+
+<TitleSlide
+  title="Płatne kampanie reklamowe PPC"
+  badge="Praktyczny e-marketing · cały dzień"
+  subtitle="Google Ads, Meta i TikTok, pomiar konwersji: od pierwszego kliknięcia do zwrotu z budżetu"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**W skrócie:** Cały dzień o reklamie płatnej: cztery bloki po 90 minut, w każdym około 45 minut teorii i 45 minut pracy w symulatorze. Najpierw wyszukiwarka Google, potem jej optymalizacja, potem Meta i TikTok, na końcu pomiar konwersji i rachunek zwrotu.
+
+**O czym mówisz:** Wczoraj się poznaliśmy, więc dziś od razu do rzeczy. Reklama płatna to najszybszy sposób, żeby ktoś trafił na stronę, i najszybszy sposób, żeby stracić pieniądze. Przez cały dzień uczymy się dwóch rzeczy naraz: jak ustawić kampanię, żeby płacić za właściwe kliknięcia, i jak policzyć, czy to się opłaciło. Każdy blok kończy się zadaniem w symulatorze, który odtwarza panele Google Ads, Meta, TikToka i Google Tag Managera bez prawdziwych pieniędzy.
+
+**Pojęcia:** PPC (pay per click, płatność za kliknięcie) to model, w którym reklamodawca płaci za kliknięcie w reklamę. Potocznie tak nazywa się całą reklamę kupowaną w aukcji: w wyszukiwarce, w mediach społecznościowych, na YouTube. Symulator to część aplikacji Study (study.growthhacking.pl), w której studenci budują kampanie w odtworzonych panelach i dostają ocenę z uzasadnieniem.
+
+**Czas:** cały dzień. Blok 1: PPC i wyszukiwarka, zadanie „Szybki Kran”. Blok 2: optymalizacja, rundy i „AGD Medyk”. Blok 3: Meta i TikTok, „Pazurek”, „Knot”, „Bukiecik”. Blok 4: pomiar, zadanie „Trzy platformy” w Menedżerze tagów. Grupa: około 10 osób online, różny poziom.
+
+**Przed zajęciami:** Skórkę Politechniki Wrocławskiej wybiera adres, nie plik: otwórz prezentację jako `/s/pem-ppc?uni=pwr` albo z panelu Prezentacje → PWr (klawisz T przełącza uczelnię w trakcie). Bloki 1–3: Panel → Gra → nowa gra „Symulator kampanii”, preset „PWr PPC: Google Ads (brief, rundy, napraw konto) + Meta/TikTok”. Najprościej założyć nową grę (45 min) na każdy blok i w karcie „Zadania w symulatorze” zostawić zaznaczone tylko zadania danego bloku. Blok 4: nowa gra „Menedżer tagów” i zaznaczone zadanie „Trzy platformy: Meta, TikTok i Google Ads” (jest też w presecie „Social media Ads: piksele i konwersje”). Wszystkie zadania przejrzysz wcześniej w piaskownicy: Panel → Symulator, z przyciskiem „Wzorcowe rozwiązanie”.
+
+**Online:** rzutnik gry (kod i potem najczęstsze błędy) udostępniasz jako okno w spotkaniu. Studenci potrzebują dwóch okien: spotkania i przeglądarki z symulatorem.
+
+</Notes>
+
+---
+
+<Head kicker="Plan dnia">Cztery bloki, cztery zadania</Head>
+
+<Agenda>
+  <AgendaItem title="Blok 1 · PPC i wyszukiwarka" note="Modele rozliczeń, aukcja, Wynik jakości, słowa kluczowe, RSA · zadanie: Szybki Kran" />
+  <AgendaItem title="Blok 2 · Optymalizacja" note="Raport haseł, wykluczenia, stawki, budżet, KPI · zadanie: rundy i AGD Medyk" />
+  <AgendaItem title="Blok 3 · Paid social" note="Meta i TikTok: cele, odbiorcy, aukcja, kreacja · zadanie: Pazurek, Knot, Bukiecik" />
+  <AgendaItem title="Blok 4 · Pomiar i zwrot" note="Tagi, piksel, Conversions API, zgody, atrybucja · zadanie: Trzy platformy w GTM" />
+</Agenda>
+
+<Notes>
+
+**W skrócie:** Plan dnia: każdy blok to jedna warstwa kampanii i jedno zadanie w symulatorze, które ją utrwala.
+
+**O czym mówisz:** Kolejność nie jest przypadkowa. Zaczynamy od wyszukiwarki, bo tam najłatwiej zobaczyć mechanikę PPC: ktoś wpisuje zapytanie, odbywa się aukcja, płacimy za kliknięcie. W drugim bloku uczymy się kampanię prowadzić, a nie tylko ustawić. W trzecim przechodzimy do reklamy, której nikt nie szukał: Meta i TikTok. W czwartym spinamy wszystko pomiarem, bo bez poprawnie mierzonych konwersji żaden algorytm nie wie, kogo szukać, a my nie wiemy, czy kampania zarabia.
+
+**Co widać:** Cztery bloki. Przy każdym temat teorii i nazwa zadania po kropce. Zadania mają nazwy firm z symulatora: pogotowie hydrauliczne Szybki Kran, serwis AGD Medyk, salon groomerski Pazurek, manufaktura świec Knot, kwiaciarnia Bukiecik i sklep rowerowy Szprycha.
+
+**Pojęcia:** Paid social to reklama płatna w mediach społecznościowych. GTM (Google Tag Manager) to narzędzie do zarządzania kodami śledzącymi na stronie bez udziału programisty.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Jak pracujemy">Teoria, zadanie, omówienie</Head>
+
+<TwoCol>
+<Col label="Każdy blok">
+
+- **ok. 45 min** teorii z pytaniami i quizami
+- **ok. 45 min** zadania w symulatorze
+- Na koniec: **najczęstsze błędy grupy**
+- Pytania na czacie w każdej chwili
+
+</Col>
+<Col label="Symulator" panel>
+
+- **study.growthhacking.pl/gra** + kod z ekranu
+- Nick, emoji, zapisz **PIN**
+- Ocena = punkty za **opublikowaną** kampanię
+- Kolejna publikacja: **−10 p.p.**, najniżej 70%
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Rytm całego dnia: teoria, samodzielne zadanie, krótkie omówienie. Ocena pochodzi z punktów w symulatorze, a liczy się pierwsza przemyślana publikacja.
+
+**O czym mówisz:** W każdym bloku najpierw pokazuję mechanizm, potem pracujecie sami, każdy na własnym koncie w symulatorze. Wchodzicie na study.growthhacking.pl/gra i wpisujecie kod, który pokażę na ekranie. PIN zapiszcie: z nim wrócicie do swojej pracy z innej przeglądarki. Punkty dostajecie dopiero po publikacji kampanii, a każda kolejna publikacja obniża maksimum o 10 punktów procentowych, najniżej do 70%. Dlatego najpierw sprawdzacie, potem publikujecie, jak w prawdziwym koncie, gdzie zła kampania od razu wydaje pieniądze.
+
+**Co widać:** Po lewej rytm bloku. Po prawej zasady symulatora: adres, kod, PIN, ocena i koszt ponownej publikacji.
+
+**Pojęcia:** Kod gry to krótki kod sesji widoczny na rzutniku prowadzącego. PIN to czterocyfrowy kod gracza do powrotu. P.p. (punkty procentowe) to różnica między procentami: z maksimum 100% robi się 90%, potem 80%. Ocena liczy się wyłącznie z ustawień kampanii, a nie z losowych wyników symulacji, więc dobra kampania nie przegra przez pecha.
+
+**Pułapki:** Ludzie klikają „Opublikuj” po minucie, żeby „zobaczyć, co się stanie”. To kosztuje 10 punktów. Zasady zaliczenia całego przedmiotu (jak punkty z czterech zadań przekładają się na ocenę) podaj tak, jak ustaliłeś je dla grupy; wyniki pobierzesz z panelu jako CSV.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Section number="01" title="Jak działa PPC" note="Za co się płaci, kto wygrywa aukcję i jak zbudowane jest konto" />
+
+<Notes>
+
+**W skrócie:** Pierwszy blok: mechanika reklamy płatnej na przykładzie wyszukiwarki Google, od modelu rozliczeń do gotowej reklamy.
+
+**O czym mówisz:** Zanim ustawimy pierwszą kampanię, trzy pytania: za co płacimy, dlaczego jedna reklama jest wyżej od drugiej i z jakich klocków składa się konto. Na końcu bloku zbudujecie kampanię dla pogotowia hydraulicznego.
+
+**Czas:** pół minuty. Teoria bloku: około 42 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="PPC">Gdzie pojawia się reklama płatna</Head>
+
+| Miejsce | Przykład | Za co zwykle płacisz |
+| --- | --- | --- |
+| Wyszukiwarka | Google Ads, Microsoft Ads: reklama nad wynikami | Kliknięcie |
+| Zakupy | Produkt ze zdjęciem i ceną w Google | Kliknięcie |
+| YouTube i sieć reklamowa | Wideo przed filmem, baner na stronie | Wyświetlenia, obejrzenia, kliknięcia |
+| Social | Meta, TikTok, LinkedIn: reklama w kanale i rolkach | Wyświetlenia, optymalizacja pod wynik |
+| Retail media | Allegro Ads: produkt sponsorowany | Kliknięcie |
+
+<Caption>„Sponsorowane”, „Reklama”, „Sponsored”: każda z tych etykiet oznacza, że ktoś wygrał aukcję o to miejsce.</Caption>
+
+<Notes>
+
+**W skrócie:** PPC to nie jedna platforma, tylko sposób kupowania uwagi w aukcji. Spotkacie go w wyszukiwarce, w zakupach, na YouTube, w mediach społecznościowych i w sklepach internetowych.
+
+**O czym mówisz:** Najprostszy przykład PPC to reklama w Google: ktoś wpisuje „hydraulik Wrocław”, nad wynikami bezpłatnymi pojawiają się reklamy z etykietą „Sponsorowane”, a firma płaci dopiero wtedy, gdy ktoś kliknie. Ten sam mechanizm aukcji działa wszędzie, różni się tylko tym, za co się płaci i skąd platforma wie, komu pokazać reklamę.
+
+**Co widać, wiersz po wierszu:** Wyszukiwarka: Google Ads i Microsoft Ads (Bing, Copilot), rozliczenie za kliknięcie. Zakupy: produkty ze zdjęciem, ceną i nazwą sklepu, też za kliknięcie. YouTube i sieć reklamowa Google: wideo i banery, rozliczane za wyświetlenia, obejrzenia albo kliknięcia. Social: Meta (Facebook, Instagram), TikTok, LinkedIn; najczęściej płaci się za wyświetlenia, ale system optymalizuje pod wybrany wynik, np. zakup. Retail media: reklamy sprzedawane przez sklepy na ich własnych stronach, np. Allegro Ads.
+
+**Pojęcia:** Popyt aktywny to sytuacja, w której człowiek sam szuka produktu (wyszukiwarka). Popyt uśpiony to sytuacja, w której jeszcze nie szuka, a reklama ma go dopiero zainteresować (social). Retail media to reklama w sklepach internetowych i aplikacjach zakupowych.
+
+**Pułapki:** Płacenie za reklamy nie poprawia pozycji bezpłatnych w Google. Reklama i SEO walczą o tę samą stronę wyników, ale to osobne systemy.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Rozliczenia">Za co się płaci</Head>
+
+| Model | Płacisz za | Kiedy ma sens | Przykład |
+| --- | --- | --- | --- |
+| CPM | 1000 wyświetleń | Zasięg i rozpoznawalność | Wideo na YouTube przed premierą |
+| CPC | Kliknięcie | Ruch na stronę | Reklama w wyszukiwarce Google |
+| CPA | Konwersję, np. zakup | Sprzedaż i leady | Kampania z celem „koszt na pozyskanie” |
+| CPV | Obejrzenie wideo | Zaangażowanie wideo | Reklama na YouTube obejrzana 30 s |
+
+<Caption>W praktyce platformy coraz częściej same ustalają stawki pod wybrany cel, a reklamodawca podaje budżet i oczekiwany koszt.</Caption>
+
+<Notes>
+
+**W skrócie:** Cztery główne modele rozliczeń: za tysiąc wyświetleń, za kliknięcie, za konwersję i za obejrzenie wideo. Model mówi, za co płacisz, ale nie zawsze, pod co platforma optymalizuje.
+
+**O czym mówisz:** Każdy model przesuwa ryzyko. Przy CPM ryzykujesz Ty: płacisz, nawet jeśli nikt nie kliknie. Przy CPC ryzyko jest dzielone: płacisz tylko za wejście, ale wejście to jeszcze nie klient. Przy CPA płacisz za efekt, ale partner rozliczany od efektu chętnie bierze łatwe konwersje, które i tak by się wydarzyły.
+
+**Co widać, wiersz po wierszu:** CPM: płacisz za każde tysiąc wyświetleń, sens przy zasięgu i rozpoznawalności. CPC: płacisz za kliknięcie, standard wyszukiwarki. CPA: płacisz albo optymalizujesz pod koszt konwersji, np. zakupu czy formularza. CPV: płacisz za obejrzenie wideo, np. 30 sekund albo całości. Pod tabelą uwaga, że stawki coraz częściej ustala algorytm.
+
+**Pojęcia:** CPM (cost per mille, od łacińskiego „mille”, tysiąc), CPC (cost per click, koszt kliknięcia), CPA (cost per action albo acquisition, koszt pozyskania), CPV (cost per view, koszt obejrzenia). Lead to kontakt do potencjalnego klienta. Konwersja to działanie, na którym zależy reklamodawcy: zakup, formularz, telefon.
+
+**Ważne rozróżnienie:** można płacić za wyświetlenia, a optymalizować pod zakupy. W Meta większość kampanii rozlicza się za wyświetlenia, ale system pokazuje reklamę osobom, które najpewniej kupią. Liczy się więc koszt wyniku, a nie sam model rozliczenia.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Rachunek">10 000 zł w czterech modelach</Head>
+
+| Model | Przykładowa cena | Co kupujesz za 10 000 zł | Ryzyko |
+| --- | --- | --- | --- |
+| CPM | 15 zł za 1000 wyświetleń | ok. 667 tys. wyświetleń | Nikt nie kliknie |
+| CPC | 1,50 zł za kliknięcie | ok. 6 700 kliknięć | Kliknięcia bez zakupów |
+| CPV | 0,10 zł za obejrzenie | 100 tys. obejrzeń | Obejrzenie to nie zakup |
+| CPA | 60 zł za zamówienie | ok. 167 zamówień | Partner bierze łatwe zamówienia |
+
+<Caption>Modele da się przeliczać: CPC = CPM ÷ (CTR × 1000), CPA = CPC ÷ współczynnik konwersji. Przy CPM 15 zł i CTR 1% kliknięcie kosztuje 1,50 zł, a przy konwersji 2,5% zamówienie 60 zł.</Caption>
+
+<Notes>
+
+**W skrócie:** Ta sama kwota kupuje wyświetlenia, kliknięcia, obejrzenia albo zamówienia. Modele łączą dwa wskaźniki: CTR i współczynnik konwersji.
+
+**O czym mówisz:** To slajd, który odczarowuje skróty. Wszystkie modele opisują ten sam lejek: wyświetlenie, kliknięcie, zakup. Jeśli wiesz, jaki odsetek ludzi klika i jaki odsetek kupuje, możesz przeliczyć jeden model na drugi. Platforma robi to samo w aukcji: porównuje reklamy rozliczane na różne sposoby, licząc, ile zarobi na tysiącu wyświetleń.
+
+**Co widać, wiersz po wierszu:** Przy CPM 15 zł za 10 000 zł kupujesz około 667 tysięcy wyświetleń. Przy CPC 1,50 zł około 6700 kliknięć. Przy CPV 10 groszy 100 tysięcy obejrzeń. Przy CPA 60 zł około 167 zamówień. Pod tabelą wzory i rachunek: 15 zł ÷ (0,01 × 1000) = 1,50 zł za kliknięcie; 1,50 zł ÷ 0,025 = 60 zł za zamówienie.
+
+**Pojęcia:** CTR (click-through rate) to odsetek wyświetleń zakończonych kliknięciem. Współczynnik konwersji (conversion rate, CR albo CVR) to odsetek kliknięć zakończonych konwersją. eCPM (efektywny CPM) to przychód platformy z tysiąca wyświetleń przeliczony z dowolnego modelu.
+
+**Do policzenia z salą:** jaki CPA, jeśli kliknięcie kosztuje 2 zł, a kupuje co pięćdziesiąta osoba? 2 zł ÷ 2% = 100 zł.
+
+**Pułapki:** Ceny są przykładowe. Prawdziwe stawki zależą od branży, sezonu i jakości reklamy: kliknięcie w „kredyt hipoteczny” kosztuje kilkadziesiąt złotych, w „skarpetki w kropki” kilkadziesiąt groszy.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcja w Google">Ranking reklamy</Head>
+
+<NodeFlow nodes="Zapytanie:ktoś wpisuje „hydraulik Wrocław 24h”|Kandydaci:reklamy z pasującymi słowami kluczowymi|Ranking reklamy:stawka, jakość, kontekst, zasoby|Kolejność:kto wyżej, kto niżej, kto wcale|Kliknięcie:płacisz tylko tyle, ile trzeba" />
+
+<Explain>
+  <Term word="Ranking reklamy (Ad Rank)">Wynik każdej reklamy w aukcji. Decyduje o pozycji i o tym, czy reklama w ogóle się wyświetli. Liczy się stawka, jakość reklamy, kontekst wyszukiwania i zasoby.</Term>
+</Explain>
+
+<Notes>
+
+**W skrócie:** Przy każdym wyszukiwaniu Google robi aukcję między pasującymi reklamami. Wygrywa najwyższy ranking reklamy, a nie najwyższa stawka.
+
+**O czym mówisz:** Przy każdym wyszukiwaniu Google przeprowadza aukcję między reklamami, które pasują do zapytania. Wygrywa nie ten, kto zapłaci najwięcej, tylko ten, kto ma najwyższy ranking reklamy. Aukcja odbywa się przy każdym wyszukiwaniu od nowa: ta sama reklama raz jest pierwsza, raz trzecia, a raz wcale.
+
+**Co widać, krok po kroku:** Ktoś wpisuje zapytanie, np. „hydraulik Wrocław 24h”. Google zbiera reklamy, których słowa kluczowe pasują do zapytania. Każdej liczy ranking z kilku elementów: maksymalnej stawki, jakości reklamy, kontekstu (urządzenie, lokalizacja, pora) oraz zasobów, czyli dodatkowych linków i informacji. Ranking ustala kolejność, a reklamy poniżej progu się nie wyświetlają. Reklamodawca płaci za kliknięcie zwykle mniej niż swoja maksymalna stawka, tylko tyle, ile trzeba, żeby utrzymać pozycję.
+
+**Pojęcia:** Ad Rank, po polsku ranking reklamy. Maksymalna stawka CPC to najwyższa kwota, jaką reklamodawca jest gotów zapłacić za kliknięcie. Próg rankingu reklamy to minimalny wynik, poniżej którego reklama się nie pokaże; nad wynikami bezpłatnymi progi są wyższe. Aukcja drugiej ceny to model, w którym zwycięzca płaci kwotę zależną od wyniku następnej reklamy, a nie swoją pełną stawkę. Google używa zmodyfikowanej wersji takiej aukcji.
+
+**W symulatorze:** silnik wyszukiwarki liczy ranking jako stawka × Wynik jakości × premia za zasoby, a CPC jako ranking konkurencji podzielony przez Wasz Wynik jakości. To uproszczenie prawdziwej aukcji, ale zachowuje jej zasadę.
+
+**Źródło:** pomoc Google Ads, „About Ad Rank”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcja w Google">Wynik jakości</Head>
+
+<Tools>
+  <Tool name="Oczekiwany CTR" by="Czy ludzie klikną" tag="historia">
+    Szansa na kliknięcie, gdy reklama się wyświetli, na podstawie dotychczasowych wyników.
+  </Tool>
+  <Tool name="Trafność reklamy" by="Czy pasuje do zapytania" tag="tekst">
+    Jak dobrze tekst reklamy odpowiada na intencję szukającego.
+  </Tool>
+  <Tool name="Strona docelowa" by="Czy strona pomaga" tag="po kliknięciu">
+    Czy strona jest szybka, działa na telefonie i daje to, co obiecała reklama.
+  </Tool>
+</Tools>
+
+<Caption>Wynik jakości to ocena od 1 do 10 dla słowa kluczowego. Każdy z trzech elementów ma ocenę: poniżej średniej, średnia, powyżej średniej.</Caption>
+
+<Notes>
+
+**W skrócie:** Wynik jakości to ocena 1–10 przy każdym słowie kluczowym, złożona z trzech składników: oczekiwanego CTR, trafności reklamy i jakości strony docelowej. Wyższa jakość to wyższa pozycja albo niższa cena kliknięcia.
+
+**O czym mówisz:** Google chce pokazywać reklamy, które ludzie klikają i po których są zadowoleni. Dlatego nagradza trafność: dobra reklama na dobrą stronę płaci mniej za to samo miejsce.
+
+**Co widać, karta po karcie:** Oczekiwany CTR: szansa, że ktoś kliknie reklamę, oszacowana na podstawie wcześniejszych wyników. Trafność reklamy: jak dobrze tekst reklamy pasuje do intencji zapytania; najprostszy sygnał to słowo kluczowe w nagłówku. Strona docelowa: czy strona po kliknięciu jest szybka, działa na telefonie i daje to, co obiecała reklama. Każdy składnik dostaje jedną z trzech ocen w porównaniu z innymi reklamodawcami z ostatnich 90 dni.
+
+**Pojęcia:** Wynik jakości, po angielsku Quality Score. CTR (click-through rate) to odsetek wyświetleń zakończonych kliknięciem. Strona docelowa (landing page) to strona, na którą prowadzi reklama. Kolumny wyniku jakości dodaje się w widoku słów kluczowych: Kolumny → Atrybuty wyniku jakości.
+
+**W symulatorze:** Wynik jakości liczy się z tych samych trzech składowych. Oczekiwany CTR zależy od tego, jaka część zapytań łapanych przez słowo ma wartość; trafność od tego, czy słowo jest w nagłówkach grupy; strona od tego, czy reklama prowadzi na podstronę usługi, stronę główną, czy np. na /kariera albo /blog.
+
+**Pułapki:** Wynik jakości jest wskaźnikiem diagnostycznym, a nie dokładną liczbą z aukcji: aukcja liczy jakość na bieżąco. Ale dobrze pokazuje, gdzie jest słabe ogniwo. Wysoki wynik jakości nie gwarantuje sprzedaży: mówi o kliknięciach i stronie, nie o zysku.
+
+**Źródło:** pomoc Google Ads, „About Quality Score for search campaigns”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcja w Google">Dlaczego wyższa stawka nie zawsze wygrywa</Head>
+
+| Reklamodawca | Maksymalna stawka | Wynik jakości | Uproszczony ranking | Pozycja |
+| --- | --- | --- | --- | --- |
+| Hydraulik A | 5,00 zł | 4 | 5 × 4 = 20 | 2 |
+| Hydraulik B | 3,00 zł | 9 | 3 × 9 = 27 | 1 |
+| Hydraulik C | 4,00 zł | 3 | 4 × 3 = 12 | 3 |
+
+<Caption>Model uproszczony, do zrozumienia zasady. Prawdziwa aukcja uwzględnia więcej czynników i liczy jakość na bieżąco.</Caption>
+
+<Notes>
+
+**W skrócie:** Przykład z liczbami: firma z najniższą stawką, ale najlepszym Wynikiem jakości, jest pierwsza i płaci najmniej.
+
+**O czym mówisz:** Przykład, który najlepiej tłumaczy aukcję. Hydraulik B płaci najmniej, a wygrywa, bo ma najlepszą reklamę i stronę.
+
+**Co widać, wiersz po wierszu:** Hydraulik A ma najwyższą stawkę, 5 zł, ale słaby wynik jakości 4, więc ranking 20 i druga pozycja. Hydraulik B ma stawkę 3 zł i wynik jakości 9, ranking 27 i pierwszą pozycję. Hydraulik C ma stawkę 4 zł i wynik jakości 3, więc jest trzeci. Pod tabelą zastrzeżenie, że to uproszczony model.
+
+**Ile zapłaci zwycięzca:** w klasycznym, uproszczonym modelu hydraulik B płaci tyle, ile potrzeba, żeby pokonać A: ranking A podzielony przez własny wynik jakości, plus grosz. 20 ÷ 9 to około 2,22 zł, plus 0,01, czyli około 2,23 zł, mniej niż jego maksymalna stawka 3 zł. Hydraulik A, żeby utrzymać drugie miejsce przed C, płaci 12 ÷ 4 + 0,01 = 3,01 zł: więcej za gorszą pozycję.
+
+**Pojęcia:** Uproszczony ranking to stawka pomnożona przez wynik jakości. Taki wzór Google opisywał dawniej. Dziś ranking ma więcej elementów, ale zasada się nie zmieniła: jakość obniża koszt.
+
+**Wniosek do zapamiętania:** najtańszy sposób na tańsze kliknięcia to lepsza reklama i lepsza strona, a nie wyższa stawka.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Kto wygra aukcję?</Head>
+
+<Quiz
+  question="Dwie firmy licytują tę samą frazę. Firma X: stawka 6 zł, słaba reklama i wolna strona. Firma Y: stawka 3 zł, trafna reklama i szybka strona. Co najpewniej się stanie?"
+  answers="X zawsze wygra, bo płaci dwa razy więcej|Y może być wyżej i płacić mniej za kliknięcie|Obie reklamy wyświetlą się na zmianę po równo|Google pokaże tylko tę, która wydała więcej w tym miesiącu"
+  correct="2"
+  why="Ranking reklamy łączy stawkę z jakością. Trafna reklama i dobra strona dają wysoki wynik jakości, a ten pozwala wygrywać aukcje taniej."
+/>
+
+<Notes>
+
+**W skrócie:** Pytanie kontrolne do aukcji. Poprawna odpowiedź to druga: lepsza jakość pozwala wygrać taniej.
+
+**O czym mówisz:** Online najlepiej działa głosowanie na czacie: każdy wpisuje numer odpowiedzi, dopiero potem klikasz poprawną. Wyjaśnienie: ranking reklamy to nie sama stawka. Firma Y ma lepszą trafność reklamy i lepszą stronę docelową, więc jej wynik jakości jest wysoki. Może wygrać aukcję i płacić mniej za kliknięcie, tak jak hydraulik B z poprzedniego slajdu.
+
+**Co widać:** Pytanie i cztery odpowiedzi do kliknięcia; po kliknięciu poprawna podświetla się i pojawia się wyjaśnienie.
+
+**Pułapki:** Pierwsza odpowiedź ignoruje jakość. Trzecia nie opisuje żadnego mechanizmu aukcji. Czwarta myli aukcję z budżetem: łączne wydatki w miesiącu nie dają przewagi w pojedynczej aukcji. Uczciwe uzupełnienie: stawka ma znaczenie. Jeśli firma X podniesie stawkę bardzo wysoko, może wygrać mimo słabej jakości, ale zapłaci za to dużo więcej.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Struktura konta</Head>
+
+<NodeFlow nodes="Konto:płatności, dostęp, konwersje|Kampania:cel, budżet, lokalizacja, stawki|Grupa reklam:jeden temat|Słowa kluczowe:na co reklama się wyświetla|Reklamy i zasoby:co widzi użytkownik" />
+
+<Explain>
+  <Term word="Konto menedżera (MCC)">Konto, z którego agencja zarządza wieloma kontami klientów bez znania ich haseł.</Term>
+  <Term word="Grupa reklam">Zestaw słów kluczowych i reklam o jednym temacie. Im bardziej spójny, tym wyższy wynik jakości.</Term>
+</Explain>
+
+<Notes>
+
+**W skrócie:** Konto Google Ads ma pięć poziomów: konto, kampania, grupa reklam, słowa kluczowe, reklamy i zasoby. Decyzje o pieniądzach zapadają w kampanii, a jakość zależy od tego, jak spójne są grupy reklam.
+
+**O czym mówisz:** Gdy kampania nie działa, diagnozę zaczyna się od pytania „na którym poziomie jest problem”. Zła lokalizacja to kampania, słowa o pracy zamiast o usłudze to grupa i słowa kluczowe, nijaki tekst to reklama.
+
+**Co widać, poziom po poziomie:** Konto: płatności, dostęp użytkowników i definicje konwersji wspólne dla całego konta. Kampania: cel, budżet dzienny, lokalizacja, język, strategia stawek, sieci wyświetlania. Grupa reklam: jeden temat, np. „udrażnianie rur”. Słowa kluczowe: zapytania, na które reklamy z tej grupy mają się wyświetlać. Reklamy i zasoby: tekst, linki do podstron, numer telefonu, czyli to, co widzi użytkownik. Pod schematem dwie definicje.
+
+**Pojęcia:** Konto menedżera, po angielsku Manager Account, dawniej MCC (My Client Center), łączy wiele kont klientów; agencje pracują właśnie na nim. Grupa reklam, po angielsku ad group.
+
+**Przykład z zadania:** Szybki Kran ma trzy usługi: awarie 24 h, udrażnianie rur i wymianę baterii. Dobra struktura to jedna kampania i trzy grupy reklam, każda z własnymi słowami, nagłówkami i podstroną.
+
+**Pułapki:** Jedna grupa „usługi” z frazami o wszystkim i jedna ogólna reklama prowadząca na stronę główną. Wszystkie trzy składniki Wyniku jakości spadają, a koszt kliknięcia rośnie.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Rodzaje kampanii</Head>
+
+| Kampania | Gdzie | Do czego |
+| --- | --- | --- |
+| W sieci wyszukiwania | Wyniki Google | Popyt aktywny: ktoś szuka produktu |
+| Performance Max | Wszędzie w Google naraz | Sprzedaż i leady, algorytm wybiera miejsca |
+| Produktowe (Shopping) | Wyniki ze zdjęciem i ceną | Sklepy z katalogiem produktów |
+| Demand Gen | YouTube, Discover, Gmail | Budzenie popytu obrazem i wideo |
+| Wideo | YouTube | Zasięg, rozpoznawalność, obejrzenia |
+| Display | Strony partnerów Google | Zasięg i przypominanie odwiedzającym |
+
+<Notes>
+
+**W skrócie:** Sześć typów kampanii Google Ads. Dziś ćwiczymy kampanię w sieci wyszukiwania, bo na niej najlepiej widać mechanikę PPC.
+
+**O czym mówisz:** Google Ads to nie tylko reklamy w wyszukiwarce. Każdy typ kampanii odpowiada innej sytuacji odbiorcy: szuka, porównuje produkty, ogląda film, czyta stronę.
+
+**Co widać, wiersz po wierszu:** Kampania w sieci wyszukiwania: tekstowe reklamy w wynikach Google, dla ludzi, którzy już szukają. Performance Max: algorytm sam wybiera, gdzie pokazać reklamę: w wyszukiwarce, na YouTube, w Gmailu, w Mapach i na stronach partnerów. Kampania produktowa: wyniki ze zdjęciem, ceną i nazwą sklepu, oparte na katalogu produktów. Demand Gen: reklamy obrazkowe i wideo w YouTube, Discover i Gmailu, do budzenia popytu. Wideo: reklamy na YouTube. Display: banery na stronach i w aplikacjach partnerów Google.
+
+**Pojęcia:** Performance Max (PMax) to kampania oparta na celach: reklamodawca podaje zasoby (teksty, obrazy, filmy), a algorytm składa reklamy i wybiera miejsca. Merchant Center to narzędzie, w którym sklep wgrywa katalog produktów do kampanii produktowych. Demand Gen to następca kampanii Discovery. Remarketing to pokazywanie reklam osobom, które już odwiedziły stronę.
+
+**Kierunek zmian:** Google coraz mocniej promuje kampanie, w których decyzje podejmuje algorytm. W kampaniach w wyszukiwarce jest funkcja AI Max, która sama rozszerza słowa kluczowe i tekst reklamy. Dla małej lokalnej firmy z małym budżetem zwykle lepiej zacząć od kontrolowanej kampanii w wyszukiwarce.
+
+**Pułapki:** Performance Max bez wykluczenia nazwy marki „zbiera” tanie konwersje od ludzi, którzy i tak szukali marki, i wygląda w raportach lepiej, niż jest.
+
+**Źródła:** pomoc Google Ads, opisy typów kampanii, stan na 2026.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Słowa kluczowe">Typy dopasowania</Head>
+
+| Typ | Zapis | Reklama może się pokazać na | Zasięg |
+| --- | --- | --- | --- |
+| Przybliżone | hydraulik wrocław | „naprawa kranu wrocław”, „hydraulik praca” | Najszerszy |
+| Do wyrażenia | "hydraulik wrocław" | „tani hydraulik wrocław krzyki” | Średni |
+| Ścisłe | [hydraulik wrocław] | „hydraulik wrocław”, „hydraulicy we wrocławiu” | Najwęższy |
+
+<Caption>Wszystkie typy uwzględniają odmiany, literówki i zapytania o tym samym znaczeniu. Ścisłe nie znaczy „dokładnie te słowa”.</Caption>
+
+<Notes>
+
+**W skrócie:** Słowo kluczowe to reguła: jak szeroko ma pasować do zapytań. Trzy typy dopasowania: przybliżone, do wyrażenia i ścisłe.
+
+**O czym mówisz:** Najważniejsze rozróżnienie dnia: słowo kluczowe to to, co Wy wpisujecie w kampanii, a wyszukiwane hasło to to, co człowiek naprawdę wpisał w Google. Typ dopasowania decyduje, jak daleko od słowa może być hasło, za które zapłacicie.
+
+**Co widać, wiersz po wierszu:** Dopasowanie przybliżone, zapisane bez znaków: reklama może się pokazać na zapytania powiązane tematycznie, nawet bez tych słów, także na „hydraulik praca”. Dopasowanie do wyrażenia, w cudzysłowie: zapytanie musi zawierać znaczenie frazy, ale może mieć słowa przed i po. Dopasowanie ścisłe, w nawiasach kwadratowych: zapytanie musi mieć to samo znaczenie, np. liczba mnoga albo inny szyk.
+
+**Pojęcia:** Typ dopasowania, po angielsku match type: broad (przybliżone), phrase (do wyrażenia), exact (ścisłe). Wyszukiwane hasło (search term) to rzeczywiste zapytanie użytkownika.
+
+**W symulatorze:** ścisłe łapie zapytania z tymi samymi wyrazami w dowolnej kolejności, do wyrażenia wymaga wyrazów słowa w tej kolejności (inne mogą być obok), przybliżone łapie zapytania ze wspólnym wyrazem albo powiązane znaczeniowo. Odmianę rozpoznaje po pierwszych czterech literach, więc „hydraulika” pasuje do „hydraulik”. Gdy kilka słów pasuje, wygrywa słowo identyczne z zapytaniem, potem to z wyższym Wynikiem jakości.
+
+**Pułapki:** Dopasowanie przybliżone działa dobrze tylko z inteligentnymi stawkami i pomiarem konwersji, a i tak potrzebuje wykluczeń. Same słowa przybliżone bez wykluczeń to płacenie za „hydraulik praca” i „jak samemu udrożnić rurę”. Polska odmiana jest obsługiwana automatycznie: nie trzeba dodawać „hydraulika”, „hydraulikiem” osobno.
+
+**Źródło:** pomoc Google Ads, „About keyword matching options”.
+
+**Czas:** 4 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Reklama w wyszukiwarce">Elastyczna reklama (RSA)</Head>
+
+<Anatomy
+  lang="Reklama w wynikach Google"
+  parts="szybkikran.pl/awarie:adres wyświetlany|Hydraulik Wrocław 24h:nagłówek 1 (21 znaków)|Dojazd do 60 minut:nagłówek 2 (18 znaków)|Cieknie? Dzwoń, przyjedziemy.:początek opisu do 90 znaków"
+/>
+
+<Explain>
+  <Term word="RSA (Responsive Search Ad)">Reklama, do której podaje się do 15 nagłówków i 4 tekstów reklamy. Google sam składa z nich kombinacje i pokazuje najlepiej działające.</Term>
+</Explain>
+
+<Notes>
+
+**W skrócie:** Reklama w wyszukiwarce to dziś zestaw klocków: do 15 nagłówków po 30 znaków i do 4 tekstów po 90 znaków. Google składa z nich reklamę pod konkretne zapytanie.
+
+**O czym mówisz:** Nie piszecie jednej reklamy, tylko materiał do wielu reklam. Dlatego nagłówki muszą być różne: każdy ma mówić o czymś innym, bo Google może je zestawić w dowolnej kolejności.
+
+**Co widać:** Reklama rozłożona na części. Na górze adres wyświetlany: domena i do dwóch ścieżek, np. „awarie”. Nad nim w wynikach jest etykieta „Sponsorowane”. Dalej dwa nagłówki: „Hydraulik Wrocław 24h” (słowo kluczowe i miasto) i „Dojazd do 60 minut” (korzyść). Google pokazuje zwykle dwa albo trzy nagłówki. Na końcu początek tekstu reklamy, który może mieć do 90 znaków. Pod spodem definicja RSA.
+
+**Pojęcia:** RSA (Responsive Search Ad), po polsku elastyczna reklama w wyszukiwarce. Nagłówek ma do 30 znaków, tekst reklamy do 90, ścieżka w adresie do 15 znaków. Końcowy URL to adres strony, na którą naprawdę prowadzi reklama; adres wyświetlany jest tylko etykietą.
+
+**Jak pisać nagłówki:** różne rodzaje komunikatów, a nie dziesięć wersji tego samego zdania: fraza z zapytania, korzyść (czas dojazdu, dostępność 24 h), cena albo „wycena gratis”, dowód (liczba opinii, lata na rynku), wezwanie do działania („Zadzwoń teraz”).
+
+**Pułapki:** Nagłówki bez słowa kluczowego obniżają trafność reklamy. Obietnice typu „gwarantujemy 100%” i „najlepszy w mieście” bez źródła mogą nie przejść weryfikacji. Nazwa firmy i treść reklamy na slajdzie pochodzą z zadania w symulatorze, adres jest przykładowy.
+
+**Źródło:** pomoc Google Ads, „About responsive search ads”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Reklama w wyszukiwarce">Siła reklamy i przypinanie</Head>
+
+| Ocena | Co znaczy | Jak poprawić |
+| --- | --- | --- |
+| Słaba | Za mało nagłówków albo bardzo podobne | Dodać nagłówki do 15, każdy o czymś innym |
+| Przeciętna | Brakuje fraz z grupy albo różnorodności | Słowa kluczowe w nagłówkach, różne korzyści |
+| Dobra | Wystarczająco wariantów | Dodać unikalne komunikaty, ograniczyć przypinanie |
+| Doskonała | Google ma z czego składać kombinacje | Testować i obserwować wyniki, nie samą ocenę |
+
+<Caption>Przypnij jeden nagłówek na pozycji 1, jeśli musi być zawsze widoczny (np. marka). Wszystkie przypięte = Google nie ma czego testować.</Caption>
+
+<Notes>
+
+**W skrócie:** Siła reklamy ocenia, czy daliśmy Google wystarczająco dużo różnych nagłówków i tekstów. Przypinanie ustala pozycję nagłówka, ale ogranicza kombinacje i obniża siłę reklamy.
+
+**O czym mówisz:** Przy każdej reklamie RSA Google pokazuje siłę reklamy. To ocena kompletności, a nie skuteczności: reklama „Przeciętna” może sprzedawać lepiej niż „Doskonała”. Decydują wyniki: CTR, konwersje i koszt konwersji. Ale w symulatorze, tak jak w panelu, za siłą reklamy idzie trafność i oczekiwany CTR, więc warto dojść co najmniej do „Dobra”.
+
+**Co widać, wiersz po wierszu:** Słaba: za mało nagłówków albo zbyt podobne. Przeciętna: brakuje fraz z grupy reklam albo różnorodności. Dobra: wariantów jest wystarczająco. Doskonała: Google ma z czego składać kombinacje. Pod tabelą zasada przypinania.
+
+**Pojęcia:** Siła reklamy, po angielsku ad strength. Przypinanie (pinning) to wymuszenie, że nagłówek zawsze pojawia się na wybranej pozycji (1, 2 albo 3). Kombinacja to jedna wersja reklamy złożona z wybranych nagłówków i tekstów; raport „Kombinacje” pokazuje, które Google wyświetlał najczęściej.
+
+**Pułapki:** Wszystkie nagłówki przypięte to typowy błąd poprzedniej agencji w zadaniu „AGD Medyk”. Drugi typowy błąd to powtórzony nagłówek: Google pokaże go tylko raz, a miejsce na różnorodność się marnuje.
+
+**Źródło:** pomoc Google Ads, „About Ad Strength for responsive search ads”.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Reklama w wyszukiwarce">Zasoby (dawniej rozszerzenia)</Head>
+
+<Tools>
+  <Tool name="Linki do podstron" by="Sitelinks" tag="25 znaków">
+    Dodatkowe linki pod reklamą, np. „Cennik”, „Udrażnianie rur”, „Kontakt”.
+  </Tool>
+  <Tool name="Objaśnienia" by="Callouts" tag="25 znaków">
+    Krótkie hasła: „Dojazd do 60 minut”, „Pracujemy 24/7”, „Faktura VAT”.
+  </Tool>
+  <Tool name="Połączenie i lokalizacja" by="Call, location" tag="lokalnie">
+    Numer telefonu do kliknięcia i adres z mapą.
+  </Tool>
+  <Tool name="Obrazy i ceny" by="Image, price" tag="wizualnie">
+    Zdjęcie przy reklamie i lista usług z cenami.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Zasoby to dodatkowe elementy pod reklamą: linki, objaśnienia, telefon, adres, obrazy, ceny. Powiększają reklamę i są jednym z elementów rankingu reklamy.
+
+**O czym mówisz:** Zasoby dają więcej powodów do kliknięcia i zajmują więcej miejsca na ekranie, odsuwając konkurencję niżej. Nie płaci się za samo wyświetlenie zasobu, tylko jak zwykle za kliknięcie. Dla usług lokalnych najważniejszy jest zasób „Połączenie”: na telefonie ktoś dzwoni prosto z reklamy.
+
+**Co widać, karta po karcie:** Linki do podstron: dodatkowe linki pod reklamą prowadzące do konkretnych stron, każdy do 25 znaków. Objaśnienia: krótkie hasła o zaletach, bez linku. Połączenie i lokalizacja: numer telefonu do kliknięcia i adres z mapą, połączony z Profilem Firmy w Google. Obrazy i ceny: zdjęcie obok reklamy i lista usług z cenami.
+
+**Pojęcia:** Zasób, po angielsku asset, to w Google Ads każdy element reklamy, także nagłówki i obrazy. Dawne „rozszerzenia reklam” (ad extensions) to dziś „zasoby”. Zasoby automatyczne Google tworzy sam, np. z treści strony.
+
+**W symulatorze:** zasoby dają premię w rankingu, a „Połączenie” podnosi konwersję w zadaniach, w których klienci dzwonią. Brak zasobów to jeden z błędów w „AGD Medyk”.
+
+**Pułapki:** Google nie gwarantuje wyświetlenia zasobów. Pokazuje je, gdy uzna, że poprawią wynik, i gdy reklama jest wystarczająco wysoko.
+
+**Źródło:** pomoc Google Ads, „About assets”.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zadanie 1 · jak pracować">Wejdź do symulatora</Head>
+
+<TwoCol>
+<Col label="Krok po kroku">
+
+1. **study.growthhacking.pl/gra**, wpisz **kod** z ekranu
+2. Nick, emoji, zapisz **PIN**
+3. Otwórz zadanie **„Szybki Kran”** i przeczytaj **brief**
+4. **Utwórz** → Potencjalni klienci → Sieć wyszukiwania
+5. Przejdź kroki kreatora, na końcu **Sprawdź** → **Opublikuj**
+
+</Col>
+<Col label="Warto wiedzieć" panel>
+
+- Brief klienta jest zawsze **po prawej**
+- Ikonki **„i”** przy polach wyjaśniają pojęcia
+- **Sprawdź** pokazuje tylko błędy blokujące
+- Publikacja = **ocena** z „dlaczego” przy każdej pozycji
+- Każdy ma **inne miasto i budżet**
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Jak wejść do symulatora i jak w nim pracować: kod, PIN, brief, kreator Google Ads krok po kroku, sprawdzenie i jedna przemyślana publikacja.
+
+**O czym mówisz:** Wszystko zapisuje się samo, więc można zamknąć kartę i wrócić. Kreator ma u góry pasek kroków: cel, typ kampanii, stawki, ustawienia, AI Max, słowa kluczowe i reklamy, budżet, sprawdzenie. Przy polach są ikonki „i” z wyjaśnieniem, a brief klienta wisi po prawej przez cały czas. Ekran „Sprawdź” działa jak w prawdziwym Google: pokaże brak budżetu czy pusty nagłówek, ale nie powie, że lokalizacja jest za szeroka albo że brakuje wykluczeń. To musicie znaleźć sami. Po publikacji dostajecie ocenę z uzasadnieniem i linkiem do slajdu przy każdej pozycji oraz wyniki kampanii: udział w wyświetleniach, słowa z Wynikiem jakości, raport wyszukiwanych haseł i dane od klienta, czyli zlecenia i zysk.
+
+**Co widać:** Po lewej kroki od wejścia do publikacji. Po prawej zasady pracy.
+
+**Pojęcia:** Brief to opis zlecenia od klienta: cel, budżet, obszar, usługi, ograniczenia. Potencjalni klienci to cel kampanii nastawiony na telefony i formularze. Wariant: każdy student dostaje trochę inny brief (Wrocław, Poznań albo Gdańsk, inny budżet), więc przepisanie słów od sąsiada nie zadziała.
+
+**Pułapki:** PIN jest potrzebny po zmianie komputera albo przeglądarki. Bez niego student zaczyna od nowa. Online częsty problem: ktoś otwiera symulator w tym samym oknie co spotkanie i traci obraz; poproś o osobne okno.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 1 · Szybki Kran: hydraulik w wyszukiwarce" time="45 min" result="Opublikowana kampania w sieci wyszukiwania: grupa reklam na każdą usługę, słowa do wyrażenia i ścisłe, wykluczenia, reklama z siłą co najmniej „Dobra”, zasoby; ocena co najmniej 80%.">
+
+1. Brief: trzy usługi, **miasto**, budżet, telefony i formularze.
+2. Cel **Potencjalni klienci**, cele konwersji: połączenia i formularze.
+3. Ustawienia: tylko **sieć wyszukiwania**, lokalizacja **„obecność”**.
+4. **Trzy grupy reklam** (awarie, udrażnianie, baterie) z własną podstroną.
+5. Słowa **"do wyrażenia"** i **[ścisłe]**, lista **wykluczeń**.
+6. RSA ze słowami w nagłówkach, zasoby z **numerem telefonu**.
+7. **Sprawdź** z listą w głowie, dopiero potem **Opublikuj**.
+
+Dla szybszych: **„Lekki Karton: przeprowadzki w wyszukiwarce”** (ok. 10 min).
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Pierwsze zadanie: kampania w sieci wyszukiwania dla pogotowia hydraulicznego, od briefu do publikacji. Kto skończy, robi krótki brief firmy przeprowadzkowej.
+
+**O czym mówisz:** Pogotowie hydrauliczne „Szybki Kran” ma trzy usługi: awarie 24 h z dojazdem do 60 minut, udrażnianie rur i kanalizacji oraz wymianę baterii i naprawę kranów. Każda usługa ma podstronę. Pracuje tylko w granicach miasta, dwie trzecie zleceń przychodzi telefonicznie, reszta formularzem. Tag Google mierzy już połączenia i formularze. Średnie zlecenie to około 380 zł, a firmie zostaje połowa. Klient nie chce płacić za szukających pracy, darmowych porad i instrukcji „jak samemu”. Najlepsza kampania ma trzy grupy reklam, po jednej na usługę, z własnymi słowami, nagłówkami i podstroną.
+
+**Co widać:** Lista kroków odpowiadająca kreatorowi i wynik, do którego dążymy. Na dole zadanie dla szybszych.
+
+**Pojęcia:** Cele konwersji to działania, które Google ma liczyć jako sukces kampanii: tu połączenia telefoniczne i przesłanie formularza. „Obecność” to opcja lokalizacji: reklama pokazuje się ludziom, którzy są w obszarze albo regularnie w nim bywają, a nie tym, którzy tylko się nim interesują.
+
+**Pułapki:** Najczęstsze błędy z poprzednich grup: zostawiona sieć reklamowa i „obecność lub zainteresowanie” (Google oznacza je jako zalecane), same słowa przybliżone bez wykluczeń, jedna grupa reklam na wszystko, nagłówki bez słów kluczowych, końcowy URL na stronę główną, brak numeru telefonu, budżet dzienny za mały w stosunku do stawki.
+
+**Na koniec bloku:** otwórz w panelu gry listę najczęstszych błędów (bez nazwisk) i omów dwa, trzy. „Lekki Karton” to krótkie zadanie (ok. 10 min): przeprowadzki mieszkań i transport mebli, formularz wyceny i telefon, wykluczenia pracy, darmowych kartonów i wynajmu busa.
+
+**Czas:** 45 minut: zadanie około 38, omówienie 5–7.
+
+</Notes>
+
+---
+
+<Section number="02" title="Optymalizacja kampanii w wyszukiwarce" note="Za co naprawdę płacimy, ile możemy zapłacić i czy to się opłaca" />
+
+<Notes>
+
+**W skrócie:** Drugi blok: kampania już działa, teraz ją prowadzimy. Raport haseł, wykluczenia, stawki, budżet, ustawienia, strona docelowa i rachunek opłacalności.
+
+**O czym mówisz:** Ustawienie kampanii to połowa pracy. Druga połowa to cotygodniowe pytania: za jakie zapytania płacimy, czy stawki są rozsądne, czy budżet wystarcza i czy klient na tym zarabia. Na końcu bloku poprowadzicie kampanię Szybkiego Kranu przez kilka rund i naprawicie konto po poprzedniej agencji.
+
+**Czas:** pół minuty. Teoria bloku: około 42 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Słowa kluczowe">Raport wyszukiwanych haseł</Head>
+
+<TwoCol>
+<Col label="Słowo kluczowe (Wy)">
+
+- hydraulik wrocław
+- To, co ustawiliście w kampanii
+- Reguła dopasowania, tu przybliżona
+
+</Col>
+<Col label="Wyszukiwane hasło (klient)" panel>
+
+- „hydraulik wrocław w nocy” → zostaw, dodaj jako ścisłe
+- „hydraulik praca wrocław” → wyklucz
+- „jak samemu udrożnić odpływ” → wyklucz
+- Źródło nowych słów i wykluczeń
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Najważniejszy raport w kampanii w wyszukiwarce. Słowo kluczowe to reguła, a wyszukiwane hasło to to, co człowiek naprawdę wpisał. Dopiero raport haseł pokazuje, za co płacimy.
+
+**O czym mówisz:** Każde kliknięcie w raporcie to zapłacone pieniądze. Przeglądając hasła, zadajecie przy każdym jedno pytanie: czy ten człowiek może zostać klientem? Jeśli tak i hasło dobrze konwertuje, dodajecie je jako słowo ścisłe, żeby miało własną stawkę i reklamę. Jeśli nie, wykluczacie.
+
+**Co widać:** Po lewej słowo kluczowe ustawione przez reklamodawcę w dopasowaniu przybliżonym. Po prawej przykładowe hasła, na które reklama się wyświetliła: pilna usługa w nocy, którą warto dodać jako słowo ścisłe, oraz szukanie pracy i porady „zrób to sam”, które trzeba wykluczyć.
+
+**Pojęcia:** Wyszukiwane hasło, po angielsku search term. Raport wyszukiwanych haseł (search terms report) w panelu: Statystyki i raporty → Wyszukiwane hasła. Ukryte hasła: część haseł z małą liczbą wyszukiwań Google ukrywa ze względu na prywatność, więc raport nigdy nie pokazuje wszystkiego.
+
+**Rytm pracy:** w nowej kampanii raport przegląda się co kilka dni, w stabilnej co tydzień albo dwa. To najtańszy sposób na oszczędności.
+
+**W symulatorze:** w raporcie haseł przy każdym haśle są przyciski „Dodaj jako wykluczające” i „Dodaj jako słowo kluczowe”. W rundach dane przychodzą co trzy dni, a zmiany działają od następnego dnia.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Słowa kluczowe">Wykluczające słowa kluczowe</Head>
+
+<TwoCol>
+<Col label="Szybki Kran wyklucza">
+
+- praca, zarobki, kurs, szkoła
+- jak samemu, jak udrożnić, poradnik
+- za darmo, darmowa porada, forum
+- inne miasta, np. warszawa, kraków
+
+</Col>
+<Col label="Dlaczego" panel>
+
+- Reklama nie pokaże się na zapytania bez szans
+- Mniej przepalonych kliknięć
+- Lepszy CTR i Wynik jakości
+- Lista rośnie z raportu wyszukiwanych haseł
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Słowa wykluczające mówią Google, na jakie zapytania reklama ma się nie pokazywać. To zwykle najszybsza oszczędność w kampanii.
+
+**O czym mówisz:** Pogotowie hydrauliczne nie zarobi na kimś, kto szuka pracy hydraulika, kursu, darmowej porady albo instrukcji, jak naprawić kran samemu. Każde takie kliknięcie kosztuje tyle samo co kliknięcie klienta. Wykluczenia usuwają je, zanim się wydarzą.
+
+**Co widać:** Po lewej przykładowa lista wykluczeń dla Szybkiego Kranu, pogrupowana według intencji: praca i nauka, zrób to sam, za darmo i inne miasta. Po prawej powody: mniej kliknięć bez szans, wyższy CTR i Wynik jakości, a lista rośnie z każdym przeglądem raportu haseł.
+
+**Pojęcia:** Słowo wykluczające, po angielsku negative keyword. Lista wykluczeń to zestaw słów wykluczających wspólny dla kilku kampanii. Przepalony budżet to pieniądze wydane na kliknięcia bez szans na konwersję.
+
+**Pułapki:** Słowa wykluczające nie obejmują automatycznie wszystkich odmian i synonimów tak szeroko jak zwykłe słowa, więc dodaje się też warianty, np. „darmowe” i „za darmo”. Za szerokie wykluczenie potrafi zablokować wartościowe zapytania: wykluczenie „cena” u hydraulika odetnie ludzi, którzy porównują oferty przed telefonem.
+
+**W symulatorze:** wykluczenia dodaje się jako całe wyrażenia („jak samemu”) albo pojedyncze słowa (praca, kurs). Wykluczenie miasta przydaje się, gdy ktoś z Wrocławia szuka hydraulika dla rodziców w innym mieście.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Intencja">Kto wpisał to zapytanie?</Head>
+
+| Intencja | Przykład | Co zrobić |
+| --- | --- | --- |
+| Pilna usługa, zakup | „hydraulik wrocław 24h” | Słowo ścisłe, pełna stawka |
+| Cena | „hydraulik cennik wrocław” | Zostaw, w reklamie cena albo „wycena gratis” |
+| Porównanie | „hydraulik wrocław opinie” | Zostaw i obserwuj koszt zlecenia |
+| Zrób to sam | „jak udrożnić zlew sodą” | Wyklucz |
+| Praca | „hydraulik praca od zaraz” | Wyklucz |
+| Za darmo | „darmowa porada hydraulika” | Wyklucz |
+| Gdzie indziej | „hydraulik warszawa” | Wyklucz albo popraw lokalizację |
+
+<Notes>
+
+**W skrócie:** Każde zapytanie ma intencję: kupić, sprawdzić cenę, porównać, zrobić samemu, znaleźć pracę, dostać coś za darmo. Optymalizacja w wyszukiwarce to płacenie za pierwsze trzy i wykluczanie reszty.
+
+**O czym mówisz:** Ta tabela to sposób czytania raportu haseł. Nie trzeba znać wszystkich zapytań z góry: wystarczy przy każdym nowym haśle rozpoznać intencję i podjąć jedną z trzech decyzji: dodaj, zostaw, wyklucz.
+
+**Co widać, wiersz po wierszu:** Pilna usługa: ktoś ma awarię teraz, to najcenniejsze kliknięcie, warto mieć je jako słowo ścisłe. Cena: ktoś jest blisko decyzji, reklama z ceną albo bezpłatną wyceną odpowiada na jego pytanie. Porównanie: konwertuje słabiej, ale może dać zlecenie. Zrób to sam, praca, za darmo: te osoby nie zostaną klientami. Gdzie indziej: ktoś szuka usługi w innym mieście, czyli poza obszarem firmy.
+
+**Pojęcia:** Intencja wyszukiwania (search intent) to cel, z którym ktoś wpisuje zapytanie. Słowo ścisłe na najlepsze hasło wygrywa aukcję zamiast słowa przybliżonego, bo w Google przy kilku pasujących słowach pierwszeństwo ma to identyczne z zapytaniem.
+
+**W symulatorze:** każde zapytanie w puli ma intencję (zakup, cena, porównanie, zrób to sam, praca, za darmo, zakupy, gdzie indziej), dzienny wolumen i typowe CPC konkurencji. Konwersje zależą od intencji, więc wykluczenie zapytań „praca” i „jak samemu” realnie obniża koszt zlecenia.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Stawki">Strategie ustalania stawek</Head>
+
+| Strategia | Co optymalizuje | Kiedy |
+| --- | --- | --- |
+| Ręczne CPC | Stawka ustawiona przez człowieka | Mała skala, pełna kontrola |
+| Maksymalizacja kliknięć | Najwięcej kliknięć w budżecie | Start, gdy nie ma pomiaru konwersji |
+| Maksymalizacja konwersji | Najwięcej konwersji w budżecie | Gdy konwersje są mierzone |
+| Docelowy CPA | Konwersje po określonym koszcie | Gdy znany jest opłacalny koszt pozyskania |
+| Maksymalizacja wartości konwersji | Największy przychód w budżecie | Sklepy z wartościami zamówień |
+| Docelowy ROAS | Przychód z określonym zwrotem | Sklepy, gdy znana jest marża |
+
+<Notes>
+
+**W skrócie:** Sześć strategii stawek od ręcznej do w pełni automatycznej. Strategie „konwersyjne” potrzebują poprawnie mierzonych konwersji.
+
+**O czym mówisz:** Większość kampanii używa dziś inteligentnych strategii, w których algorytm ustala stawkę osobno dla każdej aukcji, patrząc na urządzenie, porę, lokalizację i historię. Wybór strategii to odpowiedź na pytanie: co już mierzę i co wiem o opłacalności?
+
+**Co widać, wiersz po wierszu:** Ręczne CPC: stawki ustawia człowiek, dziś rzadziej. Maksymalizacja kliknięć: jak najwięcej kliknięć w budżecie, dobra na start bez pomiaru. Maksymalizacja konwersji: najwięcej konwersji w budżecie. Docelowy CPA: konwersje po określonym średnim koszcie. Maksymalizacja wartości konwersji: największy przychód w budżecie. Docelowy ROAS: przychód z określonym zwrotem z wydatków.
+
+**Pojęcia:** Inteligentne określanie stawek (Smart Bidding) to strategie oparte na uczeniu maszynowym. CPA (cost per acquisition) to koszt pozyskania konwersji. ROAS (return on ad spend) to przychód podzielony przez koszt reklamy; docelowy ROAS 400% znaczy cztery złote przychodu z każdej złotówki.
+
+**W symulatorze:** strategia „Konwersje” licytuje według przewidywanej konwersji zapytania, więc wyżej licytuje „hydraulik 24h” niż „hydraulik opinie”. Strategia „Kliknięcia” podbija stawkę przy słabym Wyniku jakości i nie odróżnia klienta od szukającego pracy. W rundach można zmieniać docelowy CPA.
+
+**Pułapki:** Zbyt ambitny cel, np. docelowy CPA dwa razy niższy niż obecny koszt. Algorytm przestaje wtedy licytować i kampania prawie się nie wyświetla. Strategia „Kliknięcia” przy celu „Potencjalni klienci” to sprzeczność: płacisz za ruch, a chcesz telefonów.
+
+**Źródło:** pomoc Google Ads, „About automated bidding” i „About Smart Bidding”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Rachunek">Ile możesz zapłacić za zlecenie</Head>
+
+| Krok | Rachunek | Wynik |
+| --- | --- | --- |
+| Średnie zlecenie | z briefu Szybkiego Kranu | 380 zł |
+| Zostaje firmie (marża 50%) | 380 zł × 0,5 | 190 zł |
+| CPA na zero | cały zarobek ze zlecenia na reklamę | 190 zł |
+| Docelowy CPA z zapasem | np. połowa zarobku | ok. 95 zł |
+| Maks. CPC przy konwersji 10% | 95 zł × 0,10 | ok. 9,50 zł |
+
+<Caption>Maksymalny CPC = docelowy CPA × współczynnik konwersji. Stawka wynika z rachunku, a nie z tego, ile „zwykle się daje”.</Caption>
+
+<Notes>
+
+**W skrócie:** Docelowy CPA i maksymalną stawkę liczy się od końca: od wartości zlecenia i marży. Na liczbach z briefu Szybkiego Kranu.
+
+**O czym mówisz:** Klient mówi: średnie zlecenie 380 zł, zostaje nam połowa. To znaczy, że każde zlecenie daje 190 zł na pokrycie reklamy i zysk. Jeśli zapłacimy za zlecenie 190 zł, wychodzimy na zero. Rozsądny cel to połowa tego, około 95 zł. Jeśli co dziesiąte kliknięcie kończy się telefonem albo formularzem, kliknięcie może kosztować najwyżej około 9,50 zł.
+
+**Co widać, wiersz po wierszu:** Wartość zlecenia z briefu, marża 50%, czyli 190 zł zarobku. CPA na zero: tyle, ile zarabiamy na zleceniu. Docelowy CPA z zapasem: tu połowa. Maksymalny CPC: docelowy CPA razy współczynnik konwersji. Pod tabelą wzór.
+
+**Pojęcia:** Marża to część ceny, która zostaje po odjęciu kosztów wykonania usługi lub produktu. CPA na zero (break-even CPA) to koszt pozyskania, przy którym kampania ani nie zarabia, ani nie traci. Współczynnik konwersji (CR) to odsetek kliknięć zakończonych konwersją.
+
+**Do policzenia z salą:** Lekki Karton ma zlecenie 900 zł i marżę 35%. Ile wynosi CPA na zero? 315 zł. A maks. CPC przy konwersji 5% i celu 150 zł? 7,50 zł.
+
+**Pułapki:** Współczynnik konwersji 10% to założenie do rachunku. Prawdziwy poznacie po kilku tygodniach; dlatego na start lepiej strategia „Konwersje” bez sztywnego celu, a docelowy CPA dopiero, gdy jest kilkadziesiąt konwersji.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Budżet">Faza nauki i budżet dzienny</Head>
+
+<TwoCol>
+<Col label="Faza nauki">
+
+- Po starcie i po większej zmianie strategii
+- Zwykle do około tygodnia, czasem dłużej
+- Wyniki niestabilne, bez nerwowych zmian
+- Status „Nauka” przy strategii stawek
+
+</Col>
+<Col label="Budżet dzienny" panel>
+
+- To średnia: jednego dnia do 2 × więcej
+- W miesiącu najwyżej 30,4 × budżet dzienny
+- Status „Ograniczona przez budżet”
+- Zasada kontrolna: co najmniej **10 × CPC**
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Po starcie i po dużej zmianie algorytm się uczy, więc wyniki są niestabilne. Budżet dzienny w Google to średnia, a w miesiącu nie przekroczy 30,4 × budżet dzienny.
+
+**O czym mówisz:** Dwie rzeczy, które najczęściej frustrują początkujących: kampania, która w pierwszych dniach „szaleje”, i budżet, który jednego dnia jest przekroczony. Obie są normalne. Nienormalne jest codzienne przestawianie wszystkiego, bo każda większa zmiana zaczyna naukę od nowa.
+
+**Co widać:** Po lewej faza nauki: po nowej strategii stawek i po większych zmianach celu, budżetu albo konwersji; trwa zwykle kilka dni do tygodnia; panel pokazuje status „Nauka”. Po prawej budżet dzienny: Google może jednego dnia wydać do dwóch razy więcej, ale w miesiącu nie przekroczy budżetu dziennego razy 30,4. Status „Ograniczona przez budżet” znaczy, że kampania mogłaby wyświetlać się częściej. Na dole zasada kontrolna z symulatora.
+
+**Pojęcia:** Okres nauki (learning period). 30,4 to średnia liczba dni w miesiącu, więc budżet miesięczny 3000 zł to około 99 zł dziennie. Zasada 10 × CPC: przy kliknięciu za 9 zł budżet dzienny powinien wynosić co najmniej około 90 zł, inaczej kampania kupi kilka kliknięć rano i zgaśnie.
+
+**Pułapki:** Budżet 25 zł dziennie przy stawce 9 zł to jeden z błędów w „AGD Medyk”. W rundach: podniesienie budżetu, zanim wytnie się śmieciowe zapytania, tylko zwiększa stratę. Najpierw porządek, potem skala.
+
+**Źródło:** pomoc Google Ads, „About bid strategy statuses” i „About average daily budgets”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Ustawienia">Sieci, lokalizacja, harmonogram</Head>
+
+<Agenda>
+  <AgendaItem title="Sieci" note="Tylko wyszukiwarka. Partnerzy: tańszy, słabszy ruch. Sieć reklamowa: banery zamiast odpowiedzi na zapytanie" />
+  <AgendaItem title="Lokalizacja" note="Obszar działania firmy i opcja „obecność”, nie „obecność lub zainteresowanie”" />
+  <AgendaItem title="Język" note="Polski, czyli język ustawiony w Google przez użytkownika" />
+  <AgendaItem title="Harmonogram" note="Dni i godziny, w których ktoś odbierze telefon. Pogotowie 24 h: bez ograniczeń" />
+  <AgendaItem title="Urządzenia" note="Usługi z telefonem: komórki ważniejsze niż komputery" />
+</Agenda>
+
+<Notes>
+
+**W skrócie:** Pięć ustawień kampanii, które potrafią przepalić budżet, zanim ktokolwiek spojrzy na reklamy: sieci, lokalizacja, język, harmonogram i urządzenia.
+
+**O czym mówisz:** Google domyślnie i z etykietą „zalecane” proponuje ustawienia, które zwiększają zasięg: partnerów wyszukiwania, sieć reklamową i lokalizację „obecność lub zainteresowanie”. Dla małej lokalnej firmy wszystkie trzy zwykle szkodzą.
+
+**Co widać, punkt po punkcie:** Sieci: kampania w wyszukiwarce powinna wyświetlać się w wyszukiwarce. Partnerzy wyszukiwania to inne wyszukiwarki korzystające z reklam Google, ruch tańszy i słabszy. Sieć reklamowa w kampanii w wyszukiwarce wysyła część budżetu na banery. Lokalizacja: obszar, w którym firma działa, z opcją „obecność”. Język: polski. Harmonogram: reklama ma się pokazywać wtedy, kiedy firma może przyjąć zlecenie. Urządzenia: przy usługach, w których klient dzwoni, telefon komórkowy jest najważniejszy.
+
+**Pojęcia:** „Obecność” to ludzie, którzy są w obszarze albo regularnie w nim bywają. „Obecność lub zainteresowanie” dodaje ludzi, którzy tylko interesują się obszarem, np. ktoś z Gdańska szuka hotelu we Wrocławiu. Harmonogram reklam (ad schedule) to dni i godziny wyświetlania. Korekta stawki to procentowe podniesienie albo obniżenie stawki, np. dla komórek.
+
+**W symulatorze:** sieć reklamowa zabiera 30% budżetu na banery, partnerzy dają tańszy i słabszy ruch, a lokalizacja za szeroka albo za wąska zmniejsza wolumen wartościowych zapytań. „Obecność” jest oceniana osobno.
+
+**Pułapki:** Harmonogram „tylko w godzinach pracy” dla pogotowia 24 h odcina najdroższe i najcenniejsze awarie nocne. Kampania z budżetem za małym na cały dzień i bez harmonogramu wyświetla się tylko rano.
+
+**Źródło:** pomoc Google Ads, „About targeting geographic locations”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Strona docelowa">Kliknięcie to dopiero połowa drogi</Head>
+
+<TwoCol>
+<Col label="Przepala budżet" alt>
+
+- Strona główna zamiast podstrony usługi
+- /kariera, /blog albo obca domena
+- Obietnica z reklamy nie wraca na stronie
+- Wolno na telefonie, formularz na 10 pól
+- Numer telefonu w stopce, nieklikalny
+
+</Col>
+<Col label="Zamienia kliknięcia w zlecenia" panel>
+
+- Podstrona tej usługi, o którą pytano
+- Nagłówek powtarza obietnicę reklamy
+- Telefon do kliknięcia na górze ekranu
+- Krótki formularz: imię, telefon, problem
+- Szybka i czytelna na telefonie
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Strona docelowa decyduje o dwóch rzeczach naraz: o Wyniku jakości, czyli cenie kliknięcia, i o współczynniku konwersji, czyli cenie zlecenia.
+
+**O czym mówisz:** Reklama obiecuje „Udrażnianie rur, dojazd do 60 minut”. Jeśli kliknięcie prowadzi na stronę główną z ofertą wszystkiego, człowiek musi szukać i często wraca do wyników Google. Jeśli prowadzi na podstronę „Udrażnianie rur” z tą samą obietnicą i dużym przyciskiem „Zadzwoń”, dzwoni. Ta sama reklama, ten sam koszt kliknięcia, inny koszt zlecenia.
+
+**Co widać:** Po lewej strony, które przepalają budżet: strona główna, podstrony niezwiązane z zakupem, brak zgodności z reklamą, wolne ładowanie, długi formularz, ukryty telefon. Po prawej odpowiedniki, które zamieniają kliknięcia w zlecenia.
+
+**Pojęcia:** Zgodność komunikatu (message match) to powtórzenie obietnicy z reklamy na stronie docelowej. Core Web Vitals to wskaźniki szybkości Google: LCP (czas wczytania największego elementu), INP (szybkość reakcji na kliknięcie), CLS (przesuwanie się układu). Końcowy URL to adres, na który prowadzi reklama.
+
+**Jak poprawić Wynik jakości:** słaby oczekiwany CTR: fraza z zapytania w nagłówku, konkretna korzyść, zasoby. Słaba trafność: mniejsze, spójne grupy reklam. Słaba strona docelowa: podstrona tej oferty, obietnica z reklamy w nagłówku, szybkość, krótki formularz.
+
+**W symulatorze:** jakość strony docelowej rośnie od obcej domeny i podstron typu /kariera czy /blog, przez stronę główną, do podstrony tematu usługi. Reklama na /kariera to jeden z błędów w „AGD Medyk”: płaci się za kliknięcia, a przychodzą CV.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="KPI">Wskaźniki i ich wzory</Head>
+
+| Wskaźnik | Wzór | Mówi o |
+| --- | --- | --- |
+| CTR | kliknięcia ÷ wyświetlenia | Atrakcyjności reklamy |
+| CPC | koszt ÷ kliknięcia | Cenie ruchu |
+| CR | konwersje ÷ kliknięcia | Skuteczności strony i oferty |
+| CPA | koszt ÷ konwersje | Koszcie pozyskania |
+| ROAS | przychód ÷ koszt | Zwrocie z wydatków na reklamę |
+| Marża | (cena − koszt produktu) ÷ cena | Ile zostaje z przychodu |
+| ROI | (zysk z marży − koszt reklamy) ÷ koszt reklamy | Czy reklama zarabia |
+
+<Notes>
+
+**W skrócie:** Siedem wskaźników, każdy to prosty iloraz. Razem tworzą łańcuch od wyświetlenia do zysku.
+
+**O czym mówisz:** Te skróty są po angielsku i nikt ich nie tłumaczy, więc trzeba je znać na pamięć. Ważniejsze od definicji jest to, jak się łączą: CPA równa się CPC podzielonemu przez współczynnik konwersji. Jeśli kliknięcie kosztuje 2 zł, a co pięćdziesiąta osoba kupuje, czyli 2%, to zakup kosztuje 100 zł. Diagnozę zawsze zaczyna się od góry łańcucha.
+
+**Co widać, wiersz po wierszu:** CTR: jaki odsetek wyświetleń kończy się kliknięciem. CPC: ile kosztuje kliknięcie. CR: jaki odsetek kliknięć kończy się konwersją. CPA: ile kosztuje jedna konwersja. ROAS: ile złotych przychodu przynosi złotówka wydana na reklamę. Marża: jaka część ceny zostaje po odjęciu kosztu produktu. ROI: ile zysku przynosi złotówka wydana na reklamę.
+
+**Pojęcia:** CTR (click-through rate), CPC (cost per click), CR (conversion rate, też CVR), CPA (cost per acquisition), ROAS (return on ad spend), ROI (return on investment, zwrot z inwestycji). KPI (key performance indicator) to kluczowy wskaźnik efektywności, czyli ten, po którym oceniamy kampanię.
+
+**Do policzenia z salą:** kampania kosztowała 3000 zł, miała 200 000 wyświetleń, 2000 kliknięć i 40 zakupów za łącznie 12 000 zł. CTR 1%, CPC 1,50 zł, CR 2%, CPA 75 zł, ROAS 400%. Przy marży 40%: zysk z marży 4800 zł, ROI (4800 − 3000) ÷ 3000 = 60%.
+
+**Pułapki:** Każdy wskaźnik osobno potrafi wprowadzić w błąd. Niski CPC przy zerowej sprzedaży to drogie kliknięcia. Wysoki CTR przy reklamie-przynęcie to rozczarowani ludzie na stronie. „Dobre wartości” zależą od branży i kraju: punktem odniesienia jest własna historia.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Rachunek">Od budżetu do zysku</Head>
+
+| Krok | Rachunek | Wynik |
+| --- | --- | --- |
+| Budżet | | 3000 zł |
+| Kliknięcia | 3000 zł ÷ 1,50 zł CPC | 2000 |
+| Zamówienia | 2000 × 2% konwersji | 40 |
+| Przychód | 40 × 250 zł średniej wartości | 10 000 zł |
+| CPA | 3000 zł ÷ 40 | 75 zł |
+| ROAS | 10 000 zł ÷ 3000 zł | 3,33 |
+| Zysk po reklamie | 10 000 zł × 40% marży − 3000 zł | 1000 zł |
+| ROI | 1000 zł ÷ 3000 zł | 33% |
+
+<Caption>Przykładowe liczby. ROAS liczy przychód, a nie zysk: bez marży nie wiadomo, czy kampania zarabia.</Caption>
+
+<Notes>
+
+**W skrócie:** Najważniejszy rachunek w reklamie płatnej, krok po kroku: od budżetu przez kliknięcia i zamówienia do zysku i ROI.
+
+**O czym mówisz:** Tego rachunku używa się przed kampanią, żeby sprawdzić, czy ma sens, i po kampanii, żeby ją ocenić. Te same dane od klienta zobaczycie w symulatorze po publikacji: zlecenia, przychód i zysk po marży.
+
+**Co widać, wiersz po wierszu:** Budżet 3000 zł. Przy CPC 1,50 zł to 2000 kliknięć. Przy konwersji 2% to 40 zamówień. Przy średniej wartości 250 zł to 10 000 zł przychodu. CPA: 3000 ÷ 40 = 75 zł. ROAS: 10 000 ÷ 3000 = 3,33. Zysk po reklamie: z marży 40% zostaje 4000 zł, po odjęciu 3000 zł reklamy 1000 zł. ROI: 1000 ÷ 3000 = 33%.
+
+**Pojęcia:** Średnia wartość zamówienia, po angielsku AOV (average order value). Próg rentowności ROAS to 1 ÷ marża: przy marży 40% to 2,5. ROI liczy zysk, a ROAS przychód; ROI 0% to wyjście na zero.
+
+**Wnioski do pokazania:** przy marży 25% próg ROAS wynosi 4 i ta sama kampania traci. Najwięcej zmienia nie CPC, tylko konwersja strony i wartość zamówienia: konwersja 3% zamiast 2% to 60 zamówień zamiast 40 przy tym samym budżecie.
+
+**Pułapki:** W rachunku nie ma kosztów dostawy, zwrotów i obsługi. W prawdziwej firmie liczy się je razem z marżą.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Czy kampania zarabia?</Head>
+
+<Quiz
+  question="Kampania ma ROAS 3. Sklep ma marżę 25% (bez kosztów reklamy). Co to znaczy?"
+  answers="Kampania zarabia, bo przychód jest trzy razy większy niż koszt|Kampania traci: przy marży 25% próg rentowności to ROAS 4|Kampania wychodzi dokładnie na zero|Nie da się nic powiedzieć bez CTR"
+  correct="2"
+  why="Z każdych 3 zł przychodu zostaje 0,75 zł marży, a reklama kosztowała 1 zł. Próg rentowności to 1 ÷ 0,25 = 4."
+/>
+
+<Notes>
+
+**W skrócie:** Pytanie kontrolne do rachunku. Poprawna odpowiedź to druga: kampania traci.
+
+**O czym mówisz:** ROAS 3 znaczy, że za każdą złotówkę wydaną na reklamę są 3 zł przychodu. Przy marży 25% z tych 3 zł zostaje 75 groszy, a reklama kosztowała złotówkę. Na każdej złotówce kampania traci 25 groszy, czyli ROI wynosi −25%. Próg rentowności to 1 podzielone przez marżę, czyli 4.
+
+**Co widać:** Pytanie i cztery odpowiedzi. Głosowanie na czacie, potem kliknięcie.
+
+**Pułapki:** Pierwsza odpowiedź myli przychód z zyskiem. Trzecia byłaby prawdziwa przy marży około 33%. Czwarta jest błędna, bo CTR mówi o zainteresowaniu reklamą, a nie o opłacalności. Uzupełnienie: kampania poniżej progu czasem ma sens, gdy pozyskuje klientów, którzy wrócą. Wtedy liczy się wartość klienta w czasie (LTV, lifetime value), ale to trzeba policzyć, a nie założyć.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Diagnoza">Typowe błędy agencji</Head>
+
+| Błąd | Objaw w raporcie | Poprawka |
+| --- | --- | --- |
+| Sieć reklamowa w kampanii w wyszukiwarce | Kliknięcia z aplikacji i stron z grami | Tylko sieć wyszukiwania |
+| „Obecność lub zainteresowanie” | Kliknięcia spoza miasta | „Obecność” |
+| Same przybliżone, bez wykluczeń | Hasła o pracy i „jak samemu” | Do wyrażenia, ścisłe, wykluczenia |
+| Nagłówki bez słów, wszystkie przypięte | Niski Wynik jakości, słaba siła reklamy | Słowa w nagłówkach, przypinanie z umiarem |
+| Budżet poniżej 10 × CPC | „Ograniczona przez budżet” od rana | Budżet albo węższe słowa |
+| Reklama na /kariera albo stronę główną | CV i pytania zamiast zleceń | Podstrona usługi |
+| Strategia „Kliknięcia” bez konwersji | Tanie kliknięcia, brak telefonów | Konwersje i właściwe cele |
+
+<Notes>
+
+**W skrócie:** Siedem błędów, które najczęściej zostawia poprzednia agencja, z objawem w raporcie i poprawką. Prawdziwa diagnoza idzie od objawu do ustawienia.
+
+**O czym mówisz:** W pracy rzadko dostajecie czyste konto. Zwykle klient mówi tylko: „płacimy, a telefonów nie ma”. Trzeba umieć przejść od objawu w raporcie do przyczyny w ustawieniach. Większość tych błędów to ustawienia, które Google podpowiada jako „zalecane”, albo skróty robione w pośpiechu.
+
+**Co widać, wiersz po wierszu:** Sieć reklamowa: część budżetu idzie na banery. Szeroka lokalizacja: kliknięcia ludzi spoza obszaru firmy. Przybliżone bez wykluczeń: płacimy za zapytania bez szans. Nagłówki bez słów i przypięte: niska trafność i siła reklamy, więc drogie kliknięcia. Za mały budżet: kampania gaśnie rano. Zła strona docelowa: ruch, który nie konwertuje. Strategia pod kliknięcia: algorytm szuka klikających, a nie dzwoniących.
+
+**Pojęcia:** Audyt konta to przegląd ustawień i raportów pod kątem błędów. „Ograniczona przez budżet” to status kampanii, która mogłaby wyświetlać się częściej, ale kończy jej się budżet.
+
+**Pułapki:** Zadanie „AGD Medyk” zawiera dziewięć błędów i większość z nich jest w tej tabeli, ale nie wszystkie wyglądają tak samo. Ekran „Sprawdź” w symulatorze pokaże tylko część, tak jak prawdziwy Google: resztę trzeba znaleźć, porównując każdy krok kreatora z briefem. Poprawienie błędu bez sprawdzenia, czy nie zepsuło się coś innego, też kosztuje punkty.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Co oceniamy">Ocena kampanii w wyszukiwarce</Head>
+
+| Pozycja | Pkt | Pozycja | Pkt |
+| --- | --- | --- | --- |
+| Cel kampanii | 8 | Słowa kluczowe w nagłówkach | 8 |
+| Konwersje i cele konwersji | 15 | Różne nagłówki | 4 |
+| Dopasowania i wykluczenia | 15 | Przypinanie z umiarem | 4 |
+| Grupy reklam według usług | 10 | Zasoby | 8 |
+| Lokalizacja „obecność” | 10 | Sieci: tylko wyszukiwarka | 6 |
+| Budżet a stawka | 8 | Strona docelowa i śledzenie | 6 |
+
+<Notes>
+
+**W skrócie:** Tak symulator liczy punkty za kampanię w wyszukiwarce: dwanaście pozycji, najwięcej ważą konwersje oraz dopasowania i wykluczenia.
+
+**O czym mówisz:** Ocena wynika wyłącznie z ustawień kampanii, więc dobra kampania nie straci punktów na „pechowym” losowaniu wyników. W „Napraw konto” 70% punktów to znalezione błędy, a 30% to ogólna jakość kampanii po poprawkach według tej samej tabeli. W rundach ocena jest inna: porównuje zysk z dwoma punktami odniesienia, bez decyzji i z decyzjami wzorcowymi.
+
+**Co widać:** Dwanaście pozycji w dwóch kolumnach z liczbą punktów. Konwersje i dopasowania z wykluczeniami po 15 punktów, bo to one decydują, czy kampania płaci za klientów, czy za przypadkowe kliknięcia.
+
+**Pojęcia:** Śledzenie to automatyczne tagowanie (parametr gclid w adresie) albo parametry UTM w sufiksie końcowego URL. Dzięki nim Google Analytics wie, że wizyta przyszła z reklamy.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zadanie 2 · jak pracować">Rundy: prowadzisz działającą kampanię</Head>
+
+<NodeFlow nodes="Przegląd:koszt, zlecenia, koszt zlecenia z ostatnich dni|Wyszukiwane hasła:co dało telefony, co tylko kosztowało|Decyzje:wykluczenia, słowa ścisłe, budżet, docelowy CPA|Następna runda:zmiany działają od kolejnego dnia|Ocena:zysk wobec braku decyzji i decyzji wzorcowych" />
+
+<Caption>Najpierw porządek w hasłach, potem budżet. Kilka trafnych zmian na rundę zamiast przestawiania wszystkiego.</Caption>
+
+<Notes>
+
+**W skrócie:** Jak pracować w zadaniu z rundami: co rundę przegląd, raport haseł, kilka decyzji i przewinięcie czasu. Ocena porównuje Wasz zysk z kampanią bez zmian i z decyzjami wzorcowymi.
+
+**O czym mówisz:** Kampania Szybkiego Kranu działa od trzech dni ze słowami przybliżonymi i bez wykluczeń, budżet 120 zł dziennie. Telefon dzwoni, ale coraz częściej ktoś pyta o pracę albo o to, jak samemu udrożnić odpływ. Co trzy dni dostajecie nowe dane. Zadanie: wyciąć to, co przepala budżet, i wzmocnić to, co daje telefony.
+
+**Co widać, krok po kroku:** Przegląd z kosztem, zleceniami i kosztem zlecenia. Raport wyszukiwanych haseł z przyciskami „Dodaj jako wykluczające” i „Dodaj jako słowo kluczowe”. Decyzje: wykluczenia, słowa ścisłe, zmiana budżetu i docelowego CPA. Przycisk „Przewiń do kolejnej rundy”: zmiany działają od następnego dnia. Ocena po ostatnim dniu.
+
+**Pojęcia:** Higiena decyzji: w symulatorze zbyt wiele zmian w jednym dniu obniża ocenę, tak jak w prawdziwym koncie każda duża zmiana restartuje naukę i utrudnia ocenę, co zadziałało.
+
+**Pułapki:** Podniesienie budżetu, zanim wytnie się śmieciowe zapytania, tylko zwiększa stratę. Wykluczenie zbyt szerokie, np. samego słowa „hydraulik”, wyłącza całą kampanię.
+
+**Organizacyjnie:** w panelu gry, w karcie „Rundy optymalizacji”, ustaw tempo „Każdy we własnym tempie”, żeby szybsi nie czekali na wolniejszych. Przy tempie „Dni przewija prowadzący” możesz po każdej rundzie zapytać grupę, co by zrobili.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 2 · Szybki Kran: raport wyszukiwanych haseł (rundy)" time="45 min" result="Rundy: wykluczone zapytania o pracę, darmowe porady i „jak samemu”, najlepsze hasła jako słowa ścisłe, zysk wyraźnie wyższy niż bez decyzji. AGD Medyk: dziewięć błędów znalezionych i poprawionych, kampania opublikowana raz.">
+
+1. **Rundy (ok. 20 min):** co rundę **Wyszukiwane hasła** → wyklucz, dodaj ścisłe → **Przewiń do kolejnej rundy**.
+2. Budżet i docelowy CPA zmieniaj dopiero, gdy koszt zlecenia spadnie.
+3. Potem **„AGD Medyk: napraw konto Google Ads”** (ok. 25 min): serwis AGD płaci za kliknięcia, a dostaje CV i pytania „jak samemu”.
+4. **Edytuj kampanię**, przejdź każdy krok i porównaj z briefem.
+5. Popraw wszystkie błędy, **Sprawdź**, opublikuj **raz**.
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Drugie zadanie w dwóch częściach: najpierw prowadzenie działającej kampanii w rundach („Szybki Kran: raport wyszukiwanych haseł (rundy)”), potem audyt i naprawa cudzego konta („AGD Medyk: napraw konto Google Ads”).
+
+**O czym mówisz:** Rundy uczą rytmu pracy: dane, decyzja, efekt po kilku dniach. „AGD Medyk” uczy diagnozy: serwis AGD w Krakowie płaci za kliknięcia, a dostaje CV i pytania o samodzielną naprawę pralki. Poprzednia agencja zostawiła dziewięć błędów. Otwórzcie kampanię przyciskiem „Edytuj kampanię” i przejdźcie wszystkie kroki kreatora, porównując ustawienia z briefem.
+
+**Co widać:** Kroki obu części i wynik, do którego dążymy.
+
+**Pułapki:** Ukryte błędy w „AGD Medyk” (nie zdradzaj przed zadaniem): same słowa w dopasowaniu przybliżonym bez wykluczeń, włączona sieć reklamowa, lokalizacja „obecność lub zainteresowanie”, powtórzony nagłówek „Szybko i tanio”, żaden nagłówek bez słowa kluczowego, wszystkie nagłówki przypięte, brak zasobów, budżet 25 zł przy stawce 9 zł i reklama prowadząca na /kariera. Do tego strategia „Kliknięcia” bez celów konwersji obniża ogólną ocenę kampanii (30% punktów). W rundach wzorcowe decyzje to wykluczenia pracy, kursów, „jak samemu”, porad za darmo i innego miasta oraz dodanie najlepszego hasła jako słowa ścisłego.
+
+**Organizacyjnie:** rundy trwają w symulatorze ok. 25 minut, „AGD Medyk” ok. 30, więc razem to więcej niż 45 minut. Wolniejszym powiedz, że ważniejsze jest dokończenie rund; „AGD Medyk” mogą dokończyć w przerwie.
+
+**Na koniec bloku:** najczęstsze błędy grupy na rzutniku, omów dwa. Warto pokazać za zgodą studenta tabelę słów: słowo z Wynikiem jakości 4–5 płaci za kliknięcie prawie dwa razy więcej niż słowo z wynikiem 10.
+
+**Czas:** 45 minut: zadania około 40, omówienie 5.
+
+</Notes>
+
+---
+
+<Section number="03" title="Paid social: Meta i TikTok" note="Reklama, której nikt nie szukał" />
+
+<Notes>
+
+**W skrócie:** Trzeci blok: reklama w mediach społecznościowych. Nikt niczego nie wpisuje, więc reklama musi zatrzymać kogoś, kto przewija treści znajomych.
+
+**O czym mówisz:** W wyszukiwarce odpowiadaliśmy na pytanie, które ktoś zadał. W Meta i na TikToku sami przerywamy komuś przewijanie. To zmienia wszystko: od tego, kogo wybieramy, przez to, co pokazujemy, po to, jakich wyników możemy się spodziewać. Na końcu bloku kampania dla salonu groomerskiego albo manufaktury świec i naprawa konta kwiaciarni.
+
+**Czas:** pół minuty. Teoria bloku: około 42 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Popyt i podaż">Google a Meta i TikTok</Head>
+
+<TwoCol>
+<Col label="Meta i TikTok: tworzysz popyt">
+
+- Reklama **przerywa** przewijanie
+- Wybierasz **ludzi**, a coraz częściej robi to algorytm
+- Wygrywa **kreacja**
+- Płacisz głównie za **wyświetlenia**
+
+</Col>
+<Col label="Google, wyszukiwarka: łapiesz popyt" panel>
+
+- Reklama **odpowiada** na zapytanie
+- Wybierasz **zapytania**: słowa kluczowe
+- Wygrywa **trafność**: słowo, reklama, strona
+- Płacisz za **kliknięcie** (CPC)
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Wyszukiwarka łapie istniejący popyt: ktoś już szuka. Meta i TikTok tworzą popyt: pokazują produkt komuś, kto go nie szukał.
+
+**O czym mówisz:** „Hydraulik Wrocław 24h” wpisuje ktoś, komu właśnie cieknie rura. Na Instagramie nikt nie szuka groomera, ale właściciel psa, który zobaczy przed weekendem zdjęcie wykąpanego pudla i „wolne terminy w przyszłym tygodniu”, może zarezerwować wizytę. To inna sytuacja, inny tekst i inne oczekiwania: kliknięć mniej, a koszt wyniku zależy głównie od kreacji.
+
+**Co widać:** Dwie kolumny, ta sama praca od dwóch stron. Po lewej social: reklama przerywa, algorytm wybiera ludzi, decyduje kreacja, płaci się za wyświetlenia. Po prawej wyszukiwarka: reklama odpowiada, wybieramy zapytania, decyduje trafność, płaci się za kliknięcie.
+
+**Pojęcia:** Popyt aktywny (łapanie popytu, demand capture) to sytuacja, w której człowiek szuka produktu. Tworzenie popytu (demand generation) to budzenie potrzeby u kogoś, kto jeszcze nie szuka. CPM (cost per mille) to koszt tysiąca wyświetleń; to podstawowa jednostka rozliczeń w social.
+
+**Pułapki:** Ocenianie kampanii w Meta tymi samymi liczbami co w wyszukiwarce. CTR i współczynnik konwersji w social są zwykle niższe, a część efektu widać dopiero później, np. w wyszukiwaniach marki.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Struktura">Kampania → zestaw (grupa) reklam → reklama</Head>
+
+<NodeFlow nodes="Kampania:po co? cel reklamowy, budżet kampanii albo nie, strategia stawek|Zestaw / grupa reklam:komu, gdzie i kiedy? odbiorcy, umiejscowienia, harmonogram, cel optymalizacji, zdarzenie konwersji|Reklama:co widać? tożsamość, format, kreacja, tekst, przycisk CTA, adres URL z UTM" />
+
+<Caption>Ta sama decyzja zawsze na tym samym poziomie: cel w kampanii, odbiorcy w zestawie (grupie), kreacja w reklamie. W TikToku zestaw nazywa się grupą reklam.</Caption>
+
+<Notes>
+
+**W skrócie:** Meta i TikTok mają tę samą trzypoziomową budowę: kampania (po co), zestaw albo grupa reklam (komu, gdzie, kiedy) i reklama (co widać).
+
+**O czym mówisz:** Poziom pierwszy, kampania, odpowiada na pytanie „po co”: wybieramy cel reklamowy, np. sprzedaż, decydujemy, czy budżet ustawiamy raz dla całej kampanii, i wybieramy strategię stawek. Poziom drugi odpowiada na „komu, gdzie i kiedy”: lokalizacja, wiek, odbiorcy, umiejscowienia, daty, a także cel optymalizacji i zdarzenie konwersji. Poziom trzeci to sama reklama: w czyim imieniu się wyświetla, w jakim formacie, z jaką grafiką lub filmem, tekstem, przyciskiem i adresem strony.
+
+**Co widać:** Trzy klocki połączone strzałkami, od ogólnego do szczegółowego. Jedna kampania może mieć kilka zestawów, a jeden zestaw kilka reklam. W Google ten sam środkowy poziom to grupa reklam ze słowami kluczowymi, a budżet jest zawsze w kampanii.
+
+**Pojęcia:** Cel reklamowy (objective) to wybór na pierwszym ekranie kreatora. Budżet kampanii Advantage+ (dawniej CBO, campaign budget optimization) to jedna kwota, którą system sam rozdziela między zestawy. Cel optymalizacji (w Meta „cel skuteczności”) to zdarzenie, pod które algorytm dobiera ludzi. Tożsamość to strona na Facebooku, konto na Instagramie albo konto TikTok, w których imieniu wyświetla się reklama. CTA (call to action) to przycisk, np. „Zarezerwuj”. UTM (Urchin Tracking Module) to parametry w adresie, które podpisują ruch w analityce klienta.
+
+**Pułapki:** Cel optymalizacji leży w zestawie, a nie w kampanii. Dlatego „kampania sprzedażowa” może w praktyce optymalizować pod kliknięcia: cel kampanii mówi jedno, ustawienie zestawu drugie. Diagnozę zaczyna się od pytania, na którym poziomie jest problem: zły cel to kampania, za wąska grupa to zestaw, nudne wideo to reklama.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Meta">Cel mówi systemowi, kogo szukać</Head>
+
+<Agenda>
+  <AgendaItem title="Rozpoznawalność" note="Żeby jak najwięcej osób zobaczyło i zapamiętało markę" />
+  <AgendaItem title="Ruch" note="Wejścia na stronę: uwaga, wejście to jeszcze nie klient" />
+  <AgendaItem title="Aktywność" note="Reakcje, komentarze, wiadomości, obejrzenia wideo" />
+  <AgendaItem title="Kontakty" note="Formularz, rezerwacja, zapis: leady" />
+  <AgendaItem title="Promocja aplikacji" note="Instalacje i działania w aplikacji" />
+  <AgendaItem title="Sprzedaż" note="Zakup w sklepie, najczęstszy cel w e-commerce" />
+</Agenda>
+
+<Notes>
+
+**W skrócie:** Sześć celów kampanii w Meta. Cel nie jest etykietą, tylko instrukcją dla algorytmu: system szuka ludzi podobnych do tych, którzy wykonują wybraną akcję.
+
+**O czym mówisz:** Wybierzesz „Ruch”, dostaniesz ludzi, którzy chętnie klikają. Wybierzesz „Sprzedaż”, system będzie szukał kupujących, nawet jeśli kliknięć będzie mniej. Sklep, który wybrał „Ruch”, ma tanie kliknięcia i zero zamówień; ta sama kreacja z celem „Sprzedaż” daje mniej wejść, ale realne zakupy. W zadaniu „Pazurek” klient chce rezerwacji wizyt, a nie polubień, więc cel to „Kontakty” z optymalizacją pod konwersje i zdarzeniem „Kontakt”, a nie „Aktywność” ani „Ruch”.
+
+**Co widać:** Sześć celów z panelu Meta, od najbardziej ogólnego do najbardziej konkretnego. TikTok ma podobne cele w trzech grupach: zasięg, rozważanie, konwersje.
+
+**Pojęcia:** ODAX (Outcome-Driven Ad Experiences) to nazwa uproszczonego zestawu sześciu celów Meta, wprowadzonego w 2022 roku. Lead to kontakt do osoby zainteresowanej ofertą. Zdarzenie konwersji to działanie na stronie zgłaszane przez piksel, np. Zakup albo Kontakt.
+
+**Pułapki:** Cel „Sprzedaż” albo „Kontakty” wymaga, żeby system widział zdarzenia na stronie, czyli działającego piksela ze zdarzeniem. Bez tego kampania uczy się po omacku. O pikselu w czwartym bloku.
+
+**Źródło:** Meta Business Help Center, „Choose the right objective”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Odbiorcy">Szerokie, Advantage+, niestandardowi, podobni</Head>
+
+<Tools>
+  <Tool name="Szerokie" by="lokalizacja, wiek" tag="domyślnie">
+    Tylko to, co wynika z oferty: obszar dostawy, wiek. Resztę dobiera algorytm.
+  </Tool>
+  <Tool name="Advantage+" by="sugestie" tag="automatycznie">
+    Podane zainteresowania i wiek to podpowiedź. System wychodzi poza nie, gdy znajdzie kupujących.
+  </Tool>
+  <Tool name="Niestandardowi" by="Twoje dane" tag="remarketing">
+    Odwiedzający stronę, lista klientów, osoby, które obejrzały wideo albo pisały wiadomość.
+  </Tool>
+  <Tool name="Podobni" by="Lookalike" tag="rozszerzanie">
+    Ludzie podobni do Twoich klientów. Dziś często tylko jako sygnał dla Advantage+.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Cztery sposoby wskazania odbiorców. Kierunek zmian jest jeden: mniej ręcznego zawężania, więcej sygnałów z danych, a algorytm sam szuka klientów.
+
+**O czym mówisz:** Jeszcze kilka lat temu praca specjalisty polegała na ręcznym składaniu grup z zainteresowań. Dziś platformy robią to same i robią to lepiej, bo widzą zachowania, których reklamodawca nie zobaczy. Rola człowieka przesunęła się na trzy rzeczy: co sprzedajemy i komu to się przyda, jak to pokazujemy i jak mierzymy efekt. Zawężamy tylko tam, gdzie wynika to z oferty: Pazurek obsługuje jedno miasto, więc lokalizacja jest twarda; wiek właścicieli psów 25–54 to wskazówka, nie mur.
+
+**Co widać, karta po karcie:** Szerokie: lokalizacja i wiek, reszta po stronie algorytmu. Advantage+: zainteresowania i wiek jako sugestie. Niestandardowi: odbiorcy z własnych danych, czyli odwiedzający stronę (z piksela), lista klientów, osoby zaangażowane w treści. Podobni: grupa podobna do źródła, np. do kupujących.
+
+**Pojęcia:** Odbiorcy niestandardowi (custom audiences) to grupy z danych reklamodawcy. Odbiorcy podobni (lookalike audiences) to ludzie podobni do wybranej grupy źródłowej. Remarketing to reklama do osób, które już miały kontakt z marką. DSA (Digital Services Act, akt o usługach cyfrowych) zakazuje w UE reklamy opartej na danych wrażliwych i profilowania osób niepełnoletnich.
+
+**W symulatorze:** pozycja oceny „Grupa nie jest zawężona na siłę” wymaga co najmniej 30 tysięcy użytkowników w każdym zestawie. Trzy zawężenia naraz (np. wiek 18–24, jedno zainteresowanie, tylko iOS) mnożą się przez siebie i zostawiają kilkanaście tysięcy osób.
+
+**Pułapki:** „System sam ustawi” nie znaczy „system sam zarobi”. Automatyzacja działa tylko wtedy, gdy ma się na czym uczyć: na poprawnie mierzonych konwersjach i sensownej ofercie.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Aukcja w Meta">Całkowita wartość reklamy</Head>
+
+<Anatomy
+  lang="Całkowita wartość"
+  parts="stawka:ile reklamodawca chce zapłacić za wynik|× szacowany współczynnik działań:jak prawdopodobne, że ta osoba zrobi to, czego chcesz|+ jakość reklamy:reakcje ludzi, ukrywanie, przynęta na kliknięcia"
+/>
+
+<Caption>Meta wybiera reklamę, która daje najwięcej wartości reklamodawcy i najlepsze doświadczenie użytkownikowi, a nie tę z najwyższą stawką.</Caption>
+
+<Notes>
+
+**W skrócie:** Aukcja w Meta liczy całkowitą wartość reklamy: stawka razy szacowany współczynnik działań plus jakość reklamy. Zamiast słowa kluczowego jest konkretna osoba w konkretnej chwili.
+
+**O czym mówisz:** Za każdym razem, gdy ktoś otwiera Instagram, odbywa się licytacja o każde miejsce reklamowe na jego ekranie. Trwa ułamek sekundy i bierze w niej udział każda kampania, która tę osobę obejmuje. Wygrywa reklama o najwyższej całkowitej wartości. Dlatego dobra reklama bywa tańsza od słabej przy tej samej stawce.
+
+**Co widać:** Wzór rozłożony na trzy części. Stawka: ile reklamodawca jest gotów zapłacić za wynik, zwykle ustawiana automatycznie z budżetu i celu. Szacowany współczynnik działań: jak bardzo prawdopodobne jest, że ta osoba zrobi to, na czym zależy reklamodawcy, np. zarezerwuje wizytę. Jakość reklamy: oceniana z reakcji ludzi, np. ukrywania reklamy, negatywnych komentarzy, oraz z wykrywania przynęt na kliknięcia.
+
+**Pojęcia:** Szacowany współczynnik działań (estimated action rate) to przewidywanie modelu Meta dla konkretnej osoby i konkretnego celu. Clickbait, po polsku przynęta na kliknięcia, to nagłówek, który obiecuje więcej, niż daje. TikTok i LinkedIn używają podobnej logiki, różnią się szczegółami.
+
+**Wniosek:** w Meta nie licytuje się słowa, tylko szansy na reakcję konkretnej osoby. Dlatego tak ważny jest cel optymalizacji i dane o konwersjach: od nich zależy środkowy składnik wzoru.
+
+**Pułapki:** Reklama, która działa, ale irytuje ludzi, dostaje niższą ocenę jakości i drożeje. Często pada pytanie, czy da się „przebić” konkurencję pieniędzmi: częściowo tak, ale słaba reklama przy wysokim budżecie szybciej się wypala.
+
+**Źródło:** Meta Business Help Center, „About ad auctions”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Meta">Advantage+: kreacja jest nowym kierowaniem</Head>
+
+<NodeFlow nodes="Andromeda:wybiera kandydatów spośród milionów reklam|Ranking:ocenia każdą reklamę dla tej osoby|Aukcja:całkowita wartość wybiera zwycięzcę|Generowanie:AI tworzy warianty tekstu, tła, wideo" />
+
+<Caption>Podobne do siebie kreacje Meta traktuje jak jedną. Różnorodne kreacje to różne grupy odbiorców.</Caption>
+
+<Notes>
+
+**W skrócie:** System reklamowy Meta analizuje treść reklamy i na tej podstawie wybiera, komu ją pokazać. Dlatego różne kreacje działają jak różne grupy odbiorców.
+
+**O czym mówisz:** Jak działa dziś system reklamowy Meta i dlaczego marketerzy mówią, że kreacja stała się kierowaniem. Zamiast dziesięciu podobnych wersji tej samej reklamy potrzeba kilku naprawdę różnych: inny problem, inny bohater, inny format. Każda trafi do innej grupy ludzi.
+
+**Co widać, krok po kroku:** Andromeda: system wyszukiwania, który dla danej osoby w danej chwili wybiera z milionów reklam kilkuset kandydatów. Ranking: modele oceniają każdą reklamę dla tej osoby. Aukcja: całkowita wartość wybiera zwycięzcę. Generowanie: narzędzia AI tworzą warianty tekstów, tła, obrazów i wideo z materiałów reklamodawcy.
+
+**Pojęcia:** Advantage+ to rodzina zautomatyzowanych funkcji Meta: odbiorcy, umiejscowienia, kreacje i całe kampanie sprzedażowe. Andromeda to system wyszukiwania reklam opisany przez Meta w 2024 roku. Ulepszenia kreacji Advantage+ (creative enhancements) to automatyczne zmiany w reklamach, np. kadrowanie, warianty tekstu, muzyka.
+
+**Pułapki:** Domyślnie włączone ulepszenia AI potrafią zmienić tekst albo tło reklamy w sposób niezgodny z marką; trzeba je przeglądać. Automatyzacja często obniża koszt wyniku w panelu, ale panel liczy też konwersje, które nastąpiłyby bez reklamy, np. stałych klientów. O tym w czwartym bloku.
+
+**Źródła:** Meta Engineering, opis systemu Andromeda (2024); pomoc Meta dla firm (Advantage+).
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Kreacja">Reklama w telefonie ma trzy sekundy</Head>
+
+1. **Hak** w pierwszych sekundach: ruch, twarz, pytanie, problem.
+2. **Marka** wcześnie i wyraźnie, nie dopiero na końcu.
+3. **Bez dźwięku**: napisy i obraz muszą wystarczyć.
+4. **Pion** 9:16 i 4:5, ważne w strefie bezpiecznej.
+5. **Jedna myśl** i jasne wezwanie do działania.
+
+<Notes>
+
+**W skrócie:** Pięć zasad kreacji w telefonie, które powtarzają się w zaleceniach Google, Meta i TikToka.
+
+**O czym mówisz:** Skoro ustawienia coraz częściej robi automat, kreacja jest tym, co naprawdę zostało po stronie człowieka. Najczęstszy błąd to reklama zaczynająca się od logo i nazwy firmy: nikt nie przewija, żeby zobaczyć czyjeś logo. Zacznij od problemu odbiorcy albo od efektu: zmierzwiony pies przed, puszysty po.
+
+**Co widać, zasada po zasadzie:** Hak: w pierwszych 2–3 sekundach decyduje się, czy ktoś przewinie dalej; działa ruch, twarz patrząca w kamerę, pytanie, pokazanie problemu. Marka wcześnie: ludzie, którzy przewiną, i tak zobaczą, czyja to reklama. Bez dźwięku: duża część wideo w social media jest oglądana bez dźwięku, więc napisy są konieczne. Pion: 9:16 w relacjach, rolkach i na TikToku, 4:5 w kanałach, z ważnymi elementami w strefie bezpiecznej. Jedna myśl: reklama w telefonie nie zmieści pięciu argumentów.
+
+**Pojęcia:** Hak (hook) to element przyciągający uwagę na początku. Strefa bezpieczna to część kadru, której nie zasłania interfejs aplikacji (nazwa konta, przyciski, opis). CTA (call to action) to wezwanie do działania, np. „Zarezerwuj termin”. UGC (user-generated content) to materiał, który wygląda jak nagrany telefonem przez zwykłego użytkownika.
+
+**Pułapki:** Ta sama treść może mieć dobrą i złą wersję: test, który zaczyna się od efektu, ma hak; ten sam test zaczynający się od planszy z logo już nie.
+
+**Źródła:** Google, ABCD dla reklam na YouTube; Meta Creative Best Practices; TikTok Creative Center.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Kreacja">Formaty i proporcje</Head>
+
+| Platforma | Formaty | Proporcje | Tekst |
+| --- | --- | --- | --- |
+| Meta | obraz, wideo, karuzela, kolekcja | **4:5** w kanałach, **9:16** w relacjach i rolkach | tekst główny ok. 125 znaków, nagłówek ok. 40 |
+| TikTok | wideo, karuzela zdjęć, Spark Ads | **9:16**, pełny ekran | do **100** znaków |
+| Google, wyszukiwarka | reklama tekstowa RSA + zasoby | obrazy w zasobach 1,91:1 i 1:1 | 15 × 30 znaków, 4 × 90 znaków |
+
+<Notes>
+
+**W skrócie:** Każde miejsce wyświetlania ma swój kształt. Meta potrzebuje dwóch wersji (4:5 i 9:16), TikTok tylko pionu, Google w wyszukiwarce tekstu.
+
+**O czym mówisz:** Kwadratowe zdjęcie produktu w relacjach i rolkach wyświetla się z pasami i od razu wygląda jak reklama. Dlatego tę samą reklamę przygotowuje się w dwóch proporcjach, a na TikToku tylko w pionie. Karuzela, czyli kilka kart do przewijania, sprawdza się przy kilku produktach albo przy opowieści krok po kroku, np. „kąpiel, strzyżenie, pazurki”.
+
+**Co widać:** Kolumna „Proporcje” to najczęstsze źródło utraty punktów w symulatorze. Limity tekstu w ostatniej kolumnie: Meta pokazuje ok. 125 znaków tekstu głównego przed „Więcej”, TikTok twardo ucina na 100, Google ma limity na każdy nagłówek i tekst.
+
+**Pojęcia:** Proporcje (aspect ratio) to stosunek szerokości do wysokości: 9:16 to pion telefonu, 4:5 lekki pion, 1:1 kwadrat, 1,91:1 poziom. Kolekcja (Meta) to okładka z produktami z katalogu. Umiejscowienie (placement) to miejsce wyświetlenia: kanał, relacje, rolki, Messenger.
+
+**W symulatorze:** pozycja oceny „Kreacje pasują do umiejscowień” porównuje proporcje każdej kreacji z miejscami, w których się wyświetli. Przy umiejscowieniach automatycznych dodaj wersję 9:16, a w ręcznie wybranych pionowych miejscach używaj tylko 9:16.
+
+**Pułapki:** Specyfikacje formatów zmieniają się często: przed prawdziwą kampanią sprawdź aktualne wymagania w pomocy danej platformy.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="TikTok">TikTok a Meta</Head>
+
+<TwoCol>
+<Col label="Tak samo">
+
+- Kampania → **grupa reklam** → reklama
+- Cel to instrukcja dla algorytmu
+- Piksel i zdarzenie zakupu
+- Faza nauki: ok. **50 konwersji w 7 dni**
+- UTM-y, budżet, harmonogram
+
+</Col>
+<Col label="Inaczej" panel>
+
+- Tańsze wyświetlenia (niższy **CPM**)
+- Wszystko w **pionie 9:16**, pełny ekran
+- O wyniku decydują **pierwsze 2 sekundy**
+- „Reklama jak reklama” przegrywa z **UGC**
+- Kreacje **szybciej się męczą**
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** TikTok ma prawie ten sam szkielet konta co Meta, ale o wyniku dużo mocniej decyduje kreacja: pionowy film, który w dwie sekundy zatrzymuje kciuk i wygląda jak zwykły TikTok.
+
+**O czym mówisz:** Na TikToku nie ma kanału ze zdjęciami, w którym reklama stoi obok postów znajomych. Jest pełnoekranowy film, który ktoś przewija kciukiem. Jeśli w pierwszych dwóch sekundach nic go nie zatrzyma, przewija dalej, a system uczy się, że reklama jest nudna, i pokazuje ją drożej i rzadziej. W zadaniu „Knot” wybieracie film z biblioteki: wygrywa ten, który od pierwszej klatki pokazuje trzaskający drewniany knot, a nie planszę z logo.
+
+**Co widać:** Po lewej rzeczy, które przenosimy z Meta bez zmian. Po prawej to, co trzeba przestawić w głowie. W symulatorze odpowiada to liczbom: CPM na TikToku jest niższy, ale kara za kreację bez haka albo nie w pionie jest wyższa niż w Meta.
+
+**Pojęcia:** CPM (cost per mille) to koszt tysiąca wyświetleń. UGC (user-generated content) to treści, które wyglądają jak nagrane przez zwykłego użytkownika telefonem. Zmęczenie kreacji (creative fatigue) to spadek klikalności, gdy ci sami ludzie widzą ten sam film kolejny raz. Faza nauki to pierwsze dni grupy reklam, kiedy system testuje, komu pokazywać reklamę.
+
+**Pułapki:** „Tańszy CPM” nie znaczy „tańsza sprzedaż”. Tanie wyświetlenia złej kreacji to wciąż przepalony budżet. Ręcznie wybrany Pangle (sieć aplikacji partnerskich TikToka, głównie gier) daje tanie, przypadkowe kliknięcia.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="TikTok">Spark Ads</Head>
+
+<TwoCol>
+<Col label="Czym jest">
+
+- Reklama z **istniejącego posta** na koncie TikTok
+- Konto marki albo **twórcy** (kod autoryzacji)
+- Polubienia i komentarze zostają przy filmie
+
+</Col>
+<Col label="Dlaczego" panel>
+
+- Wygląda jak zwykły TikTok
+- Dowód społeczny: liczby pod filmem
+- Zwykle **niższy koszt** na wynik
+- Tylko film, bez karuzeli
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Spark Ads to promowanie prawdziwego posta z konta TikTok, marki albo twórcy. Widz widzi zwykły film z prawdziwą nazwą konta, polubieniami i komentarzami.
+
+**O czym mówisz:** Zwykła reklama TikToka ma „własną tożsamość”: nazwę i zdjęcie ustawione tylko na potrzeby reklamy. Spark Ads to promowanie posta, który już istnieje na koncie, np. @knot.swiece w zadaniu „Knot”. Dlatego Spark Ads zwykle działają lepiej, zwłaszcza z filmami twórców, którzy dali marce kod autoryzacji.
+
+**Co widać:** Po lewej czym są Spark Ads, po prawej dlaczego działają. W symulatorze to przełącznik „Użyj konta TikTok do wyświetlania reklam Spark Ads” w sekcji „Tożsamość”: po włączeniu wybierasz konto i jego post.
+
+**Pojęcia:** Kod autoryzacji Spark Ads generuje twórca w aplikacji i przekazuje marce; marka może wtedy promować jego post przez określony czas. Dowód społeczny (social proof) to sygnał „inni to lubią”: liczby polubień i komentarze. Meta ma odpowiednik w postaci reklam z postów i reklam z treściami partnerów (partnership ads).
+
+**Pułapki:** Spark Ads nie naprawi słabego filmu. Spot z logo opublikowany na koncie marki i puszczony jako Spark nadal jest spotem.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki 1–3">Cel i pomiar</Head>
+
+<Row>
+<Panel label="1 · Cel">
+
+**Kliknięcia, a klient sprzedaje**
+
+- Ocena: cel optymalizacji w zestawie
+- Ustaw: konwersja pod zakup lub rezerwację
+
+</Panel>
+<Panel label="2 · Pomiar">
+
+**Brak piksela lub zdarzenia**
+
+- Ocena: „Piksel i zdarzenie konwersji”
+- Ustaw: piksel klienta i zdarzenie z briefu
+
+</Panel>
+<Panel label="3 · Analityka">
+
+**Adres bez UTM**
+
+- Ocena: „Parametry UTM w adresie”
+- Ustaw: source, medium, campaign
+
+</Panel>
+</Row>
+
+<Notes>
+
+**W skrócie:** Trzy błędy, przez które kampania wygląda dobrze w raporcie, a klientowi nic nie daje: zły cel optymalizacji, brak piksela lub zdarzenia i brak UTM-ów.
+
+**O czym mówisz:** Pierwszy: kampania sprzedażowa z celem optymalizacji „Kliknięcie” albo „Maksymalizuj liczbę kliknięć linku”. System znajduje ludzi, którzy dużo klikają, a nie tych, którzy kupują: CTR rośnie, sprzedaż nie. Drugi: brak piksela albo złe zdarzenie, np. wyświetlenie treści zamiast zakupu. W „Pazurku” rezerwacja to zdarzenie „Kontakt”, w „Knocie” zakup to w panelu TikToka „Ukończona płatność”. Trzeci: adres strony bez UTM-ów; ruch z reklamy wpada w analityce klienta do „direct” albo „referral” i klient nie widzi, że kampania zarabia.
+
+**Co widać:** Trzy karty: numer i obszar, pogrubiony błąd, nazwa pozycji w ocenie symulatora i co ustawić.
+
+**Pojęcia:** Piksel (w Meta „zbiór danych”) to kod na stronie klienta, który zgłasza platformie zdarzenia. UTM to parametry `utm_source`, `utm_medium`, `utm_campaign` dopisane do adresu. W Google zamiast UTM-ów wystarczy automatyczne tagowanie (parametr `gclid`).
+
+**Pułapki:** W symulatorze przycisk „Utwórz parametry URL” uzupełnia UTM-y jednym kliknięciem, a i tak to jeden z najczęstszych błędów. W „Napraw konto” brak piksela często idzie w parze z optymalizacją pod kliknięcia: poprawienie tylko jednego nie wystarczy.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki 4–6">Odbiorcy i lokalizacja</Head>
+
+<Row>
+<Panel label="4 · Za wąsko">
+
+**Trzy zawężenia naraz**
+
+- Ocena: „Grupa nie jest zawężona na siłę”
+- Mniej niż 30 tys. osób = drogo
+
+</Panel>
+<Panel label="5 · Za szeroko">
+
+**Cała Polska dla firmy z jednego miasta**
+
+- Ocena: „Lokalizacja: tam, gdzie są klienci”
+- 85% zasięgu w obszarze klienta
+
+</Panel>
+<Panel label="6 · Promień">
+
+**Pinezka z promieniem nie z briefu**
+
+- Za duży: okolice bez dostawy
+- Za mały: połowa rynku poza zasięgiem
+
+</Panel>
+</Row>
+
+<Notes>
+
+**W skrócie:** Grupę odbiorców można zepsuć w obie strony: za wąsko (drogie wyświetlenia, brak danych do nauki) albo za szeroko (płacenie za ludzi, którzy nie mogą kupić).
+
+**O czym mówisz:** Za wąsko: mężczyźni 18–24, jedno zainteresowanie, tylko iOS. Każde zawężenie mnoży się przez poprzednie i zostaje kilkanaście tysięcy osób: wyświetlenia drożeją, reklama szybko się wypala. Za szeroko: kwiaciarnia, która dowozi tylko w Poznaniu, z reklamą na cały świat, płaci za ludzi, którzy nie mogą zamówić. Pazurek obsługuje tylko jedno miasto, a Knot wysyła w całej Polsce: obszar zawsze wynika z briefu.
+
+**Co widać:** Trzy karty. W środkowej próg z oceny: co najmniej 85% osób, do których trafia reklama, powinno być w obszarze działania firmy, a reklama powinna objąć co najmniej połowę tego obszaru.
+
+**Pojęcia:** Precyzja lokalizacji to część zasięgu w obszarze klienta, pokrycie to część obszaru klienta objęta reklamą. Pinezka to adres firmy na mapie z promieniem; w symulatorze Meta 1–40 km. Pozycja „Wiek i płeć” sprawdza, czy ustawienia nie wycinają klientów z briefu i nie obejmują niepełnoletnich.
+
+**Pułapki:** Całe miasto, gdy brief mówi „miasto i okolice”, nadal dostaje pełne punkty; promień wychodzący daleko poza obszar dostawy traci precyzję. Wiek od 13 lat to jeden z błędów w „Bukieciku”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Pułapki 7–8">Budżet</Head>
+
+<Row>
+<Panel label="7 · Rozdrobnienie">
+
+**Mały budżet na pięć zestawów**
+
+- Ocena: „Budżet zgodny z briefem i z fazą nauki”
+- Żaden zestaw nie zbierze ~50 zdarzeń w tydzień
+- Ustaw: 1–2 zestawy albo budżet kampanii
+
+</Panel>
+<Panel label="8 · Dzienny a całkowity">
+
+**Kwota „na akcję” wpisana jako dzienna**
+
+- 700 zł na 7 dni to 100 zł dziennie, nie 700
+- Całkowity wymaga **daty końca**
+- Ocena: budżet i „Daty emisji z briefu”
+
+</Panel>
+</Row>
+
+<Notes>
+
+**W skrócie:** Dwa błędy z pieniędzmi: rozdrobnienie budżetu na zbyt wiele zestawów i pomylenie budżetu dziennego z całkowitym.
+
+**O czym mówisz:** Rozdrobnienie: ktoś chce przetestować pięć grup i dzieli 100 zł dziennie na pięć zestawów po 20 zł. Przy rezerwacji za 40 zł każdy zestaw zbierze kilka wyników w tydzień, żaden nie wyjdzie z fazy nauki, a wyniki będą przypadkowe. Lepiej jeden lub dwa zestawy, a różne pomysły testować kreacjami w jednym zestawie. Pomylenie budżetów: brief „Knota” podaje kwotę na cały tydzień. Wpisanie jej jako budżetu dziennego to wydanie siedem razy więcej.
+
+**Co widać:** Dwie karty: po lewej rozdrobnienie, po prawej rachunek budżetu dziennego i całkowitego.
+
+**Pojęcia:** Budżet dzienny to średnia kwota na dzień, budżet całkowity (lifetime) to kwota na cały okres od startu do daty końca; system sam rozkłada ją na dni. Faza nauki w Meta i TikToku kończy się po ok. 50 zdarzeniach optymalizacji w 7 dni.
+
+**Pułapki:** Sześć zestawów po 8 zł dziennie to jeden z błędów w „Bukieciku”. Budżet kampanii (Advantage+) przy dwóch zestawach jest w porządku, ale przy dziesięciu nadal dzieli dane. W Google budżet jest tylko dzienny, więc kwotę „na miesiąc” dzieli się przez 30,4.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Sprawdzenie">Co się stanie z tą kampanią?</Head>
+
+<Quiz
+  question="Sklep internetowy chce zamówień. Kampania w Meta ma cel „Sprzedaż”, ale w zestawie wybrano „Maksymalizuj liczbę kliknięć linku”. Co najpewniej się stanie?"
+  answers="System znajdzie kupujących, bo cel kampanii to Sprzedaż|System znajdzie osoby, które chętnie klikają, a sprzedaż będzie słaba|Meta odrzuci kampanię, bo cele się wykluczają|Nic się nie zmieni, bo liczy się tylko kreacja"
+  correct="2"
+  why="Algorytm optymalizuje pod cel ustawiony w zestawie reklam. „Kliknięcia linku” każą szukać klikających, więc CTR rośnie, a zamówień brak. Ustaw „Maksymalizuj liczbę konwersji” ze zdarzeniem Zakup."
+/>
+
+<Notes>
+
+**W skrócie:** Pytanie kontrolne do bloku. Poprawna jest druga odpowiedź: o tym, kogo szuka system, decyduje cel optymalizacji w zestawie, a nie nazwa celu kampanii.
+
+**O czym mówisz:** Daj 30 sekund i poproś o głosowanie na czacie. Odpowiedź pierwsza to najczęstsze błędne przekonanie.
+
+**Co widać:** Pytanie i cztery odpowiedzi do kliknięcia; po kliknięciu wyjaśnienie.
+
+**Pojęcia:** Cel skuteczności (performance goal) to nazwa celu optymalizacji w zestawie reklam Meta. CTR (click-through rate) to odsetek wyświetleń zakończonych kliknięciem.
+
+**Pułapki:** Odpowiedź trzecia kusi, ale panel Meta pozwala na takie połączenie: właśnie dlatego ten błąd jest tak częsty.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zadanie 3 · jak pracować">Meta i TikTok w symulatorze</Head>
+
+<TwoCol>
+<Col label="Ścieżka w kreatorze">
+
+1. **Utwórz** → cel kampanii
+2. **Kampania**: nazwa, budżet kampanii albo nie
+3. **Zestaw / grupa**: piksel i zdarzenie, budżet, daty, lokalizacja, wiek, umiejscowienia
+4. **Reklama**: tożsamość, kreacja, tekst, przycisk, adres z UTM
+5. **Przejrzyj i opublikuj**
+
+</Col>
+<Col label="Przed publikacją" panel>
+
+- Cel = wynik klienta, optymalizacja pod zdarzenie z briefu
+- Budżet i daty jak w briefie, 1–2 zestawy
+- Obszar działania firmy, wiek od 18
+- Kreacja w proporcjach umiejscowień, hak na start
+- Tekst bez „gwarantujemy” i „100%”, adres z UTM
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Ścieżka kreatora Meta i TikToka w symulatorze i lista kontrolna przed kliknięciem „Opublikuj”.
+
+**O czym mówisz:** Dołączacie tym samym kodem i PIN-em co wcześniej albo nowym kodem, jeśli założę nową grę. Ścieżka zawsze ta sama: cel, kampania, zestaw (w TikToku grupa), reklama, przegląd. Po prawej stronie zestawu jest wskaźnik wielkości grupy odbiorców i szacowany dzienny zasięg. Przy reklamie podgląd w kanale, relacjach i rolkach: od razu widać ucięty tekst i pasy przy złych proporcjach. Czerwone kropki w drzewie kampanii pokazują tylko błędy blokujące publikację; złego celu optymalizacji, za szerokiej lokalizacji czy braku UTM-ów nie zgłoszą.
+
+**Co widać:** Po lewej kroki kreatora. Po prawej pięć pytań z listy kontrolnej, które odpowiadają pułapkom z poprzednich slajdów.
+
+**Pojęcia:** Przejrzyj i opublikuj to ostatni ekran kreatora Meta. „Bukiecik” to zadanie „napraw konto”: kampania już istnieje, trzeba ją przejść element po elemencie i porównać z briefem.
+
+**Pułapki:** Tekst sugerujący cechę odbiorcy, np. „Masz depresję?”, łamie zasady reklamowe Meta i zostanie odrzucony. Odrzucona reklama nie wydaje pieniędzy, ale też nic nie sprzedaje.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 3 · Pazurek: wolne terminy u groomera" time="45 min" result="Opublikowana kampania z celem pod wynik klienta (rezerwacja albo zakup), piksel i zdarzenie z briefu, budżet i daty z briefu, kreacja w proporcjach umiejscowień, adres z UTM; potem Bukiecik naprawiony i opublikowany raz.">
+
+1. Wybierz **jedno**: **„Pazurek: wolne terminy u groomera”** (Meta, rezerwacje) albo **„Knot: świece na TikToku”** (TikTok, sprzedaż), ok. 10–15 min.
+2. Brief → cel → zestaw (grupa) → reklama → **lista kontrolna** → publikacja.
+3. Potem **„Bukiecik: napraw konto”** (Meta, ok. 25 min): kwiaciarnia wydaje pieniądze i nie ma zamówień.
+4. Przejdź kampanię element po elemencie, popraw **wszystkie** błędy, opublikuj **raz**.
+5. Zostało Ci czasu? Zrób drugą platformę: Knot albo Pazurek.
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Trzecie zadanie: krótka kampania od zera w Meta („Pazurek: wolne terminy u groomera”) albo na TikToku („Knot: świece na TikToku”), potem naprawa cudzej kampanii Meta („Bukiecik: napraw konto”).
+
+**O czym mówisz:** Pazurek to salon groomerski z wolnymi terminami w tygodniu 11–17 stycznia; klienci przyjeżdżają tylko z jednego miasta, głównie właściciele psów 25–54 lata; budżet dzienny przez tydzień; rezerwacja na stronie wysyła zdarzenie „Kontakt”. Knot to manufaktura świec sojowych z drewnianym knotem, sprzedaż w sklepie internetowym z wysyłką w całej Polsce, budżet na cały tydzień 11–17 stycznia, kupujący 18–44 lata, w bibliotece filmy i zdjęcia marki. Bukiecik to kwiaciarnia z Poznania, w której poprzednia agencja zostawiła dziesięć błędów.
+
+**Co widać:** Kroki zadania i wynik. Pazurek i Knot to krótkie zadania (w symulatorze ok. 10 minut), więc zostaje czas na „Bukiecik” i ewentualnie drugą platformę.
+
+**Pułapki:** Pazurek: cel aktywność albo ruch zamiast kontaktów, lokalizacja szersza niż miasto, brak zdarzenia „Kontakt”. Knot: budżet całkowity wpisany jako dzienny, kwadratowa kreacja albo film zaczynający się od logo, optymalizacja pod kliknięcia zamiast pod konwersje (zakup) albo wartość. Bukiecik (nie zdradzaj przed zadaniem): lokalizacja „Cały świat” przy dostawie w Poznaniu, wiek od 13 lat, sześć zestawów po 8 zł, kwadratowe kreacje tylko w relacjach, literówka w domenie i tekst sugerujący chorobę odbiorcy („Masz depresję?”).
+
+**Na koniec bloku:** najczęstsze błędy grupy na rzutniku, omów dwa, trzy. Zwykle to cel optymalizacji i proporcje kreacji.
+
+**Czas:** 45 minut: zadania około 40, omówienie 5.
+
+</Notes>
+
+---
+
+<Section number="04" title="Pomiar i zwrot" note="Skąd platforma wie o zakupie i czy reklama się zwróciła" />
+
+<Notes>
+
+**W skrócie:** Czwarty blok: pomiar konwersji. Bez niego inteligentne stawki i Advantage+ nie mają się na czym uczyć, a my nie wiemy, czy kampania zarabia.
+
+**O czym mówisz:** Przez trzy bloki zaznaczaliście w kampaniach „cele konwersji”, „piksel” i „zdarzenie Zakup” jako jedną z opcji. Teraz zobaczycie drugą stronę: jak tag trafia na stronę sklepu, kiedy wysyła zdarzenie i skąd bierze wartość zamówienia. Na końcu: atrybucja, ROAS a ROI, budżet i testy. Zadanie zrobicie w symulatorze Google Tag Managera na sklepie rowerowym Szprycha.
+
+**Czas:** pół minuty. Teoria bloku: około 42 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Konwersja">Konwersja i jej wartość</Head>
+
+<TwoCol>
+<Col label="Konwersja">
+
+- Działanie, za które klient płaci: zakup, formularz, telefon
+- **Główna**: liczy się do stawek i kolumny Konwersje
+- **Dodatkowa**: tylko do obserwacji
+- Jedna definicja dla jednego celu
+
+</Col>
+<Col label="Wartość" panel>
+
+- Sklep: kwota zamówienia z warstwy danych
+- Leady: wartość umowna, np. marża × odsetek domkniętych
+- Bez wartości nie ma **ROAS** ani docelowego ROAS
+- Zawsze z **walutą** i numerem zamówienia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Konwersja to działanie, na którym zależy klientowi, a jej wartość mówi, ile było warte. Algorytm uczy się na tym, co nazwiemy konwersją, więc definicja musi być precyzyjna.
+
+**O czym mówisz:** Jeśli jako konwersję policzymy wejście na stronę kontaktu, algorytm nauczy się przyprowadzać ludzi, którzy oglądają stronę kontaktu, a nie tych, którzy dzwonią. Wartość pozwala odróżnić zamówienie za 4299 zł od zamówienia za 249 zł. W usługach, gdzie nie ma koszyka, ustala się wartość umowną: jeśli Szybki Kran zarabia 190 zł na zleceniu, a co drugi telefon kończy się zleceniem, telefon jest wart około 95 zł.
+
+**Co widać:** Po lewej konwersja: przykłady, podział na główne i dodatkowe, zasada jednej definicji. Po prawej wartość: skąd się bierze w sklepie i w usługach, po co jest i jakie parametry jej towarzyszą.
+
+**Pojęcia:** Działanie powodujące konwersję (conversion action) to zdefiniowana w Google Ads czynność do liczenia. Konwersja główna liczy się w kolumnie Konwersje i do strategii stawek, dodatkowa tylko do obserwacji. Wartość konwersji (conversion value) to kwota przypisana konwersji. Numer zamówienia (transaction_id) zapobiega policzeniu tego samego zakupu dwa razy.
+
+**Pułapki:** Dwie główne konwersje na ten sam zakup, np. z tagu Google Ads i z importu z GA4: każdy zakup liczy się podwójnie, a algorytm przepłaca.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Droga danych">Od kliknięcia do zakupu w panelu reklamowym</Head>
+
+<NodeFlow nodes="Kliknięcie:reklama prowadzi na stronę z gclid albo fbclid w adresie|Strona:sklep wypycha zdarzenie do warstwy danych|Tag Manager:uruchamia tagi platform|Tagi:wysyłają zakup z wartością|Platforma:przypisuje zakup reklamie i uczy algorytm" />
+
+<Notes>
+
+**W skrócie:** Zakup w panelu reklamowym to efekt łańcucha: kliknięcie, strona sklepu, Tag Manager, tag platformy i platforma. Każde ogniwo może się zepsuć.
+
+**O czym mówisz:** Google, Meta i TikTok nie widzą, co dzieje się w sklepie. Wiedzą o zakupie tylko dlatego, że na stronie podziękowania uruchomił się tag i wysłał zdarzenie. Dziś ustawiamy środkowe ogniwa: Tag Manager i tagi.
+
+**Co widać, krok po kroku:** Kliknięcie w reklamę otwiera stronę sklepu z identyfikatorem kliknięcia w adresie: gclid w Google, fbclid w Meta, ttclid w TikToku. Sklep po zakupie wypycha do warstwy danych informację o zamówieniu. Tag Manager widzi to zdarzenie i uruchamia tagi. Tagi wysyłają do platform zakup z wartością i walutą. Platforma łączy zakup z kliknięciem, pokazuje go w raporcie i uczy na nim algorytm.
+
+**Pojęcia:** Tag to fragment kodu, który coś wysyła do zewnętrznego systemu. gclid (Google Click Identifier) to identyfikator kliknięcia w reklamę Google, dopisywany przez autotagowanie. fbclid i ttclid to odpowiedniki Meta i TikToka.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="GTM">Tag, reguła, zmienna</Head>
+
+<Tools>
+  <Tool name="Tag" by="co wysłać" tag="np. piksel">
+    Kod, który coś wysyła: piksel Meta, piksel TikTok, tag Google, konwersja Google Ads.
+  </Tool>
+  <Tool name="Reguła" by="kiedy" tag="trigger">
+    Moment uruchomienia: każda strona, kliknięcie, zdarzenie z warstwy danych.
+  </Tool>
+  <Tool name="Zmienna" by="z czym" tag="wartość">
+    Dane do tagu i reguł: identyfikator piksela, wartość zamówienia, adres strony.
+  </Tool>
+</Tools>
+
+<Caption>Wszystko leży w kontenerze (GTM-…), który programista wkleja na stronę raz. Potem zmiany robi marketer.</Caption>
+
+<Notes>
+
+**W skrócie:** Tag Manager składa się z trzech klocków: tag mówi, co wysłać, reguła mówi, kiedy, a zmienna dostarcza dane. Wszystko jest w kontenerze wklejonym na stronę jeden raz.
+
+**O czym mówisz:** Bez Tag Managera każda zmiana piksela to zlecenie dla programisty. Z Tag Managerem marketer sam dodaje tagi, testuje je w podglądzie i publikuje nową wersję kontenera. Każda publikacja to wersja, do której można wrócić.
+
+**Co widać:** Tag: piksel Meta, piksel TikTok, tag Google, konwersja Google Ads. Reguła, po angielsku trigger: każda strona, kliknięcie, zdarzenie z warstwy danych. Zmienna: identyfikator piksela, wartość zamówienia, adres strony. Pod spodem: kontener z identyfikatorem GTM-… wkleja się na stronę raz.
+
+**Pojęcia:** GTM (Google Tag Manager) to darmowe narzędzie Google do zarządzania tagami. Kontener to zestaw tagów, reguł i zmiennych jednej strony. Obszar roboczy to wersja robocza kontenera; zmiany widzą odwiedzający dopiero po „Prześlij” i „Opublikuj”. Szablon z galerii to gotowy typ tagu dodany przez społeczność, np. TikTok Pixel.
+
+**Pułapki:** Kolejność pracy: najpierw zmienne, potem reguły, na końcu tagi. Wtedy w tagu wystarczy kliknąć ikonę klocka i wybrać zmienną.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Warstwa danych">Sklep mówi, co się stało</Head>
+
+```js title="Strona podziękowania w sklepie Szprycha"
+dataLayer.push({ ecommerce: null });
+dataLayer.push({
+  event: "purchase",
+  ecommerce: {
+    transaction_id: "SZ-1041",
+    value: 4299,
+    currency: "PLN",
+    items: [{ item_id: "SZ-GR-02", item_name: "Rower gravel Szuter 2", price: 4299, quantity: 1 }]
+  }
+});
+```
+
+<Caption>Reguła „Zdarzenie niestandardowe: purchase” uruchamia tag. Zmienna warstwy danych `ecommerce.value` daje wartość.</Caption>
+
+<Notes>
+
+**W skrócie:** Warstwa danych to miejsce, w którym sklep zapisuje, co się stało. Tag Manager z niej czyta: zdarzenie uruchamia regułę, a zmienne biorą wartość, walutę i numer zamówienia.
+
+**O czym mówisz:** Programista sklepu dodaje takie wypchnięcia raz, w formacie GA4. Potem marketer w Tag Managerze robi z nich tagi dla dowolnej platformy. Pierwsza linia czyści poprzedni obiekt ecommerce, żeby dane z koszyka nie pomieszały się z zakupem.
+
+**Co widać, linijka po linijce:** Czyszczenie ecommerce. Zdarzenie purchase z obiektem ecommerce: numer zamówienia SZ-1041, wartość 4299, waluta PLN i lista produktów. Pod spodem: reguła typu „Zdarzenie niestandardowe” z nazwą purchase i zmienna warstwy danych ecommerce.value.
+
+**Pojęcia:** dataLayer to tablica JavaScript na stronie, do której strona „wypycha” obiekty. Zmienna warstwy danych w GTM czyta wartość po ścieżce z kropkami, np. ecommerce.value albo ecommerce.transaction_id. GA4 (Google Analytics 4) to obecna wersja Google Analytics; jej nazwy zdarzeń e-commerce stały się branżowym standardem warstwy danych.
+
+**Pułapki:** Literówka w ścieżce zmiennej, np. ecomerce.value, daje wartość undefined. W podglądzie widać to w zakładce „Zmienne”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Google Ads">Tag Google, tag konwersji, tag łączący</Head>
+
+<Tools>
+  <Tool name="Tag Google" by="AW-…" tag="podstawa">
+    Ładuje bibliotekę Google na każdej stronie. Potrzebny też do konwersji rozszerzonych.
+  </Tool>
+  <Tool name="Tag konwersji Google Ads" by="identyfikator + etykieta" tag="na purchase">
+    Wysyła konwersję „Zakup” z wartością, walutą i identyfikatorem transakcji.
+  </Tool>
+  <Tool name="Tag łączący konwersje" by="Conversion Linker" tag="każda strona">
+    Zapisuje gclid z adresu w pliku cookie, żeby zakup kilka stron dalej połączył się z kliknięciem.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Pomiar Google Ads w Tag Managerze to trzy tagi: tag Google na każdej stronie, tag konwersji na zdarzeniu zakupu i tag łączący konwersje na każdej stronie.
+
+**O czym mówisz:** Kliknięcie w reklamę Google dopisuje do adresu gclid. Ale klient rzadko kupuje na pierwszej stronie: ogląda produkt, koszyk, kasę. Tag łączący konwersje zapisuje gclid w pliku cookie przy wejściu, a tag konwersji przy zakupie odczytuje go i dzięki temu Google wie, z którego kliknięcia był zakup. Bez tagu łączącego zakup kilka stron dalej może się nie połączyć z kliknięciem.
+
+**Co widać, karta po karcie:** Tag Google z identyfikatorem AW-… ładuje bibliotekę gtag na każdej stronie. Tag konwersji Google Ads ma identyfikator konwersji i etykietę konwersji z konta Google Ads, a do tego wartość, walutę i identyfikator transakcji ze zmiennych warstwy danych; uruchamia się na zdarzeniu purchase. Tag łączący konwersje działa na regule „Wszystkie strony”.
+
+**Pojęcia:** Identyfikator konwersji to numer konta konwersji (w GTM same cyfry, bez „AW-”), a etykieta konwersji wskazuje konkretne działanie, np. „Zakup”. Autotagowanie to automatyczne dopisywanie gclid. Konwersje rozszerzone (enhanced conversions) przesyłają zaszyfrowany e-mail klienta, żeby dopasować konwersję, gdy plik cookie zniknął.
+
+**W symulatorze:** prawdziwy GTM przy tagu konwersji pokazuje ostrzeżenie „nie znaleziono tagu Google” i zaleca dodać tag Google z identyfikatorem AW-…. Ocena w symulatorze tego nie wymaga, ale w prawdziwym wdrożeniu go dodajcie. Tagi Google mają wbudowane sprawdzanie zgody, więc nie blokujecie ich ręcznie.
+
+**Źródła:** pomoc Google Ads (śledzenie konwersji, tag łączący konwersje, konwersje rozszerzone).
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zdarzenia">Ten sam lejek, trzy słowniki</Head>
+
+| Krok w sklepie | Meta | TikTok | GA4 |
+| --- | --- | --- | --- |
+| Wyświetlenie strony | `PageView` | `PageView` | `page_view` |
+| Strona produktu | `ViewContent` | `ViewContent` | `view_item` |
+| Dodanie do koszyka | `AddToCart` | `AddToCart` | `add_to_cart` |
+| Rozpoczęcie zamówienia | `InitiateCheckout` | `InitiateCheckout` | `begin_checkout` |
+| Zakup | `Purchase` | `Purchase` (dawniej `CompletePayment`) | `purchase` |
+
+<Notes>
+
+**W skrócie:** Każda platforma nazywa te same kroki lejka trochę inaczej. Sklep zwykle wypycha zdarzenia w formacie GA4, a w Tag Managerze tłumaczymy je na Meta i TikToka.
+
+**O czym mówisz:** To ściąga na zadanie. Sklep Szprycha wypycha do warstwy danych zdarzenia z prawej kolumny, a Waszym zadaniem jest wysłać do TikToka i Google Ads ich odpowiedniki. Piksel Meta już działa.
+
+**Co widać, wiersz po wierszu:** Wyświetlenie strony to PageView w Meta i TikToku oraz page_view w GA4. Strona produktu to ViewContent i view_item. Koszyk to AddToCart i add_to_cart. Kasa to InitiateCheckout i begin_checkout. Zakup to Purchase w Meta i w TikToku oraz purchase w GA4. TikTok w 2025 roku zmienił nazwę CompletePayment na Purchase; stara nazwa nadal działa, a w panelu reklamowym zdarzenie bywa opisane jako „Ukończona płatność”.
+
+**Pojęcia:** Zdarzenie standardowe to zdarzenie o nazwie znanej platformie, które można wybrać jako cel optymalizacji. Zdarzenie niestandardowe ma własną nazwę i służy głównie do analiz i budowania odbiorców.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Deduplikacja">Piksel i Conversions API: ten sam zakup raz</Head>
+
+<NodeFlow nodes="Przeglądarka:piksel wysyła Purchase z Event ID SZ-1041|Serwer sklepu:Conversions API wysyła Purchase z Event ID SZ-1041|Meta:ta sama nazwa i Event ID = jeden zakup" />
+
+<Caption>Bez Event ID Meta widzi dwa zakupy albo musi zgadywać. W tagu Purchase: Event ID = numer zamówienia. TikTok: Events API, ta sama zasada.</Caption>
+
+<Notes>
+
+**W skrócie:** Sklep często wysyła zakup dwiema drogami: z przeglądarki (piksel) i z serwera (Conversions API). Platforma liczy go raz tylko wtedy, gdy oba zdarzenia mają ten sam identyfikator zdarzenia.
+
+**O czym mówisz:** Conversions API powstało, bo piksel w przeglądarce gubi zdarzenia: blokery reklam, odmowa zgody, Safari i iPhone. Serwer wysyła zakup niezależnie i może dołączyć zaszyfrowany e-mail, co poprawia dopasowanie. Żeby nie liczyć zakupu podwójnie, oba źródła przekazują ten sam identyfikator zdarzenia, zwykle numer zamówienia.
+
+**Co widać, krok po kroku:** Przeglądarka: piksel wysyła Purchase z Event ID SZ-1041. Serwer sklepu: Conversions API wysyła Purchase z tym samym Event ID. Meta: ta sama nazwa i Event ID, więc jeden zakup. W symulatorze zakładka Meta w podglądzie pokazuje oba zdarzenia i plakietkę „Deduplikowane”.
+
+**Pojęcia:** Conversions API (CAPI) to wysyłanie zdarzeń z serwera sklepu bezpośrednio do Meta. Events API to odpowiednik TikToka. Deduplikacja to usuwanie duplikatów. event_id (Event ID) to identyfikator zdarzenia. EMQ (Event Match Quality) to ocena Meta, jak dobrze dane pozwalają dopasować zdarzenia do kont. Haszowanie to jednokierunkowe szyfrowanie danych, np. e-maila, przed wysłaniem.
+
+**Pułapki:** Dane wysłane z serwera to też dane osobowe: potrzebna podstawa prawna, zgoda tam, gdzie jest wymagana, i informacja w polityce prywatności.
+
+**Źródło:** Meta Business Help Center, „About Conversions API” i deduplikacja zdarzeń.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zgoda">Consent Mode i piksele po zgodzie</Head>
+
+<TwoCol>
+<Col label="Tagi Google">
+
+- Wbudowane sprawdzanie zgody (**Consent Mode v2**)
+- Bez zgody w trybie zaawansowanym: sygnał bez plików cookie
+- W EOG wymagane do pomiaru i remarketingu
+- Nie blokujesz ich ręcznie
+
+</Col>
+<Col label="Piksel Meta i TikTok" panel>
+
+- Szablon nie sprawdza zgody sam
+- Ustawienia zaawansowane → zgoda
+- „Wymagaj dodatkowej zgody”: `ad_storage`
+- Bez zgody: nic nie wysyła
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Piksele Meta i TikToka nie mogą działać, zanim użytkownik zgodzi się na pliki cookie reklamowe. Tagi Google sprawdzają zgodę same, a przy pikselach trzeba to ustawić w każdym tagu.
+
+**O czym mówisz:** Baner zgód ustawia stan zgody: na starcie wszystko jest „denied”, po kliknięciu „Akceptuję” zmienia się na „granted”. Tag Manager przy każdym tagu sprawdza, czy wymagana zgoda jest. W symulatorze strona Szprychy ma taki baner, a ocena sprawdza ścieżkę, w której ktoś odmawia: wtedy piksel TikTok nie może nic wysłać.
+
+**Co widać:** Po lewej tagi Google: wbudowane sprawdzanie zgody; w trybie zaawansowanym bez zgody wysyłają tylko anonimowy sygnał bez plików cookie, w trybie podstawowym w ogóle się nie uruchamiają. Po prawej piksele Meta i TikToka: w tagu trzeba wybrać „Wymagaj dodatkowej zgody na uruchomienie tagu” i ad_storage.
+
+**Pojęcia:** Consent Mode v2 to mechanizm Google, w którym tagi dostosowują się do zgody. Sygnały zgody: ad_storage (pliki cookie reklam), analytics_storage (analityka), ad_user_data (wysyłanie danych użytkownika do Google w celach reklamowych) i ad_personalization (reklamy spersonalizowane). CMP (consent management platform, baner zgód) to narzędzie zbierające zgody, np. Cookiebot. EOG to Europejski Obszar Gospodarczy; Google wymaga tam Consent Mode v2 od marca 2024.
+
+**Pułapki:** Po kliknięciu w baner pierwsza strona jest już wczytana, więc PageView na regule „Wszystkie strony” jej nie złapie. Strona wypycha wtedy zdarzenie consent_update, które można dodać jako drugą regułę. W ocenie symulatora nie jest to wymagane.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Wartość">Wartość z warstwy danych, nie na sztywno</Head>
+
+<TwoCol>
+<Col label="Źle" alt>
+
+- `value = 4299` wpisane w tagu
+- Zakup na regule „Wyświetlenie strony /dziekujemy”
+- Zakup na każdej stronie
+- Drugi tag zakupu „na wszelki wypadek”
+
+</Col>
+<Col label="Dobrze" panel>
+
+- `value = {{DLV - ecommerce.value}}`
+- Zakup na zdarzeniu niestandardowym `purchase`
+- Zakup tylko po złożeniu zamówienia
+- Jeden tag zakupu na platformę
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Wartość zamówienia musi pochodzić z warstwy danych, a tag zakupu musi czekać na zdarzenie purchase. Wpisana kwota i zła reguła to dwa najczęstsze błędy w pomiarze.
+
+**O czym mówisz:** Wartość wpisana na sztywno pasuje tylko do jednego zamówienia: kask za 249 zł zostanie zaraportowany jako rower za 4299 zł, a ROAS w panelu będzie fikcją. Reguła „Wyświetlenie strony” na stronie podziękowania to pułapka czasu: uruchamia się przy wczytaniu kontenera. Gdy sklep wypycha zakup dopiero po kontenerze, jak Szprycha, obiektu ecommerce jeszcze nie ma i wartość jest pusta. Symulator to wyłapie, bo ocenia dwa zamówienia z różną kwotą.
+
+**Co widać:** Po lewej cztery złe wzorce: kwota wpisana w tag, zakup na wyświetleniu strony podziękowania, zakup na każdej stronie, zdublowany tag. Po prawej poprawne odpowiedniki. Zapis w podwójnych nawiasach klamrowych to odwołanie do zmiennej w Tag Managerze.
+
+**Pojęcia:** DLV (Data Layer Variable) to zmienna warstwy danych. W Tag Assistancie widać kolejność zdarzeń na stronie: inicjacja zgody, zdarzenie inicjujące, kontener wczytany, potem wypchnięcia strony (np. purchase), element DOM dostępny i wczytanie okna.
+
+**Pułapki:** Więcej zakupów w panelu niż zamówień w sklepie to prawie zawsze tag zakupu na złej regule albo zdublowany tag.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Atrybucja">Komu przypisać zakup</Head>
+
+| Model | Zasada | Kto zyskuje |
+| --- | --- | --- |
+| Ostatnie kliknięcie | Cały zakup dla ostatniego źródła | Wyszukiwanie marki, remarketing |
+| Oparty na danych | Model liczy wkład każdego kontaktu | Domyślny w GA4 i Google Ads |
+| Raport platformy | Każda platforma przypisuje sobie zakup | Wszystkie naraz: suma ponad 100% |
+
+<Caption>Ścieżka: reklama na Instagramie → wyszukanie marki w Google → newsletter → zakup. Kto „sprzedał”?</Caption>
+
+<Notes>
+
+**W skrócie:** Klient zwykle ma kilka kontaktów z marką przed zakupem. Atrybucja to sposób przypisania zakupu tym kontaktom, a każda platforma liczy po swojemu.
+
+**O czym mówisz:** Ten sam zakup może wyglądać na sukces Instagrama, Google albo newslettera, zależnie od modelu. Meta liczy go jako swój, bo klient widział jej reklamę; Google jako swój, bo kliknął reklamę na frazę z marką. Dlatego suma konwersji z paneli jest zwykle wyższa niż prawdziwa sprzedaż. Przykład do opowiedzenia: panele Meta i Google przypisały sobie razem 50 tysięcy złotych przychodu, a sklep sprzedał 38 tysięcy, w tym zamówienia stałych klientów, którzy w ogóle nie widzieli reklam.
+
+**Co widać, wiersz po wierszu:** Ostatnie kliknięcie: cały zakup dla ostatniego źródła, co faworyzuje wyszukiwanie marki i remarketing. Oparty na danych: algorytm porównuje ścieżki ludzi, którzy kupili i nie kupili, i dzieli zakup; to model domyślny w GA4 i Google Ads. Raport platformy: Google, Meta i TikTok każdy osobno przypisuje sobie ten sam zakup. Pod tabelą przykładowa ścieżka.
+
+**Pojęcia:** Model atrybucji to reguła podziału zasługi za konwersję. Okno konwersji to czas po kliknięciu albo wyświetleniu, w którym zakup jest przypisywany reklamie, np. 7 dni po kliknięciu i 1 dzień po wyświetleniu w Meta. Konwersja po wyświetleniu (view-through) to zakup osoby, która widziała reklamę, ale jej nie kliknęła. Modele pierwszego kliknięcia, liniowy, spadku w czasie i uwzględnienia pozycji Google wycofał z GA4 i Google Ads w 2023 roku.
+
+**Najważniejsza myśl:** atrybucja odpowiada na pytanie „kto był na ścieżce”, a nie „kto spowodował zakup”. Na to drugie odpowiada test przyrostowości: jedna grupa widzi reklamy, grupa kontrolna nie, a różnica w sprzedaży to prawdziwy efekt reklamy.
+
+**Źródła:** pomoc Google Analytics (modele atrybucji), Meta (ustawienia atrybucji).
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zwrot">ROAS to nie zysk, ROI to tak</Head>
+
+| | Sklep A | Sklep B |
+| --- | --- | --- |
+| Wydatki na reklamę | 2 000 zł | 2 000 zł |
+| Przychód z reklamy | 10 000 zł | 10 000 zł |
+| ROAS | 500% | 500% |
+| Marża na produktach | 50% | 15% |
+| Zysk z marży minus reklama | 5 000 − 2 000 = 3 000 zł | 1 500 − 2 000 = −500 zł |
+| ROI | 3 000 ÷ 2 000 = 150% | −500 ÷ 2 000 = −25% |
+| ROAS na zero | 1 ÷ 0,50 = 200% | 1 ÷ 0,15 = 667% |
+
+<Notes>
+
+**W skrócie:** Ten sam ROAS może oznaczać zarobek albo stratę. ROAS mówi o przychodzie, ROI o zysku, a granicę między nimi wyznacza marża.
+
+**O czym mówisz:** Najczęstszy błąd w ocenie kampanii sprzedażowych. Klient słyszy „ROAS 500%” i myśli, że zarabia pięć razy więcej, niż wydał. A to zależy od marży.
+
+**Co widać, kolumna po kolumnie:** Dwa sklepy wydają po 2000 zł na reklamę i mają po 10 000 zł przychodu, czyli ROAS 500%. Sklep A ma marżę 50%, więc zarabia na produktach 5000 zł, a po odjęciu reklamy zostaje 3000 zł: ROI 150%. Sklep B ma marżę 15%, czyli 1500 zł, a po odjęciu reklamy traci 500 zł: ROI −25%. Ostatni wiersz: ROAS, przy którym sklep wychodzi na zero, to 1 podzielone przez marżę.
+
+**Pojęcia:** ROAS (return on ad spend) to przychód ÷ wydatki na reklamę. ROI (return on investment) to (zysk z marży − wydatki) ÷ wydatki. ROAS na zero (break-even ROAS) to 1 ÷ marża. POAS (profit on ad spend) to zysk z marży ÷ wydatki, alternatywa dla ROAS. LTV (lifetime value) to wartość klienta w całym okresie współpracy.
+
+**Wniosek:** docelowy ROAS w kampanii powinien wynikać z marży, a nie z tego, ile „zwykle się ustawia”. Przy wysokim LTV można zaakceptować niższy ROAS pierwszego zakupu.
+
+**Pułapki:** ROAS z panelu liczy przychód przypisany kampanii przez platformę, a nie przychód, który kampania naprawdę spowodowała. Zawyżona atrybucja i zawyżony ROAS to ten sam problem.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Budżet">Ile wydać i jak podzielić między kanały</Head>
+
+<TwoCol>
+<Col label="Ile">
+
+- Od celu: liczba konwersji × docelowy CPA
+- Google: budżet dzienny co najmniej 10 × CPC
+- Meta i TikTok: ok. 50 zdarzeń w tydzień na zestaw
+- Lepiej jedna kampania z sensownym budżetem niż pięć po 10 zł
+
+</Col>
+<Col label="Jak podzielić" panel>
+
+- Najpierw **popyt**: wyszukiwarka i marka
+- Potem **podaż**: Meta, TikTok, remarketing
+- Np. **70/20/10**: sprawdzone, rozwijane, testy
+- Przesuwaj co 2–4 tygodnie po CPA, ROAS i testach
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Budżet wynika z rachunku: ile konwersji chcemy i ile możemy za nie zapłacić. Podział między kanały zaczyna się od łapania popytu, a potem rośnie w stronę tworzenia popytu i testów.
+
+**O czym mówisz:** Zamiast pytać klienta „ile chce wydać na reklamę”, zapytaj „ile maksymalnie możemy zapłacić za klienta, żeby to się opłacało”. Jeśli chcemy 50 zamówień miesięcznie, a akceptowalny CPA to 60 zł, budżet to około 3000 zł. Potem sprawdzamy minimum dla każdego kanału: w Google budżet dzienny co najmniej dziesięć razy wyższy niż koszt kliknięcia, w Meta i TikToku tyle, żeby zestaw zebrał około 50 zdarzeń w tydzień.
+
+**Co widać:** Po lewej, jak ustalić kwotę. Po prawej, jak ją podzielić: najpierw wyszukiwarka, bo łapie ludzi, którzy już szukają; potem social, który tworzy popyt i przypomina się odwiedzającym. Reguła 70/20/10 to przykład: 70% w kanały, które już zarabiają, 20% w te, które się rozwijają, 10% na testy nowych.
+
+**Pojęcia:** CAC (customer acquisition cost) to koszt pozyskania klienta. Relacja LTV do CAC: zdrowy biznes ma zwykle wartość klienta co najmniej trzy razy wyższą niż koszt jego pozyskania. Malejące przychody krańcowe to zjawisko, w którym każda kolejna złotówka w tym samym kanale daje mniejszy efekt.
+
+**Pułapki:** Podwojenie budżetu rzadko podwaja wyniki: koszt pozyskania rośnie, bo algorytm dociera do ludzi mniej skłonnych do zakupu. Budżet podnosi się stopniowo, o 20–30% co kilka dni, żeby nie restartować fazy nauki. Proporcje 70/20/10 to heurystyka, a nie zasada platform.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Testy">Testy A/B reklam</Head>
+
+<TwoCol>
+<Col label="Jak testować">
+
+- Różne **koncepcje**, nie kolor przycisku
+- Jedna zmiana naraz, gdy testujesz element
+- Dość danych przed wnioskiem
+- Narzędzia: **Eksperymenty** w Google Ads, **Test A/B** w Meta
+
+</Col>
+<Col label="Zmęczenie kreacji" panel>
+
+- Ta sama osoba widzi reklamę zbyt często
+- Częstotliwość rośnie, CTR spada, koszt rośnie
+- Nowe koncepcje co kilka tygodni
+- Zapas kreacji przed dużą kampanią
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Reklamy się testuje, a każda kreacja w końcu się zużywa. Rzetelny test porównuje wersje na losowo podzielonych odbiorcach.
+
+**O czym mówisz:** Największe różnice dają różne koncepcje, np. inny problem, inny bohater, inny format, a nie kolor przycisku. Gdy testuje się konkretny element, np. nagłówek, zmienia się jedną rzecz naraz. Przed wnioskiem trzeba zebrać dość danych, inaczej wygrywa przypadek. W wyszukiwarce testuje się nagłówki, strategie stawek i strony docelowe; w social przede wszystkim kreacje.
+
+**Co widać:** Po lewej zasady testowania i narzędzia: Eksperymenty w Google Ads dzielą ruch kampanii na wersję bazową i testową, Test A/B w Meta dzieli odbiorców między dwie wersje. Po prawej zmęczenie kreacji: gdy te same osoby widzą reklamę zbyt często, CTR spada, a koszt rośnie.
+
+**Pojęcia:** Test A/B to porównanie dwóch wersji na losowo podzielonych odbiorcach. Istotność statystyczna to pewność, że różnica nie jest przypadkiem. Częstotliwość to średnia liczba wyświetleń reklamy na osobę. Zmęczenie kreacji (creative fatigue).
+
+**Pułapki:** W kampaniach automatycznych algorytm szybko wybiera faworyta i większość budżetu idzie na jedną reklamę. To nie jest uczciwy test: do rzetelnego porównania służą osobne testy z podziałem odbiorców. Test przyrostowości to też test A/B, w którym wersja B to „bez reklamy”.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Head kicker="Zadanie 4 · jak pracować">Menedżer tagów w symulatorze</Head>
+
+<TwoCol>
+<Col label="Start">
+
+1. **study.growthhacking.pl/gra**, nowy **kod** z ekranu
+2. Otwórz **„Trzy platformy: Meta, TikTok i Google Ads”**
+3. Przeczytaj **brief, plan pomiaru i identyfikatory**
+4. **Kroki i podpowiedzi** → „Sprawdź postęp” (bez punktów)
+5. **Podgląd** z adresu z gclid → zakup → zakładki platform
+
+</Col>
+<Col label="Jak symulator ocenia" panel>
+
+- Liczy się, **co tagi wysłały**, nie ich nazwy
+- Dwa zamówienia z **różną kwotą**
+- Ścieżka z **odmową zgody**
+- Wejście z reklamy Google (**gclid**)
+- **Prześlij → Opublikuj** = ocena; kolejna publikacja maks. 90%, najniżej 70%
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Jak wejść do symulatora Menedżera tagów i jak on ocenia: zachowanie kontenera na kilku ścieżkach po sklepie, a nie nazwy tagów.
+
+**O czym mówisz:** To nowa gra, więc nowy kod z ekranu. Każdy pracuje we własnym kontenerze, zapisywanym automatycznie. Panel „Kroki i podpowiedzi” ma listę kroków zadania, podpowiedź do każdego na żądanie i przycisk „Sprawdź postęp”: przechodzi ścieżki po sklepie z Waszym obecnym kontenerem, bez publikacji i bez punktów, i zaznacza zrobione kroki. Podgląd pokazuje stronę sklepu i Tag Assistanta obok siebie: każde zdarzenie, każdy tag z informacją, dlaczego się uruchomił albo nie, każdą zmienną i zakładki platform, czyli co dotarło do Meta, TikToka i Google Ads.
+
+**Co widać:** Po lewej kroki startu. Po prawej ścieżki, którymi symulator sprawdza kontener, i zasada publikacji.
+
+**Pojęcia:** Tag Assistant to narzędzie Google do debugowania tagów. Ścieżka to zaplanowany przebieg wizyty: np. wejście z reklamy Google, produkt, koszyk, zakup za 4299 zł; drugie zamówienie z inną kwotą; wizyta z odmową zgody. Dzięki temu dobre są różne poprawne rozwiązania.
+
+**Pułapki:** Publikacja bez przejścia zakupu w podglądzie. Dwa zamówienia z różną kwotą wyłapią wartość wpisaną na sztywno, a ścieżka z odmową wyłapie brak wymogu zgody w pikselu TikTok.
+
+**Czas:** 2 minuty.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 4 · Trzy platformy: Meta, TikTok i Google Ads" time="45 min" result="Piksel TikTok z PageView i Purchase (wartość, waluta, Event ID, zgoda ad_storage), konwersja Google Ads z wartością i identyfikatorem transakcji, tag łączący konwersje na wszystkich stronach, piksel Meta nadal działa; kontener opublikowany.">
+
+1. Zmienna **Stała** z pikselem TikTok; zmienne warstwy danych już są: **użyj ich**.
+2. **TikTok PageView** na „Wszystkie strony”, zgoda `ad_storage`.
+3. **TikTok Purchase** na `purchase`: value, currency, Event ID = numer zamówienia.
+4. **Konwersja Google Ads**: identyfikator i etykieta z briefu, wartość, waluta, ID transakcji.
+5. **Tag łączący konwersje** na wszystkich stronach.
+6. **Meta nadal działa**: Purchase raz i z wartością.
+7. **Podgląd z gclid**, zakup, zakładki platform → **Prześlij → Opublikuj**.
+
+Dla szybszych: **„Napraw kontener Szprychy”** (ok. 20 min).
+
+</Exercise>
+
+<Notes>
+
+**W skrócie:** Ostatnie zadanie: do sklepu z działającym pikselem Meta dodajecie piksel TikTok i pomiar Google Ads, nie psując tego, co już działa.
+
+**O czym mówisz:** Szprycha rusza z kampaniami na TikToku i w Google Ads. Piksel Meta jest wdrożony poprawnie i to Wasz punkt wyjścia. Piksel TikTok, tak jak Meta, działa tylko po zgodzie ad_storage. Tagi Google mają wbudowane sprawdzanie zgody, więc ich nie blokujecie. To dokładnie ta sytuacja, w której agencja przejmuje sklep z pomiarem jednej platformy i dokłada kolejne.
+
+**Co widać:** Siedem kroków zgodnych z panelem „Kroki i podpowiedzi” w symulatorze i zadanie dla szybszych.
+
+**Pojęcia:** Identyfikator konwersji Google Ads w tagu GTM to same cyfry, bez „AW-”. Etykieta konwersji to ciąg znaków wskazujący działanie „Zakup”. W zakładce Google Ads w podglądzie przy konwersji ma być „gclid zapisany”: to znak, że tag łączący konwersje działa.
+
+**Na co zwrócić uwagę:** Czy studenci używają istniejących zmiennych warstwy danych zamiast tworzyć nowe. Czy tag łączący jest na wszystkich stronach. Czy w podglądzie wybierają szybki wybór „Reklama Google”, czyli adres z gclid.
+
+**Typowe problemy:** TikTok Purchase bez Event ID; brak wymogu zgody w tagach TikTok; identyfikator konwersji z przedrostkiem „AW-”; konwersja Google Ads bez wartości albo z wartością wpisaną na sztywno; przypadkowa zmiana reguły w tagu Meta. „Napraw kontener Szprychy” to pięć błędów poprzedniej agencji: zdublowany piksel, Purchase na każdej stronie, wartość 4299 wpisana w tag, AddToCart na wszystkich kliknięciach i brak wymogu zgody.
+
+**Organizacyjnie:** zadanie trwa w symulatorze ok. 25 minut. Zostaw 5–7 minut na najczęstsze błędy z panelu gry i podsumowanie dnia.
+
+**Czas:** 45 minut: zadanie około 35, omówienie i podsumowanie około 10.
+
+</Notes>
+
+---
+
+<Head kicker="Podsumowanie dnia">Osiem zdań do zapamiętania</Head>
+
+<Agenda>
+  <AgendaItem title="Aukcja" note="Stawka kupuje udział, jakość obniża cenę: ranking = stawka × jakość" />
+  <AgendaItem title="Słowa i hasła" note="Słowo kluczowe to reguła, hasło to rzeczywistość: raport haseł co tydzień" />
+  <AgendaItem title="Struktura" note="Grupa reklam = jedna usługa, jej słowa, nagłówki i podstrona" />
+  <AgendaItem title="Rachunek" note="Docelowy CPA i ROAS wynikają z marży, nie z przyzwyczajenia" />
+  <AgendaItem title="Social" note="Cel optymalizacji w zestawie decyduje, kogo szuka algorytm" />
+  <AgendaItem title="Kreacja" note="Hak w 2–3 sekundy, pion, jedna myśl: kreacja jest kierowaniem" />
+  <AgendaItem title="Pomiar" note="Wartość z warstwy danych, Event ID, zgoda, tag łączący" />
+  <AgendaItem title="Ocena" note="ROAS to przychód, ROI to zysk; panel to nie przyrost" />
+</Agenda>
+
+<Notes>
+
+**W skrócie:** Cały dzień w ośmiu zdaniach: po dwa na każdy blok.
+
+**O czym mówisz:** Przejdź punkty i przy każdym przywołaj zadanie, w którym go ćwiczyli. Aukcja i struktura: Szybki Kran. Słowa i hasła oraz rachunek: rundy i AGD Medyk. Social i kreacja: Pazurek, Knot, Bukiecik. Pomiar i ocena: Trzy platformy w Menedżerze tagów.
+
+**Co widać:** Osiem haseł z jednozdaniowym rozwinięciem.
+
+**Pojęcia:** CPA (cost per acquisition), ROAS (return on ad spend), ROI (return on investment), Event ID (identyfikator zdarzenia do deduplikacji), przyrost (incrementality) to sprzedaż, której nie byłoby bez reklamy.
+
+**Pytanie do sali:** klient mówi, że Meta pokazuje 120 zakupów w miesiącu, a sklep miał 80 zamówień. Od czego zaczniecie sprawdzanie? Dobre odpowiedzi: zdublowany tag albo zakup na złej regule, brak deduplikacji z Conversions API, okno atrybucji i konwersje po wyświetleniu.
+
+**Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Ask
+  kicker="Na koniec dnia"
+  title="Stawką kupujesz aukcję, jakością i pomiarem zysk"
+  lead="Trafne słowa, dobra reklama i strona obniżają cenę kliknięcia. Poprawne konwersje mówią algorytmowi, kogo szukać, a Wam, czy było warto."
+/>
+
+<Notes>
+
+**W skrócie:** Zamknięcie dnia: w PPC wygrywa nie ten, kto płaci najwięcej, tylko ten, kto ma lepszą reklamę, lepszą stronę i lepsze dane.
+
+**O czym mówisz:** Pytania otwarte do grupy: z czym macie największy problem we własnych kampaniach albo w firmie? Co z dzisiejszych zadań przeniesiecie do prawdziwego konta w przyszłym tygodniu? Oceny każdego studenta z uzasadnieniem zostają w panelu gry, a wzorcowe rozwiązania wszystkich zadań w piaskownicy (Panel → Symulator).
+
+**Co widać:** Hasło zamykające i dwa zdania rozwinięcia.
+
+**Pojęcia:** Jakość w aukcji to Wynik jakości w Google i jakość reklamy w Meta. Pomiar to tagi, piksele, Conversions API i zgody.
+
+**Organizacyjnie:** po zajęciach pobierz z panelu „Wyniki CSV” każdej gry dnia, jeśli punkty wchodzą do oceny.
+
+**Czas:** 5 minut.
+
+</Notes>

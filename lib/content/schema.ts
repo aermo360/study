@@ -1,0 +1,50 @@
+/** Walidacja dokumentu symulatora SEO i treści na granicy HTTP (autozapis, oddanie, postęp). */
+import { z } from "zod";
+import type { ContentDoc } from "./model";
+
+const text = (max: number) => z.string().max(max);
+const intent = z.enum(["info", "commercial", "transactional", "local", "navigational", ""]);
+
+export const docSchema = z.object({
+  keywords: z
+    .object({
+      intents: z.record(text(120), intent).refine((r) => Object.keys(r).length <= 60),
+      clusters: z.array(z.object({ id: text(40), name: text(120), page: text(80) })).max(30),
+      assign: z.record(text(120), text(40)).refine((r) => Object.keys(r).length <= 60),
+      priorities: z.array(z.object({ keyword: text(120), why: text(1000) })).max(5),
+    })
+    .optional(),
+  page: z
+    .object({
+      title: text(300),
+      meta: text(600),
+      slug: text(200),
+      body: text(20_000),
+      schema: z.object({ enabled: z.boolean(), name: text(200), street: text(200), postal: text(20), city: text(100), phone: text(40) }),
+    })
+    .optional(),
+  article: z
+    .object({
+      brief: z.object({ keyword: text(200), intent, angle: text(1000), outline: text(3000), eeat: text(1000), cta: text(300) }),
+      title: text(300),
+      meta: text(600),
+      body: text(30_000),
+    })
+    .optional(),
+});
+
+export const MAX_DOC_BYTES = 120_000;
+
+export function parseDoc(x: unknown): ContentDoc | null {
+  let size = 0;
+  try {
+    size = JSON.stringify(x ?? null).length;
+  } catch {
+    return null;
+  }
+  if (size > MAX_DOC_BYTES) return null;
+  const r = docSchema.safeParse(x);
+  return r.success ? (r.data as ContentDoc) : null;
+}
+
+export const versionMetaSchema = z.object({ name: text(200), description: text(2000) });

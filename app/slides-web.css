@@ -208,6 +208,95 @@
 .dl + .dl { margin-top: 14px; }
 .ex__steps .dl { margin-top: 0; }
 
+/* ---- Ściana tekstu kontra tekst do skanowania (ScanDemo) ---- */
+/* Mini-strony leżą na „kartce” (--uni-paper), jak podgląd w CodeDemo: biała także w trybie ciemnym. */
+.sd { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.sd__head { display: flex; align-items: center; gap: 14px; min-height: 52px; }
+.sd__controls { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.sd__controls button {
+  padding: 6px 22px;
+  border: 3px solid var(--uni-rule);
+  border-radius: 99px;
+  background: var(--uni-bg);
+  color: var(--uni-fg);
+  font-family: var(--slide-font-body);
+  font-size: var(--type-micro);
+  font-weight: 700;
+  cursor: pointer;
+}
+.sd__controls button[aria-pressed="true"] { border-color: var(--uni-brand); background: var(--uni-brand); color: var(--uni-bg); }
+.sd__cols { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
+.sd__col { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; margin: 0; }
+.sd__label { font-size: var(--type-small); font-weight: 700; color: var(--uni-fg); }
+.sd__col:first-child .sd__label { color: var(--uni-bad); }
+.sd__col:last-child .sd__label { color: var(--uni-ok); }
+.sd__frame {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: var(--rule) solid var(--uni-rule);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--uni-paper);
+}
+.sd__bar { display: flex; align-items: center; gap: 16px; padding: 6px 18px; border-bottom: var(--rule) solid var(--uni-rule); background: var(--uni-surface); font-size: 18px; color: var(--uni-muted); }
+.sd__dots { display: flex; gap: 7px; }
+.sd__dots i { width: 12px; height: 12px; border-radius: 99px; background: var(--uni-rule); }
+.sd__url { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sd__page {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 14px 28px 18px;
+  color: var(--uni-paper-ink);
+  font-family: var(--slide-font-body);
+  font-size: 21px;
+  line-height: 1.4;
+}
+.sd__brand { margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid color-mix(in srgb, var(--uni-paper-ink) 12%, var(--uni-paper)); font-size: 19px; font-weight: 800; }
+.sd__brand span { font-weight: 400; color: color-mix(in srgb, var(--uni-paper-ink) 55%, var(--uni-paper)); }
+.sd__h { margin: 10px 0 2px; font-size: 25px; font-weight: 800; line-height: 1.2; color: var(--uni-paper-ink); }
+.sd__h:first-of-type { margin-top: 0; }
+.uni-slide .sd__p { max-width: none; margin: 0; }
+.sd__p b, .sd__list b { font-weight: 800; }
+.sd__list { margin: 0; padding-left: 1.2em; }
+.sd__list li::marker { color: var(--uni-brand); }
+.sd__lead { font-weight: 600; }
+.sd__cta {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 22px;
+  border-radius: 10px;
+  background: var(--uni-brand);
+  color: var(--uni-paper);
+  font-size: 21px;
+  font-weight: 800;
+}
+.uni-slide .sd__verdict { max-width: none; margin: 0; min-height: 1.4em; font-size: var(--type-micro); color: var(--uni-muted); }
+.sd[data-blur] .sd__verdict { color: var(--uni-fg); font-weight: 600; }
+
+/* Test 5 sekund: zwykły tekst rozmyty, ostre zostaje to, co łapie wzrok przy skanowaniu.
+   Rozmycie przez cień tekstu, a nie filter: działa na fragmentach w środku akapitu i nie łamie zawijania wierszy. */
+.sd__txt { transition: color 0.35s, text-shadow 0.35s; }
+.sd[data-blur] .sd__txt {
+  color: transparent;
+  text-shadow: 0 0 11px color-mix(in srgb, var(--uni-paper-ink) 75%, transparent);
+}
+
+/* Wzorzec F: mapa cieplna czytania — dwa poziome pasy u góry i pas wzdłuż lewej krawędzi. */
+.sd__heat { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
+.sd[data-heat] .sd__heat { opacity: 1; }
+.sd__heat i { position: absolute; display: block; border-radius: 40px; mix-blend-mode: multiply; filter: blur(18px); }
+.sd__heat-top { top: 9%; left: 2%; width: 88%; height: 14%; background: linear-gradient(to right, color-mix(in srgb, var(--uni-bad) 55%, transparent), color-mix(in srgb, var(--uni-accent) 60%, transparent) 70%, transparent); }
+.sd__heat-mid { top: 34%; left: 2%; width: 55%; height: 11%; background: linear-gradient(to right, color-mix(in srgb, var(--uni-bad) 45%, transparent), color-mix(in srgb, var(--uni-accent) 55%, transparent) 70%, transparent); }
+.sd__heat-left { top: 9%; left: 1%; width: 16%; height: 88%; background: linear-gradient(to bottom, color-mix(in srgb, var(--uni-bad) 45%, transparent), color-mix(in srgb, var(--uni-accent) 50%, transparent) 60%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sd__txt, .sd__heat { transition: none; }
+}
+
 /* ---- Telefon (tryb czytania) ---- */
 /* Slajd rośnie z treścią, więc demo nie może liczyć na „resztę wysokości”: bierze tyle, ile potrzebuje. */
 .deck-reading .cd { display: flex; flex: none; flex-direction: column; min-height: 0; gap: 12px; --cd-zoom: 1; }
@@ -249,10 +338,24 @@
 .deck-reading .bm__sizing button { padding: 4px 10px; border-width: 2px; }
 .deck-reading .bm__code.uni-code { padding: 10px 12px; }
 
+.deck-reading .sd { flex: none; }
+.deck-reading .sd__head { min-height: 0; flex-wrap: wrap; gap: 6px; }
+.deck-reading .sd__controls button { padding: 4px 12px; border-width: 2px; font-size: 12px; }
+.deck-reading .sd__cols { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.deck-reading .sd__frame { flex: none; }
+.deck-reading .sd__page { padding: 10px 12px; font-size: 13px; }
+.deck-reading .sd__h { font-size: 15px; }
+.deck-reading .sd__brand, .deck-reading .sd__bar { font-size: 11px; }
+.deck-reading .sd__cta { font-size: 13px; padding: 6px 14px; }
+
 @media print {
   .cd__open { display: none; }
   /* Wydruk jest materiałem do powtórki: quiz pokazuje od razu poprawną odpowiedź. */
   .uni-slide .qz__why:not(:empty) { display: block; }
   .qz__a[data-correct] { border-color: var(--uni-ok); }
   .qz__reset { display: none !important; }
+  /* Wydruk pokazuje obie strony w całości: bez rozmycia, bez mapy cieplnej i bez przycisków (podpisy zostają). */
+  .sd__controls { display: none; }
+  .sd .sd__txt, .sd[data-blur] .sd__txt { color: inherit; text-shadow: none; }
+  .sd .sd__heat { display: none; }
 }

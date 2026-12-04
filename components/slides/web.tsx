@@ -6,6 +6,7 @@ import { BoxModel } from "./BoxModel";
 import { DemoFrame } from "./DemoFrame";
 import { FlexLab } from "./FlexLab";
 import { Quiz } from "./Quiz";
+import { ScanDemo } from "./ScanDemo";
 
 /**
  * Komponenty do zajęć o stronach WWW (app/slides-web.css): kod obok wyniku, okno przeglądarki,
@@ -203,4 +204,4 @@ export function Download({ href, label, note, open }: { href: string; label: str
   );
 }
 
-export const webComponents = { CodeDemo, Browser, Row, Anatomy, Download, Quiz, BoxModel, FlexLab };
+export const webComponents = { CodeDemo, Browser, Row, Anatomy, Download, Quiz, BoxModel, FlexLab, ScanDemo };

@@ -712,7 +712,17 @@ describe("gra „Wojna agencji”: krótkie zlecenia", () => {
       expect(s!.minutes).toBe(10);
     }
     expect(new Set(SHORT.map((id) => scenarioFor(id, 0)!.platform))).toEqual(new Set(["meta", "tiktok", "google", "reddit"]));
-    for (const p of presets) for (const id of [...SHORT, ...Object.values(BOSS.scenarioIds)]) expect(p.scenarios).not.toContain(id);
+    // Wyjątek: dzień PPC na PWr (deck pem-ppc) używa krótkich briefów jako zadań dla szybszych i w bloku social. Bossów nie ma nigdzie.
+    const SHORT_ALLOWED = new Set(["pwr-ppc"]);
+    for (const p of presets) {
+      for (const id of Object.values(BOSS.scenarioIds)) expect(p.scenarios).not.toContain(id);
+      if (!SHORT_ALLOWED.has(p.id)) for (const id of SHORT) expect(p.scenarios, p.id).not.toContain(id);
+    }
+  });
+
+  it("zestawy zajęć mają unikalne id i wskazują tylko gotowe scenariusze", () => {
+    expect(new Set(presets.map((p) => p.id)).size).toBe(presets.length);
+    for (const p of presets) for (const id of p.scenarios) expect(SCENARIO_LIST.some((s) => s.id === id), `${p.id}: ${id}`).toBe(true);
   });
 
   it("wzorce przechodzą każdy wariant (90%+, 0 błędów walidacji, zysk), a warianty mają różne budżety", () => {
