@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { density, parse, pixelWidth, sentences, stats, syllables, truncate } from "./analyze";
 import { auditArticle, auditPage } from "./audit";
 import { gradeDoc } from "./grade";
-import type { ContentDoc } from "./model";
+import { answerKey, itemFields, type ContentDoc } from "./model";
+import { publicContentScenario } from "./scenarios";
 import { allContent, contentScenario } from "./registry";
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
@@ -74,4 +75,69 @@ describe("podstrona: każdy błąd startu wykrywany osobno", () => {
     expect(auditPage(s.reference.page!).every((i) => i.score === 1)).toBe(true);
     expect(auditArticle(contentScenario("seo-article")!.reference.article!).every((i) => i.score === 1)).toBe(true);
   });
+});
+
+describe("zadania na kartach", () => {
+  const cards = allContent().filter((s) => s.kind === "decide");
+  it("są w bloku 1 i 4, każda karta ma odpowiedź we wzorcu", () => {
+    expect(cards.map((s) => s.id).sort()).toEqual(["c-brief", "c-gsc", "c-kalendarz", "c-glos", "c-lejek", "c-linki", "c-nap", "c-opinie", "c-zmot"].sort());
+    for (const s of cards) {
+      const keys = Object.keys(s.reference.decide!.answers);
+      const fields = s.decide!.flatMap((sec) => sec.items.flatMap((i) => itemFields(sec, i).map((f) => answerKey(i.id, f.id))));
+      expect(keys.sort(), s.id).toEqual(fields.sort());
+      // każda odpowiedź wzorca jest jedną z opcji karty
+      for (const sec of s.decide!) for (const i of sec.items) for (const f of itemFields(sec, i)) expect(f.options.map((o) => o.value), `${s.id}/${i.id}`).toContain(s.reference.decide!.answers[answerKey(i.id, f.id)]);
+    }
+  });
+  it("publiczna wersja nie zdradza klucza", () => {
+    for (const s of cards) {
+      const p = publicContentScenario(s);
+      expect(p).not.toHaveProperty("reference");
+      expect(p).not.toHaveProperty("checks");
+      const pub = JSON.stringify(p);
+      expect(pub).not.toContain('"hints"');
+      expect(pub).not.toContain('"key"');
+    }
+  });
+  it("błędna karta obniża wynik i podpowiedź ją wskazuje", () => {
+    const s = contentScenario("c-zmot")!;
+    const d = clone(s.reference);
+    d.decide!.answers[answerKey("m6", "moment")] = "zmot";
+    const g = gradeDoc(s, d);
+    expect(g.pct).toBe(90);
+    expect(g.items[0].fix).toContain("Przyjeżdża do Szprychy");
+  });
+  it("kalendarz przyjmuje 1 i 2 miesiące przed szczytem, a nie szczyt", () => {
+    const s = contentScenario("c-kalendarz")!;
+    const at = (m: string) => {
+      const d = clone(s.reference);
+      d.decide!.answers[answerKey("k1", "month")] = m;
+      return gradeDoc(s, d).pct;
+    };
+    expect(at("9")).toBe(100);
+    expect(at("10")).toBe(100);
+    expect(at("11")).toBeLessThan(100);
+    const k6 = clone(s.reference);
+    k6.decide!.answers[answerKey("k6", "month")] = "12";
+    expect(gradeDoc(s, k6).pct).toBe(100);
+  });
+});
+
+describe("wyniki w Google dla podstron", () => {
+  const s = () => contentScenario("seo-snippets")!;
+  const cases: [string, (d: ContentDoc) => void][] = [
+    ["kw", (d) => void (d.snippets!.items.cennik.title = "Cennik serwisu – przegląd roweru cena | Szprycha")],
+    ["brand", (d) => void (d.snippets!.items.gravel.title = "Rower gravel – 40 modeli od 3500 zł")],
+    ["fit", (d) => void (d.snippets!.items.zima.title = "Jak przygotować rower na zimę? 7 kroków od mechaników, którzy wiedzą wszystko | Szprycha")],
+    ["facts", (d) => void (d.snippets!.items.ebike.meta = "Naprawiamy rowery elektryczne szybko i solidnie, z pełnym zaangażowaniem naszego zespołu. Zadzwoń albo napisz do nas.")],
+    ["cta", (d) => void (d.snippets!.items.cennik.meta = "Przegląd od 99 zł, wymiana łańcucha 49 zł, naprawa w 48 h. Wycena przed naprawą, bez niespodzianek i ukrytych kosztów.")],
+    ["unique", (d) => void (d.snippets!.items.kontakt.meta = d.snippets!.items.home.meta)],
+  ];
+  for (const [id, apply] of cases) {
+    it(id, () => {
+      const d = clone(s().reference);
+      apply(d);
+      expect(failing("seo-snippets", d)).toEqual([id]);
+    });
+  }
 });

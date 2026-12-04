@@ -12,7 +12,17 @@ export function gradeDoc(s: ContentScenario, doc: ContentDoc): Grade {
       r = 0;
     }
     const earned = Math.round(c.points * r * 10) / 10;
-    return { id: c.id, label: c.label, earned, max: c.points, ok: r >= 0.999, why: c.why, fix: r >= 0.999 ? undefined : c.fix, slide: c.slide };
+    let fix: string | undefined;
+    if (r < 0.999) {
+      let extra = "";
+      try {
+        extra = c.detail?.(doc) ?? "";
+      } catch {
+        extra = "";
+      }
+      fix = extra ? `${c.fix} ${extra}` : c.fix;
+    }
+    return { id: c.id, label: c.label, earned, max: c.points, ok: r >= 0.999, why: c.why, fix, slide: c.slide };
   });
   const max = items.reduce((a, i) => a + i.max, 0);
   const pct = max ? Math.round((items.reduce((a, i) => a + i.earned, 0) / max) * 100) : 0;

@@ -16,6 +16,6 @@ export async function setContentScenariosAction(form: FormData) {
   const preset = CONTENT_PRESETS.find((p) => p.id === form.get("preset"));
   const known = new Set(CONTENT_SCENARIO_LIST.map((s) => s.id));
   const scenarios = preset ? preset.scenarios : form.getAll("scenario").map(String).filter((s) => known.has(s));
-  await setContentScenarios(gameId, scenarios.slice(0, 12));
+  await setContentScenarios(gameId, scenarios.slice(0, 16));
   revalidatePath(`/panel/gra/${gameId}`);
 }

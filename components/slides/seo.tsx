@@ -28,10 +28,10 @@ const pct = (v: number) => `${(v * 100).toFixed(1).replace(".", ",")}%`;
 // ==== 1. Mapa dnia ==================================================================
 
 export const DAY_BLOCKS = [
-  { title: "Treści, które przyciągają", kind: "Ćwiczenie", task: "Szprycha poza tekstem" },
-  { title: "Gdzie szukają klienci: Google", kind: "Ćwiczenie", task: "Frazy i intencje" },
-  { title: "Strona, którą się czyta", kind: "Ćwiczenie", task: "Podstrona i artykuł" },
-  { title: "Zaufanie, lokalnie, AI i pomiar", kind: "Gra", task: "Bitwa o TOP 1" },
+  { title: "Treści, które przyciągają", kind: "Symulator", task: "Plan treści: 5 zadań na kartach" },
+  { title: "Gdzie szukają klienci: Google", kind: "Symulator", task: "A · Frazy i intencje" },
+  { title: "Strona, którą się czyta", kind: "Symulator", task: "B · Podstrona, C · Wyniki w Google" },
+  { title: "Zaufanie, lokalnie, pomiar i treści poza SEO", kind: "Symulator i Flow", task: "D · Lokalnie i pomiar, E · Flow i Flow Music" },
 ] as const;
 
 export type DayState = "plain" | "done" | "current" | "next";
@@ -75,7 +75,7 @@ export function DayMap({ current }: { current?: number | string }) {
               <h3 className="dm__title">{b.title}</h3>
               <p className="dm__task">
                 <small>{b.kind}</small>
-                {b.kind === "Gra" ? `„${b.task}”` : b.task}
+                {b.task}
               </p>
             </div>
           </li>

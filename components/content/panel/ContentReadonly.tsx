@@ -3,7 +3,7 @@ import { PhonePage, SerpSnippet } from "@/components/content/preview";
 import { GradeView } from "@/components/gtm/GtmWorkspace";
 import type { Grade } from "@/lib/ads/model";
 import { KEYWORD_ROWS, PAGES } from "@/lib/content/keywords";
-import { INTENT_LABELS, type ArticleDoc, type ContentDoc, type Intent, type KeywordDoc, type PageDoc } from "@/lib/content/model";
+import { INTENT_LABELS, answerKey, itemFields, optionLabel, type ArticleDoc, type ContentDoc, type DecideSection, type Intent, type KeywordDoc, type PageDoc, type SnippetPage } from "@/lib/content/model";
 import type { ContentScenario } from "@/lib/content/scenarios";
 
 const GRADE_NOTE = "Ocena sprawdza te same punkty co audyt na żywo.";
@@ -196,8 +196,69 @@ function ArticleReadonly({ doc }: { doc: ArticleDoc }) {
   );
 }
 
+function DecideReadonly({ sections, doc, reference }: { sections: DecideSection[]; doc: ContentDoc; reference: ContentDoc }) {
+  const a = doc.decide?.answers ?? {};
+  const ref = reference.decide?.answers ?? {};
+  return (
+    <>
+      {sections.map((sec) => (
+        <Section key={sec.id} title={sec.title}>
+          <table className="gtm-table">
+            <thead>
+              <tr>
+                <th>Karta</th>
+                <th>Odpowiedź</th>
+                <th>Wzorzec</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sec.items.flatMap((item) =>
+                itemFields(sec, item).map((f) => {
+                  const k = answerKey(item.id, f.id);
+                  const same = a[k] === ref[k];
+                  return (
+                    <tr key={k}>
+                      <td className="gtm-small">
+                        {item.title}
+                        {itemFields(sec, item).length > 1 ? ` · ${f.label}` : ""}
+                      </td>
+                      <td className={`gtm-small ${same ? "ct-good" : a[k] ? "ct-bad" : ""}`}>{optionLabel(sec, item, f.id, a[k])}</td>
+                      <td className="gtm-small ct-muted">{optionLabel(sec, item, f.id, ref[k])}</td>
+                    </tr>
+                  );
+                }),
+              )}
+            </tbody>
+          </table>
+        </Section>
+      ))}
+      <p className="gtm-small gtm-muted">„Wzorzec” to jedna z poprawnych odpowiedzi; przy kilku kartach ocena przyjmuje też inne (np. dwa miesiące publikacji). Zielone = zgodne ze wzorcem.</p>
+    </>
+  );
+}
+
+function SnippetsReadonly({ pages, doc }: { pages: SnippetPage[]; doc: ContentDoc }) {
+  return (
+    <Section title="Wyniki w Google dla podstron">
+      <div style={{ display: "grid", gap: 16 }}>
+        {pages.map((p) => {
+          const s = doc.snippets?.items?.[p.id] ?? { title: "", meta: "" };
+          return (
+            <div key={p.id}>
+              <div className="gtm-small gtm-muted">
+                {p.topic} · fraza: {p.keyword}
+              </div>
+              <SerpSnippet title={s.title} meta={s.meta} url={p.url} />
+            </div>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}
+
 /** Praca studenta tylko do odczytu (panel prowadzącego): ocena i to, co oddał (frazy, podstrona albo brief z artykułem). */
-export function ContentReadonly({ kind, doc, grade, maxPoints, draftOnly }: { kind: ContentScenario["kind"]; doc: ContentDoc; grade: Grade | null; maxPoints: number; draftOnly: boolean }) {
+export function ContentReadonly({ kind, sections, pages, reference, doc, grade, maxPoints, draftOnly }: { kind: ContentScenario["kind"]; sections?: DecideSection[]; pages?: SnippetPage[]; reference?: ContentDoc; doc: ContentDoc; grade: Grade | null; maxPoints: number; draftOnly: boolean }) {
   return (
     <div className="gtm-root ct-root" style={{ minHeight: 0, background: "transparent" }}>
       {draftOnly && <div className="gtm-msg">Student jeszcze nie oddał pracy: poniżej szkic z obszaru roboczego.</div>}
@@ -209,6 +270,8 @@ export function ContentReadonly({ kind, doc, grade, maxPoints, draftOnly }: { ki
       {kind === "keywords" && doc.keywords && <KeywordsReadonly doc={doc.keywords} />}
       {kind === "page" && doc.page && <PageReadonly doc={doc.page} />}
       {kind === "article" && doc.article && <ArticleReadonly doc={doc.article} />}
+      {kind === "decide" && sections && <DecideReadonly sections={sections} doc={doc} reference={reference ?? {}} />}
+      {kind === "snippets" && pages && <SnippetsReadonly pages={pages} doc={doc} />}
     </div>
   );
 }

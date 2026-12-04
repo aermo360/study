@@ -8,7 +8,7 @@ import { contentConfigOf, workspacesOfSession } from "@/lib/content/data";
 import { CONTENT_PRESETS, CONTENT_SCENARIO_LIST } from "@/lib/content/server";
 import type { GamePlayerRow } from "@/lib/game/data";
 
-const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł" };
+const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł", decide: "Decyzje na kartach", snippets: "Wyniki w Google" };
 
 /** Panel prowadzącego dla sesji SEO i treści: wybór zadań, postępy studentów i najczęstsze błędy. */
 export async function ContentPanel({ gameId, players }: { gameId: number; players: GamePlayerRow[] }) {

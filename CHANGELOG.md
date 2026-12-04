@@ -2,6 +2,19 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.69.0] - 2026-12-04
+
+### Added
+- Symulator SEO i treści: nowy typ zadań „na kartach” (decide) z obrazkami na kartach (wykres sezonowości, wizytówka, opinia, wiersz z Search Console, post) i podpowiedziami wskazującymi karty do poprawy; klucz odpowiedzi zostaje na serwerze.
+- Dziewięć zadań na kartach dla Szprychy: momenty prawdy (ZMOT), lejek i kanały PESO, kalendarz sezonu, głos marki, brief do wyklikania, wizytówki i NAP, odpowiedzi na opinie, ocena linków, Search Console: od liczby do decyzji.
+- Zadanie „Wyniki w Google dla 6 podstron” (snippets): title i opis z podglądem wyniku na żywo i sześcioma warunkami pod każdym podglądem.
+- Zestawy zadań w panelu gry: cały dzień PWr (12 zadań) i osobno bloki 1–4; podgląd odpowiedzi studenta ze wzorcem w panelu prowadzącego.
+- Deck pem-seo: slajd „Losowy internauta”, slajdy otwierające bloki (numer bloku i mapa dnia), przerwy między blokami, wejścia i karty ćwiczeń w symulatorze dla bloków 1–4.
+
+### Changed
+- pem-seo (173 slajdy): wyraźny podział na bloki (nadtytuł „Blok N · …” na każdym slajdzie), treści poza SEO (formaty, wideo, social, newsletter, recykling, Google Labs, Flow, Flow Music, Genie) przeniesione na koniec dnia razem z ćwiczeniem we Flow i Flow Music; brief przeniesiony do bloku 1; gra „Bitwa o TOP 1” jako bonus.
+- Ćwiczenia: blok 1 to pięć zadań na kartach, blok 3 to podstrona i wyniki w Google dla 6 podstron (zamiast pisania artykułu), blok 4 to Zadanie D w symulatorze i ćwiczenie E we Flow.
+
 ## [0.68.0] - 2026-12-04
 
 ### Added

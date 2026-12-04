@@ -7,7 +7,7 @@ import { ContentWorkspace } from "./ContentWorkspace";
 
 type Home = Extract<Awaited<ReturnType<typeof contentHome>>, { ok: true }>["home"];
 
-const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł" };
+const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł", decide: "Decyzje na kartach", snippets: "Wyniki w Google" };
 /** Komunikat o stanie sesji gry (running: brak komunikatu). */
 const STATUS: Record<string, string> = {
   lobby: "Czekamy na start prowadzącego",

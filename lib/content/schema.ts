@@ -31,6 +31,8 @@ export const docSchema = z.object({
       body: text(30_000),
     })
     .optional(),
+  decide: z.object({ answers: z.record(text(80), text(40)).refine((r) => Object.keys(r).length <= 300) }).optional(),
+  snippets: z.object({ items: z.record(text(40), z.object({ title: text(300), meta: text(600) })).refine((r) => Object.keys(r).length <= 20) }).optional(),
 });
 
 export const MAX_DOC_BYTES = 120_000;

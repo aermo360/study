@@ -9,9 +9,10 @@ import { useSimWorkspace } from "@/components/sim/useSimWorkspace";
 import type { ContentBackend, OpenedContent } from "@/lib/content/api-types";
 import type { StepProgress } from "@/lib/content/grade";
 import type { ContentDoc } from "@/lib/content/model";
+import { DecideView, SnippetsView } from "./decide-views";
 import { ArticleView, KeywordsView, PageView } from "./views";
 
-const GRADE_NOTE = "Ocena sprawdza te same punkty co audyt na żywo (w zadaniu z frazami: intencje, klastry, podstrony i priorytety wobec danych z narzędzia).";
+const GRADE_NOTE = "Ocena sprawdza te same punkty co audyt na żywo (w zadaniu z frazami: intencje, klastry, podstrony i priorytety; w zadaniach na kartach: odpowiedzi na kartach).";
 
 export function ContentWorkspace({ backend, opened, onBack, extra, onChanged }: { backend: ContentBackend; opened: OpenedContent; onBack?: () => void; extra?: ReactNode; onChanged?: () => void }) {
   const ws = useSimWorkspace<ContentDoc, never>({ backend, opened, onChanged, prefix: "study-content-draft" });
@@ -118,6 +119,8 @@ export function ContentWorkspace({ backend, opened, onBack, extra, onChanged }: 
         {s.kind === "keywords" && d.keywords && <KeywordsView doc={d.keywords} rows={s.keywords ?? []} onChange={(k) => ws.setDoc((x) => ({ ...x, keywords: k }))} />}
         {s.kind === "page" && d.page && <PageView doc={d.page} start={s.start.page!} onChange={(p) => ws.setDoc((x) => ({ ...x, page: p }))} onShow={show} />}
         {s.kind === "article" && d.article && <ArticleView doc={d.article} start={s.start.article!} paa={s.paa ?? []} onChange={(a) => ws.setDoc((x) => ({ ...x, article: a }))} onShow={show} />}
+        {s.kind === "decide" && <DecideView sections={s.decide ?? []} doc={d.decide ?? { answers: {} }} onChange={(v) => ws.setDoc((x) => ({ ...x, decide: v }))} />}
+        {s.kind === "snippets" && <SnippetsView pages={s.snippetPages ?? []} doc={d.snippets ?? { items: {} }} onChange={(v) => ws.setDoc((x) => ({ ...x, snippets: v }))} />}
       </main>
 
       {submit && (

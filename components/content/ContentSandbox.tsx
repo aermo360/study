@@ -69,7 +69,7 @@ export function sandboxContentBackend(): ContentBackend {
   };
 }
 
-const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł" };
+const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł", decide: "Decyzje na kartach", snippets: "Wyniki w Google" };
 
 function hashScenario(): string | null {
   const m = /[#&]s=([a-z0-9-]+)/.exec(window.location.hash);

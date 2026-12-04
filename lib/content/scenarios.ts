@@ -5,16 +5,27 @@
 import type { SlideRef } from "../ads/model";
 import { ARTICLE_KEYWORD, PAA, auditArticle, auditPage, PROFILE } from "./audit";
 import { GROUP_LABELS, GROUP_PAGES, KEYWORDS, KEYWORD_ROWS } from "./keywords";
-import type { ContentDoc, KeywordDoc, KeywordRow } from "./model";
+import type { ContentDoc, DecideSection, KeywordDoc, KeywordRow, SnippetPage } from "./model";
 import { ARTICLE_REFERENCE_BODY, ARTICLE_START_BODY, PAGE_REFERENCE_BODY, PAGE_START_BODY } from "./texts";
 
 export type ContentStep = { title: string; detail: string[]; hint: string; checks: string[]; where?: string };
 
-export type ContentCheck = { id: string; label: string; points: number; why: string; fix: string; where: string; slide?: SlideRef; test: (doc: ContentDoc) => number };
+export type ContentCheck = {
+  id: string;
+  label: string;
+  points: number;
+  why: string;
+  fix: string;
+  where: string;
+  slide?: SlideRef;
+  test: (doc: ContentDoc) => number;
+  /** Dopisek do podpowiedzi, gdy sprawdzenie nie przechodzi (np. które karty poprawić). */
+  detail?: (doc: ContentDoc) => string;
+};
 
 export type ContentScenario = {
   id: string;
-  kind: "keywords" | "page" | "article";
+  kind: "keywords" | "page" | "article" | "decide" | "snippets";
   title: string;
   lead: string;
   minutes: number;
@@ -27,6 +38,10 @@ export type ContentScenario = {
   keywords?: KeywordRow[];
   /** Pytania „Ludzie pytają też” w zadaniu z artykułem. */
   paa?: string[];
+  /** Karty z decyzjami (zadania typu „decide”). Bez odpowiedzi: klucz zostaje w sprawdzeniach. */
+  decide?: DecideSection[];
+  /** Podstrony do zadania z wynikami w Google (typ „snippets”). */
+  snippetPages?: SnippetPage[];
   start: ContentDoc;
   reference: ContentDoc;
   checks: ContentCheck[];
@@ -218,7 +233,7 @@ export function pageTask(): ContentScenario {
     kind: "page",
     title: "Optymalizacja podstrony",
     lead: "Podstrona „Serwis rowerowy Wrocław”: ze ściany tekstu do strony, którą czyta się w 5 sekund i rozumie Google.",
-    minutes: 20,
+    minutes: 25,
     maxPoints: 100,
     ready: true,
     client: CLIENT,
@@ -315,4 +330,6 @@ export function articleTask(): ContentScenario {
   };
 }
 
-export const CONTENT_BUILDERS = [keywordsTask, pageTask, articleTask];
+export const CLIENT_INFO = CLIENT;
+
+export const CONTENT_BUILDERS: (() => ContentScenario)[] = [keywordsTask, pageTask, articleTask];
