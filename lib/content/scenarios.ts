@@ -50,7 +50,7 @@ export type ContentScenario = {
 };
 
 export type PublicContentScenario = Omit<ContentScenario, "reference" | "checks" | "accepted">;
-export type ContentScenarioSummary = { id: string; title: string; lead: string; kind: ContentScenario["kind"]; minutes: number; maxPoints: number };
+export type ContentScenarioSummary = { id: string; title: string; lead: string; kind: ContentScenario["kind"]; minutes: number; maxPoints: number; /** Blok dnia (= „Ćwiczenie N” na slajdach). */ block?: number; /** Dodatek dla szybszych. */ extra?: boolean };
 
 export function publicContentScenario(s: ContentScenario): PublicContentScenario {
   const p: Partial<ContentScenario> = { ...s };
@@ -297,8 +297,8 @@ export function articleTask(): ContentScenario {
     id: "seo-article",
     kind: "article",
     title: "Brief i artykuł",
-    lead: "„Jak przygotować rower na zimę”: brief z pytań ludzi, potem artykuł, który odpowiada na wszystko i prowadzi do serwisu.",
-    minutes: 25,
+    lead: "„Jak przygotować rower na zimę”: brief z pytań ludzi, potem artykuł (możesz z AI), który odpowiada na wszystko i prowadzi do serwisu.",
+    minutes: 45,
     maxPoints: 100,
     ready: true,
     client: CLIENT,

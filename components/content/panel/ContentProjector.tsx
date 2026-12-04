@@ -1,12 +1,12 @@
 import { commonErrors } from "@/lib/ads/grade";
 import type { Grade } from "@/lib/ads/model";
 import { contentConfigOf, workspacesOfSession } from "@/lib/content/data";
-import { CONTENT_SCENARIO_LIST } from "@/lib/content/server";
+import { contentSummary } from "@/lib/content/server";
 
 /** Rzutnik SEO i treści: kod do dołączenia i najczęstsze błędy. Bez rankingu. Odświeża się co 15 s. */
 export async function ContentProjector({ gameId, code, host, title }: { gameId: number; code: string; host: string; title: string }) {
   const [config, rows] = await Promise.all([contentConfigOf(gameId), workspacesOfSession(gameId)]);
-  const active = CONTENT_SCENARIO_LIST.filter((s) => config.scenarios.includes(s.id));
+  const active = config.scenarios.flatMap((id) => contentSummary(id) ?? []);
   return (
     <div className="gtm-root ct-root">
       <meta httpEquiv="refresh" content="15" />

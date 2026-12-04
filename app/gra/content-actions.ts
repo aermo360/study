@@ -10,7 +10,7 @@ import * as data from "@/lib/content/data";
 import { gradeDoc, progressOf, withPublishPenalty } from "@/lib/content/grade";
 import { publicContentScenario, type ContentScenario } from "@/lib/content/scenarios";
 import { parseDoc, versionMetaSchema } from "@/lib/content/schema";
-import { CONTENT_SCENARIO_LIST, contentScenario } from "@/lib/content/server";
+import { contentScenario, contentSummary } from "@/lib/content/server";
 import { CODE_RE } from "@/lib/game/clock";
 import { addEvent, clockOf, currentPlayer, sessionByCode, type GamePlayerRow, type GameSessionRow } from "@/lib/game/data";
 import { takeAttempt } from "@/lib/rate-limit";
@@ -50,7 +50,7 @@ export async function contentHome(code: string): Promise<{ ok: true; home: Conte
   if (!ctx) return expired();
   const rows = await data.workspacesOfPlayer(ctx.player.id);
   const scenarios = ctx.config.scenarios.flatMap((id) => {
-    const summary = CONTENT_SCENARIO_LIST.find((s) => s.id === id);
+    const summary = contentSummary(id);
     if (!summary) return [];
     const row = rows.find((r) => r.scenarioId === id);
     const status: "new" | "draft" | "published" = !row ? "new" : row.publishes > 0 ? "published" : "draft";

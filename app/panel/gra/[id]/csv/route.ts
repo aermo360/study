@@ -5,7 +5,7 @@ import { SCENARIO_LIST } from "@/lib/ads/scenarios";
 import { autoConfigOf, workspacesOfSession as autoWorkspacesOfSession } from "@/lib/auto/data";
 import { AUTO_SCENARIO_LIST } from "@/lib/auto/scenarios";
 import { contentConfigOf, workspacesOfSession as contentWorkspacesOfSession } from "@/lib/content/data";
-import { CONTENT_SCENARIO_LIST } from "@/lib/content/server";
+import { contentSummary } from "@/lib/content/server";
 import { gtmConfigOf, workspacesOfSession } from "@/lib/gtm/data";
 import { GTM_SCENARIO_LIST } from "@/lib/gtm/scenarios";
 import { clientById } from "@/lib/agency/clients";
@@ -85,7 +85,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/panel/gra/[id]/csv"
   if (session.game === "content") {
     // SEO i treści: procent, punkty i liczba oddań za każde zadanie.
     const [config, ws] = await Promise.all([contentConfigOf(id), contentWorkspacesOfSession(id)]);
-    const scenarios = CONTENT_SCENARIO_LIST.filter((s) => config.scenarios.includes(s.id));
+    const scenarios = config.scenarios.flatMap((id) => contentSummary(id) ?? []);
     rows = [
       ["nick", "grupa", "punkty razem", ...scenarios.flatMap((s) => [`${s.title}: %`, `${s.title}: pkt`, `${s.title}: oddania`])],
       ...standings.players.map((p) => [

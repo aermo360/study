@@ -1,13 +1,36 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { contentHome, contentOpen, contentProgress, contentPublish, contentReset, contentSave } from "@/app/gra/content-actions";
+import {
+  contentHome,
+  contentOpen,
+  contentProgress,
+  contentPublish,
+  contentReset,
+  contentSave,
+} from "@/app/gra/content-actions";
 import type { ContentBackend, OpenedContent } from "@/lib/content/api-types";
 import { ContentWorkspace } from "./ContentWorkspace";
 
-type Home = Extract<Awaited<ReturnType<typeof contentHome>>, { ok: true }>["home"];
+type Home = Extract<
+  Awaited<ReturnType<typeof contentHome>>,
+  { ok: true }
+>["home"];
 
-const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł", decide: "Decyzje na kartach", snippets: "Wyniki w Google" };
+const KIND: Record<string, string> = {
+  keywords: "Frazy i intencje",
+  page: "Podstrona",
+  article: "Brief i artykuł",
+  decide: "Decyzje na kartach",
+  snippets: "Wyniki w Google",
+};
+/** Bloki dnia: te same nazwy co na mapie dnia w prezentacji. */
+const BLOCKS: Record<number, string> = {
+  1: "Blok 1 · Treści, które przyciągają",
+  2: "Blok 2 · Gdzie szukają klienci: Google",
+  3: "Blok 3 · Strona, którą się czyta",
+  4: "Blok 4 · Zaufanie, lokalnie i pomiar",
+};
 /** Komunikat o stanie sesji gry (running: brak komunikatu). */
 const STATUS: Record<string, string> = {
   lobby: "Czekamy na start prowadzącego",
@@ -37,8 +60,13 @@ export function ContentClient({ code }: { code: string }) {
   const [home, setHome] = useState<Home | null>(null);
   const [opened, setOpened] = useState<OpenedContent | null>(null);
   const [error, setError] = useState("");
-  const [state, setState] = useState<{ status: string; rev: number } | null>(null);
-  const backend = useMemo(() => gameContentBackend(code, home?.nickname ?? ""), [code, home?.nickname]);
+  const [state, setState] = useState<{ status: string; rev: number } | null>(
+    null,
+  );
+  const backend = useMemo(
+    () => gameContentBackend(code, home?.nickname ?? ""),
+    [code, home?.nickname],
+  );
 
   const loadHome = useCallback(async () => {
     const r = await contentHome(code);
@@ -77,10 +105,17 @@ export function ContentClient({ code }: { code: string }) {
     const tick = async () => {
       if (document.hidden) return;
       try {
-        const res = await fetch(`/api/gra/${code}/tresci`, { cache: "no-store" });
+        const res = await fetch(`/api/gra/${code}/tresci`, {
+          cache: "no-store",
+        });
         if (!res.ok) return;
         const j = (await res.json()) as { status: string; rev: number };
-        if (!stop) setState((old) => (old && old.status === j.status && old.rev === j.rev ? old : { status: j.status, rev: j.rev }));
+        if (!stop)
+          setState((old) =>
+            old && old.status === j.status && old.rev === j.rev
+              ? old
+              : { status: j.status, rev: j.rev },
+          );
       } catch {
         /* sieć: spróbujemy za chwilę */
       }
@@ -132,7 +167,10 @@ export function ContentClient({ code }: { code: string }) {
     <div className="gtm-root ct-root">
       <div className="gtm-learn">
         <span className="gtm-learn__badge">Symulator do nauki</span>
-        <span className="gtm-learn__title">SEO i treści · to nie jest prawdziwe Google ani prawdziwa strona. Wyniki wyszukiwania i dane fraz są symulowane.</span>
+        <span className="gtm-learn__title">
+          SEO i treści · to nie jest prawdziwe Google ani prawdziwa strona.
+          Wyniki wyszukiwania i dane fraz są symulowane.
+        </span>
       </div>
       {STATUS[status] && <div className="gtm-msg">{STATUS[status]}</div>}
       {error && (
@@ -147,7 +185,9 @@ export function ContentClient({ code }: { code: string }) {
         <h1 style={{ fontWeight: 400 }}>Twoje zadania</h1>
         {home && (
           <p className="gtm-muted">
-            {home.emoji} {home.nickname} · Każde zadanie zapisuje się samo. Audyt liczy się na żywo, a „Oddaj do oceny” daje punkty: każde kolejne oddanie obniża je o 10%.
+            {home.emoji} {home.nickname} · Każde zadanie zapisuje się samo.
+            Audyt liczy się na żywo, a „Oddaj do oceny” daje punkty: każde
+            kolejne oddanie obniża je o 10%.
           </p>
         )}
         {!home ? (
@@ -155,20 +195,47 @@ export function ContentClient({ code }: { code: string }) {
         ) : home.scenarios.length === 0 ? (
           <p className="gtm-muted">Prowadzący nie wybrał jeszcze zadań.</p>
         ) : (
-          <div className="gtm-home__grid">
-            {home.scenarios.map((s) => (
-              <a key={s.id} className="gtm-home__card" href={`#s=${s.id}`}>
-                <span className="gtm-badge" style={{ marginLeft: 0, alignSelf: "flex-start" }}>
-                  {KIND[s.kind] ?? s.kind}
-                </span>
-                <h3>{s.title}</h3>
-                <p>{s.lead}</p>
-                <p className="gtm-small">
-                  ok. {s.minutes} min · {s.status === "new" ? "Nie zaczęte" : s.status === "draft" ? "W trakcie" : s.pct !== null ? `Ocena ${s.pct}% · ${s.points ?? 0}/${s.maxPoints} pkt` : "Oddane"}
-                </p>
-              </a>
-            ))}
-          </div>
+          [...new Set(home.scenarios.map((s) => s.block ?? 0))].map((b) => (
+            <section key={b} className="ct-home-block">
+              <h2 className="ct-home-block__title">
+                {BLOCKS[b] ?? "Pozostałe zadania"}
+              </h2>
+              <div className="gtm-home__grid">
+                {home.scenarios
+                  .filter((s) => (s.block ?? 0) === b)
+                  .map((s) => (
+                    <a
+                      key={s.id}
+                      className={`gtm-home__card${s.extra ? " ct-home-card--extra" : ""}`}
+                      href={`#s=${s.id}`}
+                    >
+                      <span
+                        className="gtm-badge"
+                        style={{ marginLeft: 0, alignSelf: "flex-start" }}
+                      >
+                        {s.block
+                          ? s.extra
+                            ? `Dla szybszych · ${KIND[s.kind] ?? s.kind}`
+                            : `Ćwiczenie ${s.block} · ${KIND[s.kind] ?? s.kind}`
+                          : (KIND[s.kind] ?? s.kind)}
+                      </span>
+                      <h3>{s.title}</h3>
+                      <p>{s.lead}</p>
+                      <p className="gtm-small">
+                        ok. {s.minutes} min ·{" "}
+                        {s.status === "new"
+                          ? "Nie zaczęte"
+                          : s.status === "draft"
+                            ? "W trakcie"
+                            : s.pct !== null
+                              ? `Ocena ${s.pct}% · ${s.points ?? 0}/${s.maxPoints} pkt`
+                              : "Oddane"}
+                      </p>
+                    </a>
+                  ))}
+              </div>
+            </section>
+          ))
         )}
       </main>
     </div>

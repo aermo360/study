@@ -5,7 +5,7 @@ import { commonErrors } from "@/lib/ads/grade";
 import { slideHref } from "@/lib/ads/labels";
 import type { Grade } from "@/lib/ads/model";
 import { contentConfigOf, workspacesOfSession } from "@/lib/content/data";
-import { CONTENT_PRESETS, CONTENT_SCENARIO_LIST } from "@/lib/content/server";
+import { CONTENT_PRESETS, CONTENT_SCENARIO_LIST, contentSummary } from "@/lib/content/server";
 import type { GamePlayerRow } from "@/lib/game/data";
 
 const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł", decide: "Decyzje na kartach", snippets: "Wyniki w Google" };
@@ -13,7 +13,7 @@ const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Pods
 /** Panel prowadzącego dla sesji SEO i treści: wybór zadań, postępy studentów i najczęstsze błędy. */
 export async function ContentPanel({ gameId, players }: { gameId: number; players: GamePlayerRow[] }) {
   const [config, rows] = await Promise.all([contentConfigOf(gameId), workspacesOfSession(gameId)]);
-  const active = CONTENT_SCENARIO_LIST.filter((s) => config.scenarios.includes(s.id));
+  const active = config.scenarios.flatMap((id) => contentSummary(id) ?? []);
   return (
     <>
       <Card title="Zadania z SEO i treści" i={3} aside={`Wersja ustawień: ${config.rev}`}>
@@ -34,7 +34,10 @@ export async function ContentPanel({ gameId, players }: { gameId: number; player
             <label key={s.id} className="flex items-start gap-2 text-sm">
               <input type="checkbox" name="scenario" value={s.id} defaultChecked={config.scenarios.includes(s.id)} className="mt-1" />
               <span>
-                <strong>{s.title}</strong>{" "}
+                <strong>
+                  {s.block ? `Ćwiczenie ${s.block}${s.extra ? " (dla szybszych)" : ""} · ` : ""}
+                  {s.title}
+                </strong>{" "}
                 <span className="text-xs text-muted">
                   · {KIND[s.kind] ?? s.kind} · ok. {s.minutes} min · {s.maxPoints} pkt
                 </span>

@@ -60,8 +60,10 @@ function sectionCheck(sec: SectionSpec): ContentCheck {
   };
 }
 
-function build(spec: Spec): () => ContentScenario {
-  return () => {
+type Built = (() => ContentScenario) & { spec: Spec };
+
+function build(spec: Spec): Built {
+  const make = (): ContentScenario => {
     const answers: Record<string, string> = {};
     const accepted: Record<string, string[]> = {};
     for (const sec of spec.sections)
@@ -96,6 +98,7 @@ function build(spec: Spec): () => ContentScenario {
       checks,
     };
   };
+  return Object.assign(make, { spec });
 }
 
 const opt = (value: string, label: string): DecideOption => ({ value, label });
@@ -732,4 +735,23 @@ export const gscTask = build({
   ],
 });
 
-export const DECIDE_BUILDERS = [zmotTask, funnelTask, calendarTask, voiceTask, briefTask, napTask, reviewsTask, linksTask, gscTask];
+/* ------------------------------------------------------------------ blok 4: jedno zadanie z trzech części */
+
+/** Ćwiczenie 4 na zajęciach: opinie, NAP i Search Console w jednym zadaniu (trzy sekcje, jedna ocena). */
+export const localTask = build({
+  id: "c-lokalnie",
+  title: "Lokalnie i pomiar: opinie, wizytówki, Search Console",
+  lead: "Trzy części jednego zadania: odpowiedz na 5 opinii, znajdź błędy w 9 wizytówkach i przy 9 wierszach z Search Console zdecyduj, co robisz.",
+  minutes: 25,
+  paragraphs: [
+    "Strona Szprychy jest już dobra. Teraz trzy rzeczy, które decydują o tym, czy klient z okolicy ją wybierze i czy wiemy, co działa: opinie, zgodne dane firmy w sieci i raport z Search Console.",
+  ],
+  tips: [...reviewsTask.spec.tips.slice(0, 1), ...napTask.spec.tips.slice(0, 1), ...gscTask.spec.tips.slice(0, 1)],
+  sections: [
+    { ...reviewsTask.spec.sections[0], title: `1. ${reviewsTask.spec.sections[0].title}` },
+    { ...napTask.spec.sections[0], title: `2. ${napTask.spec.sections[0].title}` },
+    { ...gscTask.spec.sections[0], title: `3. ${gscTask.spec.sections[0].title}`, intro: `${gscTask.spec.sections[0].intro} Dane z 3 miesięcy po wdrożeniu planu (wymyślone).` },
+  ],
+});
+
+export const DECIDE_BUILDERS = [zmotTask, funnelTask, calendarTask, voiceTask, briefTask, napTask, reviewsTask, linksTask, gscTask, localTask];

@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.71.0] - 2026-12-05
+
+### Changed
+- Gra „SEO i treści” na dzień PWr: jedno ćwiczenie na blok, numer ćwiczenia = numer bloku. 1 „Brief i artykuł” (45 min, wróciło), 2 „Frazy i intencje”, 3 „Optymalizacja podstrony” (dla szybszych „Wyniki w Google”), 4 „Lokalnie i pomiar” (opinie, wizytówki i Search Console w jednym zadaniu, 25 min), 5 Flow i Flow Music poza symulatorem.
+- Zadania na kartach o lejku, PESO/ZMOT, kalendarzu, głosie marki, briefie i linkach nie są już w planie dnia ani w zestawach (zostają dostępne w starych grach).
+- Lista zadań studenta pogrupowana blokami („Blok 1 · …”), na kartach etykieta „Ćwiczenie N”, zadanie dla szybszych z przerywaną ramką.
+- Okno briefu: krótki opis, numerowane kroki zadania, reszta (wymagania, wskazówki) zwinięta pod „Więcej o zadaniu”.
+- Panel gry: zestawy „PWr: cały dzień (ćwiczenia 1–4)” i narastające bloki 1–4, zadania podpisane numerem ćwiczenia.
+- Deck pem-seo: ćwiczenia numerowane 1–5 zgodnie z blokami, „Brief i artykuł” z powrotem jako ćwiczenie bloku 1, karta ćwiczenia 4 z podziałem czasu na trzy części, mapa dnia z nowymi nazwami.
+
 ## [0.70.0] - 2026-12-04
 
 ### Changed

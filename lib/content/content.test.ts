@@ -79,8 +79,8 @@ describe("podstrona: każdy błąd startu wykrywany osobno", () => {
 
 describe("zadania na kartach", () => {
   const cards = allContent().filter((s) => s.kind === "decide");
-  it("są w bloku 1 i 4, każda karta ma odpowiedź we wzorcu", () => {
-    expect(cards.map((s) => s.id).sort()).toEqual(["c-brief", "c-gsc", "c-kalendarz", "c-glos", "c-lejek", "c-linki", "c-nap", "c-opinie", "c-zmot"].sort());
+  it("każda karta ma odpowiedź we wzorcu (też w połączonym zadaniu z bloku 4)", () => {
+    expect(cards.map((s) => s.id)).toContain("c-lokalnie");
     for (const s of cards) {
       const keys = Object.keys(s.reference.decide!.answers);
       const fields = s.decide!.flatMap((sec) => sec.items.flatMap((i) => itemFields(sec, i).map((f) => answerKey(i.id, f.id))));
@@ -178,5 +178,25 @@ describe("zadania na kartach: podpowiedzi", () => {
     const fix = g.items[0].fix;
     expect(fix).toContain("Bez odpowiedzi: 10");
     expect(fix).not.toContain("„");
+  });
+});
+
+describe("plan dnia PWr", () => {
+  it("jedno ćwiczenie na blok, „Wyniki w Google” jako dodatek, cały dzień w zestawie domyślnym", async () => {
+    const { CONTENT_PRESETS, CONTENT_SCENARIO_LIST } = await import("./registry");
+    expect(CONTENT_SCENARIO_LIST.map((s) => [s.id, s.block, !!s.extra])).toEqual([
+      ["seo-article", 1, false],
+      ["seo-keywords", 2, false],
+      ["seo-page", 3, false],
+      ["seo-snippets", 3, true],
+      ["c-lokalnie", 4, false],
+    ]);
+    expect(CONTENT_PRESETS[0].scenarios).toEqual(CONTENT_SCENARIO_LIST.map((s) => s.id));
+  });
+  it("połączone zadanie z bloku 4 ma trzy części i wzorzec daje 100%", () => {
+    const s = contentScenario("c-lokalnie")!;
+    expect(s.decide!.map((d) => d.id)).toEqual(["reviews", "nap", "gsc"]);
+    expect(gradeDoc(s, s.reference).pct).toBe(100);
+    expect(contentScenario("c-zmot")).toBeDefined();
   });
 });

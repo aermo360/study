@@ -940,3 +940,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Lista zadań u studenta pogrupowana według bloków dnia. */
+.ct-home-block { margin-top: 22px; }
+.ct-home-block__title { font-size: 15px; font-weight: 600; margin: 0 0 10px; color: var(--gtm-ink); }
+.ct-home-card--extra { border-style: dashed; }
+
+/* Okno „Brief”: cel, numerowane kroki, reszta zwinięta. */
+.ct-brief__lead { font-size: 17px; margin: 0 0 6px; }
+.ct-brief__steps { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 8px; }
+.ct-brief__steps li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--gtm-line); border-radius: 10px; }
+.ct-brief__n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: var(--gtm-blue-soft); color: var(--gtm-blue); }
+.ct-brief__more summary { cursor: pointer; font-size: 14px; margin: 4px 0 8px; }

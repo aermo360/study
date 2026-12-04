@@ -192,9 +192,10 @@ function PublishDialog({ busy, nextN, onClose, onPublish }: { busy: boolean; nex
 
 function BriefModal({ opened, onClose }: { opened: OpenedContent; onClose: () => void }) {
   const s = opened.scenario;
+  // Krótko: cel w jednym zdaniu, kroki jako numerowane kafelki; wymagania i wskazówki zwinięte.
   return (
     <Modal
-      title={`Brief: ${s.title}`}
+      title={s.title}
       onClose={onClose}
       wide
       footer={
@@ -203,40 +204,42 @@ function BriefModal({ opened, onClose }: { opened: OpenedContent; onClose: () =>
         </button>
       }
     >
+      <p className="ct-brief__lead">{s.lead}</p>
       <p className="gtm-small gtm-muted" style={{ marginTop: 0 }}>
-        <strong>{s.client.name}.</strong> {s.client.about}
+        ok. {s.minutes} min · {s.client.name} · {s.brief.paragraphs[0]}
       </p>
-      {s.brief.paragraphs.map((p, i) => (
-        <p key={i}>{p}</p>
-      ))}
-      <h3 style={{ fontSize: 15, fontWeight: 500, margin: "16px 0 4px" }}>Wymagania</h3>
-      <ul className="gtm-brief-steps" style={{ listStyle: "disc" }}>
-        {s.brief.requirements.map((r, i) => (
-          <li key={i}>{r}</li>
-        ))}
-      </ul>
-      <h3 style={{ fontSize: 15, fontWeight: 500, margin: "16px 0 4px" }}>Krok po kroku</h3>
-      <ol className="gtm-brief-steps">
+      <ol className="ct-brief__steps">
         {s.steps.map((st, i) => (
           <li key={i}>
-            <strong>{st.title}</strong>
-            <ul>
-              {st.detail.map((x, k) => (
-                <li key={k}>{x}</li>
-              ))}
-            </ul>
+            <span className="ct-brief__n">{i + 1}</span>
+            <span>
+              <strong>{st.title}</strong>
+              <span className="gtm-small gtm-muted"> {st.detail[0]}</span>
+            </span>
           </li>
         ))}
       </ol>
-      {s.brief.tips.length > 0 && (
-        <>
-          <h3 style={{ fontSize: 15, fontWeight: 500, margin: "16px 0 4px" }}>Wskazówki</h3>
-          <ul className="gtm-brief-steps" style={{ listStyle: "disc" }}>
-            {s.brief.tips.map((t, i) => (
-              <li key={i}>{t}</li>
+      {(s.brief.paragraphs.length > 1 || s.brief.requirements.length > 0) && (
+        <details className="ct-brief__more">
+          <summary>Więcej o zadaniu i wymagania</summary>
+          {s.brief.paragraphs.slice(1).map((p, i) => (
+            <p key={i} className="gtm-small">
+              {p}
+            </p>
+          ))}
+          <ul className="gtm-brief-steps gtm-small" style={{ listStyle: "disc" }}>
+            {s.brief.requirements.map((r, i) => (
+              <li key={i}>{r}</li>
             ))}
           </ul>
-        </>
+          {s.brief.tips.length > 0 && (
+            <ul className="gtm-brief-steps gtm-small" style={{ listStyle: "disc" }}>
+              {s.brief.tips.map((t, i) => (
+                <li key={i}>💡 {t}</li>
+              ))}
+            </ul>
+          )}
+        </details>
       )}
     </Modal>
   );

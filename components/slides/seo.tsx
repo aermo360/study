@@ -28,10 +28,10 @@ const pct = (v: number) => `${(v * 100).toFixed(1).replace(".", ",")}%`;
 // ==== 1. Mapa dnia ==================================================================
 
 export const DAY_BLOCKS = [
-  { title: "Treści, które przyciągają", kind: "Symulator", task: "Plan treści: 5 zadań na kartach" },
-  { title: "Gdzie szukają klienci: Google", kind: "Symulator", task: "A · Frazy i intencje" },
-  { title: "Strona, którą się czyta", kind: "Symulator", task: "B · Podstrona, C · Wyniki w Google" },
-  { title: "Zaufanie, lokalnie, pomiar i treści poza SEO", kind: "Symulator i Flow", task: "D · Lokalnie i pomiar, E · Flow i Flow Music" },
+  { title: "Treści, które przyciągają", kind: "Symulator", task: "Ćwiczenie 1 · Brief i artykuł" },
+  { title: "Gdzie szukają klienci: Google", kind: "Symulator", task: "Ćwiczenie 2 · Frazy i intencje" },
+  { title: "Strona, którą się czyta", kind: "Symulator", task: "Ćwiczenie 3 · Podstrona" },
+  { title: "Zaufanie, lokalnie, pomiar i treści poza SEO", kind: "Symulator i Flow", task: "Ćwiczenie 4 · Lokalnie i pomiar, 5 · Flow" },
 ] as const;
 
 export type DayState = "plain" | "done" | "current" | "next";
