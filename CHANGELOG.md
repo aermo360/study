@@ -2,6 +2,24 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.70.0] - 2026-12-04
+
+### Changed
+- Gra może trwać do 12 godzin (wcześniej 4); gra „SEO i treści” domyślnie trwa 480 minut, żeby jedna gra wystarczyła na cały dzień zajęć. Migracja 0019_game_duration poszerza ograniczenie `game_sessions_duration` do 5–720 minut.
+- Zestawy blokowe w panelu gry „SEO i treści” są narastające (Bloki 1–2, 1–3, 1–4): przełączenie na kolejny blok nie zabiera studentom zadań z poprzednich.
+- Zadania na kartach: „Sprawdź postęp” podpowiada tylko przy kartach z błędną odpowiedzią (puste karty są liczone), a podpowiedzi naprowadzają zamiast podawać odpowiedź. Klucz: SMS z rabatem przyjmuje SMOT albo bodziec, reklama w Google rozważanie albo decyzję; jednoznaczna karta z wyceną; etykieta „Przepisz title i opis” mówi o wysokiej pozycji i niskim CTR.
+- Wyniki w Google: „fraza na początku tytułu” przyjmuje odmianę, interpunkcję i jedno słowo wtrącone („Rowery gravel”, „Sklep rowerowy we Wrocławiu”); wezwanie do działania rozpoznaje więcej czasowników (rezerwuj, dzwoń, odwiedź, poznaj…) i nie myli „sprawdzony” z „sprawdź”; etykieta długości podaje limity.
+- Panel prowadzącego: podgląd zadań na kartach pokazuje wszystkie poprawne odpowiedzi i koloruje według nich (wcześniej poprawny drugi miesiąc w kalendarzu był czerwony).
+- Dane Szprychy ujednolicone w symulatorze i decku: nazwa „Szprycha” bez dopisku, godziny 10–18, od 2012 roku, opinie 4,6, przegląd od 99 zł.
+- Deck pem-seo po audycie: usunięte odwołania do dawnego zadania z artykułem, poprawione odwołania do bloków, FMOT zgodny z zadaniem, mapa fraz zgodna z symulatorem (gravel w sklepie), plan 90 dni z klastrem „Przegląd po zimie”, plan cięć dla bloków 2 i 4, kickery „Blok N · …” na wszystkich slajdach bloków, przejście do bonusu z grą.
+
+### Fixed
+- Panel „Kroki zadania” w symulatorze SEO i treści pokazywał opis z symulatora GTM („ścieżki po sklepie z kontenerem”).
+- „Pokaż gdzie” w zadaniach na kartach wskazuje nagłówek sekcji zamiast środka długiej listy.
+
+### Security
+- Lista podstron do zadania „Frazy i intencje” jest w module bez klucza, więc kod przeglądarki nie zawiera już intencji i grup fraz.
+
 ## [0.69.0] - 2026-12-04
 
 ### Added
