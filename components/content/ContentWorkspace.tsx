@@ -81,12 +81,19 @@ export function ContentWorkspace({ backend, opened, onBack, extra, onChanged }: 
         <span className="ct-head__logo" aria-hidden>
           S
         </span>
-        <div>
+        <div className="ct-head__who" title={s.lead}>
           <strong>{s.client.name}</strong>
           <span className="ct-muted"> · {s.lead}</span>
         </div>
-        <span style={{ flex: 1 }} />
-        <button type="button" className="gtm-btn" onClick={() => void checkProgress()} disabled={progressBusy}>
+        <button
+          type="button"
+          className="gtm-btn"
+          onClick={() => {
+            setStepsOpen(true);
+            void checkProgress();
+          }}
+          disabled={progressBusy}
+        >
           {progressBusy ? "Sprawdzam…" : "Sprawdź postęp"}
         </button>
         <button type="button" data-coach="publish" className="gtm-btn gtm-btn--primary" onClick={() => setSubmit(true)}>

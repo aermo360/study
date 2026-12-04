@@ -952,3 +952,135 @@
 .ct-brief__steps li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--gtm-line); border-radius: 10px; }
 .ct-brief__n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: var(--gtm-blue-soft); color: var(--gtm-blue); }
 .ct-brief__more summary { cursor: pointer; font-size: 14px; margin: 4px 0 8px; }
+
+/* ------------------------------------------------------------------ typografia i porządek (audyt wizualny 0.72) */
+/* Reset przeglądarki zostawia nagłówkom zwykłą grubość: w symulatorze treści nagłówki mają się wyróżniać. */
+.ct-root .ct-card h3,
+.ct-root .dc-sec__head h3,
+.ct-root .gtm-card__head h3,
+.ct-root .gtm-modal__head h2 {
+  font-weight: 600;
+  color: var(--gtm-ink);
+  letter-spacing: -0.005em;
+}
+.ct-root .ct-card h3,
+.ct-root .dc-sec__head h3 {
+  font-size: 17px;
+}
+.ct-root .gtm-next .gtm-card__head h3 {
+  font-size: 15px;
+}
+.ct-root .gtm-next .gtm-card__body strong,
+.ct-root .gtm-step__head strong {
+  font-weight: 600;
+}
+.ct-field > span {
+  color: var(--gtm-ink-2);
+  font-weight: 500;
+}
+.ct-audit__item strong {
+  font-weight: 600;
+  color: var(--gtm-ink);
+}
+.dc-sec__q {
+  font-weight: 600;
+  color: var(--gtm-ink-2);
+}
+.dc-card__head h4 {
+  font-weight: 600;
+}
+.dc-card__note {
+  font-weight: 400;
+  color: var(--gtm-muted);
+}
+.sn-page__head strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Pasek z firmą: opis zadania w jednej linii, przyciski zawsze obok siebie. */
+.ct-head {
+  flex-wrap: nowrap;
+}
+.ct-head__who {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ct-head > .gtm-btn {
+  flex: none;
+}
+@media (max-width: 700px) {
+  .ct-head {
+    flex-wrap: wrap;
+  }
+  .ct-head__who {
+    flex-basis: 100%;
+  }
+}
+
+/* Podgląd strony w telefonie: nagłówki pogrubione jak na prawdziwej stronie (od tego zależy „Test 5 sekund”). */
+.ct-phone__page h1 {
+  font-weight: 700;
+}
+.ct-phone__page h2 {
+  font-weight: 700;
+}
+.ct-phone__page h3 {
+  font-weight: 600;
+}
+.ct-phone__page strong,
+.ct-phone__page b {
+  font-weight: 700;
+}
+
+/* Odpowiedzi na kartach: dłuższe jako lista z kółkiem wyboru. */
+.dc-opt {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.dc-opts--list {
+  display: grid;
+  gap: 4px;
+}
+.dc-opts--list .dc-opt {
+  width: 100%;
+  border-color: transparent;
+  background: #f8f9fa;
+  padding: 7px 10px;
+}
+.dc-opts--list .dc-opt:hover {
+  border-color: var(--gtm-line);
+  background: #fff;
+}
+.dc-opts--list .dc-opt.is-on {
+  background: var(--gtm-blue-soft);
+  border-color: var(--ct-accent);
+}
+.dc-opt__dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid #9aa0a6;
+  background: #fff;
+}
+.dc-opt.is-on .dc-opt__dot {
+  border-color: var(--ct-accent);
+  box-shadow: inset 0 0 0 3px #fff;
+  background: var(--ct-accent);
+}
+.dc-card.is-done {
+  border-color: var(--ct-accent);
+}
+.ct-home-block .gtm-home__card h3 {
+  font-weight: 600;
+}
+.ct-home-block__title {
+  font-size: 16px;
+  font-weight: 700;
+}

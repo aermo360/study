@@ -680,7 +680,7 @@ const GSC_ACTION: DecideField = {
   label: "Co robisz?",
   options: [
     opt("title", "Przepisz title i opis (wysoka pozycja, niski CTR)"),
-    opt("push", "Rozbuduj treść i dodaj linki wewnętrzne (pozycja ok. 8–20)"),
+    opt("push", "Rozbuduj treść i linki wewnętrzne (pozycja 8–20)"),
     opt("tech", "Napraw problem techniczny (indeks, 404)"),
     opt("new", "Napisz nową treść pod to zapytanie"),
     opt("merge", "Połącz dwie strony (kanibalizacja)"),

@@ -106,15 +106,24 @@ function FieldPicker({ field, value, onPick }: { field: DecideField; value: stri
       </div>
     );
   }
+  // Krótkie etykiety jako przyciski w rzędzie, dłuższe jako lista z kółkiem wyboru (czytelniej niż poszarpane „pigułki”).
+  const list = field.options.some((o) => o.label.length > 24);
   return (
-    <div className="dc-opts" role="radiogroup" aria-label={field.label}>
+    <div className={`dc-opts${list ? " dc-opts--list" : ""}`} role="radiogroup" aria-label={field.label}>
       {field.options.map((o) => (
         <button key={o.value} type="button" role="radio" aria-checked={value === o.value} className={`dc-opt${value === o.value ? " is-on" : ""}`} onClick={() => onPick(o.value)}>
-          {o.label}
+          {list && <span className="dc-opt__dot" aria-hidden />}
+          <span>{o.label}</span>
         </button>
       ))}
     </div>
   );
+}
+
+/** Dopisek z tytułu karty opinii („1★ Konto bez historii”), jeśli mówi coś więcej niż imię autora. */
+function reviewNote(title: string, author: string): string {
+  const t = title.replace(/^\d★\s*/, "").trim();
+  return t && t !== author ? t : "";
 }
 
 function Card({ sec, item, n, answers, onPick }: { sec: DecideSection; item: DecideItem; n: number; answers: Record<string, string>; onPick: (k: string, v: string) => void }) {
@@ -124,9 +133,17 @@ function Card({ sec, item, n, answers, onPick }: { sec: DecideSection; item: Dec
     <article className={`dc-card${done ? " is-done" : ""}`}>
       <header className="dc-card__head">
         <span className="dc-card__n" title={done ? "Odpowiedziano" : "Bez odpowiedzi"}>{n}</span>
-        <h4>{item.title}</h4>
+        {item.visual?.type === "review" ? (
+          // Opinia: gwiazdki i autor w nagłówku, treść niżej (bez powtarzania tytułu karty).
+          <h4>
+            <Stars n={item.visual.stars} /> {item.visual.author}
+            {reviewNote(item.title, item.visual.author) && <span className="dc-card__note"> · {reviewNote(item.title, item.visual.author)}</span>}
+          </h4>
+        ) : (
+          <h4>{item.title}</h4>
+        )}
       </header>
-      {item.visual && <Visual v={item.visual} picked={answers[answerKey(item.id, "month")]} />}
+      {item.visual?.type === "review" ? <p className="dc-quote">{item.visual.text}</p> : item.visual && <Visual v={item.visual} picked={answers[answerKey(item.id, "month")]} />}
       {fields.map((f) => (
         <div key={f.id} className="dc-field">
           {fields.length > 1 && <span className="dc-field__label">{f.label}</span>}

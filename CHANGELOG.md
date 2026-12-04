@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.72.0] - 2026-12-05
+
+### Changed
+- Symulator SEO i treści, poprawki wyglądu: pogrubione nagłówki kart, sekcji, okien i listy zadań; etykiety pól i punkty audytu wyraźniejsze; w podglądzie strony w telefonie nagłówki i pogrubienia wyglądają jak na prawdziwej stronie (wcześniej H1 i H2 miały zwykłą grubość, co psuło „Test 5 sekund”).
+- Pasek z firmą: opis zadania w jednej linii, „Sprawdź postęp” i „Oddaj do oceny” zawsze obok siebie (wcześniej „Oddaj” spadało pod spód).
+- „Sprawdź postęp” w pasku otwiera panel kroków z wynikiem (wcześniej sprawdzał bez widocznego efektu).
+- Zadania na kartach: dłuższe odpowiedzi jako lista z kółkiem wyboru zamiast poszarpanych przycisków; karty opinii bez powtórzonego tytułu (gwiazdki i autor w nagłówku); zaznaczona karta z zieloną ramką; krótsza etykieta „Rozbuduj treść i linki wewnętrzne (pozycja 8–20)”.
+
 ## [0.71.0] - 2026-12-05
 
 ### Changed
