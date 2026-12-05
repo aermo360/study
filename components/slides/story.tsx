@@ -324,6 +324,39 @@ export function EmbeddingBars({ word, values, more }: { word: string; values: st
   );
 }
 
+/**
+ * Wykres słupkowy wzrostu w czasie. `points` = "etykieta:wartość:podpis|…" (podpis opcjonalny, np. źródło albo wydarzenie),
+ * `unit` dopisywane do wartości (np. „mln”). Wysokość słupka proporcjonalna do największej wartości.
+ */
+export function GrowthChart({ points, unit, label }: { points: string; unit?: string; label?: string }) {
+  const list = points.split("|").map((p) => {
+    const [when, value, note] = p.split(":");
+    return { when: when.trim(), value: Number(value), note: note?.trim() };
+  });
+  const max = Math.max(...list.map((p) => p.value));
+  const fmt = (n: number) => (n >= 1000 ? (n / 1000).toLocaleString("pl-PL", { maximumFractionDigits: 1 }) + " mld" : `${n}${unit ? ` ${unit}` : ""}`);
+  return (
+    <figure className="gc" role="img" aria-label={label ?? list.map((p) => `${p.when}: ${fmt(p.value)}`).join(", ")}>
+      <div className="gc__plot">
+        {list.map((p, i) => (
+          <div key={i} className="gc__col" style={vars({ "--h": p.value / max, "--i": i })}>
+            <span className="gc__val">{fmt(p.value)}</span>
+            <span className={`gc__bar${i === list.length - 1 ? " gc__bar--last" : ""}`} />
+          </div>
+        ))}
+      </div>
+      <div className="gc__axis">
+        {list.map((p, i) => (
+          <div key={i} className="gc__tick">
+            <strong>{p.when}</strong>
+            {p.note && <span>{p.note}</span>}
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
 function cosine(a: number[], b: number[]) {
   let dot = 0;
   let na = 0;
@@ -535,5 +568,6 @@ export const storyComponents = {
   ContextCloud,
   EmbeddingBars,
   EmbeddingCompare,
+  GrowthChart,
   SentenceTree,
 };

@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.77.0] - 2026-12-05
+
+### Added
+- Slajdy: komponent `GrowthChart` (słupki wzrostu w czasie, kolory z tokenów `--uni-*`).
+- Deck pem-llm (33 slajdy): wykres użytkowników ChatGPT od startu (milion po 5 dniach, potem użytkownicy tygodniowo do 1,2 mld we wrześniu 2026, źródła w notatkach); tabela „Ile wyszukiwań robi które AI” (Tryb AI w Google, ChatGPT darmowy i myślący, Perplexity); pięć slajdów o embeddingach z decku o AI (towarzystwo słów, lista liczb, analogia z mieszkaniem, podobieństwo, mapa znaczeń) przed porównaniem akapitów Szprychy; slajd „Dlaczego wyświetleń w AI prawie nie da się zmierzyć”.
+
+### Changed
+- Deck pem-llm: rozbijanie pytania opisane osobno dla każdego AI (ChatGPT zwykle robi 1–2 wyszukiwania albo żadnego); Search Console opisane zgodnie ze stanem z grudnia 2026 (osobny raport AI, bez zapytań); mit „trzeba pisać osobno dla AI” zamiast hasła „pisz dla AI, nie dla ludzi”.
+
+### Removed
+- Deck pem-llm: lista kontrolna i końcowe zadanie.
+
 ## [0.76.0] - 2026-12-05
 
 ### Changed
