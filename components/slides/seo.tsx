@@ -37,10 +37,11 @@ export const DAY_BLOCKS = [
 
 /** Dzień PPC (pem-ppc, niedziela): cztery bloki, ćwiczenia w symulatorze reklam i w menedżerze tagów. */
 export const PPC_DAY_BLOCKS = [
-  { title: "Jak działa PPC i Google Ads", kind: "Symulator reklam", task: "Ćwiczenie 1 · Szybki Kran w wyszukiwarce" },
-  { title: "Kampania, która zarabia", kind: "Symulator reklam", task: "Ćwiczenie 2 · Rundy z raportem haseł" },
-  { title: "Paid social: Meta i TikTok", kind: "Symulator reklam", task: "Ćwiczenie 3 · Szprycha na Black Friday" },
-  { title: "Pomiar i zwrot", kind: "Menedżer tagów", task: "Ćwiczenie 4 · Trzy platformy" },
+  { title: "Jak działa reklama PPC", kind: "Bez gry", task: "Pytania A–D na slajdach" },
+  { title: "Google Ads", kind: "Symulator kampanii", task: "Ćwiczenie 2 · Szybki Kran" },
+  { title: "Meta", kind: "Symulator kampanii", task: "Ćwiczenie 3 · Szprycha na Black Friday" },
+  { title: "TikTok i Reddit", kind: "Symulator kampanii", task: "Ćwiczenie 4 · Kropka na TikToku" },
+  { title: "Konwersje i Menedżer tagów", kind: "Menedżer tagów", task: "Ćwiczenie 5 · Tag Google, konwersja, piksel" },
 ] as const;
 
 const DAYS: Record<string, readonly { title: string; kind: string; task: string }[]> = { seo: DAY_BLOCKS, ppc: PPC_DAY_BLOCKS };

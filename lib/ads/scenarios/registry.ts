@@ -77,19 +77,30 @@ export const presets: { id: string; label: string; scenarios: string[]; blockNam
   { id: "google-rundy", label: "Google Ads: rundy optymalizacji (raport wyszukiwanych haseł)", scenarios: ["google-rounds-hydraulik", "google-brief-hydraulik"] },
   { id: "reddit", label: "Reddit Ads: brief + napraw konto (społeczności, ton, komentarze)", scenarios: ["reddit-brief-klawisz", "reddit-fix-filamentownia"] },
   // Praktyczny e-marketing (PWr), deck pem-ppc: jedno ćwiczenie na blok, krótkie briefy z „Wojny agencji” jako zadania dla szybszych.
-  // Blok 4 (pomiar) to osobna gra „Menedżer tagów”. Nazwy bloków jak na mapie dnia w decku (PPC_DAY_BLOCKS w components/slides/seo.tsx).
+  // Blok 1 (teoria) jest bez gry, blok 5 (pomiar) to osobna gra „Menedżer tagów”. Nazwy bloków jak na mapie dnia w decku (PPC_DAY_BLOCKS w components/slides/seo.tsx).
   {
     id: "pwr-ppc",
-    label: "PWr PPC: cały dzień (ćwiczenia 1–3)",
-    scenarios: ["google-brief-hydraulik", "google-brief-karton", "google-rounds-hydraulik", "google-fix-agd", "meta-brief-szprycha", "tiktok-brief-knot"],
-    blockNames: { 1: "Blok 1 · Jak działa PPC i Google Ads", 2: "Blok 2 · Kampania, która zarabia", 3: "Blok 3 · Paid social: Meta i TikTok" },
+    label: "PWr PPC: cały dzień (bloki 2–4)",
+    scenarios: [
+      "google-brief-hydraulik",
+      "google-rounds-hydraulik",
+      "google-fix-agd",
+      "google-brief-karton",
+      "meta-brief-szprycha",
+      "tiktok-brief-kropka",
+      "reddit-brief-klawisz",
+      "tiktok-brief-knot",
+    ],
+    blockNames: { 2: "Blok 2 · Google Ads", 3: "Blok 3 · Meta", 4: "Blok 4 · TikTok i Reddit" },
     blocks: {
-      "google-brief-hydraulik": { block: 1, label: "Ćwiczenie 1" },
-      "google-brief-karton": { block: 1, extra: true },
-      "google-rounds-hydraulik": { block: 2, label: "Ćwiczenie 2" },
+      "google-brief-hydraulik": { block: 2, label: "Ćwiczenie 2" },
+      "google-rounds-hydraulik": { block: 2, extra: true },
       "google-fix-agd": { block: 2, extra: true },
+      "google-brief-karton": { block: 2, extra: true },
       "meta-brief-szprycha": { block: 3, label: "Ćwiczenie 3" },
-      "tiktok-brief-knot": { block: 3, extra: true },
+      "tiktok-brief-kropka": { block: 4, label: "Ćwiczenie 4" },
+      "reddit-brief-klawisz": { block: 4, extra: true },
+      "tiktok-brief-knot": { block: 4, extra: true },
     },
   },
 ];

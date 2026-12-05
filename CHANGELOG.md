@@ -2,6 +2,21 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.78.0] - 2026-12-06
+
+### Added
+- Slajdy: makiety do dnia PPC (`components/slides/ppc.tsx`): `GoogleAdMock` (reklama w wynikach Google z ponumerowanymi zasobami i wariant „bez zasobów / z zasobami”), `RsaMix` (nagłówki i opisy składane w reklamy), `PhoneAd` (reklama w kanale Instagrama i na TikToku), `AbTest` (dwie wersje strony, podział ruchu, współczynnik konwersji i pewność wyniku), `DataLayerDemo` (strona podziękowania → `dataLayer.push` → zmienne w Menedżerze tagów → tagi).
+- Menedżer tagów: trzy krótkie zadania na stronie Szprychy od pustego kontenera: „Tag Google na każdej stronie” (10 min), „Konwersja Google Ads: zakup” z tagiem łączącym (15 min), „Piksel Meta: odsłona i zakup” po zgodzie (15 min). Kroki, podpowiedzi i przekład UA/RU.
+
+### Changed
+- Deck pem-ppc przebudowany na pięć bloków (155 slajdów): 1 teoria PPC bez platformy (modele rozliczeń, aukcja, wskaźniki, ile wolno zapłacić) bez gry; 2 Google Ads z historią, pokazem w panelu i grą Szybki Kran; 3 Meta; 4 TikTok i Reddit (nowy temat o Reddicie); 5 konwersje i Menedżer tagów z warstwą danych i testem A/B na obrazku. Okładka gry po każdym bloku z nazwą gry i zadania. Pytania do sali tylko jako A–D.
+- Symulator kampanii, zestaw „PWr PPC: cały dzień (bloki 2–4)”: zadania pogrupowane według nowych bloków (Google, Meta, TikTok i Reddit).
+- Menedżer tagów: zestaw „PWr PPC, blok 5: Szprycha od podstaw” (trzy nowe zadania, dla szybszych Trzy platformy i Napraw kontener) zamiast „blok 4”.
+- Mapa dnia PPC: pięć bloków.
+
+### Removed
+- Deck pem-ppc: AI Max, podsumowania bloków, karty ćwiczeń, omówienia błędów i powtórzenia z bloku „Kampania, która zarabia”.
+
 ## [0.77.0] - 2026-12-05
 
 ### Added

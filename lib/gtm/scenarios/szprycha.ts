@@ -855,3 +855,297 @@ export function threePlatforms(lang: Lang = "pl"): GtmScenario {
     checks: threeChecks(lang),
   };
 }
+
+/* ------------------------------------------------------------------ Szprycha od podstaw (PWr PPC, blok 5) */
+// Trzy krótkie zadania po kolei, każde od pustego kontenera: tag Google (GA4), konwersja zakupu Google Ads, piksel Meta.
+
+const ga4 = (r: Run) => browserHits(r, "ga4", "page_view");
+const hasVar = (d: { container: { variables: { type: string; value?: string; dlvName?: string }[] } }, type: string, val: string) =>
+  d.container.variables.some((x) => x.type === type && (type === "constant" ? x.value?.trim() === val : x.dlvName?.trim() === val));
+
+function googleTagChecks(lang: Lang): GtmCheck[] {
+  const t = (pl: string, vars?: Vars) => gtx(lang, pl, vars);
+  return [
+    {
+      id: "gt-const",
+      label: t("Identyfikator GA4 w zmiennej typu „Stała”"),
+      points: 20,
+      why: t("Identyfikator wpisany raz w zmiennej wstawisz w każdym tagu jednym kliknięciem i nie pomylisz się przy przepisywaniu."),
+      fix: t("Zmienne → Nowa → Stała: {id}.", { id: SZ.ga4 }),
+      test: (_r, d) => hasVar(d, "constant", SZ.ga4),
+    },
+    {
+      id: "gt-pageview",
+      label: t("page_view raz na każdej stronie"),
+      points: 60,
+      why: t("Tag Google wysyła page_view przy każdym wczytaniu. Bez niego GA4 nie widzi sesji ani źródła ruchu; dwa tagi Google podwajają odsłony."),
+      fix: t("Jeden tag Google z identyfikatorem G-… na regule „Wszystkie strony” (Wyświetlenie strony)."),
+      test: (runs) => {
+        const ok: boolean[] = [];
+        for (const id of ["a", "b"]) for (const p of pages(runs[id])) ok.push(onPage(ga4(runs[id]), p).length === 1);
+        return share(ok);
+      },
+    },
+    {
+      id: "gt-id",
+      label: t("Właściwy identyfikator pomiaru we wszystkich tagach"),
+      points: 20,
+      why: t("Zdarzenia z innym identyfikatorem trafiają do innej usługi GA4 i znikają z raportów Szprychy."),
+      fix: t("Identyfikator tagu: {id} (zmienna typu „Stała”).", { id: SZ.ga4 }),
+      test: (runs) => {
+        const hs = ["a", "b"].flatMap((id) => browserHits(runs[id], "ga4"));
+        return hs.length > 0 && hs.every((h) => h.account === SZ.ga4);
+      },
+    },
+  ];
+}
+
+export function googleTagStart(lang: Lang = "pl"): GtmScenario {
+  const t = (pl: string, vars?: Vars) => gtx(lang, pl, vars);
+  const start = container(SZ.container, "szprycha.pl", {});
+  const reference = container(SZ.container, "szprycha.pl", {
+    variables: [v.constant("v1", "GA4 ID", SZ.ga4)],
+    triggers: [trig.allPages("t1", t("Wszystkie strony"))],
+    tags: [tag("g1", t("Tag Google - GA4"), "googleTag", { tagId: "{{GA4 ID}}" }, ["t1"])],
+  });
+  return {
+    id: "gtm-google-tag-szprycha",
+    course: "sma",
+    kind: "brief",
+    title: t("Tag Google na każdej stronie"),
+    lead: t("Pierwszy tag w pustym kontenerze Szprychy: GA4 liczy odsłony na każdej stronie."),
+    minutes: 10,
+    maxPoints: 100,
+    ready: true,
+    site: "szprycha",
+    client: CLIENT(t),
+    previewUrl: HOME,
+    brief: {
+      paragraphs: [
+        t("Kontener Menedżera tagów jest już wklejony na stronę Szprychy, ale jest pusty: nic nie mierzy."),
+        t("Dodaj tag Google z identyfikatorem GA4, który uruchomi się na każdej stronie. Tagi Google mają wbudowane sprawdzanie zgody (Consent Mode), więc ich nie blokujesz."),
+      ],
+      plan: [{ event: "page_view", when: t("Każde wyświetlenie strony (tag Google wysyła sam)"), params: "–", where: "GA4" }],
+      ids: [
+        { label: t("Identyfikator pomiaru GA4"), value: SZ.ga4 },
+        { label: t("Kontener"), value: SZ.container },
+      ],
+      tips: [t("Tag Google sam wysyła page_view przy każdym wczytaniu strony. Nie dodawaj drugiego tagu Google.")],
+    },
+    steps: [
+      {
+        title: t("Zmienna z identyfikatorem pomiaru"),
+        detail: [t("Zmienne → Nowa → Stała: {id}.", { id: SZ.ga4 })],
+        hint: t("Zmienna to pudełko na wartość. Identyfikator wpisany raz w stałej użyjesz we wszystkich tagach, klikając klocek obok pola."),
+        checks: ["gt-const"],
+      },
+      {
+        title: t("Tag Google na wszystkich stronach"),
+        detail: [t("Tagi → Nowy → Tag Google, identyfikator tagu: zmienna z identyfikatorem."), t("Reguła: wbudowana „Wszystkie strony”.")],
+        hint: t("Tag Google sam wysyła page_view przy każdym wczytaniu strony. Nie dodawaj drugiego tagu Google."),
+        checks: ["gt-pageview", "gt-id"],
+      },
+      {
+        title: t("Sprawdź w podglądzie"),
+        detail: [t("Podgląd → Połącz, przejdź dwie, trzy strony sklepu."), t("Zakładka GA4: page_view na każdej stronie, raz.")],
+        hint: t("Kliknij zdarzenie w osi po lewej i tag w zakładce „Tagi”: zobaczysz warunki reguły z ✓ i ✗ oraz wartości zmiennych."),
+        checks: [],
+      },
+      {
+        title: t("Opublikuj"),
+        detail: [t("Prześlij → nazwa wersji → Opublikuj. Każda kolejna publikacja obniża maksimum punktów o 10%.")],
+        hint: t("Przed publikacją użyj „Sprawdź postęp”: pokaże, które kroki są już zrobione."),
+        checks: [],
+      },
+    ],
+    start: doc(start),
+    reference: doc(reference),
+    journeys: [J_A, J_B],
+    checks: googleTagChecks(lang),
+  };
+}
+
+export function adsPurchaseStart(lang: Lang = "pl"): GtmScenario {
+  const t = (pl: string, vars?: Vars) => gtx(lang, pl, vars);
+  const start = container(SZ.container, "szprycha.pl", {});
+  const reference = container(SZ.container, "szprycha.pl", {
+    variables: [
+      v.dlv("v2", "DLV - ecommerce.value", "ecommerce.value"),
+      v.dlv("v3", "DLV - ecommerce.currency", "ecommerce.currency"),
+      v.dlv("v4", "DLV - ecommerce.transaction_id", "ecommerce.transaction_id"),
+    ],
+    triggers: [trig.allPages("t1", t("Wszystkie strony")), trig.custom("t6", "CE - purchase", "purchase")],
+    tags: [
+      tag(
+        "g8",
+        t("Google Ads - Zakup"),
+        "adsConversion",
+        { conversionId: SZ.adsId, conversionLabel: SZ.adsLabel, value: "{{DLV - ecommerce.value}}", transactionId: "{{DLV - ecommerce.transaction_id}}", currency: "{{DLV - ecommerce.currency}}" },
+        ["t6"],
+      ),
+      tag("g9", t("Tag łączący konwersje"), "conversionLinker", {}, ["t1"]),
+    ],
+  });
+  const all = threeChecks(lang);
+  const pick = (id: string, points: number) => ({ ...all.find((c) => c.id === id)!, points });
+  return {
+    id: "gtm-ads-purchase-szprycha",
+    course: "sma",
+    kind: "brief",
+    title: t("Konwersja Google Ads: zakup"),
+    lead: t("Zakup w sklepie Szprychy jako konwersja Google Ads z wartością z warstwy danych i tagiem łączącym konwersje."),
+    minutes: 15,
+    maxPoints: 100,
+    ready: true,
+    site: "szprycha",
+    client: CLIENT(t),
+    previewUrl: `${HOME}produkt/kask-lekki-mips?gclid=Cj0KCQszprycha`,
+    brief: {
+      paragraphs: [
+        t("Szprycha płaci za kliknięcia w Google Ads, ale panel nie wie, kto kupił. Bez konwersji inteligentne ustalanie stawek nie ma się na czym uczyć."),
+        t("Dodaj konwersję „Zakup” z wartością, walutą i numerem zamówienia z warstwy danych oraz tag łączący konwersje, który zapisuje gclid z adresu reklamy."),
+      ],
+      plan: [
+        { event: t("Konwersja „Zakup”"), when: t("Strona podziękowania (purchase)"), params: t("wartość, waluta, identyfikator transakcji"), where: "Google Ads" },
+        { event: t("Tag łączący konwersje"), when: t("Każda strona"), params: "–", where: "Google Ads" },
+      ],
+      ids: [
+        { label: t("Google Ads: identyfikator konwersji"), value: SZ.adsId },
+        { label: t("Google Ads: etykieta konwersji"), value: SZ.adsLabel },
+        { label: t("Kontener"), value: SZ.container },
+      ],
+      tips: [DL_TIP(t)],
+    },
+    steps: [
+      {
+        title: t("Zmienne warstwy danych"),
+        detail: [t("Zmienne → Nowa → Zmienna warstwy danych: ecommerce.value, ecommerce.currency i ecommerce.transaction_id (trzy zmienne).")],
+        hint: t("Nazwa zmiennej warstwy danych to ścieżka z kropkami, dokładnie jak w podglądzie w zakładce „Warstwa danych”."),
+        checks: [],
+      },
+      {
+        title: t("Reguła na zakup"),
+        detail: [t("Reguły → Nowa → Zdarzenie niestandardowe, nazwa zdarzenia: purchase.")],
+        hint: t("Nie ustawiaj zakupu na wyświetleniu strony /dziekujemy: kontener wczytuje się, zanim sklep wypchnie dane zamówienia."),
+        checks: [],
+      },
+      {
+        title: t("Konwersja Google Ads"),
+        detail: [
+          t("Tag „Śledzenie konwersji Google Ads”: identyfikator i etykieta z briefu."),
+          t("Wartość, identyfikator transakcji i kod waluty ze zmiennych warstwy danych. Reguła purchase."),
+        ],
+        hint: t("Identyfikator konwersji to same cyfry, bez „AW-”."),
+        checks: ["ads-conversion", "ads-value"],
+      },
+      {
+        title: t("Tag łączący konwersje"),
+        detail: [t("Tag łączący konwersje na regule „Wszystkie strony”.")],
+        hint: t("Zapisuje gclid z adresu reklamy, żeby zakup kilka stron dalej połączył się z kliknięciem."),
+        checks: ["ads-linker"],
+      },
+      {
+        title: t("Podgląd z gclid i publikacja"),
+        detail: [t("Podgląd z adresu z gclid (szybki wybór „Reklama Google”), zakup, zakładka Google Ads."), t("Prześlij → Opublikuj.")],
+        hint: t("W zakładce Google Ads przy konwersji ma być „gclid zapisany”."),
+        checks: [],
+      },
+    ],
+    start: doc(start),
+    reference: doc(reference),
+    journeys: [J_A, J_B, J_GCLID],
+    checks: [pick("ads-conversion", 40), pick("ads-value", 35), pick("ads-linker", 25)],
+  };
+}
+
+export function metaBasicStart(lang: Lang = "pl"): GtmScenario {
+  const t = (pl: string, vars?: Vars) => gtx(lang, pl, vars);
+  const start = container(SZ.container, "szprycha.pl", {});
+  const ad = ["ad_storage"] as "ad_storage"[];
+  const reference = container(SZ.container, "szprycha.pl", {
+    variables: [
+      v.constant("v1", "Meta Pixel ID", SZ.meta),
+      v.dlv("v2", "DLV - ecommerce.value", "ecommerce.value"),
+      v.dlv("v3", "DLV - ecommerce.currency", "ecommerce.currency"),
+    ],
+    triggers: [trig.allPages("t1", t("Wszystkie strony")), trig.custom("t2", "CE - consent_update", "consent_update"), trig.custom("t6", "CE - purchase", "purchase")],
+    tags: [
+      tag("g1", "Meta - PageView", "metaPixel", { pixelId: "{{Meta Pixel ID}}", eventName: "PageView" }, ["t1", "t2"], { consent: ad }),
+      tag(
+        "g5",
+        "Meta - Purchase",
+        "metaPixel",
+        { pixelId: "{{Meta Pixel ID}}", eventName: "Purchase", objectProps: rows(["value", "{{DLV - ecommerce.value}}"], ["currency", "{{DLV - ecommerce.currency}}"]) },
+        ["t6"],
+        { consent: ad },
+      ),
+    ],
+  });
+  const keep = new Set(["meta-pageview", "meta-id", "meta-purchase-once", "meta-purchase-value", "meta-consent"]);
+  const checks = metaChecks(lang, { "meta-pageview": 25, "meta-id": 10, "meta-purchase-once": 25, "meta-purchase-value": 20, "meta-consent": 20 }).filter((c) => keep.has(c.id));
+  return {
+    id: "gtm-meta-basic-szprycha",
+    course: "sma",
+    kind: "brief",
+    title: t("Piksel Meta: odsłona i zakup"),
+    lead: t("Dwa najważniejsze zdarzenia piksela Meta: PageView na każdej stronie i Purchase z wartością, oba po zgodzie."),
+    minutes: 15,
+    maxPoints: 100,
+    ready: true,
+    site: "szprycha",
+    client: CLIENT(t),
+    previewUrl: HOME,
+    brief: {
+      paragraphs: [
+        t("Szprycha rusza z kampanią Meta z celem „Sprzedaż”. Algorytm potrzebuje dwóch rzeczy: kto odwiedził sklep i kto kupił, za ile."),
+        t("Dodaj piksel Meta: PageView na każdej stronie i Purchase z wartością i walutą z warstwy danych. Piksel może działać tylko po zgodzie na pliki cookie reklamowe (ad_storage)."),
+      ],
+      plan: [
+        { event: "PageView", when: t("Każde wyświetlenie strony (po zgodzie)"), params: "–", where: "Meta" },
+        { event: "Purchase", when: t("Strona podziękowania (purchase)"), params: "value, currency", where: "Meta" },
+      ],
+      ids: [
+        { label: t("Identyfikator piksela Meta"), value: SZ.meta },
+        { label: t("Kontener"), value: SZ.container },
+      ],
+      tips: [DL_TIP(t), t("Po kliknięciu w baner zgody strona wypycha zdarzenie consent_update.")],
+    },
+    steps: [
+      {
+        title: t("Utwórz zmienne"),
+        detail: [
+          t("Zmienne → Nowa → Stała: identyfikator piksela {id}.", { id: SZ.meta }),
+          t("Zmienne → Nowa → Zmienna warstwy danych: ecommerce.value i ecommerce.currency."),
+        ],
+        hint: t("Zmienna to pudełko na wartość. Identyfikator piksela wpisany raz w stałej użyjesz we wszystkich tagach, klikając klocek obok pola."),
+        checks: ["meta-id"],
+      },
+      {
+        title: t("PageView po zgodzie"),
+        detail: [
+          t("Tagi → Nowy → Facebook Pixel, zdarzenie PageView, identyfikator: zmienna z pikselem."),
+          t("Reguła: wbudowana „Wszystkie strony”."),
+          t("Ustawienia zaawansowane → Ustawienia dotyczące wyrażania zgody → „Wymagaj dodatkowej zgody”: ad_storage."),
+        ],
+        hint: t("Szablon Meta nie sprawdza zgody sam. Bez wymogu ad_storage piksel uruchomi się, zanim ktoś kliknie w baner."),
+        checks: ["meta-pageview", "meta-consent"],
+      },
+      {
+        title: t("Purchase z wartością"),
+        detail: [t("Reguła: zdarzenie niestandardowe purchase."), t("Tag Purchase: value i currency ze zmiennych warstwy danych, zgoda ad_storage.")],
+        hint: t("Nie ustawiaj zakupu na wyświetleniu strony /dziekujemy: kontener wczytuje się, zanim sklep wypchnie dane zamówienia."),
+        checks: ["meta-purchase-once", "meta-purchase-value"],
+      },
+      {
+        title: t("Sprawdź i opublikuj"),
+        detail: [t("Podgląd → Połącz, „Akceptuję wszystkie”, zakup."), t("Prześlij → Opublikuj.")],
+        hint: t("Przed publikacją użyj „Sprawdź postęp”: pokaże, które kroki są już zrobione."),
+        checks: [],
+      },
+    ],
+    start: doc(start),
+    reference: doc(reference),
+    journeys: [J_A, J_B, J_REJECT],
+    checks,
+  };
+}

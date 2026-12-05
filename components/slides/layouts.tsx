@@ -2,6 +2,7 @@ import { Children, isValidElement, cloneElement, type ReactElement, type ReactNo
 import { storyComponents } from "./story";
 import { practiceComponents } from "./practice";
 import { webComponents } from "./web";
+import { ppcComponents } from "./ppc";
 import { UniLogos } from "./UniLogos";
 
 /**
@@ -243,6 +244,7 @@ export const slideComponents = {
   ...storyComponents,
   ...practiceComponents,
   ...webComponents,
+  ...ppcComponents,
   TitleSlide,
   Section,
   Topic,
