@@ -26,7 +26,7 @@ import { BRIEF_DAYS, clampRoundsDay, resultsView } from "./results";
 import { hashSeed, mulberry32, noise } from "./rng";
 import { campaignSchema } from "./schema";
 import { publicScenario } from "./scenario-types";
-import { all, presets, SCENARIO_LIST, scenarioFor } from "./scenarios/registry";
+import { all, presetBlocksFor, presets, SCENARIO_LIST, scenarioFor } from "./scenarios/registry";
 import { belowMinimum, BOSS, bossScenario, normalizeSplit, splitAmounts, splitScore, type BossSplit } from "./scenarios/boss";
 import { ZAMKNIECI } from "./scenarios/boss-zamknieci";
 
@@ -718,6 +718,20 @@ describe("gra „Wojna agencji”: krótkie zlecenia", () => {
       for (const id of Object.values(BOSS.scenarioIds)) expect(p.scenarios).not.toContain(id);
       if (!SHORT_ALLOWED.has(p.id)) for (const id of SHORT) expect(p.scenarios, p.id).not.toContain(id);
     }
+  });
+
+  it("plan bloków zestawu wskazuje tylko jego zadania, każdy blok ma jedno ćwiczenie i działa tylko dla pełnego zestawu", () => {
+    for (const p of presets.filter((x) => x.blocks)) {
+      expect(Object.keys(p.blocks!).sort(), p.id).toEqual([...p.scenarios].sort());
+      const nums = [...new Set(Object.values(p.blocks!).map((b) => b.block))];
+      for (const n of nums) {
+        expect(p.blockNames?.[n], `${p.id}: nazwa bloku ${n}`).toBeTruthy();
+        expect(Object.values(p.blocks!).filter((b) => b.block === n && !b.extra).length, `${p.id}: ćwiczenia w bloku ${n}`).toBe(1);
+      }
+      expect(presetBlocksFor([...p.scenarios].reverse())?.blocks).toBe(p.blocks);
+      expect(presetBlocksFor(p.scenarios.slice(1))).toBeNull();
+    }
+    expect(presetBlocksFor(["google-brief-hydraulik", "google-fix-agd"])).toBeNull();
   });
 
   it("zestawy zajęć mają unikalne id i wskazują tylko gotowe scenariusze", () => {

@@ -446,6 +446,12 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .ads-scenario__platform--reddit { color: var(--ads-reddit-ink); border-bottom: 2px solid var(--ads-reddit-orange); }
 .ads-scenario__foot { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; font-size: 12.5px; color: var(--ads-muted); }
 .ads-scenario .ads-pill { align-self: flex-start; }
+/* Zestaw z planem dnia (np. PWr PPC): lista pogrupowana blokami, zadania „dla szybszych” w przerywanej ramce. */
+.ads-home-block { display: flex; flex-direction: column; gap: 10px; }
+.ads-home-block__title { font-size: 16px; font-weight: 700; margin: 6px 0 0; }
+.ads-scenario--extra { border-style: dashed; box-shadow: none; }
+.ads-scenario__tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--ads-blue); }
+.ads-scenario--extra .ads-scenario__tag { color: var(--ads-muted); }
 
 /* Dane od klienta */
 .ads-store .ads-field__msg { margin-top: 6px; }

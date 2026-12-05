@@ -35,10 +35,20 @@ export const DAY_BLOCKS = [
   { title: "Treści poza SEO i z AI", kind: "Flow i Flow Music", task: "Ćwiczenie 5 · Rolka Szprychy" },
 ] as const;
 
+/** Dzień PPC (pem-ppc, niedziela): cztery bloki, ćwiczenia w symulatorze reklam i w menedżerze tagów. */
+export const PPC_DAY_BLOCKS = [
+  { title: "Jak działa PPC i Google Ads", kind: "Symulator reklam", task: "Ćwiczenie 1 · Szybki Kran w wyszukiwarce" },
+  { title: "Kampania, która zarabia", kind: "Symulator reklam", task: "Ćwiczenie 2 · Rundy z raportem haseł" },
+  { title: "Paid social: Meta i TikTok", kind: "Symulator reklam", task: "Ćwiczenie 3 · Szprycha na Black Friday" },
+  { title: "Pomiar i zwrot", kind: "Menedżer tagów", task: "Ćwiczenie 4 · Trzy platformy" },
+] as const;
+
+const DAYS: Record<string, readonly { title: string; kind: string; task: string }[]> = { seo: DAY_BLOCKS, ppc: PPC_DAY_BLOCKS };
+
 export type DayState = "plain" | "done" | "current" | "next";
 
 /** Numer bieżącego bloku (1–5) z propsa; 0 = przegląd dnia bez wyróżnienia. */
-export function parseCurrent(v: number | string | undefined, count = DAY_BLOCKS.length): number {
+export function parseCurrent(v: number | string | undefined, count: number = DAY_BLOCKS.length): number {
   const n = Number(v);
   return Number.isInteger(n) && n >= 1 && n <= count ? n : 0;
 }
@@ -51,12 +61,13 @@ export function dayState(current: number, i: number): DayState {
 
 const STATE_LABEL: Record<DayState, string> = { plain: "", done: "Za nami", current: "Teraz", next: "Przed nami" };
 
-/** `current` = numer bieżącego bloku (1–5); bez niego albo 0 = cały dzień bez wyróżnienia. */
-export function DayMap({ current }: { current?: number | string }) {
-  const cur = parseCurrent(current);
+/** `current` = numer bieżącego bloku; bez niego albo 0 = cały dzień bez wyróżnienia. `day`: „seo” (domyślnie) albo „ppc”. */
+export function DayMap({ current, day }: { current?: number | string; day?: string }) {
+  const blocks = DAYS[day ?? "seo"] ?? DAY_BLOCKS;
+  const cur = parseCurrent(current, blocks.length);
   return (
-    <ol className="dm" data-overview={cur ? undefined : ""} aria-label="Plan dnia">
-      {DAY_BLOCKS.map((b, idx) => {
+    <ol className="dm" data-overview={cur ? undefined : ""} aria-label="Plan dnia" style={{ ["--dm-n" as string]: blocks.length }}>
+      {blocks.map((b, idx) => {
         const i = idx + 1;
         const state = dayState(cur, i);
         const track = cur && i <= cur ? (i < cur ? "done" : "current") : "next";

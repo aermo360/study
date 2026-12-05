@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.74.0] - 2026-12-05
+
+### Changed
+- Symulator reklam, zestaw „PWr PPC: cały dzień (ćwiczenia 1–3)”: jedno ćwiczenie na blok (1 Szybki Kran, 2 Szybki Kran: rundy, 3 Szprycha: Black Friday) i zadania „dla szybszych” (Lekki Karton, AGD Medyk, Knot). Lista zadań studenta jest pogrupowana blokami dnia z nazwami jak na mapie dnia w decku, zadania dla szybszych mają przerywaną ramkę. Inne zestawy wyglądają jak dotąd.
+- Mapa dnia w slajdach (`DayMap`) przyjmuje `day="ppc"`: cztery bloki dnia PPC.
+
 ## [0.73.0] - 2026-12-05
 
 ### Added

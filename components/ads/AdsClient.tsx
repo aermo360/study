@@ -137,22 +137,30 @@ export function AdsClient({ code }: { code: string }) {
           ) : home.scenarios.length === 0 ? (
             <p className="ads-muted">Prowadzący nie wybrał jeszcze zadań.</p>
           ) : (
-            <ol className="ads-cards">
-              {home.scenarios.map((sc) => (
-                <li key={sc.id}>
-                  <a className="ads-scenario" href={`#s=${sc.id}`}>
-                    <span className={`ads-pill ads-pill--${sc.kind}`}>{KIND[sc.kind]}</span>
-                    <span className={`ads-scenario__platform ads-scenario__platform--${sc.platform}`}>{PLATFORM[sc.platform] ?? sc.platform}</span>
-                    <strong>{sc.title}</strong>
-                    <span>{sc.lead}</span>
-                    <span className="ads-scenario__foot">
-                      <span>ok. {sc.minutes} min</span>
-                      <span>{sc.state === "new" ? "Nie zaczęte" : sc.state === "draft" ? "W trakcie" : sc.pct !== null ? `Ocena ${sc.pct}% · ${sc.points}/${sc.maxPoints} pkt` : "Opublikowane"}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ol>
+            [...new Set(home.scenarios.map((sc) => sc.block ?? 0))].map((b) => (
+              <section key={b} className={b ? "ads-home-block" : undefined}>
+                {b > 0 && <h2 className="ads-home-block__title">{home.blockNames?.[b] ?? `Blok ${b}`}</h2>}
+                <ol className="ads-cards">
+                  {home.scenarios
+                    .filter((sc) => (sc.block ?? 0) === b)
+                    .map((sc) => (
+                      <li key={sc.id}>
+                        <a className={`ads-scenario${sc.extra ? " ads-scenario--extra" : ""}`} href={`#s=${sc.id}`}>
+                          {sc.block ? <small className="ads-scenario__tag">{sc.extra ? "Dla szybszych" : (sc.label ?? `Ćwiczenie ${sc.block}`)}</small> : null}
+                          <span className={`ads-pill ads-pill--${sc.kind}`}>{KIND[sc.kind]}</span>
+                          <span className={`ads-scenario__platform ads-scenario__platform--${sc.platform}`}>{PLATFORM[sc.platform] ?? sc.platform}</span>
+                          <strong>{sc.title}</strong>
+                          <span>{sc.lead}</span>
+                          <span className="ads-scenario__foot">
+                            <span>ok. {sc.minutes} min</span>
+                            <span>{sc.state === "new" ? "Nie zaczęte" : sc.state === "draft" ? "W trakcie" : sc.pct !== null ? `Ocena ${sc.pct}% · ${sc.points}/${sc.maxPoints} pkt` : "Opublikowane"}</span>
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                </ol>
+              </section>
+            ))
           )}
         </main>
       )}

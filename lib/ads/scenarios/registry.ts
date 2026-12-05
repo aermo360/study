@@ -65,18 +65,38 @@ export function all(lang?: Lang): Scenario[] {
   return DEFS.flatMap((d) => Array.from({ length: d.variants }, (_, v) => d.build(v, lang)));
 }
 
-/** Zestawy scenariuszy na zajęcia. */
-export const presets: { id: string; label: string; scenarios: string[] }[] = [
+/** Miejsce zadania w planie dnia: numer bloku, etykieta karty i czy to zadanie „dla szybszych”. */
+export type PresetBlock = { block: number; label?: string; extra?: boolean };
+
+/** Zestawy scenariuszy na zajęcia. Opcjonalne `blocks` grupują listę studenta blokami dnia (jak w symulatorze treści). */
+export const presets: { id: string; label: string; scenarios: string[]; blockNames?: Record<number, string>; blocks?: Record<string, PresetBlock> }[] = [
   { id: "zajecia-1", label: "Zajęcia 1: brief + napraw konto", scenarios: ["meta-brief-szprycha", "meta-fix-kwiaciarnia", "meta-brief-kawiarnia"] },
   { id: "zajecia-2", label: "Zajęcia 2: rundy optymalizacji + brief", scenarios: ["meta-rounds-szprycha", "meta-brief-kawiarnia"] },
   { id: "zajecia-2027-01-10", label: "Zajęcia 10.01.2027: TikTok (brief + napraw konto)", scenarios: ["tiktok-brief-kropka", "tiktok-fix-sznurowka"] },
   { id: "zajecia-2027-01-10-google", label: "Zajęcia 10.01.2027: Google Ads (brief + napraw konto)", scenarios: ["google-brief-hydraulik", "google-fix-agd"] },
   { id: "google-rundy", label: "Google Ads: rundy optymalizacji (raport wyszukiwanych haseł)", scenarios: ["google-rounds-hydraulik", "google-brief-hydraulik"] },
   { id: "reddit", label: "Reddit Ads: brief + napraw konto (społeczności, ton, komentarze)", scenarios: ["reddit-brief-klawisz", "reddit-fix-filamentownia"] },
-  // Praktyczny e-marketing (PWr), deck pem-ppc: cały dzień, krótkie briefy z „Wojny agencji” jako zadania dla szybszych i w bloku social.
+  // Praktyczny e-marketing (PWr), deck pem-ppc: jedno ćwiczenie na blok, krótkie briefy z „Wojny agencji” jako zadania dla szybszych.
+  // Blok 4 (pomiar) to osobna gra „Menedżer tagów”. Nazwy bloków jak na mapie dnia w decku (PPC_DAY_BLOCKS w components/slides/seo.tsx).
   {
     id: "pwr-ppc",
-    label: "PWr PPC: Google Ads (brief, rundy, napraw konto) + Meta/TikTok",
-    scenarios: ["google-brief-hydraulik", "google-brief-karton", "google-rounds-hydraulik", "google-fix-agd", "meta-brief-pazurek", "tiktok-brief-knot", "meta-fix-kwiaciarnia"],
+    label: "PWr PPC: cały dzień (ćwiczenia 1–3)",
+    scenarios: ["google-brief-hydraulik", "google-brief-karton", "google-rounds-hydraulik", "google-fix-agd", "meta-brief-szprycha", "tiktok-brief-knot"],
+    blockNames: { 1: "Blok 1 · Jak działa PPC i Google Ads", 2: "Blok 2 · Kampania, która zarabia", 3: "Blok 3 · Paid social: Meta i TikTok" },
+    blocks: {
+      "google-brief-hydraulik": { block: 1, label: "Ćwiczenie 1" },
+      "google-brief-karton": { block: 1, extra: true },
+      "google-rounds-hydraulik": { block: 2, label: "Ćwiczenie 2" },
+      "google-fix-agd": { block: 2, extra: true },
+      "meta-brief-szprycha": { block: 3, label: "Ćwiczenie 3" },
+      "tiktok-brief-knot": { block: 3, extra: true },
+    },
   },
 ];
+
+/** Plan bloków dla wybranych zadań: tylko gdy to dokładnie zestaw z blokami (inaczej lista bez grup). */
+export function presetBlocksFor(scenarios: string[]): { names: Record<number, string>; blocks: Record<string, PresetBlock> } | null {
+  const set = new Set(scenarios);
+  const p = presets.find((x) => x.blocks && x.scenarios.length === set.size && x.scenarios.every((id) => set.has(id)));
+  return p?.blocks ? { names: p.blockNames ?? {}, blocks: p.blocks } : null;
+}

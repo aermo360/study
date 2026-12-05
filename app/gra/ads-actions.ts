@@ -14,7 +14,7 @@ import type { Campaign, Grade, Issue } from "@/lib/ads/model";
 import { validDecision } from "@/lib/ads/rounds";
 import { campaignSchema, decisionSchema } from "@/lib/ads/schema";
 import { publicScenario, type PublicScenario, type Scenario } from "@/lib/ads/scenario-types";
-import { SCENARIO_LIST, scenarioFor, type ScenarioSummary } from "@/lib/ads/scenarios";
+import { presetBlocksFor, SCENARIO_LIST, scenarioFor, type ScenarioSummary } from "@/lib/ads/scenarios";
 import { hashSeed } from "@/lib/ads/rng";
 import { takeAttempt } from "@/lib/rate-limit";
 
@@ -60,9 +60,9 @@ function roundsDay(s: Scenario, ctx: Ctx, row: data.AdCampaignRow): number {
 
 export type { ResultsView };
 
-export type ScenarioCard = ScenarioSummary & { state: "new" | "draft" | "published"; pct: number | null; points: number | null; publishes: number };
+export type ScenarioCard = ScenarioSummary & { state: "new" | "draft" | "published"; pct: number | null; points: number | null; publishes: number; block?: number; label?: string; extra?: boolean };
 
-export type AdsHome = { nickname: string; emoji: string; status: string; pacing: "self" | "lecturer"; rev: number; scenarios: ScenarioCard[] };
+export type AdsHome = { nickname: string; emoji: string; status: string; pacing: "self" | "lecturer"; rev: number; scenarios: ScenarioCard[]; blockNames?: Record<number, string> };
 
 
 export type OpenedScenario = {
@@ -82,16 +82,18 @@ export async function adsHome(code: string): Promise<Result<{ home: AdsHome }>> 
   const ctx = await adsContext(code);
   if (!ctx) return expired();
   const rows = await data.campaignsOfPlayer(ctx.player.id);
+  const plan = presetBlocksFor(ctx.config.scenarios);
   const scenarios: ScenarioCard[] = ctx.config.scenarios.flatMap((id) => {
     const summary = SCENARIO_LIST.find((s) => s.id === id);
     if (!summary) return [];
     const row = rows.find((r) => r.scenarioId === id);
     const state = !row ? "new" : row.published && (summary.kind === "rounds" ? row.grade : true) ? "published" : "draft";
-    return [{ ...summary, state, pct: row?.grade?.pct ?? null, points: row?.grade?.points ?? null, publishes: row?.publishes ?? 0 }];
+    return [{ ...summary, state, pct: row?.grade?.pct ?? null, points: row?.grade?.points ?? null, publishes: row?.publishes ?? 0, ...plan?.blocks[id] }];
   });
+  if (plan) scenarios.sort((a, b) => (a.block ?? 99) - (b.block ?? 99));
   return {
     ok: true,
-    home: { nickname: ctx.player.nickname, emoji: ctx.player.emoji, status: clockOf(ctx.session).status, pacing: ctx.config.pacing === "self" ? "self" : "lecturer", rev: ctx.config.rev, scenarios },
+    home: { nickname: ctx.player.nickname, emoji: ctx.player.emoji, status: clockOf(ctx.session).status, pacing: ctx.config.pacing === "self" ? "self" : "lecturer", rev: ctx.config.rev, scenarios, blockNames: plan?.names },
   };
 }
 
