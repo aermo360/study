@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.78.1] - 2026-12-06
+
+### Changed
+- Deck pem-llm: wykres ChatGPT bez słupka „1 mln po 5 dniach” (inna miara, przy tej skali niewidoczny); tytuł i podpis mówią wprost, co pokazują słupki.
+
+### Removed
+- Deck pem-llm: slajd z analogią „embedding jak opis mieszkania w ogłoszeniu” (32 slajdy).
+
 ## [0.78.0] - 2026-12-06
 
 ### Added
