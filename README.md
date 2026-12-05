@@ -34,7 +34,7 @@ Prezentacja: `/s/<slug>?uni=wsb|dsw|pwr` (opcjonalnie `&theme=dark`). Klawisze: 
 P okno prelegenta (bieżący i następny slajd, notatki, zegar; synchronizuje się z prezentacją), N notatki na slajdzie, F pełny ekran. Ctrl/Cmd+P eksportuje PDF (1 slajd = 1 strona 1920×1080). W panelu (Prezentacje → uczelnia) przy każdym przedmiocie jest „PDF”: otwiera prezentację z `?print=1`, która po wczytaniu krojów i obrazków sama otwiera okno druku (wybierz „Zapisz jako PDF”).
 
 Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 1920×1080). Layouty MDX
-(`components/slides/layouts.tsx`): `TitleSlide`, `Section`, `Head`, `TwoCol`/`Col`, `Agenda`/`AgendaItem`, `Stat`,
+(`components/slides/layouts.tsx`): `TitleSlide`, `Section`, `Topic` (okładka tematu w środku bloku, nie dzieli paska postępu), `Head`, `TwoCol`/`Col`, `Agenda`/`AgendaItem`, `Stat`,
 `Quote`, `Ask`, `FullImage`, `Contact`/`ContactColumn`/`ContactItem`, `Panel`, `Caption`, `Mark`, `Badge`, `Notes`.
 Opowieść i animacje (`story.tsx`): `Timeline`, `Explain`/`Term` (słowniczek), `Tokens`, `Attention`, `NextToken`,
 `EmbeddingBars`, `SentenceTree`, `BiasGrid`/`BiasBars`, `Hallucination` i inne. Warsztaty (`practice.tsx`):

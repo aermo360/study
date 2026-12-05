@@ -255,6 +255,20 @@
 .uni-section__note { margin-top: 32px; font-size: var(--type-subtitle); color: var(--uni-muted); }
 .uni-section .uni-footer { margin-top: auto; }
 
+/* Okładka tematu w środku bloku (Topic): lżejsza niż sekcja, z mapą tematów bloku. */
+.uni-topic { justify-content: center; }
+.uni-topic__bar { display: block; width: 96px; height: 8px; border-radius: 4px; background: var(--uni-brand); }
+.uni-topic h2 { margin-top: 28px; max-width: 28ch; font-size: var(--type-title); }
+.uni-topic > .uni-slide__kicker { margin-top: auto; }
+.uni-topic .uni-topic__note { margin: 24px 0 0; max-width: 60ch; font-size: var(--type-body); color: var(--uni-muted); }
+.uni-topic__map { display: flex; flex-wrap: wrap; gap: 12px 14px; margin: 56px 0 0; padding: 0; list-style: none; }
+.uni-topic__map li { display: flex; align-items: center; gap: 12px; padding: 10px 22px 10px 12px; border: 2px solid var(--uni-rule); border-radius: 999px; font-size: var(--type-micro); color: var(--uni-muted); }
+.uni-topic__map li span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--uni-surface); font-weight: 700; }
+.uni-topic__map li.is-done { opacity: 0.6; }
+.uni-topic__map li.is-current { border-color: var(--uni-brand); color: var(--uni-fg); font-weight: 600; }
+.uni-topic__map li.is-current span { background: var(--uni-brand); color: var(--uni-bg); }
+.uni-topic .uni-footer { margin-top: auto; }
+
 /* ---------- 7. LAYOUT 3 — treść: listy i akapity ---------- */
 .uni-list { margin: 0; padding: 0; list-style: none; }
 .uni-list > li {

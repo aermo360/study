@@ -3,7 +3,7 @@
  * Klasy sekcji odpowiadają app/uni-slides.css (projekt Claude Design).
  */
 
-export type SlideLayout = "title" | "section" | "quote" | "ask" | "image" | "content";
+export type SlideLayout = "title" | "section" | "topic" | "quote" | "ask" | "image" | "content";
 
 export type SlideFrame = {
   layout: SlideLayout;
@@ -16,11 +16,12 @@ export type SlideFrame = {
 };
 
 // Przed layoutem mogą stać białe znaki, komentarze MDX i notatki prelegenta.
-const LEADING = /^(?:\s|\{\/\*[\s\S]*?\*\/\}|<Notes>[\s\S]*?<\/Notes>)*<(TitleSlide|Section|Quote|Ask|FullImage)\b/;
+const LEADING = /^(?:\s|\{\/\*[\s\S]*?\*\/\}|<Notes>[\s\S]*?<\/Notes>)*<(TitleSlide|Section|Topic|Quote|Ask|FullImage)\b/;
 
 const FRAMES: Record<SlideLayout, Omit<SlideFrame, "layout">> = {
   title: { className: "uni-title", wrapBody: false, footer: false, progress: false },
   section: { className: "uni-section", wrapBody: false, footer: true, progress: true },
+  topic: { className: "uni-topic", wrapBody: false, footer: true, progress: true },
   quote: { className: "uni-quote", wrapBody: false, footer: true, progress: true },
   ask: { className: "uni-ask", wrapBody: false, footer: true, progress: true },
   image: { className: "uni-slide--image uni-slide--plain", wrapBody: false, footer: true, progress: false },
@@ -30,6 +31,7 @@ const FRAMES: Record<SlideLayout, Omit<SlideFrame, "layout">> = {
 const BY_COMPONENT: Record<string, SlideLayout> = {
   TitleSlide: "title",
   Section: "section",
+  Topic: "topic",
   Quote: "quote",
   Ask: "ask",
   FullImage: "image",

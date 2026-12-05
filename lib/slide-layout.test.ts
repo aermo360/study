@@ -5,6 +5,8 @@ describe("slideFrame", () => {
   it("detects full-slide layouts by the first element", () => {
     expect(slideFrame('<TitleSlide title="A" />').layout).toBe("title");
     expect(slideFrame('{/* komentarz */}\n\n<Section number="01" title="X" />').layout).toBe("section");
+    expect(slideFrame('<Topic title="Linki" />').layout).toBe("topic");
+    expect(progressFor(["section", "topic", "content"], 2).segments).toHaveLength(2);
     expect(slideFrame("<Quote author='A'>B</Quote>").layout).toBe("quote");
     expect(slideFrame('<Ask title="?" />').layout).toBe("ask");
     expect(slideFrame('<FullImage alt="x" />').className).toContain("uni-slide--plain");

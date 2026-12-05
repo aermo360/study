@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.73.0] - 2026-12-05
+
+### Added
+- Symulator SEO i treści: ćwiczenie 1b „Kampania w Pomelli” (ok. 15 min, blok 1, obok „Brief i artykuł”). Student wpisuje adres strony, swoje polecenie i poprawkę oraz wgrywa zrzut Business DNA i kreację. Obrazki są zmniejszane w przeglądarce do JPG (do ok. 1 MB), a serwer sprawdza typ po bajtach, gracza i zadanie. Ocena liczy tylko pliki naprawdę wgrane przez gracza.
+- Panel gry: karta „Pliki z Pomelli” z miniaturami plików wszystkich studentów; podgląd pracy pokazuje pliki w pełnym rozmiarze. Piaskownica trzyma pliki tylko w karcie przeglądarki.
+- Migracja 0020_content_files: tabela `content_files` (bajty obrazków w bazie, kasowane razem z grą i graczem).
+
+### Changed
+- Zestawy „PWr: cały dzień” i „Blok 1” zawierają ćwiczenie 1b.
+- Deck pem-seo (201 slajdów): okładki tematów w każdym bloku (nowy layout `Topic`: „Blok N · temat k z M” z mapą tematów bloku, bez osobnego odcinka na pasku postępu); okładki pokazów na żywo „Google Pomelli” (po „Jak brzmi Szprycha”) i „Google Antigravity”; karta ćwiczenia 1b; treści poza SEO jako blok 5 „Treści poza SEO i z AI” (mapa dnia z 5 blokami), do niego przeniesione „Artykuł z AI” i „Treści z AI: prawa, oznaczanie i prawda”; Genie przed Flow; slajd o indeksowaniu z operatorem `site:szprycha.pl`; bez wzmianek o wyłączonym Flow na kontach uczelnianych; „Bitwa o TOP 1” bez gry drużynowej.
+
 ## [0.72.0] - 2026-12-05
 
 ### Changed

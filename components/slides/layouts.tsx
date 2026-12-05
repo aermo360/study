@@ -57,6 +57,33 @@ export function Section({ number, title, note }: { number?: string | number; tit
   );
 }
 
+/**
+ * Okładka tematu w środku bloku: lżejsza niż Section i nie dzieli paska postępu.
+ * `items` = tematy bloku rozdzielone „|”, `current` = numer bieżącego (od 1, jako tekst).
+ */
+export function Topic({ kicker, title, note, items, current }: { kicker?: string; title: string; note?: string; items?: string; current?: string }) {
+  const list = items ? items.split("|").map((x) => x.trim()) : [];
+  const at = Number(current ?? 0);
+  return (
+    <>
+      {kicker && <span className="uni-slide__kicker">{kicker}</span>}
+      <span className="uni-topic__bar" aria-hidden />
+      <h2>{title}</h2>
+      {note && <p className="uni-topic__note">{note}</p>}
+      {list.length > 0 && (
+        <ol className="uni-topic__map">
+          {list.map((t, i) => (
+            <li key={i} className={i + 1 === at ? "is-current" : i + 1 < at ? "is-done" : undefined}>
+              <span>{i + 1}</span>
+              {t}
+            </li>
+          ))}
+        </ol>
+      )}
+    </>
+  );
+}
+
 /** Nagłówek slajdu treści: opcjonalny „kicker” nad tytułem. Zwykłe `## Tytuł` też działa. */
 export function Head({ kicker, children }: { kicker?: string; children: ReactNode }) {
   return (
@@ -218,6 +245,7 @@ export const slideComponents = {
   ...webComponents,
   TitleSlide,
   Section,
+  Topic,
   Head,
   TwoCol,
   Col,

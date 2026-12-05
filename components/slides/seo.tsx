@@ -28,15 +28,16 @@ const pct = (v: number) => `${(v * 100).toFixed(1).replace(".", ",")}%`;
 // ==== 1. Mapa dnia ==================================================================
 
 export const DAY_BLOCKS = [
-  { title: "Treści, które przyciągają", kind: "Symulator", task: "Ćwiczenie 1 · Brief i artykuł" },
+  { title: "Treści, które przyciągają", kind: "Symulator", task: "Ćwiczenie 1 · Brief i artykuł, 1b · Pomelli" },
   { title: "Gdzie szukają klienci: Google", kind: "Symulator", task: "Ćwiczenie 2 · Frazy i intencje" },
   { title: "Strona, którą się czyta", kind: "Symulator", task: "Ćwiczenie 3 · Podstrona" },
-  { title: "Zaufanie, lokalnie, pomiar i treści poza SEO", kind: "Symulator i Flow", task: "Ćwiczenie 4 · Lokalnie i pomiar, 5 · Flow" },
+  { title: "Zaufanie, lokalnie i pomiar", kind: "Symulator", task: "Ćwiczenie 4 · Lokalnie i pomiar" },
+  { title: "Treści poza SEO i z AI", kind: "Flow i Flow Music", task: "Ćwiczenie 5 · Rolka Szprychy" },
 ] as const;
 
 export type DayState = "plain" | "done" | "current" | "next";
 
-/** Numer bieżącego bloku (1–4) z propsa; 0 = przegląd dnia bez wyróżnienia. */
+/** Numer bieżącego bloku (1–5) z propsa; 0 = przegląd dnia bez wyróżnienia. */
 export function parseCurrent(v: number | string | undefined, count = DAY_BLOCKS.length): number {
   const n = Number(v);
   return Number.isInteger(n) && n >= 1 && n <= count ? n : 0;
@@ -50,7 +51,7 @@ export function dayState(current: number, i: number): DayState {
 
 const STATE_LABEL: Record<DayState, string> = { plain: "", done: "Za nami", current: "Teraz", next: "Przed nami" };
 
-/** `current` = numer bieżącego bloku (1–4); bez niego albo 0 = cały dzień bez wyróżnienia. */
+/** `current` = numer bieżącego bloku (1–5); bez niego albo 0 = cały dzień bez wyróżnienia. */
 export function DayMap({ current }: { current?: number | string }) {
   const cur = parseCurrent(current);
   return (

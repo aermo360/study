@@ -17,8 +17,8 @@
 /* ==== 1. Mapa dnia (DayMap) ==== */
 .dm {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 28px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 24px;
   margin: auto 0;
   padding: 0;
   list-style: none;
