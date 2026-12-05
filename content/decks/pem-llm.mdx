@@ -1,0 +1,803 @@
+---
+title: "Praktyczny e-marketing · Teksty, które cytuje AI"
+footer: "Praktyczny e-marketing · Teksty, które cytuje AI"
+course: "Praktyczny e-marketing"
+folder: "Praktyczny e-marketing (PWr)"
+order: 1.5
+description: "Krótki wykład (ok. 28 minut) do dnia SEO i content marketingu na Politechnice Wrocławskiej: jak pisać teksty, które cytują ChatGPT, Perplexity, Przegląd od AI i Tryb AI w Google (GEO, LLMO). Przykład: Szprycha, serwis i sklep rowerowy na wrocławskich Krzykach. Hak (trzy AI pytane o najlepszy serwis rowerowy we Wrocławiu), stawka w liczbach, cztery tematy z okładkami: jak AI wybiera źródła (RAG, rozbijanie zapytania, fragmenty i podobieństwo, kogo AI cytuje), jak pisać fragmenty do cytowania (odpowiedź na początku, samodzielne akapity, badanie GEO, encje, formaty, przed i po), poza własną stroną (wzmianki o marce, Reddit, rankingi, YouTube, boty AI, JavaScript, świeżość, llms.txt), pomiar (GA4, Search Console, ręczny arkusz, pokaz Ahrefs Brand Radar). Na koniec mity, lista kontrolna i 3-minutowe zadanie. Rozszerzenie tematu „Wyszukiwanie z AI” z bloku 4 decku pem-seo."
+---
+
+<TitleSlide
+  title="Teksty, które cytuje AI"
+  badge="Praktyczny e-marketing"
+  subtitle="Jak pisać, żeby ChatGPT, Perplexity i Google polecały Twoją firmę"
+  meta="Arkadiusz Morawski"
+/>
+
+<Notes>
+
+**W skrócie:** Krótki, gęsty wykład (ok. 28 minut) o tym, jak pisać teksty, które modele AI znajdują, rozumieją i cytują. Przykład przez cały czas: Szprycha, serwis i sklep rowerowy na wrocławskich Krzykach, ta sama firma co w całym dniu SEO.
+
+**O czym mówisz:** W bloku 4 był krótki temat „Wyszukiwanie z AI”. To jest jego pełna wersja: skąd AI bierze źródła, jak napisać akapit, który da się zacytować, co poza stroną wpływa na to, czy AI wymieni markę, i jak to mierzyć. Każda liczba na slajdach ma źródło w notatkach, bo w tym temacie krąży mnóstwo mitów i liczb bez pokrycia.
+
+**Co widać:** slajd tytułowy: tytuł wykładu, nazwa studiów jako etykieta, podtytuł z obietnicą i prowadzący.
+
+**Pojęcia:** LLM (Large Language Model), po polsku duży model językowy, to model AI, który generuje tekst, np. GPT w ChatGPT albo Gemini w Google. GEO (Generative Engine Optimization) i LLMO (Large Language Model Optimization) to branżowe nazwy działań na rzecz widoczności w odpowiedziach AI; spotyka się też AEO (Answer Engine Optimization). To w dużej części dobre SEO i dobre pisanie pod nową nazwą.
+
+**Pułapki:** otwieraj `/s/pem-llm?uni=pwr`, żeby mieć skórkę Politechniki Wrocławskiej. Jeśli deck idzie po bloku 4 pem-seo, pomiń slajdy, które grupa już widziała (schemat odpowiedzi AI i spadek CTR), i powiedz tylko jedno zdanie przypomnienia.
+
+**Czas:** 0,3 minuty.
+
+**Przejście:** „Zacznijmy od eksperymentu, zanim cokolwiek powiem.”
+
+</Notes>
+
+---
+
+<Ask kicker="Na rozgrzewkę · 3 minuty" title="„Najlepszy serwis rowerowy we Wrocławiu”" lead="Zadajmy to samo pytanie w ChatGPT, w Trybie AI w Google i w Perplexity. Kogo polecają? Na jakie strony się powołują?" />
+
+<Notes>
+
+**W skrócie:** Hak na start: to samo pytanie w trzech AI daje różne odpowiedzi i różne źródła. Grupa sama widzi, że AI nie zna „prawdy”, tylko streszcza to, co znajdzie w sieci.
+
+**O czym mówisz:** Udostępnij ekran i wpisz pytanie w trzech kartach: chatgpt.com (z wyszukiwaniem), google.pl z kartą „Tryb AI” i perplexity.ai. Poproś grupę, żeby na czacie wypisała: jakie firmy padły, ile razy ta sama firma pojawiła się w więcej niż jednym AI, jakie strony są w źródłach (strony firm, Google Maps, Reddit, portale z rankingami, fora). Zapisz wyniki, wrócimy do nich na końcu przy pomiarze.
+
+**Co widać:** pytanie, które wpisujemy, i dwa pytania do grupy. Reszta dzieje się na udostępnionym ekranie.
+
+**Pojęcia:** Tryb AI, po angielsku AI Mode, to osobna karta wyszukiwarki Google do rozmowy z pytaniami uzupełniającymi; po polsku od 8 października 2025 roku. Perplexity to wyszukiwarka odpowiedzi, która przy każdym zdaniu pokazuje źródła. ChatGPT z wyszukiwaniem sięga do sieci, gdy pytanie dotyczy aktualnych informacji, np. firm i cen.
+
+**Pułapki:** odpowiedzi zależą od konta, lokalizacji i chwili, więc u studentów mogą wyjść inne. To dobrze: to pierwsza lekcja o pomiarze (jedno sprawdzenie to anegdota, nie dane). Jeśli Perplexity albo ChatGPT wymagają logowania, użyj konta przygotowanego wcześniej. Źródło dat: blog Google Polska, „Wyszukiwarka Google: wprowadzamy Tryb AI w Polsce” (8.10.2025).
+
+**Czas:** 3 minuty.
+
+**Przejście:** „Ile osób w ogóle tak dziś szuka? Kilka liczb.”
+
+</Notes>
+
+---
+
+<Head kicker="Stawka">Ile osób pyta AI zamiast klikać</Head>
+
+| Liczba | Co znaczy | Źródło |
+| --- | --- | --- |
+| **2 mld** | osób miesięcznie widzi Przegląd od AI w Google | Alphabet, wyniki za II kw. 2025 |
+| **100 mln** | osób miesięcznie używa Trybu AI (USA i Indie) | Alphabet, wyniki za II kw. 2025 |
+| **900 mln** | osób tygodniowo korzysta z ChatGPT | OpenAI, luty 2026 |
+| **−58%** | niższy CTR pierwszego wyniku, gdy nad nim jest Przegląd od AI | Ahrefs, luty 2026 |
+
+<Notes>
+
+**W skrócie:** Odpowiedzi AI to już nie ciekawostka: Przegląd od AI widzą miliardy osób, ChatGPT ma setki milionów użytkowników tygodniowo, a kliknięć w zwykłe wyniki przy pytaniach z odpowiedzią AI jest wyraźnie mniej.
+
+**O czym mówisz:** Przeczytaj tabelę wiersz po wierszu. Dwa pierwsze wiersze to Google: Przegląd od AI pojawia się nad wynikami, Tryb AI to osobna karta. Trzeci to ChatGPT, który dla wielu osób stał się pierwszym miejscem, gdzie zadają pytanie. Czwarty mówi, co z tego wynika dla stron: przy pytaniach informacyjnych z Przeglądem od AI pierwszy wynik dostaje średnio o 58% mniej kliknięć. Wniosek dla Szprychy: poradnik „jak przygotować rower na zimę” będzie czytany częściej w streszczeniu AI niż na stronie, więc liczy się, czy w tym streszczeniu pada nazwa Szprychy.
+
+**Co widać:** cztery liczby z krótkim opisem i źródłem.
+
+**Pojęcia:** Przegląd od AI, po angielsku AI Overview, to odpowiedź generowana nad wynikami Google, w Polsce od 26 marca 2025 roku. CTR (Click-Through Rate), czyli współczynnik klikalności, to kliknięcia podzielone przez wyświetlenia. MAU (Monthly Active Users) to liczba osób aktywnych w miesiącu, WAU (Weekly Active Users) w tygodniu.
+
+**Pułapki:** liczby użytkowników podają same firmy i liczą je po swojemu (np. każdy, kto zobaczył Przegląd od AI, jest „użytkownikiem”). Badanie Ahrefs to korelacja na 300 tysiącach fraz informacyjnych z danych Search Console i dotyczy komputerów; przy zapytaniach lokalnych, jak „serwis rowerowy wrocław”, spadek jest mniejszy, bo człowiek i tak musi przyjść. Nowsze doniesienia mówią o miliardzie tygodniowych użytkowników ChatGPT w 2026 roku, ale oficjalny komunikat OpenAI, który można zacytować, to 900 milionów z lutego 2026. **Źródła:** blog Google, „Q2 earnings call: CEO’s remarks” (23.07.2025); TechCrunch, „ChatGPT reaches 900M weekly active users” (27.02.2026); Ahrefs, „Update: AI Overviews Reduce Clicks by 58%” (4.02.2026, ahrefs.com/blog/ai-overviews-reduce-clicks-update).
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „Mniej kliknięć brzmi źle. Ale ci, którzy klikają z AI, zachowują się inaczej.”
+
+</Notes>
+
+---
+
+<Stat value="12,1" unit="%" source="Źródło: Ahrefs, dane z własnej strony, 30 dni, czerwiec 2025">
+  rejestracji w Ahrefs dało 0,5% odwiedzin: te z wyszukiwania AI.
+</Stat>
+
+<Notes>
+
+**W skrócie:** Ruch z AI jest dziś mały, ale bardzo wartościowy: w Ahrefs pół procenta odwiedzin dało ponad 12% rejestracji, czyli ten ruch konwertował około 23 razy lepiej niż zwykłe wyniki wyszukiwania.
+
+**O czym mówisz:** Dlaczego tak? Kto klika w link z odpowiedzi AI, ten już przeczytał streszczenie, porównał opcje i przychodzi zdecydowany. To jak klient, który wchodzi do Szprychy i mówi „kolega polecił, chcę przegląd e-bike’a”, a nie „tylko się rozglądam”. Dla małej firmy to ważne: nawet kilka wizyt z ChatGPT miesięcznie może dać kilka zleceń.
+
+**Co widać:** jedna liczba: 12,1% rejestracji w Ahrefs przyszło z wyszukiwania AI, choć te wizyty to tylko 0,5% ruchu w ostatnich 30 dniach.
+
+**Pojęcia:** Konwersja to działanie, na którym nam zależy, np. rejestracja, zakup, telefon albo rezerwacja. Współczynnik konwersji to konwersje podzielone przez wizyty. Ruch odesłań z AI, po angielsku AI referral traffic, to wizyty, które przyszły z linku w odpowiedzi AI.
+
+**Pułapki:** to dane jednej firmy z branży SEO, której klienci szczególnie chętnie używają AI; autor badania sam pisze, że to wgląd w jedną stronę. Inne badania pokazują to samo zjawisko w mniejszej skali: Seer Interactive mierzył wyższe współczynniki konwersji z ChatGPT i Perplexity niż z wyników organicznych, a BrightEdge, że ruch z AI to wciąż poniżej 1% odesłań. Mów więc: „mały, ale wartościowy”, nie „AI zastąpi Google”. **Źródła:** Ahrefs, „Does AI Search Traffic Convert Better Than Traditional Search? For Ahrefs, Yes: 0.5% of Visitors Drove 12.1% of Signups” (16.06.2025); Seer Interactive, „Study: The AI Search Landscape, Beyond the SEO VS GEO Hype” (seerinteractive.com); BrightEdge, raport o wizytach z wyszukiwania AI w 2025 roku (brightedge.com/resources/research-reports/ai-search-visits-in-surging-2025).
+
+**Czas:** 1 minuta.
+
+**Przejście:** „Żeby dostać ten ruch, trzeba zrozumieć, skąd AI bierze źródła.”
+
+</Notes>
+
+---
+
+<Topic kicker="Temat 1 z 4" title="Jak AI wybiera źródła" note="Wyszukiwanie, fragmenty i podobieństwo do pytania" items="Jak AI wybiera źródła|Jak pisać fragmenty|Poza własną stroną|Pomiar" current="1" />
+
+<Notes>
+
+**W skrócie:** Okładka tematu 1 z 4: jak AI wybiera źródła, czyli co się dzieje między pytaniem a odpowiedzią z linkami.
+
+**O czym mówisz:** Jedno zdanie, że zaczynamy od mechanizmu, bo bez niego rady „jak pisać pod AI” brzmią jak magia. Pokaż mapę czterech tematów.
+
+**Co widać:** tytuł tematu, jedno zdanie o nim i mapa czterech tematów wykładu, bieżący podświetlony.
+
+**Czas:** 0,2 minuty.
+
+**Przejście:** „Co robi AI, gdy zadajecie mu pytanie o serwis rowerowy?”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 1 · Jak AI wybiera źródła">Odpowiedź AI to wyszukiwanie plus streszczenie</Head>
+
+<NodeFlow nodes="Pytanie:„najlepszy serwis rowerowy we Wrocławiu”|Rozbicie:kilka, a nawet kilkadziesiąt wyszukiwań naraz|Wyszukiwanie:w indeksie: Google, w ChatGPT także własny robot|Fragmenty:akapity, które najlepiej pasują do pytań|Odpowiedź:streszczenie z linkami do źródeł" />
+
+<Caption>Model nie „pamięta” Szprychy. Za każdym razem szuka w sieci i streszcza to, co znalazł. Strony spoza indeksu nie mają szans.</Caption>
+
+<Notes>
+
+**W skrócie:** Czaty z wyszukiwaniem i odpowiedzi AI w Google działają według schematu RAG: najpierw wyszukują, potem generują odpowiedź na podstawie znalezionych fragmentów i podają je jako źródła.
+
+**O czym mówisz:** Przejdź po bloczkach. Pytanie: to, co wpisał człowiek. Rozbicie: AI zamienia je na kilka mniejszych wyszukiwań (następny slajd). Wyszukiwanie: w Google to zwykły indeks wyszukiwarki; ChatGPT ma własnego robota wyszukiwania (OAI-SearchBot) i korzysta też z zewnętrznych dostawców wyników. Fragmenty: z wielu stron AI wybiera konkretne akapity, które odpowiadają na podpytania. Odpowiedź: model pisze streszczenie i dokleja linki do fragmentów, z których korzystał. Dla Szprychy wniosek jest prosty: najpierw musi być w indeksie, potem jej akapity muszą wygrywać z akapitami konkurencji.
+
+**Co widać, krok po kroku:** pięć bloczków zapalanych po kolei: pytanie, rozbicie, wyszukiwanie, fragmenty, odpowiedź.
+
+**Pojęcia:** RAG (Retrieval-Augmented Generation), po polsku generowanie wspomagane wyszukiwaniem, to podejście, w którym model najpierw wyszukuje informacje, a potem pisze odpowiedź na ich podstawie. Indeks to baza stron, które wyszukiwarka pobrała i przetworzyła. Grounding, po polsku ugruntowanie, to opieranie odpowiedzi modelu na znalezionych źródłach zamiast na samej pamięci modelu.
+
+**Pułapki:** bez wyszukiwania model odpowiada „z pamięci”, czyli z danych treningowych sprzed miesięcy, i wtedy łatwo zmyśla adresy, ceny i godziny otwarcia. Google pisze, że żeby trafić do funkcji AI w wyszukiwarce, strona musi być zaindeksowana i móc wyświetlać się z fragmentem opisu; nie ma dodatkowych wymagań. Badania z 2025 roku różnią się co do tego, z jakiego indeksu korzysta ChatGPT (Bing, Google, własny), więc nie podawaj tego jako pewnika. **Źródła:** Google Search Central, „AI features and your website” (developers.google.com/search/docs/appearance/ai-features); OpenAI, „Overview of OpenAI Crawlers” (developers.openai.com/api/docs/bots).
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „Najciekawszy jest drugi bloczek: rozbicie pytania.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 1 · Jak AI wybiera źródła">Jedno pytanie, wiele wyszukiwań</Head>
+
+<TwoCol>
+<Col label="Klient pyta" panel>
+
+„Gdzie we Wrocławiu dobrze naprawią rower elektryczny i ile to kosztuje?”
+
+</Col>
+<Col label="AI szuka osobno (przykład)">
+
+- serwis rowerów elektrycznych Wrocław
+- cena przeglądu roweru elektrycznego
+- serwis napędu Bosch Wrocław
+- ile trwa naprawa roweru w serwisie
+- serwis rowerowy Krzyki opinie
+
+</Col>
+</TwoCol>
+
+<Caption>Każde podpytanie to osobna szansa na cytat. Szprycha potrzebuje jasnego akapitu pod każde z nich.</Caption>
+
+<Notes>
+
+**W skrócie:** AI rozbija złożone pytanie na kilka prostszych i wyszukuje je równolegle. Strona, która ma osobny, jasny fragment pod każde podpytanie, ma kilka szans na cytowanie zamiast jednej.
+
+**O czym mówisz:** Google opisał to na konferencji I/O w maju 2025 roku: Tryb AI „rozbija pytanie na podtematy i wysyła wiele zapytań naraz”, a tryb Deep Search potrafi wysłać ich setki. Pokaż, jak to wygląda u Szprychy: klient pyta o miejsce, usługę i cenę naraz. AI szuka osobno serwisu e-bike’ów, ceny, marki napędu, czasu naprawy i opinii. Szprycha ma na to odpowiedzi: przegląd od 99 zł, naprawa w 48 godzin, serwis napędów Bosch i Shimano Steps, opinie 4,6. Pytanie brzmi, czy każda z tych informacji jest na stronie w osobnym, jasnym zdaniu.
+
+**Co widać:** po lewej pytanie klienta, po prawej przykładowe wyszukiwania, które AI może z niego zrobić.
+
+**Pojęcia:** Rozbijanie zapytania, po angielsku query fan-out, to technika, w której AI zamienia jedno pytanie na wiele powiązanych wyszukiwań. Podpytanie to jedno z tych mniejszych wyszukiwań. Deep Search to tryb głębokiego wyszukiwania w Google, który robi setki wyszukiwań i pisze raport ze źródłami.
+
+**Pułapki:** lista po prawej to ilustracja, nie zapis z Google: firmy nie pokazują, jakie dokładnie podpytania wysyłają. Proste pytania (np. „godziny otwarcia Szprycha”) zwykle nie są rozbijane; rozbijane są pytania złożone i porównawcze. To dlatego klaster tematów z bloku 2 (jeden temat, wiele podstron i sekcji) działa także w AI. **Źródło:** blog Google, „AI in Search: Going beyond information to intelligence” (20.05.2025, blog.google/products/search/google-search-ai-mode-update).
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „AI znalazło kilka stron. Który akapit z nich wybierze?”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 1 · Jak AI wybiera źródła">AI porównuje fragmenty, nie całe strony</Head>
+
+<EmbeddingCompare rows="Pytanie:-0.32,-0.63,0.27,-0.77,0.06,-0.24,-0.8,0.01,-0.83,-0.12,-0.77,-0.74,-0.14,0.59,-0.68,-0.5;Akapit A:-0.07,-0.41,0.33,-0.77,0.19,-0.23,-0.36,-0.26,-0.59,-0.25,-0.57,-0.23,-0.1,0.7,-0.32,-0.5;Akapit B:-0.12,-0.01,0.68,-0.18,0.02,0.09,-0.6,0.02,0.06,0.42,-0.74,-0.42,-0.64,0.56,0.18,-0.77;Akapit C:0.75,0.79,0.7,-0.75,0.16,-0.14,0.05,-0.66,-0.56,-0.1,-0.5,-0.09,-0.85,-0.73,0.37,-0.15" />
+
+<Explain>
+  <Term word="Pytanie">ile kosztuje przegląd roweru we Wrocławiu</Term>
+  <Term word="Akapit A">„Przegląd roweru w Szprysze kosztuje od 99 zł i trwa do 48 godzin.”</Term>
+  <Term word="Akapit B">„Serwisujemy rowery miejskie, górskie, gravele i elektryczne.”</Term>
+  <Term word="Akapit C">„Z pasją kochamy rowery od 2012 roku.”</Term>
+</Explain>
+
+<Notes>
+
+**W skrócie:** Wyszukiwanie dla AI działa na poziomie fragmentów: każdy akapit zamienia się w ciąg liczb (wektor), a AI wybiera te, które są najbliżej pytania. Konkretny akapit z ceną wygrywa z akapitem o pasji, nawet na tej samej stronie.
+
+**O czym mówisz:** Każdy tekst, pytanie i akapit, model zamienia na wektor liczb opisujący jego znaczenie. Słupki to taki wektor w uproszczeniu: 16 liczb zamiast setek. Po prawej podobieństwo do pytania. Akapit A mówi wprost o cenie i czasie przeglądu: podobieństwo wysokie. Akapit B jest o serwisie, ale nie o cenie: średnie. Akapit C to zdanie „o nas”, które pasuje do każdej firmy: prawie zerowe. Wniosek: AI nie ocenia „strony Szprychy”, tylko konkretne akapity. Strona może być świetna, a i tak przegrać, jeśli cena jest schowana w akapicie o pasji.
+
+**Co widać:** cztery wiersze: pytanie i trzy akapity ze strony Szprychy. Słupki to wektory, po prawej podobieństwo każdego akapitu do pytania. Na dole treść pytania i akapitów.
+
+**Pojęcia:** Embedding, po polsku osadzenie albo wektor znaczenia, to zapis tekstu jako listy liczb, w której teksty o podobnym znaczeniu mają podobne liczby. Podobieństwo cosinusowe to miara od −1 do 1, jak bardzo dwa wektory wskazują ten sam kierunek; 1 to identyczne znaczenie, 0 to brak związku. Fragment, po angielsku passage albo chunk, to wycinek strony, który system wyszukuje osobno, zwykle akapit pod nagłówkiem.
+
+**Pułapki:** wektory na slajdzie są wymyślone do ilustracji, a prawdziwe mają setki lub tysiące liczb. Podobieństwo to tylko pierwszy filtr: potem liczą się też wiarygodność strony, świeżość i to, czy fragment zawiera konkret. Nie mów, że „AI liczy słowa kluczowe”: akapit B zawiera słowo „rowery”, a i tak przegrywa z A, bo nie odpowiada na pytanie.
+
+**Czas:** 2 minuty.
+
+**Przejście:** „Wiemy, jak AI wybiera fragmenty. Z jakich stron bierze je najczęściej?”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 1 · Jak AI wybiera źródła">Kogo AI cytuje najczęściej</Head>
+
+| Badanie | Co wyszło |
+| --- | --- |
+| Ahrefs, 4 mln adresów z Przeglądów od AI | 38% cytowanych stron jest w top 10 Google, 31% na pozycjach 11–100, 31% dalej |
+| Profound, 30 mln cytowań (2024–2025) | ChatGPT najczęściej cytuje Wikipedię, Przegląd od AI i Perplexity: Reddit |
+| Ahrefs, czerwiec 2025 | YouTube w czołówce źródeł Perplexity i Przeglądu od AI |
+| Semrush, listopad 2025 | we wrześniu 2025 ChatGPT nagle rzadziej cytował Reddit i Wikipedię |
+
+<Caption>Pozycja w Google pomaga, ale nie wystarcza. Liczy się też to, co o Tobie piszą inni: fora, filmy, encyklopedie.</Caption>
+
+<Notes>
+
+**W skrócie:** AI chętnie cytuje strony z czołówki Google, ale duża część cytatów pochodzi spoza top 10 i z platform tworzonych przez użytkowników: Reddita, YouTube’a, Wikipedii. Źródła zmieniają się też z miesiąca na miesiąc.
+
+**O czym mówisz:** Pierwszy wiersz to dobra wiadomość dla małych firm: Przegląd od AI nie jest kopią top 10. W najnowszej wersji badania Ahrefs tylko 38% cytowanych stron było w pierwszej dziesiątce wyników dla tej samej frazy; w poprzedniej wersji z lipca 2025 roku było to 76%. Drugi i trzeci wiersz: AI lubi źródła, w których piszą ludzie, a nie marki: dyskusje na Reddicie, filmy na YouTube, Wikipedię. Czwarty: to się zmienia, więc nie buduj strategii na jednym zrzucie ekranu. Dla Szprychy: oprócz własnej strony liczą się wątki o serwisach rowerowych we Wrocławiu na forach i Reddicie oraz filmy, w których ktoś pokazuje serwis.
+
+**Co widać:** tabela z czterema badaniami i ich najważniejszym wynikiem; pod spodem wniosek.
+
+**Pojęcia:** Cytowanie, po angielsku citation, to link do źródła w odpowiedzi AI. Wzmianka, po angielsku mention, to nazwa marki w treści odpowiedzi, z linkiem albo bez. UGC (User-Generated Content) to treści tworzone przez użytkowników: wątki na forach, opinie, filmy.
+
+**Pułapki:** każde badanie mierzy inaczej: inne zapytania (głównie angielskie), inne okresy, inne silniki. Profound podaje udziały wśród dziesięciu najczęściej cytowanych źródeł (Wikipedia 47,9% w ChatGPT, Reddit 21% w Przeglądzie od AI i 46,7% w Perplexity), a nie udział we wszystkich cytatach. Polskie zapytania lokalne wyglądają inaczej: tam częściej pojawiają się Mapy Google, katalogi firm i lokalne portale. **Źródła:** Ahrefs, „Update: 38% of AI Overview Citations Pull From The Top 10” (ahrefs.com/blog/ai-overview-citations-top-10) i „76% of AI Overview Citations Pull From the Top 10” (lipiec 2025); Profound, analiza 30 mln cytowań (sierpień 2024 – czerwiec 2025), omówienie: Search Engine Roundtable, „ChatGPT Mostly Source Wikipedia; Google AI Overviews Mostly Source Reddit”; Ahrefs, najczęściej cytowane domeny w asystentach AI (czerwiec 2025, ahrefs.com/blog/top-10-most-cited-domains-ai-assistants); Semrush, najczęściej cytowane domeny w AI (listopad 2025, semrush.com/blog/most-cited-domains-ai).
+
+**Czas:** 2 minuty.
+
+**Przejście:** „Na co mamy największy wpływ? Na własne teksty. Nowy temat: jak pisać fragmenty do cytowania.”
+
+</Notes>
+
+---
+
+<Topic kicker="Temat 2 z 4" title="Jak pisać fragmenty do cytowania" note="Odpowiedź na początku, konkret, źródła i jasne encje" items="Jak AI wybiera źródła|Jak pisać fragmenty|Poza własną stroną|Pomiar" current="2" />
+
+<Notes>
+
+**W skrócie:** Okładka tematu 2 z 4: jak pisać fragmenty, które AI wybiera i cytuje.
+
+**O czym mówisz:** Jedno zdanie: skoro AI wybiera akapity, to piszemy akapity, które dają się wyciąć i zacytować. Pokaż mapę: jesteśmy w drugim temacie.
+
+**Co widać:** tytuł tematu, jedno zdanie o nim i mapa czterech tematów, drugi podświetlony.
+
+**Czas:** 0,2 minuty.
+
+**Przejście:** „Zasada numer jeden jest bardzo stara, z dziennikarstwa.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 2 · Jak pisać fragmenty">Najpierw odpowiedź, potem reszta</Head>
+
+<TwoCol>
+<Col label="Fragment do cytowania" panel>
+
+**Ile trwa naprawa roweru w Szprysze?**
+
+Naprawa roweru w Szprysze trwa do 48 godzin od przyjęcia. Przed naprawą dostajesz wycenę i decydujesz, czy ją robimy.
+
+</Col>
+<Col label="Zasady">
+
+- Nagłówek jako pytanie klienta
+- Odpowiedź w pierwszym zdaniu, do 40–60 słów
+- Akapit działa sam, bez „jak wyżej”
+- Pełna nazwa zamiast „my” i „u nas”
+- Jeden akapit, jedna myśl
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Fragment do cytowania zaczyna się od odpowiedzi, mieści ją w kilku zdaniach i jest zrozumiały bez reszty strony, bo AI wycina go i pokazuje osobno.
+
+**O czym mówisz:** To zasada odwróconej piramidy z dziennikarstwa: najważniejsze na początku, szczegóły niżej. Po lewej przykład Szprychy: nagłówek to pytanie, jakie klient wpisuje albo zadaje AI; pierwsze zdanie odpowiada wprost, z liczbą; drugie dodaje konkret, który wyróżnia firmę (wycena przed naprawą). Po prawej zasady. Najważniejsza jest trzecia: akapit musi działać sam. Zdanie „Jak pisaliśmy wyżej, u nas to krócej” po wycięciu nic nie znaczy. Tak samo „my”: AI musi wiedzieć, kto to „my”, więc w kluczowych zdaniach pada nazwa Szprycha.
+
+**Co widać:** po lewej gotowy fragment z nagłówkiem-pytaniem i dwuzdaniową odpowiedzią, po prawej pięć zasad.
+
+**Pojęcia:** Odwrócona piramida to sposób pisania, w którym najważniejsza informacja jest na początku, a szczegóły dalej. Samodzielny akapit, po angielsku self-contained passage, to akapit zrozumiały bez kontekstu reszty tekstu. Odwołanie, np. „ten”, „wyżej”, „u nas”, to słowo, które ma sens tylko z poprzednim tekstem.
+
+**Pułapki:** „40–60 słów” to branżowa reguła kciuka, wzięta z fragmentów polecanych w Google, a nie oficjalny wymóg żadnego AI. Nie rób z tego sztywnego szablonu: pod odpowiedzią może być długi, wartościowy tekst. Chodzi o to, żeby odpowiedź nie była zakopana w trzecim akapicie. Fakty Szprychy są te same co w symulatorze i w decku SEO: naprawa w 48 godzin, wycena przed naprawą.
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „A co sprawia, że AI wybierze akapit Szprychy, a nie konkurencji? Jest na to eksperyment.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 2 · Jak pisać fragmenty">Co podnosi widoczność w odpowiedziach AI</Head>
+
+| Zmiana w tekście | Widoczność w odpowiedzi AI |
+| --- | --- |
+| Cytat eksperta lub wiarygodnego źródła | **+41%** |
+| Liczby i statystyki zamiast ogólników | **+31%** |
+| Powołanie się na źródła | **+27%** |
+| Upychanie słów kluczowych | **−8%** |
+
+<Caption>Badanie GEO, Princeton i IIT Delhi, konferencja KDD 2024. Najwięcej zyskały strony z 5. pozycji: +115% po dodaniu źródeł.</Caption>
+
+<Notes>
+
+**W skrócie:** W pierwszym dużym eksperymencie o widoczności w odpowiedziach AI najlepiej działało dodanie cytatów, liczb i źródeł, a klasyczne upychanie słów kluczowych obniżało widoczność.
+
+**O czym mówisz:** Naukowcy z Princeton i IIT Delhi zbudowali zbiór 10 tysięcy zapytań (GEO-bench), zmieniali teksty stron na różne sposoby i mierzyli, ile miejsca dostaje dana strona w odpowiedzi AI. Wyniki w tabeli to zmiana względem tekstu bez zmian. Cytat, liczby i źródła dawały od +27% do +41%. Upychanie fraz dało −8%. Najciekawszy jest podpis: strony z dalszych pozycji zyskiwały najwięcej (piąta pozycja +115% po dodaniu źródeł), a strona z pierwszej pozycji średnio traciła. Dla Szprychy: zamiast „szybko i tanio” pisz „od 99 zł, do 48 godzin, 4,6 w opiniach Google”; zamiast „warto smarować łańcuch” dodaj zalecenie producenta napędu albo zdanie mechanika z imieniem.
+
+**Co widać:** tabela z czterema zmianami w tekście i ich wpływem na widoczność; pod nią źródło i wynik dla stron z dalszych pozycji.
+
+**Pojęcia:** GEO (Generative Engine Optimization) to nazwa zaproponowana w tej pracy, dziś używana dla całej branży. Widoczność mierzono jako udział słów odpowiedzi AI przypisanych do danej strony, z wagą za pozycję w odpowiedzi (position-adjusted word count). KDD to jedna z najważniejszych konferencji naukowych o analizie danych.
+
+**Pułapki:** to eksperyment na modelach z 2023 roku i głównie angielskich zapytaniach, nie gwarancja dla każdego AI dzisiaj. Procenty to wyliczenia z tabeli 1 pracy dla całego zbioru (wynik bazowy 19,3; cytat 27,2; statystyki 25,2; źródła 24,6; upychanie 17,7). Autorzy zaznaczają, że skuteczność zależy od dziedziny, np. statystyki najbardziej pomagały w tematach prawnych i rządowych. Nie zmyślaj cytatów ani liczb: AI i ludzie sprawdzają źródła, a fałsz szkodzi bardziej niż brak. **Źródło:** P. Aggarwal i in., „GEO: Generative Engine Optimization”, KDD 2024 (arxiv.org/abs/2311.09735).
+
+**Czas:** 2 minuty.
+
+**Przejście:** „Druga rzecz, której AI potrzebuje: wiedzieć, o kim mowa.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 2 · Jak pisać fragmenty">Pisz tak, żeby AI wiedziało, o kim mowa</Head>
+
+<Tools>
+  <Tool name="Pełna nazwa i miejsce" tag="encja">
+    „Szprycha, serwis rowerowy na Krzykach we Wrocławiu”, nie „nasz warsztat”.
+  </Tool>
+  <Tool name="NAP wszędzie tak samo" tag="spójność">
+    ul. Powstańców Śląskich 95, tel. 71 123 45 67: na stronie, w Profilu Firmy i w katalogach.
+  </Tool>
+  <Tool name="Dane strukturalne" tag="schema.org">
+    Typ BikeStore, adres, godziny, ceny i `sameAs` z linkami do profili Szprychy.
+  </Tool>
+  <Tool name="Definicje „X to Y”" tag="jednoznaczność">
+    „Przegląd zimowy to czyszczenie, smarowanie i regulacja napędu oraz hamulców.”
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** AI łączy informacje z wielu stron w obraz jednej firmy. Pełna nazwa z miejscem, ten sam adres i telefon wszędzie, dane strukturalne i jasne definicje pomagają mu się nie pomylić.
+
+**O czym mówisz:** We Wrocławiu może być kilka firm z „rower” w nazwie i AI musi wiedzieć, że Szprycha ze strony, z Map Google, z forum i z artykułu w lokalnym portalu to ta sama firma. Pełna nazwa z dzielnicą to kotwica. NAP to nazwa, adres i telefon zapisane identycznie wszędzie (było w bloku 4 przy SEO lokalnym). Dane strukturalne to opis firmy w kodzie strony, który maszyna czyta bez zgadywania; `sameAs` mówi „ta firma to także ten profil na Facebooku, ten w Mapach Google, ten na YouTube”. Definicje w formie „X to Y” to zdania, które AI może wziąć jako odpowiedź na pytanie „co to jest przegląd zimowy”.
+
+**Co widać, karta po karcie:** pełna nazwa z miejscem zamiast „my”; ten sam adres i telefon wszędzie; dane strukturalne z typem BikeStore i linkami `sameAs`; definicja w jednym zdaniu.
+
+**Pojęcia:** Encja, po angielsku entity, to jednoznacznie rozpoznawalny obiekt: firma, osoba, miejsce, produkt. NAP (Name, Address, Phone) to nazwa, adres i telefon. Schema.org to wspólny słownik danych strukturalnych używany przez Google, Bing i innych; BikeStore to w nim typ „sklep rowerowy”. `sameAs` to właściwość, która łączy firmę z jej profilami w innych serwisach.
+
+**Pułapki:** dane strukturalne nie gwarantują cytowania; pomagają w jednoznaczności. Dane w kodzie muszą zgadzać się z tym, co widać na stronie, inaczej Google je zignoruje. Adres i telefon Szprychy są przykładowe, te same co w symulatorze.
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „Ostatnia rzecz o pisaniu: forma.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 2 · Jak pisać fragmenty">Formaty, które łatwo wyciąć</Head>
+
+| Format | Kiedy | Przykład Szprychy |
+| --- | --- | --- |
+| Kroki | instrukcje i poradniki | „Jak przygotować rower na zimę w 5 krokach” |
+| Tabela | porównania i cenniki | przegląd podstawowy i pełny: zakres, cena, czas |
+| Pytania i odpowiedzi | to, o co pytają klienci | „Czy naprawiacie napędy Bosch?” |
+| Definicja | pojęcia i usługi | „Centrowanie koła to…” |
+| Lista z liczbami | wybór i zakupy | „Rower gravel do 5000 zł: na co patrzeć” |
+
+<Notes>
+
+**W skrócie:** Kroki, tabele, pytania z odpowiedziami, definicje i listy dzielą tekst na naturalne fragmenty, które AI może wyciąć i zacytować bez przepisywania.
+
+**O czym mówisz:** Przejdź wiersz po wierszu z przykładem Szprychy. Kroki: poradnik zimowy z ćwiczenia 1, gdzie każdy krok jest osobnym fragmentem. Tabela: cennik przeglądów, który odpowiada naraz na pytania o zakres, cenę i czas. Pytania i odpowiedzi: zbierz pytania, które klienci zadają przez telefon i na czacie, i odpowiedz na każde w dwóch zdaniach. Definicja: pojęcia, których klient nie zna, np. centrowanie koła. Lista: poradnik zakupowy ze sklepu, z konkretnymi liczbami.
+
+**Co widać:** tabela pięciu formatów: kiedy którego używać i przykład ze Szprychy.
+
+**Pojęcia:** FAQ (Frequently Asked Questions) to sekcja najczęstszych pytań. Fragment polecany, po angielsku featured snippet, to wyróżniona odpowiedź nad wynikami Google, poprzednik Przeglądu od AI; lubi te same formaty.
+
+**Pułapki:** od 2023 roku Google pokazuje rozszerzone wyniki FAQ prawie wyłącznie dla stron rządowych i medycznych, więc znaczniki FAQ w kodzie nie dadzą już rozwijanych pytań w wynikach. Sama sekcja pytań i odpowiedzi na stronie dalej pomaga ludziom i AI. Nie dziel tekstu na siłę: tabela z jednym wierszem albo lista z jednym punktem tylko przeszkadza.
+
+**Czas:** 1 minuta.
+
+**Przejście:** „Złóżmy to razem na jednym akapicie Szprychy.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 2 · Jak pisać fragmenty">Przed i po: akapit Szprychy</Head>
+
+<TwoCol>
+<Col label="Przed: ściana tekstu" alt>
+
+Od lat z pasją zajmujemy się rowerami. Nasz doświadczony zespół podejdzie do Twojego jednośladu indywidualnie, a ceny są przystępne. Robimy wszystko, od drobnych regulacji po poważne naprawy. Zapraszamy do kontaktu, chętnie wycenimy!
+
+</Col>
+<Col label="Po: fragment do cytowania" panel>
+
+**Ile kosztuje przegląd roweru we Wrocławiu?**
+
+W Szprysze na Krzykach (ul. Powstańców Śląskich 95) przegląd roweru kosztuje od 99 zł, a naprawa trwa do 48 godzin. Przed naprawą dostajesz wycenę. Serwisujemy też rowery elektryczne z napędem Bosch i Shimano Steps. Od 2012 roku, 4,6 w opiniach Google.
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Ten sam akapit przed i po: z ogólników bez faktów robi się fragment z pytaniem w nagłówku, odpowiedzią w pierwszym zdaniu, liczbami, miejscem i nazwą firmy, który AI może zacytować w całości.
+
+**O czym mówisz:** Zapytaj grupę: na jakie pytanie klienta odpowiada akapit po lewej? Na żadne. Nie ma w nim ceny, czasu, miejsca ani nazwy firmy; pasuje do każdego serwisu w Polsce. Po prawej: nagłówek to pytanie klienta. Pierwsze zdanie odpowiada na nie z ceną, czasem i adresem. Dalej konkrety, które odpowiadają na kolejne podpytania z rozbicia: wycena, rowery elektryczne i marki napędów. Na końcu dowody wiarygodności: rok założenia i ocena w opiniach. Każde zdanie po prawej da się wyciąć i zacytować osobno.
+
+**Co widać:** po lewej akapit-ściana z ogólnikami, po prawej ten sam temat jako fragment do cytowania.
+
+**Pojęcia:** Ogólnik to zdanie, które pasuje do każdej firmy, np. „profesjonalne podejście”, „przystępne ceny”. Dowód społeczny, po angielsku social proof, to informacja, że inni już zaufali firmie, np. ocena w opiniach.
+
+**Pułapki:** liczby muszą być prawdziwe i aktualne; jeśli cena się zmieni, zmień ją od razu, bo AI cytuje to, co znajdzie, i klient przyjdzie z nieaktualną ceną. Akapit po prawej nie jest „pisany dla AI”: klient, który czyta stronę, też chce tych informacji. Wszystkie fakty Szprychy są z symulatora: adres, przegląd od 99 zł, 48 godzin, wycena, Bosch i Shimano Steps, rok 2012, ocena 4,6.
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „Własna strona to połowa. Nowy temat: co dzieje się poza nią.”
+
+</Notes>
+
+---
+
+<Topic kicker="Temat 3 z 4" title="Poza własną stroną" note="Wzmianki o marce, platformy, które AI czyta, i technika" items="Jak AI wybiera źródła|Jak pisać fragmenty|Poza własną stroną|Pomiar" current="3" />
+
+<Notes>
+
+**W skrócie:** Okładka tematu 3 z 4: co poza własną stroną wpływa na to, czy AI wymieni markę, i czy boty AI w ogóle widzą stronę.
+
+**O czym mówisz:** Jedno zdanie: AI poleca firmy, o których piszą inni, a nie te, które najgłośniej mówią o sobie. Pokaż mapę: trzeci temat.
+
+**Co widać:** tytuł tematu, jedno zdanie o nim i mapa czterech tematów, trzeci podświetlony.
+
+**Czas:** 0,2 minuty.
+
+**Przejście:** „Ahrefs sprawdził, co łączy marki, które AI wymienia najczęściej.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 3 · Poza własną stroną">Wzmianki o marce ważą więcej niż linki</Head>
+
+| Czynnik | Związek z widocznością w Przeglądzie od AI |
+| --- | --- |
+| Wzmianki o marce w sieci | **0,66** |
+| Linki z nazwą marki w tekście linku | 0,53 |
+| Wyszukiwania nazwy marki | 0,39 |
+| Linki zwrotne (liczba domen) | 0,22 |
+| Reklama na nazwę marki | 0,22 |
+
+<Caption>Ahrefs, 75 tys. marek, maj 2025. W nowszej wersji badania najsilniejsze były wzmianki na YouTube.</Caption>
+
+<Notes>
+
+**W skrócie:** W badaniu 75 tysięcy marek najsilniej z obecnością w Przeglądach od AI wiązała się liczba wzmianek o marce w sieci, wyraźnie silniej niż linki. Reklama na własną nazwę prawie nie miała związku.
+
+**O czym mówisz:** Liczby to współczynnik korelacji: od 0 (brak związku) do 1 (pełny związek). Wzmianki o marce, czyli miejsca, gdzie ktoś pisze nazwę firmy, mają 0,66, a linki zwrotne tylko 0,22. To zmienia priorytety z bloku 4: dla AI ważne jest nie tylko „kto do nas linkuje”, ale „kto i gdzie o nas mówi”. Różnica między grupami jest ogromna: marki z najwyższej ćwiartki wzmianek miały średnio 169 obecności w Przeglądach od AI, a z następnej ćwiartki tylko 14. Kupienie reklamy na nazwę marki nic tu nie daje. W nowszym badaniu Ahrefs, obejmującym też ChatGPT i Tryb AI, najsilniejszy związek miały wzmianki na YouTube (około 0,74).
+
+**Co widać:** tabela pięciu czynników i ich korelacji z widocznością marki w Przeglądzie od AI; wzmianki na górze, reklama na dole.
+
+**Pojęcia:** Korelacja Spearmana to miara, jak bardzo dwie rzeczy rosną razem, liczona na kolejności, a nie na samych wartościach. Wzmianka o marce to nazwa firmy w tekście, z linkiem albo bez. Tekst linku, po angielsku anchor text, to klikalne słowa linku.
+
+**Pułapki:** korelacja to nie przyczyna: marki znane mają i wzmianki, i obecność w AI, bo są znane. Ale kierunek działań jest jasny: być tam, gdzie się o branży rozmawia. Badanie dotyczy głównie dużych marek i angielskich zapytań; około 26% marek nie miało żadnej obecności w Przeglądach od AI i je pominięto. **Źródła:** Ahrefs, „An Analysis of AI Overview Brand Visibility Factors (75K Brands Studied)” (maj 2025, ahrefs.com/blog/ai-overview-brand-correlation); Ahrefs, „AI brand visibility correlations” (ahrefs.com/blog/ai-brand-visibility-correlations).
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „Gdzie więc Szprycha powinna być wymieniana?”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 3 · Poza własną stroną">Gdzie Szprycha powinna być wymieniana</Head>
+
+<Tools>
+  <Tool name="Reddit i fora" tag="rozmowy">
+    Wątki „jaki serwis rowerowy we Wrocławiu?”. Odpowiada mechanik, pod swoim nazwiskiem i z informacją, gdzie pracuje.
+  </Tool>
+  <Tool name="Rankingi „najlepsze X”" tag="portale">
+    Lokalne portale i blogi z zestawieniami serwisów i sklepów rowerowych we Wrocławiu.
+  </Tool>
+  <Tool name="YouTube" tag="wideo">
+    „Przegląd e-bike’a krok po kroku” z warsztatu Szprychy, z nazwą i adresem w opisie.
+  </Tool>
+  <Tool name="Opinie i katalogi" tag="lokalnie">
+    Profil Firmy w Google, katalogi firm, mapy. Opinie, w których klienci opisują usługę.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** AI szuka firm tam, gdzie rozmawiają ludzie: na Reddicie i forach, w rankingach „najlepsze X”, na YouTube i w opiniach. Szprycha powinna tam być uczciwie: jako ekspert, który pomaga, a nie jako reklama.
+
+**O czym mówisz:** Reddit i fora: gdy ktoś pyta o serwis we Wrocławiu, odpowiedź mechanika z konkretną radą buduje wzmianki i zaufanie. Rankingi „najlepsze serwisy rowerowe we Wrocławiu”: AI bardzo chętnie cytuje takie zestawienia, więc warto zadbać, żeby lokalne portale wiedziały o Szprysze (to digital PR z bloku 4). YouTube: film z warsztatu to wzmianka, którą Google i AI czytają przez tytuł, opis i napisy. Opinie: AI streszcza opinie, więc liczy się, żeby klienci pisali, co zostało zrobione („wycentrowali koło w jeden dzień”), a nie tylko „polecam”.
+
+**Co widać:** cztery karty z miejscami, w których Szprycha powinna być wymieniana, i przykładem działania w każdym.
+
+**Pojęcia:** Digital PR to zdobywanie wzmianek i linków w mediach przez wartościowe informacje, dane i historie. Astroturfing to udawanie oddolnych opinii przez firmę, np. fałszywe konta polecające własny serwis.
+
+**Pułapki:** nie podszywaj się pod klientów i nie kupuj opinii. Reddit i fora usuwają ukrytą reklamę, a w Polsce fałszywe opinie to nieuczciwa praktyka rynkowa w świetle przepisów konsumenckich. Mechanik zawsze pisze, że pracuje w Szprysze. Jeden film i jeden wpis nic nie zmienią: to praca na miesiące, tak jak SEO.
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „Wszystko to na nic, jeśli boty AI nie mogą wejść na stronę.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 3 · Poza własną stroną">Kto z AI czyta Twoją stronę</Head>
+
+| Bot | Do czego służy | Jeśli zablokujesz w robots.txt |
+| --- | --- | --- |
+| Googlebot | indeks Google, także Przegląd od AI i Tryb AI | znikasz z Google, również z odpowiedzi AI |
+| Google-Extended | trening i odpowiedzi Gemini poza wyszukiwarką | nic nie zmienia w wyszukiwarce |
+| OAI-SearchBot | wyszukiwanie w ChatGPT | ChatGPT nie pokaże Cię w odpowiedziach |
+| GPTBot | trening modeli OpenAI | wypadasz z treningu, nie z wyszukiwania |
+| PerplexityBot | indeks Perplexity | Perplexity nie zindeksuje treści |
+
+<Notes>
+
+**W skrócie:** Każda firma AI ma osobne roboty do różnych celów. Blokując trening, nie trzeba blokować wyszukiwania. Dla firmy, która chce być polecana, najważniejsze to nie zablokować przez pomyłkę robotów wyszukiwania.
+
+**O czym mówisz:** Przejdź wiersz po wierszu. Googlebot zasila zwykłe wyniki i odpowiedzi AI w Google: nie ma osobnego bota dla Przeglądu od AI. Google-Extended to tylko zgoda na użycie treści do trenowania i ugruntowania Gemini poza wyszukiwarką; zablokowanie go nie usuwa strony z Przeglądu od AI. OpenAI rozdziela wyszukiwanie (OAI-SearchBot) od treningu (GPTBot): można powiedzieć „nie trenuj na mojej stronie, ale pokazuj mnie w ChatGPT”. Perplexity ma swój robot indeksujący. Do tego dochodzą roboty „na żądanie”, np. ChatGPT-User i Perplexity-User, które otwierają stronę, gdy użytkownik o to poprosi; według dokumentacji tych firm robots.txt może ich nie obowiązywać.
+
+**Co widać:** tabela pięciu robotów: do czego służy każdy i co się stanie, jeśli zablokujesz go w pliku robots.txt.
+
+**Pojęcia:** robots.txt to plik w głównym katalogu strony, w którym właściciel mówi robotom, gdzie mogą wchodzić. User-agent to nazwa, którą przedstawia się robot. Trening to uczenie modelu na tekstach; wyszukiwanie to pobieranie stron na bieżąco, żeby odpowiedzieć na pytanie.
+
+**Pułapki:** częsty błąd: firma hostingowa albo wtyczka bezpieczeństwa blokuje „wszystkie boty AI” i strona znika z ChatGPT. Sprawdź robots.txt i ustawienia zapory (np. Cloudflare ma przełącznik blokowania botów AI). Zmiana robots.txt działa w ChatGPT po około 24 godzinach. Cloudflare zarzucał Perplexity w 2025 roku omijanie robots.txt ukrytymi robotami; Perplexity temu zaprzeczał. **Źródła:** Google Search Central, „AI features and your website” i dokumentacja robotów Google, w tym Google-Extended (developers.google.com/search/docs/crawling-indexing/google-common-crawlers); OpenAI, „Overview of OpenAI Crawlers” (developers.openai.com/api/docs/bots); Perplexity, „Perplexity Crawlers” (docs.perplexity.ai).
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „Trzy krótkie sprawy techniczne, o które pytają klienci agencji.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 3 · Poza własną stroną">Technika: trzy rzeczy, które się liczą</Head>
+
+<Tools>
+  <Tool name="Treść w HTML" tag="JavaScript">
+    Główne boty AI nie uruchamiają JavaScriptu. Cennik doładowany skryptem jest dla nich pusty.
+  </Tool>
+  <Tool name="Świeżość" tag="aktualne">
+    AI cytuje treści średnio o 26% świeższe niż w zwykłych wynikach. Data aktualizacji i aktualne ceny.
+  </Tool>
+  <Tool name="llms.txt" tag="bez dowodów">
+    Google go nie używa. W badaniu 137 tys. stron 97% takich plików nikt nie odczytał.
+  </Tool>
+</Tools>
+
+<Notes>
+
+**W skrócie:** Treść musi być w kodzie HTML, a nie dopiero po uruchomieniu skryptów; aktualne treści mają lekką przewagę; plik llms.txt nie ma dowodów działania.
+
+**O czym mówisz:** Treść w HTML: badanie Vercel i MERJ z grudnia 2024 roku pokazało, że roboty OpenAI, Anthropic, Mety i ByteDance pobierają pliki JavaScript, ale ich nie uruchamiają. Jeśli cennik Szprychy wczytuje się skryptem z zewnętrznego systemu, AI go nie zobaczy. Sprawdzisz to prosto: w przeglądarce „Wyświetl źródło strony” i szukaj ceny. Świeżość: Ahrefs przeanalizował 17 milionów cytowań i cytowane strony były średnio o 25,7% „młodsze” niż strony w zwykłych wynikach; różnica jest umiarkowana, a średni wiek cytowanej strony to i tak prawie 3 lata. Wniosek: aktualizuj ceny i daty, ale nie zmieniaj samej daty bez zmiany treści. llms.txt: to plik z opisem strony dla modeli, zaproponowany w 2024 roku. Google mówi, że go nie używa, a Ahrefs w badaniu 137 tysięcy stron znalazł, że 97% takich plików nie zostało odczytanych przez żadnego bota AI.
+
+**Co widać:** trzy karty: treść w HTML, świeżość i llms.txt.
+
+**Pojęcia:** Renderowanie to uruchomienie kodu strony, żeby zobaczyć, co widzi człowiek. Strona renderowana po stronie serwera (SSR, Server-Side Rendering) wysyła gotowy HTML z treścią, więc każdy robot ją widzi. llms.txt to proponowany standard pliku w formacie Markdown z opisem strony dla modeli językowych.
+
+**Pułapki:** Googlebot uruchamia JavaScript, więc strona może dobrze działać w Google, a być pusta dla ChatGPT. Wokół llms.txt jest sporo szumu: nie szkodzi, ale nie obiecuj klientowi, że coś da. Część narzędzi dla programistów korzysta z takich plików przy dokumentacji, ale to nie wyszukiwanie. **Źródła:** Vercel, „The rise of the AI crawler” (grudzień 2024, vercel.com/blog/the-rise-of-the-ai-crawler); Ahrefs, „New Study: AI Assistants Prefer to Cite Fresher Content (17 Million Citations Analyzed)”; Ahrefs, „We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read” (ahrefs.com/blog/llmstxt-study); Search Engine Roundtable, „Google: No AI System Currently Uses LLMs.txt” (czerwiec 2025).
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „Ostatni temat: skąd mamy wiedzieć, czy to działa?”
+
+</Notes>
+
+---
+
+<Topic kicker="Temat 4 z 4" title="Pomiar" note="Ruch z AI w GA4, Search Console i to, co AI mówi o marce" items="Jak AI wybiera źródła|Jak pisać fragmenty|Poza własną stroną|Pomiar" current="4" />
+
+<Notes>
+
+**W skrócie:** Okładka tematu 4 z 4: jak zmierzyć ruch z AI i to, czy AI wymienia markę.
+
+**O czym mówisz:** Jedno zdanie: mierzymy dwie różne rzeczy, wizyty z AI i obecność marki w odpowiedziach, także gdy nikt nie kliknie. Pokaż mapę: ostatni temat.
+
+**Co widać:** tytuł tematu, jedno zdanie o nim i mapa czterech tematów, czwarty podświetlony.
+
+**Czas:** 0,2 minuty.
+
+**Przejście:** „Zacznijmy od narzędzi, które Szprycha już ma.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 4 · Pomiar">Ruch z AI w GA4 i Search Console</Head>
+
+<TwoCol>
+<Col label="GA4: wizyty z AI" panel>
+
+- Raport Pozyskiwanie ruchu, wymiar Źródło
+- chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com
+- ChatGPT dopisuje do linków `utm_source=chatgpt.com`
+- Własna grupa kanałów „AI”, żeby widzieć je razem
+
+</Col>
+<Col label="Search Console: Google" panel>
+
+- Przegląd od AI i Tryb AI są wliczone w typ „Internet”
+- Od 2026 roku osobny raport funkcji AI jako filtr tych danych
+- Liczą się wyświetlenia, nie tylko kliknięcia
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Wizyty z czatów AI widać w GA4 jako odesłania z ich domen; ChatGPT dodaje do linków parametr UTM. Odpowiedzi AI w Google są w Search Console wliczone w zwykły raport skuteczności, a od 2026 roku można je wyfiltrować w osobnym raporcie.
+
+**O czym mówisz:** GA4: w raporcie Pozyskiwanie ruchu ustaw wymiar „Źródło sesji” i szukaj domen czatów. ChatGPT od 2025 roku dopisuje do linków `utm_source=chatgpt.com`, więc te wizyty są łatwe do rozpoznania. Żeby widzieć wszystkie AI razem, tworzy się własną grupę kanałów z kanałem „AI” i regułą na źródło, np. wyrażenie regularne `chatgpt|perplexity|gemini|copilot|claude`. Search Console: Google wlicza Przegląd od AI i Tryb AI do typu wyszukiwania „Internet” od czerwca 2025 roku; w czerwcu 2026 doszedł raport skuteczności funkcji generatywnej AI, który jest filtrem tych samych danych, więc nie dodawaj go do sumy. Przy odpowiedziach AI patrz też na wyświetlenia: marka mogła zostać pokazana, nawet jeśli nikt nie kliknął.
+
+**Co widać:** po lewej co sprawdzić w GA4, po prawej co pokazuje Search Console.
+
+**Pojęcia:** GA4 (Google Analytics 4) to narzędzie Google do analityki ruchu na stronie. UTM to parametry dopisywane do adresu, które mówią analityce, skąd przyszła wizyta, np. `utm_source`. Grupa kanałów to sposób, w jaki GA4 dzieli ruch na kategorie (organiczny, płatny, odesłania); własna grupa pozwala dodać kategorię „AI”. Wyrażenie regularne (regex) to wzorzec dopasowania tekstu; pionowa kreska znaczy „albo”.
+
+**Pułapki:** część ruchu z AI trafia do „Direct”, czyli wejść bezpośrednich: aplikacje mobilne czatów nie zawsze przekazują, skąd przyszła wizyta, a parametry UTM ChatGPT okresowo znikały. Ruch z AI w GA4 jest więc zaniżony. Search Console nie pokazuje treści odpowiedzi AI ani tego, czy wymieniono markę bez linku. **Źródła:** Search Engine Roundtable, „ChatGPT Updates To Improve Tracking In Analytics With More UTM Parameters” (czerwiec 2025); Search Engine Land o danych Trybu AI w Search Console (czerwiec 2025, searchengineland.com/google-ai-mode-traffic-data-search-console-457076); Google Search Central Blog, „Introducing Search Generative AI performance reports in Search Console” (czerwiec 2026).
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „A co z AI, które nie daje kliknięcia? Najprostszy pomiar to arkusz.”
+
+</Notes>
+
+---
+
+<Head kicker="Temat 4 · Pomiar">Pomiar bez budżetu: 10 pytań co miesiąc</Head>
+
+| Pytanie klienta | ChatGPT | Tryb AI | Perplexity | Kogo cytuje zamiast nas |
+| --- | --- | --- | --- | --- |
+| najlepszy serwis rowerowy we Wrocławiu | tak | nie | tak | ranking w lokalnym portalu |
+| naprawa roweru elektrycznego Wrocław | nie | nie | tak | wątek na forum |
+| gdzie kupić gravela we Wrocławiu | nie | tak | nie | duży sklep internetowy |
+
+<Caption>Dane przykładowe. Te same pytania, te same AI, raz w miesiącu, w trybie prywatnym. Liczy się trend, nie jeden wynik.</Caption>
+
+<Notes>
+
+**W skrócie:** Najprostszy pomiar obecności w AI to arkusz: 10 pytań, które zadają klienci, sprawdzanych co miesiąc w kilku AI, z zapisem, czy marka padła i kogo AI cytuje zamiast niej.
+
+**O czym mówisz:** Wybierz z klientem 10 pytań: usługowe („naprawa roweru elektrycznego Wrocław”), porównawcze („najlepszy serwis rowerowy”), zakupowe („gdzie kupić gravela”). Raz w miesiącu zadaj je w ChatGPT, Trybie AI i Perplexity, w oknie prywatnym, i zapisz dwie rzeczy: czy Szprycha padła i jakie źródła AI podało. Ta druga kolumna jest najcenniejsza: mówi, gdzie Szprycha powinna być wymieniona. Jeśli AI cytuje ranking w lokalnym portalu, celem digital PR jest ten portal. Wróć do wyników z haka na początku: to był pierwszy wiersz takiego arkusza.
+
+**Co widać:** przykładowy arkusz z trzema pytaniami: czy Szprycha pojawiła się w każdym z trzech AI i jakie źródło AI cytowało zamiast niej.
+
+**Pojęcia:** Udział w głosie, po angielsku share of voice, to część odpowiedzi w danej kategorii, w których pada nasza marka, w porównaniu z konkurencją. Prompt to polecenie lub pytanie wpisane do AI.
+
+**Pułapki:** odpowiedzi AI są losowe: to samo pytanie zadane dwa razy może dać inne firmy. Dlatego mierz trend z wielu miesięcy, a nie pojedynczy wynik, i nie obiecuj klientowi „miejsca w ChatGPT”. Wartości w tabeli są przykładowe, nie są wynikiem prawdziwego sprawdzenia.
+
+**Czas:** 1,5 minuty.
+
+**Przejście:** „To samo, tylko automatycznie i na tysiącach pytań, robią narzędzia. Pokażę jedno na żywo.”
+
+</Notes>
+
+---
+
+<Topic kicker="Temat 4 · Pokaz na żywo" title="Ahrefs Brand Radar" note="Kogo AI wymienia w branży rowerowej i na jakie strony się powołuje" />
+
+<Notes>
+
+**W skrócie:** Okładka krótkiego pokazu na żywo w Ahrefs Brand Radar: jak sprawdzić, które marki AI wymienia w danej branży, w których AI i na podstawie jakich stron.
+
+**O czym mówisz:** Pokaż w tej kolejności. 1. Ahrefs → Brand Radar, wpisz markę z branży rowerowej, np. sklep, który pojawił się w haku na początku, i dodaj dwóch konkurentów. 2. Przełącz platformy: Przegląd od AI, Tryb AI, ChatGPT, Perplexity, Gemini, Copilot; pokaż, że widoczność w każdym AI jest inna. 3. Wzmianki i udział w głosie: jaka część odpowiedzi w tej kategorii wymienia każdą markę. 4. Cytowane domeny i strony: z jakich stron AI bierze informacje o tych markach; to gotowa lista celów dla digital PR. 5. Konkretne odpowiedzi AI: kliknij jedną i przeczytaj, co AI mówi o marce. Na koniec zapytaj grupę: gdzie Szprycha powinna być, żeby pojawić się w tych odpowiedziach?
+
+**Co widać:** nazwa narzędzia i jedno zdanie o tym, co sprawdzimy. Reszta dzieje się na udostępnionym ekranie.
+
+**Pojęcia:** Brand Radar to narzędzie Ahrefs, które śledzi wzmianki i cytowania marek w odpowiedziach AI na podstawie dużej bazy pytań i zapytań. Indeks oparty na promptach to zbiór pytań zadawanych czatom; indeks oparty na zapytaniach to frazy, przy których Google pokazuje odpowiedź AI.
+
+**Pułapki:** baza pytań w Brand Radar jest głównie angielska, więc dla małych polskich marek danych może być mało; sprawdź przed zajęciami, czy wybrana marka ma wyniki, i przygotuj zapasową, np. dużego producenta rowerów. To płatne narzędzie: pokazujesz je na koncie prowadzącego, studenci mają na co dzień darmowy ręczny arkusz z poprzedniego slajdu. Jeśli brakuje czasu, pomiń pokaz i powiedz jednym zdaniem, co robi narzędzie. **Źródło:** Ahrefs, opis narzędzia (ahrefs.com/brand-radar).
+
+**Czas:** 4 minuty.
+
+**Przejście:** „Na koniec rozprawmy się z kilkoma mitami.”
+
+</Notes>
+
+---
+
+<Head kicker="Na koniec">Trzy mity o pisaniu pod AI</Head>
+
+| Mit | Co mówią dane |
+| --- | --- |
+| „SEO umarło” | AI szuka w indeksie wyszukiwarek, a ruch z wyszukiwarek wciąż jest dziesiątki razy większy niż z AI |
+| „llms.txt to robots.txt dla AI” | Google go nie używa, 97% takich plików nikt nie odczytał |
+| „Pisz dla AI, nie dla ludzi” | upychanie fraz obniża widoczność w AI, a Google karze masowe treści bez wartości |
+
+<Notes>
+
+**W skrócie:** SEO nie umarło, bo AI szuka w indeksach wyszukiwarek; llms.txt nie ma dowodów działania; pisanie „pod AI” kosztem ludzi szkodzi i w AI, i w Google.
+
+**O czym mówisz:** Mit pierwszy: odpowiedzi AI bazują na wyszukiwaniu, a ruch z AI to wciąż poniżej 1% odesłań według BrightEdge. Dobre SEO z całego dnia jest fundamentem także dla AI. Mit drugi: llms.txt bywa sprzedawany jako „robots.txt dla AI”; nie ma dowodów, że jakikolwiek duży system wyszukiwania z niego korzysta. Mit trzeci: tekst pisany „dla AI”, z powtarzanymi frazami i bez faktów, w eksperymencie GEO tracił widoczność, a w Google masowe tworzenie stron bez wartości to naruszenie zasad, niezależnie od tego, czy pisze człowiek, czy AI. Wszystko, co działa w AI, czyli konkret, liczby, źródła, jasna struktura, pomaga też człowiekowi.
+
+**Co widać:** tabela trzech mitów i tego, co na ich temat mówią dane.
+
+**Pojęcia:** Skalowane nadużycie treści, po angielsku scaled content abuse, to w zasadach Google masowe tworzenie stron bez wartości dla ludzi, głównie po to, żeby manipulować wynikami.
+
+**Pułapki:** nie mów „AI nic nie zmienia”: zmienia, ile osób klika i co liczy się poza stroną (wzmianki). Uczciwa wersja brzmi: fundament jest ten sam, akcenty się przesuwają. **Źródła:** BrightEdge, raport o wizytach z wyszukiwania AI w 2025 roku (brightedge.com/resources/research-reports/ai-search-visits-in-surging-2025); Ahrefs, „We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read”; Aggarwal i in., „GEO: Generative Engine Optimization” (KDD 2024); Google Search Central, zasady dotyczące spamu, „Scaled content abuse”.
+
+**Czas:** 1 minuta.
+
+**Przejście:** „Wszystko z tego wykładu w dziesięciu punktach.”
+
+</Notes>
+
+---
+
+<Head kicker="Na koniec">Lista kontrolna: 10 punktów</Head>
+
+<TwoCol>
+<Col>
+
+1. Strona w indeksie Google i Binga
+2. Boty wyszukiwania AI nie są zablokowane
+3. Kluczowe treści w HTML, bez czekania na skrypt
+4. Nagłówki jako pytania klientów
+5. Odpowiedź w pierwszym zdaniu
+
+</Col>
+<Col>
+
+6. Liczby, ceny, źródła i cytaty
+7. Pełna nazwa, NAP i dane strukturalne
+8. Kroki, tabele, pytania i odpowiedzi
+9. Wzmianki: fora, rankingi, YouTube, opinie
+10. Pomiar: GA4, Search Console i 10 pytań
+
+</Col>
+</TwoCol>
+
+<Notes>
+
+**W skrócie:** Dziesięć punktów, które można sprawdzić na każdej stronie: od tego, czy AI w ogóle ją widzi, przez to, jak napisane są fragmenty, po wzmianki i pomiar.
+
+**O czym mówisz:** Przeczytaj listę w trzech grupach. Punkty 1–3: czy AI w ogóle może znaleźć i przeczytać stronę. Punkty 4–8: czy fragmenty dają się wyciąć i zacytować. Punkty 9–10: co poza stroną i jak sprawdzić efekty. Powiedz, że to dobra lista do audytu własnej firmy albo klienta: każdy punkt da się sprawdzić w kilka minut.
+
+**Co widać:** dziesięć ponumerowanych punktów w dwóch kolumnach.
+
+**Pojęcia:** Bing to wyszukiwarka Microsoftu; z jego wyników korzystają m.in. Copilot i część innych narzędzi AI, więc warto dodać stronę do Bing Webmaster Tools. Audyt to sprawdzenie strony według listy kryteriów.
+
+**Pułapki:** lista nie gwarantuje, że AI wymieni markę: odpowiedzi zależą od pytania, konkurencji i losowości modelu. Zwiększa szanse i porządkuje pracę, tak jak SEO.
+
+**Czas:** 1 minuta.
+
+**Przejście:** „Teraz wasza kolej. Trzy minuty.”
+
+</Notes>
+
+---
+
+<Ask kicker="Zadanie · 3 minuty" title="Sprawdźcie swoją firmę w ChatGPT i Perplexity" lead="Zapytajcie jak klient: „najlepszy [usługa] w [mieście]”. Czy Wasza firma pada? Kogo AI poleca i na jakie strony się powołuje? Jedno zdanie na czat." />
+
+<Notes>
+
+**W skrócie:** Krótkie zadanie na zakończenie: każdy sprawdza swoją firmę (albo firmę, w której pracuje lub chciałby pracować) w dwóch AI i pisze na czacie jedno zdanie o wyniku.
+
+**O czym mówisz:** Poproś, żeby pytanie było takie, jakie zadałby klient, bez nazwy firmy, np. „najlepsza szkoła językowa we Wrocławiu dla dorosłych”. Po trzech minutach przeczytaj kilka odpowiedzi z czatu i dla każdej zapytaj: jakie źródło AI podało i jak Wasza firma mogłaby się tam znaleźć? To jest pierwszy wiersz arkusza 10 pytań.
+
+**Co widać:** polecenie zadania i trzy pytania, na które odpowiadają uczestnicy.
+
+**Pojęcia:** Zapytanie niebrandowe to pytanie bez nazwy firmy, np. „serwis rowerowy Wrocław”; brandowe zawiera nazwę, np. „Szprycha opinie”. Do pomiaru widoczności w AI ważniejsze są niebrandowe, bo pokazują, czy AI poleca firmę komuś, kto jej jeszcze nie zna.
+
+**Pułapki:** osoby bez firmy niech sprawdzą Szprychę z zajęć albo ulubioną lokalną firmę. Jeśli ktoś nie ma konta w ChatGPT, wystarczy Perplexity albo Tryb AI w Google bez logowania. Nie oceniaj firm uczestników publicznie; pytaj o źródła, a nie o to, czy firma „wypadła źle”.
+
+**Czas:** 4 minuty z omówieniem.
+
+**Przejście:** wracasz do planu dnia: następny slajd w decku SEO albo przerwa.
+
+</Notes>

@@ -34,4 +34,6 @@ export function gtmScenarioList(lang: Lang): GtmScenarioSummary[] {
 export const GTM_PRESETS: { id: string; label: string; scenarios: string[] }[] = [
   { id: "sma-piksele", label: "Social media Ads: piksele i konwersje (Meta, naprawa, trzy platformy)", scenarios: ["gtm-meta-szprycha", "gtm-meta-fix-szprycha", "gtm-three-szprycha"] },
   { id: "asm-start", label: "Analityka social media: UTM, GA4 od zera, zakup, naprawa", scenarios: ["gtm-utm-lumi", "gtm-ga4-lumi", "gtm-ga4-shop-lumi", "gtm-ga4-fix-lumi"] },
+  // Praktyczny e-marketing (PWr), deck pem-ppc, blok 4: ćwiczenie 4 i naprawa kontenera dla szybszych.
+  { id: "pwr-pomiar", label: "PWr PPC, blok 4: trzy platformy + naprawa kontenera", scenarios: ["gtm-three-szprycha", "gtm-meta-fix-szprycha"] },
 ];

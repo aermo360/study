@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.75.0] - 2026-12-05
+
+### Added
+- Deck pem-llm „Teksty, które cytuje AI” (27 slajdów, ok. 28 min, folder PWr, między dniem SEO a PPC): jak AI wybiera źródła (RAG, query fan-out, porównanie fragmentów), jak pisać fragmenty do cytowania (odpowiedź na początku, wyniki badania GEO, encje, formaty, przed i po na akapicie Szprychy), wzmianki o marce i boty AI, pomiar w GA4 i Search Console, pokaz Ahrefs Brand Radar, mity i lista kontrolna. Liczby ze źródłami w notatkach. W pem-seo notatka przy „Wyszukiwanie z AI” wskazuje rozszerzenie.
+- Menedżer tagów: zestaw „PWr PPC, blok 4: trzy platformy + naprawa kontenera”.
+
 ## [0.74.0] - 2026-12-05
 
 ### Changed
