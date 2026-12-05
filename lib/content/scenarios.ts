@@ -25,7 +25,7 @@ export type ContentCheck = {
 
 export type ContentScenario = {
   id: string;
-  kind: "keywords" | "page" | "article" | "decide" | "snippets";
+  kind: "keywords" | "page" | "article" | "decide" | "snippets" | "upload";
   title: string;
   lead: string;
   minutes: number;
@@ -50,7 +50,7 @@ export type ContentScenario = {
 };
 
 export type PublicContentScenario = Omit<ContentScenario, "reference" | "checks" | "accepted">;
-export type ContentScenarioSummary = { id: string; title: string; lead: string; kind: ContentScenario["kind"]; minutes: number; maxPoints: number; /** Blok dnia (= „Ćwiczenie N” na slajdach). */ block?: number; /** Dodatek dla szybszych. */ extra?: boolean };
+export type ContentScenarioSummary = { id: string; title: string; lead: string; kind: ContentScenario["kind"]; minutes: number; maxPoints: number; /** Blok dnia (= „Ćwiczenie N” na slajdach). */ block?: number; /** Dodatek dla szybszych. */ extra?: boolean; /** Własny numer ćwiczenia, np. „Ćwiczenie 1b”. */ label?: string };
 
 export function publicContentScenario(s: ContentScenario): PublicContentScenario {
   const p: Partial<ContentScenario> = { ...s };

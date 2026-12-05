@@ -9,6 +9,7 @@ import type { ContentHome, OpenResult, ProgressResult, PublishResult, SaveResult
 import * as data from "@/lib/content/data";
 import { gradeDoc, progressOf, withPublishPenalty } from "@/lib/content/grade";
 import { publicContentScenario, type ContentScenario } from "@/lib/content/scenarios";
+import type { ContentDoc } from "@/lib/content/model";
 import { parseDoc, versionMetaSchema } from "@/lib/content/schema";
 import { contentScenario, contentSummary } from "@/lib/content/server";
 import { CODE_RE } from "@/lib/game/clock";
@@ -35,6 +36,13 @@ function blocked(session: GameSessionRow): string | null {
   if (status === "paused") return "Pauza: słuchamy prowadzącego.";
   if (status === "finished") return "Czas minął. Wyniki zostały zapisane.";
   return null;
+}
+
+/** Zadanie z plikami: ocena liczy tylko pliki, które gracz naprawdę wgrał w tym zadaniu (id w dokumencie da się podrobić). */
+async function withOwnFiles(ctx: Ctx, s: ContentScenario, doc: ContentDoc): Promise<ContentDoc> {
+  if (s.kind !== "upload" || !doc.upload) return doc;
+  const own = await data.fileIdsOf(ctx.player.id, s.id);
+  return { ...doc, upload: { ...doc.upload, files: doc.upload.files.filter((f) => own.has(f.id)) } };
 }
 
 const expired = () => fail("Sesja wygasła. Dołącz ponownie kodem i PIN-em.");
@@ -106,9 +114,10 @@ export async function contentPublish(code: string, scenarioId: string, draft: un
   if (!takeAttempt(`content-publish:${ctx.player.id}`, 8, 60_000)) return fail("Za dużo oddań naraz. Odczekaj minutę.");
   const s = scenarioOf(ctx, scenarioId);
   if (!s) return missing();
-  const doc = parseDoc(draft);
+  const parsed = parseDoc(draft);
   const m = versionMetaSchema.safeParse(meta);
-  if (!doc || !m.success) return fail("Nieprawidłowe dane pracy.");
+  if (!parsed || !m.success) return fail("Nieprawidłowe dane pracy.");
+  const doc = await withOwnFiles(ctx, s, parsed);
 
   const row = await data.ensureWorkspace(ctx.session.id, ctx.player.id, s);
   const grade = withPublishPenalty(gradeDoc(s, doc), row.publishes + 1, s.maxPoints);
@@ -154,5 +163,5 @@ export async function contentProgress(code: string, scenarioId: string, draft: u
   if (!s) return missing();
   const doc = parseDoc(draft);
   if (!doc) return fail("Nieprawidłowe dane pracy.");
-  return { ok: true, steps: progressOf(s, doc) };
+  return { ok: true, steps: progressOf(s, await withOwnFiles(ctx, s, doc)) };
 }

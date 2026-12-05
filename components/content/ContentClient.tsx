@@ -23,6 +23,7 @@ const KIND: Record<string, string> = {
   article: "Brief i artykuł",
   decide: "Decyzje na kartach",
   snippets: "Wyniki w Google",
+  upload: "Pomelli i pliki",
 };
 /** Bloki dnia: te same nazwy co na mapie dnia w prezentacji. */
 const BLOCKS: Record<number, string> = {
@@ -47,6 +48,19 @@ export function gameContentBackend(code: string, player = ""): ContentBackend {
     publish: (id, draft, meta) => contentPublish(code, id, draft, meta),
     reset: (id) => contentReset(code, id),
     progress: (id, draft) => contentProgress(code, id, draft),
+    upload: async (id, file, name) => {
+      const form = new FormData();
+      form.set("scenario", id);
+      form.set("file", file, name);
+      try {
+        const r = await fetch(`/gra/${encodeURIComponent(code)}/plik`, { method: "POST", body: form });
+        const j = (await r.json().catch(() => null)) as { ok: true; id: string } | { ok: false; error: string } | null;
+        return j ?? { ok: false, error: r.status === 413 ? "Plik jest za duży." : "Nie udało się wgrać pliku." };
+      } catch {
+        return { ok: false, error: "Brak połączenia z serwerem: spróbuj za chwilę.", offline: true };
+      }
+    },
+    fileUrl: (fileId) => (fileId.startsWith("wzor-") || fileId.startsWith("local-") ? null : `/gra/${encodeURIComponent(code)}/plik/${fileId}`),
   };
 }
 
@@ -216,7 +230,7 @@ export function ContentClient({ code }: { code: string }) {
                         {s.block
                           ? s.extra
                             ? `Dla szybszych · ${KIND[s.kind] ?? s.kind}`
-                            : `Ćwiczenie ${s.block} · ${KIND[s.kind] ?? s.kind}`
+                            : `${s.label ?? `Ćwiczenie ${s.block}`} · ${KIND[s.kind] ?? s.kind}`
                           : (KIND[s.kind] ?? s.kind)}
                       </span>
                       <h3>{s.title}</h3>

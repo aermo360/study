@@ -1,7 +1,7 @@
 /** Dostęp do bazy symulatora SEO i treści (obszary robocze uczniów, ustawienia sesji). Tylko serwer. */
 import "server-only";
-import { and, asc, eq, sql } from "drizzle-orm";
-import { contentSessionConfig, contentWorkspaces, gameAnswers, type ContentVersion } from "@/db/schema";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { contentFiles, contentSessionConfig, contentWorkspaces, gameAnswers, type ContentVersion } from "@/db/schema";
 import { db } from "@/lib/db";
 import { invalidateStandings } from "@/lib/game/data";
 import type { Grade } from "../ads/model";
@@ -124,4 +124,43 @@ export async function recordContentPoints(sessionId: number, playerId: number, s
       set: { status: "solved", points: grade.points, score: grade.pct, attempts, finishedAt: now },
     });
   invalidateStandings(sessionId);
+}
+
+/* ------------------------------------------------------------------ pliki studentów (zadanie z Pomelli) */
+
+export type ContentFileMeta = { id: string; playerId: number; scenarioId: string; name: string; mime: string; size: number; createdAt: Date };
+
+export async function insertFile(f: { id: string; sessionId: number; playerId: number; scenarioId: string; name: string; mime: string; data: Buffer }): Promise<void> {
+  await db.insert(contentFiles).values({ ...f, size: f.data.length });
+}
+
+export async function fileCount(playerId: number, scenarioId: string): Promise<number> {
+  const [row] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(contentFiles)
+    .where(and(eq(contentFiles.playerId, playerId), eq(contentFiles.scenarioId, scenarioId)));
+  return row?.n ?? 0;
+}
+
+/** Id plików gracza w zadaniu: ocena liczy tylko pliki, które naprawdę wgrał. */
+export async function fileIdsOf(playerId: number, scenarioId: string): Promise<Set<string>> {
+  const rows = await db
+    .select({ id: contentFiles.id })
+    .from(contentFiles)
+    .where(and(eq(contentFiles.playerId, playerId), eq(contentFiles.scenarioId, scenarioId)));
+  return new Set(rows.map((r) => r.id));
+}
+
+export async function fileOf(id: string) {
+  const [row] = await db.select().from(contentFiles).where(eq(contentFiles.id, id));
+  return row ?? null;
+}
+
+/** Galeria w panelu: same metadane, bez bajtów. */
+export async function filesOfSession(sessionId: number): Promise<ContentFileMeta[]> {
+  return db
+    .select({ id: contentFiles.id, playerId: contentFiles.playerId, scenarioId: contentFiles.scenarioId, name: contentFiles.name, mime: contentFiles.mime, size: contentFiles.size, createdAt: contentFiles.createdAt })
+    .from(contentFiles)
+    .where(eq(contentFiles.sessionId, sessionId))
+    .orderBy(desc(contentFiles.createdAt));
 }

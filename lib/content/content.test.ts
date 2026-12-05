@@ -186,6 +186,7 @@ describe("plan dnia PWr", () => {
     const { CONTENT_PRESETS, CONTENT_SCENARIO_LIST } = await import("./registry");
     expect(CONTENT_SCENARIO_LIST.map((s) => [s.id, s.block, !!s.extra])).toEqual([
       ["seo-article", 1, false],
+      ["c-pomelli", 1, false],
       ["seo-keywords", 2, false],
       ["seo-page", 3, false],
       ["seo-snippets", 3, true],
@@ -198,5 +199,34 @@ describe("plan dnia PWr", () => {
     expect(s.decide!.map((d) => d.id)).toEqual(["reviews", "nap", "gsc"]);
     expect(gradeDoc(s, s.reference).pct).toBe(100);
     expect(contentScenario("c-zmot")).toBeDefined();
+  });
+});
+
+describe("zadanie z plikami (Pomelli)", () => {
+  it("bez plików nie ma punktów za DNA i kreację, z plikami jest 100%", () => {
+    const s = contentScenario("c-pomelli")!;
+    const d = clone(s.reference);
+    d.upload!.files = [];
+    expect(failing("c-pomelli", d)).toEqual(["creative", "dna"]);
+    expect(gradeDoc(s, s.reference).pct).toBe(100);
+  });
+  it("adres strony: domena z kropką", async () => {
+    const { URL_RE } = await import("./pomelli");
+    expect(URL_RE.test("szprycha.pl")).toBe(true);
+    expect(URL_RE.test("https://www.sklep-rowerowy.com.pl/o-nas")).toBe(true);
+    expect(URL_RE.test("szprycha")).toBe(false);
+  });
+  it("dokument przyjmuje tylko id plików w bezpiecznym formacie", async () => {
+    const { parseDoc } = await import("./schema");
+    const ok = { upload: { url: "", prompt: "", fix: "", files: [{ id: "6f1c2a8e-1b2c-4d5e-8f90-123456789abc", name: "a.jpg", kind: "dna" }] } };
+    expect(parseDoc(ok)).not.toBeNull();
+    expect(parseDoc({ upload: { ...ok.upload, files: [{ id: "../../etc", name: "a", kind: "dna" }] } })).toBeNull();
+  });
+  it("typ pliku po bajtach", async () => {
+    const { imageMime, cleanName } = await import("./files");
+    expect(imageMime(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]))).toBe("image/jpeg");
+    expect(imageMime(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))).toBe("image/png");
+    expect(imageMime(new TextEncoder().encode("<svg onload=alert(1)>"))).toBeNull();
+    expect(cleanName("C:\\x\\<b>post.png")).toBe("bpost.png");
   });
 });

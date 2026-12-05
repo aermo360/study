@@ -3,7 +3,7 @@ import { PhonePage, SerpSnippet } from "@/components/content/preview";
 import { GradeView } from "@/components/gtm/GtmWorkspace";
 import type { Grade } from "@/lib/ads/model";
 import { KEYWORD_ROWS, PAGES } from "@/lib/content/keywords";
-import { INTENT_LABELS, answerKey, itemFields, optionLabel, type ArticleDoc, type ContentDoc, type DecideSection, type Intent, type KeywordDoc, type PageDoc, type SnippetPage } from "@/lib/content/model";
+import { INTENT_LABELS, answerKey, itemFields, optionLabel, type ArticleDoc, type ContentDoc, type DecideSection, type Intent, type KeywordDoc, type PageDoc, type SnippetPage, type UploadDoc } from "@/lib/content/model";
 import type { ContentScenario } from "@/lib/content/scenarios";
 
 const GRADE_NOTE = "Ocena sprawdza te same punkty co audyt na żywo.";
@@ -259,7 +259,40 @@ function SnippetsReadonly({ pages, doc }: { pages: SnippetPage[]; doc: ContentDo
 }
 
 /** Praca studenta tylko do odczytu (panel prowadzącego): ocena i to, co oddał (frazy, podstrona albo brief z artykułem). */
-export function ContentReadonly({ kind, sections, pages, reference, accepted, doc, grade, maxPoints, draftOnly }: { kind: ContentScenario["kind"]; sections?: DecideSection[]; pages?: SnippetPage[]; reference?: ContentDoc; accepted?: Record<string, string[]>; doc: ContentDoc; grade: Grade | null; maxPoints: number; draftOnly: boolean }) {
+function UploadReadonly({ doc, fileBase }: { doc: UploadDoc; fileBase?: string }) {
+  return (
+    <Section title="Kampania w Pomelli">
+      <dl className="gtm-small" style={{ display: "grid", gridTemplateColumns: "max-content 1fr", gap: "6px 14px", margin: "0 0 14px" }}>
+        <dt className="gtm-muted">Strona</dt>
+        <dd style={{ margin: 0 }}>{doc.url || "—"}</dd>
+        <dt className="gtm-muted">Polecenie</dt>
+        <dd style={{ margin: 0 }}>{doc.prompt || "—"}</dd>
+        <dt className="gtm-muted">Co poprawił(a)</dt>
+        <dd style={{ margin: 0 }}>{doc.fix || "—"}</dd>
+      </dl>
+      <div className="up-thumbs">
+        {doc.files.length === 0 && <p className="gtm-small gtm-muted">Bez plików.</p>}
+        {doc.files.map((f) => (
+          <figure key={f.id} className="up-thumb up-thumb--big">
+            {fileBase && !f.id.startsWith("wzor-") ? (
+              <a href={`${fileBase}/${f.id}`} target="_blank" rel="noreferrer">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${fileBase}/${f.id}`} alt={f.name} />
+              </a>
+            ) : (
+              <div className="up-thumb__none">🖼️</div>
+            )}
+            <figcaption>
+              <span>{f.kind === "dna" ? "Business DNA" : "Kreacja"} · {f.name}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function ContentReadonly({ kind, sections, pages, reference, accepted, doc, grade, maxPoints, draftOnly, fileBase }: { kind: ContentScenario["kind"]; sections?: DecideSection[]; pages?: SnippetPage[]; reference?: ContentDoc; accepted?: Record<string, string[]>; doc: ContentDoc; grade: Grade | null; maxPoints: number; draftOnly: boolean; /** Adres plików studenta, np. /panel/gra/12/plik. */ fileBase?: string }) {
   return (
     <div className="gtm-root ct-root" style={{ minHeight: 0, background: "transparent" }}>
       {draftOnly && <div className="gtm-msg">Student jeszcze nie oddał pracy: poniżej szkic z obszaru roboczego.</div>}
@@ -273,6 +306,7 @@ export function ContentReadonly({ kind, sections, pages, reference, accepted, do
       {kind === "article" && doc.article && <ArticleReadonly doc={doc.article} />}
       {kind === "decide" && sections && <DecideReadonly sections={sections} doc={doc} reference={reference ?? {}} accepted={accepted} />}
       {kind === "snippets" && pages && <SnippetsReadonly pages={pages} doc={doc} />}
+      {kind === "upload" && doc.upload && <UploadReadonly doc={doc.upload} fileBase={fileBase} />}
     </div>
   );
 }

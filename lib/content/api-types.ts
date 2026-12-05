@@ -22,6 +22,10 @@ export type ContentBackend = {
   progress: (scenarioId: string, draft: ContentDoc) => Promise<ProgressResult>;
   local?: boolean;
   localKey?: string;
+  /** Zadanie z plikami: wysłanie zmniejszonego obrazka; zwraca id pliku. */
+  upload?: (scenarioId: string, file: Blob, name: string) => Promise<{ ok: true; id: string } | Fail>;
+  /** Adres podglądu pliku (null, gdy pliku nie da się pokazać, np. wzorzec albo plik z innej karty w piaskownicy). */
+  fileUrl?: (id: string) => string | null;
 };
 
 export type ContentHome = { scenarios: (ContentScenarioSummary & { status: "new" | "draft" | "published"; pct: number | null; points: number | null })[] };

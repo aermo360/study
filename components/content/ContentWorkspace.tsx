@@ -10,9 +10,12 @@ import type { ContentBackend, OpenedContent } from "@/lib/content/api-types";
 import type { StepProgress } from "@/lib/content/grade";
 import type { ContentDoc } from "@/lib/content/model";
 import { DecideView, SnippetsView } from "./decide-views";
+import { UploadView } from "./upload-view";
 import { ArticleView, KeywordsView, PageView } from "./views";
 
-const GRADE_NOTE = "Ocena sprawdza te same punkty co audyt na żywo (w zadaniu z frazami: intencje, klastry, podstrony i priorytety; w zadaniach na kartach: odpowiedzi na kartach).";
+const EMPTY_UPLOAD = { url: "", prompt: "", fix: "", files: [] };
+
+const GRADE_NOTE = "Ocena sprawdza te same punkty co audyt na żywo (w zadaniu z frazami: intencje, klastry, podstrony i priorytety; w zadaniach na kartach: odpowiedzi na kartach; w zadaniu z Pomelli: komplet pól i plików, a pliki ogląda prowadzący).";
 
 export function ContentWorkspace({ backend, opened, onBack, extra, onChanged }: { backend: ContentBackend; opened: OpenedContent; onBack?: () => void; extra?: ReactNode; onChanged?: () => void }) {
   const ws = useSimWorkspace<ContentDoc, never>({ backend, opened, onChanged, prefix: "study-content-draft" });
@@ -127,6 +130,9 @@ export function ContentWorkspace({ backend, opened, onBack, extra, onChanged }: 
         {s.kind === "page" && d.page && <PageView doc={d.page} start={s.start.page!} onChange={(p) => ws.setDoc((x) => ({ ...x, page: p }))} onShow={show} />}
         {s.kind === "article" && d.article && <ArticleView doc={d.article} start={s.start.article!} paa={s.paa ?? []} onChange={(a) => ws.setDoc((x) => ({ ...x, article: a }))} onShow={show} />}
         {s.kind === "decide" && <DecideView sections={s.decide ?? []} doc={d.decide ?? { answers: {} }} onChange={(v) => ws.setDoc((x) => ({ ...x, decide: v }))} />}
+        {s.kind === "upload" && (
+          <UploadView doc={d.upload ?? EMPTY_UPLOAD} backend={backend} scenarioId={s.id} update={(fn) => ws.setDoc((x) => ({ ...x, upload: fn(x.upload ?? EMPTY_UPLOAD) }))} />
+        )}
         {s.kind === "snippets" && <SnippetsView pages={s.snippetPages ?? []} doc={d.snippets ?? { items: {} }} onChange={(v) => ws.setDoc((x) => ({ ...x, snippets: v }))} />}
       </main>
 

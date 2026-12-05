@@ -66,10 +66,19 @@ export function sandboxContentBackend(): ContentBackend {
       clearContent(id);
       return contentSandboxOpen(id, null);
     },
+    // Piaskownica: plik zostaje tylko w tej karcie przeglądarki (nic nie trafia na serwer).
+    upload: async (_id, file) => {
+      const id = `local-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      LOCAL_FILES.set(id, URL.createObjectURL(file));
+      return { ok: true, id };
+    },
+    fileUrl: (id) => LOCAL_FILES.get(id) ?? null,
   };
 }
 
-const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł", decide: "Decyzje na kartach", snippets: "Wyniki w Google" };
+const LOCAL_FILES = new Map<string, string>();
+
+const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł", decide: "Decyzje na kartach", snippets: "Wyniki w Google", upload: "Pomelli i pliki" };
 
 function hashScenario(): string | null {
   const m = /[#&]s=([a-z0-9-]+)/.exec(window.location.hash);

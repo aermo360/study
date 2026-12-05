@@ -3,6 +3,7 @@ import {
   type AnyPgColumn,
   boolean,
   check,
+  customType,
   date,
   index,
   integer,
@@ -600,3 +601,31 @@ export const contentSessionConfig = pgTable("content_session_config", {
   rev: integer("rev").notNull().default(0),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Bajty obrazka w bazie (bytea). */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType() {
+    return "bytea";
+  },
+});
+
+/** Pliki wgrane przez studentów w symulatorze SEO i treści (zadanie z Pomelli): zmniejszone obrazki JPEG/PNG/WebP. */
+export const contentFiles = pgTable(
+  "content_files",
+  {
+    id: text("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    playerId: integer("player_id")
+      .notNull()
+      .references(() => gamePlayers.id, { onDelete: "cascade" }),
+    scenarioId: text("scenario_id").notNull(),
+    name: text("name").notNull(),
+    mime: text("mime").notNull(),
+    size: integer("size").notNull(),
+    data: bytea("data").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("content_files_player_scenario_idx").on(t.playerId, t.scenarioId), index("content_files_session_idx").on(t.sessionId)],
+);

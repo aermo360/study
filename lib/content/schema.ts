@@ -3,6 +3,13 @@ import { z } from "zod";
 import type { ContentDoc } from "./model";
 
 const text = (max: number) => z.string().max(max);
+
+/** Id pliku: UUID z serwera albo „local-…” w piaskownicy (plik tylko w przeglądarce). */
+export const FILE_ID_RE = /^(local-)?[a-z0-9-]{6,40}$/;
+/** Najwięcej plików w jednym zadaniu (dokument i serwer). */
+export const MAX_UPLOAD_FILES = 8;
+/** Największy plik po zmniejszeniu w przeglądarce (nginx przyjmuje domyślnie do 1 MB). */
+export const MAX_UPLOAD_BYTES = 950_000;
 const intent = z.enum(["info", "commercial", "transactional", "local", "navigational", ""]);
 
 export const docSchema = z.object({
@@ -32,6 +39,14 @@ export const docSchema = z.object({
     })
     .optional(),
   decide: z.object({ answers: z.record(text(80), text(40)).refine((r) => Object.keys(r).length <= 300) }).optional(),
+  upload: z
+    .object({
+      url: text(300),
+      prompt: text(1500),
+      fix: text(1500),
+      files: z.array(z.object({ id: z.string().regex(FILE_ID_RE), name: text(120), kind: z.enum(["dna", "creative"]) })).max(MAX_UPLOAD_FILES),
+    })
+    .optional(),
   snippets: z.object({ items: z.record(text(40), z.object({ title: text(300), meta: text(600) })).refine((r) => Object.keys(r).length <= 20) }).optional(),
 });
 

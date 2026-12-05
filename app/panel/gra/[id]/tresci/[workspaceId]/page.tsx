@@ -29,7 +29,7 @@ export default async function WorkspaceView({ params }: { params: Promise<{ id: 
       <PageTitle eyebrow={<Link href={`/panel/gra/${session.id}`}>← {session.title}</Link>} sub={`${s.title} · oddania: ${row.publishes}${row.grade ? ` · ocena ${row.grade.pct}% (${row.grade.points} pkt)` : ""}`}>
         {player ? `${player.emoji} ${player.nickname}` : "Student"}
       </PageTitle>
-      <ContentReadonly kind={s.kind} sections={s.decide} pages={s.snippetPages} reference={s.reference} accepted={s.accepted} doc={doc} grade={row.grade ?? null} maxPoints={s.maxPoints} draftOnly={!live} />
+      <ContentReadonly kind={s.kind} sections={s.decide} pages={s.snippetPages} reference={s.reference} accepted={s.accepted} doc={doc} grade={row.grade ?? null} maxPoints={s.maxPoints} draftOnly={!live} fileBase={`/panel/gra/${session.id}/plik`} />
     </>
   );
 }

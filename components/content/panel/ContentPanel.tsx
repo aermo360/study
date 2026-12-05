@@ -4,18 +4,59 @@ import { Card, Empty } from "@/components/panel/ui";
 import { commonErrors } from "@/lib/ads/grade";
 import { slideHref } from "@/lib/ads/labels";
 import type { Grade } from "@/lib/ads/model";
-import { contentConfigOf, workspacesOfSession } from "@/lib/content/data";
+import { contentConfigOf, filesOfSession, workspacesOfSession } from "@/lib/content/data";
 import { CONTENT_PRESETS, CONTENT_SCENARIO_LIST, contentSummary } from "@/lib/content/server";
 import type { GamePlayerRow } from "@/lib/game/data";
 
-const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł", decide: "Decyzje na kartach", snippets: "Wyniki w Google" };
+const KIND: Record<string, string> = { keywords: "Frazy i intencje", page: "Podstrona", article: "Brief i artykuł", decide: "Decyzje na kartach", snippets: "Wyniki w Google", upload: "Pomelli i pliki" };
 
 /** Panel prowadzącego dla sesji SEO i treści: wybór zadań, postępy studentów i najczęstsze błędy. */
 export async function ContentPanel({ gameId, players }: { gameId: number; players: GamePlayerRow[] }) {
-  const [config, rows] = await Promise.all([contentConfigOf(gameId), workspacesOfSession(gameId)]);
+  const [config, rows, files] = await Promise.all([contentConfigOf(gameId), workspacesOfSession(gameId), filesOfSession(gameId)]);
   const active = config.scenarios.flatMap((id) => contentSummary(id) ?? []);
+  const nick = new Map(players.map((p) => [p.id, `${p.emoji} ${p.nickname}`]));
+  const byPlayer = [...new Set(files.map((f) => f.playerId))].map((pid) => ({ pid, files: files.filter((f) => f.playerId === pid) }));
+  const hasUpload = active.some((s) => s.kind === "upload");
   return (
     <>
+      {(hasUpload || files.length > 0) && (
+        <Card title="Pliki z Pomelli" i={2} aside={`${files.length} plików · odśwież stronę, żeby zobaczyć nowe`}>
+          {byPlayer.length === 0 ? (
+            <Empty>Nikt jeszcze nie wgrał pliku.</Empty>
+          ) : (
+            <div className="flex flex-col gap-4">
+              {byPlayer.map(({ pid, files: fs }) => {
+                const ws = rows.find((r) => r.playerId === pid && fs.some((f) => f.scenarioId === r.scenarioId));
+                return (
+                  <div key={pid}>
+                    <div className="mb-2 text-sm">
+                      <strong>{nick.get(pid) ?? "Student"}</strong>
+                      {ws && (
+                        <>
+                          {" · "}
+                          <Link href={`/panel/gra/${gameId}/tresci/${ws.id}`} className="text-accent">
+                            praca i odpowiedzi
+                          </Link>
+                        </>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-3">
+                      {fs.map((f) => (
+                        <a key={f.id} href={`/panel/gra/${gameId}/plik/${f.id}`} target="_blank" rel="noreferrer" className="block w-48" title={f.name}>
+                          {/* Obrazek z bazy przez trasę z kontrolą dostępu prowadzącego. */}
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={`/panel/gra/${gameId}/plik/${f.id}`} alt={f.name} loading="lazy" className="h-36 w-48 rounded-lg border border-line object-cover" />
+                          <span className="mt-1 block truncate text-xs text-muted">{f.name}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </Card>
+      )}
       <Card title="Zadania z SEO i treści" i={3} aside={`Wersja ustawień: ${config.rev}`}>
         <div className="mb-4 flex flex-wrap gap-2">
           {CONTENT_PRESETS.map((p) => (
@@ -35,7 +76,7 @@ export async function ContentPanel({ gameId, players }: { gameId: number; player
               <input type="checkbox" name="scenario" value={s.id} defaultChecked={config.scenarios.includes(s.id)} className="mt-1" />
               <span>
                 <strong>
-                  {s.block ? `Ćwiczenie ${s.block}${s.extra ? " (dla szybszych)" : ""} · ` : ""}
+                  {s.block ? `${s.label ?? `Ćwiczenie ${s.block}`}${s.extra ? " (dla szybszych)" : ""} · ` : ""}
                   {s.title}
                 </strong>{" "}
                 <span className="text-xs text-muted">

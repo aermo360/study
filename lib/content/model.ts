@@ -42,7 +42,13 @@ export type DecideDoc = { answers: Record<string, string> };
 /** Title i opis każdej podstrony (klucz = id podstrony). */
 export type SnippetsDoc = { items: Record<string, { title: string; meta: string }> };
 
-export type ContentDoc = { keywords?: KeywordDoc; page?: PageDoc; article?: ArticleDoc; decide?: DecideDoc; snippets?: SnippetsDoc };
+/** Plik wgrany przez studenta (zadanie z Pomelli). Bajty są w tabeli content_files, w dokumencie tylko id. */
+export type UploadKind = "dna" | "creative";
+export type UploadFile = { id: string; name: string; kind: UploadKind };
+/** Zadanie z wgrywaniem plików: adres strony, polecenie, pliki i komentarz. */
+export type UploadDoc = { url: string; prompt: string; fix: string; files: UploadFile[] };
+
+export type ContentDoc = { keywords?: KeywordDoc; page?: PageDoc; article?: ArticleDoc; decide?: DecideDoc; snippets?: SnippetsDoc; upload?: UploadDoc };
 
 export type DecideOption = { value: string; label: string };
 export type DecideField = { id: string; label: string; options: DecideOption[] };
