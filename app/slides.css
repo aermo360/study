@@ -61,6 +61,11 @@
   font-family: var(--slide-font-mono);
   font-size: 0.85em;
 }
+/* W pasiastym wierszu tabeli tło kodu zlewa się z wierszem: kod na tle strony z cienką ramką. */
+.uni-slide .uni-table tbody tr:nth-child(even) :not(pre) > code {
+  background: var(--uni-bg);
+  box-shadow: inset 0 0 0 1px var(--uni-rule);
+}
 .uni-slide__body > .uni-table,
 .uni-slide__body > .uni-code {
   flex-shrink: 0;

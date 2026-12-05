@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.76.0] - 2026-12-05
+
+### Changed
+- Deck pem-ppc przebudowany według lekcji z dnia SEO (162 slajdy zamiast 70): ciąg dalszy opowieści o Szprysze („SEO zadziała za kilka miesięcy, sezon jest w marcu”), mapa dnia z czterema blokami, okładki bloków i tematów, okładki pokazów na żywo (Planer słów kluczowych, Centrum przejrzystości reklam, raport haseł w piaskownicy, Biblioteka reklam Meta, TikTok Creative Center, podgląd w Menedżerze tagów), historia PPC i prawdziwe dane z Ahrefs, jedno ćwiczenie na blok (1 Szybki Kran, 2 rundy, 3 Szprycha: Black Friday, 4 Trzy platformy w GTM) z kartą, wejściem i omówieniem. Rachunki Szprychy spójne między blokami (sufit popytu na frazy serwisu, ROAS a ROI). Bez slajdów o prowadzącym.
+- Slajdy: kod w pasiastych wierszach tabel ma białe tło z ramką (wcześniej zlewał się z wierszem).
+
 ## [0.75.0] - 2026-12-05
 
 ### Added
