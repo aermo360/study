@@ -14,6 +14,7 @@ export const CLOCK_MESSAGES = {
   pause: "⏸️ Pauza. Słuchamy prowadzącego.",
   resume: "▶️ Gramy dalej!",
   extend: "⏱️ Dogrywka: +10 minut.",
+  unlimit: "♾️ Gra bez limitu czasu.",
   finish: "🏁 Koniec gry! Wyniki na rzutniku.",
 } as const;
 

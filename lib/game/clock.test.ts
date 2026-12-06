@@ -28,6 +28,25 @@ describe("zegar gry", () => {
     expect(effectiveClock(overtime, at(6000))).toEqual({ status: "running", remainingS: 600 });
   });
 
+  it("gra bez limitu: zegar pokazuje ∞ i nie kończy się sam", () => {
+    const free = { ...lobby, durationMin: 0 };
+    expect(formatClock(effectiveClock(free, t0).remainingS)).toBe("∞");
+    const started = { ...free, ...applyClock(free, "start", t0)! };
+    expect(effectiveClock(started, at(365 * 24 * 3600)).status).toBe("running");
+    const paused = { ...started, ...applyClock(started, "pause", at(60))! };
+    expect(formatClock(effectiveClock(paused, at(99)).remainingS)).toBe("∞");
+  });
+
+  it("zdejmuje limit w trakcie gry, także po upływie czasu", () => {
+    const started = { ...lobby, ...applyClock(lobby, "start", t0)! };
+    const late = { ...started, ...applyClock(started, "unlimit", at(6000))! };
+    expect(late.durationMin).toBe(0);
+    expect(effectiveClock(late, at(100000)).status).toBe("running");
+    expect(applyClock(late, "unlimit", at(6001))).toBeNull();
+    expect(applyClock({ ...lobby, status: "finished" }, "unlimit", t0)).toBeNull();
+    expect(applyClock(lobby, "unlimit", t0)).toEqual({ durationMin: 0 });
+  });
+
   it("odrzuca akcje bez sensu w danym stanie", () => {
     expect(applyClock(lobby, "pause", t0)).toBeNull();
     expect(applyClock(lobby, "resume", t0)).toBeNull();

@@ -183,7 +183,8 @@ export const gameSessions = pgTable(
   },
   (t) => [
     uniqueIndex("game_sessions_code_idx").on(t.code),
-    check("game_sessions_duration", sql`${t.durationMin} BETWEEN 5 AND 720`),
+    // 0 = bez limitu czasu (lib/game/clock.ts).
+    check("game_sessions_duration", sql`${t.durationMin} = 0 OR ${t.durationMin} BETWEEN 5 AND 720`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
     check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm', 'auto', 'content')`),
     check("game_sessions_team_mode", sql`${t.teamMode} IN ('fixed', 'open')`),

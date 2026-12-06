@@ -335,6 +335,7 @@ export const RU: Record<string, string> = {
   "⏸️ Pauza. Słuchamy prowadzącego.": "⏸️ Пауза. Слушаем ведущего.",
   "▶️ Gramy dalej!": "▶️ Играем дальше!",
   "⏱️ Dogrywka: +10 minut.": "⏱️ Овертайм: +10 минут.",
+  "♾️ Gra bez limitu czasu.": "♾️ Игра без ограничения времени.",
   "🏁 Koniec gry! Wyniki na rzutniku.": "🏁 Конец игры! Результаты на проекторе.",
   "Slay. 💅": "Slay. 💅",
   "Essa! Czysta robota.": "Есть! Чистая работа.",

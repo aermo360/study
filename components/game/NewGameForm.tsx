@@ -18,6 +18,9 @@ export function NewGameForm({
   const [packId, setPackId] = useState(packs[0]?.id ?? "html");
   const pack = packs.find((p) => p.id === packId) ?? packs[0];
   const [teamMode, setTeamMode] = useState<"fixed" | "open">(pack.kind === "agency" ? "open" : "fixed");
+  // Bez limitu czasu domyślnie; „Wojna agencji” liczy rundy z czasu gry, więc zawsze ma limit.
+  const [unlimited, setUnlimited] = useState(true);
+  const noLimit = unlimited && pack.kind !== "agency";
   const open = teamMode === "open";
   return (
     <form action={action} className="grid gap-4 sm:grid-cols-2" key={pack.id}>
@@ -51,7 +54,12 @@ export function NewGameForm({
         </select>
       </Field>
       <Field label="Czas gry (min)">
-        <input name="durationMin" type="number" min={5} max={720} defaultValue={pack.defaultMinutes} className="input" required />
+        <input name="durationMin" type="number" min={5} max={720} defaultValue={pack.defaultMinutes} className="input" required={!noLimit} disabled={noLimit} />
+        {pack.kind !== "agency" && (
+          <label className="mt-2 flex items-center gap-2 text-sm">
+            <input type="checkbox" name="unlimited" checked={unlimited} onChange={(e) => setUnlimited(e.target.checked)} /> Bez limitu czasu (kończysz przyciskiem „Koniec”)
+          </label>
+        )}
       </Field>
       <Field label="Maks. osób w drużynie">
         <input name="maxTeamSize" type="number" min={1} max={12} defaultValue={pack.kind === "sim" || pack.kind === "gtm" || pack.kind === "auto" || pack.kind === "content" ? 12 : 4} className="input" required />

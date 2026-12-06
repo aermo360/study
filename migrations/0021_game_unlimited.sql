@@ -1,0 +1,2 @@
+ALTER TABLE "game_sessions" DROP CONSTRAINT "game_sessions_duration";--> statement-breakpoint
+ALTER TABLE "game_sessions" ADD CONSTRAINT "game_sessions_duration" CHECK ("game_sessions"."duration_min" = 0 OR "game_sessions"."duration_min" BETWEEN 5 AND 720);

@@ -31,7 +31,8 @@ export async function createGame(form: FormData) {
     .object({
       title: z.string().trim().min(1).max(120),
       groupId: z.string().optional().transform((v) => (v ? Number(v) : null)),
-      durationMin: z.coerce.number().int().min(5).max(720),
+      durationMin: z.preprocess((v) => (v === "" || v == null ? undefined : v), z.coerce.number().int().min(5).max(720).optional()),
+      unlimited: z.string().optional().transform((v) => v === "on"),
       maxTeamSize: z.coerce.number().int().min(1).max(12),
       cardsEnabled: z.string().optional().transform((v) => v === "on"),
       chatEnabled: z.string().optional().transform((v) => v === "on"),
@@ -40,13 +41,18 @@ export async function createGame(form: FormData) {
       maxTeams: z.coerce.number().int().min(1).max(12).default(8),
     })
     .parse(Object.fromEntries(form));
+  // Bez limitu czasu: durationMin 0. „Wojna agencji” liczy rundy z czasu gry, więc zawsze ma limit.
+  const { unlimited, durationMin, ...rest } = input;
+  const noLimit = unlimited && packMeta(input.game).kind !== "agency";
+  if (!noLimit && durationMin === undefined) throw new Error("Podaj czas gry albo zaznacz „Bez limitu czasu”.");
+  const values = { ...rest, durationMin: noLimit ? 0 : (durationMin ?? 90) };
   const teams = Array.from({ length: 8 }, (_, i) => String(form.get(`team${i}`) ?? "").trim().slice(0, 40)).filter(Boolean);
   // Drużyny studentów: prowadzący może podać kilka na start, ale nie musi.
-  if (input.teamMode === "fixed" && teams.length < 2) throw new Error("Potrzebne są co najmniej 2 drużyny.");
-  if (teams.length > input.maxTeams) input.maxTeams = Math.min(12, teams.length);
+  if (values.teamMode === "fixed" && teams.length < 2) throw new Error("Potrzebne są co najmniej 2 drużyny.");
+  if (teams.length > values.maxTeams) values.maxTeams = Math.min(12, teams.length);
   // Grupa (opcjonalna) musi należeć do tego samego prowadzącego.
-  if (input.groupId !== null) {
-    const [group] = await db.select({ id: groups.id }).from(groups).where(and(eq(groups.id, input.groupId), eq(groups.ownerId, user.id)));
+  if (values.groupId !== null) {
+    const [group] = await db.select({ id: groups.id }).from(groups).where(and(eq(groups.id, values.groupId), eq(groups.ownerId, user.id)));
     if (!group) throw new Error("Nie ma takiej grupy.");
   }
 
@@ -54,7 +60,7 @@ export async function createGame(form: FormData) {
   for (let attempt = 0; attempt < 10 && !gameId; attempt++) {
     const rows = await db
       .insert(gameSessions)
-      .values({ ...input, ownerId: user.id, code: randomCode() })
+      .values({ ...values, ownerId: user.id, code: randomCode() })
       .onConflictDoNothing()
       .returning({ id: gameSessions.id });
     gameId = rows[0]?.id ?? 0;
@@ -69,9 +75,10 @@ export async function createGame(form: FormData) {
 
 export async function clockAction(form: FormData) {
   const gameId = await ownGameId(form);
-  const action = z.enum(["start", "pause", "resume", "extend", "finish"]).parse(form.get("action"));
+  const action = z.enum(["start", "pause", "resume", "extend", "unlimit", "finish"]).parse(form.get("action"));
   const session = await sessionById(gameId);
   if (!session) return;
+  if (action === "unlimit" && packMeta(session.game).kind === "agency") return;
   const change = applyClock(session, action, new Date());
   if (change) {
     await db.update(gameSessions).set(change).where(eq(gameSessions.id, gameId));

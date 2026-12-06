@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.80.0] - 2026-12-06
+
+### Added
+- Gry bez limitu czasu: w formularzu „Nowa gra” pole „Bez limitu czasu” (domyślnie zaznaczone; nie dotyczy „Wojny agencji”, która liczy rundy z czasu gry). Zegar pokazuje „∞”, grę kończy przycisk „Koniec”.
+- Panel gry: przycisk „♾️ Bez limitu” zdejmuje limit w trwającej grze, także gdy czas już minął.
+
+### Changed
+- Migracja 0021_game_unlimited: ograniczenie `game_sessions_duration` dopuszcza 0 (bez limitu) obok 5–720 minut.
+
 ## [0.79.1] - 2026-12-06
 
 ### Fixed

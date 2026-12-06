@@ -12,10 +12,15 @@ export type ClockFields = {
   pausedRemainingS: number | null;
 };
 
+/** `durationMin = 0`: gra bez limitu czasu. Zegar liczy wtedy od 10 lat, a `formatClock` pokazuje „∞”. */
+export const UNLIMITED_S = 10 * 365 * 24 * 3600;
+export const isUnlimited = (s: Pick<ClockFields, "durationMin">) => s.durationMin === 0;
+const limitS = (s: Pick<ClockFields, "durationMin">) => (isUnlimited(s) ? UNLIMITED_S : s.durationMin * 60);
+
 export function effectiveClock(s: ClockFields, now: Date): { status: GameStatus; remainingS: number } {
   switch (s.status) {
     case "lobby":
-      return { status: "lobby", remainingS: s.durationMin * 60 };
+      return { status: "lobby", remainingS: limitS(s) };
     case "paused":
       return { status: "paused", remainingS: Math.max(0, s.pausedRemainingS ?? 0) };
     case "finished":
@@ -27,7 +32,7 @@ export function effectiveClock(s: ClockFields, now: Date): { status: GameStatus;
   }
 }
 
-export type ClockAction = "start" | "pause" | "resume" | "extend" | "finish";
+export type ClockAction = "start" | "pause" | "resume" | "extend" | "unlimit" | "finish";
 export const EXTEND_MIN = 10;
 
 /** Nowe pola zegara po akcji prowadzącego albo null, gdy akcja nie ma sensu w tym stanie. */
@@ -36,7 +41,7 @@ export function applyClock(s: ClockFields, action: ClockAction, now: Date): Part
   const at = (seconds: number) => new Date(now.getTime() + seconds * 1000);
   switch (action) {
     case "start":
-      return status === "lobby" ? { status: "running", startedAt: now, endsAt: at(s.durationMin * 60), pausedRemainingS: null } : null;
+      return status === "lobby" ? { status: "running", startedAt: now, endsAt: at(limitS(s)), pausedRemainingS: null } : null;
     case "pause":
       return status === "running" ? { status: "paused", pausedRemainingS: remainingS } : null;
     case "resume":
@@ -47,6 +52,12 @@ export function applyClock(s: ClockFields, action: ClockAction, now: Date): Part
       // Czas minął (ale nikt nie kliknął „Koniec”): dogrywka od teraz.
       if (s.status === "running" && status === "finished") return { endsAt: at(EXTEND_MIN * 60) };
       return null;
+    case "unlimit":
+      // Zdejmuje limit w każdym stanie poza zakończoną grą (gra, której czas minął bez „Koniec”, wraca do działania).
+      if (isUnlimited(s) || s.status === "finished") return null;
+      if (s.status === "lobby") return { durationMin: 0 };
+      if (s.status === "paused") return { durationMin: 0, pausedRemainingS: UNLIMITED_S };
+      return { durationMin: 0, status: "running", endsAt: at(UNLIMITED_S) };
     case "finish":
       return status === "finished" && s.status === "finished" ? null : { status: "finished", endsAt: now, pausedRemainingS: null };
   }
@@ -61,6 +72,7 @@ export function randomCode(rand: () => number = Math.random): string {
 }
 
 export function formatClock(seconds: number): string {
+  if (seconds > UNLIMITED_S / 2) return "∞";
   const s = Math.max(0, Math.floor(seconds));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }

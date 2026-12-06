@@ -11,7 +11,7 @@ import { CopyLink } from "@/components/panel/CopyLink";
 import { Card, Empty, PageTitle } from "@/components/panel/ui";
 import { packMeta } from "@/lib/game/packs";
 import { tasksOf } from "@/lib/game/packs/tasks";
-import { formatClock } from "@/lib/game/clock";
+import { formatClock, isUnlimited } from "@/lib/game/clock";
 import { chatLog, clockOf, playersOf, sessionAnswers, standingsOf, teamsOf } from "@/lib/game/data";
 import { requireOwnGame } from "@/lib/game/lecturer";
 import { taskNumber } from "@/lib/game/progress";
@@ -80,7 +80,8 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
           {clock.status === "lobby" && <ClockButton id={gameId} action="start" label="▶ Start" primary />}
           {clock.status === "running" && <ClockButton id={gameId} action="pause" label="⏸ Pauza" />}
           {clock.status === "paused" && <ClockButton id={gameId} action="resume" label="▶ Wznów" primary />}
-          {clock.status !== "lobby" && <ClockButton id={gameId} action="extend" label="+10 min" />}
+          {clock.status !== "lobby" && !isUnlimited(session) && <ClockButton id={gameId} action="extend" label="+10 min" />}
+          {session.status !== "finished" && !isUnlimited(session) && pack.kind !== "agency" && <ClockButton id={gameId} action="unlimit" label="♾️ Bez limitu" />}
           {clock.status !== "finished" && <ClockButton id={gameId} action="finish" label="🏁 Koniec" />}
           {pack.kind === "quest" && (
             <form action={toggleCards}>
