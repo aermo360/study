@@ -1,6 +1,6 @@
 /**
  * Krótki brief Reddit (ok. 10 min, nadaje się na klienta „Wojny agencji”): „Smocza Kość”, ręcznie robione kości do gier
- * fabularnych. Mało decyzji: cel „Conversions” z pikselem, budżet całkowity na tydzień, społeczności RPG zamiast
+ * fabularnych. Mało decyzji: cel „Sales” z pikselem, budżet całkowity na tydzień, społeczności RPG zamiast
  * szerokiej grupy, natywne kreacje. Haczyk: klient nie ma kiedy odpowiadać, więc komentarze lepiej wyłączyć.
  * Warianty: budżet i kod rabatowy.
  */
@@ -75,14 +75,14 @@ export function koscBrief(variant: number, lang?: Lang): Scenario {
       bestCreatives: ["dc-roll", "dc-session"],
       communities: ["r/DnD", "r/rpg", "r/DiceGoblins"],
       topics: ["rpg", "tabletop", "dice"],
-      keywords: ["kości", "kosci", "dice", "d20", "rpg", "d&d", "dnd"],
+      keywords: ["dice", "d20", "rpg", "d&d", "dnd"],
       comments: false,
     },
     creatives: ["dc-roll", "dc-session", "dc-catalog", "dc-stock"],
     start: emptyCampaign("c-start"),
     reference: campaign({
       id: "c-ref",
-      name: "Smocza Kość | Conversions | 01.2027",
+      name: "Smocza Kość | Sales | 01.2027",
       objective: "conversions",
       bidStrategy: "lowest_cost",
       adSets: [

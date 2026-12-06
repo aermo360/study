@@ -51,7 +51,7 @@ export type Truth = {
   topics?: string[];
   /** Reddit: rdzenie słów, po których szukają klienci (słowo kluczowe trafne, gdy zawiera któryś z nich). */
   keywords?: string[];
-  /** Reddit: klient będzie odpowiadał w komentarzach, więc warto je włączyć („Allow comments”). */
+  /** Reddit: klient będzie odpowiadał w komentarzach, więc warto je włączyć („Allow comments on Reddit post”). */
   comments?: boolean;
 };
 

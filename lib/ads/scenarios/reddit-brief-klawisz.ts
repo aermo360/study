@@ -79,14 +79,14 @@ export function klawiszBrief(variant: number, lang?: Lang): Scenario {
       bestCreatives: ["kl-sound", "kl-desk"],
       communities: ["r/MechanicalKeyboards", "r/keyboards", "r/ErgoMechKeyboards", "r/battlestations"],
       topics: ["keyboards", "desk", "pc"],
-      keywords: ["klawiatur", "keyboard", "przełącznik", "switch", "keycap"],
+      keywords: ["keyboard", "switch", "keycap"],
       comments: true,
     },
     creatives: ["kl-sound", "kl-desk", "kl-product", "kl-promo", "kl-stock", "kl-tiktok"],
     start: emptyCampaign("c-start"),
     reference: campaign({
       id: "c-ref",
-      name: "KlawiszLab | Conversions | K65 01.2027",
+      name: "KlawiszLab | Sales | K65 01.2027",
       objective: "conversions",
       bidStrategy: "lowest_cost",
       adSets: [
@@ -98,7 +98,7 @@ export function klawiszBrief(variant: number, lang?: Lang): Scenario {
           budget: { kind: "daily", amount: v.budget },
           audience: audience({ interests: ["rd-pc"] }),
           communities: ["r/MechanicalKeyboards", "r/keyboards", "r/ErgoMechKeyboards", "r/battlestations"],
-          keywords: ["klawiatura mechaniczna", "mechanical keyboard"],
+          keywords: ["mechanical keyboard", "custom keyboard"],
           ads: [
             ad({
               id: "a-ref-1",

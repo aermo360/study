@@ -68,7 +68,7 @@ export function ttResultLabel(t: T, platform: PlatformDef, kind: ResultKind | nu
     case "conversion":
       return event ? t(labelOf(platform.events, event)) : t("Konwersje");
     case "value":
-      return t("Ukończona płatność (wartość)");
+      return t("Zakup (wartość)");
     case "lpv":
       return t("Wyświetlenia strony docelowej");
     case "link_click":

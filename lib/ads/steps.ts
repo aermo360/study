@@ -139,7 +139,7 @@ function tiktokSteps(s: Scenario): AdsStep[] {
     {
       id: "placements",
       title: "Umiejscowienia",
-      detail: ["Grupa reklam → umiejscowienia: sam TikTok, automatyczne albo także aplikacje partnerskie (Pangle).", "Przy sprzedaży liczy się jakość ruchu, a nie najtańsze wyświetlenia."],
+      detail: ["Grupa reklam → umiejscowienia: sam TikTok albo automatyczne. TikTok Ad Network (dawniej Pangle) nie działa przy kierowaniu na kraje UE, m.in. Polskę.", "Przy sprzedaży liczy się jakość ruchu, a nie najtańsze wyświetlenia."],
       checks: ["network"],
     },
     {
@@ -198,7 +198,7 @@ function redditSteps(): AdsStep[] {
     {
       id: "objective",
       title: "Cel kampanii",
-      detail: ["Wybierz cel, który pasuje do celu biznesowego klienta: Traffic, Conversions, Lead Generation…", "Campaign budget: tylko jeśli chcesz jeden budżet na całą kampanię."],
+      detail: ["Wybierz cel, który pasuje do celu biznesowego klienta: Awareness and consideration, Traffic, Sales, Lead generation albo App promotion.", "Campaign budget: tylko jeśli chcesz jeden budżet na całą kampanię."],
       hint: "Przy celu Traffic Reddit szuka ludzi, którzy klikają, a nie tych, którzy kupują.",
       checks: ["objective"],
     },
@@ -207,7 +207,7 @@ function redditSteps(): AdsStep[] {
       title: "Communities i Keywords",
       detail: [
         "Grupa reklam → Communities: subreddity, w których naprawdę rozmawiają klienci, a nie największe ogólne.",
-        "Keywords: frazy, po których klienci szukają rozmów (zwykle po angielsku). Interests tylko jako uzupełnienie.",
+        "Keywords: frazy, po których klienci szukają rozmów. Tylko po angielsku (albo DE, FR, IT, ES, NL): polskich Reddit nie obsługuje. Interests tylko jako uzupełnienie.",
       ],
       hint: "Na Reddicie kierujesz reklamę do tematów rozmów, nie do profilu osoby. Trafna społeczność to połowa sukcesu.",
       checks: ["communities"],
@@ -215,7 +215,7 @@ function redditSteps(): AdsStep[] {
     {
       id: "audience",
       title: "Location i odbiorcy",
-      detail: ["Location: tam, gdzie klient sprzedaje albo wysyła.", "Gender i Devices: zawężaj tylko z powodem z briefu."],
+      detail: ["Location: kraj albo region, tam, gdzie klient sprzedaje albo wysyła (Reddit nie kieruje na miasta ani po wieku).", "Gender i Devices: zawężaj tylko z powodem z briefu. Automated targeting poszerza grupę poza Twój wybór."],
       checks: ["geo", "demo", "breadth"],
     },
     {
@@ -243,8 +243,8 @@ function redditSteps(): AdsStep[] {
     },
     {
       id: "comments",
-      title: "Allow comments",
-      detail: ["Allow comments: włącz tylko wtedy, gdy ktoś u klienta będzie odpowiadał na pytania (sprawdź brief)."],
+      title: "Allow comments on Reddit post",
+      detail: ["Allow comments on Reddit post: zaznacz tylko wtedy, gdy ktoś u klienta będzie odpowiadał na pytania (sprawdź brief). Domyślnie komentarze są wyłączone."],
       hint: "Komentarze to najmocniejszy dowód społeczny na Reddicie, ale pytania bez odpowiedzi szkodzą marce.",
       checks: ["comments"],
     },
@@ -345,7 +345,7 @@ const FIX_WHERE: Record<PlatformId, string[]> = {
   ],
   meta: ["Kampania: cel, kategoria reklam specjalnych, budżet.", "Zestaw reklam: cel skuteczności, piksel, daty, lokalizacja, wiek.", "Reklamy: kreacje, tekst, przycisk, adres i UTM."],
   tiktok: ["Kampania: cel i budżet.", "Grupa reklam: umiejscowienia, odbiorcy, harmonogram, optymalizacja.", "Reklamy: konto, film, tekst, adres i UTM."],
-  reddit: ["Kampania: cel i budżet.", "Grupa reklam: Communities, Keywords, Location, optymalizacja.", "Reklamy: Headline, kreacja, Allow comments, Destination URL i UTM."],
+  reddit: ["Kampania: cel i budżet.", "Grupa reklam: Communities, Keywords, Location, optymalizacja.", "Reklamy: Headline, kreacja, Allow comments on Reddit post, Destination URL i UTM."],
 };
 
 function fixSteps(s: Scenario): AdsStep[] {

@@ -14,7 +14,7 @@ type Where = "tiktok" | "global_app_bundle" | "pangle";
 const WHERE: [Where, string, string][] = [
   ["tiktok", "T", "TikTok"],
   ["global_app_bundle", "G", "Global App Bundle"],
-  ["pangle", "P", "Pangle"],
+  ["pangle", "P", "TikTok Ad Network"],
 ];
 
 /**

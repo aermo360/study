@@ -1011,7 +1011,8 @@ describe("Reddit", () => {
     const c = createWithObjective(redditPlatform, "conversions", "2027-01-11", "u/KlawiszLab", { campaign: "c", adSet: "s", ad: "a" });
     expect(c.adSets[0].performanceGoal).toBe("conversions");
     expect(c.adSets[0].pixel).toBe(true);
-    expect(redditPlatform.objectives.map((o) => o.id)).toEqual(["awareness", "traffic", "video_views", "app_installs", "leads", "conversions"]);
+    expect(redditPlatform.objectives.map((o) => o.id)).toEqual(["awareness", "traffic", "conversions", "leads", "app_installs"]);
+    expect(redditPlatform.objectives.map((o) => o.label)).toEqual(["Awareness and consideration", "Traffic", "Sales", "Lead generation", "App promotion"]);
     expect(ctxFor(brief).platform.id).toBe("reddit");
   });
 });

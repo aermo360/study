@@ -2,6 +2,23 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.82.0] - 2026-12-06
+
+### Changed
+- Symulator Reddita zgodny z panelem z grudnia 2026 (pomoc Reddita):
+  - pięć celów jedną listą, bez grup lejka: Awareness and consideration, Traffic, Sales, Lead generation, App promotion (zamiast Brand Awareness and Reach, Video Views, Conversions…); identyfikatory bez zmian, więc szkice i wzorce działają;
+  - cele optymalizacji: „Landing Page Visits (beta)”, „6-second video views” zamiast „Reach”; w Sales nie ma już Landing page views; Lead generation tylko na stronie (formularze na Reddicie wygaszono);
+  - zdarzenie „Page Visit” zamiast „View Content”, CTA „Get Quote” i „View More” oraz nowe Read More, Subscribe, Visit Store, Book Now;
+  - „Automated targeting” zamiast „Expand targeting”, „Allow comments on Reddit post” zamiast „Allow comments”, typ posta „Free-form” zamiast „Text”;
+  - lokalizacja tylko kraj albo region (bez miast), opisy wieku, kategorii specjalnej (housing, employment, credit), Cost cap (od 10.02.2027 bez Sales i Lead generation), długości wideo i proporcji obrazu (4:3);
+  - słowa kluczowe działają tylko w EN/DE/FR/IT/ES/NL: ostrzeżenie przy polskich słowach, w briefach KlawiszLab, Smocza Kość i Filamentownia trafne są tylko angielskie rdzenie.
+- Symulator TikToka:
+  - zdarzenie „Zakup” zamiast „Ukończona płatność”, „Lead (potencjalny klient)” zamiast „Przesłanie formularza”;
+  - umiejscowienie „TikTok Ad Network (dawniej Pangle)” z informacją, że ona i Global App Bundle nie działają przy kierowaniu na UE;
+  - cele wideo: 6 sekund (skupione wyświetlenie) i 15 sekund zamiast 2 sekund;
+  - ostrzeżenie, że w UE osoby 13–17 nie dostają reklam spersonalizowanych; opisy długości filmu (5–60 s), okna zachowań (7 lub 15 dni), kategorii specjalnych w USA i Kanadzie oraz tożsamości (konto TikTok od 2026).
+- Krok po kroku, oceny, zadania „napraw konto” i decki (pem-ppc, sma-cw-3, sma-cw-5, konfiguratory-reklam) używają nowych nazw; przekłady UA i RU zaktualizowane.
+
 ## [0.81.0] - 2026-12-06
 
 ### Added

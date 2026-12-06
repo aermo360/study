@@ -78,7 +78,7 @@ export function rdResultLabel(platform: PlatformDef, kind: ResultKind | null, ev
     case "value":
       return event ? labelOf(platform.events, event) : "Conversions";
     case "lpv":
-      return "Landing page views";
+      return "Landing Page Visits";
     case "link_click":
       return "Clicks";
     case "reach":
@@ -86,7 +86,7 @@ export function rdResultLabel(platform: PlatformDef, kind: ResultKind | null, ev
     case "impressions":
       return "Impressions";
     case "thruplay":
-      return "Video views";
+      return "6-second video views";
     case "lead":
       return "Leads";
     case "install":

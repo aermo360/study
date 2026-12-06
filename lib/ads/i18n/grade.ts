@@ -4,10 +4,8 @@
  * są tłumaczone w słownikach platform, a zapytania i teksty reklam zostają po polsku (polski rynek).
  */
 export const UK: Record<string, string> = {
-  "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Expand targeting”.": "Додай більше доречних спільнот (або інтерес), розшир локацію або ввімкни «Expand targeting».",
   "Społeczności (subreddity) pasują do klienta": "Спільноти (сабреддити) підходять клієнту",
   "Ton posta pasuje do Reddita": "Тон поста пасує до Reddit",
-  "Komentarze pod reklamą (Allow comments)": "Коментарі під оголошенням (Allow comments)",
   // ── Etykiety pozycji oceny ──
   "Cel kampanii pasuje do celu biznesowego": "Мета кампанії відповідає бізнес-цілі",
   "Cel optymalizacji w grupach reklam": "Ціль оптимізації в групах оголошень",
@@ -140,8 +138,6 @@ export const UK: Record<string, string> = {
   "W reklamie włącz „Użyj konta TikTok do wyświetlania reklam Spark Ads” i wybierz post twórcy.": "В оголошенні увімкніть «Використовувати акаунт TikTok для показу Spark Ads» і виберіть допис автора.",
   "Budżet idzie głównie do kanału TikToka, gdzie ludzie kupują, a nie do przypadkowych kliknięć w aplikacjach partnerskich.":
     "Бюджет іде переважно в стрічку TikTok, де люди купують, а не на випадкові кліки в партнерських застосунках.",
-  "Ręcznie wybrane Pangle (sieć aplikacji partnerskich) daje tanie wyświetlenia, ale dużo przypadkowych kliknięć w grach i aplikacjach. Przy sprzedaży w sklepie to przepalony budżet.":
-    "Вручну вибраний Pangle (мережа партнерських застосунків) дає дешеві покази, але багато випадкових кліків в іграх і застосунках. Для продажів у магазині це спалений бюджет.",
   "Zostaw tylko TikTok albo automatyczne umiejscowienie, które samo ogranicza słabe miejsca.": "Залиште лише TikTok або автоматичне розміщення, яке саме обмежує слабкі місця.",
   "Wybrane godziny obejmują większość ruchu w aplikacji.": "Вибрані години охоплюють більшу частину трафіку в застосунку.",
   "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem). Budżet jest wydawany drożej, w porach, gdy mało kto kupuje.":
@@ -296,10 +292,8 @@ export const UK: Record<string, string> = {
   "Najpierw popraw ton posta; komentarze włączaj tylko tam, gdzie marka odpowiada na pytania.": "Спершу виправте тон поста; коментарі вмикайте лише там, де бренд відповідає на запитання.",
   "Komentarze włączone, a klient odpowiada na pytania: rozmowa pod postem działa jak opinie i buduje zaufanie.": "Коментарі ввімкнено, а клієнт відповідає на запитання: розмова під постом працює як відгуки й будує довіру.",
   "Klient obiecał odpowiadać w komentarzach, a reklamy mają je wyłączone. Na Reddicie post bez komentarzy wygląda podejrzanie i traci najlepszy dowód społeczny.": "Клієнт пообіцяв відповідати в коментарях, а в оголошеннях їх вимкнено. На Reddit пост без коментарів виглядає підозріло й втрачає найкращий соціальний доказ.",
-  "W reklamach włącz „Allow comments” i odpowiadajcie na pytania.": "В оголошеннях увімкніть «Allow comments» і відповідайте на запитання.",
   "Klient nie ma kto odpowiadać, więc komentarze są wyłączone: pytania bez odpowiedzi szkodzą bardziej niż ich brak.": "У клієнта немає кому відповідати, тож коментарі вимкнено: запитання без відповіді шкодять більше, ніж їхня відсутність.",
   "Komentarze są włączone, ale nikt w firmie nie będzie na nie odpowiadał. Pytania bez odpowiedzi i krytyka bez reakcji szkodzą marce.": "Коментарі ввімкнено, але ніхто в компанії не відповідатиме на них. Запитання без відповіді й критика без реакції шкодять бренду.",
-  "Wyłącz „Allow comments” albo ustal, kto odpowiada.": "Вимкніть «Allow comments» або домовтеся, хто відповідає.",
   "Sugerowanie poparcia Reddita": "Натяк на підтримку Reddit",
   "Reklama nie może sugerować, że poleca ją Reddit albo moderatorzy społeczności. Marka Reddit i nazwy subredditów to nie Twoja rekomendacja.": "Реклама не може натякати, що її рекомендує Reddit або модератори спільноти. Бренд Reddit і назви сабреддитів — не ваша рекомендація.",
   "Prośba o upvote’y": "Прохання про апвоути",
@@ -311,13 +305,18 @@ export const UK: Record<string, string> = {
   "Przy usłudze, w której klient dzwoni albo wysyła formularz, właściwy cel to „Potencjalni klienci”: to zapytania, a nie sprzedaż w sklepie.": "Для послуги, де клієнт телефонує або надсилає форму, правильна мета — «Потенційні клієнти»: це запити, а не продажі в магазині.",
   "To Spark Ads z konta marki, a klient ma autoryzację posta twórcy. Film twórcy ma jej obserwujących, polubienia i wiarygodność, której konto marki nie da.": "Це Spark Ads з акаунта бренду, а клієнт має авторизацію поста авторки. Відео авторки має її підписників, вподобання й довіру, яких акаунт бренду не дасть.",
   "W reklamie Spark wybierz konto twórcy ({account}) i jego post.": "У рекламі Spark виберіть акаунт автора ({account}) і його пост.",
+
+  // Realizm TikToka i Reddita (12.2026)
+  "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Automated targeting”.": "Додайте більше релевантних спільнот (або інтерес), розширте локацію або ввімкніть «Automated targeting».",
+  "Ręcznie wybrana TikTok Ad Network (dawniej Pangle, sieć aplikacji partnerskich) daje tanie wyświetlenia, ale dużo przypadkowych kliknięć w grach i aplikacjach. Przy sprzedaży w sklepie to przepalony budżet, a przy kierowaniu na UE ta sieć i tak nie działa.": "Вручну вибрана TikTok Ad Network (раніше Pangle, мережа партнерських застосунків) дає дешеві покази, але багато випадкових кліків в іграх і застосунках. Для продажів у магазині це спалений бюджет, а при націлюванні на ЄС ця мережа й так не працює.",
+  "W reklamach zaznacz „Allow comments on Reddit post” i odpowiadajcie na pytania.": "У рекламі позначте «Allow comments on Reddit post» і відповідайте на запитання.",
+  "Odznacz „Allow comments on Reddit post” albo ustal, kto odpowiada.": "Зніміть позначку «Allow comments on Reddit post» або домовтеся, хто відповідає.",
+  "Komentarze pod reklamą (Allow comments on Reddit post)": "Коментарі під рекламою (Allow comments on Reddit post)",
 };
 
 export const RU: Record<string, string> = {
-  "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Expand targeting”.": "Добавь больше подходящих сообществ (или интерес), расширь локацию или включи «Expand targeting».",
   "Społeczności (subreddity) pasują do klienta": "Сообщества (сабреддиты) подходят клиенту",
   "Ton posta pasuje do Reddita": "Тон поста подходит для Reddit",
-  "Komentarze pod reklamą (Allow comments)": "Комментарии под объявлением (Allow comments)",
   // ── Etykiety pozycji oceny ──
   "Cel kampanii pasuje do celu biznesowego": "Цель кампании соответствует бизнес-цели",
   "Cel optymalizacji w grupach reklam": "Цель оптимизации в группах объявлений",
@@ -450,8 +449,6 @@ export const RU: Record<string, string> = {
   "W reklamie włącz „Użyj konta TikTok do wyświetlania reklam Spark Ads” i wybierz post twórcy.": "В объявлении включите «Использовать аккаунт TikTok для показа Spark Ads» и выберите пост автора.",
   "Budżet idzie głównie do kanału TikToka, gdzie ludzie kupują, a nie do przypadkowych kliknięć w aplikacjach partnerskich.":
     "Бюджет идёт в основном в ленту TikTok, где люди покупают, а не на случайные клики в партнёрских приложениях.",
-  "Ręcznie wybrane Pangle (sieć aplikacji partnerskich) daje tanie wyświetlenia, ale dużo przypadkowych kliknięć w grach i aplikacjach. Przy sprzedaży w sklepie to przepalony budżet.":
-    "Вручную выбранный Pangle (сеть партнёрских приложений) даёт дешёвые показы, но много случайных кликов в играх и приложениях. Для продаж в магазине это слитый бюджет.",
   "Zostaw tylko TikTok albo automatyczne umiejscowienie, które samo ogranicza słabe miejsca.": "Оставьте только TikTok или автоматическое размещение, которое само ограничивает слабые места.",
   "Wybrane godziny obejmują większość ruchu w aplikacji.": "Выбранные часы охватывают большую часть трафика в приложении.",
   "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem). Budżet jest wydawany drożej, w porach, gdy mało kto kupuje.":
@@ -606,10 +603,8 @@ export const RU: Record<string, string> = {
   "Najpierw popraw ton posta; komentarze włączaj tylko tam, gdzie marka odpowiada na pytania.": "Сначала исправьте тон поста; комментарии включайте только там, где бренд отвечает на вопросы.",
   "Komentarze włączone, a klient odpowiada na pytania: rozmowa pod postem działa jak opinie i buduje zaufanie.": "Комментарии включены, а клиент отвечает на вопросы: разговор под постом работает как отзывы и укрепляет доверие.",
   "Klient obiecał odpowiadać w komentarzach, a reklamy mają je wyłączone. Na Reddicie post bez komentarzy wygląda podejrzanie i traci najlepszy dowód społeczny.": "Клиент обещал отвечать в комментариях, а в объявлениях они выключены. На Reddit пост без комментариев выглядит подозрительно и теряет лучшее социальное доказательство.",
-  "W reklamach włącz „Allow comments” i odpowiadajcie na pytania.": "В объявлениях включите «Allow comments» и отвечайте на вопросы.",
   "Klient nie ma kto odpowiadać, więc komentarze są wyłączone: pytania bez odpowiedzi szkodzą bardziej niż ich brak.": "У клиента некому отвечать, поэтому комментарии выключены: вопросы без ответа вредят больше, чем их отсутствие.",
   "Komentarze są włączone, ale nikt w firmie nie będzie na nie odpowiadał. Pytania bez odpowiedzi i krytyka bez reakcji szkodzą marce.": "Комментарии включены, но никто в компании не будет на них отвечать. Вопросы без ответа и критика без реакции вредят бренду.",
-  "Wyłącz „Allow comments” albo ustal, kto odpowiada.": "Выключите «Allow comments» или договоритесь, кто отвечает.",
   "Sugerowanie poparcia Reddita": "Намёк на поддержку Reddit",
   "Reklama nie może sugerować, że poleca ją Reddit albo moderatorzy społeczności. Marka Reddit i nazwy subredditów to nie Twoja rekomendacja.": "Реклама не может намекать, что её рекомендует Reddit или модераторы сообщества. Бренд Reddit и названия сабреддитов — не ваша рекомендация.",
   "Prośba o upvote’y": "Просьба об апвоутах",
@@ -621,4 +616,11 @@ export const RU: Record<string, string> = {
   "Przy usłudze, w której klient dzwoni albo wysyła formularz, właściwy cel to „Potencjalni klienci”: to zapytania, a nie sprzedaż w sklepie.": "Для услуги, где клиент звонит или отправляет форму, правильная цель — «Потенциальные клиенты»: это заявки, а не продажи в магазине.",
   "To Spark Ads z konta marki, a klient ma autoryzację posta twórcy. Film twórcy ma jej obserwujących, polubienia i wiarygodność, której konto marki nie da.": "Это Spark Ads с аккаунта бренда, а у клиента есть авторизация поста автора. У видео автора есть её подписчики, лайки и доверие, которых аккаунт бренда не даст.",
   "W reklamie Spark wybierz konto twórcy ({account}) i jego post.": "В рекламе Spark выберите аккаунт автора ({account}) и его пост.",
+
+  // Realizm TikToka i Reddita (12.2026)
+  "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Automated targeting”.": "Добавьте больше релевантных сообществ (или интерес), расширьте локацию или включите «Automated targeting».",
+  "Ręcznie wybrana TikTok Ad Network (dawniej Pangle, sieć aplikacji partnerskich) daje tanie wyświetlenia, ale dużo przypadkowych kliknięć w grach i aplikacjach. Przy sprzedaży w sklepie to przepalony budżet, a przy kierowaniu na UE ta sieć i tak nie działa.": "Вручную выбранная TikTok Ad Network (ранее Pangle, сеть партнёрских приложений) даёт дешёвые показы, но много случайных кликов в играх и приложениях. Для продаж в магазине это сожжённый бюджет, а при нацеливании на ЕС эта сеть и так не работает.",
+  "W reklamach zaznacz „Allow comments on Reddit post” i odpowiadajcie na pytania.": "В рекламе отметьте «Allow comments on Reddit post» и отвечайте на вопросы.",
+  "Odznacz „Allow comments on Reddit post” albo ustal, kto odpowiada.": "Снимите отметку «Allow comments on Reddit post» или договоритесь, кто отвечает.",
+  "Komentarze pod reklamą (Allow comments on Reddit post)": "Комментарии под рекламой (Allow comments on Reddit post)",
 };

@@ -21,7 +21,6 @@ export const UK: Record<string, string> = {
   "Dodaj obraz": "Додайте зображення",
   "r/społeczność · post użytkownika": "r/спільнота · пост користувача",
   "Przykładowe komentarze pod reklamą": "Приклади коментарів під рекламою",
-  "Komentarze pod reklamą są wyłączone (Allow comments: off).": "Коментарі під рекламою вимкнено (Allow comments: off).",
   "Komentarze to ilustracja: pokazują, jak społeczność zwykle reaguje na taki ton posta.": "Коментарі — це ілюстрація: вони показують, як спільнота зазвичай реагує на такий тон поста.",
   "W tej grupie reklam przycisk nie prowadzi na stronę, tylko do formularza na Reddicie.": "У цій групі оголошень кнопка веде не на сайт, а до форми на Reddit.",
   "Przycisk nie ma jeszcze adresu: uzupełnij „Destination URL” w formularzu reklamy.": "Кнопка ще не має адреси: заповніть «Destination URL» у формі оголошення.",
@@ -30,7 +29,6 @@ export const UK: Record<string, string> = {
   // Panel odbiorców (AudiencePanel)
   "Szacunek: użytkownicy Reddita w lokalizacji, zawężeni do wybranych społeczności, zainteresowań i słów kluczowych (te łączą się przez LUB, każde poszerza grupę). Zbyt wąska grupa = drogie wyświetlenia i szybkie zmęczenie reklamy.":
     "Оцінка: користувачі Reddit у вибраній локації, звужені до вибраних спільнот, інтересів і ключових слів (вони поєднуються через АБО, кожне розширює аудиторію). Надто вузька аудиторія = дорогі покази й швидке вигорання реклами.",
-  "Expand targeting: Reddit może dotrzeć do podobnych osób poza Twoim wyborem.": "Expand targeting: Reddit може охопити схожих людей поза вашим вибором.",
   "Ile różnych osób może dziennie zobaczyć reklamę przy tym budżecie i typowym koszcie tysiąca wyświetleń na Reddicie.":
     "Скільки різних людей може щодня побачити рекламу за цього бюджету й типової ціни тисячі показів на Reddit.",
   "osób przy budżecie {budget} zł dziennie": "осіб за бюджету {budget} zł на день",
@@ -67,11 +65,6 @@ export const UK: Record<string, string> = {
   "Komentarze włączaj, gdy ktoś będzie na nie odpowiadał.": "Вмикайте коментарі, коли хтось на них відповідатиме.",
 
   // Wybór celu (ObjectivePage)
-  "Świadomość: żeby jak najwięcej osób zobaczyło markę. Płacisz za wyświetlenia.": "Обізнаність: щоб якомога більше людей побачили бренд. Ви платите за покази.",
-  "Rozważanie: kliknięcia, obejrzenia filmu, instalacje. Płacisz zwykle za kliknięcie albo obejrzenie.": "Розгляд: кліки, перегляди відео, встановлення. Зазвичай ви платите за клік або перегляд.",
-  "Konwersja: kontakty i zakupy, mierzone przez Reddit Pixel albo formularz na Reddicie.": "Конверсія: контакти й покупки, виміряні через Reddit Pixel або форму на Reddit.",
-  "Cel kampanii mówi systemowi, kogo szukać i za co płacisz. Na Reddicie sprzedaż w sklepie to „Conversions” z Reddit Pixel.":
-    "Мета кампанії підказує системі, кого шукати і за що ви платите. На Reddit продажі в магазині — це «Conversions» з Reddit Pixel.",
   "Zmiana celu przestawi cel optymalizacji w grupach reklam.": "Зміна мети змінить ціль оптимізації в групах оголошень.",
   "Wybierz cel, który pasuje do celu biznesowego klienta": "Виберіть мету, яка відповідає бізнес-цілі клієнта",
   "Zaznacz cel, żeby przejść dalej.": "Позначте мету, щоб перейти далі.",
@@ -84,20 +77,13 @@ export const UK: Record<string, string> = {
   "Rundy optymalizacji na Reddicie będą w kolejnym wydaniu symulatora.": "Раунди оптимізації на Reddit з’являться в наступній версії симулятора.",
 
   // Formularz kampanii
-  "Cel kampanii to instrukcja dla systemu: przyprowadzi to, o co poprosisz. Sprzedaż w sklepie = „Conversions”.": "Мета кампанії — це інструкція для системи: вона приведе те, про що ви попросите. Продажі в магазині = «Conversions».",
-  "Np. KlawiszLab | Conversions | 01.2027": "Напр. KlawiszLab | Conversions | 01.2027",
   "Na Reddicie budżet ustawiasz zwykle w grupach reklam. Campaign budget optimization (CBO) to jeden budżet kampanii, który system sam przesuwa do lepszych grup.":
     "На Reddit бюджет зазвичай задають у групах оголошень. Campaign budget optimization (CBO) — це один бюджет кампанії, який система сама перерозподіляє на кращі групи.",
   "Jeden budżet na całą kampanię: system sam dzieli go między grupy reklam, które działają najlepiej. Minimum {min} zł dziennie.":
     "Один бюджет на всю кампанію: система сама ділить його між групами оголошень, які працюють найкраще. Мінімум {min} zł на день.",
-  "Reddit nie ma kategorii reklam specjalnych jak Meta: ograniczenia branż (np. finanse, alkohol) są w zasadach reklamowych.":
-    "Reddit не має спеціальних категорій реклами, як Meta: обмеження для галузей (напр. фінанси, алкоголь) містяться в рекламних правилах.",
 
   // Formularz grupy reklam
-  "Słowa, które ludzie wpisują i czytają w postach. Reklama trafia do osób, które oglądają posty z tymi słowami (w kanale i w wątkach). Pisz tak, jak piszą użytkownicy, także po angielsku.":
-    "Слова, які люди пишуть і читають у постах. Реклама потрапляє до людей, які переглядають пости з цими словами (у стрічці та в обговореннях). Пишіть так, як пишуть користувачі, також англійською.",
   "Brak słów kluczowych": "Немає ключових слів",
-  "Np. mechanical keyboard, przełączniki": "Напр. mechanical keyboard, przełączniki",
   "Dodaj słowa kluczowe": "Додати ключові слова",
   "Kilka słów naraz: rozdziel przecinkami. Enter dodaje.": "Кілька слів одразу: розділіть комами. Enter додає.",
   "Cel optymalizacji mówi systemowi, kogo szukać w ramach celu kampanii. Przy sprzedaży: „Conversion events” i zdarzenie Purchase z Reddit Pixel.":
@@ -119,8 +105,6 @@ export const UK: Record<string, string> = {
   "Limit {max} zainteresowań": "Ліміт {max} інтересів",
   "Reddit może pokazać reklamę także osobom spoza Twojego wyboru, które zachowują się podobnie. Więcej zasięgu, ale trafna lista społeczności się rozmywa.":
     "Reddit може показати рекламу й людям поза вашим вибором, які поводяться схоже. Більше охоплення, але влучний список спільнот розмивається.",
-  "Reddit nie kieruje po wieku (wszyscy reklamobiorcy są pełnoletni) ani na adres z promieniem. Lokalizacja: kraj, region albo miasto.":
-    "Reddit не таргетує за віком (усі отримувачі реклами повнолітні) і на адресу з радіусом. Локація: країна, регіон або місто.",
   "Szukaj lokalizacji": "Шукати локації",
   "Limit {max} lokalizacji": "Ліміт {max} локацій",
   "Na Reddicie dużo osób czyta z komputera; ten wybór zawęża tylko do systemu telefonu.": "На Reddit багато хто читає з комп’ютера; цей вибір звужує лише до системи телефона.",
@@ -134,10 +118,8 @@ export const UK: Record<string, string> = {
     "Стратегія ставок визначає, скільки система може заплатити на аукціоні. Для початку залиште «Lowest cost»: Reddit сам підбирає ставки під бюджет.",
 
   // Formularz reklamy
-  "Film: 5–30 s, najlepiej kwadrat albo 4:5; dźwięk włącza widz.": "Відео: 5–30 с, найкраще квадрат або 4:5; звук вмикає глядач.",
   "Od 2 do {max} obrazów, każdy z podpisem.": "Від 2 до {max} зображень, кожне з підписом.",
   "Post tekstowy (free-form): nagłówek i treść, jak zwykły post na Reddicie.": "Текстовий пост (free-form): заголовок і текст, як звичайний пост на Reddit.",
-  "Jedno zdjęcie: najlepiej 1:1 albo 4:5.": "Одне фото: найкраще 1:1 або 4:5.",
   "Reklama na Reddicie to post z profilu marki z etykietą „Promoted”. Wygląda jak zwykły post, więc działa, gdy brzmi jak post, a nie jak ulotka.":
     "Оголошення на Reddit — це пост із профілю бренду з позначкою «Promoted». Воно виглядає як звичайний пост, тож працює, коли звучить як пост, а не як листівка.",
   "Profil marki na Reddicie (u/…), z którego publikujesz reklamę.": "Профіль бренду на Reddit (u/…), з якого ви публікуєте оголошення.",
@@ -172,7 +154,6 @@ export const UK: Record<string, string> = {
   "Wybierz strategię stawek (Bid strategy).": "Виберіть стратегію ставок (Bid strategy).",
   "Stawka poniżej 1 zł prawie nie wygrywa aukcji: reklama może się nie wyświetlać.": "Ставка нижче 1 zł майже не виграє аукціонів: реклама може не показуватися.",
   "Przy budżecie całkowitym (Lifetime) ustaw datę zakończenia.": "Для бюджету на весь термін (Lifetime) вкажіть дату завершення.",
-  "Reddit nie kieruje na adres ani promień: wybierz kraj, region albo miasto.": "Reddit не таргетує на адресу чи радіус: виберіть країну, регіон або місто.",
   "Nieznana społeczność.": "Невідома спільнота.",
   "Najwyżej {max} społeczności w grupie reklam.": "Щонайбільше {max} спільнот у групі оголошень.",
   "Bez społeczności, zainteresowań i słów kluczowych reklama trafi do przypadkowych osób na Reddicie.": "Без спільнот, інтересів і ключових слів реклама потрапить до випадкових людей на Reddit.",
@@ -194,30 +175,18 @@ export const UK: Record<string, string> = {
   "Pion 9:16 w kanale Reddita jest przycinany. Najlepiej działa kwadrat (1:1) albo 4:5.": "Вертикаль 9:16 у стрічці Reddit обрізається. Найкраще працює квадрат (1:1) або 4:5.",
 
   // Cele, lokalizacje konwersji, cele optymalizacji, strategie stawek, umiejscowienia (dane platformy)
-  "Pokaż markę jak największej liczbie osób. Rozliczenie za wyświetlenia (CPM). Grupa: Awareness.": "Покажіть бренд якомога більшій кількості людей. Оплата за покази (CPM). Група: Awareness.",
-  "Premiera": "Прем’єра",
   "Jak najwięcej wyświetleń za budżet (rozliczenie za tysiąc wyświetleń, CPM).": "Якомога більше показів за бюджет (оплата за тисячу показів, CPM).",
-  "Jak najwięcej różnych osób, z limitem częstotliwości.": "Якомога більше різних людей, з обмеженням частоти.",
-  "Kieruj ludzi na stronę. Rozliczenie za kliknięcie (CPC). Grupa: Consideration.": "Спрямовуйте людей на сайт. Оплата за клік (CPC). Група: Consideration.",
   "Wejścia na stronę": "Відвідування сайту",
   "Artykuły i poradniki": "Статті та посібники",
   "Ruch do witryny.": "Трафік на сайт.",
   "Najtańsze kliknięcia. System przyprowadzi ludzi, którzy klikają, niekoniecznie kupują.": "Найдешевші кліки. Система приведе людей, які клікають, але не обов’язково купують.",
-  "Zdobądź jak najwięcej obejrzeń filmu. Grupa: Consideration.": "Отримайте якомога більше переглядів відео. Група: Consideration.",
   "Obejrzenia filmu": "Перегляди відео",
-  "Obejrzenia filmu (rozliczenie za obejrzenie, CPV).": "Перегляди відео (оплата за перегляд, CPV).",
-  "Instalacje aplikacji mobilnej. Grupa: Consideration.": "Встановлення мобільного застосунку. Група: Consideration.",
   "Instalacje w sklepie z aplikacjami.": "Встановлення з магазину застосунків.",
   "Wymaga aplikacji w sklepie i partnera pomiaru (MMP).": "Потребує застосунку в магазині та партнера з вимірювання (MMP).",
-  "Zbieraj kontakty formularzem na Reddicie albo na swojej stronie. Grupa: Conversion.": "Збирайте контакти формою на Reddit або на своєму сайті. Група: Conversion.",
   "Wyceny": "Розрахунки вартості",
-  "Formularz na Reddicie, dane z profilu wypełniają się same.": "Форма на Reddit, дані з профілю заповнюються автоматично.",
-  "Formularz otwiera się na Reddicie, bez wychodzenia na stronę (Lead Gen Ads).": "Форма відкривається на Reddit, без переходу на сайт (Lead Gen Ads).",
   "Formularz na Twojej stronie (zdarzenie Lead w Reddit Pixel).": "Форма на вашому сайті (подія Lead у Reddit Pixel).",
   "System szuka osób, które wykonają wybrane zdarzenie Reddit Pixel (np. Purchase). Wymaga piksela albo Conversions API.":
     "Система шукає людей, які виконають вибрану подію Reddit Pixel (напр. Purchase). Потребує пікселя або Conversions API.",
-  "Zakupy, zapisy i inne działania na stronie, mierzone przez Reddit Pixel i Conversions API. Grupa: Conversion.":
-    "Покупки, реєстрації та інші дії на сайті, виміряні через Reddit Pixel і Conversions API. Група: Conversion.",
   "Zakupy w sklepie": "Покупки в магазині",
   "Konwersje w Twojej witrynie.": "Конверсії на вашому сайті.",
   "Zalecane. System sam ustala stawki, żeby za budżet zdobyć jak najwięcej wyników. Wyda cały budżet, bez kontroli kosztu jednego wyniku.":
@@ -253,6 +222,28 @@ export const UK: Record<string, string> = {
   "Gry fabularne ogólnie": "Рольові ігри загалом",
   "Kolekcjonerzy kości do gier": "Колекціонери ігрових костей",
   "Gry planszowe: recenzje, pytania, zakupy": "Настільні ігри: огляди, запитання, покупки",
+
+  // Realizm TikToka i Reddita (12.2026)
+  "Komentarze pod reklamą są wyłączone (Allow comments on Reddit post: off).": "Коментарі під рекламою вимкнено (Allow comments on Reddit post: off).",
+  "Automated targeting: Reddit może dotrzeć do podobnych osób poza Twoim wyborem.": "Automated targeting: Reddit може охопити схожих людей поза вашим вибором.",
+  "Cel kampanii mówi systemowi, kogo szukać i za co płacisz. Na Reddicie sprzedaż w sklepie to „Sales” z Reddit Pixel.": "Мета кампанії підказує системі, кого шукати і за що ви платите. На Reddit продажі в магазині — це «Sales» з Reddit Pixel.",
+  "Cel kampanii to instrukcja dla systemu: przyprowadzi to, o co poprosisz. Sprzedaż w sklepie = „Sales”.": "Мета кампанії — це інструкція для системи: вона приведе те, про що ви попросите. Продажі в магазині = «Sales».",
+  "Np. KlawiszLab | Sales | 01.2027": "Напр. KlawiszLab | Sales | 01.2027",
+  "Reddit ma jedno pole kategorii specjalnej: „This is a housing, employment, or credit campaign”. Zaznacza się je przy reklamach mieszkań, ofert pracy i kredytów; wtedy kierowanie jest ograniczone. Inne branże (np. alkohol) regulują zasady reklamowe.": "Reddit має одне поле спеціальної категорії: «This is a housing, employment, or credit campaign». Його позначають для реклами житла, вакансій і кредитів; тоді таргетинг обмежений. Інші галузі (напр. алкоголь) регулюють рекламні правила.",
+  "Słowa, które ludzie wpisują i czytają w postach. Reklama trafia do osób, które oglądają posty z tymi słowami (w kanale i w wątkach). Działają tylko po angielsku, niemiecku, francusku, włosku, hiszpańsku i niderlandzku: polskich słów Reddit nie obsługuje.": "Слова, які люди вводять і читають у постах. Реклама потрапляє до людей, які переглядають пости з цими словами (у стрічці та в обговореннях). Працюють лише англійською, німецькою, французькою, італійською, іспанською та нідерландською: польських слів Reddit не підтримує.",
+  "Np. mechanical keyboard, keycaps": "Напр. mechanical keyboard, keycaps",
+  "Reddit nie ma kierowania po wieku (zasady zabraniają kierowania reklam do osób poniżej 18 lat) ani na miasto, adres czy promień. Lokalizacja: kraj albo region.": "Reddit не має таргетингу за віком (правила забороняють націлювати рекламу на осіб до 18 років), ані на місто, адресу чи радіус. Локація: країна або регіон.",
+  "Film od 2 s do 15 min, zalecane 5–30 s; najlepiej kwadrat albo 4:5, dźwięk włącza widz.": "Відео від 2 с до 15 хв, рекомендовано 5–30 с; найкраще квадрат або 4:5, звук вмикає глядач.",
+  "Jedno zdjęcie: najlepiej 4:3, 1:1 albo 4:5.": "Одне фото: найкраще 4:3, 1:1 або 4:5.",
+  "Reddit nie kieruje na miasto, adres ani promień: wybierz kraj albo region.": "Reddit не націлює на місто, адресу чи радіус: виберіть країну або регіон.",
+  "Reddit nie obsługuje słów kluczowych po polsku ({words}). Słowa kluczowe działają po angielsku, niemiecku, francusku, włosku, hiszpańsku i niderlandzku.": "Reddit не підтримує ключових слів польською ({words}). Ключові слова працюють англійською, німецькою, французькою, італійською, іспанською та нідерландською.",
+  "Pokaż markę jak największej liczbie osób albo zbierz obejrzenia filmu. Rozliczenie za wyświetlenia (CPM) albo obejrzenia (CPV).": "Покажіть бренд якомога більшій кількості людей або зберіть перегляди відео. Оплата за покази (CPM) або перегляди (CPV).",
+  "Obejrzenia filmu przez co najmniej 6 sekund (rozliczenie za obejrzenie, CPV). Tylko z kreacją wideo.": "Перегляди відео щонайменше 6 секунд (оплата за перегляд, CPV). Лише з відеокреативом.",
+  "Kieruj ludzi na stronę. Rozliczenie za kliknięcie (CPC) albo za wyświetlenia przy Landing Page Visits.": "Спрямовуйте людей на сайт. Оплата за клік (CPC) або за покази при Landing Page Visits.",
+  "Zakupy, zapisy i inne działania na stronie, mierzone przez Reddit Pixel i Conversions API.": "Покупки, реєстрації та інші дії на сайті, які вимірюють Reddit Pixel і Conversions API.",
+  "Zbieraj kontakty formularzem na swojej stronie (zdarzenie Lead albo Sign Up w Reddit Pixel).": "Збирайте контакти формою на своєму сайті (подія Lead або Sign Up у Reddit Pixel).",
+  "Instalacje aplikacji mobilnej i działania w aplikacji.": "Встановлення мобільного застосунку та дії в застосунку.",
+  "Średni koszt kliknięcia (CPC) albo wyświetleń nie przekroczy podanej kwoty. Za niska kwota = budżet nie zostanie wydany. Od 10.02.2027 niedostępne przy Sales i Lead generation.": "Середня вартість кліку (CPC) або показів не перевищить указаної суми. Надто низька сума = бюджет не буде витрачено. З 10.02.2027 недоступно для Sales і Lead generation.",
 };
 export const RU: Record<string, string> = {
   "strategia:": "стратегия:",
@@ -276,7 +267,6 @@ export const RU: Record<string, string> = {
   "Dodaj obraz": "Добавьте изображение",
   "r/społeczność · post użytkownika": "r/сообщество · пост пользователя",
   "Przykładowe komentarze pod reklamą": "Примеры комментариев под рекламой",
-  "Komentarze pod reklamą są wyłączone (Allow comments: off).": "Комментарии под рекламой выключены (Allow comments: off).",
   "Komentarze to ilustracja: pokazują, jak społeczność zwykle reaguje na taki ton posta.": "Комментарии — это иллюстрация: они показывают, как сообщество обычно реагирует на такой тон поста.",
   "W tej grupie reklam przycisk nie prowadzi na stronę, tylko do formularza na Reddicie.": "В этой группе объявлений кнопка ведёт не на сайт, а к форме на Reddit.",
   "Przycisk nie ma jeszcze adresu: uzupełnij „Destination URL” w formularzu reklamy.": "У кнопки ещё нет адреса: заполните «Destination URL» в форме объявления.",
@@ -285,7 +275,6 @@ export const RU: Record<string, string> = {
   // Panel odbiorców (AudiencePanel)
   "Szacunek: użytkownicy Reddita w lokalizacji, zawężeni do wybranych społeczności, zainteresowań i słów kluczowych (te łączą się przez LUB, każde poszerza grupę). Zbyt wąska grupa = drogie wyświetlenia i szybkie zmęczenie reklamy.":
     "Оценка: пользователи Reddit в выбранном местоположении, суженные до выбранных сообществ, интересов и ключевых слов (они объединяются через ИЛИ, каждое расширяет аудиторию). Слишком узкая аудитория = дорогие показы и быстрое выгорание рекламы.",
-  "Expand targeting: Reddit może dotrzeć do podobnych osób poza Twoim wyborem.": "Expand targeting: Reddit может охватить похожих людей за пределами вашего выбора.",
   "Ile różnych osób może dziennie zobaczyć reklamę przy tym budżecie i typowym koszcie tysiąca wyświetleń na Reddicie.":
     "Сколько разных людей может ежедневно увидеть рекламу при этом бюджете и типичной цене тысячи показов на Reddit.",
   "osób przy budżecie {budget} zł dziennie": "чел. при бюджете {budget} zł в день",
@@ -322,11 +311,6 @@ export const RU: Record<string, string> = {
   "Komentarze włączaj, gdy ktoś będzie na nie odpowiadał.": "Включайте комментарии, когда кто-то будет на них отвечать.",
 
   // Wybór celu (ObjectivePage)
-  "Świadomość: żeby jak najwięcej osób zobaczyło markę. Płacisz za wyświetlenia.": "Узнаваемость: чтобы как можно больше людей увидели бренд. Вы платите за показы.",
-  "Rozważanie: kliknięcia, obejrzenia filmu, instalacje. Płacisz zwykle za kliknięcie albo obejrzenie.": "Рассмотрение: клики, просмотры видео, установки. Обычно вы платите за клик или просмотр.",
-  "Konwersja: kontakty i zakupy, mierzone przez Reddit Pixel albo formularz na Reddicie.": "Конверсия: контакты и покупки, измеряемые через Reddit Pixel или форму на Reddit.",
-  "Cel kampanii mówi systemowi, kogo szukać i za co płacisz. Na Reddicie sprzedaż w sklepie to „Conversions” z Reddit Pixel.":
-    "Цель кампании подсказывает системе, кого искать и за что вы платите. На Reddit продажи в магазине — это «Conversions» с Reddit Pixel.",
   "Zmiana celu przestawi cel optymalizacji w grupach reklam.": "Смена цели изменит цель оптимизации в группах объявлений.",
   "Wybierz cel, który pasuje do celu biznesowego klienta": "Выберите цель, которая соответствует бизнес-цели клиента",
   "Zaznacz cel, żeby przejść dalej.": "Отметьте цель, чтобы перейти дальше.",
@@ -339,20 +323,13 @@ export const RU: Record<string, string> = {
   "Rundy optymalizacji na Reddicie będą w kolejnym wydaniu symulatora.": "Раунды оптимизации на Reddit появятся в следующей версии симулятора.",
 
   // Formularz kampanii
-  "Cel kampanii to instrukcja dla systemu: przyprowadzi to, o co poprosisz. Sprzedaż w sklepie = „Conversions”.": "Цель кампании — это инструкция для системы: она приведёт то, о чём вы попросите. Продажи в магазине = «Conversions».",
-  "Np. KlawiszLab | Conversions | 01.2027": "Напр. KlawiszLab | Conversions | 01.2027",
   "Na Reddicie budżet ustawiasz zwykle w grupach reklam. Campaign budget optimization (CBO) to jeden budżet kampanii, który system sam przesuwa do lepszych grup.":
     "На Reddit бюджет обычно задают в группах объявлений. Campaign budget optimization (CBO) — это один бюджет кампании, который система сама перераспределяет в лучшие группы.",
   "Jeden budżet na całą kampanię: system sam dzieli go między grupy reklam, które działają najlepiej. Minimum {min} zł dziennie.":
     "Один бюджет на всю кампанию: система сама делит его между группами объявлений, которые работают лучше всего. Минимум {min} zł в день.",
-  "Reddit nie ma kategorii reklam specjalnych jak Meta: ograniczenia branż (np. finanse, alkohol) są w zasadach reklamowych.":
-    "У Reddit нет специальных категорий рекламы, как у Meta: ограничения для отраслей (напр. финансы, алкоголь) указаны в рекламных правилах.",
 
   // Formularz grupy reklam
-  "Słowa, które ludzie wpisują i czytają w postach. Reklama trafia do osób, które oglądają posty z tymi słowami (w kanale i w wątkach). Pisz tak, jak piszą użytkownicy, także po angielsku.":
-    "Слова, которые люди пишут и читают в постах. Реклама попадает к людям, которые просматривают посты с этими словами (в ленте и в обсуждениях). Пишите так, как пишут пользователи, в том числе по-английски.",
   "Brak słów kluczowych": "Нет ключевых слов",
-  "Np. mechanical keyboard, przełączniki": "Напр. mechanical keyboard, przełączniki",
   "Dodaj słowa kluczowe": "Добавить ключевые слова",
   "Kilka słów naraz: rozdziel przecinkami. Enter dodaje.": "Несколько слов сразу: разделите запятыми. Enter добавляет.",
   "Cel optymalizacji mówi systemowi, kogo szukać w ramach celu kampanii. Przy sprzedaży: „Conversion events” i zdarzenie Purchase z Reddit Pixel.":
@@ -374,8 +351,6 @@ export const RU: Record<string, string> = {
   "Limit {max} zainteresowań": "Лимит {max} интересов",
   "Reddit może pokazać reklamę także osobom spoza Twojego wyboru, które zachowują się podobnie. Więcej zasięgu, ale trafna lista społeczności się rozmywa.":
     "Reddit может показать рекламу и людям за пределами вашего выбора, которые ведут себя похоже. Больше охвата, но точный список сообществ размывается.",
-  "Reddit nie kieruje po wieku (wszyscy reklamobiorcy są pełnoletni) ani na adres z promieniem. Lokalizacja: kraj, region albo miasto.":
-    "Reddit не таргетирует по возрасту (все получатели рекламы совершеннолетние) и на адрес с радиусом. Местоположение: страна, регион или город.",
   "Szukaj lokalizacji": "Искать местоположения",
   "Limit {max} lokalizacji": "Лимит {max} местоположений",
   "Na Reddicie dużo osób czyta z komputera; ten wybór zawęża tylko do systemu telefonu.": "На Reddit многие читают с компьютера; этот выбор сужает только до системы телефона.",
@@ -389,10 +364,8 @@ export const RU: Record<string, string> = {
     "Стратегия ставок определяет, сколько система может заплатить на аукционе. Для начала оставьте «Lowest cost»: Reddit сам подбирает ставки под бюджет.",
 
   // Formularz reklamy
-  "Film: 5–30 s, najlepiej kwadrat albo 4:5; dźwięk włącza widz.": "Видео: 5–30 с, лучше всего квадрат или 4:5; звук включает зритель.",
   "Od 2 do {max} obrazów, każdy z podpisem.": "От 2 до {max} изображений, каждое с подписью.",
   "Post tekstowy (free-form): nagłówek i treść, jak zwykły post na Reddicie.": "Текстовый пост (free-form): заголовок и текст, как обычный пост на Reddit.",
-  "Jedno zdjęcie: najlepiej 1:1 albo 4:5.": "Одно фото: лучше всего 1:1 или 4:5.",
   "Reklama na Reddicie to post z profilu marki z etykietą „Promoted”. Wygląda jak zwykły post, więc działa, gdy brzmi jak post, a nie jak ulotka.":
     "Объявление на Reddit — это пост из профиля бренда с пометкой «Promoted». Оно выглядит как обычный пост, поэтому работает, когда звучит как пост, а не как листовка.",
   "Profil marki na Reddicie (u/…), z którego publikujesz reklamę.": "Профиль бренда на Reddit (u/…), с которого вы публикуете объявление.",
@@ -427,7 +400,6 @@ export const RU: Record<string, string> = {
   "Wybierz strategię stawek (Bid strategy).": "Выберите стратегию ставок (Bid strategy).",
   "Stawka poniżej 1 zł prawie nie wygrywa aukcji: reklama może się nie wyświetlać.": "Ставка ниже 1 zł почти не выигрывает аукционы: реклама может не показываться.",
   "Przy budżecie całkowitym (Lifetime) ustaw datę zakończenia.": "Для бюджета на весь срок (Lifetime) укажите дату окончания.",
-  "Reddit nie kieruje na adres ani promień: wybierz kraj, region albo miasto.": "Reddit не таргетирует на адрес или радиус: выберите страну, регион или город.",
   "Nieznana społeczność.": "Неизвестное сообщество.",
   "Najwyżej {max} społeczności w grupie reklam.": "Не более {max} сообществ в группе объявлений.",
   "Bez społeczności, zainteresowań i słów kluczowych reklama trafi do przypadkowych osób na Reddicie.": "Без сообществ, интересов и ключевых слов реклама попадёт к случайным людям на Reddit.",
@@ -449,30 +421,18 @@ export const RU: Record<string, string> = {
   "Pion 9:16 w kanale Reddita jest przycinany. Najlepiej działa kwadrat (1:1) albo 4:5.": "Вертикаль 9:16 в ленте Reddit обрезается. Лучше всего работает квадрат (1:1) или 4:5.",
 
   // Cele, lokalizacje konwersji, cele optymalizacji, strategie stawek, umiejscowienia (dane platformy)
-  "Pokaż markę jak największej liczbie osób. Rozliczenie za wyświetlenia (CPM). Grupa: Awareness.": "Покажите бренд как можно большему числу людей. Оплата за показы (CPM). Группа: Awareness.",
-  "Premiera": "Премьера",
   "Jak najwięcej wyświetleń za budżet (rozliczenie za tysiąc wyświetleń, CPM).": "Как можно больше показов за бюджет (оплата за тысячу показов, CPM).",
-  "Jak najwięcej różnych osób, z limitem częstotliwości.": "Как можно больше разных людей, с ограничением частоты.",
-  "Kieruj ludzi na stronę. Rozliczenie za kliknięcie (CPC). Grupa: Consideration.": "Направляйте людей на сайт. Оплата за клик (CPC). Группа: Consideration.",
   "Wejścia na stronę": "Посещения сайта",
   "Artykuły i poradniki": "Статьи и руководства",
   "Ruch do witryny.": "Трафик на сайт.",
   "Najtańsze kliknięcia. System przyprowadzi ludzi, którzy klikają, niekoniecznie kupują.": "Самые дешёвые клики. Система приведёт людей, которые кликают, но не обязательно покупают.",
-  "Zdobądź jak najwięcej obejrzeń filmu. Grupa: Consideration.": "Получите как можно больше просмотров видео. Группа: Consideration.",
   "Obejrzenia filmu": "Просмотры видео",
-  "Obejrzenia filmu (rozliczenie za obejrzenie, CPV).": "Просмотры видео (оплата за просмотр, CPV).",
-  "Instalacje aplikacji mobilnej. Grupa: Consideration.": "Установки мобильного приложения. Группа: Consideration.",
   "Instalacje w sklepie z aplikacjami.": "Установки из магазина приложений.",
   "Wymaga aplikacji w sklepie i partnera pomiaru (MMP).": "Требует приложения в магазине и партнёра по измерениям (MMP).",
-  "Zbieraj kontakty formularzem na Reddicie albo na swojej stronie. Grupa: Conversion.": "Собирайте контакты формой на Reddit или на своём сайте. Группа: Conversion.",
   "Wyceny": "Расчёты стоимости",
-  "Formularz na Reddicie, dane z profilu wypełniają się same.": "Форма на Reddit, данные из профиля заполняются автоматически.",
-  "Formularz otwiera się na Reddicie, bez wychodzenia na stronę (Lead Gen Ads).": "Форма открывается на Reddit, без перехода на сайт (Lead Gen Ads).",
   "Formularz na Twojej stronie (zdarzenie Lead w Reddit Pixel).": "Форма на вашем сайте (событие Lead в Reddit Pixel).",
   "System szuka osób, które wykonają wybrane zdarzenie Reddit Pixel (np. Purchase). Wymaga piksela albo Conversions API.":
     "Система ищет людей, которые выполнят выбранное событие Reddit Pixel (напр. Purchase). Требует пикселя или Conversions API.",
-  "Zakupy, zapisy i inne działania na stronie, mierzone przez Reddit Pixel i Conversions API. Grupa: Conversion.":
-    "Покупки, регистрации и другие действия на сайте, измеряемые через Reddit Pixel и Conversions API. Группа: Conversion.",
   "Zakupy w sklepie": "Покупки в магазине",
   "Konwersje w Twojej witrynie.": "Конверсии на вашем сайте.",
   "Zalecane. System sam ustala stawki, żeby za budżet zdobyć jak najwięcej wyników. Wyda cały budżet, bez kontroli kosztu jednego wyniku.":
@@ -508,4 +468,26 @@ export const RU: Record<string, string> = {
   "Gry fabularne ogólnie": "Ролевые игры в целом",
   "Kolekcjonerzy kości do gier": "Коллекционеры игровых костей",
   "Gry planszowe: recenzje, pytania, zakupy": "Настольные игры: обзоры, вопросы, покупки",
+
+  // Realizm TikToka i Reddita (12.2026)
+  "Komentarze pod reklamą są wyłączone (Allow comments on Reddit post: off).": "Комментарии под рекламой отключены (Allow comments on Reddit post: off).",
+  "Automated targeting: Reddit może dotrzeć do podobnych osób poza Twoim wyborem.": "Automated targeting: Reddit может охватить похожих людей вне вашего выбора.",
+  "Cel kampanii mówi systemowi, kogo szukać i za co płacisz. Na Reddicie sprzedaż w sklepie to „Sales” z Reddit Pixel.": "Цель кампании подсказывает системе, кого искать и за что вы платите. На Reddit продажи в магазине — это «Sales» с Reddit Pixel.",
+  "Cel kampanii to instrukcja dla systemu: przyprowadzi to, o co poprosisz. Sprzedaż w sklepie = „Sales”.": "Цель кампании — это инструкция для системы: она приведёт то, о чём вы попросите. Продажи в магазине = «Sales».",
+  "Np. KlawiszLab | Sales | 01.2027": "Напр. KlawiszLab | Sales | 01.2027",
+  "Reddit ma jedno pole kategorii specjalnej: „This is a housing, employment, or credit campaign”. Zaznacza się je przy reklamach mieszkań, ofert pracy i kredytów; wtedy kierowanie jest ograniczone. Inne branże (np. alkohol) regulują zasady reklamowe.": "У Reddit одно поле специальной категории: «This is a housing, employment, or credit campaign». Его отмечают для рекламы жилья, вакансий и кредитов; тогда таргетинг ограничен. Другие отрасли (напр. алкоголь) регулируют рекламные правила.",
+  "Słowa, które ludzie wpisują i czytają w postach. Reklama trafia do osób, które oglądają posty z tymi słowami (w kanale i w wątkach). Działają tylko po angielsku, niemiecku, francusku, włosku, hiszpańsku i niderlandzku: polskich słów Reddit nie obsługuje.": "Слова, которые люди вводят и читают в постах. Реклама попадает к людям, которые смотрят посты с этими словами (в ленте и в обсуждениях). Работают только на английском, немецком, французском, итальянском, испанском и нидерландском: польские слова Reddit не поддерживает.",
+  "Np. mechanical keyboard, keycaps": "Напр. mechanical keyboard, keycaps",
+  "Reddit nie ma kierowania po wieku (zasady zabraniają kierowania reklam do osób poniżej 18 lat) ani na miasto, adres czy promień. Lokalizacja: kraj albo region.": "У Reddit нет таргетинга по возрасту (правила запрещают нацеливать рекламу на лиц младше 18 лет), а также по городу, адресу или радиусу. Локация: страна или регион.",
+  "Film od 2 s do 15 min, zalecane 5–30 s; najlepiej kwadrat albo 4:5, dźwięk włącza widz.": "Видео от 2 с до 15 мин, рекомендуется 5–30 с; лучше квадрат или 4:5, звук включает зритель.",
+  "Jedno zdjęcie: najlepiej 4:3, 1:1 albo 4:5.": "Одно фото: лучше 4:3, 1:1 или 4:5.",
+  "Reddit nie kieruje na miasto, adres ani promień: wybierz kraj albo region.": "Reddit не нацеливает на город, адрес или радиус: выберите страну или регион.",
+  "Reddit nie obsługuje słów kluczowych po polsku ({words}). Słowa kluczowe działają po angielsku, niemiecku, francusku, włosku, hiszpańsku i niderlandzku.": "Reddit не поддерживает ключевые слова на польском ({words}). Ключевые слова работают на английском, немецком, французском, итальянском, испанском и нидерландском.",
+  "Pokaż markę jak największej liczbie osób albo zbierz obejrzenia filmu. Rozliczenie za wyświetlenia (CPM) albo obejrzenia (CPV).": "Покажите бренд как можно большему числу людей или соберите просмотры видео. Оплата за показы (CPM) или просмотры (CPV).",
+  "Obejrzenia filmu przez co najmniej 6 sekund (rozliczenie za obejrzenie, CPV). Tylko z kreacją wideo.": "Просмотры видео не менее 6 секунд (оплата за просмотр, CPV). Только с видеокреативом.",
+  "Kieruj ludzi na stronę. Rozliczenie za kliknięcie (CPC) albo za wyświetlenia przy Landing Page Visits.": "Направляйте людей на сайт. Оплата за клик (CPC) или за показы при Landing Page Visits.",
+  "Zakupy, zapisy i inne działania na stronie, mierzone przez Reddit Pixel i Conversions API.": "Покупки, регистрации и другие действия на сайте, которые измеряют Reddit Pixel и Conversions API.",
+  "Zbieraj kontakty formularzem na swojej stronie (zdarzenie Lead albo Sign Up w Reddit Pixel).": "Собирайте контакты формой на своём сайте (событие Lead или Sign Up в Reddit Pixel).",
+  "Instalacje aplikacji mobilnej i działania w aplikacji.": "Установки мобильного приложения и действия в приложении.",
+  "Średni koszt kliknięcia (CPC) albo wyświetleń nie przekroczy podanej kwoty. Za niska kwota = budżet nie zostanie wydany. Od 10.02.2027 niedostępne przy Sales i Lead generation.": "Средняя стоимость клика (CPC) или показов не превысит указанной суммы. Слишком низкая сумма = бюджет не будет потрачен. С 10.02.2027 недоступно для Sales и Lead generation.",
 };

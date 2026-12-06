@@ -120,7 +120,7 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
       </Card>
 
       <Card title={t("Ustawienia kampanii")} tip={t("Kategorie reklam specjalnych dotyczą kredytów, ofert pracy i nieruchomości: wtedy targetowanie jest ograniczone (bez wieku i płci).")}>
-        <Field label={t("Kategorie reklam specjalnych")} hint={t("Zaznacz, jeśli reklamujesz kredyty, oferty pracy lub nieruchomości.")}>
+        <Field label={t("Kategorie reklam specjalnych")} hint={t("Zaznacz, jeśli reklamujesz kredyty, oferty pracy lub nieruchomości. Przy kierowaniu na USA i Kanadę to obowiązkowe.")}>
           <div className="ads-stack">
             {platform.specialCategories.map((o) => (
               <Check
@@ -291,7 +291,7 @@ function AgeBands({ a, onChange, error, warning }: { a: Audience; onChange: (p: 
 function Interests({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
   const t = useTx();
   return (
-    <Field label={t("Zainteresowania i zachowania")} tip={t("Zainteresowania (stałe tematy) i zachowania (z jakimi filmami i twórcami ktoś wchodził w interakcję w ostatnich 15–30 dniach). Każda pozycja poszerza grupę (LUB).")}>
+    <Field label={t("Zainteresowania i zachowania")} tip={t("Zainteresowania (stałe tematy) i zachowania (z jakimi filmami i hasztagami ktoś wchodził w interakcję w ostatnich 7 lub 15 dniach). Każda pozycja poszerza grupę (LUB).")}>
       <div className="tt-chipbox">
         {value.length === 0 && <span className="ads-muted">{t("Brak: algorytm szuka szeroko")}</span>}
         {value.map((id) => (
@@ -378,7 +378,7 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
         </Card>
       )}
 
-      <Card title={t("Umiejscowienia")} tip={t("Gdzie pokaże się reklama: kanał TikToka (Dla Ciebie), Global App Bundle (np. CapCut) albo Pangle (sieć aplikacji partnerskich).")}>
+      <Card title={t("Umiejscowienia")} tip={t("Gdzie pokaże się reklama: kanał TikToka (Dla Ciebie), Global App Bundle (np. CapCut) albo TikTok Ad Network (dawniej Pangle, sieć aplikacji partnerskich). Dwie ostatnie nie działają przy kierowaniu na UE.")}>
         <div className="ads-stack">
           <Radio name={`${s.id}-pl`} label={t("Automatyczne umiejscowienie")} help={t("Automatycznie pokazuj reklamy we wszystkich obsługiwanych umiejscowieniach.")} checked={s.placements.advantage} onChange={() => onChange({ ...s, placements: { ...s.placements, advantage: true } })} />
           <Radio name={`${s.id}-pl`} label={t("Wybierz umiejscowienie")} help={t("Ręcznie wybierz umiejscowienia.")} checked={!s.placements.advantage} onChange={() => onChange({ ...s, placements: { advantage: false, selected: s.placements.selected.length ? s.placements.selected : ["tiktok"] } })} />
@@ -395,7 +395,7 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
                   </span>
                   <span>
                     <strong>{p.label}</strong>
-                    {p.id === "global_app_bundle" && <span className="tt-tag">{t("Obsługiwane przez Pangle")}</span>}
+                    {p.id === "global_app_bundle" && <span className="tt-tag">{t("Obsługiwane przez TikTok Ad Network")}</span>}
                     <small>{PLACEMENT_HELP[p.id] && t(PLACEMENT_HELP[p.id])}</small>
                   </span>
                 </label>
@@ -639,7 +639,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
             </select>
           </Field>
         ) : (
-          <Field label={t("Ustaw własną tożsamość")} error={errOf(issues, `${base}.identity`)} hint={t("Nazwa wyświetlana i zdjęcie profilowe tylko na potrzeby reklamy (bez konta TikTok).")}>
+          <Field label={t("Ustaw własną tożsamość")} error={errOf(issues, `${base}.identity`)} hint={t("Nazwa wyświetlana i zdjęcie profilowe tylko na potrzeby reklamy (bez konta TikTok). Od 2026 nowe kampanie w kanale TikToka muszą mieć połączone konto TikTok.")}>
             <select className="tt-select tt-select--wide" aria-label={t("Własna tożsamość")} value={ad.identity} onChange={(e) => set({ identity: e.target.value })}>
               <option value="">{t("Wybierz tożsamość")}</option>
               <option value={scenario.client.page}>{scenario.client.page}</option>
@@ -651,7 +651,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
       <Card title={t("Szczegóły reklamy")}>
         <Field label={t("Format reklamy")}>
           <div className="ads-stack">
-            <Radio name={`${ad.id}-fmt`} label={t("Pojedyncze wideo")} help={t("Film w pionie, 9:16, zalecane 9–34 s.")} checked={ad.format !== "carousel"} onChange={() => set({ format: "video", media: ad.media.filter(isVideo).slice(0, 1) })} />
+            <Radio name={`${ad.id}-fmt`} label={t("Pojedyncze wideo")} help={t("Film w pionie, 9:16, 5–60 s (zalecane 9–15 s).")} checked={ad.format !== "carousel"} onChange={() => set({ format: "video", media: ad.media.filter(isVideo).slice(0, 1) })} />
             <Radio name={`${ad.id}-fmt`} label={t("Karuzela")} help={t("Od 2 do 35 obrazów z muzyką. Niedostępne w Spark Ads.")} checked={ad.format === "carousel"} disabled={spark} onChange={() => set({ format: "carousel", media: ad.media.filter((m) => !isVideo(m)) })} />
           </div>
         </Field>

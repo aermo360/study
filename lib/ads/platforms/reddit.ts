@@ -1,11 +1,11 @@
 /**
- * Reddit Ads Manager (ads.reddit.com), stan z 2025–2026. Reddit nie ma polskiej wersji panelu, więc etykiety pól
+ * Reddit Ads Manager (ads.reddit.com), stan z grudnia 2026 (nowe cele od 21.09.2026). Reddit nie ma polskiej wersji panelu, więc etykiety pól
  * są po angielsku, dokładnie jak w menedżerze; wyjaśnienia (InfoTip) i komunikaty walidacji są po polsku.
- * Nazwy sprawdzone w pomocy Reddita i opisach panelu (bez konta prowadzącego), DO POTWIERDZENIA na koncie:
- * nazwy celów, „Expand targeting”, „Automatic placement”, lista CTA. Gdy coś się zmieni, poprawiamy tylko ten plik.
+ * Nazwy celów, celów optymalizacji, zdarzeń, CTA i „Automated targeting” sprawdzone w pomocy Reddita
+ * (business.reddithelp.com, 12.2026), bez konta prowadzącego. Gdy coś się zmieni, poprawiamy tylko ten plik.
  *
  * Mapowanie na wspólny model: zestaw reklam = ad group, lokalizacja konwersji = miejsce wyniku (strona, formularz),
- * cel skuteczności = „Optimization goal”, Advantage+ odbiorców = „Expand targeting”, umiejscowienia Advantage+ =
+ * cel skuteczności = „Optimization goal”, Advantage+ odbiorców = „Automated targeting”, umiejscowienia Advantage+ =
  * „Automatic placement”, budżet kampanii Advantage+ = „Campaign budget optimization”. Nagłówek posta to `primaryText`,
  * treść posta `body`, komentarze `allowComments`; społeczności `AdSet.communities`, słowa kluczowe `AdSet.keywords`.
  */
@@ -24,71 +24,55 @@ const conversions: GoalDef = {
   needsPixel: true,
 };
 const clicks: GoalDef = { id: "link_clicks", label: "Clicks", help: "Najtańsze kliknięcia. System przyprowadzi ludzi, którzy klikają, niekoniecznie kupują.", result: "link_click" };
-const lpv: GoalDef = { id: "lpv", label: "Landing page views", help: "Osoby, które klikną i poczekają, aż strona się załaduje. To wciąż nie są zakupy.", result: "lpv" };
+const lpv: GoalDef = { id: "lpv", label: "Landing Page Visits (beta)", help: "Osoby, które klikną i poczekają, aż strona się załaduje. To wciąż nie są zakupy.", result: "lpv" };
 const impressions: GoalDef = { id: "impressions", label: "Impressions", help: "Jak najwięcej wyświetleń za budżet (rozliczenie za tysiąc wyświetleń, CPM).", result: "impressions" };
-const reach: GoalDef = { id: "reach", label: "Reach", help: "Jak najwięcej różnych osób, z limitem częstotliwości.", result: "reach" };
-const views: GoalDef = { id: "video_views", label: "Video views", help: "Obejrzenia filmu (rozliczenie za obejrzenie, CPV).", result: "thruplay" };
-const leads: GoalDef = { id: "leads", label: "Leads", help: "Formularz otwiera się na Reddicie, bez wychodzenia na stronę (Lead Gen Ads).", result: "lead" };
+const views: GoalDef = { id: "video_views", label: "6-second video views", help: "Obejrzenia filmu przez co najmniej 6 sekund (rozliczenie za obejrzenie, CPV). Tylko z kreacją wideo.", result: "thruplay" };
 const installs: GoalDef = { id: "installs", label: "App installs", help: "Wymaga aplikacji w sklepie i partnera pomiaru (MMP).", result: "install" };
 
 const loc = (id: string, label: string, help: string, goals: GoalDef[]): LocationDef => ({ id, label, help, goals });
 
-/** Cele z kreatora Reddita; grupy jak w oknie „Choose an objective”: Awareness, Consideration, Conversion. */
+/**
+ * Cele z kreatora Reddita (od 21.09.2026 pięć celów, bez grup lejka): Awareness and consideration, Traffic, Sales,
+ * Lead generation, App promotion. Identyfikatory zostały po starych celach (awareness, conversions, app_installs),
+ * żeby zapisane szkice i wzorce dalej działały. Formularze leadowe na Reddicie wygaszono 30.09.2026.
+ */
 const objectives: ObjectiveDef[] = [
   {
     id: "awareness",
-    label: "Brand Awareness and Reach",
-    help: "Pokaż markę jak największej liczbie osób. Rozliczenie za wyświetlenia (CPM). Grupa: Awareness.",
-    goodFor: ["Zasięg", "Rozpoznawalność marki", "Premiera"],
+    label: "Awareness and consideration",
+    help: "Pokaż markę jak największej liczbie osób albo zbierz obejrzenia filmu. Rozliczenie za wyświetlenia (CPM) albo obejrzenia (CPV).",
+    goodFor: ["Zasięg", "Rozpoznawalność marki", "Obejrzenia filmu"],
     hiddenLocation: true,
-    locations: [loc("none", "", "", [impressions, reach])],
+    locations: [loc("none", "", "", [impressions, views])],
   },
   {
     id: "traffic",
     label: "Traffic",
-    help: "Kieruj ludzi na stronę. Rozliczenie za kliknięcie (CPC). Grupa: Consideration.",
+    help: "Kieruj ludzi na stronę. Rozliczenie za kliknięcie (CPC) albo za wyświetlenia przy Landing Page Visits.",
     goodFor: ["Kliknięcia", "Wejścia na stronę", "Artykuły i poradniki"],
     locations: [loc("website", "Website", "Ruch do witryny.", [clicks, lpv])],
   },
   {
-    id: "video_views",
-    label: "Video Views",
-    help: "Zdobądź jak najwięcej obejrzeń filmu. Grupa: Consideration.",
-    goodFor: ["Obejrzenia filmu", "Zaangażowanie w treść"],
-    hiddenLocation: true,
-    locations: [loc("none", "", "", [views])],
-  },
-  {
-    id: "app_installs",
-    label: "App Installs",
-    help: "Instalacje aplikacji mobilnej. Grupa: Consideration.",
-    goodFor: ["Instalacje aplikacji"],
-    locations: [loc("app", "App", "Instalacje w sklepie z aplikacjami.", [installs])],
+    id: "conversions",
+    label: "Sales",
+    help: "Zakupy, zapisy i inne działania na stronie, mierzone przez Reddit Pixel i Conversions API.",
+    goodFor: ["Zakupy w sklepie", "Rejestracje", "Konwersje"],
+    locations: [loc("website", "Website", "Konwersje w Twojej witrynie.", [conversions, clicks])],
   },
   {
     id: "leads",
-    label: "Lead Generation",
-    help: "Zbieraj kontakty formularzem na Reddicie albo na swojej stronie. Grupa: Conversion.",
+    label: "Lead generation",
+    help: "Zbieraj kontakty formularzem na swojej stronie (zdarzenie Lead albo Sign Up w Reddit Pixel).",
     goodFor: ["Formularze kontaktowe", "Zapisy", "Wyceny"],
-    locations: [
-      loc("instant_form", "Lead gen form", "Formularz na Reddicie, dane z profilu wypełniają się same.", [leads]),
-      loc("website", "Website", "Formularz na Twojej stronie (zdarzenie Lead w Reddit Pixel).", [conversions, lpv]),
-    ],
+    locations: [loc("website", "Website", "Formularz na Twojej stronie (zdarzenie Lead w Reddit Pixel).", [conversions, clicks])],
   },
   {
-    id: "conversions",
-    label: "Conversions",
-    help: "Zakupy, zapisy i inne działania na stronie, mierzone przez Reddit Pixel i Conversions API. Grupa: Conversion.",
-    goodFor: ["Zakupy w sklepie", "Rejestracje", "Konwersje"],
-    locations: [loc("website", "Website", "Konwersje w Twojej witrynie.", [conversions, lpv, clicks])],
+    id: "app_installs",
+    label: "App promotion",
+    help: "Instalacje aplikacji mobilnej i działania w aplikacji.",
+    goodFor: ["Instalacje aplikacji"],
+    locations: [loc("app", "App", "Instalacje w sklepie z aplikacjami.", [installs])],
   },
-];
-
-/** Grupy celów w oknie wyboru celu (kolejność jak w kreatorze). */
-export const REDDIT_OBJECTIVE_GROUPS: { label: string; ids: string[] }[] = [
-  { label: "Awareness", ids: ["awareness"] },
-  { label: "Consideration", ids: ["traffic", "video_views", "app_installs"] },
-  { label: "Conversion", ids: ["leads", "conversions"] },
 ];
 
 /**
@@ -114,28 +98,32 @@ const ctas = [
   { id: "shop_now", label: "Shop Now" },
   { id: "sign_up", label: "Sign Up" },
   { id: "order_now", label: "Order Now" },
-  { id: "get_quote", label: "Get a Quote" },
+  { id: "get_quote", label: "Get Quote" },
   { id: "contact_us", label: "Contact Us" },
   { id: "download", label: "Download" },
   { id: "install", label: "Install" },
   { id: "apply_now", label: "Apply Now" },
   { id: "watch_now", label: "Watch Now" },
-  { id: "see_more", label: "See More" },
+  { id: "see_more", label: "View More" },
+  { id: "read_more", label: "Read More" },
+  { id: "subscribe", label: "Subscribe" },
+  { id: "visit_store", label: "Visit Store" },
+  { id: "book_now", label: "Book Now" },
 ];
 
 const bidStrategies = [
   { id: "lowest_cost", label: "Lowest cost", help: "Zalecane. System sam ustala stawki, żeby za budżet zdobyć jak najwięcej wyników. Wyda cały budżet, bez kontroli kosztu jednego wyniku." },
-  { id: "cost_cap", label: "Cost cap", help: "Średni koszt wyniku ma się trzymać kwoty, którą podasz. Za niska kwota = budżet nie zostanie wydany." },
+  { id: "cost_cap", label: "Cost cap", help: "Średni koszt kliknięcia (CPC) albo wyświetleń nie przekroczy podanej kwoty. Za niska kwota = budżet nie zostanie wydany. Od 10.02.2027 niedostępne przy Sales i Lead generation." },
   { id: "manual", label: "Manual bid", help: "Jedna stała stawka w każdej aukcji (CPC, CPM albo CPV zależnie od celu). Dla zaawansowanych: za niska = brak wyświetleń." },
 ];
 
-/** Zdarzenia standardowe Reddit Pixel (identyfikatory jak w Meta, nazwy jak w panelu Reddita). */
+/** Zdarzenia Reddit Pixel, pod które można optymalizować (identyfikatory jak w Meta, nazwy jak w panelu Reddita). */
 const events = [
   { id: "purchase", label: "Purchase" },
   { id: "add_to_cart", label: "Add to Cart" },
   { id: "lead", label: "Lead" },
   { id: "complete_registration", label: "Sign Up" },
-  { id: "view_content", label: "View Content" },
+  { id: "view_content", label: "Page Visit" },
 ];
 
 /** Nagłówek posta: najwyżej 300 znaków (twardy limit Reddita). Opisu i osobnego nagłówka linku nie ma. */
@@ -146,7 +134,7 @@ export const REDDIT_BODY_LIMIT = 2500;
 export const REDDIT_CAROUSEL_MAX = 6;
 /** Minimalny budżet dzienny grupy reklam i kampanii (5 USD, przeliczone i zaokrąglone). DO POTWIERDZENIA na koncie w PLN. */
 export const REDDIT_MIN_DAILY = 20;
-/** Najwięcej społeczności w grupie reklam (limit panelu). */
+/** Najwięcej społeczności w grupie reklam w symulatorze (Reddit zaleca co najmniej 15, limitu nie podaje). */
 export const REDDIT_MAX_COMMUNITIES = 50;
 
 /** Post tekstowy (free-form) bez obrazu: bardzo natywny, ale słabiej zatrzymuje wzrok niż dobre zdjęcie. */
@@ -267,11 +255,13 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
     for (const l of a.locations) {
       const g = geoOf(l.id);
       if (!g) err(`${p}.audience.locations`, tx(lang, "Nieznana lokalizacja."));
-      else if (g.kind === "address" || l.radiusKm) err(`${p}.audience.locations`, tx(lang, "Reddit nie kieruje na adres ani promień: wybierz kraj, region albo miasto."));
+      else if (g.kind === "address" || g.kind === "city" || l.radiusKm) err(`${p}.audience.locations`, tx(lang, "Reddit nie kieruje na miasto, adres ani promień: wybierz kraj albo region."));
     }
     if (a.locations.some((l) => l.id === "WORLD")) warn(`${p}.audience.locations`, tx(lang, "Reklama będzie wyświetlana na całym świecie."));
     const communities = s.communities ?? [];
     if (communities.some((id) => !communityOf(id))) err(`${p}.communities`, tx(lang, "Nieznana społeczność."));
+    const polish = (s.keywords ?? []).filter((k) => /[ąćęłńóśźż]/iu.test(k));
+    if (polish.length) warn(`${p}.keywords`, tx(lang, "Reddit nie obsługuje słów kluczowych po polsku ({words}). Słowa kluczowe działają po angielsku, niemiecku, francusku, włosku, hiszpańsku i niderlandzku.", { words: polish.map((k) => `„${k}”`).join(", ") }));
     if (communities.length > REDDIT_MAX_COMMUNITIES) err(`${p}.communities`, tx(lang, "Najwyżej {max} społeczności w grupie reklam.", { max: REDDIT_MAX_COMMUNITIES }));
     if (!a.advantagePlus && communities.length === 0 && a.interests.length === 0 && !(s.keywords ?? []).length) {
       warn(`${p}.communities`, tx(lang, "Bez społeczności, zainteresowań i słów kluczowych reklama trafi do przypadkowych osób na Reddicie."));
@@ -338,7 +328,7 @@ export const redditPlatform: PlatformDef = {
     minAudience: 15_000,
   },
   terms: {
-    autoAudience: "„Expand targeting” (rozszerzone targetowanie)",
+    autoAudience: "„Automated targeting” (automatyczne poszerzanie grupy)",
     autoPlacements: "automatyczne umiejscowienie (Automatic placement)",
     verticalPlaces: "kanale Reddita",
     pixel: "Reddit Pixel klienta",

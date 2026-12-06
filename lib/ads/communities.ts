@@ -84,7 +84,7 @@ export function communityUsersIn(id: string, locations: LocationTarget[]): numbe
 /**
  * Wielkość grupy odbiorców grupy reklam na Reddicie. Społeczności, zainteresowania i słowa kluczowe łączą się
  * przez LUB (każde poszerza grupę), ale całość nie wyjdzie poza użytkowników Reddita w lokalizacji.
- * „Expand targeting” (w modelu `advantagePlus`) pozwala systemowi dotrzeć do podobnych osób poza wyborem.
+ * „Automated targeting” (w modelu `advantagePlus`) pozwala systemowi dotrzeć do podobnych osób poza wyborem.
  */
 export function redditAudience(s: AdSet): number {
   const a = s.audience;
@@ -129,7 +129,7 @@ export function keywordRelevant(k: string, truth: Pick<Truth, "keywords">): bool
 /**
  * Mnożnik dopasowania odbiorców na Reddicie. Najważniejsze są społeczności: trafne dają premię (do 1,25),
  * przypadkowe (memy, ogólne) mocno obniżają wynik. Bez społeczności Reddit szuka szeroko (0,8).
- * Trafne słowa kluczowe dokładają trochę, „Expand targeting” rozmywa trafną listę.
+ * Trafne słowa kluczowe dokładają trochę, „Automated targeting” rozmywa trafną listę.
  */
 export function redditTargetingFit(s: AdSet, truth: Truth): number {
   const precision = communityPrecision(s.communities ?? [], truth);

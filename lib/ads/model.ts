@@ -66,7 +66,7 @@ export type Ad = {
   rsa?: Rsa;
   /** Reddit: treść posta (tekst pod nagłówkiem; w poście tekstowym jedyna treść). Nagłówek posta to `primaryText`. */
   body?: string;
-  /** Reddit: „Allow comments”, czyli komentarze pod postem reklamowym (brak = wyłączone). */
+  /** Reddit: „Allow comments on Reddit post”, czyli komentarze pod postem reklamowym (brak = wyłączone). */
   allowComments?: boolean;
 };
 

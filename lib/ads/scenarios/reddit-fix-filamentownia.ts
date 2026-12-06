@@ -61,7 +61,7 @@ const truth: Scenario["truth"] = {
   bestCreatives: ["fl-benchy", "fl-timelapse"],
   communities: ["r/3Dprinting", "r/prusa3d", "r/FixMyPrint", "r/functionalprint"],
   topics: ["3dprint", "maker"],
-  keywords: ["filament", "druk 3d", "petg", "pla", "drukark", "3d print"],
+  keywords: ["filament", "petg", "pla", "3d print"],
   comments: true,
 };
 
@@ -114,7 +114,7 @@ export function filamentowniaFix(lang?: Lang): Scenario {
     start: broken,
     reference: campaign({
       id: "c-fix",
-      name: "Filamentownia | Conversions | PETG",
+      name: "Filamentownia | Sales | PETG",
       objective: "conversions",
       bidStrategy: "lowest_cost",
       adSets: [

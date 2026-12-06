@@ -85,7 +85,7 @@ export type PlatformTerms = {
   verticalPlaces: string;
   /** „zbiór danych klienta” / „piksel TikTok klienta”. */
   pixel: string;
-  /** Nazwa zdarzenia zakupu: „Zakup” / „Ukończona płatność”. */
+  /** Nazwa zdarzenia zakupu: „Purchase” / „Zakup”. */
   purchase: string;
   /** Zalecana wartość utm_source. */
   utmSource: string;

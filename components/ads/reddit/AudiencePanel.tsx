@@ -35,7 +35,7 @@ export function RedditAudiencePanel({ adSet: s, campaign, platform }: { adSet: A
           <strong>{level}</strong>
           <span>Broad</span>
         </div>
-        {a.advantagePlus && <p className="ads-muted">{t("Expand targeting: Reddit może dotrzeć do podobnych osób poza Twoim wyborem.")}</p>}
+        {a.advantagePlus && <p className="ads-muted">{t("Automated targeting: Reddit może dotrzeć do podobnych osób poza Twoim wyborem.")}</p>}
       </div>
       <div className="rd-card rd-side">
         <h4>

@@ -1,5 +1,5 @@
 /**
- * TikTok Ads Manager: stan interfejsu z 2025–2026 (zrzuty referencyjne są po angielsku).
+ * TikTok Ads Manager: stan interfejsu z 2025–2026 (zrzuty referencyjne są po angielsku), sprawdzony z pomocą TikToka 12.2026.
  * Polskie etykiety to nasze tłumaczenia angielskich nazw: TikTok ma polską wersję panelu, ale prowadzący nie ma konta,
  * więc nazwy są DO POTWIERDZENIA (lista w CHANGELOG 0.38.0). Gdy się potwierdzą albo zmienią, poprawiamy tylko ten plik.
  *
@@ -7,7 +7,7 @@
  * cel skuteczności = cel optymalizacji, Advantage+ odbiorców = automatyczne targetowanie,
  * umiejscowienia Advantage+ = automatyczne umiejscowienie, budżet kampanii Advantage+ = optymalizacja budżetu kampanii (CBO).
  */
-import { geoOf, usersIn } from "../geo";
+import { geoOf, usersIn, within } from "../geo";
 import { tx, type Lang } from "../i18n";
 import type { Aspect, Campaign, Issue } from "../model";
 import { allAds, scheduleDays, isLive } from "../model";
@@ -42,14 +42,14 @@ const clicks: GoalDef = {
 const reach: GoalDef = { id: "reach", label: "Zasięg", help: "Jak najwięcej różnych osób zobaczy reklamę.", result: "reach" };
 const views6s: GoalDef = {
   id: "views_6s",
-  label: "Wyświetlenia przez 6 sekund (ciągłe)",
-  help: "Osoby, które obejrzą co najmniej 6 sekund filmu bez przerwy.",
+  label: "Wyświetlenia przez 6 sekund (skupione wyświetlenie)",
+  help: "Osoby, które obejrzą co najmniej 6 sekund filmu bez przerwy albo wejdą z nim w interakcję. Rozliczenie za skupione wyświetlenie (CPV).",
   result: "thruplay",
 };
-const views2s: GoalDef = {
-  id: "views_2s",
-  label: "Wyświetlenia przez 2 sekundy (ciągłe)",
-  help: "Najtańsze wyświetlenia filmu: wystarczą 2 sekundy.",
+const views15s: GoalDef = {
+  id: "views_15s",
+  label: "Wyświetlenia przez 15 sekund",
+  help: "Osoby, które obejrzą co najmniej 15 sekund filmu. Droższe, ale widz poznaje większą część historii.",
   result: "thruplay",
 };
 const follows: GoalDef = { id: "follows", label: "Obserwujący", help: "Osoby, które zaczną obserwować konto marki.", result: "engagement" };
@@ -86,7 +86,7 @@ const objectives: ObjectiveDef[] = [
     help: "Zdobądź jak najwięcej obejrzeń filmu. Grupa: Rozważanie.",
     goodFor: ["Wyświetlenia filmu", "Zaangażowanie w treść"],
     hiddenLocation: true,
-    locations: [loc("none", "", "", [views6s, views2s])],
+    locations: [loc("none", "", "", [views6s, views15s])],
   },
   {
     id: "community",
@@ -119,18 +119,20 @@ const objectives: ObjectiveDef[] = [
 
 /**
  * Umiejscowienia: kanał TikToka (Dla Ciebie, pionowy pełny ekran), Global App Bundle (CapCut i inne aplikacje
- * ByteDance) i Pangle (sieć aplikacji partnerskich). Kreacja nie-pionowa w kanale TikToka dostaje pasy.
+ * ByteDance) i TikTok Ad Network (dawniej Pangle, sieć aplikacji partnerskich). Kreacja nie-pionowa w kanale TikToka
+ * dostaje pasy. Sieć i Global App Bundle nie działają przy kierowaniu na UE (w Polsce realnie zostaje sam TikTok);
+ * symulator ich nie blokuje, żeby dało się pokazać, czemu ruch z aplikacji partnerskich jest słaby.
  */
 export const TIKTOK_PLACEMENTS: PlatformDef["placements"] = [
   { id: "tiktok", label: "TikTok", group: "TikTok", aspects: { "9:16": 1, "4:5": 0.55, "1:1": 0.45, "16:9": 0.3, "1.91:1": 0.25 } },
   { id: "global_app_bundle", label: "Global App Bundle", group: "Global App Bundle", aspects: { "9:16": 0.9, "4:5": 0.6, "1:1": 0.6, "16:9": 0.5, "1.91:1": 0.45 } },
-  { id: "pangle", label: "Pangle", group: "Pangle", aspects: { "9:16": 0.8, "4:5": 0.75, "1:1": 0.8, "16:9": 0.8, "1.91:1": 0.75 } },
+  { id: "pangle", label: "TikTok Ad Network (dawniej Pangle)", group: "TikTok Ad Network", aspects: { "9:16": 0.8, "4:5": 0.75, "1:1": 0.8, "16:9": 0.8, "1.91:1": 0.75 } },
 ];
 
 export const PLACEMENT_HELP: Record<string, string> = {
   tiktok: "Kanał Dla Ciebie, pełny ekran w pionie. Tu ludzie oglądają i kupują.",
-  global_app_bundle: "Aplikacje partnerskie, np. CapCut. Obsługiwane przez Pangle.",
-  pangle: "Sieć aplikacji partnerskich (gry, narzędzia). Tanie wyświetlenia, dużo przypadkowych kliknięć.",
+  global_app_bundle: "Aplikacje partnerskie, np. CapCut. Niedostępne przy kierowaniu na kraje UE, m.in. Polskę.",
+  pangle: "Sieć aplikacji partnerskich (gry, narzędzia). Tanie wyświetlenia, dużo przypadkowych kliknięć. Niedostępne przy kierowaniu na kraje UE, m.in. Polskę.",
 };
 
 /** Lista umiejscowień, w których reklama faktycznie się wyświetli. */
@@ -165,12 +167,12 @@ const specialCategories = [
   { id: "housing", label: "Mieszkalnictwo", help: "Sprzedaż i wynajem nieruchomości." },
 ];
 
-/** Zdarzenia piksela TikTok (ten sam identyfikator co w Meta, inna nazwa). */
+/** Zdarzenia piksela TikTok (ten sam identyfikator co w Meta, inna nazwa). Od 2025 „Complete Payment” to „Purchase”, a „Submit Form” to „Lead”. */
 const events = [
-  { id: "purchase", label: "Ukończona płatność" },
+  { id: "purchase", label: "Zakup" },
   { id: "add_to_cart", label: "Dodanie do koszyka" },
   { id: "initiate_checkout", label: "Rozpoczęcie płatności" },
-  { id: "lead", label: "Przesłanie formularza" },
+  { id: "lead", label: "Lead (potencjalny klient)" },
   { id: "complete_registration", label: "Ukończona rejestracja" },
   { id: "view_content", label: "Wyświetlenie treści" },
 ];
@@ -195,6 +197,9 @@ function validUrl(u: string): boolean {
     return false;
   }
 }
+
+/** Kraje UE z listy lokalizacji symulatora (reklamy dla 13–17 lat bez personalizacji, bez TikTok Ad Network). */
+const EU = ["PL", "DE", "CZ"];
 
 function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Aspect | undefined, lang?: Lang): Issue[] {
   const out: Issue[] = [];
@@ -253,6 +258,8 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
     if (special) {
       if (a.ageMin !== 18 || a.ageMax !== 65) err(`${p}.audience.age`, tx(lang, "W kategorii reklam specjalnych wiek musi obejmować 18–55+."));
       if (a.gender !== "all") err(`${p}.audience.gender`, tx(lang, "W kategorii reklam specjalnych nie można wybrać płci."));
+    } else if (a.ageMin < 18 && a.locations.some((l) => EU.some((x) => within(l.id, x)))) {
+      warn(`${p}.audience.age`, tx(lang, "W UE TikTok nie pokazuje osobom 13–17 reklam spersonalizowanych, a gdy są w grupie, wyłącza m.in. zainteresowania i zachowania. Zacznij od 18 lat."));
     } else if (a.ageMin < 18) {
       warn(`${p}.audience.age`, tx(lang, "Grupa obejmuje osoby 13–17. Wiele produktów (np. alkohol, kredyty, część kosmetyków) wymaga 18+."));
     }
@@ -318,7 +325,7 @@ export const tiktokPlatform: PlatformDef = {
     autoPlacements: "automatyczne umiejscowienie",
     verticalPlaces: "pionowym kanale TikToka",
     pixel: "piksel TikTok klienta",
-    purchase: "Ukończona płatność",
+    purchase: "Zakup",
     utmSource: "tiktok",
   },
   slides: {

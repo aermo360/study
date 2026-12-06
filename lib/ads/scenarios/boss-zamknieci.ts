@@ -165,7 +165,7 @@ export function zamknieciTikTok(amount: number = DEFAULT_PART, lang?: Lang): Sce
     ready: true,
     client: client(lang, ["@zamknieci.wroclaw"]),
     today: Z.today,
-    brief: brief(lang, "TikTok", budget, { kind: "lifetime", amount: budget }, tx(lang, "Piksel TikTok mierzy opłacone rezerwacje jako „Ukończona płatność”. W bibliotece są filmy z pokoi, zwiastun i intro z logo. Pamiętajcie o minimum 80 zł dziennie na grupę reklam.")),
+    brief: brief(lang, "TikTok", budget, { kind: "lifetime", amount: budget }, tx(lang, "Piksel TikTok mierzy opłacone rezerwacje jako „Zakup”. W bibliotece są filmy z pokoi, zwiastun i intro z logo. Pamiętajcie o minimum 80 zł dziennie na grupę reklam.")),
     truth: {
       geo: [{ id: "PL-WRO" }],
       ageMin: 18,

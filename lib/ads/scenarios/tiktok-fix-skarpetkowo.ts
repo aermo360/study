@@ -1,6 +1,6 @@
 /**
  * Krótkie „napraw konto” TikTok (ok. 10 min, gra „Wojna agencji”): sklep z kolorowymi skarpetkami „Skarpetkowo”.
- * Pięć błędów: optymalizacja pod kliknięcia bez piksela, poziomy spot z telewizji, Pangle, Niemcy w lokalizacji
+ * Pięć błędów: optymalizacja pod kliknięcia bez piksela, poziomy spot z telewizji, TikTok Ad Network (Pangle), Niemcy w lokalizacji
  * (sklep wysyła tylko w Polsce) i data końca po trzech dniach, choć kampania ma działać stale.
  */
 import { libraryAspect } from "../creatives/library";
@@ -128,8 +128,8 @@ export function skarpetkowoFix(lang?: Lang): Scenario {
         id: "pixel",
         label: tx(lang, "Optymalizacja pod kliknięcia, bez piksela"),
         present: (c) => on(c).some((s) => !s.pixel || s.event !== "purchase" || !["conversions", "value"].includes(s.performanceGoal)),
-        why: tx(lang, "Cel „Kliknięcie” każe TikTokowi szukać ludzi, którzy klikają, a nie kupują. Stąd dużo kliknięć i mało zamówień. Bez piksela i zdarzenia „Ukończona płatność” system nie wie, kto kupił."),
-        fix: tx(lang, "Cel optymalizacji: Konwersja, piksel TikTok klienta, zdarzenie „Ukończona płatność”."),
+        why: tx(lang, "Cel „Kliknięcie” każe TikTokowi szukać ludzi, którzy klikają, a nie kupują. Stąd dużo kliknięć i mało zamówień. Bez piksela i zdarzenia „Zakup” system nie wie, kto kupił."),
+        fix: tx(lang, "Cel optymalizacji: Konwersja, piksel TikTok klienta, zdarzenie „Zakup”."),
         slide: SLIDE(10),
       },
       {
@@ -142,10 +142,10 @@ export function skarpetkowoFix(lang?: Lang): Scenario {
       },
       {
         id: "pangle",
-        label: tx(lang, "Pangle przy sprzedaży w sklepie"),
+        label: tx(lang, "TikTok Ad Network (dawniej Pangle) przy sprzedaży w sklepie"),
         present: (c) => on(c).some((s) => !s.placements.advantage && s.placements.selected.some((p) => p === "pangle" || p === "global_app_bundle")),
-        why: tx(lang, "Pangle to sieć aplikacji partnerskich: tanie wyświetlenia i dużo przypadkowych kliknięć w grach. To one pompują liczbę kliknięć bez zamówień."),
-        fix: tx(lang, "Odznacz Pangle (zostaw TikTok) albo włącz automatyczne umiejscowienie."),
+        why: tx(lang, "TikTok Ad Network (dawniej Pangle) to sieć aplikacji partnerskich: tanie wyświetlenia i dużo przypadkowych kliknięć w grach. To one pompują liczbę kliknięć bez zamówień."),
+        fix: tx(lang, "Odznacz TikTok Ad Network (zostaw TikTok) albo włącz automatyczne umiejscowienie."),
         slide: SLIDE(5),
       },
       {

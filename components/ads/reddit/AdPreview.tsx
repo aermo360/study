@@ -157,7 +157,7 @@ export function RedditPreview({ ad, adSet, platform }: { ad: Ad; adSet: AdSet; p
                 ))}
               </ul>
             ) : (
-              <p className="ads-muted">{t("Komentarze pod reklamą są wyłączone (Allow comments: off).")}</p>
+              <p className="ads-muted">{t("Komentarze pod reklamą są wyłączone (Allow comments on Reddit post: off).")}</p>
             )}
             <p className="ads-muted">{t("Komentarze to ilustracja: pokazują, jak społeczność zwykle reaguje na taki ton posta.")}</p>
           </div>

@@ -181,7 +181,7 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
           )}
         </Card>
       )}
-      <Card title="Objective" tip={t("Cel kampanii to instrukcja dla systemu: przyprowadzi to, o co poprosisz. Sprzedaż w sklepie = „Conversions”.")}>
+      <Card title="Objective" tip={t("Cel kampanii to instrukcja dla systemu: przyprowadzi to, o co poprosisz. Sprzedaż w sklepie = „Sales”.")}>
         <div className="ads-row ads-row--between">
           <strong>{objective?.label ?? "Not selected"}</strong>
           <button type="button" className="rd-link" onClick={onChangeObjective}>
@@ -192,7 +192,7 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
       </Card>
       <Card title="Campaign name">
         <Field label="" error={errOf(issues, "name")}>
-          <input className="rd-input" value={c.name} maxLength={200} placeholder={t("Np. KlawiszLab | Conversions | 01.2027")} onChange={(e) => onChange({ ...c, name: e.target.value })} aria-label="Campaign name" />
+          <input className="rd-input" value={c.name} maxLength={200} placeholder={t("Np. KlawiszLab | Sales | 01.2027")} onChange={(e) => onChange({ ...c, name: e.target.value })} aria-label="Campaign name" />
         </Field>
       </Card>
       <Card title="Budget" tip={t("Na Reddicie budżet ustawiasz zwykle w grupach reklam. Campaign budget optimization (CBO) to jeden budżet kampanii, który system sam przesuwa do lepszych grup.")}>
@@ -208,7 +208,7 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
             <BudgetInput id="rd-campaign-budget" value={c.budget} onChange={(b) => onChange({ ...c, budget: b })} />
           </Field>
         )}
-        <p className="ads-muted">{t("Reddit nie ma kategorii reklam specjalnych jak Meta: ograniczenia branż (np. finanse, alkohol) są w zasadach reklamowych.")}</p>
+        <p className="ads-muted">{t("Reddit ma jedno pole kategorii specjalnej: „This is a housing, employment, or credit campaign”. Zaznacza się je przy reklamach mieszkań, ofert pracy i kredytów; wtedy kierowanie jest ograniczone. Inne branże (np. alkohol) regulują zasady reklamowe.")}</p>
       </Card>
     </>
   );
@@ -216,7 +216,7 @@ export function CampaignForm({ value: c, onChange, issues, platform, onChangeObj
 
 // ── Grupa reklam ─────────────────────────────────────────────────────────────
 
-function Keywords({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+function Keywords({ value, onChange, warning }: { value: string[]; onChange: (v: string[]) => void; warning?: string }) {
   const t = useTx();
   const [text, setText] = useState("");
   const add = () => {
@@ -228,10 +228,10 @@ function Keywords({ value, onChange }: { value: string[]; onChange: (v: string[]
     setText("");
   };
   return (
-    <Field label="Keywords" tip={t("Słowa, które ludzie wpisują i czytają w postach. Reklama trafia do osób, które oglądają posty z tymi słowami (w kanale i w wątkach). Pisz tak, jak piszą użytkownicy, także po angielsku.")}>
+    <Field label="Keywords" tip={t("Słowa, które ludzie wpisują i czytają w postach. Reklama trafia do osób, które oglądają posty z tymi słowami (w kanale i w wątkach). Działają tylko po angielsku, niemiecku, francusku, włosku, hiszpańsku i niderlandzku: polskich słów Reddit nie obsługuje.")} warning={warning}>
       <Chips items={value.map((k) => ({ id: k, label: k, aria: k }))} empty={t("Brak słów kluczowych")} onRemove={(k) => onChange(value.filter((x) => x !== k))} onClear={() => onChange([])} />
       <div className="ads-row">
-        <input className="rd-input" value={text} maxLength={300} placeholder={t("Np. mechanical keyboard, przełączniki")} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), add())} aria-label={t("Dodaj słowa kluczowe")} />
+        <input className="rd-input" value={text} maxLength={300} placeholder={t("Np. mechanical keyboard, keycaps")} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), add())} aria-label={t("Dodaj słowa kluczowe")} />
         <button type="button" className="rd-btn rd-btn--ghost" onClick={add} disabled={!text.trim()}>
           Add
         </button>
@@ -348,17 +348,17 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
             )}
           />
         </Field>
-        <Keywords value={s.keywords ?? []} onChange={(keywords) => onChange({ ...s, keywords })} />
+        <Keywords value={s.keywords ?? []} warning={warnOf(issues, `${base}.keywords`)} onChange={(keywords) => onChange({ ...s, keywords })} />
         <div className="rd-switchrow">
-          <Toggle label="Expand targeting" on={a.advantagePlus} onChange={(advantagePlus) => setA({ advantagePlus })} />
+          <Toggle label="Automated targeting" on={a.advantagePlus} onChange={(advantagePlus) => setA({ advantagePlus })} />
           <span>
-            <strong>Expand targeting</strong>
+            <strong>Automated targeting</strong>
             <InfoTip>{t("Reddit może pokazać reklamę także osobom spoza Twojego wyboru, które zachowują się podobnie. Więcej zasięgu, ale trafna lista społeczności się rozmywa.")}</InfoTip>
           </span>
         </div>
       </Card>
 
-      <Card title="Audience" tip={t("Reddit nie kieruje po wieku (wszyscy reklamobiorcy są pełnoletni) ani na adres z promieniem. Lokalizacja: kraj, region albo miasto.")}>
+      <Card title="Audience" tip={t("Reddit nie ma kierowania po wieku (zasady zabraniają kierowania reklam do osób poniżej 18 lat) ani na miasto, adres czy promień. Lokalizacja: kraj albo region.")}>
         <Field label="Location" error={errOf(issues, `${base}.audience.locations`)} warning={warnOf(issues, `${base}.audience.locations`)}>
           <Chips items={a.locations.map((l) => ({ id: l.id, label: t(geoOf(l.id)?.label ?? l.id), aria: t(geoOf(l.id)?.label ?? l.id) }))} empty={t("Brak lokalizacji")} onRemove={(id) => setA({ locations: a.locations.filter((x) => x.id !== id) })} onClear={() => setA({ locations: [] })} />
           <SearchPick<Geo>
@@ -472,20 +472,20 @@ const POST_TYPES: { id: Ad["format"]; label: string }[] = [
   { id: "single", label: "Image" },
   { id: "video", label: "Video" },
   { id: "carousel", label: "Carousel" },
-  { id: "text", label: "Text" },
+  { id: "text", label: "Free-form" },
 ];
 
 /** Opis typu posta w języku gracza (podpowiedź pod przełącznikiem i w dymku przycisku). */
 function postTypeHelp(t: T, id: Ad["format"]): string {
   switch (id) {
     case "video":
-      return t("Film: 5–30 s, najlepiej kwadrat albo 4:5; dźwięk włącza widz.");
+      return t("Film od 2 s do 15 min, zalecane 5–30 s; najlepiej kwadrat albo 4:5, dźwięk włącza widz.");
     case "carousel":
       return t("Od 2 do {max} obrazów, każdy z podpisem.", { max: REDDIT_CAROUSEL_MAX });
     case "text":
       return t("Post tekstowy (free-form): nagłówek i treść, jak zwykły post na Reddicie.");
     default:
-      return t("Jedno zdjęcie: najlepiej 1:1 albo 4:5.");
+      return t("Jedno zdjęcie: najlepiej 4:3, 1:1 albo 4:5.");
   }
 }
 
@@ -571,9 +571,9 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
           </p>
         )}
         <div className="rd-switchrow">
-          <Toggle label="Allow comments" on={!!ad.allowComments} onChange={(allowComments) => set({ allowComments })} />
+          <Toggle label="Allow comments on Reddit post" on={!!ad.allowComments} onChange={(allowComments) => set({ allowComments })} />
           <span>
-            <strong>Allow comments</strong>
+            <strong>Allow comments on Reddit post</strong>
             <InfoTip>{t("Komentarze pod reklamą to szansa i ryzyko. Gdy marka odpowiada na pytania, rozmowa działa jak opinie i podnosi zaufanie. Pod nachalnym postem pierwsze, co widać, to drwiny. Włączaj, gdy ktoś w firmie będzie odpowiadał.")}</InfoTip>
           </span>
         </div>

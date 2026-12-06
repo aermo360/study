@@ -344,7 +344,7 @@ const CHECKS: Check[] = [
       const sets = c.adSets.filter((s) => s.on);
       const users = (s: Campaign["adSets"][number]) => (platform.audienceUsers ? platform.audienceUsers(s) : estimateAudience(s.audience).users);
       const good = sets.filter((s) => users(s) >= (platform.bench.minAudience ?? 30_000)).length;
-      const fix = platform.id === "reddit" ? tx(lang, "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Expand targeting”.") : tx(lang, "Usuń zawężające zainteresowania albo poszerz lokalizację.");
+      const fix = platform.id === "reddit" ? tx(lang, "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Automated targeting”.") : tx(lang, "Usuń zawężające zainteresowania albo poszerz lokalizację.");
       return good === sets.length && sets.length > 0
         ? { score: 1, why: tx(lang, "System ma wystarczająco dużo ludzi, wśród których szuka kupujących.") }
         : {
@@ -501,7 +501,7 @@ const CHECKS: Check[] = [
         ? { score: 1, why: tx(lang, "Budżet idzie głównie do kanału TikToka, gdzie ludzie kupują, a nie do przypadkowych kliknięć w aplikacjach partnerskich.") }
         : {
             score: 1 - share(bad, sets.length),
-            why: tx(lang, "Ręcznie wybrane Pangle (sieć aplikacji partnerskich) daje tanie wyświetlenia, ale dużo przypadkowych kliknięć w grach i aplikacjach. Przy sprzedaży w sklepie to przepalony budżet."),
+            why: tx(lang, "Ręcznie wybrana TikTok Ad Network (dawniej Pangle, sieć aplikacji partnerskich) daje tanie wyświetlenia, ale dużo przypadkowych kliknięć w grach i aplikacjach. Przy sprzedaży w sklepie to przepalony budżet, a przy kierowaniu na UE ta sieć i tak nie działa."),
             fix: tx(lang, "Zostaw tylko TikTok albo automatyczne umiejscowienie, które samo ogranicza słabe miejsca."),
           };
     },
@@ -579,7 +579,7 @@ const CHECKS: Check[] = [
   },
   {
     id: "comments",
-    label: "Komentarze pod reklamą (Allow comments)",
+    label: "Komentarze pod reklamą (Allow comments on Reddit post)",
     max: 5,
     only: ["reddit"],
     run: (c, { scenario, lang }) => {
@@ -599,7 +599,7 @@ const CHECKS: Check[] = [
           : {
               score: 0.4 + (0.6 * on) / ads.length,
               why: tx(lang, "Klient obiecał odpowiadać w komentarzach, a reklamy mają je wyłączone. Na Reddicie post bez komentarzy wygląda podejrzanie i traci najlepszy dowód społeczny."),
-              fix: tx(lang, "W reklamach włącz „Allow comments” i odpowiadajcie na pytania."),
+              fix: tx(lang, "W reklamach zaznacz „Allow comments on Reddit post” i odpowiadajcie na pytania."),
             };
       }
       return on === 0
@@ -607,7 +607,7 @@ const CHECKS: Check[] = [
         : {
             score: 0.4,
             why: tx(lang, "Komentarze są włączone, ale nikt w firmie nie będzie na nie odpowiadał. Pytania bez odpowiedzi i krytyka bez reakcji szkodzą marce."),
-            fix: tx(lang, "Wyłącz „Allow comments” albo ustal, kto odpowiada."),
+            fix: tx(lang, "Odznacz „Allow comments on Reddit post” albo ustal, kto odpowiada."),
           };
     },
   },
