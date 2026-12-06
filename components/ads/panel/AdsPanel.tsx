@@ -22,17 +22,21 @@ export async function AdsPanel({ gameId, players }: { gameId: number; players: G
     <>
       <Card title="Zadania w symulatorze" i={3} aside={`Wersja ustawień: ${config.rev}`}>
         <div className="mb-4 flex flex-wrap gap-2">
-          {presets.map((p) => (
-            <form key={p.id} action={setAdsScenarios}>
-              <input type="hidden" name="id" value={gameId} />
-              <input type="hidden" name="preset" value={p.id} />
-              <button type="submit" className="btn btn-ghost">
-                {p.label}
-              </button>
-            </form>
-          ))}
+          {presets.map((p) => {
+            const on = p.scenarios.length === config.scenarios.length && p.scenarios.every((id) => config.scenarios.includes(id));
+            return (
+              <form key={p.id} action={setAdsScenarios}>
+                <input type="hidden" name="id" value={gameId} />
+                <input type="hidden" name="preset" value={p.id} />
+                <button type="submit" className={on ? "btn btn-primary" : "btn btn-ghost"} aria-pressed={on}>
+                  {on ? `✓ ${p.label}` : p.label}
+                </button>
+              </form>
+            );
+          })}
         </div>
-        <form action={setAdsScenarios} className="flex flex-col gap-2">
+        {/* key: po wyborze zestawu lista checkboxów montuje się od nowa, inaczej zostają stare zaznaczenia (defaultChecked). */}
+        <form key={config.rev} action={setAdsScenarios} className="flex flex-col gap-2">
           <input type="hidden" name="id" value={gameId} />
           {SCENARIO_LIST.map((s) => (
             <label key={s.id} className="flex items-start gap-2 text-sm">

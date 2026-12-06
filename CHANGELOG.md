@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.79.1] - 2026-12-06
+
+### Fixed
+- Panele gier (Symulator kampanii, Menedżer tagów, automatyzacja, SEO i treści): po kliknięciu zestawu lista zadań od razu pokazuje nowe zaznaczenia, a wybrany zestaw jest wyróżniony (✓). Wcześniej zapis działał, ale checkboxy zostawały stare i wyglądało, jakby klik nic nie robił.
+
 ## [0.79.0] - 2026-12-06
 
 ### Added

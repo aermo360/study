@@ -59,17 +59,20 @@ export async function ContentPanel({ gameId, players }: { gameId: number; player
       )}
       <Card title="Zadania z SEO i treści" i={3} aside={`Wersja ustawień: ${config.rev}`}>
         <div className="mb-4 flex flex-wrap gap-2">
-          {CONTENT_PRESETS.map((p) => (
-            <form key={p.id} action={setContentScenariosAction}>
-              <input type="hidden" name="id" value={gameId} />
-              <input type="hidden" name="preset" value={p.id} />
-              <button type="submit" className="btn btn-ghost">
-                {p.label}
-              </button>
-            </form>
-          ))}
+          {CONTENT_PRESETS.map((p) => {
+            const on = p.scenarios.length === config.scenarios.length && p.scenarios.every((id) => config.scenarios.includes(id));
+            return (
+              <form key={p.id} action={setContentScenariosAction}>
+                <input type="hidden" name="id" value={gameId} />
+                <input type="hidden" name="preset" value={p.id} />
+                <button type="submit" className={on ? "btn btn-primary" : "btn btn-ghost"} aria-pressed={on}>
+                  {on ? `✓ ${p.label}` : p.label}
+                </button>
+              </form>
+            );
+          })}
         </div>
-        <form action={setContentScenariosAction} className="flex flex-col gap-2">
+        <form key={config.rev} action={setContentScenariosAction} className="flex flex-col gap-2">
           <input type="hidden" name="id" value={gameId} />
           {CONTENT_SCENARIO_LIST.map((s) => (
             <label key={s.id} className="flex items-start gap-2 text-sm">

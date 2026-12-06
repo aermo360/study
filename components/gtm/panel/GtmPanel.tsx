@@ -19,17 +19,20 @@ export async function GtmPanel({ gameId, players }: { gameId: number; players: G
     <>
       <Card title="Zadania w Menedżerze tagów" i={3} aside={`Wersja ustawień: ${config.rev}`}>
         <div className="mb-4 flex flex-wrap gap-2">
-          {GTM_PRESETS.map((p) => (
-            <form key={p.id} action={setGtmScenariosAction}>
-              <input type="hidden" name="id" value={gameId} />
-              <input type="hidden" name="preset" value={p.id} />
-              <button type="submit" className="btn btn-ghost">
-                {p.label}
-              </button>
-            </form>
-          ))}
+          {GTM_PRESETS.map((p) => {
+            const on = p.scenarios.length === config.scenarios.length && p.scenarios.every((id) => config.scenarios.includes(id));
+            return (
+              <form key={p.id} action={setGtmScenariosAction}>
+                <input type="hidden" name="id" value={gameId} />
+                <input type="hidden" name="preset" value={p.id} />
+                <button type="submit" className={on ? "btn btn-primary" : "btn btn-ghost"} aria-pressed={on}>
+                  {on ? `✓ ${p.label}` : p.label}
+                </button>
+              </form>
+            );
+          })}
         </div>
-        <form action={setGtmScenariosAction} className="flex flex-col gap-2">
+        <form key={config.rev} action={setGtmScenariosAction} className="flex flex-col gap-2">
           <input type="hidden" name="id" value={gameId} />
           {GTM_SCENARIO_LIST.map((s) => (
             <label key={s.id} className="flex items-start gap-2 text-sm">
