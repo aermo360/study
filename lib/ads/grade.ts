@@ -119,6 +119,14 @@ const CHECKS: Check[] = [
           return o ? tx(lang, o.label) : id;
         }),
       );
+      // Google: „Sprzedaż” przy usłudze z telefonami i formularzami to pół błędu (kafel wspomina o telefonach).
+      const near = !ok && platform.id === "google" && c.objective === "sales" && scenario.truth.objectives.includes("leads");
+      if (near)
+        return {
+          score: 0.5,
+          why: tx(lang, "Przy usłudze, w której klient dzwoni albo wysyła formularz, właściwy cel to „Potencjalni klienci”: to zapytania, a nie sprzedaż w sklepie."),
+          fix: tx(lang, "Wybierz cel: {wanted}.", { wanted }),
+        };
       return ok
         ? { score: 1, why: tx(lang, "„{chosen}” to instrukcja dla systemu zgodna z tym, czego chce klient.", { chosen }) }
         : {
@@ -462,7 +470,15 @@ const CHECKS: Check[] = [
     only: ["tiktok"],
     run: (c, { scenario, aspectOf, lang }) => {
       if (!scenario.truth.spark) return null;
-      const ok = allAds(c).some(({ ad, adSet }) => ad.on && adSet.on && ad.spark && ad.media.some((m) => aspectOf(m) === "9:16"));
+      const sparkAds = allAds(c).filter(({ ad, adSet }) => ad.on && adSet.on && ad.spark && ad.media.some((m) => aspectOf(m) === "9:16"));
+      const creators = Object.keys(scenario.client.posts ?? {});
+      const ok = sparkAds.some(({ ad }) => creators.length === 0 || creators.includes(ad.identity ?? ""));
+      if (!ok && sparkAds.length)
+        return {
+          score: 0.5,
+          why: tx(lang, "To Spark Ads z konta marki, a klient ma autoryzację posta twórcy. Film twórcy ma jej obserwujących, polubienia i wiarygodność, której konto marki nie da."),
+          fix: tx(lang, "W reklamie Spark wybierz konto twórcy ({account}) i jego post.", { account: creators.join(", ") }),
+        };
       return ok
         ? { score: 1, why: tx(lang, "Spark Ads wyświetla prawdziwy post z konta: polubienia i komentarze zostają przy filmie, a reklama wygląda jak zwykły TikTok.") }
         : {

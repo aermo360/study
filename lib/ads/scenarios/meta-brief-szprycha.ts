@@ -77,7 +77,7 @@ export function szprychaBrief(variant: number, lang?: Lang): Scenario {
           budget: { kind: "lifetime", amount: total },
           audience: audience({ advantagePlus: true, ageMin: 25, ageMax: 54, interests: ["cycling"] }),
           ads: [
-            ad({ id: "a-ref-1", name: "Mechanik | 9:16", identity: page, format: "video", media: [lib("sz-ugc-reel")], primaryText: "Do niedzieli przegląd zimowy i akcesoria taniej o 30%. Wysyłamy w całej Polsce.", headline: "Black Friday w Szprysze", cta: "shop_now", url: "https://szprycha.pl/black-friday", urlParams: UTM("bf2026") }),
+            ad({ id: "a-ref-1", name: "Mechanik | 9:16", identity: page, format: "video", media: [lib("sz-ugc-reel")], primaryText: "Do poniedziałku 30.11 akcesoria -30%, rowery -15%. Wysyłamy w całej Polsce.", headline: "Black Friday w Szprysze", cta: "shop_now", url: "https://szprycha.pl/black-friday", urlParams: UTM("bf2026") }),
             ad({ id: "a-ref-2", name: "Produkt | 4:5", identity: page, media: [lib("sz-bf-product")], primaryText: "Akcesoria -30%, rowery -15%. Tylko do 30 listopada.", headline: "Rowery i akcesoria taniej", cta: "shop_now", url: "https://szprycha.pl/black-friday", urlParams: UTM("bf2026") }),
           ],
         }),

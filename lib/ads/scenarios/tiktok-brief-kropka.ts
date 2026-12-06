@@ -105,7 +105,7 @@ export function kropkaBrief(variant: number, lang?: Lang): Scenario {
               identity: page,
               format: "video",
               media: [lib("kr-drop-test")],
-              primaryText: "3 etui, 2 metry. Zobacz, które przeżyło. Kropka Shield od 59 zł.",
+              primaryText: "3 etui, 2 metry. Zobacz, które przeżyło. Kropka Shield.",
               cta: "shop_now",
               url: "https://kropkacase.pl/shield",
               urlParams: UTM_TT("shield_0127"),

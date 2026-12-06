@@ -599,6 +599,8 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
   const postsOf = (handle: string) => scenario.client.posts?.[handle] ?? videos.filter((id) => !creatorPosts.includes(id));
   const posts = postsOf(ad.identity || accounts[0]);
   const spark = !!ad.spark;
+  const toggleSpark = (on: boolean) =>
+    set({ spark: on, identity: on ? accounts[0] : scenario.client.page, format: on ? "video" : ad.format, media: on ? ad.media.filter((m) => m.kind === "library" && postsOf(accounts[0]).includes(m.id)) : ad.media });
 
   return (
     <>
@@ -610,12 +612,10 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
 
       <Card title={t("Tożsamość")} tip={t("W imieniu kogo wyświetla się reklama. Spark Ads używa prawdziwego konta TikTok i istniejącego posta (marki albo twórcy, który dał kod autoryzacji).")}>
         <div className="tt-switchrow">
-          <Toggle
-            label={t("Użyj konta TikTok do wyświetlania reklam Spark Ads")}
-            on={spark}
-            onChange={(on) => set({ spark: on, identity: on ? accounts[0] : scenario.client.page, format: on ? "video" : ad.format, media: on ? ad.media.filter((m) => m.kind === "library" && postsOf(accounts[0]).includes(m.id)) : ad.media })}
-          />
-          <strong>{t("Użyj konta TikTok do wyświetlania reklam Spark Ads")}</strong>
+          <Toggle label={t("Użyj konta TikTok do wyświetlania reklam Spark Ads")} on={spark} onChange={toggleSpark} />
+          <strong role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => toggleSpark(!spark)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), toggleSpark(!spark))}>
+            {t("Użyj konta TikTok do wyświetlania reklam Spark Ads")}
+          </strong>
           <InfoTip>{t("Spark Ads to reklama z prawdziwego posta: polubienia, komentarze i obserwacje trafiają na konto, a reklama wygląda jak zwykły TikTok.")}</InfoTip>
         </div>
         {!spark && sparkInfo && (

@@ -4,7 +4,7 @@
 import { browserHits, num, onPage, pages, purchaseOn, productPrice, share, type PageLoad } from "../checks";
 import { installStatus } from "../engine";
 import { gtx, type Lang, type Vars } from "../i18n";
-import type { Hit, Run } from "../model";
+import type { GtmDoc, Hit, Run } from "../model";
 import type { GtmCheck, GtmScenario, GtmStep, Journey, Runs } from "../scenario-types";
 import { clone, container, doc, rows, tag, trig, v } from "./build";
 
@@ -67,6 +67,13 @@ export const J_REJECT: Journey = {
     { kind: "click", key: "checkout" },
     { kind: "submit", key: "checkout" },
   ],
+};
+
+export const J_ANALYTICS_ONLY: Journey = {
+  ...J_REJECT,
+  id: "analityka",
+  label: "Tylko analityczne → zakup lampki",
+  steps: J_REJECT.steps.map((s) => (s.kind === "click" && s.key === "consent-reject" ? { ...s, key: "consent-analytics" } : s)),
 };
 
 export const J_GCLID: Journey = {
@@ -229,7 +236,7 @@ export function metaChecks(lang: Lang, weights: Partial<Record<string, number>> 
       label: L("meta-purchase-value", t("Wartość i waluta zakupu z warstwy danych")),
       points: w("meta-purchase-value", 15),
       why: t("Bez prawdziwej wartości nie policzysz ROAS, a kampanie z celem „wartość” nie zadziałają. Wartość wpisana na sztywno pasuje tylko do jednego zamówienia."),
-      fix: t("Zmienna warstwy danych ecommerce.value jako value i ecommerce.currency (albo stałe PLN) jako currency."),
+      fix: t("Zmienna warstwy danych ecommerce.value jako value i ecommerce.currency (albo stałe PLN) jako currency. Jeśli pola są ze zmiennych, a wartość wychodzi undefined, tag uruchamia się za wcześnie: użyj reguły „Zdarzenie niestandardowe: purchase”, nie wyświetlenia strony /dziekujemy."),
       slide: SLIDE(12),
       test: (runs) => share(valueMatches(runs, ["a", "b"], meta("Purchase"), isThanks, (r, p) => purchaseOn(r, p)?.value ?? null)),
     },
@@ -261,7 +268,7 @@ export function metaChecks(lang: Lang, weights: Partial<Record<string, number>> 
       fix: t("W każdym tagu Meta: Ustawienia zaawansowane → Ustawienia dotyczące wyrażania zgody → „Wymagaj dodatkowej zgody na uruchomienie tagu”: ad_storage."),
       slide: SLIDE(14),
       test: (runs) => {
-        const rejected = browserHits(runs.odmowa, "meta").length === 0;
+        const rejected = browserHits(runs.odmowa, "meta").length === 0 && (!runs.analityka || browserHits(runs.analityka, "meta").length === 0);
         const before = ["a", "b"].every((id) => browserHits(runs[id], "meta").every((h) => consentAt(runs[id], h)?.ad_storage === "granted"));
         const any = browserHits(runs.a, "meta").length > 0;
         return any && rejected && before ? 1 : any && (rejected || before) ? 0.4 : 0;
@@ -681,7 +688,7 @@ function threeChecks(lang: Lang): GtmCheck[] {
       label: t("Google Ads: konwersja raz na zamówienie"),
       points: 15,
       why: t("Konwersja na każdej stronie albo podwójna zawyża wyniki i myli inteligentne ustalanie stawek."),
-      fix: t("Tag „Śledzenie konwersji Google Ads” na regule purchase, identyfikator i etykieta z briefu."),
+      fix: t("Tag „Śledzenie konwersji Google Ads” na regule „Zdarzenie niestandardowe” z nazwą purchase (małymi literami, dokładnie jak w warstwie danych), identyfikator i etykieta z briefu."),
       test: (runs) => {
         const ok = oncePerPageType(runs, ["a", "b"], ads, isThanks);
         const ids = ["a", "b"].flatMap((id) => ads(runs[id])).every((h) => h.account === `AW-${SZ.adsId}` && h.params.conversion_label === SZ.adsLabel);
@@ -693,7 +700,7 @@ function threeChecks(lang: Lang): GtmCheck[] {
       label: t("Google Ads: wartość, waluta i identyfikator transakcji"),
       points: 10,
       why: t("Wartość pozwala ustawiać stawki pod ROAS, a identyfikator transakcji chroni przed podwójnym liczeniem tego samego zamówienia."),
-      fix: t("Pola „Wartość konwersji”, „Identyfikator transakcji” i „Kod waluty” ze zmiennych warstwy danych."),
+      fix: t("Pola „Wartość konwersji”, „Identyfikator transakcji” i „Kod waluty” ze zmiennych warstwy danych. Jeśli pola są ze zmiennych, a wartość wychodzi undefined, tag uruchamia się za wcześnie: użyj reguły „Zdarzenie niestandardowe: purchase”, nie wyświetlenia strony /dziekujemy."),
       test: (runs) => {
         const out: boolean[] = [];
         for (const id of ["a", "b"]) {
@@ -713,7 +720,11 @@ function threeChecks(lang: Lang): GtmCheck[] {
       points: 10,
       why: t("Tag łączący zapisuje gclid z adresu reklamy. Bez niego zakup kilka stron dalej nie połączy się z kliknięciem w reklamę."),
       fix: t("Tag łączący konwersje na regule „Wszystkie strony”."),
-      test: (runs) => ads(runs.gclid).length > 0 && ads(runs.gclid).every((h) => h.params.gclid_cookie === true),
+      test: (runs, d) => {
+        const hs = ads(runs.gclid);
+        if (hs.length) return hs.every((h) => h.params.gclid_cookie === true);
+        return d.container.tags.some((x) => x.type === "conversionLinker" && !x.paused && x.firing.includes("_all_pages")) ? 0.5 : 0;
+      },
     },
     {
       id: "tt-consent",
@@ -844,8 +855,8 @@ export function threePlatforms(lang: Lang = "pl"): GtmScenario {
       },
       {
         title: t("Podgląd z gclid i publikacja"),
-        detail: [t("Podgląd z adresu z gclid (szybki wybór „Reklama Google”), zakup, zakładka Google Ads."), t("Prześlij → Opublikuj.")],
-        hint: t("W zakładce Google Ads przy konwersji ma być „gclid zapisany”."),
+        detail: [t("Podgląd z adresu z gclid (szybki wybór „Reklama Google”). Od razu na pierwszej stronie kliknij „Akceptuję wszystkie” w banerze, potem zakup i zakładka Google Ads."), t("Prześlij → Opublikuj.")],
+        hint: t("W zakładce Google Ads przy konwersji ma być gclid_cookie: true. Jeśli jest false, zgoda przyszła za późno: tag łączący zapisuje gclid tylko na stronie z gclid w adresie i tylko po zgodzie na reklamy."),
         checks: [],
       },
     ],
@@ -905,8 +916,7 @@ export function googleTagStart(lang: Lang = "pl"): GtmScenario {
   const start = container(SZ.container, "szprycha.pl", {});
   const reference = container(SZ.container, "szprycha.pl", {
     variables: [v.constant("v1", "GA4 ID", SZ.ga4)],
-    triggers: [trig.allPages("t1", t("Wszystkie strony"))],
-    tags: [tag("g1", t("Tag Google - GA4"), "googleTag", { tagId: "{{GA4 ID}}" }, ["t1"])],
+    tags: [tag("g1", t("Tag Google - GA4"), "googleTag", { tagId: "{{GA4 ID}}" }, ["_all_pages"])],
   });
   return {
     id: "gtm-google-tag-szprycha",
@@ -923,7 +933,7 @@ export function googleTagStart(lang: Lang = "pl"): GtmScenario {
     brief: {
       paragraphs: [
         t("Kontener Menedżera tagów jest już wklejony na stronę Szprychy, ale jest pusty: nic nie mierzy."),
-        t("Dodaj tag Google z identyfikatorem GA4, który uruchomi się na każdej stronie. Tagi Google mają wbudowane sprawdzanie zgody (Consent Mode), więc ich nie blokujesz."),
+        t("Dodaj tag Google z identyfikatorem GA4, który uruchomi się na każdej stronie. Tagi Google mają wbudowane sprawdzanie zgody (Consent Mode), więc nie ustawiasz w nich „Wymagaj dodatkowej zgody”: bez zgody tag Google sam wyśle tylko sygnał bez cookies."),
       ],
       plan: [{ event: "page_view", when: t("Każde wyświetlenie strony (tag Google wysyła sam)"), params: "–", where: "GA4" }],
       ids: [
@@ -974,7 +984,7 @@ export function adsPurchaseStart(lang: Lang = "pl"): GtmScenario {
       v.dlv("v3", "DLV - ecommerce.currency", "ecommerce.currency"),
       v.dlv("v4", "DLV - ecommerce.transaction_id", "ecommerce.transaction_id"),
     ],
-    triggers: [trig.allPages("t1", t("Wszystkie strony")), trig.custom("t6", "CE - purchase", "purchase")],
+    triggers: [trig.custom("t6", "CE - purchase", "purchase")],
     tags: [
       tag(
         "g8",
@@ -983,7 +993,7 @@ export function adsPurchaseStart(lang: Lang = "pl"): GtmScenario {
         { conversionId: SZ.adsId, conversionLabel: SZ.adsLabel, value: "{{DLV - ecommerce.value}}", transactionId: "{{DLV - ecommerce.transaction_id}}", currency: "{{DLV - ecommerce.currency}}" },
         ["t6"],
       ),
-      tag("g9", t("Tag łączący konwersje"), "conversionLinker", {}, ["t1"]),
+      tag("g9", t("Tag łączący konwersje"), "conversionLinker", {}, ["_all_pages"]),
     ],
   });
   const all = threeChecks(lang);
@@ -1004,6 +1014,7 @@ export function adsPurchaseStart(lang: Lang = "pl"): GtmScenario {
       paragraphs: [
         t("Szprycha płaci za kliknięcia w Google Ads, ale panel nie wie, kto kupił. Bez konwersji inteligentne ustalanie stawek nie ma się na czym uczyć."),
         t("Dodaj konwersję „Zakup” z wartością, walutą i numerem zamówienia z warstwy danych oraz tag łączący konwersje, który zapisuje gclid z adresu reklamy."),
+        t("Tagi Google same sprawdzają zgodę: bez zgody na reklamy wysyłają tylko sygnał bez cookies i nie zapamiętają gclid."),
       ],
       plan: [
         { event: t("Konwersja „Zakup”"), when: t("Strona podziękowania (purchase)"), params: t("wartość, waluta, identyfikator transakcji"), where: "Google Ads" },
@@ -1020,7 +1031,7 @@ export function adsPurchaseStart(lang: Lang = "pl"): GtmScenario {
       {
         title: t("Zmienne warstwy danych"),
         detail: [t("Zmienne → Nowa → Zmienna warstwy danych: ecommerce.value, ecommerce.currency i ecommerce.transaction_id (trzy zmienne).")],
-        hint: t("Nazwa zmiennej warstwy danych to ścieżka z kropkami, dokładnie jak w podglądzie w zakładce „Warstwa danych”."),
+        hint: t("Nazwa zmiennej warstwy danych to ścieżka z kropkami, dokładnie jak w podglądzie w zakładce „Warstwa danych”. Te kroki sprawdzisz przy konwersji: bez nich wartość będzie undefined."),
         checks: [],
       },
       {
@@ -1046,8 +1057,8 @@ export function adsPurchaseStart(lang: Lang = "pl"): GtmScenario {
       },
       {
         title: t("Podgląd z gclid i publikacja"),
-        detail: [t("Podgląd z adresu z gclid (szybki wybór „Reklama Google”), zakup, zakładka Google Ads."), t("Prześlij → Opublikuj.")],
-        hint: t("W zakładce Google Ads przy konwersji ma być „gclid zapisany”."),
+        detail: [t("Podgląd z adresu z gclid (szybki wybór „Reklama Google”). Od razu na pierwszej stronie kliknij „Akceptuję wszystkie” w banerze, potem zakup i zakładka Google Ads."), t("Prześlij → Opublikuj.")],
+        hint: t("W zakładce Google Ads przy konwersji ma być gclid_cookie: true. Jeśli jest false, zgoda przyszła za późno: tag łączący zapisuje gclid tylko na stronie z gclid w adresie i tylko po zgodzie na reklamy."),
         checks: [],
       },
     ],
@@ -1068,9 +1079,9 @@ export function metaBasicStart(lang: Lang = "pl"): GtmScenario {
       v.dlv("v2", "DLV - ecommerce.value", "ecommerce.value"),
       v.dlv("v3", "DLV - ecommerce.currency", "ecommerce.currency"),
     ],
-    triggers: [trig.allPages("t1", t("Wszystkie strony")), trig.custom("t2", "CE - consent_update", "consent_update"), trig.custom("t6", "CE - purchase", "purchase")],
+    triggers: [trig.custom("t2", "CE - consent_update", "consent_update"), trig.custom("t6", "CE - purchase", "purchase")],
     tags: [
-      tag("g1", "Meta - PageView", "metaPixel", { pixelId: "{{Meta Pixel ID}}", eventName: "PageView" }, ["t1", "t2"], { consent: ad }),
+      tag("g1", "Meta - PageView", "metaPixel", { pixelId: "{{Meta Pixel ID}}", eventName: "PageView" }, ["_all_pages", "t2"], { consent: ad }),
       tag(
         "g5",
         "Meta - Purchase",
@@ -1082,7 +1093,9 @@ export function metaBasicStart(lang: Lang = "pl"): GtmScenario {
     ],
   });
   const keep = new Set(["meta-pageview", "meta-id", "meta-purchase-once", "meta-purchase-value", "meta-consent"]);
-  const checks = metaChecks(lang, { "meta-pageview": 25, "meta-id": 10, "meta-purchase-once": 25, "meta-purchase-value": 20, "meta-consent": 20 }).filter((c) => keep.has(c.id));
+  const checks = metaChecks(lang, { "meta-pageview": 25, "meta-id": 10, "meta-purchase-once": 25, "meta-purchase-value": 20, "meta-consent": 20 })
+    .filter((c) => keep.has(c.id))
+    .map((c) => (c.id === "meta-id" ? { ...c, test: (r: Runs, d: GtmDoc) => Number(c.test(r, d)) * (hasVar(d, "constant", SZ.meta) ? 1 : 0.5) } : c));
   return {
     id: "gtm-meta-basic-szprycha",
     course: "sma",
@@ -1108,7 +1121,11 @@ export function metaBasicStart(lang: Lang = "pl"): GtmScenario {
         { label: t("Identyfikator piksela Meta"), value: SZ.meta },
         { label: t("Kontener"), value: SZ.container },
       ],
-      tips: [DL_TIP(t), t("Po kliknięciu w baner zgody strona wypycha zdarzenie consent_update.")],
+      tips: [
+        DL_TIP(t),
+        t("Po kliknięciu w baner zgody strona wypycha zdarzenie consent_update (przyda się, jeśli chcesz liczyć PageView już na pierwszej stronie)."),
+        t("W zakładce Meta zobaczysz też Purchase z serwera sklepu (Conversions API). To nie błąd: Event ID do deduplikacji dodasz w zadaniu dla szybszych."),
+      ],
     },
     steps: [
       {
@@ -1127,12 +1144,12 @@ export function metaBasicStart(lang: Lang = "pl"): GtmScenario {
           t("Reguła: wbudowana „Wszystkie strony”."),
           t("Ustawienia zaawansowane → Ustawienia dotyczące wyrażania zgody → „Wymagaj dodatkowej zgody”: ad_storage."),
         ],
-        hint: t("Szablon Meta nie sprawdza zgody sam. Bez wymogu ad_storage piksel uruchomi się, zanim ktoś kliknie w baner."),
+        hint: t("Szablon Meta nie sprawdza zgody sam. Bez wymogu ad_storage piksel uruchomi się, zanim ktoś kliknie w baner. Na pierwszej stronie PageView się nie pojawi: tag zablokowany przed zgodą nie uruchamia się później sam. Liczy się od następnej strony (dla chętnych: dodaj drugą regułę, zdarzenie niestandardowe consent_update)."),
         checks: ["meta-pageview", "meta-consent"],
       },
       {
         title: t("Purchase z wartością"),
-        detail: [t("Reguła: zdarzenie niestandardowe purchase."), t("Tag Purchase: value i currency ze zmiennych warstwy danych, zgoda ad_storage.")],
+        detail: [t("Reguła: zdarzenie niestandardowe purchase."), t("Tagi → Nowy → Facebook Pixel, zdarzenie Purchase. Object Properties → Add property: value = {{DLV - ecommerce.value}}, currency = {{DLV - ecommerce.currency}} (klocek obok pola). Reguła purchase, zgoda ad_storage jak w PageView.")],
         hint: t("Nie ustawiaj zakupu na wyświetleniu strony /dziekujemy: kontener wczytuje się, zanim sklep wypchnie dane zamówienia."),
         checks: ["meta-purchase-once", "meta-purchase-value"],
       },
@@ -1145,7 +1162,7 @@ export function metaBasicStart(lang: Lang = "pl"): GtmScenario {
     ],
     start: doc(start),
     reference: doc(reference),
-    journeys: [J_A, J_B, J_REJECT],
+    journeys: [J_A, J_B, J_REJECT, J_ANALYTICS_ONLY],
     checks,
   };
 }

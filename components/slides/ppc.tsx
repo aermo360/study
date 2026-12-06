@@ -22,6 +22,28 @@ function Pin({ n }: { n: number }) {
   );
 }
 
+// ==== Lejek wskaźników ==================================================================
+
+/**
+ * Lejek od wyświetlenia do zysku. `stages` = "2000 wyświetleń|100 kliknięć|…",
+ * `notes` = wskaźniki przy każdym poziomie (ta sama liczba pozycji, rozdzielone „|”).
+ * Ostatni poziom jest wyróżniony.
+ */
+export function PpcFunnel({ stages, notes }: { stages: string; notes?: string }) {
+  const s = list(stages);
+  const n = list(notes);
+  return (
+    <ol className="pfun" aria-label={s.map((x, i) => (n[i] ? `${x} (${n[i]})` : x)).join(" → ")}>
+      {s.map((x, i) => (
+        <li key={i} className={`pfun__row${i === s.length - 1 ? " pfun__row--last" : ""}`} style={vars({ "--w": 1 - (i * 0.55) / Math.max(1, s.length - 1), "--i": i })}>
+          <span className="pfun__bar">{x}</span>
+          {n[i] && <span className="pfun__note">{n[i]}</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 // ==== Reklama w wyszukiwarce ==========================================================
 
 const AD = {
@@ -38,7 +60,7 @@ const AD = {
 const LEGEND = [
   "Nagłówki: do 3 po 30 znaków, wybrane z 15",
   "Ścieżka wyświetlana",
-  "Opis: do 90 znaków, wybrany z 4",
+  "Opisy: do 2 po 90 znaków, wybrane z 4",
   "Linki do podstron (sitelinki)",
   "Objaśnienia: krótkie zalety",
   "Lokalizacja z Profilu Firmy",
@@ -502,4 +524,4 @@ export function DataLayerDemo({ step }: { step?: string }) {
   );
 }
 
-export const ppcComponents = { GoogleAdMock, RsaMix, PhoneAd, AbTest, DataLayerDemo };
+export const ppcComponents = { PpcFunnel, GoogleAdMock, RsaMix, PhoneAd, AbTest, DataLayerDemo };

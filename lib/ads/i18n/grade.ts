@@ -183,7 +183,7 @@ export const UK: Record<string, string> = {
     "Заголовки повторюють те, що людина шукає: вища релевантність оголошення та Показник якості, а Google виділяє збіги жирним.",
   "Nagłówki nie zawierają słów kluczowych grupy. Google ocenia trafność reklamy „poniżej średniej”, więc płacisz więcej za gorszą pozycję.":
     "Заголовки не містять ключових слів групи. Google оцінює релевантність оголошення як «нижче середнього», тож ви платите більше за гіршу позицію.",
-  "W 2–3 nagłówkach użyj głównych słów kluczowych grupy (np. „Hydraulik Wrocław 24h”).": "У 2–3 заголовках використайте головні ключові слова групи (напр. «Hydraulik Wrocław 24h»).",
+  "W 2–3 nagłówkach użyj głównych słów kluczowych grupy w całości (słowo kluczowe + miasto + korzyść).": "У 2–3 заголовках використайте головні ключові слова групи повністю (ключове слово + місто + перевага).",
   "Co najmniej 8 różnych nagłówków: Google ma z czego składać kombinacje i uczy się, które działają.": "Щонайменше 8 різних заголовків: Google має з чого складати комбінації і вчиться, які з них працюють.",
   "Powtórzony nagłówek albo za mało nagłówków: Google ma mniej kombinacji do testowania, a siła reklamy spada.":
     "Повторений заголовок або замало заголовків: у Google менше комбінацій для тестування, а сила оголошення падає.",
@@ -205,8 +205,8 @@ export const UK: Record<string, string> = {
   "Wybrany obszar nie pokrywa się z obszarem działania z briefu.": "Вибрана зона не збігається із зоною роботи з брифу.",
   "W „Opcjach lokalizacji” wybierz „Obecność”, a lokalizację ustaw na miasto klienta (ewentualnie z promieniem).":
     "У «Параметрах місцезнаходження» виберіть «Присутність», а локацію встановіть на місто клієнта (за потреби з радіусом).",
-  "Włączona sieć reklamowa w kampanii w wyszukiwarce: część budżetu idzie na banery na stronach partnerów, gdzie nikt nie szuka hydraulika ani serwisu.":
-    "У пошуковій кампанії ввімкнено контекстно-медійну мережу: частина бюджету йде на банери на сайтах партнерів, де ніхто не шукає сантехніка чи сервіс.",
+  "Włączona sieć reklamowa w kampanii w wyszukiwarce: część budżetu idzie na banery na stronach partnerów, gdzie nikt nie szuka tej usługi.":
+    "У пошуковій кампанії ввімкнено контекстно-медійну мережу: частина бюджету йде на банери на сайтах партнерів, де ніхто не шукає цієї послуги.",
   "W ustawieniach kampanii odznacz „Sieć reklamowa Google”.": "У налаштуваннях кампанії зніміть позначку «Контекстно-медійна мережа Google».",
   "Budżet idzie na wyszukiwania (partnerzy wyszukiwania to dodatkowy, tańszy ruch).": "Бюджет іде на пошук (пошукові партнери — це додатковий, дешевший трафік).",
   "Budżet idzie tylko na wyszukiwania w Google.": "Бюджет іде лише на пошук у Google.",
@@ -306,6 +306,11 @@ export const UK: Record<string, string> = {
   "Proszenie o głosy (upvote) i karmę to manipulowanie głosowaniem: Reddit odrzuca takie reklamy. Zaproś do pytań w komentarzach, nie do klikania strzałki.": "Прохання про голоси (upvote) і карму — це маніпулювання голосуванням: Reddit відхиляє такі оголошення. Запросіть до запитань у коментарях, а не до натискання стрілки.",
   "Reklama udaje zwykły post": "Реклама вдає звичайний пост",
   "Reklama musi być rozpoznawalna jako reklama (ma etykietę „Promoted”). Tekst „nie jestem z firmy”, „to nie reklama” wprowadza w błąd i zostanie odrzucony.": "Реклама має бути впізнаваною як реклама (вона має позначку «Promoted»). Текст «nie jestem z firmy» (я не з компанії), «to nie reklama» (це не реклама) вводить в оману й буде відхилений.",
+  "Kampania ma reklamę tylko dla jednej usługi, a klient oferuje więcej: na pozostałe usługi nikt nie zobaczy dopasowanej reklamy.": "Кампанія має оголошення лише для однієї послуги, а клієнт пропонує більше: на інші послуги ніхто не побачить відповідного оголошення.",
+  "Za mało różnych nagłówków: pełne punkty od 8 w każdej reklamie. Google ma mniej kombinacji do testowania, a siła reklamy spada.": "Замало різних заголовків: повні бали від 8 у кожному оголошенні. Google має менше комбінацій для тестування, а якість оголошення падає.",
+  "Przy usłudze, w której klient dzwoni albo wysyła formularz, właściwy cel to „Potencjalni klienci”: to zapytania, a nie sprzedaż w sklepie.": "Для послуги, де клієнт телефонує або надсилає форму, правильна мета — «Потенційні клієнти»: це запити, а не продажі в магазині.",
+  "To Spark Ads z konta marki, a klient ma autoryzację posta twórcy. Film twórcy ma jej obserwujących, polubienia i wiarygodność, której konto marki nie da.": "Це Spark Ads з акаунта бренду, а клієнт має авторизацію поста авторки. Відео авторки має її підписників, вподобання й довіру, яких акаунт бренду не дасть.",
+  "W reklamie Spark wybierz konto twórcy ({account}) i jego post.": "У рекламі Spark виберіть акаунт автора ({account}) і його пост.",
 };
 
 export const RU: Record<string, string> = {
@@ -488,7 +493,7 @@ export const RU: Record<string, string> = {
     "Заголовки повторяют то, что человек ищет: выше релевантность объявления и Показатель качества, а Google выделяет совпадения жирным.",
   "Nagłówki nie zawierają słów kluczowych grupy. Google ocenia trafność reklamy „poniżej średniej”, więc płacisz więcej za gorszą pozycję.":
     "Заголовки не содержат ключевых слов группы. Google оценивает релевантность объявления как «ниже среднего», поэтому вы платите больше за худшую позицию.",
-  "W 2–3 nagłówkach użyj głównych słów kluczowych grupy (np. „Hydraulik Wrocław 24h”).": "В 2–3 заголовках используйте главные ключевые слова группы (напр. «Hydraulik Wrocław 24h»).",
+  "W 2–3 nagłówkach użyj głównych słów kluczowych grupy w całości (słowo kluczowe + miasto + korzyść).": "В 2–3 заголовках используйте главные ключевые слова группы целиком (ключевое слово + город + преимущество).",
   "Co najmniej 8 różnych nagłówków: Google ma z czego składać kombinacje i uczy się, które działają.": "Не меньше 8 разных заголовков: Google есть из чего составлять комбинации, и он учится, какие работают.",
   "Powtórzony nagłówek albo za mało nagłówków: Google ma mniej kombinacji do testowania, a siła reklamy spada.":
     "Повторённый заголовок или слишком мало заголовков: у Google меньше комбинаций для тестирования, а эффективность объявления падает.",
@@ -510,8 +515,8 @@ export const RU: Record<string, string> = {
   "Wybrany obszar nie pokrywa się z obszarem działania z briefu.": "Выбранная зона не совпадает с зоной работы из брифа.",
   "W „Opcjach lokalizacji” wybierz „Obecność”, a lokalizację ustaw na miasto klienta (ewentualnie z promieniem).":
     "В «Параметрах местоположения» выберите «Присутствие», а местоположение установите на город клиента (при необходимости с радиусом).",
-  "Włączona sieć reklamowa w kampanii w wyszukiwarce: część budżetu idzie na banery na stronach partnerów, gdzie nikt nie szuka hydraulika ani serwisu.":
-    "В поисковой кампании включена контекстно-медийная сеть: часть бюджета уходит на баннеры на сайтах партнёров, где никто не ищет сантехника или сервис.",
+  "Włączona sieć reklamowa w kampanii w wyszukiwarce: część budżetu idzie na banery na stronach partnerów, gdzie nikt nie szuka tej usługi.":
+    "В поисковой кампании включена контекстно-медийная сеть: часть бюджета уходит на баннеры на сайтах партнёров, где никто не ищет эту услугу.",
   "W ustawieniach kampanii odznacz „Sieć reklamowa Google”.": "В настройках кампании снимите отметку «Контекстно-медийная сеть Google».",
   "Budżet idzie na wyszukiwania (partnerzy wyszukiwania to dodatkowy, tańszy ruch).": "Бюджет идёт на поиск (поисковые партнёры — это дополнительный, более дешёвый трафик).",
   "Budżet idzie tylko na wyszukiwania w Google.": "Бюджет идёт только на поиск в Google.",
@@ -611,4 +616,9 @@ export const RU: Record<string, string> = {
   "Proszenie o głosy (upvote) i karmę to manipulowanie głosowaniem: Reddit odrzuca takie reklamy. Zaproś do pytań w komentarzach, nie do klikania strzałki.": "Просьба о голосах (upvote) и карме — это манипулирование голосованием: Reddit отклоняет такие объявления. Пригласите задавать вопросы в комментариях, а не нажимать стрелку.",
   "Reklama udaje zwykły post": "Реклама притворяется обычным постом",
   "Reklama musi być rozpoznawalna jako reklama (ma etykietę „Promoted”). Tekst „nie jestem z firmy”, „to nie reklama” wprowadza w błąd i zostanie odrzucony.": "Реклама должна узнаваться как реклама (у неё есть метка «Promoted»). Текст «nie jestem z firmy» (я не из компании), «to nie reklama» (это не реклама) вводит в заблуждение и будет отклонён.",
+  "Kampania ma reklamę tylko dla jednej usługi, a klient oferuje więcej: na pozostałe usługi nikt nie zobaczy dopasowanej reklamy.": "У кампании есть объявление только для одной услуги, а клиент предлагает больше: на остальные услуги никто не увидит подходящего объявления.",
+  "Za mało różnych nagłówków: pełne punkty od 8 w każdej reklamie. Google ma mniej kombinacji do testowania, a siła reklamy spada.": "Слишком мало разных заголовков: полные баллы от 8 в каждом объявлении. У Google меньше комбинаций для тестирования, а эффективность объявления падает.",
+  "Przy usłudze, w której klient dzwoni albo wysyła formularz, właściwy cel to „Potencjalni klienci”: to zapytania, a nie sprzedaż w sklepie.": "Для услуги, где клиент звонит или отправляет форму, правильная цель — «Потенциальные клиенты»: это заявки, а не продажи в магазине.",
+  "To Spark Ads z konta marki, a klient ma autoryzację posta twórcy. Film twórcy ma jej obserwujących, polubienia i wiarygodność, której konto marki nie da.": "Это Spark Ads с аккаунта бренда, а у клиента есть авторизация поста автора. У видео автора есть её подписчики, лайки и доверие, которых аккаунт бренда не даст.",
+  "W reklamie Spark wybierz konto twórcy ({account}) i jego post.": "В рекламе Spark выберите аккаунт автора ({account}) и его пост.",
 };

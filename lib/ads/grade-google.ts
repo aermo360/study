@@ -137,13 +137,17 @@ export const GOOGLE_CHECKS: Check[] = [
       const themesOf = (s: AdSet) => new Set(keywordInfo({ ...c, adSets: [s] }, m).map((k) => k.theme).filter(Boolean));
       const single = sets.filter((s) => themesOf(s).size <= 1).length;
       const all = new Set(sets.flatMap((s) => [...themesOf(s)]));
-      const separate = sets.length >= Math.min(all.size, 2);
+      const need = Math.min(Math.max(all.size, m.search.themes.length), 2);
+      const separate = sets.length >= need;
       const score = 0.6 * share(single, sets.length) + (separate ? 0.4 : 0);
+      const mixed = single < sets.length;
       return score >= 0.95
         ? { score: 1, why: tx(lang, "Każda grupa reklam to jedna usługa: nagłówki mogą powtarzać słowa kluczowe, a link prowadzi na właściwą podstronę.") }
         : {
             score,
-            why: tx(lang, "Różne usługi w jednej grupie reklam to jedna reklama dla wszystkich: nagłówki nie pasują do części zapytań, spada trafność i Wynik jakości."),
+            why: mixed
+              ? tx(lang, "Różne usługi w jednej grupie reklam to jedna reklama dla wszystkich: nagłówki nie pasują do części zapytań, spada trafność i Wynik jakości.")
+              : tx(lang, "Kampania ma reklamę tylko dla jednej usługi, a klient oferuje więcej: na pozostałe usługi nikt nie zobaczy dopasowanej reklamy."),
             fix: tx(lang, "Podziel słowa kluczowe na grupy reklam według usług (każda z własną reklamą i podstroną)."),
           };
     },
@@ -162,7 +166,7 @@ export const GOOGLE_CHECKS: Check[] = [
         : {
             score,
             why: tx(lang, "Nagłówki nie zawierają słów kluczowych grupy. Google ocenia trafność reklamy „poniżej średniej”, więc płacisz więcej za gorszą pozycję."),
-            fix: tx(lang, "W 2–3 nagłówkach użyj głównych słów kluczowych grupy (np. „Hydraulik Wrocław 24h”)."),
+            fix: tx(lang, "W 2–3 nagłówkach użyj głównych słów kluczowych grupy w całości (słowo kluczowe + miasto + korzyść)."),
           };
     },
   },
@@ -179,7 +183,9 @@ export const GOOGLE_CHECKS: Check[] = [
         ? { score: 1, why: tx(lang, "Co najmniej 8 różnych nagłówków: Google ma z czego składać kombinacje i uczy się, które działają.") }
         : {
             score,
-            why: tx(lang, "Powtórzony nagłówek albo za mało nagłówków: Google ma mniej kombinacji do testowania, a siła reklamy spada."),
+            why: ads.some(({ ad }) => duplicates(ad.rsa!.headlines).length > 0)
+              ? tx(lang, "Powtórzony nagłówek albo za mało nagłówków: Google ma mniej kombinacji do testowania, a siła reklamy spada.")
+              : tx(lang, "Za mało różnych nagłówków: pełne punkty od 8 w każdej reklamie. Google ma mniej kombinacji do testowania, a siła reklamy spada."),
             fix: tx(lang, "Usuń powtórzenia i dodaj nagłówki o różnych korzyściach (cena, czas dojazdu, gwarancja, opinie)."),
           };
     },
@@ -225,10 +231,11 @@ export const GOOGLE_CHECKS: Check[] = [
         ]
           .filter(Boolean)
           .join(", ") || tx(lang, "rozszerzenia informacji");
-      return score >= 0.95
+      const sc = Math.min(1, score / 0.9);
+      return sc >= 0.95
         ? { score: 1, why: tx(lang, "Reklama z zasobami zajmuje więcej miejsca, ma wyższy ranking i daje przycisk „Zadzwoń”.") }
         : {
-            score: Math.min(1, score / 0.9),
+            score: sc,
             why: tx(lang, "Brakuje zasobów: {list}. Zasoby podnoszą ranking reklamy i CTR bez dopłaty.", { list: missing }),
             fix: tx(lang, "Dodaj co najmniej 4 linki do podstron, 2–4 objaśnienia i numer telefonu."),
           };
@@ -275,7 +282,7 @@ export const GOOGLE_CHECKS: Check[] = [
       return g.display
         ? {
             score: 0,
-            why: tx(lang, "Włączona sieć reklamowa w kampanii w wyszukiwarce: część budżetu idzie na banery na stronach partnerów, gdzie nikt nie szuka hydraulika ani serwisu."),
+            why: tx(lang, "Włączona sieć reklamowa w kampanii w wyszukiwarce: część budżetu idzie na banery na stronach partnerów, gdzie nikt nie szuka tej usługi."),
             fix: tx(lang, "W ustawieniach kampanii odznacz „Sieć reklamowa Google”."),
           }
         : { score: 1, why: g.searchPartners ? tx(lang, "Budżet idzie na wyszukiwania (partnerzy wyszukiwania to dodatkowy, tańszy ruch).") : tx(lang, "Budżet idzie tylko na wyszukiwania w Google.") };

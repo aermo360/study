@@ -2,6 +2,27 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.79.0] - 2026-12-06
+
+### Added
+- Slajdy: `PpcFunnel`, lejek od wyświetlenia do zakupu z liczbami na każdym etapie (deck pem-ppc, blok 1, zamiast schematu ze strzałkami).
+- Menedżer tagów: zadanie „Piksel Meta: odsłona i zakup” ocenia też ścieżkę „Tylko analityczne”, więc zgoda analytics_storage zamiast ad_storage traci punkty.
+
+### Changed
+- Deck pem-ppc po audycie: około 40 poprawek treści i notatek (rachunek CPC i budżet Szybkiego Kranu, kurs i kwoty, Reddit z danymi za III kw. 2026, Performance Max, Consent Mode, TikTok Purchase, zdarzenia i nawiązania do zadań GTM), nowe pułapki (automatycznie stosowane rekomendacje, korekty sezonowości), test A/B na przykładzie reklamy Meta.
+- Symulator kampanii: cel „Sprzedaż” zamiast „Potencjalni klienci” przy usłudze daje połowę punktów z jasnym komentarzem; Spark Ads z konta marki zamiast konta twórcy daje połowę punktów; struktura kampanii wymaga reklam dla każdej usługi z briefu; zasoby oceniane łagodniej (pełne punkty od 90% jakości); jaśniejsze komunikaty o słowach kluczowych w nagłówkach i liczbie nagłówków.
+- Symulator kampanii: w rundach „bez nerwowych zmian” punkty tylko za faktyczne decyzje (pusta runda nie daje już premii).
+- Menedżer tagów, zadania Szprychy: wzorce używają wbudowanej reguły „Wszystkie strony”; jaśniejsze kroki dla Purchase w Meta (Object Properties), dla podglądu z gclid (zgoda od razu na pierwszej stronie) i dla PageView przed zgodą; wskazówka o zakupie z Conversions API w zakładce Meta; komunikaty o wartości undefined i nazwie zdarzenia purchase małymi literami.
+- Menedżer tagów, Piksel Meta: identyfikator wpisany na sztywno zamiast w stałej daje połowę punktów za identyfikator (jak w zadaniu z tagiem Google).
+
+### Fixed
+- Menedżer tagów: tag łączący konwersje dostaje połowę punktów, gdy jest dobrze ustawiony, a sama konwersja nie działa (wcześniej 0).
+- Menedżer tagów UA/RU: przycisk banera po polsku jak na stronie („Akceptuję wszystkie”), „Створити”/„Создать” jak w panelu, nazwa szybkiego wyboru „Реклама Google (gclid)”.
+- Symulator kampanii, TikTok: przełącznik Spark Ads da się włączyć także kliknięciem w etykietę.
+- Symulator kampanii, Google: nagłówek dodany z klocków zaczyna się wielką literą, a nazwy miast też są pisane wielką literą.
+- Wzorcowe teksty Szprychy (Meta) i Kropki (TikTok) zgodne z briefem.
+- Slajdy PPC: makieta telefonu mniejsza, więc slajd nie jest już automatycznie pomniejszany; legenda obok czytelniejsza.
+
 ## [0.78.1] - 2026-12-06
 
 ### Changed

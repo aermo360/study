@@ -11,6 +11,9 @@ import { Icon, InfoTip, Toggle } from "../ui";
 import { SerpPreview } from "./AdPreview";
 import { anchor, Card, Counted, Money, Msgs } from "./parts";
 
+/** Miasta z wariantów scenariuszy: w podpowiadanych nagłówkach piszemy je wielką literą. */
+const CITY_WORDS = new Set(["wrocław", "wroclaw", "kraków", "krakow", "poznań", "poznan", "łódź", "lodz", "katowice", "gdańsk", "gdansk", "warszawa", "gdynia", "sopot", "szczecin", "lublin", "bydgoszcz", "toruń", "białystok", "rzeszów", "opole"]);
+
 type Props = { draft: Campaign; g: GoogleSettings; setG: (patch: Partial<GoogleSettings>) => void; issues: Issue[]; scenario: PublicScenario; onChange: (c: Campaign) => void; target: string | null };
 
 /** Górne granice zapisu szkicu (lib/ads/schema.ts): słowa w grupie, wykluczenia, długość jednego słowa. */
@@ -237,7 +240,8 @@ function RsaEditor({ ad, set, base, issues, scenario, g, onChange }: { ad: Ad; s
   const free = rsa.headlines.findIndex((h) => !h.text.trim());
   const canAdd = free >= 0 || rsa.headlines.length < LIMITS.headlines;
   const addHeadline = (text: string) => {
-    const head = text.charAt(0).toUpperCase() + text.slice(1);
+    // Pierwsza litera i nazwy miast wielką literą („hydraulik gdańsk” → „Hydraulik Gdańsk”).
+    const head = text.replace(/(^|\s)(\p{L})/gu, (m, sp: string, ch: string, at: number) => (at === 0 || CITY_WORDS.has(text.slice(at + sp.length).split(/\s/)[0]) ? sp + ch.toUpperCase() : m));
     setRsa({ headlines: free >= 0 ? rsa.headlines.map((h, i) => (i === free ? { ...h, text: head } : h)) : [...rsa.headlines, { text: head, pin: null }] });
   };
   return (

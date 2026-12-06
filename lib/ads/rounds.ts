@@ -74,9 +74,9 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
   items.push({
     id: "jumps",
     label: tx(lang, "Budżet zmieniany stopniowo"),
-    earned: jumps === 0 ? 15 : 0,
+    earned: decisions.length > 0 && jumps === 0 ? 15 : 0,
     max: 15,
-    ok: jumps === 0,
+    ok: decisions.length > 0 && jumps === 0,
     why: jumps === 0 ? tx(lang, "Zmiany budżetu nie wywróciły nauki algorytmu.") : tx(lang, "{jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.", { jumps }),
     fix: jumps === 0 ? undefined : tx(lang, "Zwiększaj budżet o 20–30% co kilka dni."),
     slide: s.platform === "google" ? { deck: "rec-2", slide: 36 } : { deck: "sma-cw-1", slide: 26 },
@@ -96,9 +96,9 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
   items.push({
     id: "calm",
     label: tx(lang, "Bez nerwowego klikania"),
-    earned: busy === 0 ? 15 : 5,
+    earned: decisions.length === 0 ? 0 : busy === 0 ? 15 : 5,
     max: 15,
-    ok: busy === 0,
+    ok: decisions.length > 0 && busy === 0,
     why:
       busy === 0
         ? meta

@@ -24,7 +24,18 @@
 .ppc-legend { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: var(--type-small); line-height: 1.25; }
 .ppc-legend li { display: flex; align-items: center; gap: 14px; }
 .ppc-legend .ppc-pin { margin: 0; }
+.phad .ppc-legend { gap: 26px; font-size: var(--type-body); }
+.phad .ppc-legend .ppc-pin { width: 40px; height: 40px; font-size: 22px; }
 .gad__title .ppc-pin, .gad__desc .ppc-pin, .gad__callouts .ppc-pin, .phad__text .ppc-pin, .phad__bar b .ppc-pin, .phad__tt-bottom .ppc-pin { width: 28px; height: 28px; font-size: 16px; vertical-align: 0.1em; }
+
+/* ---- Lejek wskaźników ---- */
+.pfun { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pfun__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr); gap: 40px; align-items: center; animation: st-fade 0.4s ease-out both; animation-delay: calc(0.15s + var(--i) * 0.18s); }
+.pfun__bar { justify-self: center; width: calc(var(--w) * 100%); padding: 16px 24px; border-radius: 10px; background: color-mix(in srgb, var(--uni-brand) 16%, var(--uni-bg)); color: var(--uni-fg); font-family: var(--slide-font-display); font-size: var(--type-small); font-weight: 800; text-align: center; white-space: nowrap; }
+.pfun__row--last .pfun__bar { background: var(--uni-brand); color: var(--uni-bg); }
+.pfun__note { font-size: var(--type-small); line-height: 1.25; color: var(--uni-muted); }
+.pfun__row--last .pfun__note { color: var(--uni-fg); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .pfun__row { animation: none; } }
 
 /* ---- Reklama w wyszukiwarce ---- */
 .gad-wrap { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -87,13 +98,13 @@
 .uni-slide .rsa__ad p { margin: 0; max-width: none; font-size: 0.9em; color: color-mix(in srgb, var(--uni-paper-ink) 70%, var(--uni-paper)); }
 
 /* ---- Reklama w telefonie ---- */
-.phad { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 72px; align-items: center; justify-content: center; }
+.phad { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 96px; align-items: center; justify-content: center; }
 .phad__phone {
   --p-muted: color-mix(in srgb, var(--uni-paper-ink) 58%, var(--uni-paper));
   display: flex;
   flex-direction: column;
-  width: 400px;
-  height: 740px;
+  width: 340px;
+  height: 600px;
   overflow: hidden;
   border: 12px solid var(--uni-fg);
   border-radius: 48px;
