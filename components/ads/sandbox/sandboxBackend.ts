@@ -1,4 +1,4 @@
-import { sandboxOpen, sandboxPublish, sandboxRounds, type SandboxState } from "@/app/symulator/actions";
+import { sandboxOpen, sandboxProgress, sandboxPublish, sandboxRounds, type SandboxState } from "@/app/symulator/actions";
 import type { AdsBackend } from "../backend";
 
 const KEY = "study-ads-sandbox:";
@@ -70,5 +70,6 @@ export function sandboxBackend(): AdsBackend {
       storeState(id, r.state);
       return { ok: true, results: r.results };
     },
+    progress: (id, draft) => sandboxProgress(id, draft),
   };
 }

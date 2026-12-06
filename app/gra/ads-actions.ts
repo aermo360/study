@@ -8,7 +8,7 @@ import { z } from "zod";
 import { CODE_RE } from "@/lib/game/clock";
 import { addEvent, clockOf, currentPlayer, sessionByCode, type GamePlayerRow, type GameSessionRow } from "@/lib/game/data";
 import * as data from "@/lib/ads/data";
-import { gradeFor, validateFor } from "@/lib/ads/engine";
+import { gradeFor, progressOf, stepsOf, validateFor } from "@/lib/ads/engine";
 import { clampRoundsDay, resultsView, type ResultsView } from "@/lib/ads/results";
 import type { Campaign, Grade, Issue } from "@/lib/ads/model";
 import { validDecision } from "@/lib/ads/rounds";
@@ -16,6 +16,7 @@ import { campaignSchema, decisionSchema } from "@/lib/ads/schema";
 import { publicScenario, type PublicScenario, type Scenario } from "@/lib/ads/scenario-types";
 import { presetBlocksFor, SCENARIO_LIST, scenarioFor, type ScenarioSummary } from "@/lib/ads/scenarios";
 import { hashSeed } from "@/lib/ads/rng";
+import type { AdsStep, StepProgress } from "@/lib/ads/steps";
 import { takeAttempt } from "@/lib/rate-limit";
 
 export type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
@@ -74,6 +75,8 @@ export type OpenedScenario = {
   grade: Grade | null;
   results: ResultsView | null;
   pacing: "self" | "lecturer";
+  /** Tryb „krok po kroku” (lib/ads/steps.ts); brak w grze agencji. */
+  steps?: AdsStep[];
 };
 
 // ── Odczyty ─────────────────────────────────────────────────────────────────────
@@ -115,6 +118,7 @@ export async function openScenario(code: string, scenarioId: string): Promise<Re
       grade: row.grade ?? null,
       results: row.published ? await resultsOf(ctx, s, row) : null,
       pacing: ctx.config.pacing === "self" ? "self" : "lecturer",
+      steps: stepsOf(s),
     },
   };
 }
@@ -181,6 +185,18 @@ export async function publishCampaign(code: string, scenarioId: string, draft: u
   });
   const results = (await resultsOf(ctx, s, saved))!;
   return { ok: true, outcome: { grade, results, revision: saved.revision, publishes: saved.publishes } };
+}
+
+/** „Sprawdź postęp”: stan kroków dla bieżącego szkicu (ta sama ocena co po publikacji, bez punktów i bez poprawek). */
+export async function adsProgress(code: string, scenarioId: string, draft: unknown): Promise<Result<{ progress: StepProgress[] }>> {
+  const ctx = await adsContext(code);
+  if (!ctx) return expired();
+  if (!takeAttempt(`ads-progress:${ctx.player.id}`, 20, 60_000)) return fail("Za często sprawdzasz postęp. Odczekaj chwilę.");
+  const s = scenarioOf(ctx, scenarioId);
+  if (!s || s.kind === "rounds") return fail("W tym zadaniu nie ma sprawdzania postępu.");
+  const parsed = campaignSchema.safeParse(draft);
+  if (!parsed.success) return fail("Nieprawidłowe dane kampanii.");
+  return { ok: true, progress: progressOf(s, parsed.data) };
 }
 
 export async function resetScenario(code: string, scenarioId: string): Promise<Result<{ draft: Campaign; revision: number }>> {

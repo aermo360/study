@@ -15,6 +15,7 @@ import { gradeRounds, roundsComparison } from "./rounds";
 import type { Scenario } from "./scenario-types";
 import { simulateSearch } from "./search";
 import { simulate, type SimResult } from "./simulate";
+import { progressFor, stepsFor, type AdsStep, type StepProgress } from "./steps";
 
 export function aspectOfMedia(m: MediaRef): Aspect {
   return m.kind === "upload" ? m.aspect : (libraryAspect(m.id) ?? "1:1");
@@ -87,4 +88,24 @@ export function roundsFor(
   const run = s.search ? (campaign: Campaign, d: Decision[], days: number) => simulateFor(s, campaign, seed, days, d, market) : undefined;
   const cmp = roundsComparison(base, c, decisions, s.rounds.ideal, day, run);
   return { result: cmp.student, grade: gradeRounds(s, cmp, decisions, c), passiveProfit: cmp.passive.profit, oracleProfit: cmp.oracle.profit };
+}
+
+/**
+ * Kroki „krok po kroku” dla scenariusza: bez pozycji, których ocena tego scenariusza w ogóle nie zna (np. dayparting,
+ * gdy klient nie ma godzin szczytu). Krok, który przez to stracił wszystkie sprawdzenia, znika: nie dotyczy zadania.
+ */
+export function stepsOf(s: Scenario): AdsStep[] {
+  const steps = stepsFor(s);
+  if (s.kind === "rounds") return steps;
+  const known = new Set(gradeFor(s, s.reference, 1).items.map((i) => i.id));
+  return steps.flatMap((step) => {
+    if (!step.checks.length) return [step];
+    const checks = step.checks.filter((c) => c === "seed:*" || known.has(c));
+    return checks.length ? [{ ...step, checks }] : [];
+  });
+}
+
+/** Stan kroków dla szkicu: ta sama ocena co po publikacji (bez kary za publikacje). */
+export function progressOf(s: Scenario, c: Campaign): StepProgress[] {
+  return progressFor(stepsOf(s), gradeFor(s, c, 1));
 }

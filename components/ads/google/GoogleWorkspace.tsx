@@ -12,6 +12,7 @@ import { useAdsLang, useTx } from "../i18n";
 import { BriefPanel, DailyBreakdown, GradeView, PolicyReport, StoreReport } from "../Report";
 import { Icon } from "../ui";
 import { useWorkspace } from "../useWorkspace";
+import { StepGuide } from "../StepGuide";
 import { NewCampaign } from "./NewCampaign";
 import { reveal, STEPS, stepLabels, useDay, type StepId, type T } from "./parts";
 import { AdGroupsTable, AdsTable, CampaignsTable, KeywordsTable, NegativesTable, ShareCards, TermsTable, type DayRange, type Switch, type View } from "./Tables";
@@ -268,6 +269,8 @@ export function GoogleWorkspace({ backend, opened, rev, onBack, onChanged }: { b
           <span className="gg-top__avatar">{s.client.name.slice(0, 1)}</span>
         </span>
       </header>
+
+      <StepGuide steps={opened.steps} scenarioId={s.id} draft={draft} published={published} grade={grade} backend={backend} />
 
       {message && (
         <div className={`ads-banner ads-banner--${message.kind}`} role="status" style={{ margin: 0, borderRadius: 0 }}>

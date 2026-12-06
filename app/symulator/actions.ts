@@ -7,7 +7,7 @@
 import { z } from "zod";
 import type { OpenedScenario, PublishOutcome } from "@/app/gra/ads-actions";
 import { requireGames } from "@/lib/auth-guard";
-import { gradeFor, validateFor } from "@/lib/ads/engine";
+import { gradeFor, progressOf, stepsOf, validateFor } from "@/lib/ads/engine";
 import { resultsView, clampRoundsDay, type ResultsView } from "@/lib/ads/results";
 import { validDecision } from "@/lib/ads/rounds";
 import { hashSeed } from "@/lib/ads/rng";
@@ -15,6 +15,7 @@ import { campaignSchema, decisionSchema } from "@/lib/ads/schema";
 import { publicScenario, type Scenario } from "@/lib/ads/scenario-types";
 import { scenarioFor } from "@/lib/ads/scenarios";
 import type { Campaign } from "@/lib/ads/model";
+import type { StepProgress } from "@/lib/ads/steps";
 import { takeAttempt } from "@/lib/rate-limit";
 
 type Result<T> = ({ ok: true } & T) | { ok: false; error: string };
@@ -79,6 +80,7 @@ export async function sandboxOpen(scenarioId: string, stored: unknown): Promise<
       grade,
       results: !published ? null : s.kind === "rounds" ? roundsView(s, state) : resultsView(s, published, { seed: seedOf(s), grade }),
       pacing: "self",
+      steps: stepsOf(s),
     },
   };
 }
@@ -94,6 +96,16 @@ export async function sandboxPublish(scenarioId: string, draft: unknown, publish
   const count = Math.max(0, Math.min(1000, Math.trunc(Number(publishes) || 0))) + 1;
   const grade = gradeFor(s, parsed.data, count);
   return { ok: true, outcome: { grade, results: resultsView(s, parsed.data, { seed: seedOf(s), grade }), revision: 0, publishes: count } };
+}
+
+/** „Sprawdź postęp” w piaskownicy: stan kroków dla szkicu (jak w grze). */
+export async function sandboxProgress(scenarioId: string, draft: unknown): Promise<Result<{ progress: StepProgress[] }>> {
+  const s = await scenario(scenarioId);
+  if (!s || s.kind === "rounds") return missing();
+  if (limited()) return fail("Za dużo przeliczeń naraz. Odczekaj chwilę.");
+  const parsed = campaignSchema.safeParse(draft);
+  if (!parsed.success) return fail("Nieprawidłowe dane kampanii.");
+  return { ok: true, progress: progressOf(s, parsed.data) };
 }
 
 /**

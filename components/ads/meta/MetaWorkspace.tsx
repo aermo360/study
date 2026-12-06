@@ -13,6 +13,7 @@ import { BriefPanel, DailyBreakdown, GradeView, PolicyReport, StoreReport } from
 import { useAdsLang, useTx } from "../i18n";
 import { Icon, Unavailable } from "../ui";
 import { useWorkspace } from "../useWorkspace";
+import { StepGuide } from "../StepGuide";
 import { CampaignTable } from "./CampaignTable";
 import { Editor, selectionOf, type Selection } from "./Editor";
 import { ObjectiveDialog } from "./ObjectiveDialog";
@@ -112,6 +113,8 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
             </button>
           </div>
         </header>
+
+        <StepGuide steps={opened.steps} scenarioId={s.id} draft={draft} published={published} grade={grade} backend={backend} />
 
         {message && (
           <div className={`ads-banner ads-banner--${message.kind}`} role="status">

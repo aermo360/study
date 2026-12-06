@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.81.0] - 2026-12-06
+
+### Added
+- Symulator kampanii: tryb „Krok po kroku” nad menedżerem reklam (Google, Meta, TikTok, Reddit; brief, napraw konto, rundy). Kroki w kolejności kreatora z nazwami pól jak w panelu i wskazówką, przycisk „Sprawdź postęp” pokazuje przy każdym kroku ✓ / ◐ / ○ z tej samej oceny co po publikacji (bez punktów i bez treści poprawek; w „napraw konto” tylko liczba poprawionych błędów). Po publikacji znaczniki wynikają z raportu. Działa też w piaskownicy prowadzącego.
+- Testy: każda pozycja oceny należy do jakiegoś kroku, wzorcowe rozwiązanie zalicza wszystkie kroki, pusty szkic żadnego.
+
 ## [0.80.0] - 2026-12-06
 
 ### Added

@@ -15,6 +15,7 @@ import { BriefPanel, DailyBreakdown, GradeView, PolicyReport, StoreReport } from
 import { useEscape } from "../tiktok/menu";
 import { Icon, Unavailable } from "../ui";
 import { useWorkspace } from "../useWorkspace";
+import { StepGuide } from "../StepGuide";
 import { RedditTable } from "./CampaignTable";
 import { RedditEditor } from "./Editor";
 import { RedditObjectivePage } from "./ObjectivePage";
@@ -116,6 +117,8 @@ export function RedditWorkspace({ backend, opened, rev, onBack, onChanged }: { b
           {t("{client} (konto symulacyjne)", { client: s.client.name })}
         </span>
       </header>
+
+      <StepGuide steps={opened.steps} scenarioId={s.id} draft={draft} published={published} grade={grade} backend={backend} />
 
       {message && (
         <div className={`ads-banner ads-banner--${message.kind}`} role="status">

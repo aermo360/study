@@ -15,6 +15,7 @@ import { useAdsLang, useTx } from "../i18n";
 import { BriefPanel, DailyBreakdown, GradeView, PolicyReport, StoreReport } from "../Report";
 import { Icon } from "../ui";
 import { useWorkspace } from "../useWorkspace";
+import { StepGuide } from "../StepGuide";
 import { TikTokTable } from "./CampaignTable";
 import { TikTokEditor } from "./Editor";
 import { Unavailable, useEscape } from "./menu";
@@ -111,6 +112,8 @@ export function TikTokWorkspace({ backend, opened, rev, onBack, onChanged }: { b
           {t("{client} (konto symulacyjne)", { client: s.client.name })}
         </span>
       </header>
+
+      <StepGuide steps={opened.steps} scenarioId={s.id} draft={draft} published={published} grade={grade} backend={backend} />
 
       {message && (
         <div className={`ads-banner ads-banner--${message.kind}`} role="status">

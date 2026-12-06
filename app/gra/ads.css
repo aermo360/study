@@ -1355,3 +1355,44 @@ section.rd-card { padding: 16px; display: flex; flex-direction: column; gap: 10p
   .ads-rd.has-brief .ads-editor__side { grid-column: 2; padding: 0 20px 20px; }
   .ads-rd.has-brief .rd-nav__account { display: none; }
 }
+
+/* ---- Krok po kroku (components/ads/StepGuide.tsx): warstwa nauki nad menedżerem reklam, wspólna dla platform ---- */
+.ads-steps { background: var(--ads-paper); border-bottom: 1px solid var(--ads-line); font-family: var(--ads-font); color: var(--ads-ink); }
+.ads-steps__bar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; flex-wrap: wrap; }
+.ads-steps__toggle { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 4px 2px; font: inherit; font-size: 14px; color: var(--ads-ink); cursor: pointer; white-space: nowrap; }
+.ads-steps__chips { display: flex; flex: 1 1 0; min-width: 0; gap: 4px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.ads-steps__chip { display: inline-flex; align-items: center; gap: 6px; max-width: 240px; height: 30px; padding: 0 4px; border: 1px solid var(--ads-line-2); border-radius: 999px; background: var(--ads-bg); font: inherit; font-size: 12.5px; color: var(--ads-ink-2); cursor: pointer; white-space: nowrap; }
+.ads-steps__chip:hover { border-color: var(--ads-line); background: var(--ads-hover); }
+.ads-steps__chip.is-current { border-color: var(--ads-blue); background: var(--ads-blue-soft); color: var(--ads-ink); }
+.ads-steps__num { display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ads-paper); border: 1px solid var(--ads-line); font-size: 11.5px; font-weight: 700; }
+.ads-steps__name { display: none; overflow: hidden; text-overflow: ellipsis; }
+.ads-steps__chip.is-current { padding-right: 12px; }
+.ads-steps__chip.is-current .ads-steps__name { display: inline; }
+.ads-steps__chip.is-done .ads-steps__num { background: var(--ads-green); border-color: var(--ads-green); color: #fff; }
+.ads-steps__chip.is-partial .ads-steps__num { background: var(--ads-yellow-soft); border-color: var(--ads-yellow); color: #6b4c00; }
+.ads-steps__chip.is-todo .ads-steps__num { color: var(--ads-muted); }
+.ads-steps__actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.ads-steps__sum { font-size: 13px; font-weight: 600; color: var(--ads-ink-2); white-space: nowrap; }
+.ads-steps__check { height: 32px; }
+.ads-steps__error { margin: 0; padding: 6px 16px; background: var(--ads-red-soft); color: #8a0c22; font-size: 13px; }
+.ads-steps__panel { padding: 4px 16px 14px 40px; max-width: 1100px; }
+.ads-steps__head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ads-steps__of { font-size: 12px; color: var(--ads-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.ads-steps__head h3 { margin: 0; font-size: 16px; }
+.ads-steps__badge { font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.ads-steps__badge.is-done { background: var(--ads-green-soft); color: var(--ads-green-2); }
+.ads-steps__badge.is-partial { background: var(--ads-yellow-soft); color: #6b4c00; }
+.ads-steps__badge.is-todo { background: var(--ads-bg); color: var(--ads-ink-2); }
+.ads-steps__detail { margin: 8px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.ads-steps__detail li + li { margin-top: 2px; }
+.ads-steps__hint { margin: 8px 0 0; padding: 8px 10px; border-radius: var(--ads-radius); background: var(--ads-yellow-soft); font-size: 13.5px; line-height: 1.45; color: #4d3800; }
+.ads-steps__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.ads-steps__legend { font-size: 12.5px; color: var(--ads-muted); }
+.ads-steps__nav { display: flex; gap: 6px; }
+.ads-steps__nav .ads-btn { height: 30px; font-size: 13px; }
+/* Brief otwarty obok panelu (od 1280 px): pasek kroków zwęża się jak reszta menedżera. */
+@media (min-width: 1280px) { .ads-gg.has-brief .ads-steps, .ads-tt.has-brief .ads-steps, .ads-rd.has-brief .ads-steps { margin-right: 380px; } }
+@media (max-width: 720px) {
+  .ads-steps__chip.is-current .ads-steps__name { display: none; }
+  .ads-steps__panel { padding-left: 16px; }
+}
