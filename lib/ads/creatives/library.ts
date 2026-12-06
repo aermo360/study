@@ -4,7 +4,7 @@
  */
 import type { Aspect } from "../model";
 
-export type CreativeIcon = "bike" | "wrench" | "cup" | "croissant" | "bouquet" | "gift" | "tag" | "snow" | "tree" | "phone" | "person" | "box" | "shoe" | "paw" | "candle" | "lock" | "sock" | "truck" | "keyboard" | "dice" | "spool";
+export type CreativeIcon = "bike" | "wrench" | "cup" | "croissant" | "bouquet" | "gift" | "tag" | "snow" | "tree" | "phone" | "person" | "box" | "shoe" | "paw" | "candle" | "lock" | "sock" | "truck" | "keyboard" | "dice" | "spool" | "chart" | "doc" | "handshake";
 
 export type ArtSpec = {
   /** Styl kadru: produkt, nagranie telefonem (UGC), lifestyle, grafika z tekstem, spot studyjny, katalog. */
@@ -44,6 +44,8 @@ const ESCAPE: [string, string, string] = ["#141821", "#f2efe6", "#e8b931"];
 const KEEB: [string, string, string] = ["#1f2937", "#f9fafb", "#f97316"];
 const SPOOL: [string, string, string] = ["#14532d", "#f0fdf4", "#22c55e"];
 const DICE: [string, string, string] = ["#2e1f3b", "#f5f0ff", "#c084fc"];
+const KADRY: [string, string, string] = ["#0b2540", "#f5f8fc", "#2f9e8f"];
+const BIURO: [string, string, string] = ["#f4f6f2", "#1f3a2e", "#e0a526"];
 
 export const CREATIVES: LibraryCreative[] = [
   // Szprycha: serwis i sklep rowerowy
@@ -247,6 +249,29 @@ export const CREATIVES: LibraryCreative[] = [
   { id: "dc-session", kind: "image", aspect: "4:5", file: "smocza_kosc_sesja_1080x1350.jpg", alt: "Zdjęcie z sesji: kości na karcie postaci, obok figurka i notatki mistrza gry", art: { scene: "ugc", palette: ["#2e1f3b", "#f5f0ff", "#c084fc"], icon: "dice", caption: "Nasza drużyna i nowe kości" } },
   { id: "dc-catalog", kind: "image", aspect: "1:1", file: "smocza_kosc_komplety_1080x1080.jpg", alt: "Trzy komplety kości na jasnym tle z ceną", art: { scene: "product", palette: ["#f5f0ff", "#2e1f3b", "#a855f7"], icon: "dice", overlay: "od 69 zł" } },
   { id: "dc-stock", kind: "image", aspect: "1.91:1", file: "stock_rodzina_planszowka.jpg", alt: "Zdjęcie stockowe: uśmiechnięta rodzina przy grze planszowej, kości do RPG nie widać", art: { scene: "lifestyle", palette: ["#fde68a", "#78350f", "#a855f7"], icon: "person" } },
+
+  // LinkedIn, brief: oprogramowanie kadrowo-płacowe „Kadrowo” (SaaS B2B, Wrocław)
+  { id: "kd-dashboard", kind: "image", aspect: "1.91:1", file: "kadrowo_lista_plac_1200x628.png", alt: "Zrzut ekranu Kadrowo: lista płac na 120 osób gotowa, obok licznik „15 min” i podpis „Zamknij płace przed kawą”", art: { scene: "product", palette: ["#f5f8fc", "#0b2540", "#2f9e8f"], icon: "chart", overlay: "Lista płac w 15 minut" } },
+  { id: "kd-quote", kind: "image", aspect: "1:1", file: "kadrowo_klientka_1080x1080.jpg", alt: "Zdjęcie kierowniczki działu kadr przy biurku i jej cytat: „Płace dla 180 osób zamykamy w jeden dzień zamiast trzech”", art: { scene: "ugc", palette: KADRY, icon: "person", caption: "„Płace zamykamy w 1 dzień, nie w 3”" } },
+  { id: "kd-report", kind: "image", aspect: "4:5", file: "kadrowo_raport_2027_1080x1350.png", alt: "Okładka raportu „Płace 2027: 7 zmian w przepisach, które musisz wdrożyć” z logo Kadrowo", art: { scene: "product", palette: ["#ffffff", "#0b2540", "#2f9e8f"], icon: "doc", overlay: "Płace 2027: 7 zmian w przepisach" } },
+  { id: "kd-demo", kind: "video", aspect: "1:1", seconds: 40, file: "kadrowo_demo_1080x1080.mp4", alt: "Film: specjalistka ds. płac pokazuje na ekranie, jak w trzech krokach zamyka listę płac", art: { scene: "ugc", palette: KADRY, icon: "chart", caption: "Lista płac w 3 krokach" }, frames: [
+    { scene: "ugc", palette: KADRY, icon: "person", caption: "Koniec miesiąca? Pokażę, jak to robimy" },
+    { scene: "product", palette: ["#f5f8fc", "#0b2540", "#2f9e8f"], icon: "chart", overlay: "Krok 2: import czasu pracy" },
+    { scene: "product", palette: KADRY, icon: "chart", overlay: "Kadrowo · demo 20 min" },
+  ] },
+  { id: "kd-stock", kind: "image", aspect: "1.91:1", file: "stock_uscisk_dloni.jpg", alt: "Zdjęcie stockowe: dwie dłonie w uścisku na tle biurowca, bez produktu i bez tekstu", art: { scene: "lifestyle", palette: ["#dbe4ee", "#3c4f63", "#2f9e8f"], icon: "handshake" } },
+  { id: "kd-meme", kind: "image", aspect: "1:1", file: "kadrowo_mem_1080x1080.png", alt: "Mem: kot w panice i napis „KIEDY JEST 28. I NIKT NIE ZAMKNĄŁ PŁAC 😱😱😱”", art: { scene: "text", palette: ["#fde047", "#111827", "#ef4444"], icon: "tag", overlay: "KIEDY JEST 28. I NIKT NIE ZAMKNĄŁ PŁAC" } },
+  { id: "kd-tiktok", kind: "video", aspect: "9:16", seconds: 15, file: "kadrowo_tiktok_trend_1080x1920.mp4", alt: "Pionowy film z TikToka: pracownicy tańczą trend do muzyki, logo Kadrowo na końcu", art: { scene: "spot", palette: ["#111827", "#f9fafb", "#2f9e8f"], icon: "person", overlay: "Kadrowo" }, frames: [
+    { scene: "spot", palette: ["#111827", "#f9fafb", "#2f9e8f"], icon: "person", overlay: "POV: piątek w kadrach" },
+    { scene: "spot", palette: ["#111827", "#f9fafb", "#2f9e8f"], icon: "person" },
+    { scene: "product", palette: ["#111827", "#f9fafb", "#2f9e8f"], icon: "tag", overlay: "kadrowo.pl" },
+  ] },
+
+  // LinkedIn, napraw konto: biuro rachunkowe online „BiuroLiczy” (Poznań)
+  { id: "bl-team", kind: "image", aspect: "1:1", file: "biuroliczy_zespol_1080x1080.jpg", alt: "Zdjęcie zespołu księgowych przy biurku z podpisem „Ania i Marek: Twoja księgowość w jednym miejscu”", art: { scene: "ugc", palette: BIURO, icon: "person", caption: "Ania i Marek, Wasi księgowi" } },
+  { id: "bl-calc", kind: "image", aspect: "1.91:1", file: "biuroliczy_kalkulator_1200x628.png", alt: "Grafika z kalkulatorem kosztów: „Ile zapłacisz za księgowość spółki z o.o.? Policz w 1 minutę”", art: { scene: "product", palette: ["#ffffff", "#1f3a2e", "#e0a526"], icon: "chart", overlay: "Policz koszt księgowości w 1 minutę" } },
+  { id: "bl-guide", kind: "image", aspect: "4:5", file: "biuroliczy_poradnik_1080x1350.png", alt: "Okładka poradnika „Jednoosobowa spółka czy JDG? Porównanie podatków 2027”", art: { scene: "product", palette: BIURO, icon: "doc", overlay: "Spółka czy JDG? Podatki 2027" } },
+  { id: "bl-stock", kind: "image", aspect: "1.91:1", file: "stock_kalkulator_dlugopis.jpg", alt: "Zdjęcie stockowe kalkulatora i długopisu na wydrukach, bez ludzi i bez tekstu", art: { scene: "lifestyle", palette: ["#e5e7eb", "#4b5563", "#e0a526"], icon: "box" } },
 ];
 
 const BY_ID = new Map(CREATIVES.map((c) => [c.id, c]));

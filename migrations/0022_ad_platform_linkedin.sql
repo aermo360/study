@@ -1,0 +1,2 @@
+ALTER TABLE "ad_campaigns" DROP CONSTRAINT "ad_campaigns_platform";--> statement-breakpoint
+ALTER TABLE "ad_campaigns" ADD CONSTRAINT "ad_campaigns_platform" CHECK ("ad_campaigns"."platform" IN ('meta', 'tiktok', 'google', 'reddit', 'linkedin'));

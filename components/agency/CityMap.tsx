@@ -3,7 +3,7 @@
 import type { ClientPin } from "@/app/gra/agency-actions";
 import { useFmt, useTx } from "@/components/ads/i18n";
 
-const PLATFORM_LABEL: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google", reddit: "Reddit" };
+const PLATFORM_LABEL: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google", reddit: "Reddit", linkedin: "LinkedIn" };
 
 /** Nazwa platformy na pinezce i w kartach (finał: „3 platformy” w języku gracza). */
 export function usePlatformLabel(): (platform: string) => string {

@@ -94,6 +94,23 @@
   --ads-reddit-shadow: 0 1px 3px rgb(28 28 28 / 0.08);
   --ads-reddit-radius: 12px;
   --ads-reddit-pill: 999px;
+  /* LinkedIn Menedżer kampanii (bez logotypów): białe karty na ciepłoszarym tle, niebieska akcja, przyciski-pigułki. */
+  --ads-linkedin-bg: #f4f2ee;
+  --ads-linkedin-paper: #ffffff;
+  --ads-linkedin-field: #eef3f8;
+  --ads-linkedin-field-2: #dce6f1;
+  --ads-linkedin-line: #e0dfdc;
+  --ads-linkedin-line-2: #ebeae7;
+  --ads-linkedin-ink: #191919;
+  --ads-linkedin-ink-2: #404040;
+  --ads-linkedin-muted: #5e5e5e;
+  --ads-linkedin-blue: #0a66c2;
+  --ads-linkedin-blue-2: #004182;
+  --ads-linkedin-blue-soft: #e8f3ff;
+  --ads-linkedin-green: #057642;
+  --ads-linkedin-green-2: #04592f;
+  --ads-linkedin-on-accent: #ffffff;
+  --ads-linkedin-shadow: 0 0 0 1px rgb(140 140 140 / 0.2), 0 2px 3px rgb(0 0 0 / 0.08);
 
   color-scheme: light;
   font-family: var(--ads-font);
@@ -176,6 +193,7 @@
 .ads-radio.is-checked .ads-radio__dot { border: 5px solid var(--ads-blue); }
 .ads-radio input:focus-visible + .ads-radio__dot, .ads-check input:focus-visible + .ads-check__box { outline: 2px solid var(--ads-blue); outline-offset: 2px; }
 .ads-radio.is-disabled { opacity: 0.5; cursor: not-allowed; }
+.ads-check.is-disabled { opacity: 0.6; cursor: not-allowed; }
 .ads-check__box { flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; border: 2px solid var(--ads-line); border-radius: 4px; background: #fff; color: #fff; }
 .ads-check.is-checked .ads-check__box { background: var(--ads-blue); border-color: var(--ads-blue); }
 .ads-radio__label { display: block; font-weight: 500; }
@@ -444,6 +462,7 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .ads-scenario__platform { position: absolute; top: 16px; right: 16px; font-size: 12px; font-weight: 700; color: var(--ads-blue); }
 .ads-scenario__platform--tiktok { color: var(--ads-tiktok-ink); border-bottom: 2px solid var(--ads-tiktok-pink); }
 .ads-scenario__platform--reddit { color: var(--ads-reddit-ink); border-bottom: 2px solid var(--ads-reddit-orange); }
+.ads-scenario__platform--linkedin { color: var(--ads-linkedin-blue-2); border-bottom: 2px solid var(--ads-linkedin-blue); }
 .ads-scenario__foot { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; font-size: 12.5px; color: var(--ads-muted); }
 .ads-scenario .ads-pill { align-self: flex-start; }
 /* Zestaw z planem dnia (np. PWr PPC): lista pogrupowana blokami, zadania „dla szybszych” w przerywanej ramce. */
@@ -1396,3 +1415,90 @@ section.rd-card { padding: 16px; display: flex; flex-direction: column; gap: 10p
   .ads-steps__chip.is-current .ads-steps__name { display: none; }
   .ads-steps__panel { padding-left: 16px; }
 }
+
+
+/* ══ LinkedIn Menedżer kampanii ════════════════════════════════════════════════════
+ * Zakres .ads-li stoi na tym samym elemencie co .ads-rd: kreator LinkedIn używa klas rd-*, a tu tokeny Reddita
+ * dostają wartości LinkedIn. Klasy li-* to elementy tylko tego kreatora. Kolory wyłącznie przez tokeny --ads-linkedin-*.
+ */
+.ads-li {
+  --ads-reddit-bg: var(--ads-linkedin-bg);
+  --ads-reddit-paper: var(--ads-linkedin-paper);
+  --ads-reddit-field: var(--ads-linkedin-field);
+  --ads-reddit-field-2: var(--ads-linkedin-field-2);
+  --ads-reddit-line: var(--ads-linkedin-line);
+  --ads-reddit-line-2: var(--ads-linkedin-line-2);
+  --ads-reddit-ink: var(--ads-linkedin-ink);
+  --ads-reddit-ink-2: var(--ads-linkedin-ink-2);
+  --ads-reddit-muted: var(--ads-linkedin-muted);
+  --ads-reddit-orange: var(--ads-linkedin-blue);
+  --ads-reddit-orange-2: var(--ads-linkedin-blue-2);
+  --ads-reddit-orange-soft: var(--ads-linkedin-blue-soft);
+  --ads-reddit-action: var(--ads-linkedin-blue);
+  --ads-reddit-action-2: var(--ads-linkedin-blue-2);
+  --ads-reddit-blue: var(--ads-linkedin-blue);
+  --ads-reddit-blue-2: var(--ads-linkedin-blue-2);
+  --ads-reddit-blue-soft: var(--ads-linkedin-blue-soft);
+  --ads-reddit-green: var(--ads-linkedin-green);
+  --ads-reddit-green-2: var(--ads-linkedin-green-2);
+  --ads-reddit-on-accent: var(--ads-linkedin-on-accent);
+  --ads-reddit-shadow: var(--ads-linkedin-shadow);
+  --ads-reddit-radius: 8px;
+}
+.li-nav__logo { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; background: var(--ads-linkedin-blue); color: var(--ads-linkedin-on-accent); font-weight: 700; font-size: 15px; letter-spacing: -0.5px; }
+.ads-li .rd-nav__brand { color: var(--ads-linkedin-ink); }
+
+/* Wybór celu: trzy grupy lejka */
+.li-funnel + .li-funnel { margin-top: 14px; }
+.li-funnel__title { margin: 0 0 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ads-linkedin-muted); }
+.li-objective__off { opacity: 0.55; cursor: not-allowed; text-align: left; }
+
+/* Grupa reklam: odbiorcy */
+.li-sub { margin: 16px 0 6px; font-size: 14px; font-weight: 600; color: var(--ads-linkedin-ink); }
+.li-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; }
+.li-and { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 12px; font-weight: 600; color: var(--ads-linkedin-muted); }
+.li-and::before, .li-and::after { content: ""; flex: 1; height: 1px; background: var(--ads-linkedin-line); }
+.li-more { flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+.li-expand { display: flex; align-items: center; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ads-linkedin-line-2); }
+
+/* Formularz generowania potencjalnych klientów (edytor) */
+.li-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 6px 0 12px; }
+.li-fields__group { display: flex; flex-direction: column; gap: 4px; }
+.li-fields__group > strong { font-size: 13px; color: var(--ads-linkedin-ink-2); }
+
+/* Podgląd: post w kanale */
+.li-btn { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.li-btn--outline { border: 1px solid var(--ads-linkedin-blue); background: var(--ads-linkedin-paper); color: var(--ads-linkedin-blue); }
+.li-btn--outline:hover { background: var(--ads-linkedin-blue-soft); }
+.li-btn--primary { border: 0; background: var(--ads-linkedin-blue); color: var(--ads-linkedin-on-accent); }
+.li-btn--primary:hover { background: var(--ads-linkedin-blue-2); }
+.li-post { margin-top: 10px; border: 1px solid var(--ads-linkedin-line); border-radius: 8px; background: var(--ads-linkedin-paper); overflow: hidden; }
+.li-post__head { display: flex; gap: 8px; padding: 12px 12px 0; }
+.li-post__head span { display: flex; flex-direction: column; line-height: 1.3; }
+.li-post__head strong { font-size: 14px; }
+.li-post__head small { font-size: 12px; color: var(--ads-linkedin-muted); }
+.li-post__logo { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 4px; background: var(--ads-linkedin-field-2); color: var(--ads-linkedin-blue-2); font-weight: 700; font-size: 20px; }
+.li-post__text { margin: 8px 12px; font-size: 14px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.li-post__more { border: 0; background: none; padding: 0; font: inherit; color: var(--ads-linkedin-muted); cursor: pointer; }
+.li-post__more:hover { color: var(--ads-linkedin-blue); text-decoration: underline; }
+.li-post__media { position: relative; background: var(--ads-linkedin-field); }
+.li-post__img { display: block; width: 100%; height: auto; }
+.li-post__media.is-cropped { aspect-ratio: 4 / 5; overflow: hidden; }
+.li-post__media.is-cropped .li-post__img { height: 100%; object-fit: cover; }
+.li-post__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--ads-linkedin-field); }
+.li-post__bar span { display: flex; flex-direction: column; min-width: 0; }
+.li-post__bar strong { font-size: 14px; overflow-wrap: anywhere; }
+.li-post__bar small { font-size: 12px; color: var(--ads-linkedin-muted); }
+.li-post__actions { display: flex; justify-content: space-around; padding: 6px 8px; border-top: 1px solid var(--ads-linkedin-line-2); font-size: 13px; font-weight: 600; color: var(--ads-linkedin-muted); }
+
+/* Podgląd: formularz i potwierdzenie */
+.li-form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding: 14px; border: 1px solid var(--ads-linkedin-line); border-radius: 8px; background: var(--ads-linkedin-paper); }
+.li-form__head { display: flex; gap: 10px; align-items: center; }
+.li-form__head div { display: flex; flex-direction: column; }
+.li-form__head small { color: var(--ads-linkedin-muted); }
+.li-form__details { margin: 0; font-size: 14px; }
+.li-form__field { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--ads-linkedin-muted); }
+.li-form__field input { height: 34px; padding: 0 10px; border: 1px solid var(--ads-linkedin-line); border-radius: 4px; background: var(--ads-linkedin-paper); font: inherit; font-size: 14px; color: var(--ads-linkedin-ink); }
+.li-form__privacy { margin: 0; font-size: 12px; color: var(--ads-linkedin-muted); }
+.li-form--thanks { align-items: flex-start; }
+.li-form--thanks p { margin: 0; }

@@ -12,6 +12,8 @@ import { agdFix } from "./google-fix-agd";
 import { hydraulikRounds } from "./google-rounds-hydraulik";
 import { kawiarniaBrief } from "./meta-brief-kawiarnia";
 import { pazurekBrief } from "./meta-brief-pazurek";
+import { kadrowoBrief } from "./linkedin-brief-kadrowo";
+import { biuroLiczyFix } from "./linkedin-fix-biuroliczy";
 import { klawiszBrief } from "./reddit-brief-klawisz";
 import { koscBrief } from "./reddit-brief-kosc";
 import { filamentowniaFix } from "./reddit-fix-filamentownia";
@@ -38,6 +40,8 @@ const DEFS: Def[] = [
   { id: "google-rounds-hydraulik", variants: 1, build: (_v, lang) => hydraulikRounds(lang) },
   { id: "reddit-brief-klawisz", variants: 3, build: klawiszBrief },
   { id: "reddit-fix-filamentownia", variants: 1, build: (_v, lang) => filamentowniaFix(lang) },
+  { id: "linkedin-brief-kadrowo", variants: 3, build: kadrowoBrief },
+  { id: "linkedin-fix-biuroliczy", variants: 1, build: (_v, lang) => biuroLiczyFix(lang) },
   // Gra „Wojna agencji”: krótkie zlecenia (ok. 10 min) i finał z budżetem dzielonym na trzy kanały (boss.ts).
   { id: "meta-brief-pazurek", variants: 3, build: pazurekBrief },
   { id: "tiktok-brief-knot", variants: 3, build: knotBrief },
@@ -76,6 +80,7 @@ export const presets: { id: string; label: string; scenarios: string[]; blockNam
   { id: "zajecia-2027-01-10-google", label: "Zajęcia 10.01.2027: Google Ads (brief + napraw konto)", scenarios: ["google-brief-hydraulik", "google-fix-agd"] },
   { id: "google-rundy", label: "Google Ads: rundy optymalizacji (raport wyszukiwanych haseł)", scenarios: ["google-rounds-hydraulik", "google-brief-hydraulik"] },
   { id: "reddit", label: "Reddit Ads: brief + napraw konto (społeczności, ton, komentarze)", scenarios: ["reddit-brief-klawisz", "reddit-fix-filamentownia"] },
+  { id: "linkedin", label: "LinkedIn Ads: brief + napraw konto (kierowanie B2B, formularz, przełączniki)", scenarios: ["linkedin-brief-kadrowo", "linkedin-fix-biuroliczy"] },
   // Praktyczny e-marketing (PWr), deck pem-ppc: jedno ćwiczenie na blok, krótkie briefy z „Wojny agencji” jako zadania dla szybszych.
   // Blok 1 (teoria) jest bez gry, blok 5 (pomiar) to osobna gra „Menedżer tagów”. Nazwy bloków jak na mapie dnia w decku (PPC_DAY_BLOCKS w components/slides/seo.tsx).
   {
@@ -90,8 +95,10 @@ export const presets: { id: string; label: string; scenarios: string[]; blockNam
       "tiktok-brief-kropka",
       "reddit-brief-klawisz",
       "tiktok-brief-knot",
+      "linkedin-brief-kadrowo",
+      "linkedin-fix-biuroliczy",
     ],
-    blockNames: { 2: "Blok 2 · Google Ads", 3: "Blok 3 · Meta", 4: "Blok 4 · TikTok i Reddit" },
+    blockNames: { 2: "Blok 2 · Google Ads", 3: "Blok 3 · Meta", 4: "Blok 4 · TikTok, Reddit i LinkedIn" },
     blocks: {
       "google-brief-hydraulik": { block: 2, label: "Ćwiczenie 2" },
       "google-rounds-hydraulik": { block: 2, extra: true },
@@ -101,6 +108,8 @@ export const presets: { id: string; label: string; scenarios: string[]; blockNam
       "tiktok-brief-kropka": { block: 4, label: "Ćwiczenie 4" },
       "reddit-brief-klawisz": { block: 4, extra: true },
       "tiktok-brief-knot": { block: 4, extra: true },
+      "linkedin-brief-kadrowo": { block: 4, extra: true },
+      "linkedin-fix-biuroliczy": { block: 4, extra: true },
     },
   },
 ];

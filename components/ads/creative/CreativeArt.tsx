@@ -182,6 +182,31 @@ function Icon({ name, x, y, s, color, accent }: { name: CreativeIcon; x: number;
           <path d="M27 27 Q33 31 37 36" {...stroke} stroke={accent} />
         </g>
       );
+    case "chart":
+      return (
+        <g transform={t}>
+          <rect x="3" y="5" width="34" height="28" rx="3" {...stroke} />
+          <path d="M9 27 V20 M16 27 V15 M23 27 V18 M30 27 V11" {...stroke} />
+          <path d="M8 13 L16 9 L23 12 L31 6" {...stroke} stroke={accent} />
+          <circle cx="31" cy="6" r="2.2" fill={accent} />
+        </g>
+      );
+    case "doc":
+      return (
+        <g transform={t}>
+          <path d="M9 3 H25 L33 11 V37 H9 Z M25 3 V11 H33" {...stroke} />
+          <path d="M14 18 H28 M14 23 H28 M14 28 H22" {...stroke} />
+          <rect x="13" y="8" width="8" height="5" rx="1" fill={accent} />
+        </g>
+      );
+    case "handshake":
+      return (
+        <g transform={t}>
+          <path d="M3 15 L10 12 L18 16 L24 12 L37 15 M10 12 L6 24 M37 15 L33 26" {...stroke} />
+          <path d="M12 22 L17 27 M16 20 L21 25 M20 18 L25 23 M6 24 L14 31 Q16 32.5 18 31 L33 26" {...stroke} />
+          <circle cx="24" cy="12" r="2" fill={accent} />
+        </g>
+      );
   }
 }
 

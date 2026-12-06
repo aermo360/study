@@ -122,6 +122,8 @@ export type PlatformDef = {
   adCvr?: (ad: Ad, traits: TraitsLike[]) => number;
   /** Cechy posta tekstowego bez obrazu (format „text”); brak = platforma nie ma postów tekstowych. */
   textPost?: TraitsLike;
+  /** Odsetek kliknięć kończących się wysłanym formularzem (LinkedIn: zależy od długości formularza); brak = 0,14. */
+  leadRate?: (ad: Ad) => number;
 };
 
 export function objectiveOf(p: PlatformDef, id: string | null): ObjectiveDef | undefined {

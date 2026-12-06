@@ -7,7 +7,8 @@ import { all } from "./scenarios/registry";
 import { campaignSchema } from "./schema";
 import { geoOf, interestOf } from "./geo";
 import { platformOf } from "./platforms";
-import { GOOGLE_CITY_RADII, GOOGLE_PIN_RADII, META_RADII, REDDIT_LOCATION_KINDS } from "./ui-options";
+import { GOOGLE_CITY_RADII, GOOGLE_PIN_RADII, LINKEDIN_LOCATION_KINDS, META_RADII, REDDIT_LOCATION_KINDS } from "./ui-options";
+import { LI_FORM_FIELDS, LI_FUNCTIONS, LI_INDUSTRIES, LI_MAX_FIELDS, LI_MAX_QUESTIONS, LI_SENIORITIES, LI_SIZES, LI_TITLES } from "./linkedin-audience";
 import { COMMUNITIES, communityOf } from "./communities";
 import { INTERESTS } from "./geo";
 import type { Campaign, LocationTarget } from "./model";
@@ -21,6 +22,7 @@ function problems(s: Scenario, c: Campaign): string[] {
     if (!g) return out.push(`${where}: nieznana lokalizacja ${l.id}`);
     if (s.platform === "tiktok" && g.kind === "address") out.push(`${where}: TikTok nie ma adresów`);
     if (s.platform === "reddit" && !REDDIT_LOCATION_KINDS.includes(g.kind)) out.push(`${where}: Reddit nie ma lokalizacji typu ${g.kind}`);
+    if (s.platform === "linkedin" && !LINKEDIN_LOCATION_KINDS.includes(g.kind)) out.push(`${where}: LinkedIn nie ma lokalizacji typu ${g.kind}`);
     if (l.radiusKm !== undefined) {
       if (!radii) out.push(`${where}: ${s.platform} nie ma promienia`);
       else if (!radii.includes(l.radiusKm)) out.push(`${where}: promienia ${l.radiusKm} km nie da się wybrać (${radii.join(", ")})`);
@@ -49,11 +51,23 @@ function problems(s: Scenario, c: Campaign): string[] {
     }
     for (const id of set.communities ?? []) if (s.platform !== "reddit" || !communityOf(id)) out.push(`${where}: społeczności ${id} nie da się wybrać`);
     if ((set.keywords?.length ?? 0) > 0 && s.platform !== "reddit" && s.platform !== "google") out.push(`${where}: słowa kluczowe tylko w Google i Reddicie`);
+    // LinkedIn: atrybuty odbiorców tylko z list w formularzu; w innych platformach pola nie ma.
+    if (set.linkedin && s.platform !== "linkedin") out.push(`${where}: atrybuty LinkedIn poza LinkedIn`);
+    if (set.linkedin) {
+      const li = set.linkedin;
+      const lists: [string, string[], { id: string }[]][] = [["funkcja", li.functions, LI_FUNCTIONS], ["poziom", li.seniorities, LI_SENIORITIES], ["rozmiar", li.sizes, LI_SIZES], ["branża", li.industries, LI_INDUSTRIES], ["stanowisko", li.titles, LI_TITLES]];
+      for (const [name, ids, list] of lists) for (const id of ids) if (!list.some((x) => x.id === id)) out.push(`${where}: ${name} ${id} nie da się wybrać`);
+    }
     for (const pl of set.placements.selected) if (!p.placements.some((x) => x.id === pl)) out.push(`${where}: umiejscowienie ${pl}`);
     for (const ad of set.ads) {
       if (ad.cta && !p.ctas.some((x) => x.id === ad.cta)) out.push(`${ad.name}: CTA ${ad.cta}`);
       if ((ad.format === "text" || ad.body !== undefined || ad.allowComments !== undefined) && s.platform !== "reddit") out.push(`${ad.name}: post tekstowy i komentarze tylko na Reddicie`);
       for (const m of ad.media) if (m.kind === "library" && !s.creatives.includes(m.id)) out.push(`${ad.name}: kreacji ${m.id} nie ma w bibliotece klienta`);
+      if (ad.leadForm) {
+        if (s.platform !== "linkedin") out.push(`${ad.name}: formularz LinkedIn poza LinkedIn`);
+        for (const f of ad.leadForm.fields) if (!LI_FORM_FIELDS.some((x) => x.id === f)) out.push(`${ad.name}: pola ${f} nie ma w formularzu`);
+        if (ad.leadForm.questions.length > LI_MAX_QUESTIONS || ad.leadForm.fields.length + ad.leadForm.questions.length > LI_MAX_FIELDS) out.push(`${ad.name}: za dużo pól formularza`);
+      }
     }
   }
   return out;

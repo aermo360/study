@@ -265,7 +265,8 @@ export function simulate(input: SimInput): SimResult {
         const tracked = pixelOk ? trackedEvents(s.event, outcomes, lpv) : 0;
         const trackedValue = pixelOk && s.event === "purchase" ? revenue : 0;
         const reach = imp > 0 ? users * (1 - Math.exp(-(as.impressions + imp) / users)) - users * (1 - Math.exp(-as.impressions / users)) : 0;
-        const results = resultsFor(kind, { impressions: imp, reach, clicks, lpv, tracked, ctrScore: plan.scores[j] });
+        const leadRate = platform.leadRate ? platform.leadRate(ad) * pq : undefined;
+        const results = resultsFor(kind, { impressions: imp, reach, clicks, lpv, tracked, ctrScore: plan.scores[j], leadRate });
         const m: Metrics = { spend: spend * share, impressions: imp, reach, clicks, lpv, outcomes, revenue, tracked, trackedValue, results };
         as.impressions += imp;
         adStates.set(ad.id, as);
@@ -394,7 +395,7 @@ function trackedEvents(event: string, outcomes: number, lpv: number): number {
   }
 }
 
-function resultsFor(kind: ResultKind, m: { impressions: number; reach: number; clicks: number; lpv: number; tracked: number; ctrScore: number }): number {
+function resultsFor(kind: ResultKind, m: { impressions: number; reach: number; clicks: number; lpv: number; tracked: number; ctrScore: number; leadRate?: number }): number {
   switch (kind) {
     case "conversion":
     case "value":
@@ -414,7 +415,7 @@ function resultsFor(kind: ResultKind, m: { impressions: number; reach: number; c
     case "engagement":
       return m.impressions * 0.022 * m.ctrScore;
     case "lead":
-      return m.clicks * 0.14;
+      return m.clicks * (m.leadRate ?? 0.14);
     case "message":
       return m.clicks * 0.3;
     case "call":

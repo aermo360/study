@@ -20,13 +20,13 @@ import type { T } from "./labels";
 
 export type FormProps<T> = { value: T; onChange: (v: T) => void; issues: Issue[]; base: string; platform: PlatformDef; scenario: PublicScenario; campaign: Campaign };
 
-const find = (issues: Issue[], path: string, level: Issue["level"]) => issues.find((i) => i.path === path && i.level === level)?.message;
-const errOf = (issues: Issue[], path: string) => find(issues, path, "error");
-const warnOf = (issues: Issue[], path: string) => find(issues, path, "warning");
+export const find = (issues: Issue[], path: string, level: Issue["level"]) => issues.find((i) => i.path === path && i.level === level)?.message;
+export const errOf = (issues: Issue[], path: string) => find(issues, path, "error");
+export const warnOf = (issues: Issue[], path: string) => find(issues, path, "warning");
 /** Kwoty w granicach, które przyjmuje zapis szkicu. */
-const amount = (raw: string, max: number) => Math.min(max, Math.max(0, Number(raw) || 0));
+export const amount = (raw: string, max: number) => Math.min(max, Math.max(0, Number(raw) || 0));
 
-function Msg({ issues, path }: { issues: Issue[]; path: string }) {
+export function Msg({ issues, path }: { issues: Issue[]; path: string }) {
   const e = errOf(issues, path);
   const w = warnOf(issues, path);
   if (!e && !w) return null;
@@ -53,7 +53,7 @@ export function Card({ title, tip, children, sub }: { title: string; tip?: React
   );
 }
 
-function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: [T, string][]; onChange: (v: T) => void; label: string }) {
+export function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: [T, string][]; onChange: (v: T) => void; label: string }) {
   return (
     <div className="rd-seg" role="radiogroup" aria-label={label}>
       {options.map(([v, l]) => (
@@ -82,7 +82,7 @@ function BudgetInput({ value, onChange, id }: { value: Budget | null; onChange: 
 }
 
 /** Wyszukiwarka z listą podpowiedzi (lokalizacje, społeczności, zainteresowania). Enter dodaje pierwszą pozycję. */
-function SearchPick<T extends { id: string }>({ label, placeholder, search, onPick, render, full }: { label: string; placeholder: string; search: (q: string) => T[]; onPick: (x: T) => void; render: (x: T) => ReactNode; full?: string }) {
+export function SearchPick<T extends { id: string }>({ label, placeholder, search, onPick, render, full }: { label: string; placeholder: string; search: (q: string) => T[]; onPick: (x: T) => void; render: (x: T) => ReactNode; full?: string }) {
   const t = useTx();
   const list = useId();
   const [q, setQ] = useState("");
@@ -142,7 +142,7 @@ function SearchPick<T extends { id: string }>({ label, placeholder, search, onPi
   );
 }
 
-function Chips({ items, onRemove, empty, onClear }: { items: { id: string; label: ReactNode; aria: string }[]; onRemove: (id: string) => void; empty: string; onClear?: () => void }) {
+export function Chips({ items, onRemove, empty, onClear, clearLabel = "Clear all" }: { items: { id: string; label: ReactNode; aria: string }[]; onRemove: (id: string) => void; empty: string; onClear?: () => void; clearLabel?: string }) {
   const t = useTx();
   return (
     <div className="rd-chipbox">
@@ -157,7 +157,7 @@ function Chips({ items, onRemove, empty, onClear }: { items: { id: string; label
       ))}
       {items.length > 1 && onClear && (
         <button type="button" className="rd-link" onClick={onClear}>
-          Clear all
+          {clearLabel}
         </button>
       )}
     </div>

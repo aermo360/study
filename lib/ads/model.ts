@@ -1,10 +1,10 @@
 /**
- * Model kampanii w symulatorze reklam: wspólny dla platform (Meta, TikTok, Google, Reddit).
+ * Model kampanii w symulatorze reklam: wspólny dla platform (Meta, TikTok, Google, Reddit, LinkedIn).
  * Struktura: kampania → zestawy reklam (w TikToku i Google „grupy reklam”) → reklamy.
  * Kwoty w złotych (liczby z groszami), daty jako „YYYY-MM-DD” w UTC: symulator ma własny kalendarz scenariusza.
  */
 
-export type PlatformId = "meta" | "tiktok" | "google" | "reddit";
+export type PlatformId = "meta" | "tiktok" | "google" | "reddit" | "linkedin";
 
 /** Proporcje kreacji. */
 export type Aspect = "1:1" | "4:5" | "9:16" | "1.91:1" | "16:9";
@@ -68,6 +68,37 @@ export type Ad = {
   body?: string;
   /** Reddit: „Allow comments on Reddit post”, czyli komentarze pod postem reklamowym (brak = wyłączone). */
   allowComments?: boolean;
+  /** LinkedIn: formularz generowania potencjalnych klientów (cel „Generowanie potencjalnych klientów”). */
+  leadForm?: LeadForm;
+};
+
+/**
+ * LinkedIn: formularz generowania potencjalnych klientów. Pola z profilu (`fields`, id z lib/ads/linkedin-audience.ts)
+ * wypełniają się same; pytania niestandardowe (`questions`, najwyżej 3) wpisuje odbiorca. Wymagany adres polityki prywatności.
+ */
+export type LeadForm = {
+  name: string;
+  headline: string;
+  details: string;
+  fields: string[];
+  questions: string[];
+  privacyUrl: string;
+  thankYou: string;
+  /** Link w potwierdzeniu (np. kalendarz demo), z parametrami UTM. */
+  thankYouUrl: string;
+};
+
+/** LinkedIn: atrybuty odbiorców (id z lib/ads/linkedin-audience.ts). W obrębie atrybutu LUB, między atrybutami I („Zawęź”). */
+export type LinkedInTargeting = {
+  functions: string[];
+  seniorities: string[];
+  titles: string[];
+  industries: string[];
+  sizes: string[];
+  /** „Ostatnia lub stała lokalizacja” (domyślnie), „Stała lokalizacja” albo „Ostatnia lokalizacja”. */
+  locationType: "recent_or_permanent" | "permanent" | "recent";
+  /** Język profilu (dokładnie jeden). */
+  language: "pl" | "en";
 };
 
 /** Google: typ dopasowania słowa kluczowego. W szkicu słowo jest zapisane jak w panelu: `słowo`, `"słowo"`, `[słowo]`. */
@@ -155,6 +186,11 @@ export type AdSet = {
   keywords?: string[];
   /** Reddit: społeczności (subreddity, np. „r/MechanicalKeyboards”) z lib/ads/communities.ts. Słowa kluczowe Reddita są w `keywords` (zwykłe frazy). */
   communities?: string[];
+  /**
+   * LinkedIn: atrybuty odbiorców. „Włącz rozszerzenie grupy odbiorców” to `audience.advantagePlus`,
+   * „Sieć odbiorców LinkedIn” to umiejscowienie `li_network` w `placements.selected`.
+   */
+  linkedin?: LinkedInTargeting;
 };
 
 export type Campaign = {

@@ -14,6 +14,7 @@ import { metaPlatform } from "./platforms/meta";
 import { ALL_HOURS, tiktokPlatform } from "./platforms/tiktok";
 import { adStrength, createGoogleCampaign, googlePlatform } from "./platforms/google";
 import { redditPlatform, redditTone } from "./platforms/reddit";
+import { LI_FUNNEL, linkedinPlatform } from "./platforms/linkedin";
 import { communityPrecision, redditAudience } from "./communities";
 import { rejectedAds } from "./policy";
 import { excludes, formatKeyword, matches, parseKeyword, parseKeywordList } from "./keywords";
@@ -131,6 +132,7 @@ describe("scenariusze", () => {
       ...Object.values(tiktokPlatform.slides ?? {}),
       ...Object.values(googlePlatform.slides ?? {}),
       ...Object.values(redditPlatform.slides ?? {}),
+      ...Object.values(linkedinPlatform.slides ?? {}),
       ...scenarios.flatMap((s) => (s.seeds ?? []).flatMap((x) => (x.slide ? [x.slide] : []))),
     ];
     for (const r of refs) {
@@ -308,7 +310,7 @@ describe("edytor i ocena", () => {
   it("schemat odrzuca za duże dane", () => {
     const s = scenarioFor("meta-brief-szprycha", 0)!;
     const c: Campaign = clone(s.reference);
-    c.adSets[0].ads[0].primaryText = "x".repeat(3000);
+    c.adSets[0].ads[0].primaryText = "x".repeat(3001);
     expect(campaignSchema.safeParse(c).success).toBe(false);
     expect(creativeOf("sz-ugc-reel")?.aspect).toBe("9:16");
   });
@@ -1014,5 +1016,57 @@ describe("Reddit", () => {
     expect(redditPlatform.objectives.map((o) => o.id)).toEqual(["awareness", "traffic", "conversions", "leads", "app_installs"]);
     expect(redditPlatform.objectives.map((o) => o.label)).toEqual(["Awareness and consideration", "Traffic", "Sales", "Lead generation", "App promotion"]);
     expect(ctxFor(brief).platform.id).toBe("reddit");
+  });
+});
+
+describe("LinkedIn", () => {
+  const brief = scenarioFor("linkedin-brief-kadrowo", 0)!;
+  const fix = scenarioFor("linkedin-fix-biuroliczy", 0)!;
+
+  it("wzorzec briefu: ≥ 90%, bez błędów walidacji, zestaw pwr-ppc ma oba zadania", () => {
+    expect(gradeFor(brief, brief.reference, 1).pct).toBeGreaterThanOrEqual(90);
+    expect(validateFor(brief, brief.reference).filter((i) => i.level === "error")).toEqual([]);
+    expect(presets.find((p) => p.id === "linkedin")!.scenarios).toEqual(["linkedin-brief-kadrowo", "linkedin-fix-biuroliczy"]);
+    expect(presets.find((p) => p.id === "pwr-ppc")!.scenarios).toEqual(expect.arrayContaining(["linkedin-brief-kadrowo", "linkedin-fix-biuroliczy"]));
+  });
+
+  it("za wąska grupa odbiorców (poniżej 300 członków) blokuje publikację", () => {
+    const c = clone(brief.reference);
+    c.adSets[0].linkedin = { ...c.adSets[0].linkedin!, functions: ["hr"], titles: [], seniorities: ["cxo"], sizes: ["s10001"], industries: ["insurance"] };
+    c.adSets[0].audience.locations = [{ id: "PL-KAT" }];
+    expect(validateFor(brief, c).some((i) => i.level === "error" && i.path === "adSets.0.audience")).toBe(true);
+  });
+
+  it("dłuższy formularz (telefon, pytania) to mniej wysłanych formularzy", () => {
+    const ad = brief.reference.adSets[0].ads[0];
+    const long = { ...ad, leadForm: { ...ad.leadForm!, fields: [...ad.leadForm!.fields, "phone", "title", "industry", "city"], questions: ["Ilu macie pracowników?", "Jaki program teraz?"] } };
+    expect(linkedinPlatform.leadRate!(long)).toBeLessThan(linkedinPlatform.leadRate!(ad));
+  });
+
+  it("formularz bez polityki prywatności blokuje publikację", () => {
+    const c = clone(brief.reference);
+    c.adSets[0].ads[0].leadForm!.privacyUrl = "";
+    expect(validateFor(brief, c).some((i) => i.level === "error" && i.path === "adSets.0.ads.0.leadForm.privacy")).toBe(true);
+  });
+
+  it("domyślne przełączniki (rozszerzenie, Sieć odbiorców) i szerokie kierowanie obniżają ocenę briefu", () => {
+    const c = clone(brief.reference);
+    c.adSets[0].audience.advantagePlus = true;
+    c.adSets[0].placements.selected = ["li_feed", "li_network"];
+    c.adSets[0].linkedin = { ...c.adSets[0].linkedin!, functions: [], seniorities: [], sizes: [] };
+    expect(gradeFor(brief, c, 1).pct).toBeLessThan(gradeFor(brief, brief.reference, 1).pct - 15);
+  });
+
+  it("nowa kampania: cel Generowanie potencjalnych klientów prowadzi do formularza i celu Potencjalni klienci", () => {
+    const c = createWithObjective(linkedinPlatform, "leads", "2027-01-11", "Kadrowo", { campaign: "c", adSet: "s", ad: "a" });
+    expect(c.adSets[0].conversionLocation).toBe("lead_form");
+    expect(c.adSets[0].performanceGoal).toBe("leads");
+    expect(LI_FUNNEL.flatMap((f) => f.objectives).sort()).toEqual(linkedinPlatform.objectives.map((o) => o.id).sort());
+  });
+
+  it("napraw konto: start ma wszystkie 7 błędów, wzorzec żadnego", () => {
+    expect(fix.seeds!.length).toBe(7);
+    expect(fix.seeds!.every((x) => x.present(fix.start))).toBe(true);
+    expect(fix.seeds!.some((x) => x.present(fix.reference))).toBe(false);
   });
 });

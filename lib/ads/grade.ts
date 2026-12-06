@@ -3,6 +3,7 @@
  * dobra kampania dostaje punkty, nawet jeśli w symulacji miała „pecha”.
  */
 import { communityOf, communityPrecision, communityRelevance } from "./communities";
+import { LI_DEFAULT_FIELDS, liField, linkedinPrecision, liFunction, liSeniority, liSize } from "./linkedin-audience";
 import { estimateAudience } from "./estimate";
 import { plural, tx, type Lang } from "./i18n";
 import { ageShare, overlapUsers, usersIn } from "./geo";
@@ -12,6 +13,7 @@ import { none, orList, quote } from "./grade-text";
 import type { Aspect, Campaign, Grade, GradeItem, MediaRef, PlatformId, SlideRef } from "./model";
 import { allAds, isLive, scheduleDays } from "./model";
 import { reviewAd } from "./policy";
+import { LI_NETWORK } from "./platforms/linkedin";
 import { redditTone } from "./platforms/reddit";
 import { goalOf, type PlatformDef } from "./platforms/types";
 import type { Scenario } from "./scenario-types";
@@ -138,7 +140,7 @@ const CHECKS: Check[] = [
   },
   {
     id: "goal",
-    label: (p, lang) => (p.id === "tiktok" || p.id === "reddit" ? tx(lang, "Cel optymalizacji w grupach reklam") : tx(lang, "Cel skuteczności w zestawach reklam")),
+    label: (p, lang) => (p.id === "tiktok" || p.id === "reddit" || p.id === "linkedin" ? tx(lang, "Cel optymalizacji w grupach reklam") : tx(lang, "Cel skuteczności w zestawach reklam")),
     max: 10,
     slide: S.objective,
     run: (c, { scenario, platform, lang }) => {
@@ -156,7 +158,7 @@ const CHECKS: Check[] = [
               scenario.brief.goal === "sales"
                 ? tx(lang, "„{label}” każe systemowi szukać innego wyniku niż ten, który ma dla klienta wartość: znajdzie ludzi, którzy klikają albo oglądają, a nie kupują.", { label })
                 : tx(lang, "„{label}” każe systemowi szukać innego wyniku niż ten, który ma dla klienta wartość: wyniki będą tańsze, ale nie przełożą się na to, czego chce klient.", { label }),
-            fix: platform.id === "tiktok" || platform.id === "reddit" ? tx(lang, "Ustaw cel optymalizacji: {wanted}.", { wanted }) : tx(lang, "Ustaw cel skuteczności: {wanted}.", { wanted }),
+            fix: platform.id === "tiktok" || platform.id === "reddit" || platform.id === "linkedin" ? tx(lang, "Ustaw cel optymalizacji: {wanted}.", { wanted }) : tx(lang, "Ustaw cel skuteczności: {wanted}.", { wanted }),
           };
     },
   },
@@ -344,7 +346,12 @@ const CHECKS: Check[] = [
       const sets = c.adSets.filter((s) => s.on);
       const users = (s: Campaign["adSets"][number]) => (platform.audienceUsers ? platform.audienceUsers(s) : estimateAudience(s.audience).users);
       const good = sets.filter((s) => users(s) >= (platform.bench.minAudience ?? 30_000)).length;
-      const fix = platform.id === "reddit" ? tx(lang, "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Automated targeting”.") : tx(lang, "Usuń zawężające zainteresowania albo poszerz lokalizację.");
+      const fix =
+        platform.id === "reddit"
+          ? tx(lang, "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Automated targeting”.")
+          : platform.id === "linkedin"
+            ? tx(lang, "Usuń atrybut, który zawęża grupę bez powodu z briefu (np. branżę albo pojedyncze stanowiska), albo poszerz lokalizację.")
+            : tx(lang, "Usuń zawężające zainteresowania albo poszerz lokalizację.");
       return good === sets.length && sets.length > 0
         ? { score: 1, why: tx(lang, "System ma wystarczająco dużo ludzi, wśród których szuka kupujących.") }
         : {
@@ -608,6 +615,122 @@ const CHECKS: Check[] = [
             score: 0.4,
             why: tx(lang, "Komentarze są włączone, ale nikt w firmie nie będzie na nie odpowiadał. Pytania bez odpowiedzi i krytyka bez reakcji szkodzą marce."),
             fix: tx(lang, "Odznacz „Allow comments on Reddit post” albo ustal, kto odpowiada."),
+          };
+    },
+  },
+  {
+    id: "professional",
+    label: "Odbiorcy: stanowisko, poziom i firma z briefu",
+    max: 15,
+    only: ["linkedin"],
+    run: (c, { scenario, lang }) => {
+      const t = scenario.truth.li;
+      const sets = c.adSets.filter((s) => s.on);
+      if (!t || sets.length === 0) return null;
+      const fits = sets.map((s) => linkedinPrecision(s, scenario.truth)!);
+      // Każdy atrybut: precyzja 0,8+ to pełne trafienie (LinkedIn i tak nie trafia w 100%).
+      const part = (x: number) => Math.min(1, x / 0.8);
+      const score = fits.reduce((a, f) => a + (part(f.job) * 0.4 + part(f.seniority) * 0.3 + part(f.size) * 0.2 + part(f.industry) * 0.1), 0) / fits.length;
+      if (score >= 0.95) return { score: 1, why: tx(lang, "Reklama trafia do osób, które podejmują decyzję o zakupie: właściwe stanowiska, poziom w hierarchii i wielkość firmy. Na LinkedIn to najważniejsza decyzja, bo każde wyświetlenie jest drogie.") };
+      const worst = fits.reduce((a, f) => (f.all < a.all ? f : a));
+      const missing = [
+        part(worst.job) < 0.95 ? tx(lang, "funkcja stanowiska pracy") : "",
+        part(worst.seniority) < 0.95 ? tx(lang, "poziom w hierarchii") : "",
+        part(worst.size) < 0.95 ? tx(lang, "rozmiar firmy") : "",
+        part(worst.industry) < 0.95 ? tx(lang, "branża firmy") : "",
+      ].filter(Boolean);
+      const hint = [
+        t.functions.map((id) => tx(lang, liFunction(id)?.label ?? id)).join(", "),
+        t.seniorities.map((id) => tx(lang, liSeniority(id)?.label ?? id)).join(", "),
+        t.sizes.map((id) => tx(lang, liSize(id)?.label ?? id)).join(", "),
+      ]
+        .filter(Boolean)
+        .join("; ");
+      return {
+        score,
+        why: tx(lang, "Część budżetu idzie do osób, które nie kupują tej usługi. Nie pasuje: {list}. Na LinkedIn płacisz ok. 125 zł za tysiąc wyświetleń, więc każda przypadkowa osoba jest droga.", { list: missing.join(", ") }),
+        fix: tx(lang, "W „Kto jest Twoją grupą docelową?” ustaw atrybuty z briefu ({hint}) i połącz je przyciskiem „Zawęź”.", { hint }),
+      };
+    },
+  },
+  {
+    id: "expansion",
+    label: "Rozszerzenie grupy odbiorców",
+    max: 5,
+    only: ["linkedin"],
+    run: (c, { scenario, lang }) => {
+      const sets = c.adSets.filter((s) => s.on);
+      if (!scenario.truth.li || sets.length === 0) return null;
+      const on = sets.filter((s) => s.audience.advantagePlus).length;
+      return on === 0
+        ? { score: 1, why: tx(lang, "Rozszerzenie grupy odbiorców jest wyłączone, więc reklama trafia tylko do wybranych stanowisk i firm.") }
+        : {
+            score: 1 - share(on, sets.length),
+            why: tx(lang, "„Włącz rozszerzenie grupy odbiorców” jest domyślnie zaznaczone. LinkedIn pokazuje wtedy reklamę także osobom „podobnym” spoza Twojego wyboru: przy wąskiej grupie B2B to zwykle ludzie, którzy nie kupują."),
+            fix: tx(lang, "W grupie reklam odznacz „Włącz rozszerzenie grupy odbiorców”."),
+          };
+    },
+  },
+  {
+    id: "network",
+    label: "Sieć odbiorców LinkedIn",
+    max: 5,
+    only: ["linkedin"],
+    run: (c, { scenario, lang }) => {
+      const sets = c.adSets.filter((s) => s.on);
+      if (!scenario.truth.li || sets.length === 0) return null;
+      const on = sets.filter((s) => s.placements.selected.includes(LI_NETWORK)).length;
+      return on === 0
+        ? { score: 1, why: tx(lang, "Reklama wyświetla się tylko w kanale LinkedIn, gdzie ludzie są w roli zawodowej i zostawiają prawdziwe dane.") }
+        : {
+            score: 1 - share(on, sets.length),
+            why: tx(lang, "Sieć odbiorców LinkedIn (aplikacje i strony partnerów) jest domyślnie włączona. Daje tanie wyświetlenia, ale dużo przypadkowych kliknięć poza LinkedIn: przy leadach B2B to przepalony budżet, dopóki nie sprawdzisz jakości."),
+            fix: tx(lang, "W „Umiejscowieniach” grupy reklam odznacz „Sieć odbiorców LinkedIn”."),
+          };
+    },
+  },
+  {
+    id: "leadform",
+    label: "Formularz: krótki i z tym, czego potrzebuje sprzedaż",
+    max: 10,
+    only: ["linkedin"],
+    run: (c, { scenario, lang }) => {
+      const ads = allAds(c).filter((x) => x.ad.on && x.adSet.on && x.adSet.conversionLocation === "lead_form").map((x) => x.ad);
+      if (ads.length === 0) return null;
+      const need = scenario.truth.li?.formFields ?? [];
+      let sum = 0;
+      const notes = new Set<string>();
+      for (const ad of ads) {
+        const f = ad.leadForm;
+        if (!f) continue;
+        let s = 1;
+        const extra = f.fields.filter((id) => !LI_DEFAULT_FIELDS.includes(id) && !need.includes(id)).length + f.questions.filter((q) => q.trim()).length;
+        const missing = need.filter((id) => !f.fields.includes(id));
+        if (missing.length) {
+          s -= 0.3;
+          missing.forEach((id) => notes.add(tx(lang, "brakuje pola „{field}”", { field: tx(lang, liField(id)?.label ?? id) })));
+        }
+        if (extra > 1) {
+          s -= Math.min(0.4, 0.1 * extra);
+          notes.add(tx(lang, "zbędne pola i pytania ({n})", { n: extra }));
+        }
+        if (!f.privacyUrl.trim()) {
+          s -= 0.3;
+          notes.add(tx(lang, "brak polityki prywatności"));
+        }
+        if (!f.thankYou.trim()) {
+          s -= 0.1;
+          notes.add(tx(lang, "brak wiadomości z podziękowaniem"));
+        }
+        sum += Math.max(0, s);
+      }
+      const score = sum / ads.length;
+      return score >= 0.95
+        ? { score: 1, why: tx(lang, "Formularz ma tylko pola, których potrzebuje dział sprzedaży: wypełnia się jednym kliknięciem danymi z profilu, więc dużo osób go wysyła.") }
+        : {
+            score,
+            why: tx(lang, "Formularz: {list}. Każde dodatkowe pole i pytanie zmniejsza liczbę wysłanych formularzy, a brak pola, którego potrzebuje sprzedaż, oznacza telefon z pytaniem po fakcie.", { list: [...notes].join(", ") }),
+            fix: tx(lang, "Zostaw imię, nazwisko i e-mail oraz tylko te pola, o które prosi brief. Dodaj adres polityki prywatności i podziękowanie z informacją, co dalej."),
           };
     },
   },

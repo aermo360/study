@@ -39,3 +39,4 @@ export const UTM = (campaignName: string) => `utm_source=facebook&utm_medium=pai
 export const UTM_TT = (campaignName: string) => `utm_source=tiktok&utm_medium=paid_social&utm_campaign=${campaignName}`;
 
 export const UTM_RD = (campaignName: string) => `utm_source=reddit&utm_medium=paid_social&utm_campaign=${campaignName}`;
+export const UTM_LI = (campaignName: string) => `utm_source=linkedin&utm_medium=paid_social&utm_campaign=${campaignName}`;

@@ -53,6 +53,11 @@ export type Truth = {
   keywords?: string[];
   /** Reddit: klient będzie odpowiadał w komentarzach, więc warto je włączyć („Allow comments on Reddit post”). */
   comments?: boolean;
+  /**
+   * LinkedIn: kto naprawdę kupuje (id z lib/ads/linkedin-audience.ts): funkcje stanowisk, poziomy w hierarchii,
+   * rozmiary firm, opcjonalnie branże i stanowiska. `formFields` = pola, których dział sprzedaży naprawdę potrzebuje.
+   */
+  li?: { functions: string[]; seniorities: string[]; sizes: string[]; industries?: string[]; titles?: string[]; formFields?: string[] };
 };
 
 export type FixSeed = {

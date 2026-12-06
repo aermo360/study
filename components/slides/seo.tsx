@@ -40,7 +40,7 @@ export const PPC_DAY_BLOCKS = [
   { title: "Jak działa reklama PPC", kind: "Bez gry", task: "Pytania A–D na slajdach" },
   { title: "Google Ads", kind: "Symulator kampanii", task: "Ćwiczenie 2 · Szybki Kran" },
   { title: "Meta", kind: "Symulator kampanii", task: "Ćwiczenie 3 · Szprycha na Black Friday" },
-  { title: "TikTok i Reddit", kind: "Symulator kampanii", task: "Ćwiczenie 4 · Kropka na TikToku" },
+  { title: "TikTok, Reddit i LinkedIn", kind: "Symulator kampanii", task: "Ćwiczenie 4 · Kropka na TikToku" },
   { title: "Konwersje i Menedżer tagów", kind: "Menedżer tagów", task: "Ćwiczenie 5 · Tag Google, konwersja, piksel" },
 ] as const;
 

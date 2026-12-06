@@ -160,6 +160,9 @@ export const PLACEMENT_CPM: Record<string, number> = {
   // Reddit: kanał (feed) to bazowa cena; miejsce w wątku (conversation) jest tańsze, ale ma mniej wyświetleń.
   feed: 1,
   conversation: 0.85,
+  // LinkedIn: kanał to bazowa (wysoka) cena; Sieć odbiorców LinkedIn (aplikacje i strony partnerów) jest dużo tańsza.
+  li_feed: 1,
+  li_network: 0.5,
 };
 
 export function placementCpm(ids: string[], advantage: boolean): number {
@@ -171,7 +174,7 @@ export function placementCpm(ids: string[], advantage: boolean): number {
 /** Jakość ruchu z umiejscowień: Audience Network, Pangle i prawa kolumna dają przypadkowe kliknięcia. */
 export function placementQuality(ids: string[], advantage: boolean): number {
   if (advantage || ids.length === 0) return 1;
-  const q = (id: string) => (id === "an_native" || id === "pangle" ? 0.45 : id === "fb_right" ? 0.7 : id === "global_app_bundle" ? 0.6 : 1);
+  const q = (id: string) => (id === "an_native" || id === "pangle" || id === "li_network" ? 0.45 : id === "fb_right" ? 0.7 : id === "global_app_bundle" ? 0.6 : 1);
   return ids.reduce((s, id) => s + q(id), 0) / ids.length;
 }
 

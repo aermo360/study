@@ -136,6 +136,15 @@
 .phad__tt-bottom small { display: block; }
 .phad__tt-bottom small { opacity: 0.8; }
 .phad__tt-bottom .phad__cta { justify-content: center; margin-top: 6px; }
+/* LinkedIn: kwadratowe logo strony firmy, przycisk-pigułka z obramowaniem, „…więcej” po ok. 150 znakach. */
+.phad__phone--li .phad__avatar { border-radius: 6px; }
+.phad__phone--li { font-size: 17px; }
+.phad__phone--li .phad__bar { flex-direction: column; align-items: stretch; gap: 8px; }
+.phad__phone--li .phad__bar .phad__cta { align-self: flex-end; }
+.phad__phone--li .phad__cta { padding: 8px 14px; }
+.phad__phone--li .phad__bar { background: color-mix(in srgb, var(--uni-fg) 5%, var(--uni-paper)); padding: 14px 18px 22px; }
+.phad__phone--li .phad__cta { border: 2px solid var(--uni-brand); border-radius: 999px; background: transparent; color: var(--uni-brand); }
+.phad__more { color: var(--p-muted); }
 
 /* ---- Test A/B ---- */
 .ab { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 22px; }

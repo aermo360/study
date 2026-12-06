@@ -7,6 +7,7 @@ import type { ScenarioSummary } from "@/lib/ads/scenarios";
 import { GoogleWorkspace } from "../google/GoogleWorkspace";
 import { MetaWorkspace } from "../meta/MetaWorkspace";
 import { RedditWorkspace } from "../reddit/RedditWorkspace";
+import { LinkedInWorkspace } from "../linkedin/LinkedInWorkspace";
 import { TikTokWorkspace } from "../tiktok/TikTokWorkspace";
 import { Icon } from "../ui";
 import { clearState, loadState, sandboxBackend, storeState } from "./sandboxBackend";
@@ -17,8 +18,9 @@ const PLATFORMS: { id: string; label: string }[] = [
   { id: "tiktok", label: "TikTok" },
   { id: "google", label: "Google Ads" },
   { id: "reddit", label: "Reddit" },
+  { id: "linkedin", label: "LinkedIn" },
 ];
-const WORKSPACES = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace, reddit: RedditWorkspace } as const;
+const WORKSPACES = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace, reddit: RedditWorkspace, linkedin: LinkedInWorkspace } as const;
 
 function hashScenario(): string | null {
   const m = /[#&]s=([a-z0-9-]+)/.exec(window.location.hash);
@@ -107,7 +109,7 @@ export function SandboxClient({ scenarios }: { scenarios: ScenarioSummary[] }) {
   return (
     <div className="ads-root">
       <div className="ads-ribbon" role="note">
-        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka, Google czy Reddita. Budżety są wirtualne. Stan interfejsu: listopad 2026.
+        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka, Google, Reddita czy LinkedIna. Budżety są wirtualne. Stan interfejsu: listopad 2026.
       </div>
       <div className="ads-sandbox" role="note">
         <span className="ads-sandbox__tag">Piaskownica</span>

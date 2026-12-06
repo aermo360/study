@@ -13,6 +13,8 @@ import { CampaignTable } from "../meta/CampaignTable";
 import { TikTokTable } from "../tiktok/CampaignTable";
 import { RedditTable } from "../reddit/CampaignTable";
 import { communityOf } from "@/lib/ads/communities";
+import { LinkedInTable } from "../linkedin/CampaignTable";
+import { EMPTY_LI, liField, liFunction, liIndustry, liSeniority, liSize, liTitle } from "@/lib/ads/linkedin-audience";
 import { CampaignsTable, KeywordsTable, ShareCards, TermsTable } from "../google/Tables";
 import { summaryRows } from "../google/Wizard";
 import { DailyBreakdown, GradeView, StoreReport } from "../Report";
@@ -31,12 +33,16 @@ function PlatformReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisi
   const p = PLATFORMS[scenario.platform] ?? metaPlatform;
   const tiktok = p.id === "tiktok";
   const reddit = p.id === "reddit";
-  const auto = tiktok || reddit ? t("automatyczne") : "Advantage+";
+  const linkedin = p.id === "linkedin";
+  const auto = linkedin ? t("rozszerzenie grupy odbiorców") : tiktok || reddit ? t("automatyczne") : "Advantage+";
+  const liNames = (ids: string[], of: (id: string) => { label: string } | undefined) => ids.map((id) => t(of(id)?.label ?? id)).join(", ") || t("wszystkie");
   const budgetKind = (kind: string | undefined) => (kind === "daily" ? t("dziennie") : t("całkowity"));
   return (
     <div className="ads-root" style={{ minHeight: 0, background: "transparent" }}>
       <div className="ads-page" style={{ padding: 0 }}>
-        {reddit ? (
+        {linkedin ? (
+          <LinkedInTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
+        ) : reddit ? (
           <RedditTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
         ) : tiktok ? (
           <TikTokTable campaign={c.objective ? c : null} sim={sim} platform={p} draftOnly={draftOnly} />
@@ -51,7 +57,7 @@ function PlatformReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisi
               <h3>{t("Ustawienia")}</h3>
               <p>
                 {t("Cel:")} <strong>{c.objective && objectiveOf(p, c.objective) ? t(objectiveOf(p, c.objective)!.label) : "—"}</strong> · {t("kategorie specjalne:")}{" "}
-                {c.specialCategories.length ? c.specialCategories.map((x) => t(labelOf(p.specialCategories, x))).join(", ") : t("brak")} · {reddit ? "Campaign budget optimization" : tiktok ? t("optymalizacja budżetu kampanii") : t("budżet kampanii Advantage+")}:{" "}
+                {c.specialCategories.length ? c.specialCategories.map((x) => t(labelOf(p.specialCategories, x))).join(", ") : t("brak")} · {linkedin ? t("Dynamiczny budżet grupy") : reddit ? "Campaign budget optimization" : tiktok ? t("optymalizacja budżetu kampanii") : t("budżet kampanii Advantage+")}:{" "}
                 {c.campaignBudget ? t("tak ({amount} zł, {kind})", { amount: c.budget?.amount ?? "—", kind: budgetKind(c.budget?.kind) }) : t("nie")}
               </p>
               {c.adSets.map((s) => (
@@ -70,9 +76,15 @@ function PlatformReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisi
                     {s.placements.advantage ? auto : s.placements.selected.map((x) => { const pl = p.placements.find((y) => y.id === x); return pl ? t(pl.label) : x; }).join(", ")}
                     {tiktok &&
                       ` · ${t("system:")} ${s.devices === "android" ? "Android" : s.devices === "ios" ? "iOS" : t("wszystkie")} · dayparting: ${s.dayparting ? t("{n} z 168 godzin", { n: s.dayparting.length }) : t("cały dzień")}`}
-                    {reddit &&
+                    {(reddit || linkedin) &&
                       ` · ${t("strategia:")} ${t(labelOf(p.bidStrategies, c.bidStrategy))}${s.bidAmount ? ` ${s.bidAmount} zł` : ""} · ${t("system:")} ${s.devices === "android" ? "Android" : s.devices === "ios" ? "iOS" : t("wszystkie")}`}
                   </p>
+                  {linkedin && (
+                    <p className="ads-muted">
+                      {t("Funkcja:")} {liNames((s.linkedin ?? EMPTY_LI).functions, liFunction)} · {t("stanowisko:")} {liNames((s.linkedin ?? EMPTY_LI).titles, liTitle)} · {t("poziom:")} {liNames((s.linkedin ?? EMPTY_LI).seniorities, liSeniority)} · {t("rozmiar firmy:")}{" "}
+                      {liNames((s.linkedin ?? EMPTY_LI).sizes, liSize)} · {t("branża:")} {liNames((s.linkedin ?? EMPTY_LI).industries, liIndustry)} · {t("język profilu:")} {(s.linkedin ?? EMPTY_LI).language}
+                    </p>
+                  )}
                   {reddit && (
                     <p className="ads-muted">
                       {t("Społeczności:")} {(s.communities ?? []).map((id) => communityOf(id)?.id ?? id).join(", ") || t("brak")} · {t("słowa kluczowe:")} {(s.keywords ?? []).join(", ") || t("brak")}
@@ -94,6 +106,12 @@ function PlatformReadonly({ campaign: c, draftOnly, sim, grade, scenario, decisi
                         )}
                         <p style={{ fontSize: 13 }}>{a.primaryText}</p>
                         {reddit && a.body && <p className="ads-muted">{a.body}</p>}
+                        {linkedin && a.leadForm && (
+                          <p className="ads-muted">
+                            {t("Formularz:")} {a.leadForm.fields.map((f) => t(liField(f)?.label ?? f)).join(", ")}
+                            {a.leadForm.questions.length ? ` + ${t("pytania: {n}", { n: a.leadForm.questions.length })}` : ""} · {t("polityka prywatności:")} {a.leadForm.privacyUrl || t("brak")} · {a.leadForm.thankYouUrl || t("bez linku w potwierdzeniu")}
+                          </p>
+                        )}
                         <p className="ads-muted">
                           {a.headline} · {t(labelOf(p.ctas, a.cta))} · {a.url}
                           {a.urlParams ? `?${a.urlParams}` : ""}

@@ -6,11 +6,12 @@ import { gameBackend } from "./backend";
 import { GoogleWorkspace } from "./google/GoogleWorkspace";
 import { MetaWorkspace } from "./meta/MetaWorkspace";
 import { RedditWorkspace } from "./reddit/RedditWorkspace";
+import { LinkedInWorkspace } from "./linkedin/LinkedInWorkspace";
 import { TikTokWorkspace } from "./tiktok/TikTokWorkspace";
 import { Icon } from "./ui";
 
 const KIND: Record<string, string> = { brief: "Brief → kampania", fix: "Napraw konto", rounds: "Rundy optymalizacji" };
-const PLATFORM: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google Ads", reddit: "Reddit" };
+const PLATFORM: Record<string, string> = { meta: "Meta", tiktok: "TikTok", google: "Google Ads", reddit: "Reddit", linkedin: "LinkedIn" };
 const STATUS: Record<string, string> = { lobby: "Czekamy na start prowadzącego", running: "", paused: "Pauza: słuchamy prowadzącego", finished: "Zajęcia zakończone, wyniki zapisane" };
 
 function hashScenario(): string | null {
@@ -93,7 +94,7 @@ export function AdsClient({ code }: { code: string }) {
   return (
     <div className="ads-root">
       <div className="ads-ribbon" role="note">
-        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka, Google czy Reddita. Budżety są wirtualne. Stan interfejsu: listopad 2026.
+        <strong>Symulator do nauki</strong> · to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka, Google, Reddita czy LinkedIna. Budżety są wirtualne. Stan interfejsu: listopad 2026.
       </div>
       {STATUS[status] && <div className={`ads-banner ads-banner--${status === "finished" ? "info" : "warn"}`}>{STATUS[status]}</div>}
       {error && (
@@ -106,7 +107,7 @@ export function AdsClient({ code }: { code: string }) {
       )}
       {opened ? (
         (() => {
-          const Workspace = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace, reddit: RedditWorkspace }[opened.scenario.platform];
+          const Workspace = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace, reddit: RedditWorkspace, linkedin: LinkedInWorkspace }[opened.scenario.platform];
           return (
             <Workspace
               key={opened.scenario.id}

@@ -259,6 +259,82 @@ function redditSteps(): AdsStep[] {
   ];
 }
 
+function linkedinSteps(): AdsStep[] {
+  // Polski Menedżer kampanii: nazwy pól jak w panelu.
+  return [
+    BRIEF,
+    {
+      id: "objective",
+      title: "Cel kampanii",
+      detail: [
+        "Wybierz cel, który pasuje do celu biznesowego klienta. Kontakty od firm zbierane w LinkedIn to „Generowanie potencjalnych klientów”, zgłoszenia na stronie to „Konwersje w witrynie”.",
+        "Kampania: nazwa i ewentualnie jeden budżet na całą kampanię („Dynamiczny budżet grupy”).",
+      ],
+      hint: "Przy celu Odwiedziny witryny LinkedIn szuka ludzi, którzy klikają, a nie tych, którzy zostawiają kontakt.",
+      checks: ["objective"],
+    },
+    {
+      id: "audience",
+      title: "Kto jest Twoją grupą docelową?",
+      detail: [
+        "Lokalizacja: tam, gdzie klient prowadzi sprzedaż.",
+        "Atrybuty odbiorców z briefu: Funkcja stanowiska pracy albo Stanowisko, Poziom w hierarchii, Rozmiar firmy. Kolejny atrybut dodajesz przyciskiem „Zawęź” (łączy się przez I).",
+        "Sprawdź „Prognozowane wyniki” po prawej: grupa nie może być mniejsza niż 300 osób, a przy wąskiej grupie każda decyzja jest droga.",
+      ],
+      hint: "Na LinkedIn kierujesz reklamę do roli zawodowej: kto w firmie decyduje o zakupie, a nie kto się czymś interesuje.",
+      checks: ["professional", "geo", "demo", "breadth"],
+    },
+    {
+      id: "switches",
+      title: "Rozszerzenie i Sieć odbiorców",
+      detail: [
+        "„Włącz rozszerzenie grupy odbiorców” jest domyślnie zaznaczone: zdecyduj, czy chcesz pokazywać reklamę osobom spoza wybranych atrybutów.",
+        "Umiejscowienia: „Sieć odbiorców LinkedIn” (aplikacje i strony partnerów) też jest domyślnie włączona.",
+      ],
+      hint: "Domyślne ustawienia są wygodne dla platformy, niekoniecznie dla klienta. Każde ustawienie zostaw albo zmień z powodem z briefu.",
+      checks: ["expansion", "network"],
+    },
+    {
+      id: "budget",
+      title: "Budżet i plan",
+      detail: ["Budżet: dzienny albo całkowity, zgodnie z briefem (minimum 40 zł dziennie).", "Plan: daty rozpoczęcia i zakończenia z briefu."],
+      checks: ["budget", "schedule"],
+    },
+    {
+      id: "goal",
+      title: "Cel optymalizacji i stawka",
+      detail: [
+        "Cel optymalizacji: wynik, który ma dla klienta wartość (np. Potencjalni klienci albo Konwersje w witrynie).",
+        "Konwersje w witrynie: wybierz konwersję mierzoną przez LinkedIn Insight Tag.",
+        "Strategia określania stawek: Maksymalne dostarczanie, jeśli brief nie podaje docelowego kosztu.",
+      ],
+      checks: ["goal", "tracking"],
+    },
+    {
+      id: "ad",
+      title: "Reklama",
+      detail: [
+        "Format: pojedynczy obraz, karuzela albo wideo. Obraz najlepiej 1,91:1 (1200 × 628), kwadrat albo 4:5.",
+        "Tekst wstępu: najważniejsze w pierwszych 150 znakach. Nagłówek pod obrazem: konkretna korzyść.",
+        "Wezwanie do działania pasujące do celu (np. Poproś o demo, Pobierz).",
+      ],
+      hint: "LinkedIn to kanał zawodowy: wygrywa konkret i wiarygodność (liczby, ludzie z firmy, klient), nie mem i nie trend z TikToka.",
+      checks: ["creative", "copy", "placements"],
+    },
+    {
+      id: "form",
+      title: "Formularz albo strona docelowa",
+      detail: [
+        "Formularz generowania potencjalnych klientów: nagłówek, tylko pola potrzebne sprzedaży (sprawdź brief), adres polityki prywatności, podziękowanie z informacją, co dalej.",
+        "Reklama prowadząca na stronę: adres strony i parametry UTM (utm_source, utm_medium, utm_campaign).",
+      ],
+      hint: "Formularz wypełnia się danymi z profilu jednym kliknięciem. Każde dodatkowe pole i pytanie to mniej leadów.",
+      checks: ["leadform", "utm"],
+    },
+    PUBLISH(),
+  ];
+}
+
 function googleSteps(): AdsStep[] {
   return [
     BRIEF,
@@ -346,6 +422,11 @@ const FIX_WHERE: Record<PlatformId, string[]> = {
   meta: ["Kampania: cel, kategoria reklam specjalnych, budżet.", "Zestaw reklam: cel skuteczności, piksel, daty, lokalizacja, wiek.", "Reklamy: kreacje, tekst, przycisk, adres i UTM."],
   tiktok: ["Kampania: cel i budżet.", "Grupa reklam: umiejscowienia, odbiorcy, harmonogram, optymalizacja.", "Reklamy: konto, film, tekst, adres i UTM."],
   reddit: ["Kampania: cel i budżet.", "Grupa reklam: Communities, Keywords, Location, optymalizacja.", "Reklamy: Headline, kreacja, Allow comments on Reddit post, Destination URL i UTM."],
+  linkedin: [
+    "Kampania: cel i budżet.",
+    "Grupa reklam: lokalizacja, atrybuty odbiorców, rozszerzenie grupy odbiorców, umiejscowienia, cel optymalizacji i konwersja (Insight Tag).",
+    "Reklamy: kreacja, tekst wstępu, nagłówek, adres strony i UTM albo formularz.",
+  ],
 };
 
 function fixSteps(s: Scenario): AdsStep[] {
@@ -413,6 +494,8 @@ export function stepsFor(s: Scenario): AdsStep[] {
       return tiktokSteps(s);
     case "reddit":
       return redditSteps();
+    case "linkedin":
+      return linkedinSteps();
   }
 }
 

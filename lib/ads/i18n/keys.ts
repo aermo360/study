@@ -10,6 +10,7 @@ import * as common from "./keys-common";
 import * as content from "./keys-content";
 import * as google from "./keys-google";
 import * as grade from "./keys-grade";
+import * as linkedin from "./keys-linkedin";
 import * as meta from "./keys-meta";
 import * as reddit from "./keys-reddit";
 import * as tiktok from "./keys-tiktok";
@@ -17,7 +18,7 @@ import * as tiktok from "./keys-tiktok";
 /** Klucze z danych: gra agencji (tu) i obszary (keys-<obszar>.ts, każdy prowadzi własną listę). */
 export function adsDynamicKeys(): string[] {
   return [
-    ...[common, content, google, grade, meta, reddit, tiktok].flatMap((a) => a.keys()),
+    ...[common, content, google, grade, linkedin, meta, reddit, tiktok].flatMap((a) => a.keys()),
     ...ROUNDS.flatMap((r) => [r.name, r.lead]),
     ...Object.values(SERVICES).flatMap((s) => [s.name, s.text]),
     ...CLIENTS.flatMap((c) => [c.pitch, c.district]),

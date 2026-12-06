@@ -2,6 +2,22 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.83.0] - 2026-12-06
+
+### Added
+- Symulator kampanii: piąta platforma, LinkedIn (Menedżer kampanii po polsku, nazwy z polskiej pomocy LinkedIn, stan z grudnia 2026):
+  - hierarchia Kampania → Grupa reklam → Reklama; cele w trzech grupach lejka (Świadomość marki; Odwiedziny witryny, Zaangażowanie, Wyświetlenia wideo; Generowanie potencjalnych klientów, Konwersje w witrynie), Kandydaci i Potencjalni kandydaci niedostępne;
+  - kierowanie: lokalizacja (kraj, region, miasto) z rodzajem lokalizacji, język profilu, rozmiar i branża firmy, funkcja, stanowisko, poziom w hierarchii (LUB w atrybucie, I między atrybutami), minimum 300 członków; „Włącz rozszerzenie grupy odbiorców” i „Sieć odbiorców LinkedIn” domyślnie włączone jak w panelu;
+  - reklama: pojedynczy obraz, karuzela, wideo; tekst wstępu (150 znaków widocznych, limit 3000), nagłówek (70 zalecane, limit 200), CTA po polsku; formularz generowania potencjalnych klientów (pola z profilu, do 12 pól i 3 pytań, wymagana polityka prywatności, potwierdzenie z linkiem); podgląd posta „Promowane”, formularza i potwierdzenia;
+  - model: CPM ok. 125 zł, CTR ok. 0,45%, odsetek wypełnień formularza ok. 13% malejący z każdym polem; LinkedIn Insight Tag jako źródło konwersji; minimum 40 zł dziennie;
+  - ocena: dopasowanie kierowania zawodowego, rozszerzenie grupy odbiorców, Sieć odbiorców LinkedIn, formularz; „Krok po kroku” dla LinkedIn.
+- Zadania: „Kadrowo: leady B2B na LinkedIn” (brief, 30 min, 3 warianty budżetu) i „Napraw konto: BiuroLiczy na LinkedIn” (7 błędów, 20 min); zestaw „LinkedIn” w piaskownicy, oba w zestawie PWr PPC w bloku 4 (dla szybszych).
+- Deck pem-ppc: blok 4 „TikTok, Reddit i LinkedIn”, temat 3 z 3 „LinkedIn” (kierowanie na stanowisko i firmę, reklama z formularzem na makiecie telefonu, rachunek kosztu leada, dwa domyślne przełączniki, pytanie A–D); okładka gry z zadaniami LinkedIn.
+- Przekłady UA i RU wszystkich tekstów LinkedIn.
+
+### Changed
+- Migracja 0022: `ad_campaigns.platform` dopuszcza `linkedin`.
+
 ## [0.82.0] - 2026-12-06
 
 ### Changed

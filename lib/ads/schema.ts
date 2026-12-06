@@ -27,7 +27,7 @@ const ad = z.object({
   identity: text(100),
   format: z.enum(["single", "carousel", "video", "text"]),
   media: z.array(media).max(10),
-  primaryText: text(2500),
+  primaryText: text(3000),
   headline: text(255),
   description: text(255),
   cta: text(40),
@@ -44,6 +44,18 @@ const ad = z.object({
     .optional(),
   body: text(2500).optional(),
   allowComments: z.boolean().optional(),
+  leadForm: z
+    .object({
+      name: text(200),
+      headline: text(120),
+      details: text(300),
+      fields: z.array(text(40)).max(12),
+      questions: z.array(text(150)).max(3),
+      privacyUrl: text(500),
+      thankYou: text(300),
+      thankYouUrl: text(1000),
+    })
+    .optional(),
 });
 
 const adSet = z.object({
@@ -73,6 +85,17 @@ const adSet = z.object({
   dayparting: z.array(z.number().int().min(0).max(167)).max(168).nullable().optional(),
   keywords: z.array(text(120)).max(200).optional(),
   communities: z.array(z.string().regex(/^r\/[A-Za-z0-9_]{2,21}$/)).max(50).optional(),
+  linkedin: z
+    .object({
+      functions: z.array(text(40)).max(30),
+      seniorities: z.array(text(40)).max(10),
+      titles: z.array(text(40)).max(100),
+      industries: z.array(text(40)).max(100),
+      sizes: z.array(text(40)).max(9),
+      locationType: z.enum(["recent_or_permanent", "permanent", "recent"]),
+      language: z.enum(["pl", "en"]),
+    })
+    .optional(),
 });
 
 const google = z.object({

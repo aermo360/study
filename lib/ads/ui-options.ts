@@ -11,3 +11,5 @@ export const GOOGLE_PIN_RADII = [1, 2, 3, 5, 10, 20] as const;
 /** Reddit: rodzaje lokalizacji do wyboru (bez adresu i bez promienia). */
 /** Reddit: kraj i region (w USA także DMA i kody pocztowe); bez miast, adresów i promienia. */
 export const REDDIT_LOCATION_KINDS: readonly string[] = ["world", "country", "region"];
+/** LinkedIn: kraj, region i miasto (obszar metropolitalny); bez adresów i promienia. */
+export const LINKEDIN_LOCATION_KINDS: readonly string[] = ["country", "region", "city"];

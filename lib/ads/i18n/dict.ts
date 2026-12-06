@@ -8,13 +8,14 @@ import * as common from "./common";
 import * as content from "./content";
 import * as google from "./google";
 import * as grade from "./grade";
+import * as linkedin from "./linkedin";
 import * as meta from "./meta";
 import * as reddit from "./reddit";
 import * as tiktok from "./tiktok";
 
-const AREAS = [agency, common, content, google, grade, meta, reddit, tiktok];
+const AREAS = [agency, common, content, google, grade, linkedin, meta, reddit, tiktok];
 
-export const AREA_NAMES = ["agency", "common", "content", "google", "grade", "meta", "reddit", "tiktok"] as const;
+export const AREA_NAMES = ["agency", "common", "content", "google", "grade", "linkedin", "meta", "reddit", "tiktok"] as const;
 
 export const DICT: Record<"uk" | "ru", Record<string, string>> = {
   uk: Object.assign({}, ...AREAS.map((a) => a.UK)),

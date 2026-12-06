@@ -190,10 +190,10 @@ export function Radio({ name, checked, onChange, label, help, disabled }: { name
   );
 }
 
-export function Check({ checked, onChange, label, help }: { checked: boolean; onChange: (v: boolean) => void; label: string; help?: string }) {
+export function Check({ checked, onChange, label, help, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; help?: string; disabled?: boolean }) {
   return (
-    <label className={`ads-check${checked ? " is-checked" : ""}`}>
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+    <label className={`ads-check${checked ? " is-checked" : ""}${disabled ? " is-disabled" : ""}`}>
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
       <span className="ads-check__box">{checked && <Icon name="check" size={12} />}</span>
       <span>
         <span className="ads-radio__label">{label}</span>

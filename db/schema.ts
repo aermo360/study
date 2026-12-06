@@ -393,7 +393,7 @@ export const adCampaigns = pgTable(
     uniqueIndex("ad_campaigns_player_scenario_idx").on(t.playerId, t.scenarioId),
     uniqueIndex("ad_campaigns_contract_scenario_idx").on(t.contractId, t.scenarioId),
     index("ad_campaigns_session_idx").on(t.sessionId),
-    check("ad_campaigns_platform", sql`${t.platform} IN ('meta', 'tiktok', 'google', 'reddit')`),
+    check("ad_campaigns_platform", sql`${t.platform} IN ('meta', 'tiktok', 'google', 'reddit', 'linkedin')`),
     check("ad_campaigns_day", sql`${t.day} BETWEEN 0 AND 30`),
   ],
 );

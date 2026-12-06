@@ -74,6 +74,18 @@ const HIDDEN: Record<string, Hidden> = {
   "dc-session": { hook: 0.7, native: 0.92, text: 0.05, relevance: 0.9 },
   "dc-catalog": { hook: 0.45, native: 0.3, text: 0.15, relevance: 0.9 },
   "dc-stock": { hook: 0.25, native: 0.15, text: 0, relevance: 0.3 },
+  // LinkedIn: wygrywa konkret i wiarygodność (klient, liczby, produkt w działaniu); mem i trend z TikToka nie pasują do roli zawodowej.
+  "kd-dashboard": { hook: 0.7, native: 0.65, text: 0.25, relevance: 1 },
+  "kd-quote": { hook: 0.75, native: 0.9, text: 0.15, relevance: 0.95 },
+  "kd-report": { hook: 0.65, native: 0.7, text: 0.3, relevance: 0.9 },
+  "kd-demo": { hook: 0.7, native: 0.85, text: 0.1, relevance: 0.95 },
+  "kd-stock": { hook: 0.2, native: 0.15, text: 0, relevance: 0.2 },
+  "kd-meme": { hook: 0.55, native: 0.2, text: 0.85, relevance: 0.35 },
+  "kd-tiktok": { hook: 0.55, native: 0.15, text: 0.1, relevance: 0.3 },
+  "bl-team": { hook: 0.7, native: 0.9, text: 0.1, relevance: 0.9 },
+  "bl-calc": { hook: 0.72, native: 0.6, text: 0.3, relevance: 1 },
+  "bl-guide": { hook: 0.6, native: 0.65, text: 0.3, relevance: 0.85 },
+  "bl-stock": { hook: 0.2, native: 0.15, text: 0, relevance: 0.25 },
 };
 
 const DECLARED: Record<CreativeStyle, Omit<Hidden, "hook">> = {

@@ -230,11 +230,11 @@ export function RsaMix({ headlines, descriptions, combos, pinned }: { headlines:
   );
 }
 
-// ==== Reklama w telefonie: Meta i TikTok =============================================
+// ==== Reklama w telefonie: Meta, TikTok i LinkedIn========================================
 
 /**
  * Reklama w telefonie z ponumerowanymi elementami i legendą.
- * `platform`: "meta" (post w Instagramie/Facebooku, domyślnie) | "tiktok" (pionowe wideo).
+ * `platform`: "meta" (post w Instagramie/Facebooku, domyślnie) | "tiktok" (pionowe wideo) | "linkedin" (post firmy z formularzem).
  */
 export function PhoneAd({
   platform,
@@ -252,11 +252,61 @@ export function PhoneAd({
   legend?: string;
 }) {
   const tiktok = platform === "tiktok";
+  const linkedin = platform === "linkedin";
   const legendItems = legend
     ? list(legend)
     : tiktok
       ? ["Wideo 9:16, dźwięk włączony, hak w 2 sekundy", "Konto i podpis: do 100 znaków", "Przycisk wezwania do działania", "„Sponsorowane”: oznaczenie reklamy"]
-      : ["Tekst główny: widać ok. 125 znaków", "Kreacja: 4:5 w kanale, 9:16 w relacjach", "Nagłówek: ok. 40 znaków", "Przycisk wezwania do działania"];
+      : linkedin
+        ? ["Tekst wstępu: widać ok. 150 znaków, reszta pod „…więcej”", "Obraz 1,91:1 albo 1:1, bez memów i stocków", "Nagłówek: zalecane do 70 znaków", "Przycisk otwiera formularz z danymi z profilu"]
+        : ["Tekst główny: widać ok. 125 znaków", "Kreacja: 4:5 w kanale, 9:16 w relacjach", "Nagłówek: ok. 40 znaków", "Przycisk wezwania do działania"];
+  if (linkedin) {
+    return (
+      <div className="phad">
+        <div className="phad__phone phad__phone--li">
+          <div className="phad__head">
+            <span className="phad__avatar" aria-hidden>
+              S
+            </span>
+            <span>
+              <b>Szprycha · Rowery dla firm</b>
+              <small>1 284 obserwujących</small>
+              <small>Promowane</small>
+            </span>
+          </div>
+          <p className="phad__text">
+            {text ?? "Rowery pracowników po zimie? Przegląd 30 rowerów w jeden dzień, na Waszym parkingu."}
+            <span className="phad__more"> …więcej</span>
+            <Pin n={1} />
+          </p>
+          <div className="phad__creative">
+            <span aria-hidden>🚲</span>
+            <span className="phad__overlay">{overlay ?? "Dzień serwisowy: 30 rowerów"}</span>
+            <Pin n={2} />
+          </div>
+          <div className="phad__bar">
+            <span>
+              <b>{headline ?? "Serwis rowerów w Twojej firmie"}</b>
+              <small>Formularz w LinkedIn</small>
+              <Pin n={3} />
+            </span>
+            <span className="phad__cta">
+              {cta ?? "Zobacz wycenę"}
+              <Pin n={4} />
+            </span>
+          </div>
+        </div>
+        <ol className="ppc-legend">
+          {legendItems.map((l, i) => (
+            <li key={i}>
+              <Pin n={i + 1} />
+              {l}
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
   return (
     <div className="phad">
       <div className={`phad__phone${tiktok ? " phad__phone--tt" : ""}`}>

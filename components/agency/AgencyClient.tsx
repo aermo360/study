@@ -6,6 +6,7 @@ import { agencyOpen, buyService, claimHelm, clientBrief, dropContract, releaseHe
 import type { OpenedScenario } from "@/app/gra/ads-actions";
 import { GoogleWorkspace } from "@/components/ads/google/GoogleWorkspace";
 import { RedditWorkspace } from "@/components/ads/reddit/RedditWorkspace";
+import { LinkedInWorkspace } from "@/components/ads/linkedin/LinkedInWorkspace";
 import { MetaWorkspace } from "@/components/ads/meta/MetaWorkspace";
 import { TikTokWorkspace } from "@/components/ads/tiktok/TikTokWorkspace";
 import { CampaignReadonly } from "@/components/ads/panel/CampaignReadonly";
@@ -23,7 +24,7 @@ import { teamBackend } from "./teamBackend";
 type Home = AgencyHome & { serverNow: number };
 type BriefView = { title: string; lead: string; paragraphs: string[]; facts: { label: string; value: string }[] };
 
-const WORKSPACES = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace, reddit: RedditWorkspace } as const;
+const WORKSPACES = { meta: MetaWorkspace, tiktok: TikTokWorkspace, google: GoogleWorkspace, reddit: RedditWorkspace, linkedin: LinkedInWorkspace } as const;
 
 function hashCampaign(): number | null {
   const m = /[#&]k=(\d+)/.exec(window.location.hash);
