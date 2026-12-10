@@ -70,7 +70,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
   return (
     <Deck
       slides={slides}
-      initialUni={isUniversityCode(uni) ? uni : "wsb"}
+      initialUni={isUniversityCode(uni) ? uni : isUniversityCode(deck.uni) ? deck.uni : "wsb"}
       initialTheme={theme === "dark" ? "dark" : "light"}
       view={view === "presenter" ? "presenter" : "audience"}
       autoPrint={print === "1"}

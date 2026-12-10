@@ -92,7 +92,8 @@
 .uni-logo img { display: none; }
 [data-uni="wsb"] .uni-logo img[data-for="wsb"],
 [data-uni="dsw"] .uni-logo img[data-for="dsw"],
-[data-uni="pwr"] .uni-logo img[data-for="pwr"] { display: block; }
+[data-uni="pwr"] .uni-logo img[data-for="pwr"],
+[data-uni="uo"] .uni-logo img[data-for="uo"] { display: block; }
 [data-theme="dark"] .uni-logo img {
   box-sizing: border-box;
   padding: 6px 12px;

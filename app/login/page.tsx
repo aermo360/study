@@ -11,7 +11,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <div className="font-display text-3xl">
             Study<span className="text-accent">.</span>
           </div>
-          <p className="mt-2 text-sm text-muted">Prezentacje i zajęcia · WSB · DSW · PWr</p>
+          <p className="mt-2 text-sm text-muted">Prezentacje i zajęcia · WSB · DSW · PWr · UO</p>
         </div>
         <div className="card p-6 sm:p-8">
           <LoginForm next={next} />

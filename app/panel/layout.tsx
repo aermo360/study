@@ -23,7 +23,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-line bg-canvas px-4 py-6 lg:flex print:!hidden">
         <div className="mb-8 px-3">
           <Wordmark />
-          <div className="mt-2 text-xs text-muted">WSB · DSW · PWr</div>
+          <div className="mt-2 text-xs text-muted">WSB · DSW · PWr · UO</div>
         </div>
         <nav className="flex flex-col gap-1">
           <NavLinks variant="side" isOwner={isOwner} canGames={canGames} />

@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.84.0] - 2026-12-10
+
+### Added
+- Skórka uczelni „Uniwersytet Opolski” (`uo`): logo UO, czerń i pomarańcz z logo (#ff9800 jako akcent, #e07b00 dla tekstu w kolorze marki, w trybie ciemnym #ff9800). Uczelnia dostępna też przy grupach i stawkach. Migracja `0023_seed_university_uo` (dopisuje uczelnię do słownika `universities`).
+- Frontmatter prezentacji `uni:` ustawia domyślną skórkę, gdy adres nie ma `?uni=`.
+- Prezentacja „Nowoczesna administracja: urząd jako organizacja” (`nowoczesna-administracja-3`, konto Mateusza, folder „Nowoczesna administracja”): 45 slajdów wykładu 60–75 min z notatkami prowadzącego, domyślnie w skórce UO.
+
 ## [0.83.0] - 2026-12-06
 
 ### Added

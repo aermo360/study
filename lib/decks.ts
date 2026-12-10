@@ -21,6 +21,8 @@ export type DeckMeta = {
   order?: number;
   /** E-mail konta, do którego należy prezentacja (frontmatter `owner`). Brak = prezentacja właściciela aplikacji. */
   owner?: string;
+  /** Domyślna skórka uczelni (frontmatter `uni`, np. "uo"), gdy adres nie ma `?uni=`. */
+  uni?: string;
 };
 
 /** Pozycja na liście prezentacji: metadane plus liczba slajdów i slajdów z notatkami prelegenta. */
@@ -91,6 +93,7 @@ export async function getDeck(slug: string): Promise<Deck | null> {
     folder: typeof data.folder === "string" && data.folder.trim() ? data.folder.trim() : undefined,
     order: typeof data.order === "number" && Number.isFinite(data.order) ? data.order : undefined,
     owner: typeof data.owner === "string" && data.owner.trim() ? data.owner.trim().toLowerCase() : undefined,
+    uni: typeof data.uni === "string" && data.uni.trim() ? data.uni.trim() : undefined,
     slides: splitSlides(content),
   };
 }

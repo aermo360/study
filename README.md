@@ -1,6 +1,6 @@
 # Study
 
-Prezentacje w trzech skórkach uczelni (WSB / DSW / PWr) + panel grup i zarobków.
+Prezentacje w czterech skórkach uczelni (WSB / DSW / PWr / UO) + panel grup i zarobków.
 
 ```bash
 npm install
@@ -30,7 +30,7 @@ npm run import:pdf -- ~/Downloads/wyklad.pdf --slug analityka-3
 Powstaje szkic `content/decks/<slug>.mdx` (status: draft) i obrazy w `public/decks/<slug>/`. Szkic trzeba
 zredagować: dobrać layouty, poprawić podział na slajdy, usunąć `status: draft`.
 
-Prezentacja: `/s/<slug>?uni=wsb|dsw|pwr` (opcjonalnie `&theme=dark`). Klawisze: ←/→ nawigacja, T uczelnia, D tryb ciemny,
+Prezentacja: `/s/<slug>?uni=wsb|dsw|pwr|uo` (opcjonalnie `&theme=dark`; bez `uni` obowiązuje `uni:` z frontmattera, a potem `wsb`). Klawisze: ←/→ nawigacja, T uczelnia, D tryb ciemny,
 P okno prelegenta (bieżący i następny slajd, notatki, zegar; synchronizuje się z prezentacją), N notatki na slajdzie, F pełny ekran. Ctrl/Cmd+P eksportuje PDF (1 slajd = 1 strona 1920×1080). W panelu (Prezentacje → uczelnia) przy każdym przedmiocie jest „PDF”: otwiera prezentację z `?print=1`, która po wczytaniu krojów i obrazków sama otwiera okno druku (wybierz „Zapisz jako PDF”).
 
 Wygląd slajdów pochodzi z projektu Claude Design (`app/uni-slides.css`, scena 1920×1080). Layouty MDX

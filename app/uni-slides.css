@@ -5,7 +5,7 @@
    - skala sceny w .deck zamiast :root (panel ma własne tokeny),
    - kroje z next/font (--ff-*), zmienne krojów z prefiksem --slide-,
    - bez media query dla małych ekranów (scena jest skalowana transform: scale).
-   Skórka: data-uni="wsb" | "dsw" | "pwr"; tryb ciemny: data-theme="dark".
+   Skórka: data-uni="wsb" | "dsw" | "pwr" | "uo"; tryb ciemny: data-theme="dark".
    Wszystkie kolory wyłącznie przez tokeny --uni-*.
    ============================================================ */
 
@@ -108,6 +108,23 @@
   --slide-font-display: var(--ff-lato), var(--slide-font-body);
 }
 
+/* Uniwersytet Opolski — czerń z logo + pomarańcz z logo (#ff9800). Tekst w kolorze marki jest o ton ciemniejszy
+   (#e07b00, kontrast 3:1 dla dużego i pogrubionego tekstu), czysty pomarańcz z logo zostaje jako akcent. */
+[data-uni="uo"] {
+  --uni-brand: #e07b00;
+  --uni-accent: #ff9800;
+  --uni-accent-ink: #a85300;
+  --uni-bg: #ffffff;
+  --uni-fg: #111111;
+  --uni-muted: #5c5c5c;
+  --uni-surface: #fff6ea;
+  --uni-rule: #ece3d6;
+  --uni-code-bg: #141210;
+  --uni-code-fg: #f5efe6;
+  --uni-name: "Uniwersytet Opolski";
+  --slide-font-display: var(--ff-figtree), var(--slide-font-body);
+}
+
 /* Tryb ciemny — nadpisuje tylko tło i warstwy tekstu */
 [data-theme="dark"] {
   --uni-bg: #0f1215;
@@ -120,6 +137,7 @@
 [data-uni="wsb"][data-theme="dark"] { --uni-brand: #5aa4ff; --uni-accent-ink: #f1a899; }
 [data-uni="dsw"][data-theme="dark"] { --uni-brand: #ff6d90; --uni-accent-ink: #f2c589; }
 [data-uni="pwr"][data-theme="dark"] { --uni-brand: #e0705f; --uni-accent-ink: #f1d1a2; }
+[data-uni="uo"][data-theme="dark"] { --uni-brand: #ff9800; --uni-accent-ink: #ffc266; }
 
 /* ---------- 3. SLAJD: rama wspólna dla wszystkich layoutów ---------- */
 .uni-slide {
