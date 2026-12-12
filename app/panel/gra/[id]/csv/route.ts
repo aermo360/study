@@ -2,6 +2,8 @@ import { currentUser } from "@/lib/auth-guard";
 import { ownsGame } from "@/lib/game/lecturer";
 import { campaignsOfSession, configOf } from "@/lib/ads/data";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
+import { abConfigOf, playsOfSession as abPlaysOfSession, stateOf as abStateOf } from "@/lib/abtest/data";
+import { roundById as abRoundById } from "@/lib/abtest/rounds";
 import { autoConfigOf, workspacesOfSession as autoWorkspacesOfSession } from "@/lib/auto/data";
 import { AUTO_SCENARIO_LIST } from "@/lib/auto/scenarios";
 import { contentConfigOf, workspacesOfSession as contentWorkspacesOfSession } from "@/lib/content/data";
@@ -78,6 +80,24 @@ export async function GET(_req: Request, ctx: RouteContext<"/panel/gra/[id]/csv"
         ...scenarios.flatMap((s) => {
           const w = ws.find((x) => x.playerId === p.id && x.scenarioId === s.id);
           return [w?.grade?.pct ?? "", w?.grade?.points ?? "", w?.publishes ?? 0];
+        }),
+      ]),
+    ];
+  }
+  if (session.game === "abtest") {
+    // Wyścig wariantów: punkty, decyzja (trafna?) i dzień zatrzymania w każdej rundzie.
+    const [config, plays] = await Promise.all([abConfigOf(id), abPlaysOfSession(id)]);
+    const rounds = config.rounds.flatMap((r) => abRoundById(r) ?? []);
+    rows = [
+      ["nick", "grupa", "punkty razem", ...rounds.flatMap((r) => [`${r.n}. ${r.title}: pkt`, `${r.n}. ${r.title}: decyzja`, `${r.n}. ${r.title}: trafna`, `${r.n}. ${r.title}: dzień`])],
+      ...standings.players.map((p) => [
+        p.nickname,
+        teamName.get(p.teamId) ?? "",
+        p.points,
+        ...rounds.flatMap((r) => {
+          const row = plays.find((x) => x.playerId === p.id && x.roundId === r.id);
+          const st = row ? abStateOf(row) : null;
+          return [st?.result?.points ?? "", st?.decision ?? "", st?.result ? (st.result.correctDecision ? "tak" : "nie") : "", r.kind === "race" && st ? st.day : ""];
         }),
       ]),
     ];

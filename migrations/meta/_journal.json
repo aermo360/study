@@ -169,6 +169,13 @@
       "when": 1796889654677,
       "tag": "0023_seed_university_uo",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797091257158,
+      "tag": "0024_abtest",
+      "breakpoints": true
     }
   ]
 }

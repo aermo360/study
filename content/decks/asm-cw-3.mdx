@@ -1,0 +1,527 @@
+---
+title: "Analityka social media · Ćw. 3 · Wyścig wariantów: testy A/B"
+footer: "Analityka social media · ćwiczenia 3"
+course: Analityka social media
+folder: Analityka social media
+order: 3
+description: "Testy A/B reklam, rolek i stron od strony analityka: hipoteza i metryka przed startem, szum i przedział ufności, szansa na wygraną, podglądanie wyników, test A/A, wielkość próby, segmenty i paradoks Simpsona, zły podział ruchu (SRM), metryka ochronna, zmęczenie kreacji i krzywa utrzymania. Gra „Wyścig wariantów” w 7 rundach z omówieniem każdej, testy w Meta i próbne rolki na Instagramie, na koniec plan własnego testu."
+---
+
+<TitleSlide
+  title="Wyścig wariantów"
+  badge="Ćwiczenia 3"
+  subtitle="Testy A/B w social media: kiedy dane mówią „wygrał”, a kiedy tylko szumią"
+  meta="Analityka social media · gra w 7 rundach i omówienie"
+/>
+
+<Notes>
+**O czym mówisz:** dziś jedno pytanie, które wraca w każdej firmie: „która reklama, rolka albo strona działa lepiej?”. Każdy ma na to intuicję, a menedżery reklam po dwóch dniach pokazują „zwycięzcę”. Nauczymy się odróżniać prawdziwą różnicę od przypadku. Robimy to w grze: dane są symulowane, ale zachowują się jak prawdziwe, łącznie z szumem i pułapkami.
+
+**Co widać:** tytuł zajęć i zapowiedź gry w siedmiu rundach.
+
+**Pojęcia:** test A/B to porównanie dwóch wersji (A i B) na losowo podzielonych odbiorcach, w tym samym czasie, żeby różnicę w wynikach można było przypisać tylko różnicy między wersjami.
+
+**Czas:** 1 minuta.
+</Notes>
+
+---
+
+<Head kicker="Plan">Co dziś robimy</Head>
+
+<Agenda>
+  <AgendaItem title="Po co testować i jak czytać wynik" note="Metryka przed startem, szum, przedział ufności, szansa na wygraną" />
+  <AgendaItem title="Gra: Wyścig wariantów" note="7 rund, po każdej krótkie omówienie na rzutniku" />
+  <AgendaItem title="Testy w prawdziwych narzędziach" note="Test A/B w Meta, próbne rolki na Instagramie" />
+  <AgendaItem title="Wasz test" note="Plan testu dla marki, w parach" />
+</Agenda>
+
+<Notes>
+**O czym mówisz:** krótka teoria, potem gra. Rundy otwieram po kolei: wszyscy grają tę samą rundę, potem pokazuję na rzutniku, jak zdecydowała grupa, i omawiamy pułapkę na jednym slajdzie. Na koniec przenosimy to do prawdziwych narzędzi i każda para planuje własny test.
+
+**Co widać:** cztery części zajęć.
+
+**Czas:** 1 minuta.
+</Notes>
+
+---
+
+<Section number="01" title="Wynik testu to pomiar, nie konkurs" note="Metryka, szum i pewność" />
+
+<Notes>
+**O czym mówisz:** zanim zagramy, trzy narzędzia myślenia: co mierzymy, ile w wyniku jest przypadku i kiedy wolno ogłosić zwycięzcę.
+
+**Czas:** 15 sekund.
+</Notes>
+
+---
+
+<Head kicker="Po co">Intuicja kontra dane</Head>
+
+<TwoCol>
+<Col label="Bez testu">
+
+- „Ta kreacja jest ładniejsza”
+- Porównanie z zeszłym miesiącem (inna pora roku, inne ceny)
+- Zwycięzca po dwóch dniach i kilku zakupach
+- Decyzja zależy od tego, kto głośniej mówi
+
+</Col>
+<Col label="Z testem" alt>
+
+- Hipoteza i metryka zapisane **przed** startem
+- Warianty w **tym samym czasie**, na losowych grupach
+- Długość ustalona z góry, decyzja przy **pewnym** wyniku
+- Wiadomo też, czego test **nie** pokazał
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** marketerzy zwykle mają rację co do tego, co się „podoba”, i często się mylą co do tego, co sprzedaje. W grze najpierw typujecie na oko, a potem decydujecie na danych. Na koniec zobaczymy na rzutniku, ile razy intuicja i dane się rozjechały.
+
+**Co widać:** dwie kolumny: decyzje bez testu i z testem.
+
+**Pojęcia:** porównanie „przed i po” (np. ten miesiąc z poprzednim) nie jest testem, bo zmienia się wszystko naraz: sezon, konkurencja, ceny, algorytm. Test A/B usuwa te różnice, bo oba warianty działają w tym samym czasie, a odbiorców przydziela los.
+
+**Pułapki:** test w menedżerze reklam bez podziału odbiorców (dwie reklamy w jednej grupie reklam) to nie jest czysty test. Algorytm szybko daje więcej wyświetleń reklamie, która mu się wydaje lepsza, i dalej porównujesz różne grupy ludzi.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="Przed startem">Cztery decyzje, zanim wydasz złotówkę</Head>
+
+<Tools>
+  <Tool name="Hipoteza" tag="DLACZEGO">„Sytuacja z życia zatrzyma więcej osób niż zdjęcie produktu, bo nie wygląda jak reklama”.</Tool>
+  <Tool name="Metryka główna" tag="PO CZYM">Jedna liczba, która rozstrzyga: zwykle koszt zakupu albo zakupy na 1000 wyświetleń.</Tool>
+  <Tool name="Metryka ochronna" tag="CZEGO NIE ZEPSUĆ">Koszyk, marża, zwroty, rezygnacje z obserwowania.</Tool>
+  <Tool name="Długość i próba" tag="ILE">Ile dni i ile konwersji na wariant, zanim w ogóle spojrzysz na zwycięzcę.</Tool>
+</Tools>
+
+<Notes>
+**O czym mówisz:** te cztery rzeczy zapisuje się przed startem, najlepiej w jednym zdaniu w dokumencie zespołu. Jeśli metrykę wybierasz po fakcie, zawsze znajdziesz taką, na której „wygrałeś”: przy dziesięciu metrykach któraś przypadkiem wyjdzie lepiej.
+
+**Co widać:** cztery karty: hipoteza, metryka główna, metryka ochronna, długość i próba.
+
+**Pojęcia:** metryka główna (ang. primary metric) to ta, która decyduje. Metryka ochronna (ang. guardrail metric) to ta, która nie może się wyraźnie pogorszyć, nawet jeśli główna rośnie. CPA (cost per acquisition) to koszt pozyskania, tu: koszt jednego zakupu.
+
+**Pułapki:** CTR jako metryka główna w kampanii sprzedażowej. Wysoki CTR może oznaczać ciekawskich, którzy nie kupują. Zobaczymy to w rundzie 2.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="Szum">Dwa zakupy to jeszcze nic</Head>
+
+<AbFigure kind="intervals" caption="Kropka: wynik z próby. Pasek: przedział 95%, czyli zakres, w którym prawdopodobnie jest prawdziwa wartość." />
+
+<Notes>
+**O czym mówisz:** na górze dwa dni testu: A ma 5 zakupów, B 8. B wygląda o 60% lepiej. Ale paski, czyli przedziały, mocno na siebie nachodzą: prawdziwa wartość A może być wyższa niż prawdziwa wartość B. Na dole podobna różnica po dwóch tygodniach: paski są węższe i prawie się rozjechały. Im więcej konwersji, tym węższy przedział. Liczy się liczba konwersji, nie wyświetleń.
+
+**Co widać:** dwie grupy pasków. Górne (po 2 dniach) są szerokie i nachodzą na siebie, dolne (po 14 dniach) są wąskie.
+
+**Pojęcia:** przedział ufności 95% to zakres wartości, który przy wielokrotnym powtarzaniu testu w 95 przypadkach na 100 obejmie prawdziwą wartość. W grze pasmo wokół linii to właśnie ten przedział. Szum (zmienność losowa) to różnice, które powstają tylko dlatego, że do każdego wariantu trafili trochę inni ludzie.
+
+**Pułapki:** nachodzące paski nie dowodzą, że różnicy nie ma. Mówią tylko, że przy tej próbie nie da się jej odróżnić od szumu.
+
+**Czas:** 4 minuty.
+</Notes>
+
+---
+
+<Head kicker="Pewność">„Szansa, że B jest lepsze”</Head>
+
+<TwoCol>
+<Col label="Co to jest">
+
+- Ile procent prawdopodobnych „prawdziwych światów” daje B przewagę
+- **50%** to remis, **95%** to umowny próg pewności
+- W grze: wskaźnik nad wykresem i jego historia dzień po dniu
+
+</Col>
+<Col label="Uwaga na progi" alt>
+
+- Według poradników powołujących się na pomoc Meta, test A/B w Meta wskazuje zwycięzcę już przy **65%** pewności
+- To sygnał, nie dowód: przy 65% co trzeci taki „zwycięzca” to przypadek
+- Zawsze sprawdź, **ile konwersji** stoi za wynikiem
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** zamiast p-wartości w grze używamy prostszej miary: szansy, że B jest lepsze od A. Liczymy ją z liczby konwersji i wyświetleń obu wariantów. Przy 50% nic nie wiemy, przy 95% różnica jest bardzo prawdopodobna. W grze trafna decyzja przy szansie poniżej 95% dostaje tylko połowę punktów: trafiliście, ale dane tego jeszcze nie pokazywały.
+
+**Co widać:** dwie kolumny: co oznacza wskaźnik i dlaczego progi w narzędziach bywają niższe.
+
+**Pojęcia:** podejście bayesowskie liczy prawdopodobieństwo, że jeden wariant jest lepszy, wprost. Klasyczna istotność statystyczna (p-wartość poniżej 0,05) odpowiada na inne pytanie: jak rzadko taki wynik pojawiłby się przypadkiem, gdyby różnicy nie było. W praktyce oba podejścia przy dużej próbie dają podobne decyzje.
+
+**Pułapki:** próg 65% w Meta podaję według poradników, nie widziałem go w oficjalnej pomocy Meta. Jeśli ktoś ma dostęp do konta reklamowego, warto sprawdzić, co pokazuje raport testu.
+
+**Czas:** 4 minuty.
+</Notes>
+
+---
+
+<Section number="02" title="Wyścig wariantów" note="7 rund, typ na oko, dane, decyzja" />
+
+<Notes>
+**O czym mówisz:** teraz gra. Otwieram grę w panelu i pokazuję kod na rzutniku.
+
+**Czas:** 15 sekund.
+</Notes>
+
+---
+
+<Head kicker="Zasady">Jak grać</Head>
+
+<NodeFlow nodes="Typ na oko:zanim zobaczysz dane|Dane dzień po dniu:+1 dzień albo +7 dni|Stop:sami decydujecie kiedy|Decyzja i liczby:z wykresu i tabeli|Prawda:co było naprawdę" />
+
+**Punkty:** typ 10 · decyzja 50 (połowa, jeśli dane nie były pewne) · odpowiedzi 25 · oszczędny budżet 15. Ranking drużyn liczy średnią na osobę.
+
+<Notes>
+**O czym mówisz:** wchodzicie na stronę gry, wpisujecie kod i nick. W każdej rundzie najpierw typujecie na oko, bo chcemy porównać intuicję z danymi. Potem przesuwacie test o dzień albo o tydzień i sami decydujecie, kiedy go zatrzymać. Każdy dzień to wydany budżet, więc za długi test też kosztuje. Na koniec decyzja i jedno albo dwa pytania liczbowe z wykresu. Każdy dostaje trochę inne dane (inny przebieg losowy), więc nie przepisujcie liczb od sąsiada.
+
+**Co widać:** pięć kroków rundy i punktacja.
+
+**Pojęcia:** wariant to jedna wersja w teście. Segment to część odbiorców, np. osoby oglądające rolki albo aktualności.
+
+**Pułapki:** przycisk „+7 dni” jest wygodny, ale kto przeskoczy cały test, traci punkty za budżet. Kto zatrzyma za wcześnie, ryzykuje fałszywego zwycięzcę.
+
+**Czas:** 3 minuty, potem runda 1 (ok. 6 minut).
+</Notes>
+
+---
+
+<Head kicker="Runda 1 · omówienie">Haczyk rolki: pierwsze 3 sekundy</Head>
+
+<AbFigure kind="retention" caption="Krzywa utrzymania: odsetek widzów, którzy oglądają jeszcze rolkę w danej sekundzie (100% = start)." />
+
+<Notes>
+**O czym mówisz:** obie rolki trafiły do tylu samo osób. Rolka A zaczyna się od produktu i w pierwszych 3 sekundach traci dwie trzecie widzów. Rolka B zaczyna się od sytuacji, w której widz się odnajduje, i po 3 sekundach ma jeszcze ok. 72%. Druga lekcja: stromy spadek B w 9. sekundzie. W tym miejscu pojawia się cena. Krzywa mówi nie tylko „który wariant”, ale też „w którym miejscu coś przeszkadza”.
+
+**Co widać:** dwie krzywe od 100% w dół. Krzywa B przez całą rolkę jest wyżej, ale ma wyraźny spadek w 9. sekundzie.
+
+**Pojęcia:** krzywa utrzymania (ang. retention curve) pokazuje, jaki odsetek widzów ogląda jeszcze film w danej sekundzie. W statystykach rolek na Instagramie i w TikTok Studio jest wykres utrzymania odbiorców. Haczyk (ang. hook) to pierwsze sekundy filmu, które decydują, czy ktoś przewinie dalej. Hook rate to odsetek osób, które oglądają dłużej niż 3 sekundy.
+
+**Pułapki:** średni czas oglądania ukrywa kształt krzywej. Dwie rolki mogą mieć ten sam średni czas, a jedna traci ludzi na starcie, druga w połowie.
+
+**Czas:** 4 minuty.
+</Notes>
+
+---
+
+<Head kicker="Runda 2 · omówienie">CTR to nie sprzedaż</Head>
+
+<AbFigure kind="funnel" caption="Te same liczby co w grze: CPM 24 zł, ten sam sklep. ✓ = lepszy wariant w danej metryce." />
+
+<Notes>
+**O czym mówisz:** promocja „–30% tylko dziś” ma wyraźnie wyższy CTR. Gdyby metryką był CTR, skalowalibyśmy A. Ale z A kupuje tylko 2% klikających, z B aż 5%. Na 1000 wyświetleń B daje ok. 0,55 zakupu, A ok. 0,36, więc zakup z A kosztuje ok. 67 zł, a z B ok. 44 zł. Policz to z nimi na tablicy: CPA = CPM / (1000 × CTR × konwersja).
+
+**Co widać:** cztery metryki w parach słupków: CTR, konwersja z kliknięcia, zakupy na 1000 wyświetleń i koszt zakupu. A wygrywa tylko w pierwszej.
+
+**Pojęcia:** CTR (click-through rate) to odsetek wyświetleń zakończonych kliknięciem. CPM (cost per mille) to koszt 1000 wyświetleń. Konwersja z kliknięcia (CVR, conversion rate) to odsetek kliknięć zakończonych zakupem. Lejek to kolejne etapy: wyświetlenie, kliknięcie, zakup.
+
+**Pułapki:** reklamy z rabatem w nagłówku często przyciągają klikających z ciekawości. Optymalizacja kampanii na kliknięcia (cel „Ruch”) wzmacnia ten efekt, bo algorytm szuka ludzi, którzy klikają, a nie kupują.
+
+**Czas:** 4 minuty.
+</Notes>
+
+---
+
+<Head kicker="Lejek">Skąd się bierze koszt zakupu</Head>
+
+<NodeFlow nodes="1000 wyświetleń:koszt = CPM|× CTR:kliknięcia|× konwersja:zakupy|CPA:CPM ÷ zakupy na 1000" />
+
+**Przykład z gry:** 24 zł ÷ (1000 × 1,1% × 5%) = 24 zł ÷ 0,55 ≈ **44 zł** za zakup.
+
+<Notes>
+**O czym mówisz:** jedno równanie łączy wszystkie metryki z menedżera reklam. Koszt zakupu zależy od trzech rzeczy: ceny wyświetleń (CPM), klikalności i konwersji. Kreacja wpływa na CTR i często też na konwersję, bo obiecuje coś, co strona musi spełnić. Dlatego test kreacji ocenia się na końcu lejka.
+
+**Co widać:** schemat lejka od 1000 wyświetleń do kosztu zakupu i przykład z liczbami z rundy 2.
+
+**Pojęcia:** zakupy na 1000 wyświetleń to iloczyn CTR i konwersji razy 1000. Przy tym samym CPM im wyższa ta liczba, tym niższy koszt zakupu.
+
+**Pułapki:** CPM nie jest stały. Reklama, którą ludzie chętnie oglądają, często dostaje tańsze wyświetlenia, bo platformy biorą pod uwagę jakość reklamy. W grze CPM jest stały, żeby było prościej.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="Runda 3 · omówienie">Test A/A i podglądanie wyników</Head>
+
+<AbFigure kind="peeking" caption="Jeden przebieg z gry: dwie identyczne reklamy, szansa, że kopia jest lepsza, dzień po dniu." />
+
+<Notes>
+**O czym mówisz:** obie reklamy były identyczne, więc prawdziwa różnica wynosi zero. Mimo to w pierwszych dniach wskaźnik podskoczył ponad 90%, bo przy dwóch zakupach dziennie wystarczy, że jednego dnia trafi się trzeci. Kto zatrzymał test w takiej chwili, ogłosił zwycięzcę, którego nie było. Po dwóch tygodniach wraca do okolic remisu. Pokaż na rzutniku histogram: ile osób zatrzymało test w pierwszych dniach.
+
+**Co widać:** linia szansy dzień po dniu, która na początku skacze ponad 90%, a pod koniec wraca do okolic 50%.
+
+**Pojęcia:** test A/A to test dwóch identycznych wariantów. Służy do sprawdzenia, czy narzędzie poprawnie dzieli ruch i liczy wyniki: jeśli test A/A regularnie pokazuje „zwycięzcę”, coś jest nie tak. Podglądanie (ang. peeking) to sprawdzanie wyniku codziennie i zatrzymywanie testu, gdy tylko przekroczy próg. Przy codziennym sprawdzaniu szansa na fałszywego zwycięzcę rośnie kilkukrotnie.
+
+**Pułapki:** „brak różnicy” po dwóch dniach to też zgadywanie. Przy tak małej próbie nie da się wykluczyć nawet dużej różnicy. W grze taka decyzja przed 10. dniem dostaje połowę punktów.
+
+**Czas:** 5 minut.
+</Notes>
+
+---
+
+<Head kicker="Próba">Ile danych potrzeba?</Head>
+
+<TwoCol>
+<Col label="Reguła kciuka">
+
+- Na wariant: **n ≈ 16 × p × (1 − p) ÷ Δ²**
+- p: obecna konwersja, Δ: różnica, którą chcesz wykryć
+- Około **100 konwersji na wariant** to minimum, by w ogóle rozmawiać o wyniku
+
+</Col>
+<Col label="Przykład Lumi" alt>
+
+- Zakupy: 0,4 na 1000 wyświetleń (p = 0,0004)
+- Chcesz wykryć **+25%**, czyli Δ = 0,0001
+- n ≈ 16 × 0,0004 ÷ 0,00000001 ≈ **640 tys.** wyświetleń na wariant
+- Przy CPM 24 zł to ok. **15 tys. zł** na wariant
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** to wzór, który pozwala policzyć test przed startem. Wynik często otrzeźwia: przy małej konwersji wykrycie nawet dużej różnicy kosztuje tysiące złotych. Dlatego małe marki testują na metrykach z góry lejka (CTR, utrzymanie widza, koszt dodania do koszyka) albo testują duże zmiany, nie drobiazgi. Wzór daje próbę przy mocy ok. 80% i istotności 5%.
+
+**Co widać:** wzór na wielkość próby i przykład policzony dla Lumi.
+
+**Pojęcia:** MDE (minimum detectable effect, minimalny wykrywalny efekt) to najmniejsza różnica, którą test ma szansę wykryć. Moc testu to prawdopodobieństwo, że test wykryje różnicę, jeśli ona naprawdę istnieje; zwykle przyjmuje się 80%. Istotność 5% to zgoda, że w 5 testach na 100 bez prawdziwej różnicy przypadkiem zobaczymy „zwycięzcę”.
+
+**Pułapki:** wzór jest przybliżeniem dla małych konwersji. Do planowania prawdziwych testów używa się kalkulatorów wielkości próby (wyszukaj „A/B test sample size calculator”), które liczą dokładniej.
+
+**Czas:** 5 minut.
+</Notes>
+
+---
+
+<Head kicker="Runda 4 · omówienie">Segmenty i paradoks Simpsona</Head>
+
+<AbFigure kind="simpson" caption="Zakupy na 1000 wyświetleń. A: zdjęcie ze studia, B: film klientki. Ruch pół na pół w rolkach i aktualnościach." />
+
+<Notes>
+**O czym mówisz:** razem warianty idą łeb w łeb, więc większość osób, które nie przełączyły segmentów, ogłosiła „brak różnicy”. Tymczasem w rolkach film klientki daje prawie dwa razy więcej zakupów, a w aktualnościach jest odwrotnie. Średnia dwóch przeciwnych efektów daje zero. Dobra decyzja: film w rolkach, zdjęcie w aktualnościach, czyli różne kreacje dla różnych miejsc wyświetlania.
+
+**Co widać:** trzy pary słupków: rolki (wygrywa B), aktualności (wygrywa A) i razem (remis).
+
+**Pojęcia:** paradoks Simpsona to sytuacja, w której zależność widoczna w każdej grupie znika albo się odwraca po zsumowaniu grup. Miejsca wyświetlania (ang. placements) to miejsca, w których pokazuje się reklama: rolki, aktualności, relacje, wyszukiwarka itd.
+
+**Pułapki:** szukanie segmentów po fakcie. Jeśli przejrzysz dwadzieścia segmentów, w którymś przypadkiem wyjdzie „wygrana”. Segmenty, w których efekt może się odwrócić (miejsce wyświetlania, urządzenie, nowi i powracający), wybiera się przed testem.
+
+**Czas:** 5 minut.
+</Notes>
+
+---
+
+<Head kicker="Runda 5 · omówienie">Zły podział ruchu (SRM)</Head>
+
+<TwoCol>
+<Col label="Co się stało">
+
+- Plan: **50/50**, wynik: ok. **56/44**
+- Nowa strona B ładuje się 4,8 s
+- Niecierpliwi wychodzą, zanim tag ich policzy
+- Zostają zdecydowani, więc B „ma lepszą konwersję”
+
+</Col>
+<Col label="Co zrobić" alt>
+
+- Przed wynikiem sprawdź **podział ruchu**
+- Test zgodności z 50/50 (chi²): p < 0,001 to alarm
+- Napraw stronę albo pomiar i **powtórz test**
+- Nie interpretuj konwersji z zepsutego testu
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** to najbardziej „analityczna” runda. Wynik konwersji wyglądał dobrze dla nowej strony, ale do B trafiło wyraźnie mniej policzonych wejść, niż powinno. Przy tysiącach wejść różnica 56 do 44 nie może być przypadkiem. Część osób zamknęła wolną stronę, zanim tag GA4 zdążył się uruchomić, więc w ogóle ich nie widzimy. W B zostali tylko cierpliwi i zdecydowani. To nie jest wynik testu, tylko błąd pomiaru.
+
+**Co widać:** dwie kolumny: przyczyna złego podziału ruchu i co zrobić.
+
+**Pojęcia:** SRM (sample ratio mismatch, niezgodność proporcji próby) to sytuacja, w której warianty dostały inny udział ruchu niż zaplanowany. Test chi-kwadrat (chi²) sprawdza, czy obserwowany podział mógł powstać przypadkiem przy planowanym 50/50. Bardzo mała p-wartość oznacza, że nie mógł.
+
+**Pułapki:** przyczyny SRM bywają różne: wolna strona, przekierowanie gubiące parametry UTM, blokery reklam, boty, błąd w kodzie testu. Wspólne jest jedno: wyniku nie wolno używać, dopóki podział się nie zgadza.
+
+**Czas:** 5 minut.
+</Notes>
+
+---
+
+<Head kicker="Runda 6 · omówienie">Metryka ochronna: więcej zakupów, tyle samo pieniędzy</Head>
+
+<TwoCol>
+<Col label="Metryka główna">
+
+- Darmowa dostawa od 99 zł zamiast od 150 zł
+- Zakupy: **ok. +18%**
+- Wygląda na sukces
+
+</Col>
+<Col label="Metryka ochronna" alt>
+
+- Średni koszyk: **104 → 88 zł**
+- Przychód na 1000 wyświetleń: **bez zmian**
+- Za to więcej darmowych dostaw do opłacenia
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** klienci przestali dobierać trzecią świecę, żeby dobić do progu 150 zł. Liczba zakupów wzrosła, koszyk spadł, przychód stoi w miejscu, a sklep płaci za więcej dostaw. Gdybyśmy patrzyli tylko na zakupy, wdrożylibyśmy zmianę, która obniża zysk.
+
+**Co widać:** dwie kolumny: metryka główna rośnie, metryki ochronne pokazują, że zmiana się nie opłaca.
+
+**Pojęcia:** średni koszyk (AOV, average order value) to przychód podzielony przez liczbę zamówień. Przychód na 1000 wyświetleń łączy liczbę zakupów i koszyk w jedną liczbę. Marża to część przychodu, która zostaje po odjęciu kosztów produktu i dostawy.
+
+**Pułapki:** w menedżerach reklam domyślnie widać liczbę konwersji i koszt konwersji, a nie wartość koszyka. Żeby widzieć ROAS (zwrot z wydatków na reklamę) i koszyk, zdarzenie zakupu musi przekazywać wartość. To ten parametr value, który ustawialiśmy w Menedżerze tagów.
+
+**Czas:** 4 minuty.
+</Notes>
+
+---
+
+<Head kicker="Runda 7 · omówienie">Zmęczenie kreacji</Head>
+
+<AbFigure kind="fatigue" caption="Koszt zakupu tydzień po tygodniu, pod osią częstotliwość: ile razy przeciętna osoba z grupy widziała reklamę." />
+
+<Notes>
+**O czym mówisz:** ta sama reklama, ta sama grupa odbiorców, ten sam budżet. Z tygodnia na tydzień rośnie częstotliwość, bo platforma pokazuje reklamę tym samym ludziom coraz częściej. Po trzecim, czwartym kontakcie przestają klikać: CTR spada o ponad połowę, a koszt zakupu w 5. tygodniu przebija cel 45 zł. Dobra decyzja to przygotować nową kreację wtedy, gdy częstotliwość dochodzi do 3, a CTR zaczyna spadać, czyli przed przekroczeniem celu.
+
+**Co widać:** linia kosztu zakupu rośnie od 34 do 72 zł, punkty powyżej celu są wyróżnione, pod osią rośnie częstotliwość od 1,3 do 6.
+
+**Pojęcia:** częstotliwość (ang. frequency) to średnia liczba wyświetleń reklamy na osobę w danym okresie. Zasięg (ang. reach) to liczba osób, które zobaczyły reklamę co najmniej raz. Zmęczenie kreacji (ang. creative fatigue) to spadek skuteczności reklamy, bo odbiorcy widzieli ją już wiele razy.
+
+**Pułapki:** bezpieczna częstotliwość nie jest jedną liczbą. Zależy od grupy odbiorców, formatu i celu, a w kampaniach przypominających wyższa częstotliwość bywa zamierzona. Dlatego patrzy się na trend CTR i kosztu, nie na jeden próg.
+
+**Czas:** 4 minuty.
+</Notes>
+
+---
+
+<Section number="03" title="Testy w prawdziwych narzędziach" note="Meta, Instagram i co z tego wynika" />
+
+<Notes>
+**O czym mówisz:** po grze przenosimy to do narzędzi, których używacie w pracy.
+
+**Czas:** 15 sekund.
+</Notes>
+
+---
+
+<Head kicker="Meta">Test A/B w Menedżerze reklam</Head>
+
+<TwoCol>
+<Col label="Jak ustawić">
+
+- Przy kampanii: **Test A/B** albo w zakładce **Eksperymenty**
+- Jedna zmienna naraz: kreacja, grupa odbiorców albo miejsca wyświetlania
+- Meta dzieli odbiorców tak, żeby nie widzieli obu wersji
+
+</Col>
+<Col label="Jak czytać" alt>
+
+- Metryka zwycięzcy wybrana **przed** startem
+- Długość ustalona z góry, nie przerywaj przy pierwszym „zwycięzcy”
+- Sprawdź liczbę konwersji w każdej wersji
+- Niska pewność to sygnał, nie decyzja
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** narzędzie testowe w Meta robi za nas najważniejszą rzecz, której nie da zwykłe porównanie dwóch reklam: losowo dzieli odbiorców, więc nikt nie widzi obu wersji. Ale decyzje z naszej gry dalej należą do nas: wybór metryki, długość testu i to, czy wynik ma dość konwersji.
+
+**Co widać:** dwie kolumny: jak ustawić test i jak czytać wynik.
+
+**Pojęcia:** Eksperymenty to sekcja Menedżera reklam z testami A/B, testami wzrostu (lift) i ankietami. Test wzrostu (ang. conversion lift) porównuje grupę, która widziała reklamy, z grupą, która ich nie widziała, i mierzy, ile konwersji reklamy dodały ponad to, co i tak by się wydarzyło.
+
+**Pułapki:** nazwy przycisków w Menedżerze reklam często się zmieniają. Jeśli ktoś nie widzi „Eksperymentów”, niech szuka opcji testu A/B przy tworzeniu albo powielaniu kampanii.
+
+**Czas:** 4 minuty.
+</Notes>
+
+---
+
+<Head kicker="Instagram">Próbne rolki: test bez budżetu</Head>
+
+<TwoCol>
+<Col label="Jak działa">
+
+- Przy publikacji rolki włączasz opcję **próbnej rolki**
+- Rolka trafia najpierw do osób, które **nie obserwują** konta
+- Nie pojawia się w siatce profilu, dopóki jej nie udostępnisz wszystkim
+
+</Col>
+<Col label="Co mierzyć" alt>
+
+- Utrzymanie po 3 sekundach i krzywa utrzymania
+- Udostępnienia i zapisania na 1000 wyświetleń
+- Dwie wersje haczyka **tej samej** rolki, w podobnej porze
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** Instagram od grudnia 2024 roku pozwala opublikować rolkę jako próbną: najpierw widzą ją osoby spoza grona obserwujących. Dzięki temu można porównać dwa haczyki bez płacenia za reklamę i bez zaśmiecania profilu. To nie jest czysty test A/B: rolki nie trafiają do losowo podzielonych grup, publikujesz je o różnych porach, a liczby są małe. Ale do porównania haczyków, jak w rundzie 1, wystarcza.
+
+**Co widać:** dwie kolumny: jak działają próbne rolki i jakie metryki porównywać.
+
+**Pojęcia:** rolka (ang. reel) to krótki pionowy film na Instagramie i Facebooku. Udostępnienia i zapisania to sygnały, które Instagram mocno bierze pod uwagę przy pokazywaniu rolek osobom spoza obserwujących.
+
+**Pułapki:** próbne rolki nie są dostępne dla wszystkich kont, a warunki się zmieniają. Polska nazwa opcji w aplikacji może się różnić. Część obserwujących i tak może zobaczyć rolkę, np. gdy ktoś wyśle ją w wiadomości.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="Lista kontrolna">Zanim uwierzysz w wynik</Head>
+
+1. Czy metryka główna i ochronna były zapisane **przed** startem?
+2. Czy podział ruchu zgadza się z planem (SRM)?
+3. Ile **konwersji** ma każdy wariant? Czy przedziały się rozjechały?
+4. Czy test trwał pełne tygodnie, tyle, ile planowaliśmy?
+5. Czy efekt jest podobny w **ważnych segmentach**, czy tylko w sumie?
+6. Czy wynik ma sens biznesowy: koszyk, marża, zwroty?
+
+<Notes>
+**O czym mówisz:** sześć pytań, każde odpowiada jednej rundzie gry. Pierwsze to rundy 2 i 6, drugie to runda 5, trzecie to runda 3, czwarte to podglądanie, piąte to runda 4, szóste to runda 6. Warto tę listę mieć przy każdym raporcie z testu.
+
+**Co widać:** lista sześciu pytań kontrolnych.
+
+**Pojęcia:** pełne tygodnie są ważne, bo zachowanie w weekend różni się od zachowania w tygodniu. Test od poniedziałku do czwartku porównuje warianty tylko w dni robocze.
+
+**Czas:** 2 minuty.
+</Notes>
+
+---
+
+<Exercise title="Zadanie · Plan testu dla marki" time="20 min" result="Jedna strona: hipoteza, warianty, metryka główna i ochronna, segmenty, wielkość próby i długość testu, warunek decyzji.">
+
+1. W parach wybierzcie markę (Lumi albo markę z poprzednich zajęć, z karty marki).
+2. **Hipoteza:** co zmieniacie i dlaczego to ma zadziałać.
+3. **Metryka główna i ochronna:** jedna decyduje, druga pilnuje.
+4. **Próba:** policzcie wzorem, ile wyświetleń albo wejść potrzeba, i ile to kosztuje.
+5. **Decyzja:** co zrobicie przy wygranej, przegranej i braku różnicy.
+
+</Exercise>
+
+<Notes>
+**O czym mówisz:** każda para planuje jeden test od początku do końca. Najważniejsze jest policzenie próby: jeśli test wymaga 50 tys. zł, trzeba zmienić metrykę na wyższą w lejku albo testować większą zmianę. Na koniec dwie, trzy pary pokazują swój plan, a grupa sprawdza go listą kontrolną z poprzedniego slajdu.
+
+**Co widać:** zadanie w pięciu krokach i oczekiwany wynik.
+
+**Pojęcia:** warunek decyzji to zapisana z góry reguła, np. „wdrażamy B, jeśli szansa na wygraną przekroczy 95% po co najmniej 14 dniach i koszyk nie spadnie o więcej niż 5%”.
+
+**Pułapki:** plan bez zachowania „na brak różnicy”. Większość testów kończy się bez wyraźnego zwycięzcy i to też jest wynik: wiemy, że ta zmiana nie ma dużego znaczenia.
+
+**Czas:** 20 minut plus 10 minut na prezentacje.
+</Notes>

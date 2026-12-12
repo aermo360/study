@@ -138,6 +138,15 @@ Drużynowa gra na ok. 70 minut zbudowana na symulatorze kampanii. Drużyny to ag
 
 **Kod:** klienci w `lib/agency/clients.ts` (scenariusz symulatora, runda, honorarium, miejsce na mapie), baza w `lib/agency/data.ts` (tabele `agency_state`, `agency_contracts`, `agency_purchases`; kampanie zleceń w `ad_campaigns` z `contract_id`), runda z zegara w `lib/agency/phase.ts`, ranking w `lib/agency/ranking.ts`. Akcje gracza `app/gra/agency-actions.ts` (komunikaty przez `tx(ctx.lang, …)`), stan co 3 s `GET /api/gra/[code]/agencje`, rzutnik `GET /api/gra/[code]/agencje/ekran`. Interfejs `components/agency/` (`AgencyClient`, `CityMap`, `AgencyProjector`, `AgencyPanel`, `teamBackend` dla workspace'ów symulatora), style `app/gra/agency.css` (zakres `.agency-root`, tokeny `--agency-*`). Wariant scenariusza i ziarno symulacji liczą się od drużyny, nie od gracza.
 
+## Gra „Wyścig wariantów” (paczka `abtest`, Analityka social media)
+
+Siedem rund testów A/B dla wymyślonej marki Lumi, do decku `asm-cw-3`. Własny klient (`components/abtest/AbClient.tsx`), akcje ucznia w `app/gra/abtest-actions.ts`, lekki stan `GET /api/gra/[code]/wyscig` co 5 s.
+
+- **Silnik** (`lib/abtest`, czyste funkcje z testami): `rounds.ts` (rundy, ukryta prawda, klucz odpowiedzi, numery slajdów omówień), `sim.ts` (dane z ziarna sesja/gracz/runda: dzień po dniu, ruch dzielony dwumianowo), `stats.ts` (przedział Wilsona, szansa na wygraną, test SRM), `grade.ts` (punkty), `insights.ts` (analityka prowadzącego). Prawda nie trafia do przeglądarki; nazwa pułapki („SRM”, „paradoks Simpsona”) pokazuje się uczniowi dopiero po decyzji.
+- **Baza:** `abtest_plays` (stan rundy gracza; zapis z warunkiem na bieżący dzień, więc druga karta nie nadpisze), `abtest_session_config` (kolejność rund, ile otwartych, odsłona na rzutniku). Punkty do `game_answers` jako `ab:<runda>`, ranking jak w innych grach.
+- **Jak poprowadzić:** Panel → Gra → „Wyścig wariantów” → Start. Na starcie otwarta jest runda 1; po każdej rundzie „Pokaż wyniki na rzutniku” (prawda, decyzje klasy, histogram dni zatrzymania), slajd omówienia z `asm-cw-3`, potem „Otwórz kolejną rundę”. Karta „Analityka decyzji” pokazuje na żywo trafność, fałszywych zwycięzców i punkty do omówienia.
+- Nowa runda: wpis w `ROUNDS`, `TRUTH` i `TRUTH_LINE` w `lib/abtest/rounds.ts` i slajd „Runda N · omówienie” w `asm-cw-3` (test pilnuje odnośnika).
+
 ## Motyw panelu
 
 Przełącznik w panelu (pod menu, na telefonie w górnym pasku): jasny, ciemny albo jak w systemie. Wybór jest w

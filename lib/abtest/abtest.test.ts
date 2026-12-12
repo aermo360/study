@@ -1,0 +1,211 @@
+import { describe, expect, it } from "vitest";
+import { gradePlay, playData } from "./engine";
+import { confidenceAt } from "./grade";
+import { EMPTY_STATE, type ChartData, type PlayState, type RaceData, type RaceRound, type RaceTruth } from "./model";
+import { ROUNDS, TRUTH, roundById } from "./rounds";
+import { chanceBetter, cumulative, metric, srmPValue, wilson } from "./stats";
+
+const race = (id: string) => roundById(id) as RaceRound;
+const seeds = Array.from({ length: 60 }, (_, i) => 1000 + i * 7919);
+
+describe("statystyka", () => {
+  it("przedział Wilsona zawiera odsetek i zwęża się z próbą", () => {
+    const [a, b] = wilson(10, 100);
+    const [c, d] = wilson(100, 1000);
+    expect(a).toBeLessThan(0.1);
+    expect(b).toBeGreaterThan(0.1);
+    expect(d - c).toBeLessThan(b - a);
+  });
+  it("szansa na wygraną: równe próby dają ok. 50%, wyraźna różnica blisko 100%", () => {
+    const x = { top: 10000, clicks: 0, buys: 50, revenue: 0 };
+    expect(chanceBetter(x, x, "perMille")).toBeCloseTo(0.5, 2);
+    expect(chanceBetter(x, { ...x, buys: 100 }, "perMille")!).toBeGreaterThan(0.99);
+  });
+  it("SRM: 56/44 przy dużej próbie to p < 0,001, 50/50 nie", () => {
+    expect(srmPValue(5600, 4400)).toBeLessThan(0.001);
+    expect(srmPValue(5000, 5000)).toBeGreaterThan(0.9);
+  });
+});
+
+describe("rundy", () => {
+  it("każda runda ma prawdę, a decyzja i typ z prawdy są na liście opcji", () => {
+    for (const r of ROUNDS) {
+      const t = TRUTH[r.id];
+      expect(t, r.id).toBeDefined();
+      expect(r.decisions.map((d) => d.id)).toContain(t.decision);
+      expect(r.predictions.map((d) => d.id)).toContain(t.prediction);
+      for (const q of r.questions) expect(t.answers[q.id], `${r.id}:${q.id}`).toBeDefined();
+    }
+  });
+
+  it("dane są deterministyczne i prefiks się nie zmienia", () => {
+    const r = race("klik-czy-zakup");
+    const a = playData(r, 42, 5) as RaceData;
+    const b = playData(r, 42, 10) as RaceData;
+    expect(b.days.slice(0, 5)).toEqual(a.days);
+  });
+
+  it("klik czy zakup: A ma wyższy CTR, a B do 10. dnia zwykle ma ≥ 95% szansy na niższy koszt zakupu", () => {
+    const r = race("klik-czy-zakup");
+    let sure = 0;
+    for (const s of seeds) {
+      const d = playData(r, s, 10) as RaceData;
+      const A = cumulative(d, "A", 10, null);
+      const B = cumulative(d, "B", 10, null);
+      expect(metric(A, "ctr", 24)!).toBeGreaterThan(metric(B, "ctr", 24)!);
+      if ((chanceBetter(A, B, "perMille") ?? 0) >= 0.95) sure++;
+    }
+    expect(sure / seeds.length).toBeGreaterThan(0.85);
+  });
+
+  it("test A/A: w części przebiegów ktoś „wygrywa” na ≥ 90% w pierwszych dniach (pułapka podglądania)", () => {
+    const r = race("aa");
+    let fake = 0;
+    for (const s of seeds) {
+      const d = playData(r, s, 14) as RaceData;
+      for (let day = 2; day <= 6; day++) {
+        const p = chanceBetter(cumulative(d, "A", day, null), cumulative(d, "A2", day, null), "perMille") ?? 0.5;
+        if (p >= 0.9 || p <= 0.1) {
+          fake++;
+          break;
+        }
+      }
+    }
+    expect(fake).toBeGreaterThan(seeds.length * 0.1);
+  });
+
+  it("segmenty: razem prawie remis, a w segmentach do 10. dnia zwykle wyraźna różnica", () => {
+    const r = race("segmenty");
+    const t = TRUTH.segmenty as RaceTruth;
+    let sure = 0;
+    for (const s of seeds) {
+      const d = playData(r, s, 10) as RaceData;
+      const all = metric(cumulative(d, "A", 10, null), "perMille", 24)! / metric(cumulative(d, "B", 10, null), "perMille", 24)!;
+      expect(Math.abs(all - 1)).toBeLessThan(0.45);
+      if ((confidenceAt(r, t, d) ?? 0) >= 0.95) sure++;
+    }
+    expect(sure / seeds.length).toBeGreaterThan(0.7);
+  });
+
+  it("SRM: B dostaje ok. 44% wejść, a jego konwersja wygląda na wyższą", () => {
+    const r = race("srm");
+    const d = playData(r, 7, 5) as RaceData;
+    const A = cumulative(d, "A", 5, null);
+    const B = cumulative(d, "B", 5, null);
+    expect((B.top / (A.top + B.top)) * 100).toBeGreaterThan(42);
+    expect((B.top / (A.top + B.top)) * 100).toBeLessThan(46);
+    expect(srmPValue(A.top, B.top)).toBeLessThan(0.001);
+  });
+
+  it("przy planie 50/50 test podziału ruchu rzadko podnosi alarm (≤ 5% przebiegów przy p < 0,01)", () => {
+    for (const id of ["klik-czy-zakup", "segmenty", "dostawa"]) {
+      const r = race(id);
+      let alarms = 0;
+      for (const s of seeds) {
+        const d = playData(r, s, r.maxDays) as RaceData;
+        if (srmPValue(cumulative(d, "A", r.maxDays, null).top, cumulative(d, "B", r.maxDays, null).top) < 0.01) alarms++;
+      }
+      expect(alarms / seeds.length, id).toBeLessThanOrEqual(0.05);
+    }
+  });
+
+  it("dostawa: B ma więcej zakupów i niższy koszyk, a przychód na 1000 wyświetleń średnio taki sam", () => {
+    const r = race("dostawa");
+    let more = 0;
+    let lowerAov = 0;
+    let ratio = 0;
+    for (const s of seeds) {
+      const d = playData(r, s, 21) as RaceData;
+      const A = cumulative(d, "A", 21, null);
+      const B = cumulative(d, "B", 21, null);
+      if (B.buys > A.buys) more++;
+      if (metric(B, "aov", 24)! < metric(A, "aov", 24)!) lowerAov++;
+      ratio += metric(B, "revMille", 24)! / metric(A, "revMille", 24)!;
+    }
+    expect(more / seeds.length).toBeGreaterThan(0.85);
+    expect(lowerAov / seeds.length).toBeGreaterThan(0.95);
+    expect(Math.abs(ratio / seeds.length - 1)).toBeLessThan(0.05);
+  });
+
+  it("wykresy: B traci najwięcej widzów w 9. sekundzie, CPA przebija cel w 5. tygodniu", () => {
+    for (const s of seeds.slice(0, 20)) {
+      const hook = playData(roundById("haczyk")!, s, 0) as ChartData;
+      const fat = playData(roundById("zmeczenie")!, s, 0) as ChartData;
+      const st: PlayState = { ...EMPTY_STATE, prediction: "B", decision: "B", answers: {} };
+      const g = gradePlay(roundById("haczyk")!, st, s);
+      expect(g.key.bdrop).toBe(9);
+      expect(hook.kind).toBe("chart");
+      const g2 = gradePlay(roundById("zmeczenie")!, { ...EMPTY_STATE, decision: "w4", answers: {} }, s);
+      expect(g2.key.week).toBe(5);
+      expect(fat.kind).toBe("chart");
+    }
+  });
+
+  it("wzorcowy gracz (czeka na 95% pewności i minimalną długość testu) zdobywa średnio ≥ 95 pkt w każdej rundzie", () => {
+    for (const r of ROUNDS) {
+      const t = TRUTH[r.id];
+      let sum = 0;
+      for (const s of seeds.slice(0, 20)) {
+        let day = 0;
+        if (r.kind === "race") {
+          const rt = t as RaceTruth;
+          day = rt.minDays ?? 1;
+          while (day < r.maxDays && rt.confidence && (confidenceAt(r, rt, playData(r, s, day) as RaceData) ?? 1) < 0.95) day++;
+        }
+        const base: PlayState = { ...EMPTY_STATE, prediction: t.prediction, decision: t.decision, day, stopped: true, answers: {} };
+        const key = gradePlay(r, base, s).key;
+        const g = gradePlay(r, { ...base, answers: key }, s);
+        expect(g.max, r.id).toBe(100);
+        sum += g.points;
+      }
+      expect(sum / 20, r.id).toBeGreaterThanOrEqual(95);
+    }
+  });
+
+  it("„brak różnicy” w teście A/A po 2 dniach to połowa punktów za decyzję", () => {
+    const g = gradePlay(race("aa"), { ...EMPTY_STATE, decision: "same", day: 2, stopped: true, answers: {} }, 9);
+    expect(g.lines.find((l) => l.id === "decision")!.earned).toBe(38);
+  });
+
+  it("trafny zwycięzca przy słabych danych dostaje połowę punktów za decyzję", () => {
+    const r = race("klik-czy-zakup");
+    const g = gradePlay(r, { ...EMPTY_STATE, prediction: "B", decision: "B", day: 1, stopped: true, answers: {} }, 5);
+    const line = g.lines.find((l) => l.id === "decision")!;
+    if ((g.confidence ?? 1) < 0.95) expect(line.earned).toBe(25);
+  });
+});
+
+describe("analityka prowadzącego", () => {
+  it("liczy decyzje, dni zatrzymania, intuicję i fałszywych zwycięzców", async () => {
+    const { roundInsights } = await import("./insights");
+    const r = race("klik-czy-zakup");
+    const mk = (playerId: number, prediction: string, decision: string, day: number) => {
+      const base: PlayState = { ...EMPTY_STATE, prediction, decision, day, stopped: true, answers: {} };
+      return { playerId, state: { ...base, result: gradePlay(r, base, 1000 + playerId) } };
+    };
+    const plays = [mk(1, "B", "B", 12), mk(2, "A", "B", 12), mk(3, "A", "A", 3), mk(4, "B", "A", 2), { playerId: 5, state: { ...EMPTY_STATE, prediction: "A", day: 4 } }];
+    const ins = roundInsights(r, plays);
+    expect(ins.started).toBe(5);
+    expect(ins.finished).toBe(4);
+    expect(ins.correctDecisionPct).toBe(50);
+    expect(ins.correctPredictionPct).toBe(40);
+    expect(ins.decisions.find((d) => d.id === "B")).toMatchObject({ count: 2, right: true });
+    expect(ins.intuition).toEqual({ bothRight: 1, dataFixed: 1, dataMisled: 1, bothWrong: 1 });
+    expect(ins.stopDays.find((d) => d.day === 12)).toEqual({ day: 12, right: 2, wrong: 0 });
+    expect(ins.falseWinners).toBeGreaterThanOrEqual(2);
+    expect(ins.avgDay).toBe(7.3);
+  });
+});
+
+describe("deck asm-cw-3", () => {
+  it("odnośnik każdej rundy prowadzi do slajdu z jej omówieniem", async () => {
+    const { readFileSync } = await import("node:fs");
+    const raw = readFileSync("content/decks/asm-cw-3.mdx", "utf8");
+    const body = raw.replace(/^---\n[\s\S]*?\n---\n/, "");
+    const slides = body.split(/\n---\n/);
+    for (const r of ROUNDS) {
+      expect(r.slide?.deck, r.id).toBe("asm-cw-3");
+      expect(slides[r.slide!.slide - 1], r.id).toContain(`Runda ${r.n} · omówienie`);
+    }
+  });
+});

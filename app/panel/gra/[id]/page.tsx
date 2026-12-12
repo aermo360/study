@@ -2,6 +2,7 @@ import { GtmPanel } from "@/components/gtm/panel/GtmPanel";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { AbPanel } from "@/components/abtest/panel/AbPanel";
 import { AdsPanel } from "@/components/ads/panel/AdsPanel";
 import { AgencyPanel } from "@/components/agency/AgencyPanel";
 import { AutoPanel } from "@/components/auto/panel/AutoPanel";
@@ -194,6 +195,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
       {pack.kind === "gtm" && <GtmPanel gameId={gameId} players={players} />}
       {pack.kind === "auto" && <AutoPanel gameId={gameId} players={players} />}
       {pack.kind === "content" && <ContentPanel gameId={gameId} players={players} />}
+      {pack.kind === "abtest" && <AbPanel gameId={gameId} players={players} />}
 
       {pack.kind === "quest" && (
         <Card title="Co sprawia problem" i={3} aside="Odsetek błędów, kilku prób i podpowiedzi">

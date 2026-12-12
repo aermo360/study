@@ -9,6 +9,7 @@ import { availablePacks, packMeta } from "@/lib/game/packs";
 import { tasksOf } from "@/lib/game/packs/tasks";
 import { CLIENTS } from "@/lib/agency/clients";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
+import { ROUNDS as AB_ROUNDS } from "@/lib/abtest/rounds";
 import { AUTO_SCENARIO_LIST } from "@/lib/auto/scenarios";
 import { CONTENT_SCENARIO_LIST } from "@/lib/content/server";
 import { GTM_SCENARIO_LIST } from "@/lib/gtm/scenarios";
@@ -40,6 +41,9 @@ export default async function GamesPage() {
     if (p.kind === "content") {
       return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: CONTENT_SCENARIO_LIST.length, minutes: CONTENT_SCENARIO_LIST.reduce((s, x) => s + x.minutes, 0) };
     }
+    if (p.kind === "abtest") {
+      return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: AB_ROUNDS.length, minutes: p.defaultMinutes };
+    }
     const main = tasksOf(p.id).filter((t) => !t.rematch);
     return { id: p.id, kind: p.kind, name: p.name, course: p.course, defaultTitle: p.defaultTitle, defaultMinutes: p.defaultMinutes, teamNames: p.teamNames, tasks: main.length, minutes: Math.round(main.reduce((s, t) => s + t.minutes, 0)) };
   });
@@ -48,7 +52,7 @@ export default async function GamesPage() {
     <>
       <PageTitle
         eyebrow="Gry na zajęcia"
-        sub={packs.map((p) => `${p.name}: ${p.tasks} ${p.kind === "sim" || p.kind === "gtm" || p.kind === "auto" || p.kind === "content" ? "scenariusze" : "zadań"}, ok. ${p.minutes} min`).join(" · ")}
+        sub={packs.map((p) => `${p.name}: ${p.tasks} ${p.kind === "sim" || p.kind === "gtm" || p.kind === "auto" || p.kind === "content" ? "scenariusze" : p.kind === "abtest" ? "rund" : "zadań"}, ok. ${p.minutes} min`).join(" · ")}
         actions={
           <Link href="/panel/gra/sprawdz" className="btn btn-ghost">
             Sprawdź bank zadań

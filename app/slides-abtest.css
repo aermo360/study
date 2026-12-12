@@ -1,0 +1,112 @@
+/*
+   slides-abtest.css — wykresy do decku o testach A/B (components/slides/abtest.tsx).
+   Tylko tokeny --uni-*: wariant A = --uni-fg, wariant B = --uni-brand, przekroczenie celu = --uni-bad.
+*/
+.abf-wrap {
+  margin: 0.4em 0 0;
+  width: 100%;
+}
+.abf {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  font-family: var(--slide-font-body, inherit);
+}
+.abf-caption {
+  margin-top: 0.4em;
+  font-size: 0.7em;
+  color: var(--uni-muted);
+}
+.abf-grid {
+  stroke: var(--uni-rule);
+  stroke-width: 1.5;
+}
+.abf-axis {
+  fill: var(--uni-muted);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.abf-axis--strong {
+  fill: var(--uni-fg);
+  font-weight: 700;
+}
+.abf-group {
+  fill: var(--uni-fg);
+  font-size: 22px;
+  font-weight: 700;
+}
+.abf-label {
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--uni-fg);
+}
+.abf-label--b {
+  fill: var(--uni-brand);
+}
+.abf-value {
+  fill: var(--uni-fg);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.abf-value--small {
+  font-size: 18px;
+}
+.abf-callout {
+  fill: var(--uni-fg);
+  font-size: 22px;
+  font-weight: 700;
+}
+.abf-ref {
+  stroke: var(--uni-muted);
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+}
+.abf-ref-text {
+  fill: var(--uni-muted);
+  font-size: 20px;
+  font-weight: 700;
+}
+.abf-line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.abf-line--a {
+  stroke: var(--uni-fg);
+}
+.abf-line--b {
+  stroke: var(--uni-brand);
+}
+.abf-ci {
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+.abf-ci--a {
+  stroke: var(--uni-fg);
+}
+.abf-ci--b {
+  stroke: var(--uni-brand);
+}
+.abf-dot {
+  stroke: var(--uni-bg);
+  stroke-width: 3;
+}
+.abf-dot--a {
+  fill: var(--uni-fg);
+}
+.abf-dot--b {
+  fill: var(--uni-brand);
+}
+.abf-dot--bad {
+  fill: var(--uni-bad);
+}
+.abf-bar--a {
+  fill: var(--uni-fg);
+}
+.abf-bar--b {
+  fill: var(--uni-brand);
+}

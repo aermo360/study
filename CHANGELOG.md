@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.86.0] - 2026-12-12
+
+### Added
+- Gra „Wyścig wariantów” (paczka `abtest`, kurs Analityka social media): 7 rund testów A/B dla marki Lumi.
+  - Każda runda: makiety wariantów (rolka, post, strona), typ na oko, potem dane. W wyścigu dzień po dniu: metryki narastająco z pasmem przedziału 95%, wskaźnik „szansa, że B jest lepsze” i jego historia, podział ruchu z testem chi², segmenty, tabela liczb, wydany budżet. Na koniec decyzja, pytania liczbowe i odsłona prawdy z linkiem do slajdu.
+  - Rundy: haczyk rolki (krzywa utrzymania, klik w wykres), CTR kontra koszt zakupu, test A/A i podglądanie, segmenty i paradoks Simpsona, zły podział ruchu (SRM), metryka ochronna (darmowa dostawa), zmęczenie kreacji.
+  - Dane deterministyczne z ziarna (sesja, gracz, runda), prawda i ocena tylko na serwerze. Punkty: typ, decyzja (połowa przy szansie poniżej 95% albo za krótkim teście), odpowiedzi, oszczędność budżetu; ranking drużyn.
+  - Panel prowadzącego: otwieranie rund po kolei, odsłona wybranej rundy na rzutniku, analityka na żywo (ukończenia, trafne decyzje i typy, średni dzień zatrzymania, fałszywi zwycięzcy, mediana szansy przy stopie, rozkład decyzji i typów, histogram dni zatrzymania, intuicja kontra dane, trafność pytań, automatyczne punkty „Do omówienia”), tabela wyników graczy i eksport CSV.
+  - Migracja `0024_abtest`: tabele `abtest_plays` i `abtest_session_config`, gra `abtest` w ograniczeniu `game_sessions_game`.
+- Prezentacja „Analityka social media · Ćw. 3 · Wyścig wariantów: testy A/B” (`asm-cw-3`, 23 slajdy): metryka główna i ochronna, szum i przedział ufności, szansa na wygraną (próg 95%, w Meta 65% według poradników), zasady gry, omówienie każdej rundy z wykresem z tego samego silnika co gra, lejek i koszt zakupu, wielkość próby i MDE, test A/B w Meta, próbne rolki na Instagramie, lista kontrolna, zadanie „Plan testu dla marki”.
+- Wykresy do slajdów `AbFigure` (przedziały, podglądanie, Simpson, lejek, krzywa utrzymania, zmęczenie kreacji) w tokenach `--uni-*`.
+
 ## [0.85.0] - 2026-12-12
 
 ### Added

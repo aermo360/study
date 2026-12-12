@@ -15,6 +15,7 @@ import {
   timestamp,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import type { PlayState as AbPlayState } from "../lib/abtest/model";
 import type { Campaign, Decision, Grade } from "../lib/ads/model";
 import type { AutoDoc, AutoVersion } from "../lib/auto/model";
 import type { ContentDoc } from "../lib/content/model";
@@ -186,7 +187,7 @@ export const gameSessions = pgTable(
     // 0 = bez limitu czasu (lib/game/clock.ts).
     check("game_sessions_duration", sql`${t.durationMin} = 0 OR ${t.durationMin} BETWEEN 5 AND 720`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
-    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm', 'auto', 'content')`),
+    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm', 'auto', 'content', 'abtest')`),
     check("game_sessions_team_mode", sql`${t.teamMode} IN ('fixed', 'open')`),
     check("game_sessions_max_teams", sql`${t.maxTeams} BETWEEN 1 AND 12`),
   ],
@@ -560,6 +561,39 @@ export const autoSessionConfig = pgTable("auto_session_config", {
     .primaryKey()
     .references(() => gameSessions.id, { onDelete: "cascade" }),
   scenarios: text("scenarios").array().notNull().default(sql`'{}'::text[]`),
+  rev: integer("rev").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** „Wyścig wariantów” (paczka „abtest”): przebieg rundy ucznia (typ, dzień testu, decyzja, odpowiedzi, wynik). */
+export const abtestPlays = pgTable(
+  "abtest_plays",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    playerId: integer("player_id")
+      .notNull()
+      .references(() => gamePlayers.id, { onDelete: "cascade" }),
+    roundId: text("round_id").notNull(),
+    state: jsonb("state").$type<AbPlayState>().notNull(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("abtest_plays_player_round_idx").on(t.playerId, t.roundId), index("abtest_plays_session_idx").on(t.sessionId)],
+);
+
+/** Rundy „Wyścigu wariantów” w sesji: kolejność, ile jest odblokowanych i czy prowadzący pokazał już prawdę na rzutniku. */
+export const abtestSessionConfig = pgTable("abtest_session_config", {
+  sessionId: integer("session_id")
+    .primaryKey()
+    .references(() => gameSessions.id, { onDelete: "cascade" }),
+  rounds: text("rounds").array().notNull().default(sql`'{}'::text[]`),
+  unlocked: integer("unlocked").notNull().default(1),
+  // Runda, której prawdę prowadzący odsłonił na rzutniku (null = żadna).
+  revealed: text("revealed"),
   rev: integer("rev").notNull().default(0),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });

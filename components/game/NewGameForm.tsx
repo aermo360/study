@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Field, btnCls } from "@/components/panel/ui";
 
-export type PackChoice = { id: string; kind: "quest" | "sim" | "agency" | "gtm" | "auto" | "content"; name: string; course: string; defaultTitle: string; defaultMinutes: number; teamNames: string[]; tasks: number; minutes: number };
+export type PackChoice = { id: string; kind: "quest" | "sim" | "agency" | "gtm" | "auto" | "content" | "abtest"; name: string; course: string; defaultTitle: string; defaultMinutes: number; teamNames: string[]; tasks: number; minutes: number };
 
 /** Formularz nowej gry: wybór gry podstawia domyślny tytuł, czas i nazwy drużyn. */
 export function NewGameForm({
@@ -35,7 +35,7 @@ export function NewGameForm({
                 }} /> {p.name}
             </span>
             <span className="text-xs text-muted">
-              {p.course} · {p.tasks} {p.kind === "sim" || p.kind === "gtm" || p.kind === "auto" || p.kind === "content" ? "scenariuszy" : p.kind === "agency" ? "klientów" : "zadań"}, ok. {p.minutes} min
+              {p.course} · {p.tasks} {p.kind === "sim" || p.kind === "gtm" || p.kind === "auto" || p.kind === "content" ? "scenariuszy" : p.kind === "agency" ? "klientów" : p.kind === "abtest" ? "rund" : "zadań"}, ok. {p.minutes} min
             </span>
           </label>
         ))}

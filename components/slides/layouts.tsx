@@ -3,6 +3,7 @@ import { storyComponents } from "./story";
 import { practiceComponents } from "./practice";
 import { webComponents } from "./web";
 import { ppcComponents } from "./ppc";
+import { abtestComponents } from "./abtest";
 import { UniLogos } from "./UniLogos";
 
 /**
@@ -245,6 +246,7 @@ export const slideComponents = {
   ...practiceComponents,
   ...webComponents,
   ...ppcComponents,
+  ...abtestComponents,
   TitleSlide,
   Section,
   Topic,

@@ -7,6 +7,7 @@ import "./gtm.css";
 import "./gtm-site.css";
 import "./auto.css";
 import "./content.css";
+import "./abtest.css";
 
 export const metadata: Metadata = {
   title: "Bitwa · gra drużynowa z zajęć",
