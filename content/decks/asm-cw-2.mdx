@@ -1,0 +1,582 @@
+---
+title: "Analityka social media · Ćw. 2 · Tagi u siebie, wywiad u konkurencji"
+footer: "Analityka social media · ćwiczenia 2"
+course: Analityka social media
+folder: Analityka social media
+order: 2
+description: "Dwa razy 90 minut. Część 1: powtórka Menedżera tagów od wklejenia kontenera na stronę, potem zadanie „GA4 od zera” w symulatorze. Część 2: wywiad o konkurencji z darmowych narzędzi (Biblioteka reklam Meta, TikTok Creative Center, biblioteka reklam TikToka, Google Trends) i analiza komentarzy z AI, praca w parach nad kartą marki."
+---
+
+<TitleSlide
+  title="Tagi u siebie, wywiad u konkurencji"
+  badge="Ćwiczenia 2"
+  subtitle="Analityka social media"
+  meta="Część 1: Menedżer tagów od zera | Część 2: co robi konkurencja"
+/>
+
+<Notes>
+**O czym mówisz:** dwie części. W pierwszej wracamy do Menedżera tagów, tym razem od samego początku, czyli od wklejenia kodu na stronę. To nasze dane: co robią ludzie na naszej stronie. W drugiej patrzymy na dane, które konkurencja pokazuje sama, często nie wiedząc o tym: reklamy, ich zasięg, odbiorców i komentarze.
+
+**Co widać:** tytuł i dwie części zajęć.
+
+**Pojęcia:** analityka social media to zbieranie i interpretowanie danych o działaniach marki w mediach społecznościowych: z własnych narzędzi (statystyki profilu, GA4, menedżery reklam) i z danych publicznych (biblioteki reklam, trendy, komentarze).
+
+**Czas:** 1 minuta.
+</Notes>
+
+---
+
+<Head kicker="Plan">Co dziś robimy</Head>
+
+<Agenda>
+  <AgendaItem title="Tag Manager jeszcze raz" note="Od kodu na stronie do zdarzenia w GA4, krok po kroku" />
+  <AgendaItem title="Zadanie: GA4 od zera" note="Symulator, sklep Lumi, ok. 45 minut" />
+  <AgendaItem title="Wywiad o konkurencji" note="Biblioteki reklam, TikTok Creative Center, Google Trends, AI" />
+  <AgendaItem title="Karta marki" note="Praca w parach i krótkie prezentacje" />
+</Agenda>
+
+<Notes>
+**O czym mówisz:** pierwsze dwa punkty to pierwsze zajęcia, dwa kolejne to drugie. Zadanie z Menedżera tagów było ostatnio trudne, więc dziś robimy je jeszcze raz, wolniej i od początku. Pierwsze kroki zrobimy razem na rzutniku.
+
+**Co widać:** cztery punkty planu.
+
+**Czas:** 1 minuta.
+</Notes>
+
+---
+
+<Section number="01" title="Tag Manager jeszcze raz" note="Od kodu na stronie do zdarzenia w GA4" />
+
+<Notes>
+**O czym mówisz:** zaczynamy od powtórki. Cel tej części: każdy ma wyjść z działającym kontenerem i rozumieć, skąd w GA4 biorą się zdarzenia.
+
+**Czas:** 15 sekund.
+</Notes>
+
+---
+
+<Head kicker="Powtórka">Menedżer tagów w trzech klockach</Head>
+
+<Tools>
+  <Tool name="Tag" tag="CO">Co wysłać i dokąd, np. zdarzenie social_click do GA4.</Tool>
+  <Tool name="Reguła" tag="KIEDY">Kiedy tag ma się uruchomić, np. kliknięcie linku do Instagrama.</Tool>
+  <Tool name="Zmienna" tag="SKĄD">Skąd wziąć wartość, np. adres klikniętego linku.</Tool>
+</Tools>
+
+<Notes>
+**O czym mówisz:** cały Menedżer tagów to trzy pytania. Co wysłać (tag), kiedy (reguła) i skąd wziąć dane (zmienna). Każde zdanie z planu pomiaru da się przełożyć na te trzy klocki. Przykład: „gdy ktoś kliknie link do Instagrama, wyślij do GA4 zdarzenie social_click z adresem linku” to tag zdarzenia GA4, reguła kliknięcia z warunkiem na adres i zmienna Click URL.
+
+**Co widać:** trzy karty: tag, reguła i zmienna, z pytaniem, na które odpowiada każda.
+
+**Pojęcia:** Google Tag Manager (GTM, po polsku Menedżer tagów Google) to narzędzie, które pozwala dodawać kody pomiarowe do strony bez zmieniania jej kodu za każdym razem. Tag to fragment kodu wysyłający dane, np. tag Google (GA4) albo piksel Meta. Reguła (ang. trigger, w polskim interfejsie „reguła”) to warunek uruchomienia tagu.
+
+**Pułapki:** w polskim GTM trigger nazywa się „reguła”, a w wielu kursach po angielsku „trigger”. To to samo.
+
+**Czas:** 2 minuty.
+</Notes>
+
+---
+
+<Head kicker="Powtórka">Od strony do raportu</Head>
+
+<NodeFlow nodes="Kod kontenera:wklejony raz w szablon strony|Kontener GTM:tagi, reguły, zmienne|Tag:uruchamia się według reguły|GA4, Meta, TikTok:odbierają zdarzenia" />
+
+Kod kontenera wkleja się **raz**. Wszystkie kolejne zmiany robisz już w Menedżerze tagów, bez ruszania strony.
+
+<Notes>
+**O czym mówisz:** pokaż drogę danych. Na stronie jest jeden kod, kod kontenera. Ten kod ładuje z serwerów Google aktualną wersję kontenera ze wszystkimi tagami. Gdy reguła jest spełniona, tag wysyła zdarzenie do GA4, do Meta albo do TikToka. Dzięki temu marketer dodaje nowy pomiar bez programisty: zmienia kontener i publikuje.
+
+**Co widać:** schemat w czterech krokach od kodu na stronie do narzędzi, które odbierają dane.
+
+**Pojęcia:** kontener to „pudełko” w GTM, w którym trzymasz tagi, reguły i zmienne jednej strony. Ma identyfikator w formacie GTM-XXXXXXX. Publikacja tworzy nową wersję kontenera, którą zobaczą odwiedzający.
+
+**Pułapki:** bez publikacji zmiany widzisz tylko w podglądzie. Odwiedzający stronę ich nie dostają.
+
+**Czas:** 2 minuty.
+</Notes>
+
+---
+
+<Head kicker="Krok 0">Kontener na stronie</Head>
+
+<TwoCol>
+<Col label="Kod 1: script">
+
+- Administracja → **Zainstaluj Menedżera tagów**
+- Wklej **jak najwyżej w sekcji head**
+- To on ładuje kontener i wszystkie tagi
+
+</Col>
+<Col label="Kod 2: noscript" alt>
+
+- Wklej **zaraz po otwarciu body**
+- Działa, gdy przeglądarka ma wyłączony JavaScript
+- W symulatorze: widok **„Kod strony”**
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** to krok, od którego zaczyna się każde wdrożenie. GTM daje dwa fragmenty kodu. Pierwszy (script) idzie wysoko do sekcji head, żeby kontener wczytał się jak najwcześniej i nie gubił odsłon osób, które szybko wychodzą. Drugi (noscript) idzie zaraz po znaczniku otwierającym body. W prawdziwym sklepie robi to programista, wtyczka (np. w WordPressie albo WooCommerce) albo pole „kod w nagłówku” w panelu sklepu. W symulatorze robisz to sam w edytorze motywu, w widoku „Kod strony”: są tam dwa komentarze „Tu wklej…”.
+
+**Co widać:** dwie kolumny: gdzie wkleić pierwszy kod (head) i drugi (body).
+
+**Pojęcia:** head to niewidoczna część strony z ustawieniami i skryptami. Body to część, którą widać. Noscript to znacznik HTML z treścią dla przeglądarek bez JavaScriptu. Szablon (motyw) strony to plik wspólny dla wszystkich podstron, więc kod wklejony raz działa wszędzie.
+
+**Pułapki:** kod wklejony tylko na stronie głównej nie zmierzy reszty strony. Wklejaj w szablon. Drugi częsty błąd: dwa kontenery albo kontener i osobno wklejony tag GA4, przez co odsłony liczą się podwójnie.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="Test">Sprawdź, zanim opublikujesz</Head>
+
+1. **Podgląd** → wpisz adres strony → **Połącz**
+2. Tag Assistant ma znaleźć kontener **GTM-…**
+3. Klikaj po stronie jak użytkownik: blog, link do Instagrama, newsletter
+4. Po lewej lista zdarzeń, po prawej **które tagi się uruchomiły**, a które nie
+5. Dopiero gdy wszystko się zgadza: **Prześlij → Opublikuj**
+
+<Notes>
+**O czym mówisz:** podgląd to najważniejszy przycisk w Menedżerze tagów. Uruchamia stronę z Twoją nieopublikowaną wersją kontenera i pokazuje, co się dzieje przy każdym kliknięciu. Jeśli Tag Assistant nie znajduje kontenera, to znaczy, że kod nie jest wklejony albo wklejony z błędem. Wtedy nie ma sensu szukać błędów w tagach.
+
+**Co widać:** pięć kroków testu, od połączenia do publikacji.
+
+**Pojęcia:** Tag Assistant to narzędzie Google, które w trybie podglądu pokazuje zdarzenia na stronie i tagi, które się uruchomiły („Tags Fired”) albo nie („Tags Not Fired”). W GA4 odpowiednikiem jest DebugView (Administracja → DebugView), gdzie zdarzenia z podglądu widać na żywo.
+
+**Pułapki:** w symulatorze druga publikacja obniża maksimum punktów o 10%. Najpierw podgląd, potem publikacja.
+
+**Czas:** 2 minuty.
+</Notes>
+
+---
+
+<Head kicker="Uwaga">Najczęstsze potknięcia</Head>
+
+<Tools>
+  <Tool name="Brak kontenera">Tag Assistant nic nie widzi: kod nie jest w head albo ma literówkę w identyfikatorze.</Tool>
+  <Tool name="Za szeroka reguła">„Wszystkie kliknięcia” bez warunku: social_click przy każdym kliknięciu.</Tool>
+  <Tool name="Brak zmiennej">Click URL nie ma na liście warunków, bo zmienna wbudowana jest wyłączona.</Tool>
+  <Tool name="Brak publikacji">W podglądzie działa, a w GA4 pusto: kontener nie został opublikowany.</Tool>
+</Tools>
+
+<Notes>
+**O czym mówisz:** te cztery błędy widziałeś najczęściej na poprzednich zajęciach. Powiedz je na głos przed zadaniem. Gdy ktoś się zatnie, pierwsze pytanie brzmi: czy Tag Assistant widzi kontener? Drugie: czy reguła ma warunek? Trzecie: czy zmienna jest włączona?
+
+**Co widać:** cztery karty z objawem i przyczyną.
+
+**Pojęcia:** zmienne wbudowane (Click URL, Click Text, Form ID i inne) GTM ma gotowe, ale trzeba je włączyć: Zmienne → Zmienne wbudowane → Skonfiguruj.
+
+**Czas:** 2 minuty.
+</Notes>
+
+---
+
+<Head kicker="Start">Jak dołączyć</Head>
+
+1. Wejdź na **study.growthhacking.pl/gra**
+2. Wpisz **kod z rzutnika**, podaj nick, wybierz grupę
+3. **Zapisz PIN**: z nim wrócisz z innego komputera
+4. Otwórz zadanie **„GA4 od zera”** i przeczytaj brief i plan pomiaru
+5. Pierwsze dwa kroki robimy **razem**, potem każdy sam
+
+<Notes>
+**O czym mówisz:** każdy pracuje we własnym kontenerze, zapisywanym automatycznie. Ocena sprawdza, co tagi naprawdę wysłały na kilku ścieżkach po stronie Lumi. Lumi to wymyślona marka świec sojowych z Krakowa: strona z linkiem w bio, blog, newsletter i mały sklep.
+
+**Co widać:** pięć kroków dołączenia do gry.
+
+**Pułapki:** przed zajęciami załóż w panelu grę z zestawem „Analityka social media” i wyświetl kod na rzutniku. Zadanie „GA4 od zera” zaczyna się teraz od pustej strony bez kodu kontenera.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Exercise title="Zadanie · GA4 od zera" time="45 min" result="Kontener wklejony na stronę i opublikowany: page_view na każdej stronie, social_click z platform i link_url, generate_lead z newslettera.">
+
+1. **Razem:** Administracja → Zainstaluj Menedżera tagów, wklej oba kody w **„Kod strony”**.
+2. **Razem:** zmienna **Stała** z identyfikatorem pomiaru i **tag Google** na „Wszystkie strony”.
+3. Włącz zmienne **Click URL** i **Form ID**.
+4. **social_click** na „Kliknięcie – tylko linki” z warunkiem na Click URL.
+5. **generate_lead** na „Przesłanie formularza” newslettera.
+6. **Podgląd**, potem **opublikuj**.
+
+</Exercise>
+
+<Notes>
+**O czym mówisz:** pierwsze dwa kroki pokazujesz na rzutniku, studenci powtarzają u siebie. Po kroku 1 sprawdźcie razem podgląd: Tag Assistant powinien znaleźć kontener GTM-LUMI4K8. Po kroku 2 w podglądzie widać tag Google przy każdej odsłonie. Dalej każdy sam, z przyciskiem „Sprawdź postęp”, który pokazuje zrobione kroki.
+
+**Co widać:** sześć kroków zadania, dwa pierwsze oznaczone „Razem”, i efekt.
+
+**Pojęcia:** zmienna Stała przechowuje identyfikator pomiaru GA4 (G-…), żeby nie wpisywać go ręcznie w każdym tagu. social_click to nazwa własnego zdarzenia z planu pomiaru. generate_lead to zalecane zdarzenie GA4 dla pozyskania kontaktu.
+
+**Pułapki:** Click URL nie wystarczy jako jedyny warunek tekstowy: link w artykule ma tekst „nasz Instagram”, a w stopce „Instagram”. Dlatego warunek idzie na adres, a nie na tekst. Reguła „Wszystkie formularze” złapie też zamówienie w sklepie.
+
+**Czas:** 45 minut.
+</Notes>
+
+---
+
+<Exercise title="Dla szybszych · Zakup w GA4" time="25 min" result="view_item, add_to_cart, begin_checkout i purchase z przychodem i produktami.">
+
+1. Zobacz w podglądzie zakładkę **Warstwa danych** na stronie produktu.
+2. **Reguły zdarzeń niestandardowych** dla view_item, add_to_cart, begin_checkout i purchase.
+3. Tagi zdarzeń GA4 z włączonym **wysyłaniem danych e-commerce**.
+4. Przejdź zakup w podglądzie, potem **opublikuj**.
+
+</Exercise>
+
+<Notes>
+**O czym mówisz:** zadanie dodatkowe dla osób, które skończyły. Sklep Lumi sam wypycha do warstwy danych zdarzenia zakupowe, wystarczy je odebrać.
+
+**Co widać:** cztery kroki zadania o lejku zakupowym.
+
+**Pojęcia:** warstwa danych (dataLayer) to miejsce, w którym strona zostawia informacje dla Menedżera tagów, np. „ktoś kupił zestaw za 149 zł”. Reguła zdarzenia niestandardowego uruchamia tag, gdy w warstwie danych pojawi się zdarzenie o danej nazwie.
+
+**Czas:** do końca zajęć.
+</Notes>
+
+---
+
+<Section number="02" title="Wywiad o konkurencji" note="Dane, które inne marki pokazują same" />
+
+<Notes>
+**O czym mówisz:** początek drugich zajęć. GA4 mówi, co dzieje się u nas. Ale analityka social media to też pytanie: co robią inni i co im działa? Część tych danych jest publiczna, bo platformy muszą je pokazywać.
+
+**Czas:** 15 sekund.
+</Notes>
+
+---
+
+<Head kicker="Narzędzia">Dane, które konkurencja pokazuje sama</Head>
+
+<Tools>
+  <Tool name="Biblioteka reklam Meta" url="facebook.com/ads/library">Wszystkie aktywne reklamy marki na Facebooku i Instagramie. W UE także zasięg i odbiorcy.</Tool>
+  <Tool name="TikTok Creative Center" url="ads.tiktok.com/business/creativecenter">Najlepsze reklamy w branży z wynikami na tle innych.</Tool>
+  <Tool name="Biblioteka reklam TikToka" url="library.tiktok.com">Reklamy wyświetlane w UE: daty, kierowanie, liczba odbiorców.</Tool>
+  <Tool name="Google Trends" url="trends.google.pl">Czy temat rośnie i kiedy jest sezon.</Tool>
+</Tools>
+
+Plus **AI**, które przeczyta za nas komentarze pod postami.
+
+<Notes>
+**O czym mówisz:** cztery darmowe narzędzia, wszystkie działają bez konta reklamowego. Dwie biblioteki reklam istnieją dlatego, że Unia Europejska wymaga od dużych platform przejrzystości reklam. Creative Center TikTok udostępnia, bo chce, żeby reklamodawcy robili lepsze reklamy. Google Trends pokazuje zainteresowanie wyszukiwaniami. Dziś każdy z nich wypróbujemy.
+
+**Co widać:** cztery karty z narzędziami i adresami oraz zapowiedź AI.
+
+**Pojęcia:** DSA (Digital Services Act, akt o usługach cyfrowych) to unijne rozporządzenie, które od 2023 r. nakłada na bardzo duże platformy obowiązek prowadzenia publicznego, przeszukiwalnego archiwum reklam wyświetlanych w UE.
+
+**Pułapki:** adresy klikaj na rzutniku, nie podawaj z pamięci. TikTok co jakiś czas przenosi części Creative Center pod nowe adresy.
+
+**Czas:** 2 minuty.
+</Notes>
+
+---
+
+<Head kicker="Meta">Biblioteka reklam: jak szukać</Head>
+
+1. **facebook.com/ads/library**, bez logowania
+2. Kraj: **Polska**, kategoria: **Wszystkie reklamy**
+3. Wpisz **nazwę reklamodawcy**, np. Żabka, i wybierz stronę z listy
+4. Filtry: platforma (Facebook, Instagram), **daty emisji**, typ mediów
+5. Kliknij reklamę → **szczegóły reklamy**
+
+<Notes>
+**O czym mówisz:** pokaż to na żywo. Wybieraj reklamodawcę z podpowiedzi (stronę marki), a nie szukaj słowem kluczowym, bo słowo „żabka” znajdzie też reklamy, w których ktoś tylko o niej wspomina. Po wybraniu strony widać liczbę aktywnych reklam i wszystkie kreacje.
+
+**Co widać:** pięć kroków wyszukiwania w Bibliotece reklam Meta.
+
+**Pojęcia:** reklamodawca to strona na Facebooku, w imieniu której wyświetla się reklama. Aktywna reklama to taka, która jest teraz emitowana. Typ mediów: obraz, wideo, karuzela (kilka kart do przewijania) albo reklama bez multimediów.
+
+**Pułapki:** interfejs biblioteki pyta o zgodę na pliki cookie. Wybierz opcję tylko z niezbędnymi plikami, wyszukiwanie działa tak samo.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="Meta">Co widać przy reklamie</Head>
+
+<TwoCol>
+<Col label="Przy każdej reklamie">
+
+- **Data rozpoczęcia** emisji
+- Platformy: Facebook, Instagram, Messenger
+- Ile reklam używa tej samej kreacji
+- Tekst, nagłówek i przycisk
+
+</Col>
+<Col label="W UE dodatkowo" alt>
+
+- **Szacowany zasięg** w UE
+- Odbiorcy według **wieku, płci i kraju**
+- Kto jest beneficjentem, a kto płaci
+- Reklamy nieaktywne: archiwum przez rok
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** lewa kolumna to dane, które biblioteka pokazuje na całym świecie. Prawa to unijny bonus. Dzięki DSA przy reklamie wyświetlanej w UE widać, do ilu osób mniej więcej dotarła i jak rozkładał się wiek i płeć odbiorców. To dane, za które kiedyś płaciło się firmom badawczym. Przykład do pokazania: reklama z zasięgiem kilku milionów osób, głównie kobiety 25–44, to wyraźny sygnał, do kogo marka mówi.
+
+**Co widać:** dwie kolumny: dane dostępne zawsze i dane dostępne dla reklam w UE.
+
+**Pojęcia:** zasięg to liczba różnych osób, które zobaczyły reklamę (w odróżnieniu od wyświetleń, które liczą każde pokazanie). Beneficjent to firma, która korzysta z reklamy, płatnik to firma, która za nią płaci (np. agencja).
+
+**Pułapki:** zasięg to szacunek platformy. Nie sumuj zasięgów kilku reklam, bo te same osoby mogły zobaczyć kilka z nich. Budżetów reklam komercyjnych biblioteka nie pokazuje. Kwoty były tylko przy reklamach politycznych, a tych Meta od października 2025 r. w UE w ogóle nie emituje.
+
+**Czas:** 4 minuty.
+</Notes>
+
+---
+
+<Head kicker="Heurystyka">Reklama, która długo działa, zwykle zarabia</Head>
+
+- Reklamodawcy **wyłączają przegrywające reklamy** po kilku dniach
+- Reklama aktywna od **kilku miesięcy** to sygnał: ten pomysł się opłaca
+- Wiele wersji tej samej kreacji: marka **testuje** tekst albo obraz
+- Patrz na **haczyk**: pierwsze zdanie, pierwsze 3 sekundy wideo, obietnica
+
+<Notes>
+**O czym mówisz:** biblioteka nie pokazuje wyników reklam, ale pokazuje datę startu. Reklamodawcy płacą za każdy dzień emisji, więc reklamę, która nie sprzedaje, zwykle szybko wyłączają. Jeśli reklama działa od trzech miesięcy, najpewniej przynosi zysk. To prosta metoda znajdowania zwycięskich pomysłów konkurencji. Druga wskazówka: wiele prawie identycznych reklam z różnymi nagłówkami oznacza test A/B. Warto zobaczyć, które warianty przetrwały.
+
+**Co widać:** cztery wskazówki, jak czytać bibliotekę.
+
+**Pojęcia:** haczyk (ang. hook) to element, który zatrzymuje przewijanie: pierwsze zdanie tekstu, pierwsze sekundy wideo, mocne zdjęcie. Test A/B to porównanie dwóch wersji reklamy różniących się jednym elementem.
+
+**Pułapki:** to heurystyka, nie dowód. Długo działać mogą też reklamy wizerunkowe albo zapomniane w koncie.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="TikTok">Creative Center: najlepsze reklamy w branży</Head>
+
+<TwoCol>
+<Col label="Lista Top Ads">
+
+- Filtr: **region Polska**, branża, cel kampanii, okres
+- Bez logowania kilka reklam, po zalogowaniu **pełna lista**
+- Konto TikTok for Business jest darmowe
+
+</Col>
+<Col label="Szczegóły reklamy" alt>
+
+- Polubienia, komentarze, udostępnienia
+- **Cel** i **branża** reklamy
+- **CTR na tle branży**, np. „Top 99%”
+- Wykres **sekunda po sekundzie**
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** Creative Center to galeria reklam, które TikTok uznał za skuteczne. W odróżnieniu od biblioteki Meta pokazuje też wyniki: polubienia i to, jak CTR reklamy wypada na tle branży. Filtr regionu ma Polskę, więc zobaczycie reklamy emitowane u nas. Przy każdej reklamie widać jej cel (np. generowanie leadów, sprzedaż) i branżę.
+
+**Co widać:** po lewej, jak przeglądać listę, po prawej, co widać w szczegółach reklamy.
+
+**Pojęcia:** CTR (click-through rate, współczynnik klikalności) to liczba kliknięć podzielona przez liczbę wyświetleń. „Top 99%” oznacza, że reklama ma CTR lepszy niż większość reklam w branży. Cel kampanii to to, pod co TikTok optymalizuje emisję: zasięg, ruch, leady, sprzedaż.
+
+**Pułapki:** bez logowania lista jest krótka i pokazuje komunikat o zalogowaniu. Przed zajęciami zaloguj się na rzutniku. Trendy hashtagów (zakładka Trends) bez logowania pokazują tylko USA. Po zalogowaniu sprawdź, czy jest Polska, a jeśli nie, użyj Google Trends.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="TikTok">Wykres sekunda po sekundzie</Head>
+
+- Linie: **CTR, CVR, kliknięcia, konwersje, utrzymanie**
+- Wartość 100 to **szczyt** danej linii w tym filmie
+- Szukaj momentu, w którym **ludzie klikają**, i momentu, w którym **odpadają**
+- Pierwsze **3 sekundy** decydują, czy ktoś w ogóle zostanie
+
+<Notes>
+**O czym mówisz:** to najciekawsza rzecz w Creative Center. Przy reklamie jest wykres, który pokazuje, w której sekundzie ludzie najczęściej klikają i kiedy przestają oglądać. Na przykład: utrzymanie spada w 2. sekundzie, a CTR rośnie w 8., gdy pojawia się cena. Wniosek dla twórcy reklamy: cenę pokazać wcześniej, a początek zrobić mocniejszy.
+
+**Co widać:** pięć linii wykresu i jak je czytać.
+
+**Pojęcia:** CVR (conversion rate, współczynnik konwersji) to odsetek kliknięć zakończonych konwersją, np. zakupem. Utrzymanie (ang. retention, w interfejsie „Remain”) to odsetek widzów, którzy wciąż oglądają w danej sekundzie. Wartości są względne: 100 to najwyższy punkt danej linii w tym filmie, a nie 100%.
+
+**Pułapki:** nie porównuj wartości między filmami. Skala jest liczona osobno dla każdego.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="TikTok">Biblioteka reklam TikToka (UE)</Head>
+
+- **library.tiktok.com**: reklamy wyświetlane w UE od października 2022
+- Kreacja, **data pierwszego i ostatniego wyświetlenia**
+- Główne parametry kierowania: **wiek, płeć, lokalizacja**
+- **Liczba osób**, które zobaczyły reklamę
+
+<Notes>
+**O czym mówisz:** odpowiednik biblioteki Meta dla TikToka, też wynikający z DSA. Creative Center pokazuje wybrane najlepsze reklamy, a biblioteka pokazuje wszystkie reklamy danego reklamodawcy w UE. Wyszukujesz po nazwie reklamodawcy, wybierasz kraj i okres.
+
+**Co widać:** cztery rodzaje danych w bibliotece reklam TikToka.
+
+**Pojęcia:** parametry kierowania (targetowanie) to cechy, według których reklamodawca wybrał odbiorców. Biblioteka pokazuje główne z nich, nie wszystkie ustawienia kampanii.
+
+**Pułapki:** interfejs biblioteki jest prosty i czasem wolny. Jeśli wyszukiwarka nie znajduje marki, spróbuj pełnej nazwy firmy (np. spółki), bo reklamodawcą bywa firma, a nie marka.
+
+**Czas:** 2 minuty.
+</Notes>
+
+---
+
+<Head kicker="Google">Google Trends: czy temat rośnie?</Head>
+
+- **trends.google.pl**, region Polska, okres np. 5 lat
+- Porównaj do **5 haseł** naraz, np. marki konkurentów
+- Skala **0–100**: zainteresowanie względem szczytu, nie liczba wyszukiwań
+- Na dole **powiązane tematy i zapytania**: o co jeszcze pytają ludzie
+
+<Notes>
+**O czym mówisz:** Google Trends pokazuje, jak zmienia się zainteresowanie hasłem w wyszukiwarce. Do wywiadu o konkurencji przydaje się na dwa sposoby. Pierwszy: sezonowość. Kiedy ludzie szukają świec, prezentów albo rowerów, czyli kiedy marka powinna zwiększać budżet. Drugi: porównanie marek. Która jest częściej wyszukiwana i czy ta różnica rośnie.
+
+**Co widać:** cztery wskazówki do Google Trends.
+
+**Pojęcia:** wartość 100 oznacza najwyższe zainteresowanie w wybranym okresie i regionie, 50 to połowa tego szczytu. To dane względne. Powiązane zapytania „rosnące” to frazy, których popularność najbardziej wzrosła.
+
+**Pułapki:** Trends nie podaje liczby wyszukiwań. Do tego służy np. Planer słów kluczowych Google Ads.
+
+**Czas:** 2 minuty.
+</Notes>
+
+---
+
+<Head kicker="AI">AI czyta komentarze</Head>
+
+<TwoCol>
+<Col label="Jak">
+
+1. Skopiuj **ok. 50 komentarzy** spod posta lub reklamy
+2. **Usuń nazwy użytkowników**
+3. Wklej do Claude'a albo ChatGPT z poleceniem obok
+4. **Sprawdź 10 komentarzy ręcznie**
+
+</Col>
+<Col label="Polecenie" alt>
+
+„Oto komentarze spod posta marki X. Pogrupuj je w 3–5 tematów. Dla każdego podaj liczbę komentarzy, wydźwięk (pozytywny, neutralny, negatywny) i jeden cytat dosłownie z listy. Nie dodawaj komentarzy, których nie ma na liście.”
+
+</Col>
+</TwoCol>
+
+<Notes>
+**O czym mówisz:** komentarze to darmowe badanie opinii klientów konkurencji. Czytanie ich ręcznie trwa długo, więc tu AI naprawdę pomaga: grupuje je w tematy i ocenia wydźwięk. Polecenie ma trzy zabezpieczenia: liczby (żeby AI nie mówiło „większość”), cytat dosłowny (żeby dało się sprawdzić) i zakaz dopisywania komentarzy (żeby nie zmyślało). Na koniec zawsze ręczna kontrola próbki: weź 10 komentarzy i sprawdź, czy AI przypisało im dobry temat i wydźwięk.
+
+**Co widać:** po lewej cztery kroki, po prawej gotowe polecenie do skopiowania.
+
+**Pojęcia:** analiza sentymentu (wydźwięku) to klasyfikacja wypowiedzi jako pozytywnych, neutralnych lub negatywnych. W narzędziach do monitoringu internetu (np. Brand24) robi to automat na tysiącach wzmianek.
+
+**Pułapki:** nazwy użytkowników to dane osobowe. Komentarze są publiczne, ale nie ma potrzeby wklejać ich autorów do czatu z AI. Usunięcie nazw to dobra praktyka zgodna z RODO.
+
+**Czas:** 3 minuty.
+</Notes>
+
+---
+
+<Head kicker="AI">Gdzie AI się myli</Head>
+
+<Tools>
+  <Tool name="Ironia">„No super, trzeci raz przesyłka zgubiona” to nie zachwyt.</Tool>
+  <Tool name="Emoji i slang">😂 może znaczyć rozbawienie albo kpinę.</Tool>
+  <Tool name="Oznaczenia znajomych">„@ola patrz” to nie opinia o produkcie.</Tool>
+  <Tool name="Mała próbka">50 komentarzy pod jednym postem to nie opinia wszystkich klientów.</Tool>
+</Tools>
+
+<Notes>
+**O czym mówisz:** AI dobrze grupuje tematy, gorzej radzi sobie z ironią i kontekstem. Pod postami marek dużo komentarzy to oznaczenia znajomych, które nie są opinią. Warto je odfiltrować albo kazać AI wydzielić je jako osobną grupę. I najważniejsze: wnioski z jednego posta to hipoteza, nie wynik badania.
+
+**Co widać:** cztery typowe pułapki analizy komentarzy.
+
+**Pojęcia:** hipoteza to przypuszczenie do sprawdzenia, np. „klienci narzekają na dostawę”. Sprawdza się ją na większej próbie, np. na komentarzach spod kilku postów albo w narzędziu do monitoringu.
+
+**Czas:** 2 minuty.
+</Notes>
+
+---
+
+<Head kicker="Pokaz na żywo · 20 min">Jedna marka, wszystkie narzędzia</Head>
+
+<NodeFlow nodes="Biblioteka Meta:ile reklam, która najdłużej|TikTok:Top Ads i biblioteka UE|Google Trends:sezon i porównanie|Komentarze + AI:o czym mówią klienci|Wniosek:co ukradlibyśmy" />
+
+<Notes>
+**O czym mówisz:** przejdź całą ścieżkę na jednej marce, najlepiej znanej wszystkim (np. Żabka albo InPost). W Bibliotece Meta: ile aktywnych reklam, która działa najdłużej, do kogo jest kierowana (szczegóły UE). W TikToku: czy marka jest w Top Ads lub w bibliotece UE i jak wygląda jej haczyk. W Google Trends: porównanie z konkurentem i sezon. Komentarze: 50 komentarzy spod jednej reklamy do AI. Na koniec jedno zdanie: co z tego skopiowalibyśmy do własnej marki. Rozmawiaj z grupą przy każdym kroku: co widzicie, co was dziwi.
+
+**Co widać:** schemat pokazu: cztery narzędzia i wniosek.
+
+**Pułapki:** przygotuj markę wcześniej i sprawdź, że ma aktywne reklamy w obu bibliotekach. Na żywo coś może się nie wczytać, więc miej zrzuty ekranu w zapasie.
+
+**Czas:** 20 minut.
+</Notes>
+
+---
+
+<Exercise title="Karta marki · w parach" time="40 min" result="Jeden slajd lub dokument z kartą marki, gotowy do pokazania w 3 minuty.">
+
+1. **Reklamy Meta:** ile aktywnych, która działa najdłużej, do kogo (wiek, płeć z danych UE).
+2. **Format i haczyk:** co jest w pierwszym zdaniu i w pierwszych 3 sekundach.
+3. **TikTok:** czy marka reklamuje się na TikToku, jak, czy korzysta z trendów.
+4. **Google Trends:** sezon i porównanie z jednym konkurentem.
+5. **Komentarze + AI:** 3 tematy i ich wydźwięk, sprawdzone na 10 komentarzach.
+6. **Wniosek:** jedna rzecz, którą „ukradlibyśmy” dla własnej marki.
+
+</Exercise>
+
+<Notes>
+**O czym mówisz:** każda para bierze jedną markę z następnego slajdu albo własną, jeśli ma ona aktywne reklamy. Wynik to karta na jednym slajdzie albo w dokumencie. AI wolno używać do komentarzy i do zredagowania karty, ale liczby i daty muszą pochodzić z bibliotek, nie z czatu.
+
+**Co widać:** sześć pól karty marki i oczekiwany wynik.
+
+**Pojęcia:** benchmark to porównanie z konkurencją lub branżą. Karta marki to prosty benchmark jakościowy: co i jak komunikuje konkurent.
+
+**Pułapki:** pilnuj czasu. Po 30 minutach ogłoś, że zostało 10 minut na wniosek. Bez pola 6 karta jest opisem, a nie analizą.
+
+**Czas:** 40 minut.
+</Notes>
+
+---
+
+<Head kicker="Do wyboru">Marki do analizy</Head>
+
+<Tools>
+  <Tool name="Żabka">Convenience, aplikacja Żappka.</Tool>
+  <Tool name="InPost">Paczkomaty i aplikacja.</Tool>
+  <Tool name="Allegro">Marketplace, sezon prezentowy.</Tool>
+  <Tool name="Rossmann">Drogeria, promocje.</Tool>
+  <Tool name="Media Expert">Elektronika, kampanie sezonowe.</Tool>
+  <Tool name="Duolingo">Nauka języków, styl „memowy”.</Tool>
+</Tools>
+
+<Notes>
+**O czym mówisz:** marki wybrane tak, żeby miały dużo reklam i dużo komentarzy. Para może zaproponować własną markę, jeśli w Bibliotece reklam Meta ma co najmniej kilka aktywnych reklam. Dwie pary z tą samą marką to też dobra sytuacja: na końcu można porównać, czy doszły do podobnych wniosków.
+
+**Co widać:** sześć marek do wyboru z jednym słowem o każdej.
+
+**Pułapki:** liczba aktywnych reklam zmienia się z dnia na dzień. Przed zajęciami sprawdź w bibliotece, że każda z tych marek ma teraz aktywne reklamy.
+
+**Czas:** 1 minuta.
+</Notes>
+
+---
+
+<Head kicker="Na koniec">Prezentacje i jedno zdanie do zapamiętania</Head>
+
+- **2–3 pary**, po 3 minuty: karta i wniosek
+- Pytanie od grupy: **skąd to wiecie?** Która liczba jest z biblioteki, która z AI?
+- GA4 i Menedżer tagów mówią, **co dzieje się u nas**
+- Biblioteki reklam i komentarze mówią, **co działa u innych**
+
+<Notes>
+**O czym mówisz:** wybierz pary, które wybrały różne marki. Po każdej prezentacji zadaj jedno pytanie: skąd ta liczba? To uczy odróżniania danych z narzędzia od interpretacji AI. Zamknij spięciem obu części zajęć: dobra analityka social media łączy dane własne (to, co mierzymy tagami) z danymi rynkowymi (to, co widać u konkurencji).
+
+**Co widać:** zasady prezentacji i dwa zdania podsumowania.
+
+**Czas:** 10–15 minut.
+</Notes>

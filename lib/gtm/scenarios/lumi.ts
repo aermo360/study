@@ -5,7 +5,7 @@ import { browserHits, buildUtmUrl, channelGroup, isCleanUtm, num, onPage, pages,
 import { gtx, type Lang, type Vars } from "../i18n";
 import type { GtmDoc, Run, UtmLink } from "../model";
 import type { GtmCheck, GtmScenario, GtmStep, Journey, Runs } from "../scenario-types";
-import { clone, cond, container, doc, rows, tag, trig, v } from "./build";
+import { clone, cond, container, doc, installCheckFor, rows, tag, trig, themeTemplate, v } from "./build";
 
 export const LU = {
   container: "GTM-LUMI4K8",
@@ -376,8 +376,24 @@ const IDS = (t: T) => [
 
 const SHOP_TIP = (t: T) => t("Strona sklepu jest po polsku: teksty przycisków i linków zostają polskie.");
 
+/** Szablon strony Lumi w edytorze motywu (zadanie „GA4 od zera” zaczyna się od wklejenia kontenera). */
+export function lumiTemplate(t: T, withGtm: boolean): string {
+  return themeTemplate(t, withGtm, { container: LU.container, title: "Lumi · świece sojowe z Krakowa", css: "/motyw/lumi.css" });
+}
+
 function socialSteps(t: T): GtmStep[] {
   return [
+    {
+      title: t("Wklej kontener na stronę"),
+      detail: [
+        t("Administracja → Zainstaluj Menedżera tagów: skopiuj pierwszy kod (script)."),
+        t("Kod strony: wklej go jak najwyżej w sekcji head, w miejsce komentarza."),
+        t("Drugi kod (noscript) wklej zaraz po otwarciu body."),
+        t("Podgląd → Połącz: Tag Assistant powinien znaleźć kontener {id}.", { id: LU.container }),
+      ],
+      hint: t("Bez kodu kontenera na stronie żaden tag nie zadziała. W prawdziwym sklepie wkleja go programista albo wtyczka; tu robisz to sam w edytorze motywu."),
+      checks: ["install"],
+    },
     {
       title: t("Zmienna z identyfikatorem pomiaru"),
       detail: [t("Zmienne → Nowa → Stała: {id}.", { id: LU.ga4 })],
@@ -438,17 +454,18 @@ export function gaSocial(lang: Lang = "pl"): GtmScenario {
     course: "asm",
     kind: "brief",
     title: t("GA4 od zera: odsłony, kliknięcia w social media, newsletter"),
-    lead: t("Zainstaluj GA4 przez Tag Managera i zmierz, ile osób przechodzi ze strony na Instagram, TikTok i Pinterest oraz zapisuje się do newslettera."),
-    minutes: 30,
+    lead: t("Wklej kontener GTM na stronę, zainstaluj GA4 i zmierz, ile osób przechodzi ze strony na Instagram, TikTok i Pinterest oraz zapisuje się do newslettera."),
+    minutes: 35,
     maxPoints: 100,
     ready: true,
     site: "lumi",
     client: CLIENT(t),
     previewUrl: `${HOME}link-w-bio?utm_source=instagram&utm_medium=social&utm_campaign=bio`,
+    install: true,
     brief: {
       paragraphs: [
         t("Lumi prowadzi Instagram i TikTok, a strona ma być „wizytówką z linku w bio”. Właścicielka nie wie, ile osób z social mediów zostaje na stronie, ile wraca na profile i ile zapisuje się do newslettera."),
-        t("Kontener GTM jest zainstalowany, ale pusty. Wdróż GA4 zgodnie z planem pomiaru."),
+        t("Na stronie nie ma jeszcze żadnego kodu. Najpierw wklej kod kontenera GTM do szablonu strony (widok „Kod strony”), potem wdróż GA4 zgodnie z planem pomiaru."),
       ],
       plan: GA_PLAN_SOCIAL(t),
       ids: IDS(t),
@@ -459,10 +476,10 @@ export function gaSocial(lang: Lang = "pl"): GtmScenario {
       ],
     },
     steps: socialSteps(t),
-    start: doc(container(LU.container, "lumiswiece.pl", {})),
-    reference: doc(reference),
+    start: doc(container(LU.container, "lumiswiece.pl", {}), [], { html: lumiTemplate(t, false) }),
+    reference: doc(reference, [], { html: lumiTemplate(t, true) }),
     journeys: [J_SOCIAL, J_ANALYTICS, J_BUY1],
-    checks: [pageViewCheck(lang, ["social", "analityczne"]), idCheck(lang, ["social", "analityczne"]), ...socialChecks(lang)],
+    checks: [installCheckFor(t, LU.container, { deck: "asm-cw-2", slide: 6 }), pageViewCheck(lang, ["social", "analityczne"]), idCheck(lang, ["social", "analityczne"]), ...socialChecks(lang)],
   };
 }
 

@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.85.0] - 2026-12-12
+
+### Added
+- Prezentacja „Analityka social media · Ćw. 2 · Tagi u siebie, wywiad u konkurencji” (`asm-cw-2`, 26 slajdów, 2 × 90 min):
+  - część 1: powtórka Menedżera tagów od wklejenia kontenera na stronę, zadanie „GA4 od zera” z dwoma krokami robionymi razem, „Zakup w GA4” dla szybszych;
+  - część 2: wywiad o konkurencji z darmowych narzędzi: Biblioteka reklam Meta (dane UE z DSA: zasięg, wiek, płeć), TikTok Creative Center (Top Ads z regionem Polska, wykres sekunda po sekundzie), biblioteka reklam TikToka, Google Trends, analiza komentarzy z AI z kontrolą próbki; ćwiczenie „Karta marki” w parach.
+
+### Changed
+- Zadanie „GA4 od zera” (Lumi) zaczyna się od pustej strony: najpierw trzeba wkleić kod kontenera w widoku „Kod strony” (nowy krok i ocena „Kontener wklejony na stronę”, 35 min). Szablon strony i ocena instalacji są wspólne dla Szprychy i Lumi.
+
 ## [0.84.0] - 2026-12-10
 
 ### Added
