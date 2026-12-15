@@ -58,7 +58,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
     <>
       <PageTitle
         eyebrow={<Link href="/panel/gra">← Gry</Link>}
-        sub={`${STATUS[clock.status]} · zostało ${formatClock(clock.remainingS)} · ${players.filter((p) => !p.kicked).length} graczy`}
+        sub={`${STATUS[clock.status]} · ${isUnlimited(session) ? "bez limitu czasu" : clock.remainingS > 0 ? `do finału ${formatClock(clock.remainingS)}` : "runda finałowa"} · ${players.filter((p) => !p.kicked).length} graczy`}
         actions={
           <>
             <Link href={`/panel/gra/${gameId}/ekran`} className="btn btn-primary" target="_blank">
@@ -81,9 +81,10 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
           {clock.status === "lobby" && <ClockButton id={gameId} action="start" label="▶ Start" primary />}
           {clock.status === "running" && <ClockButton id={gameId} action="pause" label="⏸ Pauza" />}
           {clock.status === "paused" && <ClockButton id={gameId} action="resume" label="▶ Wznów" primary />}
-          {clock.status !== "lobby" && !isUnlimited(session) && <ClockButton id={gameId} action="extend" label="+10 min" />}
+          {clock.status !== "lobby" && clock.status !== "finished" && !isUnlimited(session) && <ClockButton id={gameId} action="extend" label="+10 min" />}
           {session.status !== "finished" && !isUnlimited(session) && pack.kind !== "agency" && <ClockButton id={gameId} action="unlimit" label="♾️ Bez limitu" />}
           {clock.status !== "finished" && <ClockButton id={gameId} action="finish" label="🏁 Koniec" />}
+          {clock.status === "finished" && <ClockButton id={gameId} action="reopen" label="↺ Otwórz grę ponownie" primary />}
           {pack.kind === "quest" && (
             <form action={toggleCards}>
               <input type="hidden" name="id" value={gameId} />

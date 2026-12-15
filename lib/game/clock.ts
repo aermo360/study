@@ -1,6 +1,8 @@
 /**
- * Zegar sesji gry: stan „efektywny” (sesja, której czas minął, jest skończona, nawet jeśli w bazie
- * nadal ma `running`) i przejścia start/pauza/wznowienie/przedłużenie/koniec. Czas w UTC.
+ * Zegar sesji gry: stan „efektywny” i przejścia start/pauza/wznowienie/przedłużenie/koniec/ponowne otwarcie. Czas w UTC.
+ * Gry nie kończą się same (od 0.87.0): kończy je tylko prowadzący przyciskiem „Koniec” i może je otworzyć ponownie.
+ * Nowe gry są bez limitu (`durationMin = 0`). „Wojna agencji” trzyma czas jako tempo rund: gdy minie,
+ * zostaje runda finałowa i gra trwa dalej z `remainingS = 0`.
  */
 export type GameStatus = "lobby" | "running" | "paused" | "finished";
 
@@ -27,12 +29,12 @@ export function effectiveClock(s: ClockFields, now: Date): { status: GameStatus;
       return { status: "finished", remainingS: 0 };
     case "running": {
       const left = Math.ceil(((s.endsAt?.getTime() ?? 0) - now.getTime()) / 1000);
-      return left > 0 ? { status: "running", remainingS: left } : { status: "finished", remainingS: 0 };
+      return { status: "running", remainingS: Math.max(0, left) };
     }
   }
 }
 
-export type ClockAction = "start" | "pause" | "resume" | "extend" | "unlimit" | "finish";
+export type ClockAction = "start" | "pause" | "resume" | "extend" | "unlimit" | "finish" | "reopen";
 export const EXTEND_MIN = 10;
 
 /** Nowe pola zegara po akcji prowadzącego albo null, gdy akcja nie ma sensu w tym stanie. */
@@ -49,17 +51,18 @@ export function applyClock(s: ClockFields, action: ClockAction, now: Date): Part
     case "extend":
       if (status === "running") return { endsAt: at(remainingS + EXTEND_MIN * 60) };
       if (status === "paused") return { pausedRemainingS: remainingS + EXTEND_MIN * 60 };
-      // Czas minął (ale nikt nie kliknął „Koniec”): dogrywka od teraz.
-      if (s.status === "running" && status === "finished") return { endsAt: at(EXTEND_MIN * 60) };
       return null;
     case "unlimit":
-      // Zdejmuje limit w każdym stanie poza zakończoną grą (gra, której czas minął bez „Koniec”, wraca do działania).
+      // Zdejmuje limit w każdym stanie poza zakończoną grą.
       if (isUnlimited(s) || s.status === "finished") return null;
       if (s.status === "lobby") return { durationMin: 0 };
       if (s.status === "paused") return { durationMin: 0, pausedRemainingS: UNLIMITED_S };
       return { durationMin: 0, status: "running", endsAt: at(UNLIMITED_S) };
     case "finish":
       return status === "finished" && s.status === "finished" ? null : { status: "finished", endsAt: now, pausedRemainingS: null };
+    case "reopen":
+      // Zakończona gra wraca do działania. Bez limitu, a z limitem (tempo rund „Wojny agencji”) od razu w rundzie finałowej.
+      return s.status === "finished" ? { status: "running", startedAt: s.startedAt ?? now, endsAt: isUnlimited(s) ? at(UNLIMITED_S) : now, pausedRemainingS: null } : null;
   }
 }
 

@@ -34,7 +34,7 @@ function blocked(session: GameSessionRow): string | null {
   const { status } = clockOf(session);
   if (status === "lobby") return "Zajęcia jeszcze się nie zaczęły. Poczekaj na start prowadzącego.";
   if (status === "paused") return "Pauza: słuchamy prowadzącego.";
-  if (status === "finished") return "Czas minął. Wyniki zostały zapisane.";
+  if (status === "finished") return "Prowadzący zakończył grę. Wyniki zostały zapisane.";
   return null;
 }
 

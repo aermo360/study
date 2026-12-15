@@ -21,11 +21,28 @@ describe("zegar gry", () => {
     expect(effectiveClock(done, at(1100)).status).toBe("finished");
   });
 
-  it("kończy grę, gdy minie czas, i pozwala na dogrywkę", () => {
+  it("nie kończy gry, gdy minie czas (tempo rund): zostaje 0 s i można przedłużyć", () => {
     const started = { ...lobby, ...applyClock(lobby, "start", t0)! };
-    expect(effectiveClock(started, at(5400)).status).toBe("finished");
+    expect(effectiveClock(started, at(5400))).toEqual({ status: "running", remainingS: 0 });
+    expect(effectiveClock(started, at(999999)).status).toBe("running");
     const overtime = { ...started, ...applyClock(started, "extend", at(6000))! };
     expect(effectiveClock(overtime, at(6000))).toEqual({ status: "running", remainingS: 600 });
+  });
+
+  it("zakończoną grę da się otworzyć ponownie", () => {
+    const free = { ...lobby, durationMin: 0 };
+    const started = { ...free, ...applyClock(free, "start", t0)! };
+    const done = { ...started, ...applyClock(started, "finish", at(60))! };
+    expect(applyClock(started, "reopen", at(61))).toBeNull();
+    const again = { ...done, ...applyClock(done, "reopen", at(120))! };
+    expect(effectiveClock(again, at(999999)).status).toBe("running");
+    expect(formatClock(effectiveClock(again, at(130)).remainingS)).toBe("∞");
+    expect(again.startedAt).toEqual(t0);
+    // Z tempem rund („Wojna agencji”): po ponownym otwarciu od razu finał, zegar 0.
+    const timed = { ...lobby, ...applyClock(lobby, "start", t0)! };
+    const timedDone = { ...timed, ...applyClock(timed, "finish", at(60))! };
+    const timedAgain = { ...timedDone, ...applyClock(timedDone, "reopen", at(120))! };
+    expect(effectiveClock(timedAgain, at(121))).toEqual({ status: "running", remainingS: 0 });
   });
 
   it("gra bez limitu: zegar pokazuje ∞ i nie kończy się sam", () => {

@@ -69,6 +69,8 @@ export function all(lang?: Lang): Scenario[] {
   return DEFS.flatMap((d) => Array.from({ length: d.variants }, (_, v) => d.build(v, lang)));
 }
 
+const ALL_TASKS = SCENARIO_LIST.filter((s) => !s.id.startsWith("boss-"));
+
 /** Miejsce zadania w planie dnia: numer bloku, etykieta karty i czy to zadanie „dla szybszych”. */
 export type PresetBlock = { block: number; label?: string; extra?: boolean };
 
@@ -81,6 +83,10 @@ export const presets: { id: string; label: string; scenarios: string[]; blockNam
   { id: "google-rundy", label: "Google Ads: rundy optymalizacji (raport wyszukiwanych haseł)", scenarios: ["google-rounds-hydraulik", "google-brief-hydraulik"] },
   { id: "reddit", label: "Reddit Ads: brief + napraw konto (społeczności, ton, komentarze)", scenarios: ["reddit-brief-klawisz", "reddit-fix-filamentownia"] },
   { id: "linkedin", label: "LinkedIn Ads: brief + napraw konto (kierowanie B2B, formularz, przełączniki)", scenarios: ["linkedin-brief-kadrowo", "linkedin-fix-biuroliczy"] },
+  // Wszystkie zadania: jednej platformy albo całego symulatora (np. do pracy we własnym tempie, gry są bez limitu czasu).
+  // Bez finałów „Wojny agencji” (boss-*): to zadania na budżet dzielony między trzy kanały, w tej grze zostają do zaznaczenia ręcznie.
+  { id: "meta-wszystkie", label: "Meta: wszystkie zadania", scenarios: ALL_TASKS.filter((s) => s.platform === "meta").map((s) => s.id) },
+  { id: "wszystkie", label: "Wszystkie zadania (wszystkie platformy)", scenarios: ALL_TASKS.map((s) => s.id) },
   // Praktyczny e-marketing (PWr), deck pem-ppc: jedno ćwiczenie na blok, krótkie briefy z „Wojny agencji” jako zadania dla szybszych.
   // Blok 1 (teoria) jest bez gry, blok 5 (pomiar) to osobna gra „Menedżer tagów”. Nazwy bloków jak na mapie dnia w decku (PPC_DAY_BLOCKS w components/slides/seo.tsx).
   {

@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.87.0] - 2026-12-15
+
+### Changed
+- Gry nie kończą się same: każda nowa gra (HTML, SEO, symulator kampanii, Menedżer tagów, automatyzacje, treści, Wyścig wariantów) jest bez limitu czasu, a w formularzu nowej gry nie ma już pola czasu. Grę kończy tylko „🏁 Koniec”, a nowy przycisk „↺ Otwórz grę ponownie” przywraca zakończoną grę.
+- „Wojna agencji”: czas gry to teraz „Tempo rund” (rundy dalej zmieniają się z zegarem), a po czasie rund gra trwa w finale bez odliczania (zegar ∞).
+- Komunikat po zakończeniu gry: „Prowadzący zakończył grę” zamiast „Czas minął”.
+- Migracja `0025_games_unlimited` (dane): trwające, wstrzymane i czekające gry poza „Wojną agencji” dostają „bez limitu”; gry, którym czas minął bez „Koniec”, wracają do działania. Gier zakończonych przez prowadzącego nie zmienia.
+
+### Added
+- Symulator kampanii: zestawy „Meta: wszystkie zadania” i „Wszystkie zadania (wszystkie platformy)”; zniesiony limit 12 zadań w jednej grze. Finały „Wojny agencji” zostają do zaznaczenia ręcznie.
+
 ## [0.86.0] - 2026-12-12
 
 ### Added

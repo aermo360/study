@@ -32,7 +32,6 @@ export async function createGame(form: FormData) {
       title: z.string().trim().min(1).max(120),
       groupId: z.string().optional().transform((v) => (v ? Number(v) : null)),
       durationMin: z.preprocess((v) => (v === "" || v == null ? undefined : v), z.coerce.number().int().min(5).max(720).optional()),
-      unlimited: z.string().optional().transform((v) => v === "on"),
       maxTeamSize: z.coerce.number().int().min(1).max(12),
       cardsEnabled: z.string().optional().transform((v) => v === "on"),
       chatEnabled: z.string().optional().transform((v) => v === "on"),
@@ -41,10 +40,10 @@ export async function createGame(form: FormData) {
       maxTeams: z.coerce.number().int().min(1).max(12).default(8),
     })
     .parse(Object.fromEntries(form));
-  // Bez limitu czasu: durationMin 0. „Wojna agencji” liczy rundy z czasu gry, więc zawsze ma limit.
-  const { unlimited, durationMin, ...rest } = input;
-  const noLimit = unlimited && packMeta(input.game).kind !== "agency";
-  if (!noLimit && durationMin === undefined) throw new Error("Podaj czas gry albo zaznacz „Bez limitu czasu”.");
+  // Gry nie kończą się same: zawsze durationMin 0. Wyjątek: „Wojna agencji” bierze czas jako tempo rund
+  // (rundy przełączają się z zegarem), ale po ostatniej rundzie gra trwa dalej (lib/game/clock.ts).
+  const { durationMin, ...rest } = input;
+  const noLimit = packMeta(input.game).kind !== "agency";
   const values = { ...rest, durationMin: noLimit ? 0 : (durationMin ?? 90) };
   const teams = Array.from({ length: 8 }, (_, i) => String(form.get(`team${i}`) ?? "").trim().slice(0, 40)).filter(Boolean);
   // Drużyny studentów: prowadzący może podać kilka na start, ale nie musi.
@@ -75,7 +74,7 @@ export async function createGame(form: FormData) {
 
 export async function clockAction(form: FormData) {
   const gameId = await ownGameId(form);
-  const action = z.enum(["start", "pause", "resume", "extend", "unlimit", "finish"]).parse(form.get("action"));
+  const action = z.enum(["start", "pause", "resume", "extend", "unlimit", "finish", "reopen"]).parse(form.get("action"));
   const session = await sessionById(gameId);
   if (!session) return;
   if (action === "unlimit" && packMeta(session.game).kind === "agency") return;

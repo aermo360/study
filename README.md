@@ -86,11 +86,11 @@ Rozwiązania zadań: `rozwiazania/` (poza obrazem Dockera i serwerem). Ilustracj
 Jeden silnik, dwie paczki gier (`lib/game/packs/`): `html` i `seo`. Gra HTML: 6 światów (decki `html-cw-1`, `html-cw-2`, `html-w-1`, `html-cw-5`, `html-cw-6`, `html-w-3`) i boss, 16 mechanik zadań, ok. 100 minut dla przeciętnego studenta.
 
 **Jak poprowadzić:**
-1. Panel → **Gra** → „Nowa gra”: wybór gry (HTML/CSS albo SEO), czas (domyślnie 90 albo 45 min), czat włączony lub nie, maks. osób w drużynie, nazwy drużyn, karty chaosu.
+1. Panel → **Gra** → „Nowa gra”: wybór gry (HTML/CSS albo SEO), czat włączony lub nie, maks. osób w drużynie, nazwy drużyn, karty chaosu.
 2. „Otwórz rzutnik ↗” na projektor: duży kod, potem wyścig drużyn, top 10 i feed, na koniec podium i nagrody.
 3. Studenci wchodzą na `/gra`, wpisują kod, nick, emoji i wybierają drużynę. Dostają 4-cyfrowy PIN do powrotu po zamknięciu przeglądarki (nick + PIN).
    - **Drużyny zakładane przez studentów** (każda gra): w „Nowa gra” wybierz „Studenci zakładają własne” i limit drużyn. Przy dołączaniu jest „Załóż drużynę” (nazwa 2–24 znaki, wolne emoji), w lobby „Zmień drużynę”. Pusta drużyna założona przez studenta znika. Nazwy i nicki z przekleństwami są odrzucane (`isOffensive` w `lib/game/censor.ts`), reguły w `lib/game/teams.ts`. Na stronie gry przełącznik trybu, dodawanie, zmiana nazwy i usuwanie pustych drużyn.
-4. „▶ Start”, w razie potrzeby „⏸ Pauza” (odpowiedzi są wtedy odrzucane), „+10 min”, „🏁 Koniec”.
+4. „▶ Start”, w razie potrzeby „⏸ Pauza” (odpowiedzi są wtedy odrzucane), „🏁 Koniec”. **Gry nie kończą się same** (od 0.87.0, `lib/game/clock.ts`): każda nowa gra jest bez limitu czasu, studenci grają, ile chcą; kończy ją tylko „🏁 Koniec”, a „↺ Otwórz grę ponownie” przywraca grę. Wyjątek: „Wojna agencji” ma pole „Tempo rund” (rundy zmieniają się z zegarem, „+10 min” przesuwa finał), a po czasie rund zostaje w finale bez odliczania.
 5. Po grze: „Co sprawia problem” (pojęcia z największym odsetkiem błędów, 5 najtrudniejszych zadań) i „Wyniki CSV”.
 
 **Zasady:** wynik drużyny to średnia punktów członków plus bonusy (+300 za pierwszą drużynę z ukończonym światem, +1000 za bossa pokonanego przez co najmniej połowę drużyny). Seria 3 poprawnych daje ×1,2, seria 5 daje ×1,5 i kartę chaosu dla drużyny. Karty są wyłącznie kosmetyczne (Comic Sans, tryb 1999, odwrócone odpowiedzi, baner cookies) albo dają ×2 za następne zadanie i tarczę; nikt nie traci punktów. Każde zadanie ma informację zwrotną: dlaczego wybrana odpowiedź jest zła, wyjaśnienie, podgląd na żywo i link do slajdu. Po nieczystym rozwiązaniu wraca rewanż na to samo pojęcie (za 50% punktów). Zadania z kodem mają drabinkę podpowiedzi (−25%, −50%) i po 5 nieudanych próbach wzorzec z różnicami.

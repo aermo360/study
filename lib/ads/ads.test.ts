@@ -715,7 +715,7 @@ describe("gra „Wojna agencji”: krótkie zlecenia", () => {
     }
     expect(new Set(SHORT.map((id) => scenarioFor(id, 0)!.platform))).toEqual(new Set(["meta", "tiktok", "google", "reddit"]));
     // Wyjątek: dzień PPC na PWr (deck pem-ppc) używa krótkich briefów jako zadań dla szybszych i w bloku social. Bossów nie ma nigdzie.
-    const SHORT_ALLOWED = new Set(["pwr-ppc"]);
+    const SHORT_ALLOWED = new Set(["pwr-ppc", "meta-wszystkie", "wszystkie"]);
     for (const p of presets) {
       for (const id of Object.values(BOSS.scenarioIds)) expect(p.scenarios).not.toContain(id);
       if (!SHORT_ALLOWED.has(p.id)) for (const id of SHORT) expect(p.scenarios, p.id).not.toContain(id);

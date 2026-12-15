@@ -21,7 +21,7 @@ export async function POST(req: Request, ctx: RouteContext<"/gra/[code]/plik">) 
   const player = await currentPlayer(session.id);
   if (!player) return fail("Sesja wygasła. Dołącz ponownie kodem i PIN-em.", 401);
   const status = clockOf(session).status;
-  if (status !== "running") return fail(status === "finished" ? "Czas minął. Wyniki zostały zapisane." : "Teraz nie można wgrywać plików: poczekaj na prowadzącego.", 409);
+  if (status !== "running") return fail(status === "finished" ? "Prowadzący zakończył grę. Wyniki zostały zapisane." : "Teraz nie można wgrywać plików: poczekaj na prowadzącego.", 409);
   if (!takeAttempt(`content-file:${player.id}`, 20, 60_000)) return fail("Za dużo plików naraz. Odczekaj minutę.", 429);
 
   const len = Number(req.headers.get("content-length") ?? 0);

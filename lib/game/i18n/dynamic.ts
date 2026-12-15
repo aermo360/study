@@ -16,6 +16,7 @@ export const CLOCK_MESSAGES = {
   extend: "⏱️ Dogrywka: +10 minut.",
   unlimit: "♾️ Gra bez limitu czasu.",
   finish: "🏁 Koniec gry! Wyniki na rzutniku.",
+  reopen: "↺ Gra znowu otwarta: grajcie dalej!",
 } as const;
 
 export function dynamicKeys(): string[] {

@@ -66,7 +66,8 @@ export function AgencyProjector({ code, host }: { code: string; host: string }) 
               Runda {s.round.id}/4 · {s.round.name}
             </span>
           )}
-          <span className={`agency-clock${s.status === "running" && left < 300 ? " is-hot" : ""}`}>{s.status === "paused" ? "Pauza" : formatClock(left)}</span>
+          {/* Gra nie kończy się sama: po czasie rund zostaje finał bez odliczania. */}
+          <span className={`agency-clock${s.status === "running" && left > 0 && left < 300 ? " is-hot" : ""}`}>{s.status === "paused" ? "Pauza" : s.status === "running" && left === 0 ? "∞" : formatClock(left)}</span>
         </header>
 
         {s.status === "finished" ? (

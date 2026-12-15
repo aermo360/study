@@ -70,7 +70,8 @@ function Clock({ running, base }: { running: boolean; base: { at: number; remain
     return () => clearInterval(t);
   }, []);
   const left = running ? Math.max(0, base.remaining - Math.floor((now - base.at) / 1000)) : base.remaining;
-  return <span className={`agency-clock${running && left < 300 ? " is-hot" : ""}`}>{formatClock(left)}</span>;
+  // Gra nie kończy się sama: po czasie rund (finał) zegar pokazuje ∞ zamiast 0:00.
+  return <span className={`agency-clock${running && left > 0 && left < 300 ? " is-hot" : ""}`}>{running && left === 0 ? "∞" : formatClock(left)}</span>;
 }
 
 /**

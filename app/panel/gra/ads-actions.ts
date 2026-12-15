@@ -21,7 +21,8 @@ export async function setAdsScenarios(form: FormData) {
   const preset = presets.find((p) => p.id === form.get("preset"));
   const known = new Set(SCENARIO_LIST.map((s) => s.id));
   const scenarios = preset ? preset.scenarios : form.getAll("scenario").map(String).filter((s) => known.has(s));
-  await updateConfig(gameId, { scenarios: scenarios.slice(0, 12) });
+  // Bez górnego limitu: można wybrać wszystkie gotowe zadania (lista jest skończona, duplikaty odpadają).
+  await updateConfig(gameId, { scenarios: [...new Set(scenarios)] });
   revalidatePath(`/panel/gra/${gameId}`);
 }
 
