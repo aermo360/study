@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.88.0] - 2026-12-19
+
+### Added
+- Prezentacja „Nowoczesna administracja: administracja blisko obywatela” (`nowoczesna-administracja-4`, konto Mateusza, folder „Nowoczesna administracja”, skórka UO): 69 slajdów z PowerPointa przeniesione na układy Study, sześć działów (perspektywa mieszkańca, informacja i język, obsługa i jakość, dostępność, kanały i projektowanie usług, kierownik i dobre praktyki), 13 dyskusji w ramkach „Dyskusja · N min”, zadanie „Sprawdźcie stronę swojej gminy”, notatki prowadzącego w formacie Study (pojęcia: KPA art. 64 § 2, PJM/SJM/SKOGN, BIP, NIK, OECD, GOV.UK).
+
 ## [0.87.0] - 2026-12-15
 
 ### Changed
