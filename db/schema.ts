@@ -16,6 +16,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 import type { PlayState as AbPlayState } from "../lib/abtest/model";
+import type { PlayState as ClarityPlayState } from "../lib/clarity/model";
 import type { Campaign, Decision, Grade } from "../lib/ads/model";
 import type { AutoDoc, AutoVersion } from "../lib/auto/model";
 import type { ContentDoc } from "../lib/content/model";
@@ -187,7 +188,7 @@ export const gameSessions = pgTable(
     // 0 = bez limitu czasu (lib/game/clock.ts).
     check("game_sessions_duration", sql`${t.durationMin} = 0 OR ${t.durationMin} BETWEEN 5 AND 720`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
-    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm', 'auto', 'content', 'abtest')`),
+    check("game_sessions_game", sql`${t.game} IN ('html', 'seo', 'ads', 'agencje', 'gtm', 'auto', 'content', 'abtest', 'clarity')`),
     check("game_sessions_team_mode", sql`${t.teamMode} IN ('fixed', 'open')`),
     check("game_sessions_max_teams", sql`${t.maxTeams} BETWEEN 1 AND 12`),
   ],
@@ -593,6 +594,39 @@ export const abtestSessionConfig = pgTable("abtest_session_config", {
   rounds: text("rounds").array().notNull().default(sql`'{}'::text[]`),
   unlocked: integer("unlocked").notNull().default(1),
   // Runda, której prawdę prowadzący odsłonił na rzutniku (null = żadna).
+  revealed: text("revealed"),
+  rev: integer("rev").notNull().default(0),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** „Detektyw z mapą cieplną” (paczka „clarity”): przebieg rundy ucznia (krok, diagnoza, hipoteza, zmiana, wynik testu). */
+export const clarityPlays = pgTable(
+  "clarity_plays",
+  {
+    id: serial("id").primaryKey(),
+    sessionId: integer("session_id")
+      .notNull()
+      .references(() => gameSessions.id, { onDelete: "cascade" }),
+    playerId: integer("player_id")
+      .notNull()
+      .references(() => gamePlayers.id, { onDelete: "cascade" }),
+    roundId: text("round_id").notNull(),
+    state: jsonb("state").$type<ClarityPlayState>().notNull(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("clarity_plays_player_round_idx").on(t.playerId, t.roundId), index("clarity_plays_session_idx").on(t.sessionId)],
+);
+
+/** Rundy „Detektywa z mapą cieplną” w sesji: kolejność, ile jest odblokowanych i którą rundę prowadzący odsłonił na rzutniku. */
+export const claritySessionConfig = pgTable("clarity_session_config", {
+  sessionId: integer("session_id")
+    .primaryKey()
+    .references(() => gameSessions.id, { onDelete: "cascade" }),
+  rounds: text("rounds").array().notNull().default(sql`'{}'::text[]`),
+  unlocked: integer("unlocked").notNull().default(1),
+  // Runda, której omówienie prowadzący odsłonił na rzutniku (null = ranking).
   revealed: text("revealed"),
   rev: integer("rev").notNull().default(0),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),

@@ -147,6 +147,15 @@ Siedem rund testów A/B dla wymyślonej marki Lumi, do decku `asm-cw-3`. Własny
 - **Jak poprowadzić:** Panel → Gra → „Wyścig wariantów” → Start. Na starcie otwarta jest runda 1; po każdej rundzie „Pokaż wyniki na rzutniku” (prawda, decyzje klasy, histogram dni zatrzymania), slajd omówienia z `asm-cw-3`, potem „Otwórz kolejną rundę”. Karta „Analityka decyzji” pokazuje na żywo trafność, fałszywych zwycięzców i punkty do omówienia.
 - Nowa runda: wpis w `ROUNDS`, `TRUTH` i `TRUTH_LINE` w `lib/abtest/rounds.ts` i slajd „Runda N · omówienie” w `asm-cw-3` (test pilnuje odnośnika).
 
+## Gra „Detektyw z mapą cieplną” (paczka `clarity`, Analityka social media)
+
+Sześć spraw w symulowanym panelu zachowań (w stylu Microsoft Clarity) dla sklepu Lumi. W każdej sprawie gracz ogląda mapę kliknięć (filtry: wszystkie, martwe, wściekłe), mapę przewijania z linią zgięcia, pulpit sygnałów frustracji (telefon/komputer), 2–3 nagrania sesji i lejek, potem w trzech krokach: diagnoza (element + sygnał, 25 + 15 pkt), hipoteza (30 pkt, błędne nazwane jako pułapki: korelacja, mała próba, pominięty segment) i zmiana do testu A/B (30 pkt). Na końcu symulowany wynik testu (szum z ziarna gracza) i „co działo się naprawdę”. Własny klient (`components/clarity/ClarityClient.tsx`), akcje ucznia w `app/gra/clarity-actions.ts`, lekki stan `GET /api/gra/[code]/detektyw` co 5 s.
+
+- **Silnik** (`lib/clarity`, czyste funkcje z testami): `rounds.ts` (sprawy, makiety stron, dowody, opcje; publiczne), `truth.ts` (klucz, efekty zmian, wyjaśnienia; tylko serwer), `sim.ts` (szum w dowodach i test A/B z ziarna sesja/gracz/sprawa), `grade.ts` (punkty), `insights.ts` (analityka prowadzącego). Lekcja i nazwy pułapek pokazują się uczniowi dopiero po ostatnim kroku.
+- **Baza:** `clarity_plays` (stan sprawy gracza; zapis z warunkiem na bieżący krok, więc druga karta nie nadpisze), `clarity_session_config` (kolejność spraw, ile otwartych, odsłona na rzutniku). Migracja `0026_clarity`. Punkty do `game_answers` jako `cl:<sprawa>`, ranking jak w innych grach.
+- **Jak poprowadzić:** Panel → Gra → „Detektyw z mapą cieplną” → Załóż grę → Start. Na starcie otwarta jest sprawa 1; gdy większość skończy, „Pokaż omówienie na rzutniku” (wybory klasy w czterech krokach i prawda), potem „Otwórz kolejną sprawę”. Karta „Analityka diagnoz” pokazuje na żywo trafność kroków, najczęstsze błędy, które zakładki panelu oglądano przed diagnozą i punkty do omówienia. Gra nie kończy się sama (🏁 Koniec).
+- Nowa sprawa: wpis w `ROUNDS` (`lib/clarity/rounds.ts`) i `TRUTH` (`lib/clarity/truth.ts`); testy pilnują, że klucz, wyjaśnienia i mapy odnoszą się do istniejących opcji i bloków makiety, a najlepsza zmiana zwykle wygrywa test.
+
 ## Motyw panelu
 
 Przełącznik w panelu (pod menu, na telefonie w górnym pasku): jasny, ciemny albo jak w systemie. Wybór jest w

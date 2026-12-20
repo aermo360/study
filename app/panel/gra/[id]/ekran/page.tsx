@@ -4,6 +4,7 @@ import { AbProjector } from "@/components/abtest/panel/AbProjector";
 import { AdsProjector } from "@/components/ads/panel/AdsProjector";
 import { AgencyProjector } from "@/components/agency/AgencyProjector";
 import { AutoProjector } from "@/components/auto/panel/AutoProjector";
+import { ClarityProjector } from "@/components/clarity/panel/ClarityProjector";
 import { ContentProjector } from "@/components/content/panel/ContentProjector";
 import { GtmProjector } from "@/components/gtm/panel/GtmProjector";
 import { Projector } from "@/components/game/Projector";
@@ -16,6 +17,7 @@ import "@/app/gra/gtm.css";
 import "@/app/gra/auto.css";
 import "@/app/gra/content.css";
 import "@/app/gra/abtest.css";
+import "@/app/gra/clarity.css";
 
 export const metadata = { title: "Rzutnik · Gra" };
 
@@ -27,6 +29,7 @@ export default async function ProjectorPage({ params }: { params: Promise<{ id: 
   if (packMeta(session.game).kind === "gtm") return <GtmProjector gameId={session.id} code={session.code} host={host} title={session.title} />;
   if (packMeta(session.game).kind === "auto") return <AutoProjector gameId={session.id} code={session.code} host={host} title={session.title} />;
   if (packMeta(session.game).kind === "abtest") return <AbProjector gameId={session.id} code={session.code} host={host} title={session.title} />;
+  if (packMeta(session.game).kind === "clarity") return <ClarityProjector gameId={session.id} code={session.code} host={host} title={session.title} />;
   if (packMeta(session.game).kind === "content") return <ContentProjector gameId={session.id} code={session.code} host={host} title={session.title} />;
   if (packMeta(session.game).kind === "sim") return <AdsProjector gameId={session.id} code={session.code} host={host} title={session.title} />;
   return <Projector code={session.code} host={host} packId={session.game} />;
