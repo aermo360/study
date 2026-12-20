@@ -331,3 +331,40 @@ describe("poprawki scenariuszy z audytu", () => {
     expect(gradeDoc(s, d).items.find((i) => i.id === "meta-checkout")!.ok).toBe(false);
   });
 });
+
+describe("Lumi: formularz kontaktowy i Clarity", () => {
+  const item = (id: string, d: ReturnType<typeof clone<Parameters<typeof gradeDoc>[1]>>, check: string) => gradeDoc(gtmScenario(id)!, d).items.find((i) => i.id === check)!;
+
+  it("formularz w tle: Przesłanie formularza (także z warunkiem Form ID) liczy błędne próby, wpcf7mailsent nie", () => {
+    const s = gtmScenario("gtm-contact-lumi")!;
+    const d = clone(s.reference);
+    d.container.triggers.push(trig.form("t-f2", "CF7", [cond("Form ID", "equals", "wpcf7-f42-o1")]));
+    d.container.builtIns.push("Form ID");
+    d.container.tags.find((t) => t.id === "g-lead")!.firing = ["t-f2"];
+    expect(item(s.id, d, "contact-invalid").ok).toBe(false);
+    expect(item(s.id, d, "contact-lead").ok).toBe(false);
+    const sub = clone(s.reference);
+    sub.container.triggers.find((t) => t.id === "t-sent")!.eventName = "wpcf7submit";
+    expect(item(s.id, sub, "contact-invalid").ok).toBe(false);
+  });
+
+  it("strona kontaktu: błędna próba wypycha wpcf7invalid, poprawna wpcf7mailsent; obie to gtm.formSubmit", () => {
+    const s = gtmScenario("gtm-contact-lumi")!;
+    const r = runJourney(s.reference.container, "lumi", [{ kind: "visit", url: "https://lumiswiece.pl/kontakt" }, { kind: "submit", key: "contact-invalid" }, { kind: "submit", key: "contact" }]);
+    const names = r.events.map((e) => e.event);
+    expect(names.filter((n) => n === "gtm.formSubmit")).toHaveLength(2);
+    expect(names).toContain("wpcf7invalid");
+    expect(names.filter((n) => n === "wpcf7mailsent")).toHaveLength(1);
+  });
+
+  it("Clarity: bez reguły zgody nie ma pierwszej strony, bez wymogu zgody wczytuje się po odmowie", () => {
+    const s = gtmScenario("gtm-clarity-lumi")!;
+    const noCe = clone(s.reference);
+    noCe.container.tags.find((t) => t.id === "g-cl")!.firing = ["t1"];
+    expect(item(s.id, noCe, "clarity-after-consent").ok).toBe(false);
+    expect(item(s.id, noCe, "clarity-every-page").ok).toBe(true);
+    const noReq = clone(s.reference);
+    noReq.container.tags.find((t) => t.id === "g-cl")!.consent = { mode: "notSet", types: [] };
+    expect(item(s.id, noReq, "clarity-before-consent").ok).toBe(false);
+  });
+});

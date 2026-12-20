@@ -7,7 +7,7 @@
  * Komponent nigdy nie nawiguje prawdziwej przeglądarki: zgłasza kliknięcia i wysłania rodzicowi.
  * Style: app/gra/gtm-site.css (importuje rodzic).
  */
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { CartLine, PageModel, Product, Site, SiteEl, SiteForm, SiteState } from "@/lib/gtm/sites";
 
 type Props = {
@@ -155,6 +155,8 @@ export function SiteView({ site, page, state, onClick, onSubmit, onScroll }: Pro
   const form = (key: string) => page.forms.find((f) => f.key === key);
   const productById = (id: string) => site.products.find((p) => p.id === id);
   const cartCount = state.cart.reduce((s, l) => s + l.qty, 0);
+  // Contact Form 7 odpowiada pod formularzem bez przeładowania strony (pamiętamy wynik dla bieżącego adresu).
+  const [cf7, setCf7] = useState<{ url: string; ok: boolean } | null>(null);
 
   // Nowa strona: od góry (albo do kotwicy z adresu, np. /#newsletter) i licznik przewinięcia od zera.
   useEffect(() => {
@@ -289,6 +291,11 @@ export function SiteView({ site, page, state, onClick, onSubmit, onScroll }: Pro
                   </div>
                 </div>
               </section>
+            )}
+            {get("home-contact") && (
+              <p className="site-section site-contact-teaser">
+                Świece na wesele albo dla firmy? <Act el={get("home-contact")} on={onClick} />
+              </p>
             )}
             {newsletterBlock}
           </>
@@ -482,6 +489,54 @@ export function SiteView({ site, page, state, onClick, onSubmit, onScroll }: Pro
             </div>
           </article>
         );
+      case "contact": {
+        const ok = form("contact");
+        const bad = form("contact-invalid");
+        const reply = cf7 && cf7.url === page.url ? cf7 : null;
+        return (
+          <section className="site-section site-narrow site-contact">
+            <h1>Napisz do nas</h1>
+            <p className="site-lead">Świece na wesele, prezent dla firmy, pytanie o zapach? Odpiszemy w ciągu jednego dnia roboczego.</p>
+            {ok && (
+              <form
+                id={ok.id || undefined}
+                className={ok.classes || undefined}
+                action={ok.action || undefined}
+                noValidate
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setCf7({ url: page.url, ok: true });
+                  onSubmit(ok.key);
+                }}
+              >
+                <Fields form={ok} />
+                <button type="submit" className="btn btn-primary">
+                  {ok.text}
+                </button>
+                {reply && (
+                  <p className={`site-cf7-response${reply.ok ? "" : " site-cf7-response--bad"}`} role="status">
+                    {reply.ok ? "Dziękujemy za wiadomość. Odpiszemy wkrótce." : "Jedno lub więcej pól zawiera błąd. Sprawdź pole „E-mail” i spróbuj ponownie."}
+                  </p>
+                )}
+              </form>
+            )}
+            {bad && (
+              <p className="site-cf7-test">
+                <button
+                  type="button"
+                  className="link"
+                  onClick={() => {
+                    setCf7({ url: page.url, ok: false });
+                    onSubmit(bad.key);
+                  }}
+                >
+                  Test: wyślij z pustym polem e-mail
+                </button>
+              </p>
+            )}
+          </section>
+        );
+      }
       case "bio":
         return (
           <section className="site-bio">

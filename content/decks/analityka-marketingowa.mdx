@@ -2418,6 +2418,34 @@ Nie używaj wbudowanej reguły **„Przesłanie formularza”**: przy Contact Fo
 
 ---
 
+<Exercise title="Zadanie 5 · Formularz jak w WordPressie" time="20 min" result="generate_lead tylko po wysłanej wiadomości: zero leadów po błędzie walidacji, jeden po poprawnym wysłaniu.">
+
+Lumi ma formularz Contact Form 7 na stronie **Kontakt**. Poprzednia agencja ustawiła generate_lead na regule „Wszystkie formularze” i GA4 pokazuje dwa razy więcej leadów niż maili.
+
+1. **Podgląd** → Kontakt: najpierw „Test: wyślij z pustym polem e-mail”, potem „Wyślij”.
+2. Porównaj zdarzenia w lewej kolumnie. Które pojawia się **tylko** po udanym wysłaniu?
+3. Przepnij tag na regułę **Zdarzenie niestandardowe**, dodaj parametr **form_id**.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** To jest poprzedni slajd w praktyce, zanim studenci zrobią to na własnym WordPressie. W symulatorze strona Lumi zachowuje się jak WordPress z Contact Form 7 i wtyczką GTM4WP: formularz wysyła się w tle, a do warstwy danych trafiają zdarzenia formularza.
+
+**Co widać w podglądzie:** przy próbie z pustym e-mailem pojawiają się trzy zdarzenia: Przesłanie formularza (gtm.formSubmit), wpcf7invalid i wpcf7submit. Przy poprawnym wysłaniu: Przesłanie formularza, wpcf7mailsent i wpcf7submit. Stary tag na regule „Wszystkie formularze” uruchamia się w obu przypadkach, więc liczy leady, których nie było.
+
+**Rozwiązanie:** reguła Zdarzenie niestandardowe o nazwie wpcf7mailsent, tag zdarzenia GA4 generate_lead na tej regule, zmienna warstwy danych formId i parametr form_id. Stara reguła „Wszystkie formularze” odpięta od tagu.
+
+**Pojęcia:** walidacja to sprawdzenie pól przed wysłaniem. wpcf7submit znaczy „ktoś kliknął Wyślij”, wpcf7invalid „formularz odrzucił dane”, wpcf7mailsent „wiadomość wysłana”. Zmienna warstwy danych, po angielsku Data Layer Variable, odczytuje wartość z wpisu w warstwie danych.
+
+**Pułapki:** warunek Form ID na regule „Przesłanie formularza” nie pomaga, bo błędna i poprawna próba to ten sam formularz. wpcf7submit też odpada, bo pojawia się przy każdej próbie. Ocena sprawdza też, czy newsletter i zamówienie nie liczą się jako lead.
+
+**Czas:** 20 minut. Zadanie w grze Menedżer tagów: „Formularz kontaktowy jak w WordPressie”.
+
+</Notes>
+
+---
+
 <Exercise title="Pomiar na własnej stronie" time="40 min" result="WordPress z GTM, banerem zgód, GA4 i zdarzeniem generate_lead widocznym w podglądzie i w Czasie rzeczywistym.">
 
 1. **tastewp.com:** nowa strona. Zapisz adres i hasło.
@@ -2576,6 +2604,32 @@ Nie używaj wbudowanej reguły **„Przesłanie formularza”**: przy Contact Fo
 **Pułapka:** dziwne liczby w Clarity, np. 1 strona na sesję i 100% nowych użytkowników, prawie zawsze oznaczają brak zgody, a nie błąd w instalacji.
 
 **Czas:** 3 minuty.
+
+</Notes>
+
+---
+
+<Exercise title="Zadanie 6 · Clarity tylko po zgodzie" time="15 min" result="Clarity wczytuje się raz na każdej stronie po zgodzie na analitykę, także na tej, na której ktoś kliknął „Akceptuję”, i nigdy po odmowie.">
+
+1. **Zmienna typu Stała** z identyfikatorem projektu z briefu.
+2. **Nowy tag → Microsoft Clarity - Official**, reguła „Wszystkie strony”.
+3. **Ustawienia zgody:** wymagaj analytics_storage.
+4. Druga reguła: **consent_update**, gdy zgoda na analitykę = granted. **Raz na stronę.**
+5. Sprawdź w podglądzie: Odrzuć, Tylko analityczne, Akceptuję wszystkie.
+
+</Exercise>
+
+<Notes>
+
+**O czym mówisz:** Zanim podepniemy prawdziwe Clarity, ćwiczymy na Lumi przypadek z poprzedniego slajdu: skrypt nagrywający sesje może ruszyć dopiero po zgodzie. W podglądzie jest osobna zakładka Clarity, która pokazuje każde wczytanie skryptu.
+
+**Co widać, krok po kroku:** z samą regułą „Wszystkie strony” i wymogiem zgody tag na pierwszej stronie jest zablokowany, bo przy wczytaniu strony zgody jeszcze nie ma. Po kliknięciu „Akceptuję wszystkie” nic się nie dzieje: zablokowany tag sam się nie uruchamia. Clarity rusza dopiero na następnej stronie, więc Lumi traci nagranie pierwszej strony każdej nowej osoby. Druga reguła na zdarzeniu consent_update naprawia to od razu po kliknięciu.
+
+**Pojęcia:** consent_update to wpis w warstwie danych, który baner zgód Lumi dodaje po kliknięciu. analytics_storage to typ zgody na pliki analityczne w Consent Mode. „Raz na stronę” to opcja uruchamiania tagu, która nie pozwala wczytać go drugi raz na tej samej stronie.
+
+**Pułapki:** bez wymogu zgody tag działa także po „Odrzuć”, a ocena to wychwyci. Na prawdziwej stronie Clarity od 31 października 2025 samo odczytuje Consent Mode Google, ale skrypt i tak się wczytuje; jeśli prawnik każe nie wczytywać go bez zgody, robisz to tak jak tutaj.
+
+**Czas:** 15 minut. Zadanie w grze Menedżer tagów: „Microsoft Clarity tylko po zgodzie na analitykę”.
 
 </Notes>
 

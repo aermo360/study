@@ -49,7 +49,7 @@ const paramValue = z.union([text(5000), z.boolean(), z.array(paramRow).max(40)])
 const tag = z.object({
   id,
   name,
-  type: z.enum(["googleTag", "ga4Event", "adsConversion", "conversionLinker", "metaPixel", "tiktokPixel", "html"]),
+  type: z.enum(["googleTag", "ga4Event", "adsConversion", "conversionLinker", "metaPixel", "tiktokPixel", "clarity", "html"]),
   params: z.record(z.string().max(40), paramValue).refine((p) => Object.keys(p).length <= 20, "Za dużo pól tagu"),
   firing: z.array(id).max(20),
   blocking: z.array(id).max(20),

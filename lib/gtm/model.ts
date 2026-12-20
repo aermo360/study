@@ -66,7 +66,7 @@ export type Trigger = {
 export type ParamRow = { name: string; value: string };
 export type ParamValue = string | boolean | ParamRow[];
 
-export type TagType = "googleTag" | "ga4Event" | "adsConversion" | "conversionLinker" | "metaPixel" | "tiktokPixel" | "html";
+export type TagType = "googleTag" | "ga4Event" | "adsConversion" | "conversionLinker" | "metaPixel" | "tiktokPixel" | "clarity" | "html";
 
 export type FiringOption = "oncePerEvent" | "oncePerLoad" | "unlimited";
 
@@ -216,7 +216,7 @@ export type TriggerCheck = { triggerId: string; name: string; ok: boolean; reaso
 export type FiredTag = { tagId: string; name: string; status: "ok" | "consent-ping"; via: string[]; hits: number[] };
 export type NotFiredTag = { tagId: string; name: string; reason: "trigger" | "blocked" | "consent" | "paused" | "once"; triggers: TriggerCheck[] };
 
-export type Platform = "ga4" | "meta" | "tiktok" | "ads";
+export type Platform = "ga4" | "meta" | "tiktok" | "ads" | "clarity";
 
 /** Trafienie wysłane przez tag do platformy. */
 export type Hit = {

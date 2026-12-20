@@ -952,3 +952,33 @@
     font-size: 11px;
   }
 }
+
+/* ---- Kontakt (Lumi): formularz jak Contact Form 7 ---- */
+.gtm-site .site-contact form {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 24px;
+  border-radius: var(--site-radius-lg);
+  background: var(--site-accent-soft);
+}
+.gtm-site .site-contact form .btn {
+  justify-self: start;
+}
+.gtm-site .site-cf7-response {
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  border: 2px solid #46b450;
+  border-radius: 6px;
+}
+.gtm-site .site-cf7-response--bad {
+  border-color: #ffb900;
+}
+.gtm-site .site-cf7-test {
+  margin-top: 12px;
+  font-size: 0.85em;
+  color: var(--site-muted);
+}
+.gtm-site .site-contact-teaser {
+  color: var(--site-muted);
+}

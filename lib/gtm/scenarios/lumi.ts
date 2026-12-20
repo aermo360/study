@@ -13,12 +13,12 @@ export const LU = {
   campaign: "swieta_2026",
 };
 
-const HOME = "https://lumiswiece.pl/";
+export const HOME = "https://lumiswiece.pl/";
 
 type T = (pl: string, vars?: Vars) => string;
 const tr = (lang: Lang): T => (pl, vars) => gtx(lang, pl, vars);
 
-const CLIENT = (t: T) => ({
+export const CLIENT = (t: T) => ({
   name: "Lumi",
   about: t("Mała marka świec sojowych z Krakowa. Większość klientów przychodzi z Instagrama i TikToka, część z newslettera. Sklep działa na własnej stronie."),
 });
@@ -313,7 +313,7 @@ function ecommerceChecks(lang: Lang): GtmCheck[] {
 
 /* ------------------------------------------------------------------ wzorce */
 
-function baseContainer() {
+export function baseContainer() {
   return container(LU.container, "lumiswiece.pl", {
     variables: [v.constant("v1", "GA4 - identyfikator pomiaru", LU.ga4)],
     triggers: [trig.allPages("t1", "Wszystkie strony")],

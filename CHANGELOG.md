@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.90.0] - 2026-12-20
+
+### Added
+- Symulator Menedżera tagów: zadanie „Formularz kontaktowy jak w WordPressie” (`gtm-contact-lumi`). Nowa strona Lumi `/kontakt` z formularzem w stylu Contact Form 7, który wysyła się w tle: przy błędzie walidacji wypycha `wpcf7invalid`, przy wysłaniu `wpcf7mailsent`, w obu przypadkach `wpcf7submit` i Przesłanie formularza. Ocena sprawdza, że generate_lead liczy tylko wysłane wiadomości, nie newsletter ani zamówienie, i ma parametr form_id.
+- Symulator Menedżera tagów: tag „Microsoft Clarity - Official” z galerii szablonów, zakładka Clarity w podglądzie i zadanie „Microsoft Clarity tylko po zgodzie na analitykę” (`gtm-clarity-lumi`): wczytanie raz na każdej stronie po zgodzie, także na stronie, na której kliknięto zgodę (reguła consent_update), nigdy po odmowie.
+- Zestaw zadań „Analityka marketingowa” (`am-dzien`) w panelu gry.
+- „Analityka marketingowa”: slajdy „Zadanie 5 · Formularz jak w WordPressie” i „Zadanie 6 · Clarity tylko po zgodzie” w bloku 4.
+
 ## [0.89.1] - 2026-12-20
 
 ### Added

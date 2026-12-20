@@ -15,6 +15,7 @@ const TAG_ICON: Record<TagType, { text: string; bg: string }> = {
   conversionLinker: { text: "↔", bg: "var(--gtm-teal)" },
   metaPixel: { text: "M", bg: "#3b5bdb" },
   tiktokPixel: { text: "Tt", bg: "#161823" },
+  clarity: { text: "C", bg: "#0f6cbd" },
   html: { text: "</>", bg: "var(--gtm-muted)" },
 };
 

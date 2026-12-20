@@ -27,6 +27,7 @@ export type PageView =
   | { kind: "thanks"; order: Order }
   | { kind: "article" }
   | { kind: "bio" }
+  | { kind: "contact" }
   | { kind: "notFound" };
 
 export type PageModel = {
@@ -116,6 +117,8 @@ type ShopConfig = {
   homeTitle: string;
   extraPages?: (path: string, full: string) => Omit<PageModel, "url" | "path"> | null;
   homeExtras?: SiteEl[];
+  /** Formularze tylko tej strony (np. kontakt w Lumi). null = obsługa wspólna. */
+  extraSubmit?: (key: string, pg: PageModel, state: SiteState) => ActionResult | null;
   suggested: { label: string; url: string }[];
 };
 
@@ -303,6 +306,8 @@ function shop(cfg: ShopConfig): Site {
   }
 
   function submit(key: string, pg: PageModel, state: SiteState): ActionResult {
+    const own = cfg.extraSubmit?.(key, pg, state);
+    if (own) return own;
     if (key === "checkout" && state.cart.length) {
       const seq = state.orderSeq + 1;
       const value = total(state.cart);
@@ -390,7 +395,19 @@ export const LUMI: Site = shop({
     { key: "social-tiktok", label: "TikTok", href: "https://www.tiktok.com/@lumi.swiece", network: "tiktok" },
     { key: "social-pinterest", label: "Pinterest", href: "https://pl.pinterest.com/lumiswiece", network: "pinterest" },
   ],
-  homeExtras: [el("home-blog", "a", "Czytaj na blogu: jak palić świecę sojową", { classes: "blog-teaser", href: "/blog/jak-palic-swiece" })],
+  homeExtras: [
+    el("home-blog", "a", "Czytaj na blogu: jak palić świecę sojową", { classes: "blog-teaser", href: "/blog/jak-palic-swiece" }),
+    el("home-contact", "a", "Napisz do nas", { classes: "link contact-link", href: "/kontakt" }),
+  ],
+  extraSubmit: (key, pg, state) => {
+    if (pg.path !== "/kontakt") return null;
+    // Contact Form 7 wysyła formularz w tle (AJAX), strona się nie przeładowuje. Skrypt na stronie (jak we wtyczce GTM4WP)
+    // przekazuje zdarzenia formularza do warstwy danych: najpierw wynik (wysłano albo błąd walidacji), potem wpcf7submit.
+    const pushes = (first: string): DlObject[] => [{ event: first, formId: "42" }, { event: "wpcf7submit", formId: "42" }];
+    if (key === "contact") return { pushes: pushes("wpcf7mailsent"), state };
+    if (key === "contact-invalid") return { pushes: pushes("wpcf7invalid"), state };
+    return null;
+  },
   extraPages: (path) => {
     if (path === "/blog/jak-palic-swiece") {
       return {
@@ -406,6 +423,30 @@ export const LUMI: Site = shop({
         forms: [],
         onLoad: [],
         scrollable: true,
+      };
+    }
+    if (path === "/kontakt") {
+      const fields = (email: string) => [
+        { name: "your-name", label: "Imię", type: "text", value: "Ola Nowak" },
+        { name: "your-email", label: "E-mail", type: "email", value: email },
+        { name: "your-message", label: "Wiadomość", type: "text", value: "Czy robicie świece na wesele?" },
+      ];
+      const form = { id: "wpcf7-f42-o1", classes: "wpcf7-form init", action: "/kontakt#wpcf7-f42-o1", target: "", text: "Wyślij" };
+      return {
+        title: "Kontakt | Lumi",
+        view: { kind: "contact" },
+        elements: [
+          el("social-instagram", "a", "Instagram", { classes: "social-link instagram", href: "https://www.instagram.com/lumi.swiece", target: "_blank" }),
+          el("social-tiktok", "a", "TikTok", { classes: "social-link tiktok", href: "https://www.tiktok.com/@lumi.swiece", target: "_blank" }),
+          el("social-pinterest", "a", "Pinterest", { classes: "social-link pinterest", href: "https://pl.pinterest.com/lumiswiece", target: "_blank" }),
+        ],
+        // Ten sam formularz HTML: „contact” to poprawne wysłanie, „contact-invalid” to próba z pustym e-mailem.
+        forms: [
+          { key: "contact", ...form, fields: fields("ola@example.com") },
+          { key: "contact-invalid", ...form, fields: fields("") },
+        ],
+        onLoad: [],
+        scrollable: false,
       };
     }
     if (path === "/link-w-bio") {
@@ -430,6 +471,7 @@ export const LUMI: Site = shop({
     { label: "Link w bio (Instagram)", url: "https://lumiswiece.pl/link-w-bio?utm_source=instagram&utm_medium=social&utm_campaign=bio" },
     { label: "Blog", url: "https://lumiswiece.pl/blog/jak-palic-swiece" },
     { label: "Sklep", url: "https://lumiswiece.pl/sklep" },
+    { label: "Kontakt", url: "https://lumiswiece.pl/kontakt" },
   ],
 });
 

@@ -181,6 +181,15 @@ export const TAG_DEFS: Record<TagType, TagDef> = {
       { key: "eventId", label: "Event ID", kind: "text", placeholder: "{{…}}" },
     ],
   },
+  clarity: {
+    type: "clarity",
+    label: "Microsoft Clarity - Official",
+    vendor: "Microsoft · Galeria szablonów społeczności",
+    group: "gallery",
+    description: "Wczytuje Microsoft Clarity: mapy cieplne i nagrania sesji. Uruchamiaj raz na stronę.",
+    builtInConsent: [],
+    fields: [{ key: "projectId", label: "Clarity Project ID", kind: "text", placeholder: "np. a1b2c3d4e5", required: true, help: "Identyfikator projektu z ustawień Clarity (10 znaków)." }],
+  },
   html: {
     type: "html",
     label: "Niestandardowy kod HTML",
@@ -192,7 +201,7 @@ export const TAG_DEFS: Record<TagType, TagDef> = {
   },
 };
 
-export const TAG_ORDER: TagType[] = ["googleTag", "ga4Event", "adsConversion", "conversionLinker", "metaPixel", "tiktokPixel", "html"];
+export const TAG_ORDER: TagType[] = ["googleTag", "ga4Event", "adsConversion", "conversionLinker", "metaPixel", "tiktokPixel", "clarity", "html"];
 
 /** Domyślne parametry nowego tagu danego typu. */
 export function defaultParams(type: TagType): Record<string, ParamValue> {

@@ -291,6 +291,7 @@ export function Preview({
                   ["meta", "Meta"],
                   ["tiktok", "TikTok"],
                   ["ads", "Google Ads"],
+                  ["clarity", "Clarity"],
                 ] as [Tab, string][]
               ).map(([k, label]) => (
                 <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>
@@ -315,7 +316,7 @@ export function Preview({
                 ) : (
                   <p className="gtm-muted">{ev ? t("Brak błędów przy tym zdarzeniu.") : t("Brak błędów.")}</p>
                 ))}
-              {(tab === "ga4" || tab === "meta" || tab === "tiktok" || tab === "ads") && <Receiver platform={tab} session={session} ev={ev} />}
+              {(tab === "ga4" || tab === "meta" || tab === "tiktok" || tab === "ads" || tab === "clarity") && <Receiver platform={tab} session={session} ev={ev} />}
             </div>
           </div>
         </div>
@@ -493,6 +494,7 @@ function Receiver({ platform, session, ev }: { platform: Platform; session: Sess
     meta: t("Zdarzenia z przeglądarki (piksel) i z serwera sklepu (Conversions API). Ten sam zakup z tym samym Event ID Meta liczy raz."),
     tiktok: t("Zdarzenia piksela TikTok (jak w narzędziu testowania zdarzeń)."),
     ads: t("Konwersje wysłane do Google Ads. gclid zapisuje tag łączący konwersje."),
+    clarity: t("Wczytania skryptu Microsoft Clarity. Każde wczytanie zaczyna nagrywanie strony."),
   };
   return (
     <>

@@ -5,12 +5,13 @@
 import type { Lang } from "../i18n";
 import type { GtmScenario, GtmScenarioSummary } from "../scenario-types";
 import { gaFix, gaShop, gaSocial, utmLinks } from "./lumi";
+import { clarityConsent, contactForm } from "./lumi-wordpress";
 import { adsPurchaseStart, googleTagStart, metaBasicStart, metaBrief, metaFix, threePlatforms } from "./szprycha";
 
 /** Scenariusz w języku ucznia: treść briefu, kroków i oceny; liczby, identyfikatory i strony sklepów bez zmian. */
 type Builder = (lang?: Lang) => GtmScenario;
 
-const BUILDERS: Builder[] = [metaBrief, metaFix, threePlatforms, googleTagStart, adsPurchaseStart, metaBasicStart, utmLinks, gaSocial, gaShop, gaFix];
+const BUILDERS: Builder[] = [metaBrief, metaFix, threePlatforms, googleTagStart, adsPurchaseStart, metaBasicStart, utmLinks, gaSocial, gaShop, gaFix, contactForm, clarityConsent];
 const ENTRIES = BUILDERS.map((b) => ({ id: b().id, b }));
 
 /** Świeża kopia scenariusza (wywołujący może ją zmieniać). */
@@ -34,6 +35,12 @@ export function gtmScenarioList(lang: Lang): GtmScenarioSummary[] {
 export const GTM_PRESETS: { id: string; label: string; scenarios: string[] }[] = [
   { id: "sma-piksele", label: "Social media Ads: piksele i konwersje (Meta, naprawa, trzy platformy)", scenarios: ["gtm-meta-szprycha", "gtm-meta-fix-szprycha", "gtm-three-szprycha"] },
   { id: "asm-start", label: "Analityka social media: UTM, GA4 od zera, zakup, naprawa", scenarios: ["gtm-utm-lumi", "gtm-ga4-lumi", "gtm-ga4-shop-lumi", "gtm-ga4-fix-lumi"] },
+  // Analityka marketingowa (deck analityka-marketingowa): blok 3 w symulatorze, potem przygotowanie do WordPressa i Clarity z bloku 4.
+  {
+    id: "am-dzien",
+    label: "Analityka marketingowa: GA4 od zera, naprawa, formularz kontaktowy, Clarity po zgodzie",
+    scenarios: ["gtm-ga4-lumi", "gtm-ga4-fix-lumi", "gtm-contact-lumi", "gtm-clarity-lumi", "gtm-utm-lumi", "gtm-ga4-shop-lumi"],
+  },
   // Praktyczny e-marketing (PWr), deck pem-ppc, blok 5: trzy krótkie zadania po kolei, dla szybszych trzy platformy i naprawa kontenera.
   {
     id: "pwr-pomiar",

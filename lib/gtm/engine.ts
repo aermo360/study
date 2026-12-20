@@ -824,6 +824,15 @@ function fire(tag: Tag, ctx: Ctx, consentOk: boolean): number[] {
       hit("tiktok", id.toUpperCase(), str(tag, "eventName") || "PageView", params);
       break;
     }
+    case "clarity": {
+      const id = show(val(str(tag, "projectId"))).trim();
+      if (!/^[a-z0-9]{8,12}$/i.test(id)) {
+        err(gtx(s.lang, "Clarity Project ID to około 10 liter i cyfr z ustawień projektu Clarity"));
+        break;
+      }
+      hit("clarity", id.toLowerCase(), "clarity_load", { page: s.page?.path ?? "" });
+      break;
+    }
     case "html":
       err(gtx(s.lang, "Symulator nie wykonuje własnego kodu HTML: użyj gotowego typu tagu"));
       break;
