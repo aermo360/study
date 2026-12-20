@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.92.0] - 2026-12-20
+
+### Added
+- Zakładka „Testy” w panelu: testy z odpowiedziami do wpisania (liczba, czas, tekst, lista, pytanie otwarte), publiczny link `/t/<id>` bez logowania i bez limitu czasu, z imieniem osoby. Odpowiedzi zapisują się w przeglądarce jako szkic, przed wysłaniem jest przegląd, a po wysłaniu ten sam link pokazuje własne odpowiedzi i wynik, gdy prowadzący go odsłoni.
+- Klucz jako zakres („od–do”, także dla czasu, np. 1 min – 1 min 30 s), lista akceptowanych wariantów albo pozycje listy z punktami częściowymi; pytania bez klucza i otwarte oceniane ręcznie (✓, ½, ✗). Zmiana klucza przelicza wszystkie wyniki.
+- Statystyki dla prowadzącego: średni wynik i mediana, odsetek poprawnych na pytanie, najczęstsze odpowiedzi z przyciskiem „Uznaj” (dopisuje odpowiedź do klucza), rozrzut liczb i czasów, użyte podpowiedzi, eksport CSV.
+- Podpowiedzi „Gdzie to znaleźć?”: dymek ze ścieżką w menu i makietą ekranu GA4 z zaznaczonym raportem, zakresem dat, wymiarem i kolumną (rysunek, nie zrzut ekranu). Można je wyłączyć dla całego testu.
+- Szablon „Detektyw w GA4: konto demo”: 22 pytania z konta demo GA4 (bez dwóch powtórek i bez pytania o słowo kluczowe, którego GA4 nie pokazuje), każde z podpowiedzią.
+
+### Changed
+- Migracja `0027_tests`: tabele `tests` i `test_submissions`; dla konta właściciela zakłada test „Detektyw w GA4: konto demo”.
+
 ## [0.91.0] - 2026-12-20
 
 ### Added

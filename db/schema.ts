@@ -21,6 +21,7 @@ import type { Campaign, Decision, Grade } from "../lib/ads/model";
 import type { AutoDoc, AutoVersion } from "../lib/auto/model";
 import type { ContentDoc } from "../lib/content/model";
 import type { GtmDoc, GtmVersion } from "../lib/gtm/model";
+import type { Answers as TestAnswers, Overrides as TestOverrides, Question as TestQuestion } from "../lib/tests/model";
 
 /** Wszystkie znaczniki czasu w UTC (timestamptz). Konwersja na Europe/Warsaw tylko w UI. */
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -697,4 +698,47 @@ export const contentFiles = pgTable(
     createdAt: createdAt(),
   },
   (t) => [index("content_files_player_scenario_idx").on(t.playerId, t.scenarioId), index("content_files_session_idx").on(t.sessionId)],
+);
+
+/**
+ * Testy z pytaniami otwartymi (panel → Testy, publiczny link /t/<share_id>). Pytania z kluczem w JSON-ie (lib/tests/model.ts):
+ * prowadzący zmienia klucz w dowolnej chwili, a ocena liczy się przy odczycie.
+ */
+export const tests = pgTable(
+  "tests",
+  {
+    id: serial("id").primaryKey(),
+    ownerId: ownerId(),
+    title: text("title").notNull(),
+    intro: text("intro").notNull().default(""),
+    shareId: text("share_id").notNull(),
+    universityCode: text("university_code").notNull().default("wsb"),
+    isOpen: boolean("is_open").notNull().default(true),
+    showHints: boolean("show_hints").notNull().default(true),
+    showResults: boolean("show_results").notNull().default(false),
+    questions: jsonb("questions").$type<TestQuestion[]>().notNull().default(sql`'[]'::jsonb`),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("tests_share_id_idx").on(t.shareId), index("tests_owner_idx").on(t.ownerId)],
+);
+
+/** Odpowiedzi do testu: imię wpisane przez osobę (bez konta), odpowiedzi i ręczne oceny prowadzącego. */
+export const testSubmissions = pgTable(
+  "test_submissions",
+  {
+    id: serial("id").primaryKey(),
+    testId: integer("test_id")
+      .notNull()
+      .references(() => tests.id, { onDelete: "cascade" }),
+    /** Losowy identyfikator do podglądu własnego wyniku (zapisany w przeglądarce piszącego). */
+    token: text("token").notNull(),
+    name: text("name").notNull(),
+    answers: jsonb("answers").$type<TestAnswers>().notNull(),
+    overrides: jsonb("overrides").$type<TestOverrides>().notNull().default(sql`'{}'::jsonb`),
+    /** Pytania, przy których otwarto podpowiedź. */
+    hintsUsed: text("hints_used").array().notNull().default(sql`'{}'::text[]`),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("test_submissions_token_idx").on(t.token), index("test_submissions_test_idx").on(t.testId)],
 );
