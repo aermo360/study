@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.91.0] - 2026-12-20
+
+### Added
+- Gra „Detektyw z mapą cieplną” (paczka `clarity`): symulowany panel w stylu Microsoft Clarity dla sklepu Lumi (mapy kliknięć i przewijania, sygnały frustracji, nagrania sesji jako osie czasu, lejek). Sześć spraw, w każdej diagnoza (element i sygnał), hipoteza, zmiana do testu i symulowany wynik testu A/B. Szósta sprawa to pułapka, w której najlepiej nie testować. Prowadzący otwiera sprawy po kolei, pokazuje omówienie z wyborami klasy na rzutniku, ma kartę „Analityka diagnoz” i eksport CSV. Tylko po polsku.
+- „Analityka marketingowa”: slajd „Gra · Detektyw z mapą cieplną” w części o Clarity (119 slajdów).
+
+### Changed
+- Migracja `0026_clarity`: tabele `clarity_plays` i `clarity_session_config`, gra `clarity` w CHECK `game_sessions_game`.
+
 ## [0.90.0] - 2026-12-20
 
 ### Added

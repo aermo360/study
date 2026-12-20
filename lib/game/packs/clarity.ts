@@ -11,7 +11,7 @@ export const clarityPack: PackMeta = {
   name: "Detektyw z mapą cieplną",
   logo: ["Detektyw z ", "mapą cieplną"],
   subtitle: "Mapy kliknięć i przewijania, sygnały frustracji i nagrania sesji: znajdź problem na stronie, postaw hipotezę i wybierz zmianę do testu A/B",
-  course: "Analityka social media",
+  course: "Analityka marketingowa",
   defaultTitle: "Detektyw z mapą cieplną",
   defaultMinutes: 75,
   worlds: [],
