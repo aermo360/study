@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.89.0] - 2026-12-20
+
+### Added
+- Prezentacja „Analityka marketingowa · Cały dzień” (`analityka-marketingowa`, folder „Analityka marketingowa”, skórka WSB): 4 bloki po 90 min w jednym decku. Teoria analityki, GA4 z zadaniami na koncie demo, Google Tag Manager z zadaniami w symulatorze (slajdy złożone z istniejących decków) oraz nowy blok 4: strona testowa w WordPressie (TasteWP, GTM4WP, Site Kit, baner zgód z Consent Mode v2, Contact Form 7 jako generate_lead, ćwiczenie 40 min, sprawdzanie w podglądzie i DebugView), Microsoft Clarity (mapy cieplne, nagrania, sygnały frustracji, limity, zgody od 31.10.2025, ćwiczenie z szablonem GTM), od obserwacji do testu A/B, slajdy z wykładu o testach A/B, VWO jako Wingify (rodzaje testów, SmartStats, cennik bez darmowego planu, flicker) i narzędzia do ćwiczeń, w tym gra „Wyścig wariantów”.
+
 ## [0.88.0] - 2026-12-19
 
 ### Added
