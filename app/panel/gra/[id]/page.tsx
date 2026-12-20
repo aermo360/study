@@ -6,6 +6,7 @@ import { AbPanel } from "@/components/abtest/panel/AbPanel";
 import { AdsPanel } from "@/components/ads/panel/AdsPanel";
 import { AgencyPanel } from "@/components/agency/AgencyPanel";
 import { AutoPanel } from "@/components/auto/panel/AutoPanel";
+import { ClarityPanel } from "@/components/clarity/panel/ClarityPanel";
 import { ContentPanel } from "@/components/content/panel/ContentPanel";
 import { ConfirmButton } from "@/components/panel/ConfirmButton";
 import { CopyLink } from "@/components/panel/CopyLink";
@@ -197,6 +198,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
       {pack.kind === "auto" && <AutoPanel gameId={gameId} players={players} />}
       {pack.kind === "content" && <ContentPanel gameId={gameId} players={players} />}
       {pack.kind === "abtest" && <AbPanel gameId={gameId} players={players} />}
+      {pack.kind === "clarity" && <ClarityPanel gameId={gameId} players={players} />}
 
       {pack.kind === "quest" && (
         <Card title="Co sprawia problem" i={3} aside="Odsetek błędów, kilku prób i podpowiedzi">
