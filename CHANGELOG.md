@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.89.1] - 2026-12-20
+
+### Added
+- „Analityka marketingowa”: ćwiczenie „Detektyw w GA4” po bloku 2: 23 pytania prowadzącego do konta demo GA4 w pięciu kartach (odbiorcy, pozyskiwanie, zaangażowanie, sprzedaż, technologia) i slajd z omówieniem „Gdzie czego szukać”; w notatkach raporty z odpowiedziami i pułapki (słowo kluczowe tylko w Search Console, porzucenia w lejku a współczynnik odrzuceń).
+
 ## [0.89.0] - 2026-12-20
 
 ### Added

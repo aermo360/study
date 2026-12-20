@@ -1568,6 +1568,178 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 ---
 
+<Head kicker="Ćwiczenie · konto demo GA4">Detektyw w GA4: 23 pytania, pięć raportów</Head>
+
+<NodeFlow nodes="Karta 1:czas rzeczywisty i odbiorcy|Karta 2:skąd przychodzą|Karta 3:co robią|Karta 4:co kupują|Karta 5:na czym oglądają" />
+
+**Zasady:** pracujecie w parach na koncie demo sklepu Google. Zapisujecie odpowiedź i **raport, w którym ją znaleźliście**. Wygrywa para z największą liczbą trafień w 35 minut.
+
+<Notes>
+
+**O czym mówisz:** Duże ćwiczenie na koniec bloku GA4. Pytania są pogrupowane w pięć kart według miejsca w GA4, w którym szuka się odpowiedzi. Liczy się nie tylko liczba, ale też droga do niej: zapis „Raporty → Pozyskiwanie → Pozyskiwanie ruchu” pokazuje, że student rozumie, gdzie są dane.
+
+**Co widać:** pięć kart w kolejności: czas rzeczywisty i odbiorcy, pozyskiwanie ruchu, zaangażowanie, sprzedaż i technologia. Pod spodem zasady.
+
+**Pojęcia:** Konto demo to publiczna usługa GA4 sklepu Google Merchandise Store z prawdziwymi danymi, dostępna tylko do odczytu. Zakres dat ustawia się w prawym górnym rogu każdego raportu.
+
+**Przygotuj:** odpowiedzi zmieniają się codziennie, bo dane są prawdziwe. Rano przed zajęciami przejdź pytania sam i zapisz odpowiedzi w notatce. Na slajdzie „Gdzie czego szukać” jest mapa raportów do omówienia.
+
+**Uwaga do oryginalnej listy:** z 25 pytań dwa się powtarzały (najczęściej odwiedzane strony i urządzenia), więc kart jest 23 pytania.
+
+**Czas:** 2 minuty instrukcji, 35 minut pracy, 10 minut omówienia.
+
+</Notes>
+
+---
+
+<Exercise title="Karta 1 · Czas rzeczywisty i odbiorcy" time="7 min" result="Liczba osób z ostatnich 30 minut, 5 krajów, miasto, drugi język i opis grupy docelowej.">
+
+1. Ile osób było na stronie w ostatnich **30 minutach**?
+2. Jakie **5 krajów** reprezentowali?
+3. Z jakiego **miasta** wchodzi najwięcej ludzi?
+4. Jaki **język** jest drugi najpopularniejszy?
+5. Jaka jest **grupa docelowa**: wiek, płeć, zainteresowania?
+
+</Exercise>
+
+<Notes>
+
+**Gdzie szukać:** pytania 1 i 2: Raporty → Czas rzeczywisty, karty „Użytkownicy w ciągu ostatnich 30 minut” i mapa z krajami. Pytania 3–5: Raporty → Użytkownik → Atrybuty użytkownika. Miasto i język są w raporcie szczegółów demograficznych po zmianie wymiaru w pierwszej kolumnie tabeli.
+
+**Pojęcia:** Atrybuty użytkownika to informacje o osobie, a nie o wizycie: kraj, miasto, język przeglądarki, wiek, płeć, zainteresowania. Wiek, płeć i zainteresowania GA4 zna tylko od części użytkowników, dzięki Google Signals, czyli danym zalogowanych użytkowników Google, którzy na to pozwolili.
+
+**Pułapki:** czas rzeczywisty zmienia się co minutę, więc pary mają różne wyniki i to jest poprawne. W demografii część wierszy to „unknown”: GA4 nie zna wieku ani płci większości osób, a małe grupy ukrywa ze względu na prywatność. Warto o tym powiedzieć przy omówieniu.
+
+**Czas:** 7 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Karta 2 · Skąd przychodzą" time="8 min" result="Medium, kanał social, druga wyszukiwarka, czas z Organic Search i odpowiedź o słowie kluczowym.">
+
+1. Które **medium** przyniosło najwięcej ruchu?
+2. Jaki kanał **social media** przyniósł go najwięcej?
+3. Jaka **wyszukiwarka** jest na drugim miejscu?
+4. Ile czasu spędzają na stronie ludzie z **Organic Search**?
+5. Z jakiego **słowa kluczowego** wchodzi najwięcej osób?
+
+</Exercise>
+
+<Notes>
+
+**Gdzie szukać:** Raporty → Pozyskiwanie → Pozyskiwanie ruchu. Pytanie 1: zmień wymiar w pierwszej kolumnie na „Medium sesji”. Pytanie 2: wymiar „Źródło sesji” i filtr na grupę kanałów Organic Social albo wyszukiwanie w tabeli. Pytanie 3: wymiar „Źródło sesji”, filtr na Organic Search: na pierwszym miejscu jest google, pytanie dotyczy drugiego. Pytanie 4: kolumna „Średni czas zaangażowania na sesję” w wierszu Organic Search.
+
+**Pytanie 5 jest podchwytliwe:** GA4 nie zna słów kluczowych z bezpłatnych wyników Google. Od lat Google ich nie przekazuje, więc w raportach widać „(not provided)” albo „(organic)”. Prawdziwe zapytania są w Google Search Console, które można połączyć z GA4. Za odpowiedź „GA4 tego nie pokazuje, trzeba Search Console” daj pełny punkt. To dobry moment, żeby wrócić do slajdu o Search Console z bloku 1.
+
+**Pojęcia:** Medium to rodzaj ruchu, np. organic, cpc, referral, email. Źródło to konkretne miejsce, np. google, facebook.com. Średni czas zaangażowania to czas, kiedy karta ze stroną była aktywna na ekranie.
+
+**Czas:** 8 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Karta 3 · Co robią na stronie" time="7 min" result="Czas zaangażowania z 90 dni, 3 najczęściej odwiedzane strony, liczba zdarzeń i 3 najczęstsze zdarzenia.">
+
+1. Ile czasu użytkownicy spędzili na stronie w ostatnich **90 dniach**?
+2. Jakie są **3 najczęściej odwiedzane** strony?
+3. Ile **zdarzeń** wykonali użytkownicy w ostatnich 30 dniach?
+4. Jakie są **3 najczęstsze** zdarzenia?
+
+</Exercise>
+
+<Notes>
+
+**Gdzie szukać:** Raporty → Zaangażowanie. Pytanie 1: Przegląd zaangażowania, karta „Średni czas zaangażowania”, przy zakresie dat 90 dni (zakres ustawiasz w prawym górnym rogu, opcja niestandardowa albo „Ostatnie 90 dni”). Pytanie 2: Strony i ekrany, kolumna Wyświetlenia, posortowana malejąco. Pytania 3 i 4: Zdarzenia, suma w wierszu nad tabelą i trzy pierwsze wiersze.
+
+**Pojęcia:** Zdarzenie to każde działanie zapisane przez GA4: page_view (odsłona), session_start (początek sesji), scroll (przewinięcie do 90% strony), user_engagement (aktywny czas na stronie). Dlatego trzy najczęstsze zdarzenia to zwykle zdarzenia automatyczne, a nie zakupy.
+
+**Pułapki:** pytanie 1 można rozumieć jako średni czas na użytkownika albo na sesję. Przyjmij obie odpowiedzi, jeśli student nazwie metrykę. Strona główna sklepu ma adres „/”, studenci często jej nie rozpoznają.
+
+**Czas:** 7 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Karta 4 · Co kupują" time="8 min" result="3 najczęściej kupowane produkty, przychód z 45 dni, nowi kupujący z 28 dni, średnia wartość zakupu, porzucenia przy płatności i nazwa promocji.">
+
+1. Jakie **3 produkty** są najczęściej kupowane?
+2. Jakie były **przychody** w ostatnich **45 dniach**?
+3. Ile osób kupiło coś **po raz pierwszy** w ostatnich 28 dniach?
+4. Jaka jest **średnia wartość** koszyka?
+5. Ilu osób **odpada na płatności**?
+6. Jak nazywa się najczęściej używana **promocja**?
+
+</Exercise>
+
+<Notes>
+
+**Gdzie szukać:** Raporty → Generowanie przychodu. Pytanie 1: Zakupy e-commerce, kolumna „Kupione produkty”. Pytanie 2: Przegląd generowania przychodu z niestandardowym zakresem dat (45 dni trzeba wybrać ręcznie w kalendarzu). Pytania 3 i 4: Przegląd generowania przychodu, karty z osobami kupującymi po raz pierwszy i średnią wartością zakupu. Pytanie 5: raport ścieżki zakupu w e-commerce albo lejek w Eksploracjach: procent osób, które nie przechodzą z kroku płatności do zakupu. Pytanie 6: promocje mają osobne zdarzenia view_promotion i select_promotion; nazwę najłatwiej znaleźć w Eksploracjach, w formacie dowolnym, z wymiarem nazwy promocji.
+
+**Pojęcia:** Średnia wartość zakupu, po angielsku AOV (Average Order Value), to przychód podzielony przez liczbę transakcji. Współczynnik porzuceń w lejku to procent osób, które zaczęły krok i nie przeszły do następnego. To co innego niż współczynnik odrzuceń, czyli procent sesji bez zaangażowania.
+
+**Pułapki:** pytanie 5 w oryginale brzmi „współczynnik odrzuceń na dokonaniu płatności”. W GA4 chodzi o porzucenie na kroku płatności w lejku, a nie o współczynnik odrzuceń strony. Wyjaśnij tę różnicę przy omówieniu. Pytanie 6 jest najtrudniejsze, daj je jako bonus.
+
+**Czas:** 8 minut.
+
+</Notes>
+
+---
+
+<Exercise title="Karta 5 · Na czym oglądają" time="5 min" result="Kategoria urządzenia, przeglądarka i system operacyjny z największym ruchem.">
+
+1. Z jakich **urządzeń** wchodzi najwięcej ludzi?
+2. Z jakiej **przeglądarki**?
+3. Z jakiego **systemu operacyjnego**?
+
+**Dla szybszych:** czy na telefonach zaangażowanie jest wyższe, czy niższe niż na komputerach?
+
+</Exercise>
+
+<Notes>
+
+**Gdzie szukać:** Raporty → Użytkownik → Technologia → Szczegóły technologii. W pierwszej kolumnie tabeli zmieniasz wymiar: Kategoria urządzenia (desktop, mobile, tablet), Przeglądarka, System operacyjny.
+
+**Pojęcia:** Kategoria urządzenia to podział na komputer (desktop), telefon (mobile) i tablet. Przeglądarka i system operacyjny GA4 odczytuje z informacji, które przeglądarka wysyła przy każdym wejściu.
+
+**Po co pytanie dla szybszych:** jeśli większość ruchu jest z telefonów, a zaangażowanie na nich niższe, to pierwsza hipoteza do testu A/B w bloku 4: wersja mobilna strony coś utrudnia.
+
+**Czas:** 5 minut.
+
+</Notes>
+
+---
+
+<Head kicker="Omówienie">Gdzie czego szukać</Head>
+
+| Pytanie o… | Raport w GA4 |
+| --- | --- |
+| Teraz, w ostatnich 30 minutach | Czas rzeczywisty |
+| Kraj, miasto, język, wiek, płeć | Użytkownik → Atrybuty użytkownika |
+| Kanał, medium, źródło, wyszukiwarka | Pozyskiwanie → Pozyskiwanie ruchu |
+| Słowo kluczowe z Google | Search Console, nie GA4 |
+| Strony, czas, zdarzenia | Zaangażowanie |
+| Produkty, przychód, kupujący, promocje | Generowanie przychodu, Eksploracje |
+| Urządzenie, przeglądarka, system | Użytkownik → Technologia |
+
+<Notes>
+
+**O czym mówisz:** Omówienie ćwiczenia. Nie czytaj wszystkich odpowiedzi. Przejdź po wierszach tabeli i przy każdym zapytaj jedną parę, gdzie znalazła odpowiedź. Liczby porównaj ze swoją notatką z rana.
+
+**Co widać, wiersz po wierszu:** siedem rodzajów pytań i raport, w którym leżą odpowiedzi. Najważniejszy wiersz to słowo kluczowe: GA4 go nie zna, a uczciwa odpowiedź „tego nie ma w GA4” jest lepsza niż zgadywanie.
+
+**Wniosek dla studentów:** GA4 ma kilkaset metryk i wymiarów, ale do większości pytań wystarczy pięć raportów i umiejętność zmiany wymiaru w pierwszej kolumnie tabeli. Czego nie ma w gotowych raportach, budujemy w Eksploracjach.
+
+**Przejście do bloku 3:** wiemy już, gdzie czytać dane. Teraz zobaczymy, jak te dane trafiają do GA4: przez Google Tag Managera.
+
+**Czas:** 10 minut.
+
+</Notes>
+
+---
+
 <Section number="3" title="Google Tag Manager" note="Kody pomiarowe bez programisty: tag, reguła, zmienna" />
 
 <Notes>
