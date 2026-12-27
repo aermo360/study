@@ -248,7 +248,7 @@ description: "Wykład (45 min) i warsztat: po co mierzyć, jak działa GA4, cook
 <Col label="Ciasteczka GA4">
 
 - `_ga`: identyfikator przeglądarki (Client ID)
-- `_ga_` z numerem strumienia: stan sesji
+- `_ga_` z identyfikatorem pomiaru: stan sesji
 - Ważne domyślnie 2 lata
 - Safari skraca je nawet do 7 dni
 
@@ -271,7 +271,7 @@ description: "Wykład (45 min) i warsztat: po co mierzyć, jak działa GA4, cook
 
 **O czym mówisz:** GA4 rozpoznaje powracających użytkowników dzięki ciasteczkom. Najważniejszy wniosek: to rozpoznawanie przeglądarki, a nie człowieka.
 
-**Co widać:** Po lewej dwa ciasteczka GA4. `_ga` przechowuje identyfikator przeglądarki, czyli Client ID: losowy numer nadany przy pierwszej wizycie. Drugie ciasteczko ma nazwę `_ga_` z dopisanym numerem strumienia i przechowuje stan sesji. Oba są domyślnie ważne dwa lata. Przeglądarki skracają ten czas: Chrome do około 400 dni, Safari nawet do 7 dni bez powrotu na stronę. Po prawej, co z tego wynika. Ta sama osoba na telefonie i na laptopie to dla GA dwóch użytkowników. Tak samo po wyczyszczeniu ciasteczek albo w trybie prywatnym.
+**Co widać:** Po lewej dwa ciasteczka GA4. `_ga` przechowuje identyfikator przeglądarki, czyli Client ID: losowy numer nadany przy pierwszej wizycie. Drugie ciasteczko ma nazwę `_ga_` z dopisanym identyfikatorem pomiaru bez „G-”, np. `_ga_ABC1234567`, i przechowuje stan sesji. Oba są domyślnie ważne dwa lata. Przeglądarki skracają ten czas: Chrome do około 400 dni, Safari nawet do 7 dni bez powrotu na stronę. Po prawej, co z tego wynika. Ta sama osoba na telefonie i na laptopie to dla GA dwóch użytkowników. Tak samo po wyczyszczeniu ciasteczek albo w trybie prywatnym.
 
 **Pojęcia:** Ciasteczko, po angielsku cookie, to mały plik zapisany w przeglądarce przez stronę. Client ID to identyfikator przeglądarki zapisany w ciasteczku. Ciasteczko własne, po angielsku first-party, to takie, które zapisuje odwiedzana strona, a nie inna firma.
 
@@ -964,7 +964,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **Co robią studenci:** Otwierają Campaign URL Builder: strona ga-dev-tools.google, sekcja Campaign URL Builder. Wpisują adres strony i pola utm_source, utm_medium, utm_campaign. Kopiują gotowy link.
 
-**Wzorcowe odpowiedzi:** Newsletter: utm_source=newsletter, utm_medium=email, utm_campaign=rekrutacja_2026. Instagram, post bez reklamy: utm_source=instagram, utm_medium=social, utm_campaign=rekrutacja_2026. Ulotka z kodem QR: utm_source=ulotka, utm_medium=print albo qr, utm_campaign=dzien_otwarty. Krok dla szybszych: utm_content=wersja_a i utm_content=wersja_b.
+**Wzorcowe odpowiedzi:** Newsletter: utm_source=newsletter, utm_medium=email, utm_campaign=rekrutacja_2026. Instagram, post bez reklamy: utm_source=instagram, utm_medium=social, utm_campaign=rekrutacja_2026. Ulotka z kodem QR: utm_source=ulotka, utm_medium=print albo qr, utm_campaign=dzien_otwarty. Dla takiego medium GA4 nie ma kanału, więc wizyty z ulotki trafią do Unassigned. To jest w porządku, jeśli wiesz dlaczego: źródło i kampania są w raporcie, a firma może dodać własną grupę kanałów „Druk”. Krok dla szybszych: utm_content=wersja_a i utm_content=wersja_b.
 
 **Pojęcia:** Medium social oznacza bezpłatny ruch z mediów społecznościowych, a paid_social albo cpc płatne reklamy. Print to materiały drukowane.
 

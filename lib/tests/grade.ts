@@ -100,7 +100,10 @@ export function matchesVariant(answer: string, variant: string): boolean {
   const a = normalize(answer);
   const v = normalize(variant);
   if (!a || !v) return false;
-  if (a === v || ` ${a} `.includes(` ${v} `)) return true;
+  if (a === v) return true;
+  // „nie chrome” i „bez chrome” to nie „chrome”. Przeczenie w samym kluczu („nie ustawiono”) jest dozwolone.
+  const at = ` ${a} `.indexOf(` ${v} `);
+  if (at >= 0) return !/(^| )(nie|bez|not|no)( to| jest)?$/.test(` ${a}`.slice(0, at + 0).trimEnd());
   // „google/organic” i „google / organic” to ta sama odpowiedź.
   const tight = (s: string) => s.replace(/\s*\/\s*/g, "/");
   return v.includes("/") && ` ${tight(a)} `.includes(` ${tight(v)} `);
@@ -263,4 +266,10 @@ export function keyLabel(q: Question): string {
     case "open":
       return "ocena prowadzącego";
   }
+}
+
+/** Punkty za pytanie z formularza: puste albo nieczytelne pole to 1, wpisane 0 zostaje zerem. */
+export function parsePoints(raw: string): number {
+  const n = Number(raw.trim().replace(",", "."));
+  return raw.trim() && Number.isFinite(n) ? Math.max(0, Math.min(10, n)) : 1;
 }

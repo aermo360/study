@@ -804,7 +804,7 @@ W Szprysze na Krzykach (ul. Powstańców Śląskich 95) przegląd roweru kosztuj
 - Raport Pozyskiwanie ruchu, wymiar Źródło
 - chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com
 - ChatGPT dopisuje do linków `utm_source=chatgpt.com`
-- Własna grupa kanałów „AI”, żeby widzieć je razem
+- Kanał **AI Assistant** zbiera je razem (od maja 2026)
 
 </Col>
 <Col label="Search Console: Google" panel>
@@ -818,9 +818,9 @@ W Szprysze na Krzykach (ul. Powstańców Śląskich 95) przegląd roweru kosztuj
 
 <Notes>
 
-**W skrócie:** Wizyty z czatów AI widać w GA4 jako odesłania z ich domen; ChatGPT dodaje do linków parametr UTM. Odpowiedzi AI w Google są w Search Console wliczone w zwykły raport skuteczności, a od 2026 roku można je wyfiltrować w osobnym raporcie.
+**W skrócie:** Wizyty z czatów AI widać w GA4 po domenie źródła, a od maja 2026 także w osobnym kanale AI Assistant; ChatGPT dodaje do linków parametr UTM. Odpowiedzi AI w Google są w Search Console wliczone w zwykły raport skuteczności, a od 2026 roku można je wyfiltrować w osobnym raporcie.
 
-**O czym mówisz:** GA4: w raporcie Pozyskiwanie ruchu ustaw wymiar „Źródło sesji” i szukaj domen czatów. ChatGPT od 2025 roku dopisuje do linków `utm_source=chatgpt.com`, więc te wizyty są łatwe do rozpoznania. Żeby widzieć wszystkie AI razem, tworzy się własną grupę kanałów z kanałem „AI” i regułą na źródło, np. wyrażenie regularne `chatgpt|perplexity|gemini|copilot|claude`. Search Console: Google wlicza Przegląd od AI i Tryb AI do typu wyszukiwania „Internet” od czerwca 2025 roku; w czerwcu 2026 doszedł osobny raport skuteczności funkcji generatywnej AI (dla wszystkich stron od 31 sierpnia 2026), który pokazuje wyświetlenia w Przeglądach od AI i w Trybie AI, a od grudnia 2026 także kliknięcia i CTR. To wycinek tych samych danych, więc nie dodawaj go do sumy, i nie ma w nim zapytań. Przy odpowiedziach AI patrz też na wyświetlenia: marka mogła zostać pokazana, nawet jeśli nikt nie kliknął.
+**O czym mówisz:** GA4: w raporcie Pozyskiwanie ruchu ustaw wymiar „Źródło sesji” i szukaj domen czatów. ChatGPT od 2025 roku dopisuje do linków `utm_source=chatgpt.com`, więc te wizyty są łatwe do rozpoznania. Od maja 2026 domyślna grupa kanałów ma gotowy kanał AI Assistant, do którego GA4 wrzuca wejścia z rozpoznanych czatów. Gdy brakuje w nim jakiegoś czatu albo chcesz własny podział, zrób własną grupę kanałów z kanałem „AI” i regułą na źródło, np. wyrażenie regularne `chatgpt|perplexity|gemini|copilot|claude`. Search Console: Google wlicza Przegląd od AI i Tryb AI do typu wyszukiwania „Internet” od czerwca 2025 roku; w czerwcu 2026 doszedł osobny raport skuteczności funkcji generatywnej AI (dla wszystkich stron od 31 sierpnia 2026), który pokazuje wyświetlenia w Przeglądach od AI i w Trybie AI, a od grudnia 2026 także kliknięcia i CTR. To wycinek tych samych danych, więc nie dodawaj go do sumy, i nie ma w nim zapytań. Przy odpowiedziach AI patrz też na wyświetlenia: marka mogła zostać pokazana, nawet jeśli nikt nie kliknął.
 
 **Co widać:** po lewej co sprawdzić w GA4, po prawej co pokazuje Search Console.
 

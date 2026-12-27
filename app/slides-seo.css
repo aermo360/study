@@ -54,7 +54,7 @@
   border-radius: 99px;
   background: var(--uni-bg);
   color: var(--uni-bg);
-  font-size: 18px;
+  font-size: 20px;
   font-style: normal;
   font-weight: 800;
 }
@@ -187,7 +187,7 @@
   text-overflow: ellipsis;
 }
 .serp__search svg { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: var(--serp-muted); stroke-width: 2.4; stroke-linecap: round; }
-.serp__tabs { display: flex; gap: 22px; font-size: 0.85em; color: var(--serp-muted); }
+.serp__tabs { display: flex; gap: 22px; font-size: 0.95em; color: var(--serp-muted); }
 .serp__tabs b { color: var(--uni-brand); border-bottom: 3px solid var(--uni-brand); }
 .serp__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; padding: 10px 26px 12px; min-height: 0; }
 .serp__col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -253,7 +253,7 @@
 .serp__res + .serp__res { margin-top: 4px; }
 .serp__site { display: flex; align-items: center; gap: 8px; min-width: 0; line-height: 1.2; white-space: nowrap; }
 .serp__site b { flex: none; font-size: 0.9em; font-weight: 600; }
-.serp__site small { min-width: 0; overflow: hidden; font-size: 0.8em; color: var(--serp-muted); text-overflow: ellipsis; }
+.serp__site small { min-width: 0; overflow: hidden; font-size: 0.92em; color: var(--serp-muted); text-overflow: ellipsis; }
 .serp__site .serp__spons { font-weight: 800; }
 .serp__fav {
   flex: none;
@@ -264,7 +264,7 @@
   border-radius: 99px;
   background: var(--serp-soft);
   border: 1px solid var(--serp-line);
-  font-size: 0.85em;
+  font-size: 0.92em;
   font-weight: 800;
   color: var(--serp-muted);
   text-transform: uppercase;
@@ -274,7 +274,17 @@
 .uni-slide .serp--full .serp__desc { -webkit-line-clamp: 1; }
 .serp--full .serp__video b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .serp--full .serp__video > small { display: none; }
-.serp--full .serp__thumb { aspect-ratio: 16 / 7; }
+.serp--full .serp__thumb { aspect-ratio: 16 / 5; }
+/* Najgęstszy wariant bywa pomniejszany do wysokości slajdu: drobne teksty zostają powyżej 16 px. */
+.serp--full .serp__site b,
+.serp--full .serp__site small,
+.serp--full .serp__fav,
+.serp--full .serp__chip,
+.serp--full .serp__biz,
+.serp--full .serp__video { font-size: 0.96em; }
+.serp--full .serp__chip .serp__fav { font-size: 1em; }
+.serp--full .serp__chip { padding-block: 0; }
+.serp--full .serp__ai { padding-block: 6px; }
 .serp--full .serp__title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .serp--full .serp__paa li { padding: 4px 2px; }
 .serp--full .serp__zone { gap: 6px; }
@@ -306,10 +316,10 @@
   border: 1px solid var(--serp-line);
   border-radius: 99px;
   background: var(--uni-paper);
-  font-size: 0.8em;
+  font-size: 0.92em;
   color: var(--serp-muted);
 }
-.serp__chip .serp__fav { width: 1.4em; height: 1.4em; font-size: 0.75em; }
+.serp__chip .serp__fav { width: 1.4em; height: 1.4em; font-size: 1em; }
 
 /* Wyniki lokalne: mapa obok listy firm */
 .serp__local { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 14px; align-items: stretch; }
@@ -337,9 +347,9 @@
 /* Wideo i produkty: rząd kart */
 .serp__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .serp__video,
-.serp__prod { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 0.86em; line-height: 1.2; }
+.serp__prod { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 0.92em; line-height: 1.2; }
 .serp__video small,
-.serp__prod small { color: var(--serp-muted); }
+.serp__prod small { color: var(--serp-muted); font-size: 1em; }
 .serp__thumb {
   position: relative;
   display: grid;
@@ -365,7 +375,7 @@
   border-radius: 4px;
   background: color-mix(in srgb, var(--uni-paper-ink) 80%, transparent);
   color: var(--uni-paper);
-  font-size: 0.85em;
+  font-size: 1em;
 }
 .serp__prod-img { display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 4px; border-radius: 10px; background: var(--serp-soft); border: 1px solid var(--serp-line); }
 .serp__bike { width: 74%; fill: none; stroke: var(--serp-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }

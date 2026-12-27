@@ -26,7 +26,7 @@
 .ppc-legend .ppc-pin { margin: 0; }
 .phad .ppc-legend { gap: 26px; font-size: var(--type-body); }
 .phad .ppc-legend .ppc-pin { width: 40px; height: 40px; font-size: 22px; }
-.gad__title .ppc-pin, .gad__desc .ppc-pin, .gad__callouts .ppc-pin, .phad__text .ppc-pin, .phad__bar b .ppc-pin, .phad__tt-bottom .ppc-pin { width: 28px; height: 28px; font-size: 16px; vertical-align: 0.1em; }
+.gad__title .ppc-pin, .gad__desc .ppc-pin, .gad__callouts .ppc-pin, .phad__text .ppc-pin, .phad__bar b .ppc-pin, .phad__tt-bottom .ppc-pin { width: 28px; height: 28px; font-size: 17px; vertical-align: 0.1em; }
 
 /* ---- Lejek wskaźników ---- */
 .pfun { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -63,8 +63,8 @@
 .gad__site { display: flex; align-items: center; gap: 12px; }
 .gad__site > span:last-child { display: flex; flex-direction: column; line-height: 1.2; }
 .gad__site b { font-size: 0.9em; }
-.gad__site small { display: flex; align-items: center; font-size: 0.82em; color: var(--g-muted); }
-.gad__fav { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--uni-brand); color: var(--uni-bg); font-weight: 800; font-size: 0.8em; }
+.gad__site small { display: flex; align-items: center; font-size: 0.92em; color: var(--g-muted); }
+.gad__fav { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--uni-brand); color: var(--uni-bg); font-weight: 800; font-size: 0.92em; }
 .gad__body { display: flex; gap: 18px; align-items: flex-start; }
 .gad__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .gad__title { display: block; font-size: 1.25em; line-height: 1.25; color: var(--uni-brand); }
@@ -103,7 +103,7 @@
   --p-muted: color-mix(in srgb, var(--uni-paper-ink) 58%, var(--uni-paper));
   display: flex;
   flex-direction: column;
-  width: 340px;
+  width: 400px;
   height: 600px;
   overflow: hidden;
   border: 12px solid var(--uni-fg);
@@ -115,7 +115,7 @@
 }
 .phad__head { display: flex; align-items: center; gap: 12px; padding: 22px 18px 12px; }
 .phad__head > span:last-child { display: flex; flex-direction: column; }
-.phad__head small { color: var(--p-muted); font-size: 0.82em; }
+.phad__head small { color: var(--p-muted); font-size: 0.92em; }
 .phad__avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--uni-brand); color: var(--uni-bg); font-weight: 800; }
 .uni-slide .phad__text { display: block; margin: 0; padding: 0 18px 14px; max-width: none; }
 .phad__creative { position: relative; flex: 1 1 0; display: grid; place-items: center; background: color-mix(in srgb, var(--uni-brand) 16%, var(--uni-paper)); font-size: 130px; }
@@ -123,7 +123,7 @@
 .phad__overlay { position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; align-items: center; padding: 10px 14px; border-radius: 10px; background: var(--uni-paper); color: var(--uni-paper-ink); font-size: 20px; font-weight: 800; line-height: 1.2; }
 .phad__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 26px; }
 .phad__bar > span:first-child { display: flex; flex-direction: column; min-width: 0; }
-.phad__bar small { color: var(--p-muted); font-size: 0.8em; }
+.phad__bar small { color: var(--p-muted); font-size: 0.92em; }
 .phad__bar b { display: block; }
 .phad__cta { flex: none; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; background: var(--uni-brand); color: var(--uni-bg); font-weight: 700; }
 .phad__phone--tt { background: var(--uni-fg); color: var(--uni-bg); }
@@ -134,11 +134,10 @@
 .phad__tt-bottom { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 24px; }
 .phad__tt-bottom > span:not(.phad__cta),
 .phad__tt-bottom small { display: block; }
-.phad__tt-bottom small { opacity: 0.8; }
+.phad__tt-bottom small { opacity: 0.8; font-size: 0.92em; }
 .phad__tt-bottom .phad__cta { justify-content: center; margin-top: 6px; }
 /* LinkedIn: kwadratowe logo strony firmy, przycisk-pigułka z obramowaniem, „…więcej” po ok. 150 znakach. */
 .phad__phone--li .phad__avatar { border-radius: 6px; }
-.phad__phone--li { font-size: 17px; }
 .phad__phone--li .phad__bar { flex-direction: column; align-items: stretch; gap: 8px; }
 .phad__phone--li .phad__bar .phad__cta { align-self: flex-end; }
 .phad__phone--li .phad__cta { padding: 8px 14px; }
@@ -190,3 +189,8 @@
 .pdl__vars span { color: var(--uni-muted); font-size: 0.92em; }
 .pdl__tags { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: var(--rule) dashed var(--uni-rule); border-radius: 12px; }
 .pdl__tags span { color: var(--uni-muted); font-size: 0.92em; }
+
+/* ---- Makiety reklam w widoku do czytania (telefon) ---- */
+.deck-reading .gad-wrap, .deck-reading .phad { flex: none; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.deck-reading .gad-paper { padding: 16px; font-size: 16px; min-height: 0; }
+.deck-reading .phad__phone { width: min(100%, 340px); justify-self: center; font-size: 16px; }

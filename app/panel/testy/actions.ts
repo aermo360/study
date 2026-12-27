@@ -6,7 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-guard";
 import * as data from "@/lib/tests/data";
-import { parseDuration, parseNumber, variants } from "@/lib/tests/grade";
+import { parseDuration, parseNumber, parsePoints, variants } from "@/lib/tests/grade";
 import { HINT_AREAS, QUESTION_KINDS, questionSchema, questionsSchema, type Question } from "@/lib/tests/model";
 import { TEST_TEMPLATES } from "@/lib/tests/templates";
 import { UNIVERSITY_CODES } from "@/lib/universities";
@@ -106,7 +106,7 @@ export async function saveQuestionAction(form: FormData) {
     text: str(form, "text").trim(),
     kind,
     count: kind === "list" ? Number(str(form, "count")) || 3 : 1,
-    points: Number(str(form, "points").replace(",", ".")) || 1,
+    points: parsePoints(str(form, "points")),
     note: str(form, "note").trim(),
     key: { min: kind === "number" || kind === "duration" ? min : null, max: kind === "number" || kind === "duration" ? max : null, accept, items },
     hint: hasHint ? { path, area, dimension: str(form, "dimension").trim(), metric: str(form, "metric").trim(), dates: str(form, "dates").trim(), tip } : null,

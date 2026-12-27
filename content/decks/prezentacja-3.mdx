@@ -25,6 +25,14 @@ description: "Ćwiczenia 3 — od projektu do działającej aplikacji: Stitch, C
   <AgendaItem title="Prezent dla studentów" note="Rok Google AI za darmo" />
 </Agenda>
 
+<Notes>
+
+**O czym mówisz:** Dziś od projektu strony przechodzicie do działającej strony i automatu, który obsługuje zgłoszenia. Nie trzeba umieć programować, trzeba umieć opisać, co ma powstać.
+
+**Pojęcia:** IDE to program, w którym tworzy się kod. iPaaS to usługa łącząca aplikacje bez pisania kodu. Oba skróty mają dalej swoje slajdy.
+
+</Notes>
+
 ---
 
 <Ask
@@ -53,6 +61,12 @@ description: "Ćwiczenia 3 — od projektu do działającej aplikacji: Stitch, C
 ---
 
 <Section number="01" title="Projektowanie z AI" note="Google Stitch, Claude Design" />
+
+<Notes>
+
+**O czym mówisz:** Pierwsza część: wygląd. Oba narzędzia tworzą projekt strony z opisu, a Wy poprawiacie go rozmową. Projekt nie jest jeszcze działającą stroną, to przyjdzie później.
+
+</Notes>
 
 ---
 
@@ -87,6 +101,18 @@ description: "Ćwiczenia 3 — od projektu do działającej aplikacji: Stitch, C
   <Term word="Hero">Pierwszy, duży ekran strony: hasło, zdjęcie i główny przycisk. To on decyduje, czy ktoś zostanie.</Term>
 </Explain>
 
+<Notes>
+
+**O czym mówisz:** Prompt projektowy to skrócony brief dla grafika. Przeczytaj przykład i nazwij części: typ, marka, sekcje, styl, kolor, urządzenia. Bez listy sekcji narzędzie wymyśli je samo i zwykle będą ogólne.
+
+**Co widać:** Prompt dla kawiarni BREW podzielony na sześć podpisanych fragmentów i wyjaśnienie słowa „hero”.
+
+**Pojęcia:** Landing page to strona z jednym celem, na przykład zapisem do newslettera. Krój bezszeryfowy to litery bez ozdobnych kreseczek na końcach.
+
+**Pułapki:** „Nowoczesny i ładny” nic nie mówi. Lepsze są konkrety: dużo bieli, jeden kolor, duże zdjęcie.
+
+</Notes>
+
 ---
 
 <Head kicker="Projektowanie">Od projektu do kodu</Head>
@@ -106,9 +132,29 @@ description: "Ćwiczenia 3 — od projektu do działającej aplikacji: Stitch, C
 
 </Exercise>
 
+<Notes>
+
+**O czym mówisz:** Pracujecie na marce z poprzednich zajęć, więc macie już nazwę, styl i grafikę. Zrzut strony, która się podoba, działa lepiej niż długi opis.
+
+**Pojęcia:** Eksport HTML to zapis projektu jako kodu strony. Będzie potrzebny w ostatnim ćwiczeniu, więc zapiszcie plik w miejscu, które znajdziecie.
+
+**Pułapki:** Wzór ma podpowiadać styl. Kopiowanie cudzych tekstów i zdjęć to naruszenie praw autorskich.
+
+**Czas:** 15 minut, z czego pięć na poprawki.
+
+</Notes>
+
 ---
 
 <Section number="02" title="Co to jest IDE" note="Warsztat, w którym powstaje kod" />
+
+<Notes>
+
+**O czym mówisz:** Druga część: warsztat. Zanim agent napisze za Was kod, warto wiedzieć, gdzie ten kod powstaje i co widać na ekranie.
+
+**Pojęcia:** IDE (Integrated Development Environment) to zintegrowane środowisko programistyczne: edytor, podgląd i narzędzia w jednym oknie.
+
+</Notes>
 
 ---
 
@@ -149,9 +195,27 @@ description: "Ćwiczenia 3 — od projektu do działającej aplikacji: Stitch, C
   <Term word="Git">System zapisywania historii zmian w kodzie. Można wrócić do każdej wcześniejszej wersji.</Term>
 </Explain>
 
+<Notes>
+
+**O czym mówisz:** Kod to zwykły tekst, więc da się go pisać w Notatniku. Różnica jest taka jak między kartką a edytorem z autokorektą: IDE podkreśla błędy, zna cały projekt i pokazuje efekt od razu.
+
+**Co widać:** Po lewej to, czego brakuje w Notatniku, po prawej funkcje IDE. Ostatnia, agent AI, jest najnowsza i najważniejsza na dzisiejszych zajęciach.
+
+**Pojęcia:** Terminal to okno na polecenia tekstowe. Git zapisuje kolejne wersje plików, więc działa jak historia zmian w dokumencie Google.
+
+**Pułapki:** Terminal wygląda groźnie, ale dziś polecenia wpisuje w nim agent. Wy czytacie i zatwierdzacie.
+
+</Notes>
+
 ---
 
 <Section number="03" title="Co to jest iPaaS" note="n8n i Make — aplikacje, które rozmawiają ze sobą" />
+
+<Notes>
+
+**O czym mówisz:** Trzecia część: automatyzacja. Pytanie na start: „Co w pracy albo na studiach przepisujecie ręcznie z jednego miejsca do drugiego?”. Każda taka odpowiedź to kandydat na scenariusz.
+
+</Notes>
 
 ---
 
@@ -165,6 +229,18 @@ Firma ma formularz, CRM, pocztę, arkusz i Slacka — każde osobno. iPaaS przek
   <Term word="iPaaS (Integration Platform as a Service)">Usługa w chmurze do łączenia aplikacji bez pisania kodu: „kiedy stanie się X, zrób Y i Z”.</Term>
 </Explain>
 
+<Notes>
+
+**O czym mówisz:** Prześledź drogę jednego zgłoszenia. Ktoś wypełnia formularz, kontakt trafia do bazy, AI streszcza wiadomość, klient dostaje odpowiedź, a handlowiec powiadomienie. Bez automatu te same dane przepisuje człowiek.
+
+**Co widać:** Pięć połączonych kroków, od formularza do Slacka. Strzałki pokazują kierunek przepływu danych.
+
+**Pojęcia:** CRM (customer relationship management) to baza klientów i historii kontaktów z nimi. Slack to firmowy komunikator. iPaaS (integration platform as a service) to platforma integracyjna działająca w chmurze.
+
+**Pułapki:** Odpowiedź napisana przez AI powinna na początku czekać na akceptację człowieka. Automat wysyła błąd tak samo szybko jak dobrą wiadomość.
+
+</Notes>
+
 ---
 
 <Head kicker="iPaaS">Słownik automatyzacji</Head>
@@ -177,6 +253,18 @@ Firma ma formularz, CRM, pocztę, arkusz i Slacka — każde osobno. iPaaS przek
   <AgendaItem title="Webhook" note="Aplikacja sama daje znać, że coś się stało" />
   <AgendaItem title="Agent AI" note="Krok, w którym model sam decyduje, co zrobić dalej" />
 </Agenda>
+
+<Notes>
+
+**O czym mówisz:** Sześć słów, które spotkacie w każdym narzędziu tego typu. Najłatwiej tłumaczyć je na jednym przykładzie: nowy formularz to trigger, wysłanie maila to akcja, a całość to scenariusz.
+
+**Co widać:** Słownik z krótkim wyjaśnieniem każdego pojęcia.
+
+**Pojęcia:** API (application programming interface) to ustalony sposób, w jaki programy rozmawiają ze sobą. Przy API to my pytamy „czy jest coś nowego?”, przy webhooku aplikacja sama się odzywa.
+
+**Pułapki:** Agent AI różni się od zwykłego kroku z AI tym, że sam wybiera następne działanie. Dlatego trudniej go sprawdzić i trzeba mu wyznaczyć granice.
+
+</Notes>
 
 ---
 
@@ -210,9 +298,27 @@ Firma ma formularz, CRM, pocztę, arkusz i Slacka — każde osobno. iPaaS przek
 
 </Exercise>
 
+<Notes>
+
+**O czym mówisz:** Budujecie dokładnie ten łańcuch, który był na schemacie, tylko krótszy. Najpierw dwa kroki, test, dopiero potem AI i mail. Tak łatwiej znaleźć miejsce błędu.
+
+**Pojęcia:** Lead to osoba, która zostawiła kontakt i może zostać klientem.
+
+**Pułapki:** Najwięcej czasu zajmuje zgoda na dostęp do konta Google. Pracujcie na prywatnych kontach testowych i wpisujcie tylko własne dane. Scenariusz trzeba uruchomić, samo zapisanie nie wystarczy.
+
+**Czas:** 20 minut. Kto skończy wcześniej, dodaje warunek: inna odpowiedź dla firm.
+
+</Notes>
+
 ---
 
 <Section number="04" title="Agenci, którzy piszą kod" note="Antigravity, Claude Code, Codex" />
+
+<Notes>
+
+**O czym mówisz:** Czwarta część, najważniejsza dzisiaj. Agent nie tylko podpowiada kod, ale sam tworzy pliki, uruchamia je i poprawia błędy. Wasza rola to zleceniodawca i kontroler.
+
+</Notes>
 
 ---
 
@@ -226,6 +332,18 @@ Firma ma formularz, CRM, pocztę, arkusz i Slacka — każde osobno. iPaaS przek
   <Term word="Vibe coding">Programowanie przez rozmowę: zamiast pisać kod, opisujesz cel i akceptujesz to, co zbuduje AI.</Term>
   <Term word="Haczyk">Świetne do prototypów i narzędzi dla siebie. Przy danych klientów i płatnościach ktoś musi rozumieć, co powstało.</Term>
 </Explain>
+
+<Notes>
+
+**O czym mówisz:** Vibe coding to programowanie przez opis. Mówisz, co ma powstać, oglądasz wynik i zgłaszasz poprawki. Sprawdza się przy prototypach i małych narzędziach na własny użytek.
+
+**Co widać:** Duże zero to liczba linijek napisanych ręcznie. Poniżej definicja i ostrzeżenie.
+
+**Pojęcia:** Prototyp to wersja do pokazania i przetestowania pomysłu, jeszcze nie do prawdziwej pracy.
+
+**Pułapki:** Strona działa na pokazie, a mimo to może zapisywać hasła bez zabezpieczeń. Przy danych klientów i płatnościach kod musi przejrzeć ktoś, kto go rozumie.
+
+</Notes>
 
 ---
 
@@ -260,6 +378,18 @@ Firma ma formularz, CRM, pocztę, arkusz i Slacka — każde osobno. iPaaS przek
   <Term word="Różnica względem czatu">Czat daje Ci kod do skopiowania. Agent sam go zapisuje, uruchamia, widzi błąd i poprawia — w pętli, aż zadziała.</Term>
 </Explain>
 
+<Notes>
+
+**O czym mówisz:** Agent pracuje w pętli: plan, kod, test, poprawka. Najtaniej poprawić plan, dlatego warto go przeczytać, zanim powstanie pierwszy plik.
+
+**Co widać:** Pięć kroków. Ostatni należy do człowieka: przegląd i akceptacja.
+
+**Pojęcia:** Pętla agenta to powtarzanie kroków aż do działającego wyniku albo do momentu, gdy agent potrzebuje decyzji.
+
+**Pułapki:** „Test” agenta oznacza, że program się uruchomił. To, czy robi właściwą rzecz, sprawdzacie Wy.
+
+</Notes>
+
 ---
 
 <Head kicker="Agenci">Anatomia zadania dla agenta</Head>
@@ -284,6 +414,18 @@ Firma ma formularz, CRM, pocztę, arkusz i Slacka — każde osobno. iPaaS przek
   <AgendaItem title="Dane klientów" note="Nie wklejamy ich do narzędzi bez umowy firmy" />
 </Agenda>
 
+<Notes>
+
+**O czym mówisz:** Sześć zasad bezpieczeństwa. Zacznij od historii: ktoś wkleja klucz do płatnej usługi w publiczny kod, automat go znajduje i nabija rachunek. To się zdarza regularnie.
+
+**Co widać:** Sześć ryzyk z krótką zasadą przy każdym.
+
+**Pojęcia:** Klucz API to hasło programu do płatnej usługi. Uprawnienia określają, co agent może zrobić bez pytania.
+
+**Pułapki:** Klikanie „zezwól na wszystko” oszczędza minutę, a może kosztować cały folder. Wyciekłego klucza nie wystarczy usunąć z pliku, trzeba go unieważnić u dostawcy.
+
+</Notes>
+
 ---
 
 <Exercise title="Strona, która działa" time="25 min" result="Strona marki uruchomiona na Waszym komputerze, z działającym formularzem.">
@@ -295,9 +437,27 @@ Firma ma formularz, CRM, pocztę, arkusz i Slacka — każde osobno. iPaaS przek
 
 </Exercise>
 
+<Notes>
+
+**O czym mówisz:** Łączycie wszystko: projekt z części pierwszej i agenta z części czwartej. Najpierw poproście o plan, przeczytajcie go i dopiero wtedy pozwólcie pisać kod.
+
+**Pojęcia:** Podgląd to strona działająca tylko na Waszym komputerze. Nikt inny jej nie zobaczy, dopóki jej nie opublikujecie.
+
+**Pułapki:** Instalacja bywa blokowana na komputerach uczelni, wtedy pracujcie w parach na prywatnym laptopie. Formularz ma pokazać potwierdzenie, a nie zbierać prawdziwe dane.
+
+**Czas:** 25 minut. Po dziesięciu minutach sprawdź, kto utknął na instalacji.
+
+</Notes>
+
 ---
 
 <Section number="05" title="Prezent dla studentów" note="Google AI Plus na rok za darmo" />
+
+<Notes>
+
+**O czym mówisz:** Krótka, praktyczna część na koniec: plan Google AI dla studentów. Zanim ją pokażesz, sprawdź na stronie Google, czy oferta nadal trwa i jakie są warunki, bo takie promocje mają termin końcowy.
+
+</Notes>
 
 ---
 
@@ -339,6 +499,24 @@ Firma ma formularz, CRM, pocztę, arkusz i Slacka — każde osobno. iPaaS przek
   <AgendaItem title="Wasza rola" note="Dobry opis celu i sprawdzenie efektu" />
 </Agenda>
 
+<Notes>
+
+**O czym mówisz:** Poproś o jedno zdanie do każdego punktu, bez patrzenia w telefon. Najważniejszy jest ostatni: AI pisze i łączy, a człowiek opisuje cel i sprawdza wynik.
+
+**Co widać:** Sześć tematów z zajęć i jeden wniosek przy każdym.
+
+**Pułapki:** Najczęściej mylą się IDE i iPaaS. IDE służy do tworzenia kodu, iPaaS do łączenia gotowych aplikacji.
+
+</Notes>
+
 ---
 
 <Ask kicker="Na koniec" title="Pokażcie, co zbudowaliście" lead="Landing, automat na leady albo działająca strona: 2 minuty na parę. Co agent zrobił dobrze, a co musieliście poprawić?" />
+
+<Notes>
+
+**O czym mówisz:** Każda para pokazuje jedną działającą rzecz i mówi, co agent zrobił źle. Błędy są tu cenniejsze niż sukcesy, bo uczą, co trzeba sprawdzać.
+
+**Czas:** 2 minuty na parę. Zapisz najczęstsze problemy na tablicy, przydadzą się na następnych zajęciach.
+
+</Notes>

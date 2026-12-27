@@ -40,7 +40,7 @@ Czym różni się od prezentacji „Google Analytics 4 · Wykład i warsztat”:
   <AgendaItem title="Zdarzenia i zaangażowanie" note="Warstwa danych, e-commerce, kluczowe zdarzenia, sesje" />
   <AgendaItem title="Ruch i atrybucja" note="Kanały, źródło i medium, UTM, kto dostaje zasługę" />
   <AgendaItem title="Od liczb do wniosków" note="Porównania, lejki, kohorty, testy A/B, pułapki" />
-  <AgendaItem title="Ekosystem narzędzi" note="Search Console, Looker Studio, BigQuery, AI" />
+  <AgendaItem title="Ekosystem narzędzi" note="Search Console, Data Studio, BigQuery, AI" />
 </Agenda>
 
 <Notes>
@@ -567,7 +567,7 @@ Czym różni się od prezentacji „Google Analytics 4 · Wykład i warsztat”:
 <Col label="Ciasteczka GA4">
 
 - `_ga`: identyfikator przeglądarki (Client ID)
-- `_ga_` z numerem strumienia: stan sesji
+- `_ga_` z identyfikatorem pomiaru: stan sesji
 - Ważne domyślnie 2 lata
 - Safari skraca je nawet do 7 dni
 
@@ -590,7 +590,7 @@ Czym różni się od prezentacji „Google Analytics 4 · Wykład i warsztat”:
 
 **O czym mówisz:** GA4 rozpoznaje powracających użytkowników dzięki ciasteczkom. Najważniejszy wniosek: to rozpoznawanie przeglądarki, a nie człowieka.
 
-**Co widać:** Po lewej dwa ciasteczka GA4. `_ga` przechowuje identyfikator przeglądarki, czyli Client ID: losowy numer nadany przy pierwszej wizycie. Drugie ciasteczko ma nazwę `_ga_` z dopisanym numerem strumienia i przechowuje stan sesji. Oba są domyślnie ważne dwa lata. Przeglądarki skracają ten czas: Chrome do około 400 dni, Safari nawet do 7 dni bez powrotu na stronę. Po prawej, co z tego wynika. Ta sama osoba na telefonie i na laptopie to dla GA dwóch użytkowników. Tak samo po wyczyszczeniu ciasteczek albo w trybie prywatnym.
+**Co widać:** Po lewej dwa ciasteczka GA4. `_ga` przechowuje identyfikator przeglądarki, czyli Client ID: losowy numer nadany przy pierwszej wizycie. Drugie ciasteczko ma nazwę `_ga_` z dopisanym identyfikatorem pomiaru bez „G-”, np. `_ga_ABC1234567`, i przechowuje stan sesji. Oba są domyślnie ważne dwa lata. Przeglądarki skracają ten czas: Chrome do około 400 dni, Safari nawet do 7 dni bez powrotu na stronę. Po prawej, co z tego wynika. Ta sama osoba na telefonie i na laptopie to dla GA dwóch użytkowników. Tak samo po wyczyszczeniu ciasteczek albo w trybie prywatnym.
 
 **Pojęcia:** Ciasteczko, po angielsku cookie, to mały plik zapisany w przeglądarce przez stronę. Client ID to identyfikator przeglądarki zapisany w ciasteczku. Ciasteczko własne, po angielsku first-party, to takie, które zapisuje odwiedzana strona, a nie inna firma.
 
@@ -964,7 +964,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 | Organic Social | Bezpłatny post w mediach społecznościowych |
 | Paid Social | Reklama w mediach społecznościowych, rozpoznana po UTM |
 | Email | Medium email w UTM |
-| Referral | Link z innej strony |
+| Referral | Link z innej strony (z czatu AI, np. ChatGPT: kanał AI Assistant) |
 | Direct | Brak informacji o źródle |
 | Unassigned | Nie pasuje do żadnej reguły, zwykle przez złe UTM |
 
@@ -972,7 +972,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **O czym mówisz:** GA4 sam przypisuje każdą sesję do jednego z kilkunastu kanałów na podstawie źródła i medium. To pierwszy widok w raporcie Pozyskiwanie ruchu.
 
-**Co widać, wiersz po wierszu:** Organic Search to bezpłatne wyniki wyszukiwarek. Paid Search to reklamy w wyszukiwarce. Organic Social to bezpłatne posty i profile w mediach społecznościowych. Paid Social to reklamy w mediach społecznościowych, które GA4 rozpoznaje po oznaczeniach UTM, np. medium paid_social albo cpc. Email to linki z medium email. Referral to linki z innych stron. Direct to ruch bez informacji o źródle. Unassigned to sesje, które nie pasują do żadnej reguły.
+**Co widać, wiersz po wierszu:** Organic Search to bezpłatne wyniki wyszukiwarek. Paid Search to reklamy w wyszukiwarce. Organic Social to bezpłatne posty i profile w mediach społecznościowych. Paid Social to reklamy w mediach społecznościowych, które GA4 rozpoznaje po oznaczeniach UTM, np. medium paid_social albo cpc. Email to linki z medium email. Referral to linki z innych stron. AI Assistant, nowy kanał od maja 2026, to wejścia z czatów AI takich jak ChatGPT, Gemini czy Claude; kliknięcia z odpowiedzi AI w wyszukiwarce Google zostają w Organic Search. Direct to ruch bez informacji o źródle. Unassigned to sesje, które nie pasują do żadnej reguły.
 
 **Pojęcia:** Grupa kanałów domyślnych, po angielsku Default Channel Group, to wbudowany podział ruchu. Własna grupa kanałów to podział zdefiniowany przez firmę, np. osobny kanał „Influencerzy”. W tabeli są najważniejsze kanały, GA4 ma ich więcej, np. Display, Video, Affiliates, Organic Shopping.
 
@@ -1167,7 +1167,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **Jak to czytać:** porównujemy wiersze w tej samej kolumnie. Wrześniowi klienci wracają częściej niż lipcowi, więc zmiana programu lojalnościowego prawdopodobnie zadziałała. Ostrożnie, bo mogło się też zmienić coś innego, np. kampania przyprowadziła innych klientów.
 
-**W GA4:** eksploracja „Analiza kohortowa” w sekcji Eksploracje. Dla aplikacji jest też raport Utrzymanie.
+**W GA4:** eksploracja „Analiza kohortowa” w sekcji Eksploracje. Jest też gotowy raport Utrzymanie, dla stron i aplikacji.
 
 </Notes>
 
@@ -1301,7 +1301,7 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 
 **O czym mówisz:** Siódma, ostatnia część merytoryczna. GA4 odpowiada na pytanie, co ludzie robią na stronie. Inne narzędzia mówią, czego szukali w wyszukiwarce, jak wygląda to z ich perspektywy i jak połączyć dane z wielu źródeł.
 
-**Co będzie w tej części:** przegląd narzędzi analitycznych, Search Console, Looker Studio i BigQuery oraz AI w analityce.
+**Co będzie w tej części:** przegląd narzędzi analitycznych, Search Console, Data Studio i BigQuery oraz AI w analityce.
 
 **Czas:** około 85. minuty. Ta część trwa 8 minut.
 
@@ -1375,7 +1375,7 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 <Head kicker="Ekosystem">Raporty, dane i własne analizy</Head>
 
 <Tools>
-  <Tool name="Looker Studio" by="Dashboardy" tag="darmowe">
+  <Tool name="Data Studio" by="Dashboardy" tag="darmowe">
     Raporty z wykresami z GA4, Search Console, Google Ads i arkuszy na jednym ekranie.
   </Tool>
   <Tool name="BigQuery" by="Surowe dane" tag="eksport">
@@ -1390,7 +1390,7 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 
 **O czym mówisz:** Trzy sposoby, w jakie dane z GA4 trafiają dalej. Interfejs GA4 jest dobry do szybkich odpowiedzi, ale firmowe raporty i głębsze analizy robi się zwykle gdzie indziej.
 
-**Co widać, karta po karcie:** Looker Studio, dawniej Google Data Studio: darmowe narzędzie do dashboardów. Łączy na jednym ekranie dane z GA4, Search Console, Google Ads i arkuszy. BigQuery: hurtownia danych Google. GA4 może codziennie eksportować tam każde pojedyncze zdarzenie, bez próbkowania, a analizuje się je językiem SQL. Arkusz: najprostsza droga, czyli eksport tabeli z GA4 do Arkuszy Google albo Excela.
+**Co widać, karta po karcie:** Data Studio: darmowe narzędzie Google do dashboardów. Od 2022 roku nazywało się Looker Studio, w kwietniu 2026 Google wrócił do starej nazwy, więc w poradnikach spotkasz obie. Łączy na jednym ekranie dane z GA4, Search Console, Google Ads i arkuszy. BigQuery: hurtownia danych Google. GA4 może codziennie eksportować tam każde pojedyncze zdarzenie, bez próbkowania, a analizuje się je językiem SQL. Arkusz: najprostsza droga, czyli eksport tabeli z GA4 do Arkuszy Google albo Excela.
 
 **Pojęcia:** Dashboard, po polsku pulpit, to raport z najważniejszymi wskaźnikami na jednym ekranie. Hurtownia danych to baza do analiz bardzo dużych zbiorów danych. SQL (Structured Query Language) to język zapytań do baz danych. Surowe dane to dane na poziomie pojedynczych zdarzeń, a nie zsumowane.
 

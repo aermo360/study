@@ -139,7 +139,7 @@ description: "Dzień zajęć (4 × 90 min) w jednej prezentacji. Blok 1: teoria 
 
 **Pojęcia:** Analityka opisowa, po angielsku descriptive. Diagnostyczna, po angielsku diagnostic. Predykcyjna, po angielsku predictive, korzysta zwykle z modeli statystycznych albo uczenia maszynowego. Preskryptywna, po angielsku prescriptive, to rekomendacje działań. Uczenie maszynowe to metody, w których program sam znajduje wzorce w danych.
 
-**Związek z GA4:** raporty standardowe to analityka opisowa. Eksploracje i porównania segmentów służą do diagnozy. Metryki predykcyjne GA4, np. prawdopodobieństwo zakupu, to analityka predykcyjna. Będą w ostatniej części.
+**Związek z GA4:** raporty standardowe to analityka opisowa. Eksploracje i porównania segmentów służą do diagnozy. Metryki predykcyjne GA4, np. prawdopodobieństwo zakupu, to analityka predykcyjna. Będą w bloku 2, na slajdzie „AI w analityce”.
 
 </Notes>
 
@@ -478,7 +478,7 @@ description: "Dzień zajęć (4 × 90 min) w jednej prezentacji. Blok 1: teoria 
 
 **Jak to czytać:** porównujemy wiersze w tej samej kolumnie. Wrześniowi klienci wracają częściej niż lipcowi, więc zmiana programu lojalnościowego prawdopodobnie zadziałała. Ostrożnie, bo mogło się też zmienić coś innego, np. kampania przyprowadziła innych klientów.
 
-**W GA4:** eksploracja „Analiza kohortowa” w sekcji Eksploracje. Dla aplikacji jest też raport Utrzymanie.
+**W GA4:** eksploracja „Analiza kohortowa” w sekcji Eksploracje. Jest też gotowy raport Utrzymanie, dla stron i aplikacji.
 
 </Notes>
 
@@ -574,7 +574,7 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 
 <Notes>
 
-**O czym mówisz:** Pytanie dodatkowe z pierwszej części. Poprawna odpowiedź to trzecia: liczba wysłanych formularzy zapisu.
+**O czym mówisz:** Pytanie dodatkowe do bloku 1. Poprawna odpowiedź to trzecia: liczba wysłanych formularzy zapisu.
 
 **Wyjaśnienie:** KPI ma być bezpośrednio powiązany z celem biznesowym, a celem są zapisy. Formularz zapisu to działanie, które bezpośrednio go realizuje, więc w GA4 byłby kluczowym zdarzeniem.
 
@@ -641,7 +641,7 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 
 **Co widać, data po dacie:** 2005: Google kupuje firmę Urchin Software i na bazie jej narzędzia uruchamia darmowe Google Analytics. Na początku trzeba było czekać na zaproszenie. 2007: nowy interfejs, cele i śledzenie konwersji. 2012: Universal Analytics, przez studentów i branżę nazywane GA3. Liczy przede wszystkim sesje i odsłony stron. 2016: Analytics 360, płatna wersja dla dużych firm z połączeniem z BigQuery. 2020: Google Analytics 4. Wszystko jest zdarzeniem, a w jednej usłudze można mierzyć stronę i aplikację. 2023: 1 lipca Universal Analytics przestaje zbierać dane. Wersja płatna 360 działała rok dłużej.
 
-**Pojęcia:** Urchin to dawna firma i jej narzędzie analityczne. Od niego pochodzi skrót UTM (Urchin Tracking Module), czyli oznaczenia kampanii w linkach, które będą w części czwartej. BigQuery to hurtownia danych Google, czyli baza do analizy bardzo dużych zbiorów danych. Odsłona to jedno wyświetlenie strony.
+**Pojęcia:** Urchin to dawna firma i jej narzędzie analityczne. Od niego pochodzi skrót UTM (Urchin Tracking Module), czyli oznaczenia kampanii w linkach. Będą w tym bloku, na slajdzie „Link z oznaczeniami UTM”. BigQuery to hurtownia danych Google, czyli baza do analizy bardzo dużych zbiorów danych. Odsłona to jedno wyświetlenie strony.
 
 **Uzupełnienie względem starej wersji prezentacji:** dane historyczne z Universal Analytics Google usunął w 2024 roku i nie da się ich przenieść do GA4. Kto ich nie wyeksportował, stracił je.
 
@@ -730,7 +730,7 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 <Col label="Ciasteczka GA4">
 
 - `_ga`: identyfikator przeglądarki (Client ID)
-- `_ga_` z numerem strumienia: stan sesji
+- `_ga_` z identyfikatorem pomiaru: stan sesji
 - Ważne domyślnie 2 lata
 - Safari skraca je nawet do 7 dni
 
@@ -753,7 +753,7 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 
 **O czym mówisz:** GA4 rozpoznaje powracających użytkowników dzięki ciasteczkom. Najważniejszy wniosek: to rozpoznawanie przeglądarki, a nie człowieka.
 
-**Co widać:** Po lewej dwa ciasteczka GA4. `_ga` przechowuje identyfikator przeglądarki, czyli Client ID: losowy numer nadany przy pierwszej wizycie. Drugie ciasteczko ma nazwę `_ga_` z dopisanym numerem strumienia i przechowuje stan sesji. Oba są domyślnie ważne dwa lata. Przeglądarki skracają ten czas: Chrome do około 400 dni, Safari nawet do 7 dni bez powrotu na stronę. Po prawej, co z tego wynika. Ta sama osoba na telefonie i na laptopie to dla GA dwóch użytkowników. Tak samo po wyczyszczeniu ciasteczek albo w trybie prywatnym.
+**Co widać:** Po lewej dwa ciasteczka GA4. `_ga` przechowuje identyfikator przeglądarki, czyli Client ID: losowy numer nadany przy pierwszej wizycie. Drugie ciasteczko ma nazwę `_ga_` z dopisanym identyfikatorem pomiaru bez „G-”, np. `_ga_ABC1234567`, i przechowuje stan sesji. Oba są domyślnie ważne dwa lata. Przeglądarki skracają ten czas: Chrome do około 400 dni, Safari nawet do 7 dni bez powrotu na stronę. Po prawej, co z tego wynika. Ta sama osoba na telefonie i na laptopie to dla GA dwóch użytkowników. Tak samo po wyczyszczeniu ciasteczek albo w trybie prywatnym.
 
 **Pojęcia:** Ciasteczko, po angielsku cookie, to mały plik zapisany w przeglądarce przez stronę. Client ID to identyfikator przeglądarki zapisany w ciasteczku. Ciasteczko własne, po angielsku first-party, to takie, które zapisuje odwiedzana strona, a nie inna firma.
 
@@ -1007,7 +1007,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 | Organic Social | Bezpłatny post w mediach społecznościowych |
 | Paid Social | Reklama w mediach społecznościowych, rozpoznana po UTM |
 | Email | Medium email w UTM |
-| Referral | Link z innej strony |
+| Referral | Link z innej strony (z czatu AI, np. ChatGPT: kanał AI Assistant) |
 | Direct | Brak informacji o źródle |
 | Unassigned | Nie pasuje do żadnej reguły, zwykle przez złe UTM |
 
@@ -1015,7 +1015,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **O czym mówisz:** GA4 sam przypisuje każdą sesję do jednego z kilkunastu kanałów na podstawie źródła i medium. To pierwszy widok w raporcie Pozyskiwanie ruchu.
 
-**Co widać, wiersz po wierszu:** Organic Search to bezpłatne wyniki wyszukiwarek. Paid Search to reklamy w wyszukiwarce. Organic Social to bezpłatne posty i profile w mediach społecznościowych. Paid Social to reklamy w mediach społecznościowych, które GA4 rozpoznaje po oznaczeniach UTM, np. medium paid_social albo cpc. Email to linki z medium email. Referral to linki z innych stron. Direct to ruch bez informacji o źródle. Unassigned to sesje, które nie pasują do żadnej reguły.
+**Co widać, wiersz po wierszu:** Organic Search to bezpłatne wyniki wyszukiwarek. Paid Search to reklamy w wyszukiwarce. Organic Social to bezpłatne posty i profile w mediach społecznościowych. Paid Social to reklamy w mediach społecznościowych, które GA4 rozpoznaje po oznaczeniach UTM, np. medium paid_social albo cpc. Email to linki z medium email. Referral to linki z innych stron. AI Assistant, nowy kanał od maja 2026, to wejścia z czatów AI takich jak ChatGPT, Gemini czy Claude; kliknięcia z odpowiedzi AI w wyszukiwarce Google zostają w Organic Search. Direct to ruch bez informacji o źródle. Unassigned to sesje, które nie pasują do żadnej reguły.
 
 **Pojęcia:** Grupa kanałów domyślnych, po angielsku Default Channel Group, to wbudowany podział ruchu. Własna grupa kanałów to podział zdefiniowany przez firmę, np. osobny kanał „Influencerzy”. W tabeli są najważniejsze kanały, GA4 ma ich więcej, np. Display, Video, Affiliates, Organic Shopping.
 
@@ -1274,7 +1274,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 <Head kicker="Ekosystem">Raporty, dane i własne analizy</Head>
 
 <Tools>
-  <Tool name="Looker Studio" by="Dashboardy" tag="darmowe">
+  <Tool name="Data Studio" by="Dashboardy" tag="darmowe">
     Raporty z wykresami z GA4, Search Console, Google Ads i arkuszy na jednym ekranie.
   </Tool>
   <Tool name="BigQuery" by="Surowe dane" tag="eksport">
@@ -1289,7 +1289,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **O czym mówisz:** Trzy sposoby, w jakie dane z GA4 trafiają dalej. Interfejs GA4 jest dobry do szybkich odpowiedzi, ale firmowe raporty i głębsze analizy robi się zwykle gdzie indziej.
 
-**Co widać, karta po karcie:** Looker Studio, dawniej Google Data Studio: darmowe narzędzie do dashboardów. Łączy na jednym ekranie dane z GA4, Search Console, Google Ads i arkuszy. BigQuery: hurtownia danych Google. GA4 może codziennie eksportować tam każde pojedyncze zdarzenie, bez próbkowania, a analizuje się je językiem SQL. Arkusz: najprostsza droga, czyli eksport tabeli z GA4 do Arkuszy Google albo Excela.
+**Co widać, karta po karcie:** Data Studio: darmowe narzędzie Google do dashboardów. Od 2022 roku nazywało się Looker Studio, w kwietniu 2026 Google wrócił do starej nazwy, więc w poradnikach spotkasz obie. Łączy na jednym ekranie dane z GA4, Search Console, Google Ads i arkuszy. BigQuery: hurtownia danych Google. GA4 może codziennie eksportować tam każde pojedyncze zdarzenie, bez próbkowania, a analizuje się je językiem SQL. Arkusz: najprostsza droga, czyli eksport tabeli z GA4 do Arkuszy Google albo Excela.
 
 **Pojęcia:** Dashboard, po polsku pulpit, to raport z najważniejszymi wskaźnikami na jednym ekranie. Hurtownia danych to baza do analiz bardzo dużych zbiorów danych. SQL (Structured Query Language) to język zapytań do baz danych. Surowe dane to dane na poziomie pojedynczych zdarzeń, a nie zsumowane.
 
@@ -1332,7 +1332,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **Uwaga:** funkcje asystentów AI w GA4 Google wprowadza stopniowo i część z nich jest w wersji testowej. Sprawdź przed zajęciami, co widać w Twoim GA4.
 
-**Wniosek z całego wykładu:** AI przyspiesza odpowiedzi, ale nie zastępuje dwóch pierwszych części tego wykładu. Bez dobrego pytania i bez wiedzy, skąd biorą się dane, szybka odpowiedź jest po prostu szybko złą odpowiedzią.
+**Wniosek:** AI przyspiesza odpowiedzi, ale nie zastępuje pracy z bloku 1: dobrego pytania i planu pomiaru. Bez dobrego pytania i bez wiedzy, skąd biorą się dane, szybka odpowiedź jest po prostu szybko złą odpowiedzią.
 
 **Źródła:** pomoc Google Analytics (metryki predykcyjne, ogłoszenia o asystencie Gemini), omówienia branżowe z 2026 roku.
 
@@ -1500,7 +1500,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **Co robią studenci:** Otwierają Campaign URL Builder: strona ga-dev-tools.google, sekcja Campaign URL Builder. Wpisują adres strony i pola utm_source, utm_medium, utm_campaign. Kopiują gotowy link.
 
-**Wzorcowe odpowiedzi:** Newsletter: utm_source=newsletter, utm_medium=email, utm_campaign=rekrutacja_2026. Instagram, post bez reklamy: utm_source=instagram, utm_medium=social, utm_campaign=rekrutacja_2026. Ulotka z kodem QR: utm_source=ulotka, utm_medium=print albo qr, utm_campaign=dzien_otwarty. Krok dla szybszych: utm_content=wersja_a i utm_content=wersja_b.
+**Wzorcowe odpowiedzi:** Newsletter: utm_source=newsletter, utm_medium=email, utm_campaign=rekrutacja_2026. Instagram, post bez reklamy: utm_source=instagram, utm_medium=social, utm_campaign=rekrutacja_2026. Ulotka z kodem QR: utm_source=ulotka, utm_medium=print albo qr, utm_campaign=dzien_otwarty. Dla takiego medium GA4 nie ma kanału, więc wizyty z ulotki trafią do Unassigned. To jest w porządku, jeśli wiesz dlaczego: źródło i kampania są w raporcie, a firma może dodać własną grupę kanałów „Druk”. Krok dla szybszych: utm_content=wersja_a i utm_content=wersja_b.
 
 **Pojęcia:** Medium social oznacza bezpłatny ruch z mediów społecznościowych, a paid_social albo cpc płatne reklamy. Print to materiały drukowane.
 
@@ -1630,7 +1630,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **Gdzie szukać:** Raporty → Pozyskiwanie → Pozyskiwanie ruchu. Pytanie 1: zmień wymiar w pierwszej kolumnie na „Medium sesji”. Pytanie 2: wymiar „Źródło sesji” i filtr na grupę kanałów Organic Social albo wyszukiwanie w tabeli. Pytanie 3: wymiar „Źródło sesji”, filtr na Organic Search: na pierwszym miejscu jest google, pytanie dotyczy drugiego. Pytanie 4: kolumna „Średni czas zaangażowania na sesję” w wierszu Organic Search.
 
-**Pytanie 5 jest podchwytliwe:** GA4 nie zna słów kluczowych z bezpłatnych wyników Google. Od lat Google ich nie przekazuje, więc w raportach widać „(not provided)” albo „(organic)”. Prawdziwe zapytania są w Google Search Console, które można połączyć z GA4. Za odpowiedź „GA4 tego nie pokazuje, trzeba Search Console” daj pełny punkt. To dobry moment, żeby wrócić do slajdu o Search Console z bloku 1.
+**Pytanie 5 jest podchwytliwe:** GA4 nie zna słów kluczowych z bezpłatnych wyników Google. Od lat Google ich nie przekazuje, więc w raportach widać „(not provided)” albo „(organic)”. Prawdziwe zapytania są w Google Search Console, które można połączyć z GA4. Za odpowiedź „GA4 tego nie pokazuje, trzeba Search Console” daj pełny punkt. To dobry moment, żeby wrócić do slajdu o Search Console z tego bloku.
 
 **Pojęcia:** Medium to rodzaj ruchu, np. organic, cpc, referral, email. Źródło to konkretne miejsce, np. google, facebook.com. Średni czas zaangażowania to czas, kiedy karta ze stroną była aktywna na ekranie.
 
@@ -2216,7 +2216,7 @@ dataLayer.push({
 
 **Typowe problemy:** Brak zmiennej Click URL na liście warunków, bo jest wyłączona. Reguła „Kliknięcie – wszystkie elementy” bez warunku. Dwa tagi generate_lead (formularz i zdarzenie newsletter_signup).
 
-**Czas:** 30 minut.
+**Czas:** 35 minut.
 
 </Notes>
 
@@ -2374,7 +2374,7 @@ Każda z nich przekazuje zgodę do tagów Google przez Consent Mode v2.
 <Col label="Co się dzieje bez zgody" alt>
 
 - Domyślnie zgoda jest **odmowna**, dopóki użytkownik nie kliknie
-- GA4 wysyła sygnały bez ciasteczek, a luki **modeluje**
+- W trybie zaawansowanym GA4 wysyła sygnały bez ciasteczek, a luki **modeluje**
 - Clarity w EOG **bez zgody nie zapisuje ciasteczek** i nie łączy odsłon w sesje
 
 </Col>
@@ -2384,7 +2384,7 @@ Każda z nich przekazuje zgodę do tagów Google przez Consent Mode v2.
 
 **O czym mówisz:** W Unii Europejskiej nie wolno zapisywać ciasteczek analitycznych bez zgody. Dlatego baner zgód nie jest ozdobą, tylko częścią pomiaru. Dobra wtyczka zapisuje decyzję użytkownika i przekazuje ją tagom Google przez Consent Mode v2.
 
-**Co widać:** po lewej trzy popularne wtyczki z listy partnerów Google, czyli CMP certyfikowane przez Google. Po prawej, co się dzieje, gdy użytkownik nie kliknął „Akceptuję”: zgoda jest domyślnie odmowna, GA4 dostaje tylko sygnały bez ciasteczek i uzupełnia luki modelowaniem, a Microsoft Clarity od 31 października 2025 roku dla odwiedzających z Europejskiego Obszaru Gospodarczego, Wielkiej Brytanii i Szwajcarii nie zapisuje ciasteczek bez zgody.
+**Co widać:** po lewej trzy popularne wtyczki z listy partnerów Google, czyli CMP certyfikowane przez Google. Po prawej, co się dzieje, gdy użytkownik nie kliknął „Akceptuję”: zgoda jest domyślnie odmowna, w trybie zaawansowanym GA4 dostaje tylko sygnały bez ciasteczek i uzupełnia luki modelowaniem (w podstawowym nie dostaje nic, tak jak na slajdzie o Consent Mode w bloku 1), a Microsoft Clarity od 31 października 2025 roku dla odwiedzających z Europejskiego Obszaru Gospodarczego, Wielkiej Brytanii i Szwajcarii nie zapisuje ciasteczek bez zgody.
 
 **Pojęcia:** CMP, Consent Management Platform, to narzędzie do zbierania i zapisywania zgód. EOG to Europejski Obszar Gospodarczy: Unia Europejska oraz Norwegia, Islandia i Liechtenstein. Modelowanie to szacowanie przez Google zachowania osób, które nie dały zgody, na podstawie osób, które ją dały.
 
@@ -2762,7 +2762,8 @@ Lumi ma formularz Contact Form 7 na stronie **Kontakt**. Poprzednia agencja usta
 
 <Anatomy
   lang="Hipoteza testu"
-  parts="Ponieważ 40% osób wychodzi z koszyka przy kosztach dostawy,:obserwacja z danych|pokazanie kosztu już na karcie produktu:zmiana|zwiększy liczbę zamówień:oczekiwany efekt|mierzoną współczynnikiem zakupu:miara"
+  parts="Ponieważ 40% osób wychodzi z koszyka
+przy kosztach dostawy,:obserwacja z danych|pokazanie kosztu już na karcie produktu:zmiana|zwiększy liczbę zamówień:oczekiwany efekt|mierzoną współczynnikiem zakupu:miara"
 />
 
 <Notes>
@@ -2835,7 +2836,7 @@ Lumi ma formularz Contact Form 7 na stronie **Kontakt**. Poprzednia agencja usta
 
 **Przykład do opowiedzenia:** rabat 20% w okienku zwiększa liczbę zakupów, ale obniża wartość zamówienia i marżę. Jeśli patrzy się tylko na konwersję, test wygrywa, a firma zarabia mniej.
 
-**Dlaczego jedna główna:** jeśli mierzy się dziesięć rzeczy i ogłasza zwycięstwo, gdy którakolwiek wzrośnie, prędzej czy później któraś wzrośnie przypadkiem. To pułapka wielu porównań z części czwartej.
+**Dlaczego jedna główna:** jeśli mierzy się dziesięć rzeczy i ogłasza zwycięstwo, gdy którakolwiek wzrośnie, prędzej czy później któraś wzrośnie przypadkiem. To pułapka wielu porównań, wróci na slajdzie „Najczęstsze błędy w testach A/B”.
 
 **Uwaga do oryginału:** case study z oryginału mierzyło kliknięcia w przycisk, a na końcu mówiło o wzroście całkowitej konwersji. Kliknięcie to nie zakup. Główna metryka powinna być jak najbliżej celu biznesowego.
 

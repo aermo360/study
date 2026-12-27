@@ -612,7 +612,7 @@ Zgłoszenie:
 
 1. **Harmonogram** i **Arkusze: Pobierz wiersze** (Kampanie): 24 pakiety.
 2. **Agregator liczbowy:** sumy wydatku, przychodu i konwersji według kanału.
-3. **Oblicz:** `roas = round(przychód / wydatek; 2)`, CPA tak samo.
+3. **Oblicz:** `roas = round(przychód / wydatek * 100) / 100`, CPA tak samo.
 4. **Agregator tekstu** → **Gemini:** raport tylko z liczb z danych.
 5. **Gmail** do szefowa@ziarno.pl, **planowanie:** poniedziałek 8:00.
 
@@ -626,7 +626,7 @@ Zgłoszenie:
 
 **Co robią studenci, punkt po punkcie:** Pierwszy: harmonogram i pobranie wierszy z arkusza Kampanie, w inspektorze 24 pakiety. Drugi: agregator liczbowy grupuje według `{{2.kanal}}` i sumuje `{{2.wydatek_zl}}`, `{{2.przychod_zl}}`, `{{2.konwersje}}`. Trzeci: moduł „Ustaw zmienne / oblicz” liczy ROAS i CPA z zaokrągleniem. Czwarty: agregator tekstu skleja cztery kanały w jeden tekst, Gemini pisze z niego raport z zasadą „tylko liczby z danych”. Piąty: mail i planowanie.
 
-**Pojęcia:** ROAS to przychód podzielony przez wydatek. CPA to wydatek podzielony przez liczbę konwersji. `round(x; 2)` zaokrągla do dwóch miejsc po przecinku.
+**Pojęcia:** ROAS to przychód podzielony przez wydatek. CPA to wydatek podzielony przez liczbę konwersji. `round()` w Make zaokrągla do liczby całkowitej, dlatego najpierw mnożymy przez 100, a po zaokrągleniu dzielimy przez 100: z 4,3678 robi się 4,37.
 
 **Pułapki:** Gemini zaraz po „Pobierz wiersze” wykona się 24 razy i wyśle 24 maile. Model liczący sumy z surowych wierszy myli się o kilka procent. Bez zasady w prompcie dopisuje porównanie z poprzednim miesiącem, którego nie ma w danych.
 
@@ -676,7 +676,7 @@ Zgłoszenie:
 
 **W skrócie:** Ostatnie zadanie sprawdza, czy studenci rozpoznają błędy w cudzym scenariuszu: tak wygląda praca z automatyzacjami w firmie częściej niż budowanie od zera.
 
-**O czym mówisz:** Stażysta zbudował scenariusz obsługi zgłoszeń i włączył go w piątek. W poniedziałek klient dostał odpowiedź z obietnicą, której sklep nie składa, jedno zgłoszenie zniknęło, a rachunek za AI jest pięć razy wyższy. Studenci szukają sześciu błędów, każdy ma osobną pozycję w ocenie.
+**O czym mówisz:** Stażysta zbudował scenariusz obsługi zgłoszeń i włączył go w piątek. W poniedziałek okazało się, że maile poszły do klientów bez czytania, jedno zgłoszenie zniknęło, a rachunek za AI jest trzy razy wyższy. Studenci szukają sześciu błędów, każdy ma osobną pozycję w ocenie.
 
 **Sześć błędów:** Pierwszy: Gmail „Wyślij” zamiast „Utwórz wersję roboczą”. Drugi: pole kategoria bez dozwolonych wartości, więc router nie łapie nazw. Trzeci: temperatura 1 przy klasyfikacji. Czwarty: w prompcie telefon i adres klienta, niepotrzebne do klasyfikacji (minimalizacja danych, RODO). Piąty: brak obsługi błędu 429 na Gemini. Szósty: model Pro do prostej klasyfikacji.
 

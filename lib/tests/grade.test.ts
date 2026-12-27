@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerBuckets, autoShare, formatDuration, gradeSubmission, keyLabel, matchesVariant, normalize, numericSummary, parseDuration, parseNumber, variants } from "./grade";
+import { answerBuckets, autoShare, formatDuration, gradeSubmission, keyLabel, matchesVariant, parsePoints, normalize, numericSummary, parseDuration, parseNumber, variants } from "./grade";
 import { hasKey, questionsSchema, type Question } from "./model";
 import { TEST_TEMPLATES, ga4DemoQuestions } from "./templates";
 
@@ -42,6 +42,14 @@ describe("rozpoznawanie odpowiedzi", () => {
     expect(normalize("  Chróme! ")).toBe("chrome");
     expect(matchesVariant("Google Chrome", "chrome")).toBe(true);
     expect(matchesVariant("chromebook", "chrome")).toBe(false);
+    for (const no of ["nie chrome", "To nie jest Chrome", "bez chrome", "not chrome"]) expect(matchesVariant(no, "chrome"), no).toBe(false);
+    for (const yes of ["Nie wiem, chyba Chrome", "to chrome", "Google Chrome, nie Safari"]) expect(matchesVariant(yes, "chrome"), yes).toBe(true);
+    expect(matchesVariant("nie ustawiono", "nie ustawiono")).toBe(true);
+    expect(matchesVariant("tu nie ustawiono", "nie ustawiono")).toBe(true);
+  });
+
+  it("wpisane 0 punktów zostaje zerem", () => {
+    expect([parsePoints("0"), parsePoints("0,5"), parsePoints(""), parsePoints("abc"), parsePoints("99")]).toEqual([0, 0.5, 1, 1, 10]);
     expect(matchesVariant("Łódź", "lodz")).toBe(true);
     expect(matchesVariant("(none)", "(none)")).toBe(true);
     expect(matchesVariant("page_view", "page_view")).toBe(true);
