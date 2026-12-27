@@ -182,10 +182,13 @@ export const gameSessions = pgTable(
     endsAt: timestamp("ends_at", { withTimezone: true }),
     // Pauza: ile sekund zostało w chwili zatrzymania (endsAt jest wtedy nieaktualne).
     pausedRemainingS: integer("paused_remaining_s"),
+    // Dane studentów usunięte po pół roku (lib/retention.ts); wyniki zostają bez nicków.
+    anonymizedAt: timestamp("anonymized_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [
     uniqueIndex("game_sessions_code_idx").on(t.code),
+    index("game_sessions_owner_idx").on(t.ownerId),
     // 0 = bez limitu czasu (lib/game/clock.ts).
     check("game_sessions_duration", sql`${t.durationMin} = 0 OR ${t.durationMin} BETWEEN 5 AND 720`),
     check("game_sessions_team_size", sql`${t.maxTeamSize} BETWEEN 1 AND 12`),
@@ -311,7 +314,7 @@ export const gameEvents = pgTable(
     teamOnly: boolean("team_only").notNull().default(false),
     createdAt: createdAt(),
   },
-  (t) => [index("game_events_session_idx").on(t.sessionId, t.id)],
+  (t) => [index("game_events_session_idx").on(t.sessionId, t.id), index("game_events_player_idx").on(t.playerId)],
 );
 
 /**
@@ -334,7 +337,7 @@ export const gameMessages = pgTable(
     hidden: boolean("hidden").notNull().default(false),
     createdAt: createdAt(),
   },
-  (t) => [index("game_messages_session_idx").on(t.sessionId, t.id), check("game_messages_len", sql`char_length(${t.text}) BETWEEN 1 AND 400`)],
+  (t) => [index("game_messages_session_idx").on(t.sessionId, t.id), index("game_messages_player_idx").on(t.playerId), check("game_messages_len", sql`char_length(${t.text}) BETWEEN 1 AND 400`)],
 );
 
 // ── Symulator kampanii (paczka „ads”) ────────────────────────────────────────
@@ -493,7 +496,7 @@ export const agencyPurchases = pgTable(
     note: text("note"),
     createdAt: createdAt(),
   },
-  (t) => [index("agency_purchases_team_idx").on(t.teamId), check("agency_purchases_kind", sql`${t.kind} IN ('strategist', 'retry', 'research')`)],
+  (t) => [index("agency_purchases_team_idx").on(t.teamId), index("agency_purchases_contract_idx").on(t.contractId), check("agency_purchases_kind", sql`${t.kind} IN ('strategist', 'retry', 'research')`)],
 );
 
 /** Symulator Menedżera tagów (paczka „gtm”): obszar roboczy ucznia w scenariuszu, z wersjami i oceną ostatniej publikacji. */
@@ -739,6 +742,8 @@ export const testSubmissions = pgTable(
     overrides: jsonb("overrides").$type<TestOverrides>().notNull().default(sql`'{}'::jsonb`),
     /** Pytania, przy których otwarto podpowiedź. */
     hintsUsed: text("hints_used").array().notNull().default(sql`'{}'::text[]`),
+    /** Imię i teksty usunięte po pół roku (lib/retention.ts). */
+    anonymizedAt: timestamp("anonymized_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex("test_submissions_token_idx").on(t.token), index("test_submissions_test_idx").on(t.testId)],

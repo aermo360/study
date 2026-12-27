@@ -27,6 +27,8 @@ services:
     environment:
       DATABASE_URL: postgres://study:${POSTGRES_PASSWORD}@db:5432/study
       RUN_MIGRATIONS: "true"
+      # Dane studentów starsze niż pół roku: on = usuwa, dry-run = tylko liczy w logu.
+      RETENTION: ${RETENTION:-dry-run}
     depends_on:
       db:
         condition: service_healthy

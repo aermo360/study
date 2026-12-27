@@ -239,6 +239,7 @@ function Runner({ shareId, intro, questions, isOpen }: Props) {
             </button>
           </form>
         )}
+        <p className="mt-3 text-xs text-muted">Po 6 miesiącach usuwamy imię i odpowiedzi opisowe. Wynik zostaje bez nazwiska.</p>
         {error && <p className="mt-3 text-sm text-accent">{error}</p>}
       </div>
     );
