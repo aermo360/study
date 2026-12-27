@@ -52,7 +52,7 @@ function view(ctx: Ctx, round: Round, state: PlayState): AbOpened {
   const seed = playSeed(ctx.session.id, ctx.player.id, round.id);
   // Dane widać dopiero po typie „na oko”, żeby typ nie był podglądaniem.
   const visible = state.prediction !== null;
-  // Nazwa pułapki („SRM”, „paradoks Simpsona”) zdradzałaby odpowiedź: uczeń zobaczy ją dopiero po decyzji.
+  // Nazwa pułapki („SRM”, „interakcja”) zdradzałaby odpowiedź: uczeń zobaczy ją dopiero po decyzji.
   const shown = state.result ? round : { ...round, lesson: "" };
   return { round: shown, state, data: visible ? playData(round, seed, state.day) : null };
 }

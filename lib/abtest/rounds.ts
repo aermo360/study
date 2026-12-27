@@ -79,7 +79,7 @@ const clickbait: RaceRound = {
   kind: "race",
   title: "Klik czy zakup?",
   lesson: "Wybór metryki: CTR a koszt zakupu",
-  story: "Dwie reklamy na Instagramie prowadzą do tego samego sklepu. Budżet dzienny po 480 zł na wariant. Zdecyduj, którą reklamę skalować na święta.",
+  story: "Dwie reklamy na Instagramie prowadzą do tego samego sklepu. Budżet dzienny po 480 zł na wariant. Plan ustalony przed startem: test trwa co najmniej 7 dni, bo w weekend ludzie kupują inaczej niż w tygodniu. Zdecyduj, którą reklamę skalować na święta.",
   variants: [
     { id: "A", name: "A · Promocja", art: { emoji: "🔥", bg: "warm", text: "–30% TYLKO DZIŚ!", caption: "Duży napis z rabatem", format: "post" } },
     { id: "B", name: "B · Rzemiosło", art: { emoji: "🤲", bg: "soft", text: "Ręcznie lane w Krakowie", caption: "Zdjęcie z pracowni, 40 h palenia", format: "post" } },
@@ -113,6 +113,7 @@ const clickbaitTruth: RaceTruth = {
   decision: "B",
   confidence: [{ better: "B", worse: "A", segment: null }],
   goodDays: 10,
+  minDays: 7,
   answers: { cpaB: { value: (d) => metric(cumulative(d, "B", last(d), null), "cpa", 24) ?? 0, tol: 0.06, rel: true } },
   reveal:
     "Promocja ma wyższy CTR (ok. 1,8% wobec 1,1%), ale klikają w nią łowcy okazji: tylko 2% kupuje. Rzemiosło przyciąga mniej kliknięć, za to 5% z nich kończy się zakupem. Na 1000 wyświetleń B daje ok. 0,55 zakupu, A ok. 0,36, więc zakup z B kosztuje ok. 44 zł, a z A ok. 67 zł. Metrykę decyzyjną wybiera się przed testem: dla sprzedaży to koszt zakupu, nie CTR.",
@@ -172,8 +173,8 @@ const segments: RaceRound = {
   n: 4,
   kind: "race",
   title: "Rolki czy aktualności?",
-  lesson: "Segmenty i paradoks Simpsona",
-  story: "Ta sama kampania leci w rolkach i w aktualnościach Instagrama, pół na pół. Porównujemy zdjęcie produktu ze studia z filmem klientki (UGC). Budżet po 576 zł dziennie na wariant.",
+  lesson: "Segmenty: średnia ukrywa dwa przeciwne efekty (interakcja)",
+  story: "Ta sama kampania leci w rolkach i w aktualnościach Instagrama, pół na pół. Porównujemy zdjęcie produktu ze studia z filmem klientki (UGC). Budżet po 576 zł dziennie na wariant, plan: co najmniej 7 dni testu.",
   variants: [
     { id: "A", name: "A · Zdjęcie ze studia", art: { emoji: "📸", bg: "cool", text: "Las po deszczu · 69 zł", caption: "Packshot na jasnym tle", format: "post" } },
     { id: "B", name: "B · Film klientki", art: { emoji: "🤳", bg: "warm", text: "„Pachnie jak las po burzy”", caption: "Klientka nagrywa telefonem", format: "reel" } },
@@ -218,6 +219,7 @@ const segmentsTruth: RaceTruth = {
     { better: "A", worse: "B", segment: "feed" },
   ],
   goodDays: 10,
+  minDays: 7,
   answers: { bReels: { value: (d) => metric(cumulative(d, "B", last(d), "reels"), "perMille", 24) ?? 0, tol: 0.12, rel: true } },
   reveal:
     "Razem warianty idą łeb w łeb (ok. 0,6 zakupu na 1000 wyświetleń), ale to średnia dwóch przeciwnych efektów. W rolkach film klientki daje ok. 0,8 zakupu na 1000, a zdjęcie 0,45. W aktualnościach odwrotnie: zdjęcie 0,75, film 0,4. Kto patrzył tylko na wynik razem, uznał, że różnicy nie ma, i przegapił ok. 80% zakupów więcej w każdym miejscu. Segmenty, w których efekt może się odwrócić, ustala się przed testem.",
@@ -265,7 +267,6 @@ const srmTruth: RaceTruth = {
   prediction: "A",
   decision: "srm",
   goodDays: 5,
-  minDays: 2,
   answers: {
     shareB: {
       value: (d) => {
@@ -320,11 +321,12 @@ const shippingTruth: RaceTruth = {
   split: { A: 0.5, B: 0.5 },
   prediction: "same",
   decision: "A",
+  unclear: { decision: "same", better: "B", worse: "A" },
   goodDays: 12,
   minDays: 7,
   answers: { revB: { value: (d) => metric(cumulative(d, "B", last(d), null), "revMille", 24) ?? 0, tol: 0.1, rel: true } },
   reveal:
-    "Niższy próg podniósł liczbę zakupów o ok. 18%, ale klienci przestali dobierać trzecią świecę, żeby dobić do 150 zł: średni koszyk spadł ze 104 do 88 zł. Przychód na 1000 wyświetleń jest praktycznie taki sam, a sklep płaci za więcej darmowych dostaw. Metryka główna (zakupy) wygrała, metryka ochronna (koszyk, marża) przegrała. Taki test wymaga z góry ustalonej metryki ochronnej.",
+    "Niższy próg podniósł liczbę zakupów o ok. 18%, ale klienci przestali dobierać trzecią świecę, żeby dobić do 150 zł: średni koszyk spadł ze 104 do 88 zł. Przychód na 1000 wyświetleń jest praktycznie taki sam, a sklep płaci za więcej darmowych dostaw. Metryka główna (zakupy) wygrała, metryka ochronna (koszyk, marża) przegrała. Taki test wymaga z góry ustalonej metryki ochronnej. Jeśli u Ciebie szansa na więcej zakupów nie doszła do 95%, „bez różnicy w zakupach” też jest uczciwą odpowiedzią: wtedy zostaje tańszy próg 150 zł.",
 };
 
 /* ------------------------------------------------------------------ 7. zmęczenie kreacji */

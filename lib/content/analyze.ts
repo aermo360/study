@@ -206,8 +206,36 @@ export function truncate(text: string, maxPx: number, size: 20 | 14 = 20): { tex
   return { text: out.trimEnd() + " …", cut: true };
 }
 
-/** Pokrycie podtematów: każdy podtemat to lista wzorców (bez polskich znaków), wystarczy jeden. */
+/** Zdania i punkty list (bez nagłówków i podpisów obrazów): to, co naprawdę czyta czytelnik. */
+export function statements(md: string): string[] {
+  return parse(md).flatMap((b) => (b.kind === "p" ? sentences(b.text) : b.kind === "ul" || b.kind === "ol" ? b.items.map((i) => i.text) : []));
+}
+
+/** Jaka część zdań (od 3 słów) powtarza się słowo w słowo: 0 = każde inne. */
+export function repeatedShare(md: string): number {
+  const all = statements(md)
+    .filter((s) => words(s).length >= 3)
+    .map((s) => norm(s).replace(/[^a-z0-9 ]/g, "").trim());
+  return all.length ? 1 - new Set(all).size / all.length : 0;
+}
+
+/** Ile razy pada fraza w dowolnej odmianie (wzorzec na tekście bez polskich znaków) i ile to wystąpień na 100 słów. */
+export function inflected(md: string, pattern: RegExp): { count: number; per100: number } {
+  const text = parse(md)
+    .map((b) => ("text" in b ? b.text : "items" in b ? b.items.map((i) => i.text).join(" ") : b.alt))
+    .join(" ");
+  const count = (norm(text).match(new RegExp(pattern.source, "g")) ?? []).length;
+  const total = words(text).length;
+  return { count, per100: total ? Math.round((count / total) * 1000) / 10 : 0 };
+}
+
+/**
+ * Pokrycie podtematów: każdy podtemat to lista wzorców (bez polskich znaków), wystarczy jeden.
+ * Liczy się zdanie albo punkt listy (od 4 słów), nie samo hasło „opony” ani goły śródtytuł.
+ */
 export function coverage(md: string, topics: { id: string; label: string; patterns: string[] }[]): { id: string; label: string; ok: boolean }[] {
-  const n = norm(parse(md).map((b) => ("text" in b ? b.text : "items" in b ? b.items.map((i) => i.text).join(" ") : b.alt)).join(" "));
-  return topics.map((t) => ({ id: t.id, label: t.label, ok: t.patterns.some((p) => new RegExp(p).test(n)) }));
+  const said = statements(md)
+    .filter((s) => words(s).length >= 4)
+    .map(norm);
+  return topics.map((t) => ({ id: t.id, label: t.label, ok: t.patterns.some((p) => said.some((s) => new RegExp(p).test(s))) }));
 }

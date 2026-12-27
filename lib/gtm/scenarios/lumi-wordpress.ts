@@ -54,6 +54,8 @@ export const J_CONTACT_GIVEUP: Journey = {
 };
 
 const leads = (r: Run) => browserHits(r, "ga4", "generate_lead");
+/** Tag generate_lead w ogóle działa: brak leadów „przy błędzie” nie jest zasługą, gdy leadów nie ma nigdzie. */
+const works = (runs: Record<string, Run>) => ["kontakt-poprawka", "kontakt-z-glownej"].some((id) => leads(runs[id]).length > 0);
 const sent = (r: Run) => r.events.filter((e) => e.event === "wpcf7mailsent").length;
 
 function contactChecks(lang: Lang): GtmCheck[] {
@@ -76,7 +78,7 @@ function contactChecks(lang: Lang): GtmCheck[] {
       why: t("Contact Form 7 wysyła formularz w tle. Reguła „Przesłanie formularza” uruchamia się przy każdej próbie, także z pustym e-mailem, więc GA4 pokazuje więcej leadów niż maili w skrzynce."),
       fix: t("Nie używaj reguły „Przesłanie formularza” ani zdarzeń wpcf7submit i wpcf7invalid. Tylko wpcf7mailsent oznacza wysłaną wiadomość."),
       slide: SLIDE(88),
-      test: (runs) => share([leads(runs["kontakt-rezygnacja"]).length === 0, ...ok.map((id) => leads(runs[id]).length <= sent(runs[id]))]),
+      test: (runs) => works(runs) && share([leads(runs["kontakt-rezygnacja"]).length === 0, ...ok.map((id) => leads(runs[id]).length <= sent(runs[id]))]),
     },
     {
       id: "contact-other",
@@ -85,6 +87,7 @@ function contactChecks(lang: Lang): GtmCheck[] {
       why: t("Zapis do newslettera i zamówienie w sklepie też są formularzami. Liczone jako generate_lead zawyżają zapytania."),
       fix: t("Reguła ma reagować tylko na zdarzenie formularza kontaktowego (wpcf7mailsent), a nie na wszystkie formularze."),
       test: (runs) => {
+        if (!works(runs)) return 0;
         const home = runs["kontakt-z-glownej"];
         const homeIdx = pages(home).filter((p) => p.path === "/").map((p) => p.index);
         return share([leads(runs.zakup1).length === 0, leads(home).every((h) => !homeIdx.includes(h.pageIndex))]);

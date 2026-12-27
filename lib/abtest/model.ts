@@ -77,6 +77,8 @@ export type RaceTruth = {
   goodDays: number;
   /** Decyzja przed tym dniem to zgadywanie (połowa punktów za decyzję), np. „brak różnicy” po dwóch dniach. */
   minDays?: number;
+  /** Druga decyzja, którą uznajemy w pełni, gdy w danych gracza różnica B–A w metryce głównej nie osiągnęła progu pewności. */
+  unclear?: { decision: string; better: string; worse: string };
   /** Klucz pytań liczony z danych gracza. */
   answers: Record<string, { value: (d: RaceData) => number; tol: number; rel?: boolean }>;
   reveal: string;

@@ -45,6 +45,17 @@ describe.skipIf(!url)("Wojna agencji (Postgres)", () => {
     expect(campaigns.every((c) => c.holderPlayerId !== null)).toBe(true);
   });
 
+  it("zmiana drużyny: ta sama osoba bierze tego samego klienta w nowej agencji i dostaje kampanię", async () => {
+    const { s, teams, players } = await setup();
+    const { eq } = await import("drizzle-orm");
+    const client = clients.clientById("pazurek")!;
+    await agency.takeContract(s.id, teams[0].id, players[0].id, client, 1);
+    await dbMod.db.update(schema.gamePlayers).set({ teamId: teams[1].id }).where(eq(schema.gamePlayers.id, players[0].id));
+    const r = await agency.takeContract(s.id, teams[1].id, players[0].id, client, 1);
+    if (!("contract" in r)) throw new Error(r.error);
+    expect(await agency.campaignsOfContract(r.contract.id)).toHaveLength(client.scenarios.length);
+  });
+
   it("limit z ustawień gry: po podniesieniu do 3 klienta dostają wszystkie trzy agencje", async () => {
     const { s, teams, players } = await setup();
     await agency.updateState(s.id, { maxPerClient: 3 });

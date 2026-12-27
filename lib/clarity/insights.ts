@@ -40,7 +40,7 @@ const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : null);
 function verdictOf(step: StepId, truth: Truth, id: string): Verdict {
   if (step === "element" || step === "signal") {
     const k = truth[step];
-    return id === k.best ? "best" : k.ok?.includes(id) ? "ok" : "wrong";
+    return id === k.best || ("full" in k && k.full?.includes(id)) ? "best" : k.ok?.includes(id) ? "ok" : "wrong";
   }
   if (step === "hypothesis") return id === truth.hypothesis ? "best" : "wrong";
   const max = Math.max(...Object.values(truth.changes).map((c) => c.score));

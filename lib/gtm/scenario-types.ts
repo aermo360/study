@@ -37,7 +37,14 @@ export type Runs = Record<string, Run>;
  * Krok zadania: co zrobić (punkty w briefie), podpowiedź na żądanie i sprawdzenia, które potwierdzają krok
  * (postęp w obszarze roboczym i ocena pogrupowana krokami). Krok bez sprawdzeń to krok informacyjny (np. podgląd).
  */
-export type GtmStep = { title: string; detail: string[]; hint: string; checks: string[] };
+export type GtmStep = {
+  title: string;
+  detail: string[];
+  hint: string;
+  checks: string[];
+  /** Krok „utwórz zmienną”: zrobiony, gdy jest stała z tą wartością, także zanim użyje jej jakikolwiek tag. */
+  constant?: string;
+};
 
 export type GtmCheck = {
   id: string;

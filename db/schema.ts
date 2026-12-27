@@ -393,7 +393,8 @@ export const adCampaigns = pgTable(
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    uniqueIndex("ad_campaigns_player_scenario_idx").on(t.playerId, t.scenarioId),
+    // Tylko kampanie spoza zleceń: po zmianie drużyny ta sama osoba może wziąć tego samego klienta drugi raz.
+    uniqueIndex("ad_campaigns_player_scenario_idx").on(t.playerId, t.scenarioId).where(sql`${t.contractId} is null`),
     uniqueIndex("ad_campaigns_contract_scenario_idx").on(t.contractId, t.scenarioId),
     index("ad_campaigns_session_idx").on(t.sessionId),
     check("ad_campaigns_platform", sql`${t.platform} IN ('meta', 'tiktok', 'google', 'reddit', 'linkedin')`),

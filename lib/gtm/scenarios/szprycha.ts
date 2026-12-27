@@ -362,6 +362,7 @@ function metaSteps(t: (pl: string, vars?: Vars) => string, install: boolean): Gt
       ],
       hint: t("Zmienna to pudełko na wartość. Identyfikator piksela wpisany raz w stałej użyjesz we wszystkich tagach, klikając klocek obok pola."),
       checks: ["meta-id"],
+      constant: SZ.meta,
     },
     {
       title: t("PageView po zgodzie"),
@@ -446,7 +447,7 @@ export function metaBrief(lang: Lang = "pl"): GtmScenario {
     steps: metaSteps(t, true),
     start: doc(start, [], { html: szprychaTemplate(t, false) }),
     reference: doc(reference, [], { html: szprychaTemplate(t, true) }),
-    journeys: [J_A, J_B, J_REJECT],
+    journeys: [J_A, J_B, J_REJECT, J_ANALYTICS_ONLY],
     checks: [installCheck(t), ...metaChecks(lang)],
   };
 }
@@ -557,7 +558,7 @@ export function metaFix(lang: Lang = "pl"): GtmScenario {
     ],
     start: doc(start),
     reference: doc(reference),
-    journeys: [J_A, J_B, J_REJECT],
+    journeys: [J_A, J_B, J_REJECT, J_ANALYTICS_ONLY],
     checks: metaChecks(
       lang,
       { "meta-pageview": 15, "meta-id": 4, "meta-viewcontent": 4, "meta-addtocart": 15, "meta-checkout": 4, "meta-purchase-once": 15, "meta-purchase-value": 15, "meta-event-id": 4, "meta-consent": 15 },
@@ -688,17 +689,20 @@ function threeChecks(lang: Lang): GtmCheck[] {
       points: 10,
       why: t("Szablon TikTok nie sprawdza zgody sam: bez wymogu ad_storage piksel uruchomi się mimo odmowy."),
       fix: t("W tagach TikTok: Wymagaj dodatkowej zgody na uruchomienie tagu → ad_storage."),
-      test: (runs) => tt()(runs.a).length > 0 && tt()(runs.odmowa).length === 0,
+      test: (runs) => tt()(runs.a).length > 0 && [runs.odmowa, runs.analityka].every((r) => tt()(r).length === 0),
     },
     {
       id: "meta-still",
-      label: t("Piksel Meta nadal działa (zakup raz, z wartością)"),
+      label: t("Piksel Meta nadal działa (odsłony, zakup raz z wartością, zgoda)"),
       points: 10,
       why: t("Nowe tagi nie mogą zepsuć tego, co już działało."),
-      fix: t("Sprawdź tag Meta Purchase i jego regułę."),
+      fix: t("Sprawdź tagi Meta: PageView na „Wszystkie strony”, Purchase na regule purchase, w obu wymóg zgody ad_storage."),
       test: (runs) => {
         const meta = (r: Run) => browserHits(r, "meta", "Purchase");
-        return oncePerPageType(runs, ["a", "b"], meta, isThanks) * 0.5 + share(valueMatches(runs, ["a", "b"], meta, isThanks, (r, p) => purchaseOn(r, p)?.value ?? null)) * 0.5;
+        const views = ["a", "b"].flatMap((id) => pages(runs[id]).filter(adOk).map((p) => onPage(browserHits(runs[id], "meta", "PageView"), p).length === 1));
+        const noConsent = [runs.odmowa, runs.analityka].every((r) => browserHits(r, "meta").length === 0);
+        const purchase = oncePerPageType(runs, ["a", "b"], meta, isThanks) * 0.5 + share(valueMatches(runs, ["a", "b"], meta, isThanks, (r, p) => purchaseOn(r, p)?.value ?? null)) * 0.5;
+        return purchase * (share(views) === 1 ? 1 : 0.5) * (noConsent ? 1 : 0.5);
       },
     },
   ];
@@ -775,6 +779,7 @@ export function threePlatforms(lang: Lang = "pl"): GtmScenario {
         detail: [t("Zmienne → Nowa → Stała: {id}.", { id: SZ.tiktok })],
         hint: t("Zmienne warstwy danych na wartość, walutę i numer zamówienia już są: użyj ich ponownie."),
         checks: ["tt-id"],
+        constant: SZ.tiktok,
       },
       {
         title: t("TikTok PageView po zgodzie"),
@@ -818,7 +823,7 @@ export function threePlatforms(lang: Lang = "pl"): GtmScenario {
     ],
     start: doc(start),
     reference: doc(reference),
-    journeys: [J_A, J_B, J_REJECT, J_GCLID],
+    journeys: [J_A, J_B, J_REJECT, J_ANALYTICS_ONLY, J_GCLID],
     checks: threeChecks(lang),
   };
 }
@@ -1092,6 +1097,7 @@ export function metaBasicStart(lang: Lang = "pl"): GtmScenario {
         ],
         hint: t("Zmienna to pudełko na wartość. Identyfikator piksela wpisany raz w stałej użyjesz we wszystkich tagach, klikając klocek obok pola."),
         checks: ["meta-id"],
+        constant: SZ.meta,
       },
       {
         title: t("PageView po zgodzie"),

@@ -3,6 +3,7 @@ import { CLIENTS, clientsFor } from "./clients";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
 import {
   agencyAwards,
+  nextRound,
   agencyStandings,
   bossEarnings,
   earningsOf,
@@ -16,6 +17,7 @@ import {
   type ContractFull,
   type ContractLite,
 } from "./rules";
+import { paidPct } from "./pay";
 
 const c = (teamId: number, clientId: string, status: ContractLite["status"], pct: number | null = null): ContractLite => ({ teamId, clientId, status, pct });
 
@@ -81,6 +83,8 @@ describe("Wojna agencji: zlecenia", () => {
   });
 });
 
+const full = (teamId: number, clientId: string, pct: number, earned: number): ContractFull => ({ ...c(teamId, clientId, "published", pct), fee: 1000, earned, profit: 0, rejected: 0, publishes: 1 });
+
 describe("Wojna agencji: finał i ranking", () => {
   it("podział budżetu: normalizacja i przychód z finału", () => {
     expect(normalizeSplit({ meta: 2, tiktok: 1, google: 1 })).toEqual({ meta: 0.5, tiktok: 0.25, google: 0.25 });
@@ -90,7 +94,6 @@ describe("Wojna agencji: finał i ranking", () => {
   });
 
   it("ranking po gotówce (przychód + premie − usługi), puste drużyny pominięte, remis dzieli miejsce", () => {
-    const full = (teamId: number, clientId: string, pct: number, earned: number): ContractFull => ({ ...c(teamId, clientId, "published", pct), fee: 1000, earned, profit: 0, rejected: 0, publishes: 1 });
     const teams = [
       { id: 1, name: "A", emoji: "🦊", members: 2 },
       { id: 2, name: "B", emoji: "🐸", members: 2 },
@@ -106,6 +109,27 @@ describe("Wojna agencji: finał i ranking", () => {
     expect(tie.map((x) => x.rank)).toEqual([1, 1]);
     expect(s.find((x) => x.name === "B")!.stars).toBe(2);
     expect(agencyAwards(teams, [{ ...full(1, "z", 90, 900), kind: "fix" }]).map((a) => a.title)).toContain("Ratownik kont");
+  });
+
+  it("remis: nagrodę dostają obie agencje, nie pierwsza z listy", () => {
+    const teams = [1, 2].map((id) => ({ id, name: `T${id}`, emoji: "🦊", members: 1 }));
+    const awards = agencyAwards(teams, [{ ...full(1, "z", 90, 900), kind: "fix" }, { ...full(2, "k", 90, 900), kind: "fix" }]);
+    expect(awards.find((a) => a.title === "Ratownik kont")!.teamIds).toEqual([1, 2]);
+    expect(awards.find((a) => a.title === "Pracoholicy")!.teamIds).toEqual([1, 2]);
+  });
+
+  it("poprawki obniżają honorarium jak punkty, a „Druga szansa” liczy się jak pierwsza publikacja", () => {
+    expect(paidPct({ pct: 90, attempt: 1 }, 1)).toBe(90);
+    expect(paidPct({ pct: 90, attempt: 2 }, 2)).toBeCloseTo(81);
+    expect(paidPct({ pct: 90, attempt: 9 }, 9)).toBeCloseTo(63);
+    expect(paidPct({ pct: 90, attempt: 1 }, 5)).toBe(90);
+  });
+
+  it("„Następna runda teraz” przesuwa o jedną rundę i tylko w trwającej grze", () => {
+    expect(nextRound(1, 1, "running")).toBe(2);
+    expect(nextRound(1, 2, "running")).toBeNull(); // podwójny klik albo zegar zmienił rundę w międzyczasie
+    expect(nextRound(1, 1, "lobby")).toBeNull();
+    expect(nextRound(4, 4, "running")).toBeNull();
   });
 });
 

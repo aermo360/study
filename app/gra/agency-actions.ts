@@ -24,6 +24,7 @@ import { canCreateTeam } from "@/lib/game/teams";
 import { clientById, clientsFor } from "@/lib/agency/clients";
 import * as data from "@/lib/agency/data";
 import { rankingOf } from "@/lib/agency/ranking";
+import { paidPct } from "@/lib/agency/pay";
 import { phaseOf } from "@/lib/agency/phase";
 import { agencyEvent, type AgencyEvent } from "@/lib/agency/events";
 import {
@@ -279,7 +280,7 @@ export async function claimHelm(code: string, campaignId: number): Promise<Resul
   if (!ctx) return expired();
   const own = await ownCampaign(ctx, campaignId);
   if (!own) return fail(tx(ctx.lang, "To nie jest kampania Waszej agencji."));
-  if (!(await data.claimHelm(own.row.id, ctx.player.id))) return fail(tx(ctx.lang, "Stery trzyma ktoś z drużyny. Poproś, żeby je oddał(a), albo poczekaj minutę."));
+  if (!(await data.claimHelm(own.row.id, ctx.player.id))) return fail(tx(ctx.lang, "Stery trzyma ktoś z drużyny. Poproś, żeby je oddał(a), albo poczekaj: po 2 minutach bez ruchu zwolnią się same."));
   return { ok: true };
 }
 
@@ -418,25 +419,31 @@ async function settleContract(ctx: Ctx, contract: data.ContractRow): Promise<voi
   let profit = 0;
   let rejected = 0;
   const pcts: (number | null)[] = [];
+  const paid: (number | null)[] = [];
   for (const row of rows) {
     const s = data.scenarioOfCampaign(row, contract);
     const published = campaignSchema.safeParse(row.published);
     if (!s || !published.success || !row.grade) {
       pcts.push(null);
+      paid.push(null);
       continue;
     }
     const view = resultsView(s, published.data, { seed: seedOf(ctx.session.id, contract.teamId, s.id), grade: row.grade, market: marketAt(row.marketEvent) });
     profit += view.sim.profit;
     rejected += Object.values(view.policy).flat().filter((f) => f.level === "reject").length;
     pcts.push(row.grade.pct);
+    paid.push(paidPct(row.grade, row.publishes));
   }
   const done = pcts.filter((p): p is number => p !== null);
   if (!done.length) return;
   const pct = Math.round(done.reduce((a, b) => a + b, 0) / done.length);
+  // Gwiazdki i nagrody liczą się z oceny kampanii, a honorarium z oceny po karze za poprawki.
+  const paidDone = paid.filter((p): p is number => p !== null);
+  const paidAvg = paidDone.reduce((a, b) => a + b, 0) / paidDone.length;
   const earned =
     client?.round === 4
-      ? bossEarnings(contract.fee, pcts, splitScore(contract.split ?? {}), profit)
-      : earningsOf(contract.fee, pct, profit);
+      ? bossEarnings(contract.fee, paid, splitScore(contract.split ?? {}), profit)
+      : earningsOf(contract.fee, paidAvg, profit);
   await data.updateContract(contract.id, { status: "published", pct, profit: Math.round(profit), rejected, earned, retryReady: false });
 }
 

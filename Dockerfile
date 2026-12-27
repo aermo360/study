@@ -22,6 +22,8 @@ COPY --from=build /app/public ./public
 COPY --from=build /app/content ./content
 # Migracje uruchamiane przy starcie (instrumentation.ts, RUN_MIGRATIONS=true).
 COPY --from=build /app/migrations ./migrations
+# Cache obrazków next/image zapisuje się w trakcie pracy: katalog musi należeć do użytkownika node.
+RUN mkdir -p .next/cache && chown node:node .next/cache
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]

@@ -58,6 +58,12 @@ export const RECOMMEND_BONUS = 0.2;
 /** Udział agencji w zysku klienta (gdy dodatni). */
 export const PROFIT_SHARE = 0.1;
 
+/** Runda po „Następna runda teraz” albo null, gdy nie ma czego przesuwać (poczekalnia, koniec, runda już się zmieniła). */
+export function nextRound(from: number, current: RoundId, status: string): RoundId | null {
+  if (status === "lobby" || status === "finished" || from !== current || current >= 4) return null;
+  return (current + 1) as RoundId;
+}
+
 export type ContractLite = { teamId: number; clientId: string; status: "active" | "published" | "dropped"; pct: number | null };
 
 /** Powód, dla którego agencja nie może przyjąć zlecenia, albo null. */
@@ -155,7 +161,8 @@ export function agencyStandings(teams: TeamLite[], contracts: ContractFull[], sp
   return rows;
 }
 
-export type Award = { title: string; text: string; teamId: number };
+/** Nagroda na gali; przy remisie dostają ją wszystkie najlepsze agencje. */
+export type Award = { title: string; text: string; teamIds: number[] };
 
 /** Nazwy nagród na gali (klucze słownika: lib/ads/i18n/keys.ts). */
 export const AWARD_TITLES = { profit: "Złota kura", fix: "Ratownik kont", clean: "Czyste konto", busy: "Pracoholicy" } as const;
@@ -165,12 +172,14 @@ export function agencyAwards(teams: TeamLite[], contracts: (ContractFull & { kin
   const live = teams.filter((t) => t.members > 0);
   const pub = (id: number) => contracts.filter((c) => c.teamId === id && c.status === "published");
   const best = (score: (id: number) => number | null, title: string, text: (v: number) => string): Award | null => {
-    let top: { id: number; v: number } | null = null;
+    let top: { ids: number[]; v: number } | null = null;
     for (const t of live) {
       const v = score(t.id);
-      if (v !== null && (!top || v > top.v)) top = { id: t.id, v };
+      if (v === null) continue;
+      if (!top || v > top.v) top = { ids: [t.id], v };
+      else if (v === top.v) top.ids.push(t.id);
     }
-    return top ? { title: tx(lang, title), text: text(top.v), teamId: top.id } : null;
+    return top ? { title: tx(lang, title), text: text(top.v), teamIds: top.ids } : null;
   };
   const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
   return [

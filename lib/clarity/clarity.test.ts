@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { gradeRound } from "./grade";
 import { roundInsights, talkingPoints } from "./insights";
 import { blockTops, EMPTY_STATE, MAX_POINTS, type Device, type PlayState, type Round, type Truth } from "./model";
+import { playRound } from "./engine";
 import { ROUNDS, roundById, SIGNAL_OPTIONS } from "./rounds";
 import { chanceBetter, evidenceOf, simulateTest } from "./sim";
 import { TRUTH } from "./truth";
@@ -23,7 +24,7 @@ function worst(r: Round): PlayState {
   return {
     ...EMPTY_STATE,
     step: 3,
-    element: wrong(r.suspects, (id) => id !== t.element.best && !t.element.ok?.includes(id)),
+    element: wrong(r.suspects, (id) => id !== t.element.best && !t.element.ok?.includes(id) && !t.element.full?.includes(id)),
     signal: wrong(r.signals, (id) => id !== t.signal.best && !t.signal.ok?.includes(id)),
     hypothesis: wrong(r.hypotheses, (id) => id !== t.hypothesis),
     change: wrong(r.changes, (id) => t.changes[id].score === 0),
@@ -247,5 +248,52 @@ describe("klucz nie trafia do przeglądarki", () => {
     // Publiczne rundy nie zawierają omówień z klucza.
     const pub = JSON.stringify(ROUNDS);
     for (const t of Object.values(TRUTH)) expect(pub.includes(t.reveal)).toBe(false);
+  });
+});
+
+describe("odpowiedzi nie zdradzają się same, a dane sobie nie przeczą (audyt 12.2026)", () => {
+  it("klikanie pierwszej odpowiedzi daje średnio najwyżej połowę punktów", () => {
+    let sum = 0;
+    for (const s of seeds)
+      for (const r of ROUNDS) {
+        const p = playRound(r, s);
+        sum += gradeRound(r, TRUTH[r.id], { ...EMPTY_STATE, step: 3, element: p.suspects[0].id, signal: p.signals[0].id, hypothesis: p.hypotheses[0].id, change: p.changes[0].id }, s).points;
+      }
+    expect(sum / seeds.length / ROUNDS.length).toBeLessThan(50);
+  });
+
+  it("kolejność jest stała dla gracza, różna między graczami, a „Żaden…” zostaje na końcu", () => {
+    const r = roundById("baner")!;
+    const order = (s: number) => playRound(r, s).hypotheses.map((o) => o.id).join();
+    expect(order(5)).toBe(order(5));
+    expect(new Set(seeds.map(order)).size).toBeGreaterThan(5);
+    for (const s of seeds) expect(playRound(r, s).suspects.at(-1)!.id).toBe("none");
+  });
+
+  it("właściwa hipoteza i zmiana nie są najdłuższe", () => {
+    for (const r of ROUNDS) {
+      const longest = (o: Array<{ id: string; label: string }>) => [...o].sort((a, b) => b.label.length - a.label.length)[0].id;
+      expect(longest(r.hypotheses), r.id).not.toBe(TRUTH[r.id].hypothesis);
+      expect(longest(r.changes), r.id).not.toBe(bestChange(TRUTH[r.id]));
+    }
+  });
+
+  it("odsetek sesji z sygnałem mieści się w liczbie kliknięć, a koszyk na mapie zgadza się z lejkiem", () => {
+    for (const r of ROUNDS)
+      for (const d of DEVICES) {
+        for (const k of ["dead", "rage"] as const) {
+          const s = r.evidence.signals.find((x) => x.id === k)!;
+          const clicks = r.evidence.clicks[d].reduce((a, h) => a + h[k], 0);
+          expect((s[d] / 100) * r.evidence.sessions[d], `${r.id} ${d} ${k}`).toBeLessThanOrEqual(clicks);
+        }
+        const added = r.evidence.funnel.steps.find((x) => x.label === "Dodanie do koszyka");
+        const button = r.evidence.clicks[d].find((h) => h.el === "button");
+        if (added && button) expect(button.all / added[d], `${r.id} ${d}`).toBeLessThan(1.3);
+      }
+  });
+
+  it("sprawa 3: miejsce przy cenie i link w stopce to równorzędne wskazania", () => {
+    const r = roundById("dostawa")!;
+    for (const element of ["footer", "price"]) expect(gradeRound(r, TRUTH.dostawa, { ...perfect(r), element }, 1).points).toBe(100);
   });
 });

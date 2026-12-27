@@ -209,3 +209,52 @@ describe("deck asm-cw-3", () => {
     }
   });
 });
+
+describe("uczciwa punktacja (audyt 12.2026)", () => {
+  const play = (id: string, s: number, day: number, decision: string) => {
+    const r = race(id);
+    const base: PlayState = { ...EMPTY_STATE, prediction: TRUTH[id].prediction, decision, day, stopped: true, answers: {} };
+    return gradePlay(r, { ...base, answers: gradePlay(r, base, s).key }, s);
+  };
+
+  it("podglądanie (stop przy pierwszych 95%) nie opłaca się bardziej niż trzymanie się planu", () => {
+    for (const id of ["klik-czy-zakup", "segmenty"]) {
+      const r = race(id);
+      const t = TRUTH[id] as RaceTruth;
+      let peek = 0;
+      let plan = 0;
+      for (const s of seeds.slice(0, 40)) {
+        const until = (from: number) => {
+          let day = from;
+          while (day < r.maxDays && (confidenceAt(r, t, playData(r, s, day) as RaceData) ?? 1) < 0.95) day++;
+          return day;
+        };
+        peek += play(id, s, until(1), t.decision).points;
+        plan += play(id, s, until(7), t.decision).points;
+      }
+      expect(plan, id).toBeGreaterThan(peek + 40 * 5);
+    }
+  });
+
+  it("dostawa: „bez różnicy w zakupach” liczy się, gdy dane gracza nie doszły do 95%, i tylko wtedy", () => {
+    const r = race("dostawa");
+    let clear = 0;
+    let unclear = 0;
+    for (const s of seeds.slice(0, 60)) {
+      const d = playData(r, s, 14) as RaceData;
+      const p = chanceBetter(cumulative(d, "A", 14, null), cumulative(d, "B", 14, null), r.primary, false) ?? 0;
+      const g = play("dostawa", s, 14, "same");
+      expect(g.correctDecision).toBe(p < 0.95);
+      if (p < 0.95) unclear++;
+      else clear++;
+      expect(play("dostawa", s, 14, "A").correctDecision).toBe(true);
+    }
+    expect(clear).toBeGreaterThan(0);
+    expect(unclear).toBeGreaterThan(0);
+  });
+
+  it("zły podział ruchu zauważony pierwszego dnia dostaje komplet za decyzję", () => {
+    const line = play("srm", 7, 1, "srm").lines.find((l) => l.id === "decision")!;
+    expect(line.earned).toBe(line.max);
+  });
+});

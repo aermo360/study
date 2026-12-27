@@ -131,7 +131,8 @@ export type Round = {
 
 /** Klucz rundy (tylko serwer). „ok”: odpowiedź częściowo trafna (połowa punktów). */
 export type Truth = {
-  element: { best: string; ok?: string[] };
+  /** `full`: równorzędna odpowiedź (pełne punkty), `ok`: blisko (połowa). */
+  element: { best: string; full?: string[]; ok?: string[] };
   signal: { best: string; ok?: string[] };
   hypothesis: string;
   /** Punkty (0–30) i prawdziwy efekt każdej zmiany (względna zmiana metryki testu, np. 0,14 = +14%). „skip” = nie testujemy. */

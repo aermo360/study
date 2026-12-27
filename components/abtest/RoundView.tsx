@@ -30,9 +30,9 @@ export function parseNum(s: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-type Props = { code: string; opened: AbOpened; onChange: (o: AbOpened) => void; onError: (e: string) => void; onBack: () => void };
+type Props = { code: string; opened: AbOpened; onChange: (o: AbOpened) => void; onError: (e: string) => void; onBack: () => void; /** Gra skończona: dopiero wtedy link do slajdów (są na nich rozwiązania następnych rund). */ ended: boolean };
 
-export function RoundView({ code, opened, onChange, onError, onBack }: Props) {
+export function RoundView({ code, opened, onChange, onError, onBack, ended }: Props) {
   const { round, state, data } = opened;
   const [busy, setBusy] = useState(false);
   const [deciding, setDeciding] = useState(false);
@@ -148,7 +148,7 @@ export function RoundView({ code, opened, onChange, onError, onBack }: Props) {
             </section>
           )}
 
-          {result && <ResultView result={result} round={round} />}
+          {result && <ResultView result={result} round={round} ended={ended} />}
         </>
       )}
     </main>
@@ -469,7 +469,7 @@ function Charts({ round, data, onPick, picked }: { round: ChartRound; data: Char
 
 /* ------------------------------------------------------------------ wynik */
 
-function ResultView({ result, round }: { result: RoundResult; round: RaceRound | ChartRound }) {
+function ResultView({ result, round, ended }: { result: RoundResult; round: RaceRound | ChartRound; ended: boolean }) {
   return (
     <section className="ab-card ab-result">
       <div className="ab-result__score">
@@ -495,7 +495,7 @@ function ResultView({ result, round }: { result: RoundResult; round: RaceRound |
       <h2>Co było naprawdę</h2>
       <p className="ab-truth">{result.truth}</p>
       <p>{result.reveal}</p>
-      {round.slide && (
+      {ended && round.slide && (
         <a className="ab-link" href={`/s/${round.slide.deck}#${round.slide.slide}`} target="_blank" rel="noreferrer">
           Slajd z omówieniem ↗
         </a>

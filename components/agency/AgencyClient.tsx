@@ -31,14 +31,18 @@ function hashCampaign(): number | null {
   return m ? Number(m[1]) : null;
 }
 
+/** Po tylu ms bez ruchu myszy, dotyku i klawiatury karta przestaje podtrzymywać stery (serwer zwalnia je minutę później). */
+const IDLE_MS = 60_000;
+
 /** Odpytywanie stanu gry (co 3 s, w ukrytej karcie rzadziej, żeby stery nie wygasły od razu). */
 function useAgencyState(code: string, lang: Lang) {
   const [home, setHome] = useState<Home | null>(null);
   const [lost, setLost] = useState(false);
   const [base, setBase] = useState({ at: 0, remaining: 0 });
+  const active = useRef(0);
   const refresh = useCallback(async () => {
     try {
-      const k = hashCampaign();
+      const k = Date.now() - active.current < IDLE_MS ? hashCampaign() : null;
       const r = await fetch(`/api/gra/${code}/agencje${k ? `?k=${k}` : ""}`, { cache: "no-store" });
       if (r.status === 401) return setLost(true);
       if (!r.ok) return;
@@ -51,6 +55,17 @@ function useAgencyState(code: string, lang: Lang) {
     // Język w zależnościach: po przełączeniu stan (teksty z serwera) wczytuje się od razu w nowym języku.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code, lang]);
+  useEffect(() => {
+    active.current = Date.now();
+    const seen = () => {
+      const back = Date.now() - active.current > IDLE_MS;
+      active.current = Date.now();
+      if (back) void refresh();
+    };
+    const events = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"] as const;
+    for (const e of events) window.addEventListener(e, seen, { passive: true });
+    return () => events.forEach((e) => window.removeEventListener(e, seen));
+  }, [refresh]);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     const loop = () => {
@@ -753,13 +768,15 @@ function Gala({ home }: { home: Home }) {
       {home.awards && home.awards.length > 0 && (
         <section className="agency-awards">
           {home.awards.map((a) => {
-            const team = home.standings.find((s) => s.id === a.teamId);
+            const teams = home.standings.filter((s) => a.teamIds.includes(s.id));
             return (
               <article key={a.title} className="agency-card">
                 <h3>{a.title}</h3>
-                <p>
-                  {team?.emoji} <strong>{team?.name}</strong>
-                </p>
+                {teams.map((team) => (
+                  <p key={team.id}>
+                    {team.emoji} <strong>{team.name}</strong>
+                  </p>
+                ))}
                 <p className="agency-muted">{a.text}</p>
               </article>
             );

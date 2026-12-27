@@ -83,6 +83,11 @@ export function extractTargets(html: string): { html: string; targets: number[] 
   return { html: out, targets };
 }
 
+/** Kolejność z ziarna bez zakazu kolejności wyjściowej: przy dwóch opcjach poprawna nie może być „zawsze druga”. */
+function byHash(items: string[], seed: string): string[] {
+  return items.map((x) => ({ x, h: seedOf(`${seed}:${x}`) })).sort((a, b) => a.h - b.h || (a.x < b.x ? -1 : 1)).map((o) => o.x);
+}
+
 export function publicTask(task: Task): PublicTask {
   const base: PublicBase = {
     id: task.id,
@@ -116,7 +121,7 @@ export function publicTask(task: Task): PublicTask {
     case "order":
       return { ...base, type: "order", lines: shuffled(task.lines.map((text, id) => ({ id, text })), task.id) };
     case "cloze":
-      return { ...base, type: "cloze", code: task.code, gaps: task.gaps.map((g) => ({ options: g.options })) };
+      return { ...base, type: "cloze", code: task.code, gaps: task.gaps.map((g, i) => ({ options: g.options && byHash(g.options, `${task.id}:${i}`) })) };
     case "spot":
       return { ...base, type: "spot", lines: task.lines };
     case "numeric":

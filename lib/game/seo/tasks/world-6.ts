@@ -243,10 +243,11 @@ export const seoWorld6: Task[] = [
       { id: "o-h1-produkt", kind: "text", sel: "h1", pattern: "mini 20", fail: "Faza 2: `<h1>` to {actual}. Nagłówek ma nazywać produkt: „Rower dziecięcy Szprycha Mini 20”." },
       { id: "o-alt", kind: "attr", sel: "img", attr: "alt", pattern: "rower", fail: "Faza 2: zdjęcie ma `alt`: {actual}. Opisz, co na nim widać, np. „Niebieski rower dziecięcy…”." },
       // Faza 3: dane strukturalne
-      { id: "d-product", kind: "source", in: "html", pattern: '"@type"\\s*:\\s*"Product"', fail: "Faza 3: zniknął `\"@type\": \"Product\"`. JSON-LD ma opisywać produkt." },
-      { id: "d-offer", kind: "source", in: "html", pattern: '"offers"\\s*:\\s*\\{[^}]*"@type"\\s*:\\s*"Offer"', fail: "Faza 3: brakuje `\"offers\": { \"@type\": \"Offer\", … }` w JSON-LD." },
-      { id: "d-price", kind: "source", in: "html", pattern: '"price"\\s*:\\s*"?1299', fail: "Faza 3: w `offers` brakuje ceny: `\"price\": \"1299\"`." },
-      { id: "d-currency", kind: "source", in: "html", pattern: '"priceCurrency"\\s*:\\s*"PLN"', flags: "", fail: "Faza 3: brakuje waluty: `\"priceCurrency\": \"PLN\"` (kod ISO, wielkimi literami)." },
+      { id: "d-json", kind: "jsonld", fail: "Faza 3: JSON-LD ma błąd składni i Google go pominie. Sprawdź przecinki między polami, cudzysłowy i nawiasy `{ }`." },
+      { id: "d-product", kind: "jsonld", type: "Product", fail: "Faza 3: zniknął `\"@type\": \"Product\"`. JSON-LD ma opisywać produkt." },
+      { id: "d-offer", kind: "jsonld", type: "Product", path: "offers.@type", pattern: "^(https?://schema\\.org/)?(Aggregate)?Offer$", fail: "Faza 3: brakuje `\"offers\": { \"@type\": \"Offer\", … }` w JSON-LD." },
+      { id: "d-price", kind: "jsonld", type: "Product", path: "offers.price", pattern: "^1299([.]0+)?$", fail: "Faza 3: w `offers` brakuje ceny: `\"price\": \"1299\"`." },
+      { id: "d-currency", kind: "jsonld", type: "Product", path: "offers.priceCurrency", pattern: "^PLN$", fail: "Faza 3: brakuje waluty: `\"priceCurrency\": \"PLN\"` (kod ISO, wielkimi literami)." },
     ],
     hints: [
       "Faza 1: skasuj `<meta name=\"robots\" …>`, dodaj `<link rel=\"canonical\" …>`. Faza 2: `<title>`, `<meta name=\"description\">`, jeden `h1`, `alt`. Faza 3: `\"offers\"` w JSON-LD.",

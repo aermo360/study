@@ -414,17 +414,18 @@ dataLayer.push({
 
 <Head kicker="Pokaz na żywo · 8 min">Pierwszy tag w symulatorze</Head>
 
-1. **Zmienna:** stała z identyfikatorem piksela.
-2. **Tag:** Facebook Pixel, PageView, reguła „Wszystkie strony”, zgoda `ad_storage`.
-3. **Podgląd:** baner → „Akceptuję wszystkie”, przejście na produkt.
-4. **Tag Assistant:** tag uruchomiony i nieuruchomiony, warunki reguły.
-5. **Zakładka Meta:** PageView dotarł do piksela.
+1. **Kod strony:** kontener wklejony w szablon sklepu.
+2. **Zmienna:** stała z identyfikatorem piksela.
+3. **Tag:** Facebook Pixel, PageView, reguła „Wszystkie strony”, zgoda `ad_storage`.
+4. **Podgląd:** baner → „Akceptuję wszystkie”, przejście na produkt.
+5. **Tag Assistant:** tag uruchomiony i nieuruchomiony, warunki reguły.
+6. **Zakładka Meta:** PageView dotarł do piksela.
 
 <Notes>
 
-**W skrócie:** Pokaz na żywo pierwszego tagu: zmienna, tag z regułą i zgodą, podgląd i sprawdzenie, co dotarło do Meta.
+**W skrócie:** Pokaz na żywo pierwszego tagu: instalacja kontenera, zmienna, tag z regułą i zgodą, podgląd i sprawdzenie, co dotarło do Meta.
 
-**Co pokazujesz, krok po kroku:** Otwórz piaskownicę Menedżera tagów i zadanie „Piksel Meta dla Szprychy”. Zmienne → Nowa → Stała, wklej identyfikator z briefu. Tagi → Nowy → Facebook Pixel, w polu identyfikatora kliknij klocek i wybierz zmienną. Reguła: wbudowana „Wszystkie strony”. Ustawienia zaawansowane → zgoda → ad_storage. Zapisz, kliknij Podgląd, Połącz. Pokaż, że przed kliknięciem w baner tag jest „zablokowany: brak zgody”, a po akceptacji i przejściu na kolejną stronę uruchamia się. Zakładka Meta pokazuje PageView.
+**Co pokazujesz, krok po kroku:** Otwórz piaskownicę Menedżera tagów i zadanie „Piksel Meta dla Szprychy”. Zacznij od kroku „Kod strony”: skopiuj dwa fragmenty kontenera i wklej je w szablon sklepu, pierwszy w `<head>`, drugi zaraz po `<body>`. Bez tego żaden tag nie zadziała. Zmienne → Nowa → Stała, wklej identyfikator z briefu. Tagi → Nowy → Facebook Pixel, w polu identyfikatora kliknij klocek i wybierz zmienną. Reguła: wbudowana „Wszystkie strony”. Ustawienia zaawansowane → zgoda → ad_storage. Zapisz, kliknij Podgląd, Połącz. Pokaż, że przed kliknięciem w baner tag jest „zablokowany: brak zgody”, a po akceptacji i przejściu na kolejną stronę uruchamia się. Zakładka Meta pokazuje PageView.
 
 **Pułapki:** Nie publikuj w pokazie. Pokaż za to, że w Tag Assistancie da się kliknąć tag i zobaczyć, dlaczego się nie uruchomił.
 
@@ -494,11 +495,12 @@ dataLayer.push({
 <Exercise title="Zadanie 1 · Piksel Meta dla Szprychy" time="30 min" result="Opublikowany kontener z pięcioma zdarzeniami Meta, wartością zakupu, Event ID i wymogiem zgody.">
 
 1. Przeczytaj **brief i plan pomiaru**.
-2. Utwórz **zmienne**: stała z pikselem, `ecommerce.value`, `ecommerce.currency`, `ecommerce.transaction_id`.
-3. Utwórz **reguły** dla `view_item`, `add_to_cart`, `begin_checkout`, `purchase`.
-4. Dodaj **pięć tagów** Facebook Pixel z parametrami i zgodą `ad_storage`.
-5. Przejdź zakup w **Podglądzie** i sprawdź zakładkę **Meta**.
-6. **Prześlij** i opublikuj.
+2. Zainstaluj kontener: **Kod strony**.
+3. Utwórz **zmienne**: stała z pikselem, `ecommerce.value`, `ecommerce.currency`, `ecommerce.transaction_id`.
+4. Utwórz **reguły** dla `view_item`, `add_to_cart`, `begin_checkout`, `purchase`.
+5. Dodaj **pięć tagów** Facebook Pixel z parametrami i zgodą `ad_storage`.
+6. Przejdź zakup w **Podglądzie** i sprawdź zakładkę **Meta**.
+7. **Prześlij** i opublikuj.
 
 </Exercise>
 
@@ -506,7 +508,7 @@ dataLayer.push({
 
 **W skrócie:** Pierwsze zadanie: piksel Meta od zera, pięć zdarzeń lejka z wartością, Event ID i wymogiem zgody.
 
-**Na co zwrócić uwagę:** Czy studenci zaczynają od zmiennych. Czy w podglądzie przechodzą cały zakup i patrzą na zakładkę Meta. Czy Purchase ma plakietkę „Deduplikowane”.
+**Na co zwrócić uwagę:** Czy kontener jest wklejony w kod strony: to 10 punktów, a bez tego podgląd się nie połączy. Czy potem zaczynają od zmiennych. Czy w podglądzie przechodzą cały zakup i patrzą na zakładkę Meta. Czy Purchase ma plakietkę „Deduplikowane”.
 
 **Typowe problemy:** PageView nie działa na pierwszej stronie, bo baner jeszcze nie był kliknięty: to normalne, ocena tego nie wymaga. Zmienna warstwy danych z literówką, np. ecomerce: w zakładce „Zmienne” ma wartość undefined. Purchase na regule „Wyświetlenie strony /dziekujemy”: wartość jest pusta.
 

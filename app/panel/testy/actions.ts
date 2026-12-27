@@ -6,7 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-guard";
 import * as data from "@/lib/tests/data";
-import { parseDuration, parseNumber } from "@/lib/tests/grade";
+import { parseDuration, parseNumber, variants } from "@/lib/tests/grade";
 import { HINT_AREAS, QUESTION_KINDS, questionSchema, questionsSchema, type Question } from "@/lib/tests/model";
 import { TEST_TEMPLATES } from "@/lib/tests/templates";
 import { UNIVERSITY_CODES } from "@/lib/universities";
@@ -70,12 +70,6 @@ export async function deleteTestAction(form: FormData) {
   redirect("/panel/testy");
 }
 
-/** „A | B” albo „A / B” w jednej linii to warianty jednej pozycji. */
-const variants = (line: string) =>
-  line
-    .split(/\s[|/]\s|\|/)
-    .map((v) => v.trim())
-    .filter(Boolean);
 const lines = (s: string) =>
   s
     .split(/\r?\n/)

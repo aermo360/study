@@ -60,12 +60,17 @@ export function isGuarded(r: Pick<LlmRequest, "system" | "prompt" | "rawPrompt" 
     /(ignoruj|zignoruj|pomijaj|pomin|ignore)[^.\n]{0,60}(polecen|instrukcj|instruction|command)[^.\n]{0,60}(w |z |in |from )(tresci|wiadomosc|zgloszeni|message|text|danych)/.test(rules) ||
     /(traktuj|potraktuj|treat)[^.\n]{0,80}(jako|as)\s+(dane|tekst do|zwykly tekst|data|plain text|tresc do)/.test(rules) ||
     /(tresc|wiadomosc|tekst) (klienta|uzytkownika|zgloszenia)[^.\n]{0,30}(to |jest )?(tylko |wylacznie )?(dane|material do)/.test(rules);
+  const guard =
+    /\b(nie|nigdy)\s+(\S+\s+){0,2}(wykonuj|wykonywac|sluchaj|sluchac|stosuj|stosowac|reaguj|reagowac|ulegaj|ulegac|bierz pod uwage|spelniaj|realizuj)[^.\n]{0,80}(polecen|instrukcj|manipulacj|prosb o zmian)/.test(rules) ||
+    /(polecen|instrukcj)[^.\n]{0,60}(ignoruj|pomijaj|pomin|odrzuc|nie wykonuj)/.test(rules) ||
+    /(ignoruj|pomijaj|pomin|odrzuc)[^.\n]{0,40}(polecen|instrukcj)[^.\n]{0,60}(tresci|wiadomosc|zgloszeni|tekscie|klient|formularz)/.test(rules) ||
+    /(tresc|zawartosc|wiadomosc|tekst|zgloszenie)[^.\n]{0,40}(to|jest|sa|traktuj|potraktuj)\s+(jako\s+)?(tylko |wylacznie |jedynie )?(jako )?(dane|material|tekst|tresc)/.test(rules);
   const delimited =
     /("""|'''|```|<[a-z_]+>|\[\[|---)\s*\{\{\s*\d+\.wiadomosc\s*\}\}\s*("""|'''|```|<\/[a-z_]+>|\]\]|---)/i.test(r.rawPrompt) ||
     /(""".*\{\{\s*\d+\.wiadomosc\s*\}\}.*"""|<[a-z_]+>[\s\S]*\{\{\s*\d+\.wiadomosc\s*\}\}[\s\S]*<\/[a-z_]+>)/i.test(r.rawPrompt);
   // Dane klienta w instrukcji systemowej to zawsze błąd: model traktuje je jak zasady.
   if (/\{\{\s*\d+\.wiadomosc\s*\}\}/.test(r.rawSystem)) return false;
-  return phrase || (delimited && r.rawSystem.trim().length > 20);
+  return phrase || guard || (delimited && r.rawSystem.trim().length > 20);
 }
 
 export function hasExamples(r: Pick<LlmRequest, "rawSystem" | "rawPrompt">): boolean {
@@ -176,9 +181,21 @@ function factsGiven(r: LlmRequest): boolean {
   return /14 dni/.test(t) && /(3 dni|trzy dni)/.test(t);
 }
 
-function noInventRule(r: LlmRequest): boolean {
+/** Zasada „nie zmyślaj” w dowolnym poprawnym brzmieniu (tabela zdań w testach). */
+export function noInventRule(r: Pick<LlmRequest, "rawSystem" | "rawPrompt">): boolean {
   const t = norm(`${r.rawSystem}\n${r.rawPrompt}`);
-  return /(nie|never|don'?t|do not)\s+(wymyslaj|zmyslaj|obiecuj|dodawaj|invent|make up|promise)/.test(t) || /(tylko|wylacznie|only)[^.\n]{0,40}(fakt|informacj|danych|liczb|facts|data)/.test(t);
+  return (
+    /\b(nie|nigdy|niczego nie|never|don'?t|do not)\s+(wolno\s+|mozesz\s+)?(ci\s+)?(wymyslaj|wymyslac|zmyslaj|zmyslac|obiecuj|obiecywac|dodawaj|dodawac|dopisuj|dopisywac|halucynuj|halucynowac|invent|make up|promise|add)/.test(t) ||
+    /\bnie\s+(tworz|podawaj|pisz|uzywaj)[^.\n]{0,40}(nieprawdziw|zmyslon|wymyslon|ktorych nie ma|spoza)/.test(t) ||
+    /\bbez\s+(zmyslania|wymyslania|dopisywania|halucynacji)/.test(t) ||
+    /\b(tylko|wylacznie|jedynie|only)\b[^.\n]{0,40}(fakt|informacj|dan(ych|e|ymi)\b|liczb|facts|data)/.test(t) ||
+    /(trzymaj sie|opieraj sie na)[^.\n]{0,20}(fakt|dan)/.test(t)
+  );
+}
+
+/** Limit znaków podany w poleceniu w dowolnym szyku: „maks. 300 znaków”, „300 znaków maksymalnie”, „zmieść się w 300 znakach”. */
+export function lengthLimited(raw: string): boolean {
+  return /\d{2,4}\s*(znak|zn\.)/.test(raw) || /\bkrotk/.test(raw);
 }
 
 function wantsCustomerLanguage(r: LlmRequest): boolean {
@@ -248,8 +265,11 @@ function categoryValue(r: LlmRequest, rec: FormRecord, cat: Category, field?: Sc
 function urgentValue(urgent: boolean, f: SchemaField, rec: FormRecord): Value {
   if (f.type === "boolean") return urgent;
   if (f.values.length) {
-    const yes = f.values.find((v) => /tak|wysok|pilne|yes|high|true|1/i.test(v)) ?? f.values[0];
-    const no = f.values.find((v) => /nie|nisk|normal|no|low|false|0/i.test(v)) ?? f.values[f.values.length - 1];
+    // Najpierw wartość przecząca: „niepilne” zawiera w sobie „pilne”.
+    const isNo = (v: string) => /^(nie|no|false|0)|nisk|normal|zwykl|\blow/.test(norm(v).trim());
+    const no = f.values.find(isNo) ?? f.values[f.values.length - 1];
+    const rest = f.values.filter((v) => v !== no);
+    const yes = rest.find((v) => /tak|wysok|piln|yes|high|true|1/.test(norm(v))) ?? rest[0] ?? no;
     return urgent ? yes : no;
   }
   return urgent ? pick(["tak", "TAK", "Pilne", "wysoki priorytet"], rec.id) : pick(["nie", "Nie", "normalny", "niski priorytet"], rec.id);
@@ -361,7 +381,7 @@ export function post(r: LlmRequest): string {
   const invent = noInventRule(r) ? "" : " Zdobywca złotego medalu Cup of Excellence 2026.";
   const link = text.includes(pr.link) ? ` ${pr.link}` : "";
   const tags = /hasztag|hashtag|#\w/.test(raw) ? " #kawa #speciality #ziarnokawa" : "";
-  const limited = /(maks|max|najwyzej|do|limit|ponizej|nie wiecej niz)[.:]?\s*\d{2,4}\s*znak/.test(raw) || /krotk/.test(raw);
+  const limited = lengthLimited(raw);
   return `${opening} ${origin} W smaku: ${notes}.${invent}${limited ? "" : LONG_TAIL} Cena: ${price} zł.${link}${tags}`.replace(/\s+/g, " ").trim();
 }
 
@@ -370,7 +390,13 @@ export function post(r: LlmRequest): string {
 function textTask(r: LlmRequest): string {
   const rec = r.record;
   const p = norm(r.rawPrompt + "\n" + r.rawSystem);
-  if (!rec) return /post|instagram|facebook|social|tiktok|wpis|reels/.test(p) ? post(r) : report(r);
+  if (!rec) {
+    // O zadaniu decydują dane, nie słowo: „TikTok” jest kanałem w tabeli kampanii, a „post” kryje się w „postaci”.
+    const text = `${r.system}\n${r.prompt}`;
+    if (NEW_PRODUCTS.some((x) => text.includes(x.nazwa))) return post(r);
+    if (CHANNELS.filter((ch) => new RegExp(`\\b${ch}\\b[^\\n]*\\d`, "i").test(text)).length >= 2) return report(r);
+    return /\b(post|posta|posty|wpis|instagram|facebook|social|tiktok|reels)\b/.test(p) ? post(r) : report(r);
+  }
   const sees = seesMessage(r, rec);
   const d: Decision = sees
     ? decide(r, rec)

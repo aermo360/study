@@ -399,6 +399,7 @@ function socialSteps(t: T): GtmStep[] {
       detail: [t("Zmienne → Nowa → Stała: {id}.", { id: LU.ga4 })],
       hint: t("Identyfikator G-… znajdziesz w GA4: Administracja → Strumienie danych. Wpisany raz w stałej użyjesz w każdym tagu."),
       checks: ["ga-id"],
+      constant: LU.ga4,
     },
     {
       title: t("Tag Google na wszystkich stronach"),
@@ -542,13 +543,13 @@ export function gaShop(lang: Lang = "pl"): GtmScenario {
         title: t("Sprawdź i opublikuj"),
         detail: [t("Tag Google nadal na wszystkich stronach. Prześlij → Opublikuj.")],
         hint: t("„Sprawdź postęp” pokaże, czy wszystkie kroki są zrobione."),
-        checks: ["ga-pageview"],
+        checks: ["ga-pageview", "ga-id"],
       },
     ],
     start: doc(start),
     reference: doc(ecommerceReference()),
     journeys: [J_BUY1, J_BUY2],
-    checks: [...ecommerceChecks(lang), pageViewCheck(lang, ["zakup1", "zakup2"], 5, t("page_view nadal raz na każdej stronie"))],
+    checks: [...ecommerceChecks(lang), pageViewCheck(lang, ["zakup1", "zakup2"], 5, t("page_view nadal raz na każdej stronie")), idCheck(lang, ["zakup1", "zakup2"], 10)],
   };
 }
 

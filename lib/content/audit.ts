@@ -2,7 +2,7 @@
  * Audyt podstrony i artykułu (jak Yoast/Surfer): te same pozycje widać na żywo w edytorze i liczy z nich ocena.
  * Każda pozycja ma wynik 0–1, punkty, wyjaśnienie i miejsce do wskazania palcem (`where` = data-coach w UI).
  */
-import { META_PX, TITLE_PX, coverage, density, norm, pixelWidth, stats, words } from "./analyze";
+import { META_PX, TITLE_PX, coverage, inflected, norm, pixelWidth, repeatedShare, statements, stats, words } from "./analyze";
 import type { ArticleDoc, PageDoc } from "./model";
 
 export type AuditItem = { id: string; label: string; points: number; score: number; why: string; fix: string; where: string; detail?: string };
@@ -16,6 +16,20 @@ export const PAGE_KEYWORD = "serwis rowerowy wrocław";
 
 /** Dane z Profilu Firmy w Google (dane strukturalne mają się z nimi zgadzać). */
 export const PROFILE = { name: "Szprycha", street: "ul. Powstańców Śląskich 95", postal: "53-332", city: "Wrocław", phone: "71 123 45 67" };
+
+/** Ceny z cennika serwisu Szprychy (z tekstu startowego): inna kwota na stronie to błąd rzeczowy. */
+export const PAGE_PRICES = [99, 199, 35, 40, 60, 30];
+const OTHER_CITY = /\b(krak[oó]w|warszaw|pozna[nń]|gda[nń]sk|gdyni|katowic|l[oó]dz\b|lodzi\b|szczecin|lublin|bydgoszcz|opol[eu]\b|bialystok|rzesz[oó]w|torun)/;
+
+/** Czy treść jest o tej firmie: prawdziwe ceny, właściwe miasto i tyle konkretu, żeby klient coś z niej miał. */
+function pageFacts(p: PageDoc): { score: number; detail: string } {
+  const text = [p.title, p.meta, p.body].join("\n");
+  const wrong = [...text.matchAll(/(\d+(?:[.,]\d+)?)\s*zł/g)].map((m) => m[1]).filter((x) => !PAGE_PRICES.includes(Number(x.replace(",", "."))));
+  const city = OTHER_CITY.exec(norm(text))?.[0];
+  const unique = new Set(words(statements(p.body).join(" ")).map(norm).filter((w) => w.length > 2)).size;
+  const problems = [wrong.length ? `cena spoza cennika: ${wrong[0]} zł` : "", city ? "inne miasto niż Wrocław" : "", unique < 40 ? `za mało treści (${unique} różnych słów z 40)` : ""].filter(Boolean);
+  return { score: unique < 40 ? 0 : problems.length ? 0.3 : 1, detail: problems.join(" · ") || "ceny i miasto się zgadzają" };
+}
 
 const digits = (s: string) => s.replace(/\D/g, "");
 
@@ -31,9 +45,11 @@ export function auditPage(p: PageDoc): AuditItem[] {
   const imgs = st.images;
   const goodAlt = (a: string) => words(a).length >= 3 && !/^(obraz|zdjecie|img|foto|image)\b/.test(norm(a));
   const links = st.links.map((l) => l.href);
-  const d = density(p.body, PAGE_KEYWORD);
+  const d = inflected(p.body, /serwis\w*\s+rower\w*/);
+  const repeated = repeatedShare(p.body);
+  const facts = pageFacts(p);
   const s = p.schema;
-  const schemaChecks = [s.enabled, has(s.name, /szprycha/), norm(s.street).replace(/\s/g, "") === norm(PROFILE.street).replace(/\s/g, ""), digits(s.postal) === digits(PROFILE.postal), digits(s.phone).endsWith(digits(PROFILE.phone))];
+  const schemaChecks = [s.enabled, has(s.name, /szprycha/), norm(s.street).replace(/\s/g, "") === norm(PROFILE.street).replace(/\s/g, ""), digits(s.postal) === digits(PROFILE.postal), digits(s.phone).endsWith(digits(PROFILE.phone)), norm(s.city).trim() === norm(PROFILE.city)];
   const share = (l: boolean[]) => l.filter(Boolean).length / l.length;
   return [
     {
@@ -78,7 +94,7 @@ export function auditPage(p: PageDoc): AuditItem[] {
     {
       id: "headings",
       label: "Śródtytuły H2 (co najmniej 3) w dobrej kolejności",
-      points: 10,
+      points: 5,
       score: st.skipped ? 0.5 * clamp(st.h2.length / 3) : clamp(st.h2.length / 3),
       why: "Śródtytuły to spis treści: czytelnik skanuje je wzrokiem, Google rozumie z nich strukturę.",
       fix: "Podziel tekst na sekcje „## Cennik”, „## Jak wygląda wizyta”, „## Dojazd i godziny”.",
@@ -116,7 +132,7 @@ export function auditPage(p: PageDoc): AuditItem[] {
     {
       id: "alt",
       label: "Opisy obrazów (alt)",
-      points: 10,
+      points: 5,
       score: imgs.length ? imgs.filter((i) => goodAlt(i.alt)).length / imgs.length : 0,
       why: "Alt czyta niewidomy użytkownik i Google Grafika. Pusty alt to zmarnowany obraz.",
       fix: "Opisz, co widać, np. „Mechanik Szprychy reguluje przerzutkę w warsztacie”.",
@@ -133,14 +149,24 @@ export function auditPage(p: PageDoc): AuditItem[] {
       where: "schema",
     },
     {
+      id: "facts",
+      label: "Treść konkretna i zgodna z cennikiem",
+      points: 10,
+      score: facts.score,
+      why: "Klient przyjdzie z ceną ze strony. Zmyślona kwota, inne miasto albo puste hasła kosztują zaufanie, nawet gdy reszta audytu świeci na zielono.",
+      fix: "Zostaw prawdziwe ceny z tekstu startowego (przegląd 99 zł i 199 zł, dętka 35 zł, koło 40 zł, hamulce 60 zł, odbiór 30 zł) i Wrocław. Pod każdym śródtytułem napisz choć jedno pełne zdanie.",
+      where: "editor",
+      detail: facts.detail,
+    },
+    {
       id: "stuffing",
       label: "Bez upychania frazy",
       points: 5,
-      score: d.count <= 4 && d.pct <= 3 ? 1 : 0,
-      why: "Powtarzanie „serwis rowerowy Wrocław” w co drugim zdaniu nie pomaga, a tekst brzmi jak spam.",
+      score: p.body.trim() && d.count <= Math.max(5, st.words / 40) && repeated <= 0.2 ? 1 : 0,
+      why: "Powtarzanie „serwis rowerowy Wrocław” w co drugim zdaniu nie pomaga, a tekst brzmi jak spam. Odmiana („serwisie rowerowym”) i zdania skopiowane po kilka razy też się liczą.",
       fix: "Fraza w title, H1 i raz–dwa razy w treści; dalej pisz naturalnie (naprawa, przegląd, warsztat).",
       where: "editor",
-      detail: `„${PAGE_KEYWORD}”: ${d.count}× (${d.pct}%)`,
+      detail: `„serwis rowerowy” w każdej odmianie: ${d.count}×${repeated > 0.2 ? ` · powtórzone zdania: ${Math.round(repeated * 100)}%` : ""}`,
     },
   ];
 }
@@ -174,7 +200,8 @@ export function auditArticle(a: ArticleDoc): AuditItem[] {
   const steps = st.lists.some((l) => l.kind === "ol" && l.count >= 4) || st.h2.filter((h) => /^krok|^\d/.test(norm(h))).length >= 3;
   const eeat = [/autor|autorka|napisal|mechanik szprychy/.test(text), /w naszym serwisie|z naszego doswiadczenia|widzimy|na warsztacie|nasi mechanicy|w szprysze|u nas w serwisie/.test(text), st.links.some((l) => /^https?:\/\//.test(l.href)) || /aktualizac|zaktualizowan|\b20\d\d\b/.test(text)];
   const links = st.links.map((l) => l.href);
-  const d = density(a.body, ARTICLE_KEYWORD);
+  const d = inflected(a.body, /rower\w*\s+(\w+\s+)?zim\w*/);
+  const repeated = repeatedShare(a.body);
   const share = (l: boolean[]) => l.filter(Boolean).length / l.length;
   return [
     {
@@ -256,17 +283,17 @@ export function auditArticle(a: ArticleDoc): AuditItem[] {
       id: "stuffing",
       label: "Bez upychania frazy",
       points: 5,
-      score: d.pct <= 3 && d.count <= 5 ? 1 : 0,
+      score: a.body.trim() && d.count <= Math.max(6, st.words / 50) && repeated <= 0.2 ? 1 : 0,
       why: "Fraza powtarzana na siłę psuje tekst i nie pomaga w Google.",
       fix: "Używaj odmian i synonimów: „przed zimą”, „zimowe przechowywanie”.",
       where: "editor",
-      detail: `„${ARTICLE_KEYWORD}”: ${d.count}× (${d.pct}%)`,
+      detail: `„${ARTICLE_KEYWORD}” w każdej odmianie: ${d.count}×${repeated > 0.2 ? ` · powtórzone zdania: ${Math.round(repeated * 100)}%` : ""}`,
     },
     {
       id: "length",
       label: "Długość 400–1500 słów",
       points: 5,
-      score: st.words >= 400 && st.words <= 1500 ? 1 : st.words >= 250 ? 0.5 : 0,
+      score: repeated > 0.2 ? 0 : st.words >= 400 && st.words <= 1500 ? 1 : st.words >= 250 ? 0.5 : 0,
       why: "Tyle, ile trzeba na pełną odpowiedź; nie lanie wody i nie trzy zdania.",
       fix: "Rozwiń brakujące podtematy albo wytnij powtórzenia.",
       where: "editor",

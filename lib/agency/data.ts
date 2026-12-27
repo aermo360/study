@@ -159,7 +159,8 @@ export async function heartbeat(sessionId: number, playerId: number, campaignId:
     .where(and(eq(adCampaigns.sessionId, sessionId), eq(adCampaigns.id, campaignId), eq(adCampaigns.holderPlayerId, playerId)));
 }
 
-export const holdsHelm = (row: CampaignRow, playerId: number) => row.holderPlayerId === playerId && !!row.holderSeenAt && row.holderSeenAt > stale();
+/** Stery ma ten, kto trzymał je ostatni: po przerwie bez ruchu dalej może publikować, o ile nikt ich nie przejął. */
+export const holdsHelm = (row: CampaignRow, playerId: number) => row.holderPlayerId === playerId;
 
 /** Autozapis tylko dla trzymającego stery i z aktualną rewizją; null = odrzucony. */
 export async function saveDraft(id: number, playerId: number, revision: number, draft: Campaign): Promise<number | null> {

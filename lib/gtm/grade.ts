@@ -114,6 +114,7 @@ export function progressOf(s: GtmScenario, doc: GtmDoc, lang: Lang = "pl"): Step
   const g = gradeDoc(s, doc, lang);
   return s.steps.map((st) => {
     if (!st.checks.length) return { done: null };
+    if (st.constant && doc.container.variables.some((v) => v.type === "constant" && v.value?.trim() === st.constant)) return { done: true };
     const items = g.items.filter((i) => st.checks.includes(i.id));
     const failing = items.find((i) => !i.ok);
     return failing ? { done: false, tip: failing.fix } : { done: true };

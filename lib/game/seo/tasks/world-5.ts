@@ -239,7 +239,7 @@ export const seoWorld5: Task[] = [
       3: "Nowa domena zaczyna bez linków i historii, a słabe treści przeniesiecie razem z problemem. Tracicie dużo, nie naprawiacie nic.",
     },
     explain:
-      "Aktualizacja główna (core update) to szeroka zmiana systemów rankingowych, kilka razy w roku (w 2026: marzec i maj, ok. 12 dni każda). Nie ma komunikatu dla strony, bo to nie kara: poprawia się jakość, a efekt widać zwykle przy kolejnej aktualizacji.",
+      "Aktualizacja główna (core update) to szeroka zmiana systemów rankingowych, kilka razy w roku. Nie ma komunikatu dla strony, bo to nie kara: poprawia się jakość, a efekt widać zwykle przy kolejnej aktualizacji.",
     concepts: ["core-update", "kara-reczna"],
     slide: { deck, index: 88 },
     roasts: ["Prośba o ponowne rozpatrzenie bez kary? Jak odwołanie od mandatu, którego nikt nie wystawił. 🚓"],

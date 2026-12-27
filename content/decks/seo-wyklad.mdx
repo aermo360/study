@@ -1833,14 +1833,14 @@ https://sklep.pl/rowery/dzieciece/rower-dzieciecy
 | Firma lokalna, organizacja | Logo, dane, godziny | Działa, razem z profilem firmy |
 | Okruszki | Ścieżka zamiast adresu | Działa |
 | Przepis, wydarzenie, oferta pracy | Zdjęcie, data, wynagrodzenie | Działa w swoich branżach |
-| FAQ | Rozwijane pytania | Od 2023 tylko dla stron rządowych i medycznych |
+| FAQ | Rozwijane pytania | Wycofane: od maja 2026 nie ma ich nikt |
 | HowTo | Kroki instrukcji | Wycofane w 2023 |
 
 <Notes>
 
 **O czym mówisz:** Nie każdy typ danych strukturalnych daje dziś wynik rozszerzony. Google co jakiś czas ogranicza typy, które były nadużywane.
 
-**Co widać, wiersz po wierszu:** Produkt: cena, dostępność i oceny, najważniejsze dla sklepów. Firma lokalna i organizacja: logo, dane kontaktowe, godziny, w praktyce razem z profilem firmy w Google. Okruszki: ścieżka nawigacji zamiast adresu w wyniku. Przepisy, wydarzenia i oferty pracy: każdy w swojej branży. FAQ: w sierpniu 2023 Google ograniczył wyniki z pytaniami do autorytatywnych stron rządowych i medycznych, bo wszyscy dodawali FAQ do każdej strony. HowTo: wycofane w tym samym czasie.
+**Co widać, wiersz po wierszu:** Produkt: cena, dostępność i oceny, najważniejsze dla sklepów. Firma lokalna i organizacja: logo, dane kontaktowe, godziny, w praktyce razem z profilem firmy w Google. Okruszki: ścieżka nawigacji zamiast adresu w wyniku. Przepisy, wydarzenia i oferty pracy: każdy w swojej branży. FAQ: w sierpniu 2023 Google ograniczył wyniki z pytaniami do autorytatywnych stron rządowych i medycznych, bo wszyscy dodawali FAQ do każdej strony. Od 7 maja 2026 nie pokazuje ich już nikomu. HowTo: wycofane w 2023.
 
 **Pojęcia:** Test wyników z elementami rozszerzonymi, po angielsku Rich Results Test, to narzędzie Google, które sprawdza dane strukturalne strony i pokazuje, które wyniki rozszerzone są możliwe. Walidator schema.org sprawdza poprawność danych ze wszystkimi typami, także tymi, których Google nie pokazuje.
 
@@ -1848,7 +1848,7 @@ https://sklep.pl/rowery/dzieciece/rower-dzieciecy
 
 **Uwaga:** lista się zmienia. Przed zajęciami sprawdź aktualną galerię wyników rozszerzonych w dokumentacji Google.
 
-**Źródła:** blog Google Search Central, „Changes to HowTo and FAQ rich results” (sierpień 2023), galeria wyników rozszerzonych Google.
+**Źródła:** blog Google Search Central, „Changes to HowTo and FAQ rich results” (sierpień 2023), dziennik zmian w dokumentacji Google Search Central (maj 2026), galeria wyników rozszerzonych Google.
 
 </Notes>
 
@@ -2139,7 +2139,8 @@ Sitemap: https://sklep.pl/sitemap.xml
 <Col label="Indeksowanie mobile-first">
 
 - Google ocenia wersję na telefon
-- Treść ukryta na telefonie słabiej się liczy
+- Treści, której nie ma na telefonie, Google nie widzi
+- Zwinięta w akordeonie liczy się normalnie
 - Te same dane strukturalne i linki w obu wersjach
 - Od 2024 roku dotyczy wszystkich stron
 
@@ -2158,7 +2159,7 @@ Sitemap: https://sklep.pl/sitemap.xml
 
 **O czym mówisz:** Dwie podstawy, które dziś są oczywiste, ale wciąż zdarzają się błędy.
 
-**Co widać:** Po lewej indeksowanie mobile-first. Google pobiera i ocenia stronę robotem w wersji na telefon. Jeśli na telefonie część treści jest wycięta albo linki są schowane, Google tego nie bierze pod uwagę albo bierze słabiej. Dane strukturalne, linki i treść muszą być takie same w obu wersjach. Od lipca 2024 roku Google indeksuje wszystkie strony robotem mobilnym, także te, które na telefonie nie działają. Po prawej HTTPS, czyli szyfrowane połączenie. To lekki sygnał rankingowy od 2014 roku, ale przede wszystkim warunek zaufania: Chrome oznacza strony bez HTTPS jako niezabezpieczone. Certyfikat jest dziś darmowy.
+**Co widać:** Po lewej indeksowanie mobile-first. Google pobiera i ocenia stronę robotem w wersji na telefon. Jeśli w wersji na telefon brakuje części treści albo linków, Google ich nie uwzględni. Treść zwinięta w akordeonie albo zakładce liczy się normalnie, bo jest w kodzie strony. Dane strukturalne, linki i treść muszą być takie same w obu wersjach. Od lipca 2024 roku Google indeksuje wszystkie strony robotem mobilnym. Strona, która na telefonie w ogóle się nie otwiera, nie trafi do indeksu. Po prawej HTTPS, czyli szyfrowane połączenie. To lekki sygnał rankingowy od 2014 roku, ale przede wszystkim warunek zaufania: Chrome oznacza strony bez HTTPS jako niezabezpieczone. Certyfikat jest dziś darmowy.
 
 **Pojęcia:** HTTPS (Hypertext Transfer Protocol Secure) to szyfrowana wersja protokołu, którym przeglądarka rozmawia z serwerem. Certyfikat SSL/TLS to plik potwierdzający tożsamość domeny i umożliwiający szyfrowanie. Let's Encrypt to bezpłatny urząd certyfikacji. Responsywność to dopasowanie układu strony do szerokości ekranu.
 
@@ -2459,7 +2460,7 @@ Sitemap: https://sklep.pl/sitemap.xml
 <Col label="Aktualizacja główna">
 
 - Kilka razy w roku, ogłaszana przez Google
-- W 2026: marzec i maj, około 12 dni każda
+- W 2026 zaczęło się pięć, każda trwa 2–3 tygodnie
 - Brak komunikatu dla Twojej strony
 - Poprawa jakości, efekt przy kolejnej aktualizacji
 
@@ -2478,7 +2479,7 @@ Sitemap: https://sklep.pl/sitemap.xml
 
 **O czym mówisz:** Gdy ruch z Google nagle spada, trzeba ustalić przyczynę. Najczęściej to aktualizacja algorytmu, rzadziej kara ręczna, czasem błąd techniczny po stronie firmy.
 
-**Co widać:** Po lewej aktualizacja główna, po angielsku core update. Google ogłasza ją kilka razy w roku na stronie statusu wyszukiwarki. W 2026 roku były dwie: od 27 marca do 8 kwietnia i od 21 maja do 2 czerwca. Nie ma żadnego komunikatu dla konkretnej strony, bo to nie kara, tylko nowa ocena wszystkich. Naprawa to poprawa jakości, a efekty widać zwykle dopiero przy kolejnej aktualizacji. Po prawej kara ręczna: za konkretne naruszenie, z komunikatem w Search Console. Trzeba usunąć problem i złożyć prośbę o ponowne rozpatrzenie.
+**Co widać:** Po lewej aktualizacja główna, po angielsku core update. Google ogłasza ją kilka razy w roku na stronie statusu wyszukiwarki. W 2026 roku zaczęło się pięć: 27 marca, 21 maja, 10 listopada, 24 listopada i 16 grudnia. Trwały od 12 do 24 dni. Przed zajęciami sprawdź na stronie statusu, czy nie doszła kolejna i czy ostatnia już się skończyła. Nie ma żadnego komunikatu dla konkretnej strony, bo to nie kara, tylko nowa ocena wszystkich. Naprawa to poprawa jakości, a efekty widać zwykle dopiero przy kolejnej aktualizacji. Po prawej kara ręczna: za konkretne naruszenie, z komunikatem w Search Console. Trzeba usunąć problem i złożyć prośbę o ponowne rozpatrzenie.
 
 **Pojęcia:** Aktualizacja główna to szeroka zmiana systemów rankingowych. Status Dashboard to strona Google z informacją o trwających aktualizacjach i awariach. Prośba o ponowne rozpatrzenie, po angielsku reconsideration request, to zgłoszenie w Search Console po naprawie naruszenia.
 
@@ -2486,7 +2487,7 @@ Sitemap: https://sklep.pl/sitemap.xml
 
 **Rada Google:** po aktualizacji odczekać co najmniej tydzień od jej zakończenia, zanim wyciągnie się wnioski z danych.
 
-**Źródła:** Google Search Status Dashboard, Search Engine Journal i Search Engine Land (aktualizacje marzec i maj 2026), Google Search Central, „Google Search's core updates”.
+**Źródła:** Google Search Status Dashboard, historia aktualizacji rankingu (stan na 27 grudnia 2026), Google Search Central, „Google Search's core updates”.
 
 </Notes>
 
@@ -2672,13 +2673,13 @@ Sitemap: https://sklep.pl/sitemap.xml
 | Czy marka jest polecana | Te same pytania co miesiąc w kilku czatach | Odpowiedzi się zmieniają, mała próba |
 | Czy strona jest cytowana | Narzędzia monitorujące odpowiedzi AI | Płatne, szacunki |
 | Ruch z czatów | GA4: źródła chatgpt.com, perplexity.ai, gemini | Część ruchu bez źródła |
-| AI Overviews i tryb AI | Search Console liczy je razem z wynikami | Brak osobnego raportu |
+| AI Overviews i tryb AI | Search Console: raport o funkcjach AI | Dostępny od 31 sierpnia 2026 |
 
 <Notes>
 
-**O czym mówisz:** Pomiar widoczności w AI dopiero się kształtuje. Nie ma jednego narzędzia jak Search Console dla czatów.
+**O czym mówisz:** Pomiar widoczności w AI dopiero się kształtuje. Search Console pokazuje tylko funkcje AI w Google. Dla ChatGPT czy Perplexity takiego narzędzia nie ma.
 
-**Co widać, wiersz po wierszu:** Czy marka jest polecana: najprostsza metoda to zestaw stałych pytań zadawanych co miesiąc w ChatGPT, Gemini i Perplexity, z zapisem wyników. Odpowiedzi są losowe, więc trzeba wielu prób. Czy strona jest cytowana: płatne narzędzia, np. moduły w Ahrefs i Semrush oraz wyspecjalizowane serwisy, które zadają tysiące pytań i liczą cytowania. Ruch z czatów: w GA4 widać wejścia ze źródeł takich jak chatgpt.com czy perplexity.ai, ale część ruchu przychodzi bez informacji o źródle. AI Overviews i tryb AI: Search Console wlicza wyświetlenia i kliknięcia z tych funkcji do ogólnych danych, bez osobnego raportu.
+**Co widać, wiersz po wierszu:** Czy marka jest polecana: najprostsza metoda to zestaw stałych pytań zadawanych co miesiąc w ChatGPT, Gemini i Perplexity, z zapisem wyników. Odpowiedzi są losowe, więc trzeba wielu prób. Czy strona jest cytowana: płatne narzędzia, np. moduły w Ahrefs i Semrush oraz wyspecjalizowane serwisy, które zadają tysiące pytań i liczą cytowania. Ruch z czatów: w GA4 widać wejścia ze źródeł takich jak chatgpt.com czy perplexity.ai, ale część ruchu przychodzi bez informacji o źródle. AI Overviews i tryb AI: Search Console wlicza je do ogólnego raportu Skuteczność, a od 31 sierpnia 2026 ma też osobny raport o funkcjach AI. Starsze poradniki piszą, że takiego raportu nie ma.
 
 **Pojęcia:** Udział w odpowiedziach, po angielsku share of voice w AI, to odsetek odpowiedzi, w których pojawia się marka. Ruch bez źródła, po angielsku direct albo dark traffic, to wizyty, przy których przeglądarka nie przekazała, skąd przyszedł użytkownik.
 

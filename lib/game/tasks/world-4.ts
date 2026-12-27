@@ -119,7 +119,7 @@ export const world4: Task[] = [
 }`,
     },
     rules: [
-      { id: "star", kind: "source", in: "css", pattern: "\\*\\s*\\{[^}]*box-sizing\\s*:\\s*border-box", fail: "Nie widzę reguły `* { box-sizing: border-box; }`. Ma być z gwiazdką, żeby działała na każde pudełko." },
+      { id: "star", kind: "source", in: "css", pattern: "\\*\\s*(?:,[^{}]*)?\\{[^}]*box-sizing\\s*:\\s*border-box", fail: "Nie widzę reguły `* { box-sizing: border-box; }`. Ma być z gwiazdką, żeby działała na każde pudełko." },
       { id: "sizing", kind: "style", sel: ".pudelko", prop: "box-sizing", equals: "border-box", fail: "Pudełko ma `box-sizing: {actual}`. Przy `border-box` width liczy się razem z paddingiem i ramką." },
       { id: "width", kind: "layout", a: ".pudelko", b: ".miarka", relation: "sameWidth", fail: "Pudełko i miarka mają różną szerokość. Przy `content-box` pudełko ma 300 + 2 × 24 + 2 × 4 = 356 px." },
       { id: "padding", kind: "style", sel: ".pudelko", prop: "padding-left", equals: "24px", fail: "Padding zmienił się na {actual}. Ma zostać 24px: naprawiamy liczenie, nie treść." },

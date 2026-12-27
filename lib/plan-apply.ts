@@ -60,7 +60,7 @@ export async function applyPlanDiff(
     for (const u of diff.updatedSessions) {
       await tx
         .update(sessions)
-        .set({ hours: u.row.hours, room: u.row.room, ...(u.row.notes ? { notes: u.row.notes } : {}) })
+        .set({ hours: u.row.hours, room: u.row.room, notes: u.notes })
         .where(eq(sessions.id, u.id));
     }
 

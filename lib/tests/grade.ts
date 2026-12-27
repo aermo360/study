@@ -57,16 +57,28 @@ export function parseDuration(raw: string): number | null {
     const [a, b, c] = [colon[1], colon[2], colon[3]].map((x) => (x === undefined ? undefined : Number(x)));
     return c === undefined ? a! * 60 + b! : a! * 3600 + b! * 60 + c;
   }
-  const unitRe = /(\d+(?:[.,]\d+)?)\s*(godz|h|min|m|sek|sec|s)\w*/g;
+  // 1'20" i 1′20″ to zapis minut i sekund.
+  const text = s.replace(/(\d)\s*(?:''|["″”])/g, "$1 s ").replace(/(\d)\s*['′’]/g, "$1 min ");
+  // Po jednostce tylko litery (nie \w): w „1min20s” liczba 20 należy już do sekund.
+  const unitRe = /(\d+(?:[.,]\d+)?)\s*(godz|h|min|m|sek|sec|s)\p{L}*\.?/gu;
   let total = 0;
   let found = false;
-  for (const m of s.matchAll(unitRe)) {
+  let end = 0;
+  let last = "";
+  for (const m of text.matchAll(unitRe)) {
     found = true;
+    end = m.index + m[0].length;
+    last = m[2];
     const v = Number(m[1].replace(",", "."));
     const u = m[2];
     total += u === "h" || u === "godz" ? v * 3600 : u === "min" || u === "m" ? v * 60 : v;
   }
-  if (found) return Math.round(total * 100) / 100;
+  if (found) {
+    // „1 min 20” i „1 h 5”: liczba bez jednostki to następna, mniejsza jednostka.
+    const rest = /^[\s,i]*(\d{1,2})\s*$/.exec(text.slice(end));
+    if (rest && last !== "s" && last !== "sek" && last !== "sec") total += Number(rest[1]) * (last === "h" || last === "godz" ? 60 : 1);
+    return Math.round(total * 100) / 100;
+  }
   return parseNumber(s);
 }
 
@@ -88,7 +100,18 @@ export function matchesVariant(answer: string, variant: string): boolean {
   const a = normalize(answer);
   const v = normalize(variant);
   if (!a || !v) return false;
-  return a === v || ` ${a} `.includes(` ${v} `);
+  if (a === v || ` ${a} `.includes(` ${v} `)) return true;
+  // „google/organic” i „google / organic” to ta sama odpowiedź.
+  const tight = (s: string) => s.replace(/\s*\/\s*/g, "/");
+  return v.includes("/") && ` ${tight(a)} `.includes(` ${tight(v)} `);
+}
+
+/** Warianty jednej odpowiedzi w linii klucza rozdziela „|”. Ukośnik należy do odpowiedzi („google / organic”). */
+export function variants(line: string): string[] {
+  return line
+    .split("|")
+    .map((v) => v.trim())
+    .filter(Boolean);
 }
 
 const inRange = (n: number, min: number | null, max: number | null) => (min === null || n >= min) && (max === null || n <= max);
@@ -231,11 +254,11 @@ export function keyLabel(q: Question): string {
       return min !== null ? `co najmniej ${fmt(min)}` : `najwyżej ${fmt(max!)}`;
     }
     case "text":
-      return q.key.accept.filter(Boolean).join(" / ");
+      return q.key.accept.filter(Boolean).join(" lub ");
     case "list":
       return q.key.items
         .filter((g) => g.some(Boolean))
-        .map((g) => g.filter(Boolean).join(" / "))
+        .map((g) => g.filter(Boolean).join(" lub "))
         .join("; ");
     case "open":
       return "ocena prowadzącego";

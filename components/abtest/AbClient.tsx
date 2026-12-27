@@ -119,6 +119,7 @@ export function AbClient({ code }: { code: string }) {
             if (o.state.result) void loadHome();
           }}
           onError={setError}
+          ended={status === "finished"}
           onBack={() => {
             history.pushState(null, "", window.location.pathname);
             setOpened(null);

@@ -2743,8 +2743,8 @@ Chwila, w której klient <Mark>sam szuka informacji</Mark> o produkcie albo usł
 | Klaster fraz | Intencja | Podstrona Szprychy |
 | --- | --- | --- |
 | serwis rowerowy wrocław, serwis rowerowy krzyki | lokalna, transakcyjna | `/serwis-rowerowy-wroclaw` i Profil Firmy |
-| rozmiar ramy roweru, kalkulator rozmiaru ramy | informacyjna | Nowa: kalkulator rozmiaru ramy |
-| przegląd roweru cena, ile kosztuje przegląd | ? | ? |
+| rower gravel czy szosowy, rower gravel ranking | informacyjna, komercyjna | Nowa: poradnik wyboru gravela |
+| przegląd roweru cena, ile kosztuje serwis roweru | ? | ? |
 | jak przygotować rower na zimę | ? | ? |
 | … jeszcze około 25 fraz | ? | ? |
 
@@ -2754,9 +2754,9 @@ Chwila, w której klient <Mark>sam szuka informacji</Mark> o produkcie albo usł
 
 **W skrócie:** Mapa fraz to tabela: klaster fraz, jego intencja i podstrona, która na niego odpowiada. Pokazujemy dwa wiersze jako wzór; resztę uczestnicy uzupełnią w ćwiczeniu.
 
-**O czym mówisz:** Z całej teorii bloku powstaje jedna tabela. Pokaż metodę na dwóch wierszach. Pierwszy: kilka fraz o tej samej potrzebie (oddać rower do serwisu w okolicy) tworzy jeden klaster, intencja jest lokalna, więc odpowiada strona filarowa serwisu i Profil Firmy w Mapach. Drugi: „rozmiar ramy roweru” to pytanie informacyjne, a najlepszą odpowiedzią jest narzędzie, czyli kalkulator z bloku 1. Przy każdym wierszu trzy pytania: czy jedna strona odpowie na wszystkie te frazy, czego chce szukający według strony wyników i czy mamy już taką podstronę. Znaki zapytania to praca dla Was.
+**O czym mówisz:** Z całej teorii bloku powstaje jedna tabela. Pokaż metodę na dwóch wierszach. Pierwszy: kilka fraz o tej samej potrzebie (oddać rower do serwisu w okolicy) tworzy jeden klaster, intencja jest lokalna, więc odpowiada strona filarowa serwisu i Profil Firmy w Mapach. Drugi: „rower gravel czy szosowy” wpisuje ktoś, kto dopiero wybiera. W wynikach są porównania i rankingi, a nie sklepy, więc odpowiedzią jest poradnik, a nie kategoria sklepu. Takiej podstrony Szprycha jeszcze nie ma. Przy każdym wierszu trzy pytania: czy jedna strona odpowie na wszystkie te frazy, czego chce szukający według strony wyników i czy mamy już taką podstronę. Znaki zapytania to praca dla Was.
 
-**Co widać, wiersz po wierszu:** dwa wypełnione wiersze: frazy lokalne z podstroną serwisu i frazy o rozmiarze ramy z nowym kalkulatorem. Dwa wiersze ze znakami zapytania (cena przeglądu, rower na zimę) i wiersz „jeszcze około 25 fraz”. Pod spodem informacja, że resztę uzupełnicie w ćwiczeniu.
+**Co widać, wiersz po wierszu:** dwa wypełnione wiersze: frazy lokalne z podstroną serwisu i frazy o wyborze gravela z nowym poradnikiem. Dwa wiersze ze znakami zapytania (cena przeglądu, rower na zimę) i wiersz „jeszcze około 25 fraz”. Pod spodem informacja, że resztę uzupełnicie w ćwiczeniu.
 
 **Pojęcia:** Mapa fraz, po angielsku keyword map, to plan przypisania fraz do podstron. Klaster fraz to grupa fraz o tej samej potrzebie, na które odpowiada jedna podstrona. Kanibalizacja to sytuacja, w której dwie podstrony tej samej firmy walczą o tę samą frazę.
 
@@ -2865,7 +2865,7 @@ Chwila, w której klient <Mark>sam szuka informacji</Mark> o produkcie albo usł
 | serwis rowerowy wrocław, serwis rowerowy krzyki | lokalna, transakcyjna | `/serwis-rowerowy-wroclaw` i Profil Firmy |
 | przegląd roweru cena, ile kosztuje przegląd | transakcyjna | Cennik |
 | centrowanie koła wrocław | transakcyjna | `/serwis-rowerowy-wroclaw` (sekcja o centrowaniu) |
-| rozmiar ramy roweru, kalkulator rozmiaru ramy | informacyjna | Nowa: kalkulator rozmiaru ramy |
+| rower gravel czy szosowy, rower gravel ranking | informacyjna, komercyjna | Nowa: poradnik wyboru gravela |
 | jak przygotować rower na zimę | informacyjna | `/blog/rower-zima` → przegląd zimowy |
 | rower gravel | komercyjna | `/sklep/rowery-gravel` |
 
@@ -3669,7 +3669,7 @@ Chwila, w której klient <Mark>sam szuka informacji</Mark> o produkcie albo usł
 
 **Pojęcia:** `Product` to typ dla produktu, `Offer` dla oferty sprzedaży z ceną i dostępnością. `BreadcrumbList` to okruszki, czyli ścieżka typu Strona główna › Serwis › Centrowanie kół. `Article` to typ dla artykułu. `FAQPage` to strona z pytaniami i odpowiedziami. Wynik rozszerzony, rich result, to wynik z dodatkowymi elementami.
 
-**Pułapki:** od sierpnia 2023 Google pokazuje rozwijane pytania FAQ tylko dla dobrze znanych, autorytatywnych stron rządowych i medycznych. Od stycznia 2025 na telefonach Google pokazuje w wyniku samą domenę zamiast okruszków; na komputerach okruszki zostały. Gwiazdki z opinii o własnej firmie, wstawione na jej stronie (tzw. opinie we własnej sprawie), od 2019 nie dają gwiazdek w wynikach. Lista się zmienia: przed zajęciami sprawdź galerię wyników rozszerzonych w dokumentacji Google. Źródła: blog Google Search Central, „Changes to HowTo and FAQ rich results” (2023), „Making review rich results more helpful” (2019), ogłoszenie o uproszczeniu adresów w wynikach mobilnych (2025).
+**Pułapki:** rozwijanych pytań FAQ nie ma już w wynikach: w sierpniu 2023 Google zostawił je tylko stronom rządowym i medycznym, a 7 maja 2026 wycofał całkiem. Od stycznia 2025 na telefonach Google pokazuje w wyniku samą domenę zamiast okruszków; na komputerach okruszki zostały. Gwiazdki z opinii o własnej firmie, wstawione na jej stronie (tzw. opinie we własnej sprawie), od 2019 nie dają gwiazdek w wynikach. Lista się zmienia: przed zajęciami sprawdź galerię wyników rozszerzonych w dokumentacji Google. Źródła: blog Google Search Central, „Changes to HowTo and FAQ rich results” (2023), „Making review rich results more helpful” (2019), ogłoszenie o uproszczeniu adresów w wynikach mobilnych (2025).
 
 **Czas:** 1 minuta.
 
@@ -3687,13 +3687,13 @@ Chwila, w której klient <Mark>sam szuka informacji</Mark> o produkcie albo usł
 
 **W skrócie:** Makieta wyników z elementami rozszerzonymi: gwiazdki, ceny, okruszki, pytania. Takie wyniki są większe i bardziej konkretne, więc łatwiej je zauważyć.
 
-**O czym mówisz:** Pokaż kolejno wyróżnione elementy. Gwiazdki i cena przy produkcie: klient porównuje oferty, zanim kliknie. Okruszki: widać, gdzie w witrynie jest strona. Pytania pod wynikiem: tak wyglądało FAQ, zanim Google je ograniczył. Wniosek: dane strukturalne nie są magicznym przyciskiem do pozycji, ale mogą zmienić wygląd wyniku, a z nim liczbę kliknięć.
+**O czym mówisz:** Pokaż kolejno wyróżnione elementy. Gwiazdki i cena przy produkcie: klient porównuje oferty, zanim kliknie. Okruszki: widać, gdzie w witrynie jest strona. Pytania pod wynikiem: tak wyglądało FAQ, zanim Google je wycofał. Wniosek: dane strukturalne nie są magicznym przyciskiem do pozycji, ale mogą zmienić wygląd wyniku, a z nim liczbę kliknięć.
 
 **Co widać:** makieta strony wyników z podpisanymi strefami z boku i wyróżnionymi elementami rozszerzonymi: oceny w gwiazdkach, ceny, okruszki i rozwijane pytania.
 
 **Pojęcia:** Wynik rozszerzony, po angielsku rich result, to wynik z dodatkowymi elementami wizualnymi, zbudowanymi zwykle z danych strukturalnych. Kwalifikowanie się, eligibility, oznacza, że strona może dostać taki wynik; Google nie gwarantuje, że go pokaże.
 
-**Pułapki:** makieta zbiera kilka typów w jednym miejscu dla nauki; w prawdziwych wynikach rzadko widać wszystkie naraz. Przypomnij z poprzedniego slajdu: rozwijane FAQ są dziś zarezerwowane dla stron rządowych i medycznych, a okruszki na telefonach zniknęły. Poprawne dane strukturalne to warunek konieczny, ale niewystarczający.
+**Pułapki:** makieta zbiera kilka typów w jednym miejscu dla nauki; w prawdziwych wynikach rzadko widać wszystkie naraz. Przypomnij z poprzedniego slajdu: rozwijane FAQ Google wycofał w maju 2026, a okruszki na telefonach zniknęły. Poprawne dane strukturalne to warunek konieczny, ale niewystarczający.
 
 **Czas:** 1 minuta.
 
@@ -5026,7 +5026,7 @@ Ma Pan rację, powinniśmy zadzwonić. Czekaliśmy na część i to nasz błąd 
 | --- | --- | --- |
 | Dużo wyświetleń, mało kliknięć, pozycja 3–5 | Wynik widać, ale nie zachęca | Nowy title i opis jak w bloku 3 |
 | Fraza na pozycji 11–20 | Tuż za pierwszą stroną | Rozbudować podstronę, dodać linki wewnętrzne |
-| Strona z „Wykryto, obecnie nie zindeksowano” | Google zna adres, ale go nie zapisał | Poprawić treść i linki, potem prośba o indeksowanie |
+| „Strona wykryta – obecnie nie zindeksowana” | Google zna adres, ale jeszcze go nie odwiedził | Dodać linki wewnętrzne, potem prośba o indeksowanie |
 | Spadek kliknięć przy stałych wyświetleniach | Często odpowiedź AI nad wynikiem | Sprawdzić wynik, mierzyć telefony i cytowania |
 
 <Notes>
@@ -5035,9 +5035,9 @@ Ma Pan rację, powinniśmy zadzwonić. Czekaliśmy na część i to nasz błąd 
 
 **O czym mówisz:** Pokaż, że pomiar zamyka koło: dane z Search Console wskazują, który element z bloków 1–3 poprawić. Nie trzeba analizować wszystkiego, wystarczy co miesiąc poszukać tych czterech wzorców.
 
-**Co widać, wiersz po wierszu:** Pierwszy wiersz: strona jest wysoko i często wyświetlana, ale mało kto klika, więc title i opis z bloku 3 nie przekonują. Drugi: fraza tuż za pierwszą stroną wyników; niewielka poprawa treści i kilka linków wewnętrznych z klastra może ją przesunąć na pierwszą stronę. Trzeci: status w raporcie indeksowania, gdy Google zna adres, ale go nie zapisał, zwykle przy słabych albo słabo podlinkowanych podstronach. Czwarty: kliknięcia spadają, a wyświetlenia nie; trzeba sprawdzić, czy nad wynikiem nie pojawiła się odpowiedź AI, i patrzeć na poziom biznesowy.
+**Co widać, wiersz po wierszu:** Pierwszy wiersz: strona jest wysoko i często wyświetlana, ale mało kto klika, więc title i opis z bloku 3 nie przekonują. Drugi: fraza tuż za pierwszą stroną wyników; niewielka poprawa treści i kilka linków wewnętrznych z klastra może ją przesunąć na pierwszą stronę. Trzeci: status w raporcie indeksowania, gdy Google zna adres, na przykład z mapy witryny, ale robot jeszcze na nim nie był. Treści nie widział, więc poprawianie jej nic nie da: pomagają linki z innych podstron i prośba o zindeksowanie. Podobny status „Strona zeskanowana – obecnie nie zindeksowana” znaczy co innego: robot był, przeczytał i nie zapisał. Dopiero wtedy poprawia się treść. Czwarty: kliknięcia spadają, a wyświetlenia nie; trzeba sprawdzić, czy nad wynikiem nie pojawiła się odpowiedź AI, i patrzeć na poziom biznesowy.
 
-**Pojęcia:** Raport Strony, dawniej Stan, pokazuje, które adresy są w indeksie, a które nie i dlaczego. „Wykryto, obecnie nie zindeksowano” to jeden ze statusów: Google wie o adresie, ale jeszcze go nie odwiedził albo uznał za niewart zapisania. Prośba o zindeksowanie to przycisk w narzędziu do sprawdzania adresów URL; przyspiesza ponowną wizytę robota, ale nie gwarantuje indeksu.
+**Pojęcia:** Raport Strony, dawniej Stan, pokazuje, które adresy są w indeksie, a które nie i dlaczego. „Strona wykryta” to status adresu, który Google zna, ale którego jeszcze nie odwiedził. „Strona zeskanowana” to status adresu, który robot odwiedził, ale go nie zapisał, zwykle przez słabą albo powtórzoną treść. Prośba o zindeksowanie to przycisk w narzędziu do sprawdzania adresów URL; przyspiesza ponowną wizytę robota, ale nie gwarantuje indeksu.
 
 **Pułapki:** nie wyciągaj wniosków z jednego tygodnia: porównuj okresy co najmniej miesięczne i ten sam okres rok do roku, bo ruch serwisu rowerowego jest silnie sezonowy. Grudzień zawsze będzie słabszy niż kwiecień. Nazwy statusów w polskiej wersji Search Console mogą się nieco różnić od podanych.
 
@@ -5063,7 +5063,7 @@ Ma Pan rację, powinniśmy zadzwonić. Czekaliśmy na część i to nasz błąd 
 
 **W skrócie:** Pokaz na żywo prawdziwej usługi w Search Console: pięć miejsc, które marketer odwiedza co miesiąc. Grupa zobaczy, gdzie są liczby z poprzednich slajdów.
 
-**Co pokazujesz, krok po kroku:** Otwórz search.google.com/search-console na własnej usłudze. Pierwszy: raport Skuteczność, włącz cztery kafelki, zmień zakres dat na 3 miesiące, pokaż karty Zapytania i Strony. Drugi: filtr na jedną podstronę i porównanie z poprzednim okresem; pokaż, jak znaleźć frazy na pozycjach 11–20 (sortowanie po pozycji). Trzeci: Sprawdzanie adresu URL: wklej adres podstrony, pokaż, czy jest w indeksie, i przycisk prośby o zindeksowanie. Czwarty: raport Strony: lista powodów, dla których adresy nie są w indeksie, w tym „Wykryto, obecnie nie zindeksowano”. Piąty: Mapy witryn i Podstawowe wskaźniki internetowe, które wiążą się ze slajdem o szybkości.
+**Co pokazujesz, krok po kroku:** Otwórz search.google.com/search-console na własnej usłudze. Pierwszy: raport Skuteczność, włącz cztery kafelki, zmień zakres dat na 3 miesiące, pokaż karty Zapytania i Strony. Drugi: filtr na jedną podstronę i porównanie z poprzednim okresem; pokaż, jak znaleźć frazy na pozycjach 11–20 (sortowanie po pozycji). Trzeci: Sprawdzanie adresu URL: wklej adres podstrony, pokaż, czy jest w indeksie, i przycisk prośby o zindeksowanie. Czwarty: raport Strony: lista powodów, dla których adresy nie są w indeksie, w tym „Strona wykryta – obecnie nie zindeksowana” i „Strona zeskanowana – obecnie nie zindeksowana”. Piąty: Mapy witryn i Podstawowe wskaźniki internetowe, które wiążą się ze slajdem o szybkości.
 
 **Co widać:** pięć punktów pokazu z jednym zdaniem o każdym.
 

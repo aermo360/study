@@ -78,7 +78,7 @@ export const TRUTH: Record<string, Truth> = {
       "Wściekłe kliknięcia na „Zamawiam i płacę” to objaw, nie przyczyna. Walidacja odrzuca kod pocztowy bez myślnika i pokazuje komunikat na górze formularza: na komputerze widać go od razu, na telefonie jest kilkaset pikseli wyżej, poza ekranem. Klient widzi tylko, że „przycisk nie działa”, i pisze do obsługi, że BLIK się zepsuł. Zawsze sprawdzaj segment (telefon/komputer) i oglądaj nagrania, zanim uwierzysz w najprostsze wyjaśnienie.",
   },
   dostawa: {
-    element: { best: "footer", ok: ["price"] },
+    element: { best: "footer", full: ["price"] },
     signal: { best: "excessive" },
     hypothesis: "cost",
     changes: {
@@ -89,7 +89,6 @@ export const TRUTH: Record<string, Truth> = {
     },
     why: {
       element: {
-        price: "Blisko: brakuje informacji przy cenie. Ale dowód (1300 kliknięć) prowadzi do linku „Dostawa i płatności” w stopce.",
         desc: "Opis jest czytany normalnie, a ludzie przewijają za niego aż do stopki.",
         reviews: "Opinie nie mają sygnałów frustracji.",
         image: "Zdjęcie ma trochę martwych kliknięć, ale w normie dla sklepu.",
@@ -111,7 +110,7 @@ export const TRUTH: Record<string, Truth> = {
     traps: { long: "zła interpretacja przewijania", sample: "„za mała próba” mimo dużej próby", contact: "hipoteza bez dowodu" },
     truth: "Klienci szukają kosztu dostawy, który jest tylko w stopce. Informacja pod ceną: ok. +16% dodań do koszyka.",
     reveal:
-      "Nadmierne przewijanie oznacza, że ktoś czegoś szuka. Mapa kliknięć pokazuje, czego: link „Dostawa i płatności” w stopce ma prawie dwa razy więcej kliknięć niż przycisk „Dodaj do koszyka”. Koszt dostawy to jedna z najczęstszych przyczyn porzucenia zakupu, więc powinien być tam, gdzie klient podejmuje decyzję: przy cenie. Nagrania pokazują też próg darmowej dostawy: informacja o nim może podnieść wartość koszyka.",
+      "Nadmierne przewijanie oznacza, że ktoś czegoś szuka. Mapa kliknięć pokazuje, czego: link „Dostawa i płatności” w stopce ma ponad pięć razy więcej kliknięć niż przycisk „Dodaj do koszyka”. Koszt dostawy to jedna z najczęstszych przyczyn porzucenia zakupu, więc powinien być tam, gdzie klient podejmuje decyzję: przy cenie. Nagrania pokazują też próg darmowej dostawy: informacja o nim może podnieść wartość koszyka.",
   },
   tiktok: {
     element: { best: "hero", ok: ["tiles"] },

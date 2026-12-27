@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerBuckets, autoShare, formatDuration, gradeSubmission, keyLabel, matchesVariant, normalize, numericSummary, parseDuration, parseNumber } from "./grade";
+import { answerBuckets, autoShare, formatDuration, gradeSubmission, keyLabel, matchesVariant, normalize, numericSummary, parseDuration, parseNumber, variants } from "./grade";
 import { hasKey, questionsSchema, type Question } from "./model";
 import { TEST_TEMPLATES, ga4DemoQuestions } from "./templates";
 
@@ -139,5 +139,20 @@ describe("statystyki testu", () => {
     expect(s.questions[0].hints).toBe(1);
     expect(s.submissions[0].grade.earned).toBe(2); // a z klucza + c ręcznie
     expect(s.avgPct).not.toBeNull();
+  });
+});
+
+describe("audyt 12.2026: ukośnik i czasy", () => {
+  it("ukośnik jest częścią odpowiedzi, warianty rozdziela |", () => {
+    expect(variants("google / organic")).toEqual(["google / organic"]);
+    expect(variants("United States | USA|Stany Zjednoczone")).toEqual(["United States", "USA", "Stany Zjednoczone"]);
+    expect(matchesVariant("google/organic", "google / organic")).toBe(true);
+    expect(matchesVariant("Google / Organic", "google/organic")).toBe(true);
+    expect(matchesVariant("bing / organic", "google / organic")).toBe(false);
+    expect(matchesVariant("google", "google / organic")).toBe(false);
+  });
+
+  it.each([["1min20s", 80], ["1m20s", 80], ["1h5min", 3900], ["1'20\"", 80], ["1′20″", 80], ["1 min 20", 80], ["1 h 5", 3900], ["1 minuta 20 sekund", 80], ["1 min. 20 s.", 80], ["2,5 min", 150], ["45s", 45], ["1min 20sek", 80], ["80", 80]])("czas %s = %d s", (raw, sec) => {
+    expect(parseDuration(raw)).toBe(sec);
   });
 });

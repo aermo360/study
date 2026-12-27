@@ -34,6 +34,41 @@ function styleOf(doc: Document, el: Element, prop: string): string {
   return win ? win.getComputedStyle(el).getPropertyValue(prop) : "";
 }
 
+type Json = Record<string, unknown>;
+
+/** Bloki JSON-LD ze źródła; null, gdy któregoś nie da się odczytać (Google pomija taki blok w całości). */
+export function readJsonLd(html: string): Json[] | null {
+  const out: Json[] = [];
+  const add = (x: unknown) => {
+    if (Array.isArray(x)) x.forEach(add);
+    else if (x && typeof x === "object") {
+      out.push(x as Json);
+      add((x as Json)["@graph"]);
+    }
+  };
+  const live = html.replace(/<!--[\s\S]*?-->/g, "");
+  for (const m of live.matchAll(/<script\b[^>]*type\s*=\s*["']?application\/ld\+json["']?[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      add(JSON.parse(m[1]));
+    } catch {
+      return null;
+    }
+  }
+  return out;
+}
+
+const isType = (o: Json, type: string) => [o["@type"]].flat().some((t) => typeof t === "string" && t.replace(/^https?:\/\/schema\.org\//, "") === type);
+
+export function checkJsonLd(html: string, rule: { type?: string; path?: string; pattern?: string }): boolean {
+  const blocks = readJsonLd(html);
+  if (!blocks) return false;
+  if (!rule.type) return blocks.length > 0;
+  const found = blocks.filter((b) => isType(b, rule.type!));
+  if (!rule.path) return found.length > 0;
+  const values = rule.path.split(".").reduce<unknown[]>((xs, key) => xs.flatMap((x) => (x && typeof x === "object" ? [(x as Json)[key]].flat() : [])), found);
+  return values.some((v) => (typeof v === "string" || typeof v === "number") && new RegExp(rule.pattern ?? ".").test(String(v)));
+}
+
 function evaluate(rule: Rule, doc: Document, source: { html: string; css: string }, lang: Lang): { ok: boolean; actual: string } {
   switch (rule.kind) {
     case "exists": {
@@ -96,6 +131,8 @@ function evaluate(rule: Rule, doc: Document, source: { html: string; css: string
       const hit = new RegExp(rule.pattern, rule.flags ?? "i").test(rule.in === "html" ? source.html : source.css);
       return { ok: rule.negate ? !hit : hit, actual: "" };
     }
+    case "jsonld":
+      return { ok: checkJsonLd(source.html, rule), actual: "" };
   }
 }
 

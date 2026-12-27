@@ -3,6 +3,7 @@
  * Wyścig: typ 10 + decyzja 50 + pytania 25 + oszczędność 15 (bez pytań decyzja 75).
  * Wykres: typ 10 + decyzja 40 + pytania 50.
  * Trafny „zwycięzca” wybrany przy szansie poniżej 95% dostaje połowę punktów za decyzję: trafił, ale dane tego nie pokazywały.
+ * Zatrzymanie przed minimalną długością testu (minDays): połowa za decyzję i nic za oszczędność.
  */
 import type { ChartData, ChartRound, ChartTruth, PlayState, RaceData, RaceRound, RaceTruth, RoundResult, ScoreLine } from "./model";
 import { TRUTH_LINE } from "./rounds";
@@ -50,7 +51,12 @@ export function gradeRace(round: RaceRound, truth: RaceTruth, state: PlayState, 
   const correctPrediction = state.prediction === truth.prediction;
   lines.push({ id: "prediction", label: "Typ przed testem", earned: correctPrediction ? 10 : 0, max: 10 });
 
-  const correctDecision = state.decision === truth.decision;
+  const u = truth.unclear;
+  const unclear =
+    !!u &&
+    state.decision === u.decision &&
+    (chanceBetter(cumulative(data, u.worse, data.days.length, null), cumulative(data, u.better, data.days.length, null), round.primary, round.top === "visits") ?? 0) < NEEDED;
+  const correctDecision = state.decision === truth.decision || unclear;
   const confidence = correctDecision ? confidenceAt(round, truth, data) : null;
   let decision = correctDecision ? decisionMax : 0;
   let note: string | undefined;
@@ -63,14 +69,17 @@ export function gradeRace(round: RaceRound, truth: RaceTruth, state: PlayState, 
     decision = Math.round(decisionMax / 2);
     note = `Trafione, ale po ${day} ${day === 1 ? "dniu" : "dniach"} to jeszcze zgadywanie: przy tej próbie potrzeba co najmniej ${truth.minDays} dni.`;
   }
+  if (unclear && !note) note = "Uznane: w Twoich danych różnica w zakupach nie doszła do 95% pewności.";
   if (!correctDecision) note = `Właściwa decyzja: „${round.decisions.find((d) => d.id === truth.decision)?.label ?? truth.decision}”.`;
   lines.push({ id: "decision", label: "Decyzja", earned: decision, max: decisionMax, note });
 
   const { key, lines: q } = answerLines(round, truth, data, state.answers, 25);
   lines.push(...q);
 
+  // Zatrzymanie przed planowanym końcem to podglądanie, nie oszczędność.
+  const tooEarly = !!truth.minDays && day < truth.minDays;
   let saving = 0;
-  if (correctDecision) {
+  if (correctDecision && !tooEarly) {
     if (day <= truth.goodDays) saving = 15;
     else saving = Math.max(5, Math.round(15 - ((day - truth.goodDays) / Math.max(1, round.maxDays - truth.goodDays)) * 10));
   }
@@ -79,7 +88,7 @@ export function gradeRace(round: RaceRound, truth: RaceTruth, state: PlayState, 
     label: "Oszczędność budżetu",
     earned: saving,
     max: 15,
-    note: correctDecision ? `Test trwał ${day} dni (rozsądnie: do ${truth.goodDays}).` : "Punkty za oszczędność tylko przy trafnej decyzji.",
+    note: tooEarly ? `Zatrzymanie przed ${truth.minDays}. dniem to podglądanie, nie oszczędność.` : correctDecision ? `Test trwał ${day} dni (rozsądnie: do ${truth.goodDays}).` : "Punkty za oszczędność tylko przy trafnej decyzji.",
   });
 
   const points = lines.reduce((s, l) => s + l.earned, 0);

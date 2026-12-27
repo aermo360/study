@@ -641,6 +641,9 @@ Zgłoszenie:
   return d;
 }
 
+/** Ustawienia modelu liczą się dopiero, gdy model naprawdę klasyfikuje: skasowanie modułów niczego nie naprawia. */
+const aiWorks = (run: Parameters<AutoCheck["test"]>[0]) => run.ai.some((a) => a.ok) && run.sheets.some((x) => x.sheet === "zgloszenia");
+
 function fixChecks(): AutoCheck[] {
   const base = ticketChecks();
   const pick = (id: string) => base.find((x) => x.id === id)!;
@@ -664,7 +667,7 @@ function fixChecks(): AutoCheck[] {
       why: "Przy wysokiej temperaturze to samo zgłoszenie raz jest pytaniem, raz reklamacją. Klasyfikacja ma być powtarzalna.",
       fix: "Moduł Gemini (JSON): temperatura 0 (najwyżej 0,3).",
       slide: SLIDE(10),
-      test: (_run, d) => d.scenario.modules.filter((m) => m.type === "gemini.json").every((m) => Number(m.params.temperature ?? 1) <= 0.3),
+      test: (run, d) => aiWorks(run) && d.scenario.modules.filter((m) => m.type === "gemini.json").every((m) => Number(m.params.temperature ?? 1) <= 0.3),
     },
     {
       id: "pii",
@@ -673,7 +676,7 @@ function fixChecks(): AutoCheck[] {
       why: "Minimalizacja danych (RODO): model do klasyfikacji potrzebuje treści zgłoszenia, nie telefonu i adresu.",
       fix: "Usuń z promptu {{1.telefon}} i {{1.adres}}; zostaw tylko {{1.wiadomosc}} (i ewentualnie imię).",
       slide: SLIDE(17),
-      test: (_run, d) => aiModules(d).every((m) => !/\{\{\s*\d+\.(telefon|adres)\s*\}\}/.test(textOf(m))),
+      test: (run, d) => aiWorks(run) && aiModules(d).every((m) => !/\{\{\s*\d+\.(telefon|adres)\s*\}\}/.test(textOf(m))),
     },
     { ...pick("retry"), points: 17 },
     {
@@ -683,7 +686,7 @@ function fixChecks(): AutoCheck[] {
       why: "Klasyfikacja zgłoszeń nie potrzebuje największego modelu: Pro kosztuje ok. 5× więcej przy każdym zgłoszeniu.",
       fix: "Model gemini-flash; trudne przypadki popraw przykładem w prompcie.",
       slide: SLIDE(13),
-      test: (_run, d) => aiModules(d).every((m) => m.params.model !== "pro"),
+      test: (run, d) => aiWorks(run) && aiModules(d).every((m) => m.params.model !== "pro"),
     },
   ];
 }

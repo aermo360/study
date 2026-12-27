@@ -2,6 +2,23 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.94.0] - 2026-12-27
+
+Migracja 0028 (Wojna agencji).
+
+### Changed
+- Wyścig wariantów i Detektyw: liczby na mapach, w lejku i pulpicie zgadzają się ze sobą, a kolejność odpowiedzi jest inna u każdego gracza.
+- Ocena treści sprawdza fakty i powtórzenia, więc tekst bez treści nie dostaje już wysokiej oceny.
+- Testy: warianty odpowiedzi rozdziela tylko znak „|”. Ukośnik jest częścią odpowiedzi („google / organic”).
+- Prezentacje: FAQ w Google, indeksowanie mobilne, raport o funkcjach AI, aktualizacje 2026, statusy indeksowania i GA4 zgodne ze stanem na grudzień 2026. Blok 4 „Analityki marketingowej” ma dwa warianty na 90 minut.
+
+### Fixed
+- Wojna agencji, Menedżer tagów i Automatyzacje: poprawki oceny z audytu (E1, E3–E6, F1–F6, G1–G4).
+- Gry HTML i SEO: w lukach pierwsza opcja nie jest już zawsze poprawna, a finał SEO czyta JSON-LD tak jak Google.
+- Testy: czasy „1min20s”, „1h5min” i 1'20" są czytane poprawnie.
+- Ponowny import planu nie kasuje własnych notatek, a CSV zarobków ostrzega o zajęciach bez stawki.
+- Obraz Dockera: aplikacja może zapisać cache obrazków.
+
 ## [0.93.0] - 2026-12-27
 
 ### Security

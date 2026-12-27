@@ -1,0 +1,2 @@
+DROP INDEX "ad_campaigns_player_scenario_idx";--> statement-breakpoint
+CREATE UNIQUE INDEX "ad_campaigns_player_scenario_idx" ON "ad_campaigns" USING btree ("player_id","scenario_id") WHERE "ad_campaigns"."contract_id" is null;

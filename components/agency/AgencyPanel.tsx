@@ -7,7 +7,7 @@ import { agencyEvent } from "@/lib/agency/events";
 import { phaseOf } from "@/lib/agency/phase";
 import { rankingOf } from "@/lib/agency/ranking";
 import { CRISIS_EVENTS, LIMIT_RANGE, ROUNDS } from "@/lib/agency/rules";
-import type { GameSessionRow } from "@/lib/game/data";
+import { clockOf, type GameSessionRow } from "@/lib/game/data";
 
 const zl = (n: number) => `${Math.round(n).toLocaleString("pl-PL")} zł`;
 
@@ -17,6 +17,7 @@ export async function AgencyPanel({ session }: { session: GameSessionRow }) {
   const state = await data.stateOf(gameId);
   const [{ round, event }, rank, campaigns] = await Promise.all([phaseOf(session, state), rankingOf(gameId), data.campaignsOfSession(gameId)]);
   const info = ROUNDS.find((r) => r.id === round)!;
+  const { status } = clockOf(session);
   return (
     <Card title="Wojna agencji" i={3} aside="Rundy idą same z zegarem; możesz je przyspieszyć">
       <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
@@ -29,9 +30,10 @@ export async function AgencyPanel({ session }: { session: GameSessionRow }) {
             </>
           )}
         </span>
-        {round < 4 && (
+        {round < 4 && status !== "lobby" && status !== "finished" && (
           <form action={nextAgencyRound}>
             <input type="hidden" name="id" value={gameId} />
+            <input type="hidden" name="from" value={round} />
             <button type="submit" className="btn btn-ghost btn-sm">
               Następna runda teraz →
             </button>

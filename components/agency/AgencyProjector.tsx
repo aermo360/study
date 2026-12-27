@@ -158,13 +158,15 @@ function Finale({ s }: { s: Screen }) {
       {s.awards && (
         <div className="agency-awards">
           {s.awards.map((a) => {
-            const t = s.standings.find((x) => x.id === a.teamId);
+            const teams = s.standings.filter((x) => a.teamIds.includes(x.id));
             return (
               <article key={a.title} className="agency-card">
                 <h3>{a.title}</h3>
-                <p>
-                  {t?.emoji} <strong>{t?.name}</strong>
-                </p>
+                {teams.map((t) => (
+                  <p key={t.id}>
+                    {t.emoji} <strong>{t.name}</strong>
+                  </p>
+                ))}
                 <p className="agency-muted">{a.text}</p>
               </article>
             );

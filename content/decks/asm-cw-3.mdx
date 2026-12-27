@@ -4,7 +4,7 @@ footer: "Analityka social media · ćwiczenia 3"
 course: Analityka social media
 folder: Analityka social media
 order: 3
-description: "Testy A/B reklam, rolek i stron od strony analityka: hipoteza i metryka przed startem, szum i przedział ufności, szansa na wygraną, podglądanie wyników, test A/A, wielkość próby, segmenty i paradoks Simpsona, zły podział ruchu (SRM), metryka ochronna, zmęczenie kreacji i krzywa utrzymania. Gra „Wyścig wariantów” w 7 rundach z omówieniem każdej, testy w Meta i próbne rolki na Instagramie, na koniec plan własnego testu."
+description: "Testy A/B reklam, rolek i stron od strony analityka: hipoteza i metryka przed startem, szum i przedział ufności, szansa na wygraną, podglądanie wyników, test A/A, wielkość próby, segmenty i efekt zależny od segmentu, zły podział ruchu (SRM), metryka ochronna, zmęczenie kreacji i krzywa utrzymania. Gra „Wyścig wariantów” w 7 rundach z omówieniem każdej, testy w Meta i próbne rolki na Instagramie, na koniec plan własnego testu."
 ---
 
 <TitleSlide
@@ -178,7 +178,7 @@ description: "Testy A/B reklam, rolek i stron od strony analityka: hipoteza i me
 
 <NodeFlow nodes="Typ na oko:zanim zobaczysz dane|Dane dzień po dniu:+1 dzień albo +7 dni|Stop:sami decydujecie kiedy|Decyzja i liczby:z wykresu i tabeli|Prawda:co było naprawdę" />
 
-**Punkty:** typ 10 · decyzja 50 (połowa, jeśli dane nie były pewne) · odpowiedzi 25 · oszczędny budżet 15. Ranking drużyn liczy średnią na osobę.
+**Punkty:** typ 10 · decyzja 50 (połowa, jeśli dane nie były pewne albo test skończył się przed planem) · odpowiedzi 25 · oszczędny budżet 15. Ranking drużyn liczy średnią na osobę.
 
 <Notes>
 **O czym mówisz:** wchodzicie na stronę gry, wpisujecie kod i nick. W każdej rundzie najpierw typujecie na oko, bo chcemy porównać intuicję z danymi. Potem przesuwacie test o dzień albo o tydzień i sami decydujecie, kiedy go zatrzymać. Każdy dzień to wydany budżet, więc za długi test też kosztuje. Na koniec decyzja i jedno albo dwa pytania liczbowe z wykresu. Każdy dostaje trochę inne dane (inny przebieg losowy), więc nie przepisujcie liczb od sąsiada.
@@ -302,16 +302,16 @@ description: "Testy A/B reklam, rolek i stron od strony analityka: hipoteza i me
 
 ---
 
-<Head kicker="Runda 4 · omówienie">Segmenty i paradoks Simpsona</Head>
+<Head kicker="Runda 4 · omówienie">Segmenty: średnia ukrywa dwa efekty</Head>
 
-<AbFigure kind="simpson" caption="Zakupy na 1000 wyświetleń. A: zdjęcie ze studia, B: film klientki. Ruch pół na pół w rolkach i aktualnościach." />
+<AbFigure kind="segments" caption="Zakupy na 1000 wyświetleń. A: zdjęcie ze studia, B: film klientki. Ruch pół na pół w rolkach i aktualnościach." />
 
 <Notes>
 **O czym mówisz:** razem warianty idą łeb w łeb, więc większość osób, które nie przełączyły segmentów, ogłosiła „brak różnicy”. Tymczasem w rolkach film klientki daje prawie dwa razy więcej zakupów, a w aktualnościach jest odwrotnie. Średnia dwóch przeciwnych efektów daje zero. Dobra decyzja: film w rolkach, zdjęcie w aktualnościach, czyli różne kreacje dla różnych miejsc wyświetlania.
 
 **Co widać:** trzy pary słupków: rolki (wygrywa B), aktualności (wygrywa A) i razem (remis).
 
-**Pojęcia:** paradoks Simpsona to sytuacja, w której zależność widoczna w każdej grupie znika albo się odwraca po zsumowaniu grup. Miejsca wyświetlania (ang. placements) to miejsca, w których pokazuje się reklama: rolki, aktualności, relacje, wyszukiwarka itd.
+**Pojęcia:** interakcja, czyli efekt zależny od segmentu, to sytuacja, w której ten sam wariant pomaga w jednej grupie, a szkodzi w drugiej. Tu właśnie tak jest. Paradoks Simpsona to coś innego: jeden wariant wygrywa w każdej grupie osobno, a po zsumowaniu przegrywa, bo grupy mają różne wielkości w obu wariantach. Przykład: A ma lepszą konwersję i na telefonie, i na komputerze, ale dostało głównie słabszy ruch z telefonów, więc razem wypada gorzej. Przy równym podziale ruchu w każdej grupie, jak w tej rundzie, paradoks Simpsona nie wystąpi. Miejsca wyświetlania (ang. placements) to miejsca, w których pokazuje się reklama: rolki, aktualności, relacje, wyszukiwarka itd.
 
 **Pułapki:** szukanie segmentów po fakcie. Jeśli przejrzysz dwadzieścia segmentów, w którymś przypadkiem wyjdzie „wygrana”. Segmenty, w których efekt może się odwrócić (miejsce wyświetlania, urządzenie, nowi i powracający), wybiera się przed testem.
 

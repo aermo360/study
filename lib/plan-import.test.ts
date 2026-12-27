@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodePlanFile, diffPlan, parseDswPlan, splitGroup } from "./plan-import";
+import { decodePlanFile, diffPlan, mergeNotes, parseDswPlan, splitGroup } from "./plan-import";
 
 const SAMPLE = [
   ";;;;;;;;;piatek, 18 wrzesnia 2026",
@@ -103,5 +103,14 @@ describe("duplicates in the file", () => {
     const plan = parseDswPlan(dup);
     expect(plan.rows).toHaveLength(1);
     expect(plan.errors[0]).toContain("powtórzenie");
+  });
+});
+
+describe("notatka prowadzącego przy ponownym imporcie", () => {
+  it("uwagi z planu dopisują się, a własna notatka zostaje", () => {
+    expect(mergeNotes("Zabrać kabel HDMI", "rzutnik")).toBe("Zabrać kabel HDMI\nrzutnik");
+    expect(mergeNotes("Zabrać kabel HDMI\nrzutnik", "rzutnik")).toBe("Zabrać kabel HDMI\nrzutnik");
+    expect(mergeNotes(null, "rzutnik")).toBe("rzutnik");
+    expect(mergeNotes("moja", null)).toBe("moja");
   });
 });

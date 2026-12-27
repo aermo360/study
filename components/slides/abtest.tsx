@@ -125,9 +125,9 @@ function Peeking() {
   );
 }
 
-/* ------------------------------------------------------------------ paradoks Simpsona */
+/* ------------------------------------------------------------------ efekt zależny od segmentu (interakcja) */
 
-function Simpson() {
+function Segments() {
   const t = TRUTH.segmenty as RaceTruth;
   const pm = (v: string, s: string) => t.rates[v][s].ctr * t.rates[v][s].cvr * 1000;
   const groups = [
@@ -137,7 +137,7 @@ function Simpson() {
   ];
   const y = (v: number) => 330 - (v / 1) * 290;
   return (
-    <Frame h={390} label="Paradoks Simpsona: film wygrywa w rolkach, zdjęcie w aktualnościach, a razem jest remis">
+    <Frame h={390} label="Efekt zależny od segmentu: film wygrywa w rolkach, zdjęcie w aktualnościach, a razem jest remis">
       {[0, 0.25, 0.5, 0.75, 1].map((v) => (
         <g key={v}>
           <line className="abf-grid" x1={80} x2={960} y1={y(v)} y2={y(v)} />
@@ -306,9 +306,9 @@ function Fatigue() {
   );
 }
 
-const KINDS = { intervals: Intervals, peeking: Peeking, simpson: Simpson, funnel: Funnel, retention: Retention, fatigue: Fatigue } as const;
+const KINDS = { intervals: Intervals, peeking: Peeking, segments: Segments, funnel: Funnel, retention: Retention, fatigue: Fatigue } as const;
 
-/** Wykres do slajdu: kind = intervals | peeking | simpson | funnel | retention | fatigue. */
+/** Wykres do slajdu: kind = intervals | peeking | segments | funnel | retention | fatigue. */
 export function AbFigure({ kind, caption }: { kind: keyof typeof KINDS; caption?: string }) {
   const C = KINDS[kind];
   return (

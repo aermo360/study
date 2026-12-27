@@ -656,7 +656,7 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 | | Universal Analytics (GA3) | Google Analytics 4 |
 | --- | --- | --- |
 | Model danych | Sesje i odsłony | Zdarzenia z parametrami |
-| Rozpoznawanie użytkownika | Głównie ciasteczko | Ciasteczko, User ID, Google Signals, modelowanie |
+| Rozpoznawanie użytkownika | Głównie ciasteczko | User ID, ciasteczko, modelowanie |
 | Śledzenie działań | Trzeba ustawić osobno | Część zdarzeń zbiera się automatycznie |
 | Najważniejsze działania | Cele (goals) | Kluczowe zdarzenia |
 | Atrybucja domyślna | Ostatnie kliknięcie | Oparta na danych |
@@ -666,7 +666,7 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 
 **O czym mówisz:** Porównanie starej i nowej wersji. Studenci znajdą w internecie mnóstwo poradników do Universal Analytics. Ta tabela pomaga rozpoznać, że poradnik jest przestarzały.
 
-**Co widać, wiersz po wierszu:** Model danych: stara wersja liczyła sesje i odsłony, nowa liczy zdarzenia, które mają dodatkowe informacje, czyli parametry. Rozpoznawanie użytkownika: stara wersja polegała głównie na ciasteczku, nowa łączy ciasteczko, identyfikator zalogowanego użytkownika, dane Google Signals i modelowanie. Śledzenie działań: w starej każdą rzecz trzeba było ustawiać osobno, nowa sama zbiera przewijanie, kliknięcia w linki zewnętrzne czy pobrania plików. Najważniejsze działania: w starej nazywały się cele, w nowej kluczowe zdarzenia. Atrybucja domyślna: stara przypisywała sukces ostatniemu kliknięciu, nowa domyślnie używa modelu opartego na danych. Prywatność: GA4 nie zapisuje adresów IP użytkowników.
+**Co widać, wiersz po wierszu:** Model danych: stara wersja liczyła sesje i odsłony, nowa liczy zdarzenia, które mają dodatkowe informacje, czyli parametry. Rozpoznawanie użytkownika: stara wersja polegała głównie na ciasteczku, nowa łączy identyfikator zalogowanego użytkownika, ciasteczko i modelowanie. Śledzenie działań: w starej każdą rzecz trzeba było ustawiać osobno, nowa sama zbiera przewijanie, kliknięcia w linki zewnętrzne czy pobrania plików. Najważniejsze działania: w starej nazywały się cele, w nowej kluczowe zdarzenia. Atrybucja domyślna: stara przypisywała sukces ostatniemu kliknięciu, nowa domyślnie używa modelu opartego na danych. Prywatność: GA4 nie zapisuje adresów IP użytkowników.
 
 **Pojęcia:** Parametr zdarzenia to dodatkowa informacja, np. wartość zamówienia przy zakupie. User ID to identyfikator zalogowanego użytkownika nadawany przez stronę. Google Signals to dane z kont Google użytkowników, którzy na to pozwolili. Modelowanie to szacowanie brakujących danych przez uczenie maszynowe. Atrybucja to przypisywanie zasług za konwersję kanałom marketingowym. Adres IP to numer urządzenia w sieci.
 
@@ -780,21 +780,21 @@ Przykład spoza marketingu, który studenci zapamiętują: w miesiącach, w któ
 <Col label="Google Signals" panel>
 
 - Dane z kont Google osób, które na to pozwoliły
-- Wiek, płeć, zainteresowania, łączenie urządzeń
-- Przy małym ruchu GA ukrywa część danych
+- Wiek, płeć, zainteresowania i listy do reklam
+- Od 2024 nie służy do rozpoznawania osób w raportach
 
 </Col>
 </TwoCol>
 
 <Notes>
 
-**O czym mówisz:** Dwa sposoby, w jakie GA4 próbuje rozpoznać tę samą osobę na różnych urządzeniach, bo samo ciasteczko tego nie potrafi.
+**O czym mówisz:** Dwie funkcje, które łatwo pomylić. User ID łączy wizyty tej samej osoby na różnych urządzeniach, czego samo ciasteczko nie potrafi. Google Signals tego w raportach już nie robi: dodaje dane demograficzne.
 
-**Co widać:** Po lewej User ID: strona, na której użytkownik się loguje, przekazuje do GA jego identyfikator, np. numer konta klienta. Wtedy wizyty z telefonu i z laptopa łączą się w jednego użytkownika. Wymaga to pracy programisty. Po prawej Google Signals: GA korzysta z danych kont Google osób, które pozwoliły na personalizację reklam. Daje to dane o wieku, płci i zainteresowaniach i pomaga łączyć urządzenia.
+**Co widać:** Po lewej User ID: strona, na której użytkownik się loguje, przekazuje do GA jego identyfikator, np. numer konta klienta. Wtedy wizyty z telefonu i z laptopa łączą się w jednego użytkownika. Wymaga to pracy programisty. Po prawej Google Signals: GA korzysta z danych kont Google osób, które pozwoliły na personalizację reklam. Daje to dane o wieku, płci i zainteresowaniach oraz listy odbiorców do Google Ads. Do lutego 2024 Signals pomagało też łączyć urządzenia w raportach. Google to usunął, więc starsze poradniki są nieaktualne.
 
 **Pojęcia:** User ID to identyfikator zalogowanego użytkownika. W GA nie wolno wysyłać pod nim danych osobowych, takich jak e-mail, tylko numer. Google Signals to funkcja GA4 korzystająca z danych zalogowanych użytkowników Google. Progi danych, po angielsku thresholding, to ukrywanie części danych przez GA, gdy grupa jest tak mała, że dałoby się rozpoznać konkretne osoby.
 
-**Pułapka:** studenci dziwią się, że w raporcie demograficznym brakuje danych albo pojawia się ikona ostrzeżenia. To właśnie progi danych przy włączonym Google Signals.
+**Pułapka:** studenci dziwią się, że w raporcie demograficznym brakuje danych albo pojawia się ikona ostrzeżenia. To właśnie progi danych: GA ukrywa wiersze z małą liczbą osób, gdy raport zawiera dane demograficzne.
 
 </Notes>
 
@@ -927,14 +927,14 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 | Sesja z zaangażowaniem | Trwa ponad 10 sekund **albo** ma kluczowe zdarzenie **albo** co najmniej 2 odsłony |
 | Współczynnik zaangażowania | Procent sesji z zaangażowaniem |
 | Współczynnik odrzuceń | Procent sesji bez zaangażowania, czyli 100% minus zaangażowanie |
-| Aktywni użytkownicy | Użytkownicy z sesją z zaangażowaniem. To oni są „Użytkownikami” w raportach |
+| Aktywni użytkownicy | Osoby z sesją z zaangażowaniem albo z pierwszą wizytą. To oni są „Użytkownikami” w raportach |
 | Nowi użytkownicy | Przeglądarki, które odwiedziły stronę pierwszy raz (`first_visit`) |
 
 <Notes>
 
 **O czym mówisz:** Sześć liczb, które pojawiają się w każdym raporcie GA4. Najważniejsza zmiana względem starej wersji: współczynnik odrzuceń znaczy dziś coś innego.
 
-**Co widać, wiersz po wierszu:** Sesja: okres aktywności użytkownika na stronie. Zaczyna się zdarzeniem session_start, kończy po 30 minutach bez żadnej aktywności. W GA4 sesja nie urywa się o północy ani po zmianie źródła ruchu, jak w starej wersji. Sesja z zaangażowaniem: spełnia jeden z trzech warunków. Trwa ponad 10 sekund, zawiera kluczowe zdarzenie albo ma co najmniej dwie odsłony stron. Współczynnik zaangażowania: procent sesji z zaangażowaniem. Współczynnik odrzuceń: procent sesji bez zaangażowania, czyli dokładne przeciwieństwo poprzedniej liczby. Aktywni użytkownicy: użytkownicy, którzy mieli sesję z zaangażowaniem. W raportach GA4 kolumna „Użytkownicy” pokazuje właśnie aktywnych. Nowi użytkownicy: przeglądarki z pierwszą wizytą na stronie.
+**Co widać, wiersz po wierszu:** Sesja: okres aktywności użytkownika na stronie. Zaczyna się zdarzeniem session_start, kończy po 30 minutach bez żadnej aktywności. W GA4 sesja nie urywa się o północy ani po zmianie źródła ruchu, jak w starej wersji. Sesja z zaangażowaniem: spełnia jeden z trzech warunków. Trwa ponad 10 sekund, zawiera kluczowe zdarzenie albo ma co najmniej dwie odsłony stron. Współczynnik zaangażowania: procent sesji z zaangażowaniem. Współczynnik odrzuceń: procent sesji bez zaangażowania, czyli dokładne przeciwieństwo poprzedniej liczby. Aktywni użytkownicy: osoby, które miały sesję z zaangażowaniem albo były na stronie pierwszy raz (zdarzenie first_visit albo parametr engagement_time_msec). W raportach GA4 kolumna „Użytkownicy” pokazuje właśnie aktywnych. Nowi użytkownicy: przeglądarki z pierwszą wizytą na stronie.
 
 **Pojęcia:** Bezczynność to brak zdarzeń. Odsłona to jedno wyświetlenie strony. Współczynnik odrzuceń, po angielsku bounce rate.
 
@@ -992,7 +992,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **Pojęcia:** Organic to ruch bezpłatny z wyszukiwarki. CPC (cost per click, koszt za kliknięcie) to oznaczenie płatnych reklam. Referral to odesłanie, czyli wejście z linku na innej stronie. Grupa kanałów domyślnych, po angielsku default channel group, to podział ruchu, który GA4 robi sam na podstawie źródła i medium: Organic Search, Paid Search, Organic Social, Paid Social, Email, Referral, Direct i kilka innych.
 
-**Pułapka:** Facebook i Instagram bez oznaczeń UTM często wpadają do referral zamiast do social, a reklamy z Meta bez UTM wyglądają jak ruch bezpłatny. Dlatego każdy link w kampanii powinien mieć UTM.
+**Pułapka:** Wejście z Facebooka bez UTM ma medium referral, ale GA4 zna tę domenę i zalicza je do kanału Organic Social. Dlatego reklamy z Meta bez UTM wyglądają jak ruch bezpłatny. Każdy link w kampanii powinien mieć UTM.
 
 </Notes>
 
@@ -1019,7 +1019,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **Pojęcia:** Grupa kanałów domyślnych, po angielsku Default Channel Group, to wbudowany podział ruchu. Własna grupa kanałów to podział zdefiniowany przez firmę, np. osobny kanał „Influencerzy”. W tabeli są najważniejsze kanały, GA4 ma ich więcej, np. Display, Video, Affiliates, Organic Shopping.
 
-**Pułapka:** duży udział Unassigned to prawie zawsze błąd w nazewnictwie UTM, np. utm_medium=Facebook zamiast social albo paid_social. GA4 nie wie, do którego kanału to przypisać.
+**Pułapka:** duży udział Unassigned to prawie zawsze błąd w nazewnictwie UTM, np. utm_source=ulotka i utm_medium=qr albo utm_medium=influencer. Takiego medium nie ma w żadnej regule, więc GA4 nie wie, do którego kanału to przypisać.
 
 **Źródło:** pomoc Google Analytics, „[GA4] Default channel group”.
 
@@ -1143,7 +1143,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **Pojęcia:** Atrybucja to przypisywanie zasługi za kluczowe zdarzenie kanałom marketingowym. Punkt styku, po angielsku touchpoint, to każdy kontakt klienta z marką. Ścieżka konwersji to kolejne punkty styku przed zakupem.
 
-**Poprawka względem starej wersji prezentacji:** modele First Click, Linear i Time Decay nie są już dostępne w GA4. Google Ads wycofał je do września 2026.
+**Poprawka względem starej wersji prezentacji:** modele First Click, Linear i Time Decay nie są już dostępne ani w GA4, ani w Google Ads. Google wycofał je w obu narzędziach w 2023 roku.
 
 **Wniosek dla marketera:** ten sam zakup może wyglądać na sukces Instagrama albo newslettera, zależnie od modelu. Przy ocenie kanałów warto patrzeć na ścieżki konwersji, a nie tylko na ostatnie kliknięcie. Raport: Reklamy, Atrybucja.
 
@@ -1222,7 +1222,7 @@ Przykłady z poprzedniej wersji prezentacji, z nazwami zdarzeń: zakup to purcha
 
 **O czym mówisz:** Pięć technicznych powodów, dla których dwie osoby mogą zobaczyć w GA4 różne liczby albo wyciągnąć zły wniosek.
 
-**Co widać, punkt po punkcie:** Próbkowanie: gdy eksploracja dotyczy ponad 10 milionów zdarzeń, darmowe GA4 analizuje część danych i przelicza wynik na całość. Ikona jakości danych nad raportem pokazuje, jaki procent danych użyto. Progi danych: przy włączonym Google Signals GA4 ukrywa wiersze z małą liczbą użytkowników. Retencja: eksploracje sięgają tylko tak daleko wstecz, jak ustawiono retencję. Opóźnienie: dane z ostatnich godzin są jeszcze przetwarzane, więc wczorajsze liczby mogą się zmienić. Średnie: średnia potrafi ukryć rozkład. Średni czas 2 minuty może znaczyć, że większość wychodzi po kilku sekundach, a kilka osób zostaje na pół godziny.
+**Co widać, punkt po punkcie:** Próbkowanie: gdy eksploracja dotyczy ponad 10 milionów zdarzeń, darmowe GA4 analizuje część danych i przelicza wynik na całość. Ikona jakości danych nad raportem pokazuje, jaki procent danych użyto. Progi danych: GA4 ukrywa wiersze z małą liczbą użytkowników, gdy raport zawiera dane demograficzne albo wyszukiwane hasła, żeby nie dało się rozpoznać konkretnych osób. Retencja: eksploracje sięgają tylko tak daleko wstecz, jak ustawiono retencję. Opóźnienie: dane z ostatnich godzin są jeszcze przetwarzane, więc wczorajsze liczby mogą się zmienić. Średnie: średnia potrafi ukryć rozkład. Średni czas 2 minuty może znaczyć, że większość wychodzi po kilku sekundach, a kilka osób zostaje na pół godziny.
 
 **Pojęcia:** Próbkowanie, po angielsku sampling, to analiza części danych. Progi danych, po angielsku thresholding. Retencja danych, czyli czas przechowywania. Mediana to wartość środkowa, mniej wrażliwa na skrajne przypadki niż średnia. Rozkład to informacja, ile obserwacji ma jakie wartości.
 
@@ -2266,7 +2266,11 @@ Znajomy „ustawił GA4”, ale w raportach są odsłony tylko strony głównej,
 
 **Pojęcia:** WordPress to najpopularniejszy system do budowy stron. Wtyczka to dodatek, który rozszerza możliwości WordPressa bez programowania. Microsoft Clarity to darmowe narzędzie z mapami cieplnymi i nagraniami sesji. Test A/B to porównanie dwóch wersji strony na losowo podzielonym ruchu. VWO, Visual Website Optimizer, to płatne narzędzie do takich testów z edytorem wizualnym.
 
-**Czas:** WordPress i zgody około 40 minut, Clarity 15–20 minut, testy A/B i VWO 25–30 minut.
+**Czas:** wszystkie ćwiczenia bloku to około 130 minut, a zajęcia mają 90. Wybierz wcześniej jeden wariant, resztę slajdów pomiń.
+
+**Wariant A, wdrożenie (90 minut):** strona testowa i plan 5 minut, „Pomiar na własnej stronie” 40 minut, zgody i formularz 15 minut, „Clarity na Waszej stronie” 15 minut, testy A/B w skrócie 10 minut, podsumowanie 5 minut. Gra „Detektyw” i zadania 5 i 6 zostają do zrobienia w domu.
+
+**Wariant B, analiza i symulator (90 minut):** wdrożenie pokazujesz na jednej swojej stronie 15 minut, Zadanie 5 (formularz) 20 minut, Zadanie 6 (Clarity po zgodzie) 15 minut, gra „Detektyw” 25 minut, „Zaplanuj test” 10 minut, podsumowanie 5 minut. Wybierz go, gdy w sali jest słaby internet albo część osób nie ma konta Google.
 
 </Notes>
 

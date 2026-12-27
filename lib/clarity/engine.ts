@@ -4,7 +4,7 @@
  */
 import "server-only";
 import { gradeRound } from "./grade";
-import type { PlayState, Round, RoundResult } from "./model";
+import type { Option, PlayState, Round, RoundResult } from "./model";
 import { evidenceOf, seedOf } from "./sim";
 import { TRUTH } from "./truth";
 
@@ -12,9 +12,21 @@ export function playSeed(sessionId: number, playerId: number, roundId: string): 
   return seedOf("cl", sessionId, playerId, roundId);
 }
 
-/** Runda w wersji gracza: dowody z jego szumem. */
+/** Kolejność odpowiedzi inna u każdego gracza (stała po odświeżeniu); „Żaden…” zawsze na końcu. */
+function shuffled(options: Option[], seed: number, key: string): Option[] {
+  const rank = (o: Option) => (o.id === "none" ? Infinity : seedOf("cl-order", seed, key, o.id));
+  return [...options].sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)));
+}
+
+/** Runda w wersji gracza: dowody z jego szumem i odpowiedzi w jego kolejności (klucz w rounds.ts ma właściwą na początku). */
 export function playRound(round: Round, seed: number): Round {
-  return { ...round, evidence: evidenceOf(round, seed) };
+  return {
+    ...round,
+    evidence: evidenceOf(round, seed),
+    suspects: shuffled(round.suspects, seed, "suspects"),
+    hypotheses: shuffled(round.hypotheses, seed, "hypotheses"),
+    changes: shuffled(round.changes, seed, "changes"),
+  };
 }
 
 export function gradePlay(round: Round, state: PlayState, seed: number): RoundResult {

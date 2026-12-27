@@ -125,11 +125,19 @@ export type PlanDiff = {
   newCourses: string[];
   newGroups: { name: string; courseName: string; mode: string }[];
   newSessions: PlanRow[];
-  updatedSessions: { id: number; row: PlanRow; changes: string[] }[];
+  /** `notes`: notatka po imporcie (własna prowadzącego zostaje, uwagi z planu są dopisane). */
+  updatedSessions: { id: number; row: PlanRow; notes: string | null; changes: string[] }[];
   unchanged: number;
   /** Zaplanowane zajęcia tych grup w systemie, których nie ma już w planie (nie są usuwane). */
   missingFromPlan: ExistingSession[];
 };
+
+/** Uwagi z planu dopisują się pod własną notatką: import nigdy nie kasuje tego, co wpisał prowadzący. */
+export function mergeNotes(own: string | null, fromPlan: string | null): string | null {
+  if (!fromPlan) return own;
+  if (!own?.trim()) return fromPlan;
+  return own.includes(fromPlan) ? own : `${own.trimEnd()}\n${fromPlan}`;
+}
 
 export const groupKey = (name: string, courseName: string) => `${name}|${courseName}`;
 
@@ -175,8 +183,9 @@ export function diffPlan(
     const changes: string[] = [];
     if (existing.hours !== row.hours) changes.push(`godziny ${existing.hours} → ${row.hours}`);
     if ((existing.room ?? null) !== row.room) changes.push(`sala ${existing.room ?? "—"} → ${row.room ?? "—"}`);
-    if (row.notes && existing.notes !== row.notes && !(existing.notes ?? "").includes(row.notes)) changes.push(`uwagi: ${row.notes}`);
-    if (changes.length) updatedSessions.push({ id: existing.id, row, changes });
+    const notes = mergeNotes(existing.notes, row.notes);
+    if (notes !== existing.notes) changes.push(`${existing.notes?.trim() ? "dopisane uwagi" : "uwagi"}: ${row.notes}`);
+    if (changes.length) updatedSessions.push({ id: existing.id, row, notes, changes });
     else unchanged++;
   }
 

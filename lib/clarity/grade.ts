@@ -8,9 +8,9 @@ import { simulateTest } from "./sim";
 
 const labelOf = (opts: Option[], id: string | null) => opts.find((o) => o.id === id)?.label ?? id ?? "–";
 
-/** Punkty za wybór z kluczem „best/ok”: pełne, połowa albo zero. */
-function pick(given: string | null, key: { best: string; ok?: string[] }, max: number): number {
-  if (given === key.best) return max;
+/** Punkty za wybór z kluczem „best/full/ok”: pełne, połowa albo zero. */
+function pick(given: string | null, key: { best: string; full?: string[]; ok?: string[] }, max: number): number {
+  if (given === key.best || (given && key.full?.includes(given))) return max;
   if (given && key.ok?.includes(given)) return Math.round(max / 2);
   return 0;
 }

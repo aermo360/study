@@ -152,6 +152,11 @@ export type Rule = { id: string; fail: string; width?: number } & (
   | { kind: "layout"; a: string; b: string; relation: "leftOf" | "above" | "sameTop" | "sameLeft" | "sameWidth" }
   /** Wyrażenie regularne na źródle (np. CSS musi mieć `@media`). */
   | { kind: "source"; in: "html" | "css"; pattern: string; flags?: string; negate?: boolean }
+  /**
+   * JSON-LD czytany jak w Google (JSON.parse, także tablice i `@graph`). Bez `path`: każdy blok ma się dać odczytać;
+   * z `path` (np. `offers.price`): w obiekcie typu `type` jest wartość pasująca do `pattern`.
+   */
+  | { kind: "jsonld"; type?: string; path?: string; pattern?: string }
 );
 
 export type CodeVariant = "fix" | "mimic" | "flex" | "responsive";
