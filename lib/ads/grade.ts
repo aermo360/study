@@ -99,6 +99,12 @@ function wantedGoals(p: PlatformDef, c: Campaign, goals: string[], lang: Lang | 
   return orList(lang, labels) || tx(lang, "pod to, co klient mierzy");
 }
 
+/** Ile klient daje na tyle dni, ile pokazuje symulacja. */
+export function briefBudget(s: Scenario, days: number): number {
+  const full = s.brief.budget.kind === "lifetime" ? s.brief.budget.amount : Infinity;
+  return Math.min(full, briefDaily(s) * days);
+}
+
 function briefDaily(s: Scenario): number {
   const b = s.brief.budget;
   if (b.kind === "daily") return b.amount;

@@ -7,6 +7,7 @@ import {
   agencyStandings,
   bossEarnings,
   earningsOf,
+  profitInBrief,
   places,
   eventOf,
   normalizeSplit,
@@ -76,6 +77,11 @@ describe("Wojna agencji: zlecenia", () => {
   it("przychód: honorarium × ocena + 10% dodatniego zysku; premia „poleca” dla najlepszej z dwóch", () => {
     expect(earningsOf(1000, 80, 2000)).toBe(1000);
     expect(earningsOf(1000, 50, -500)).toBe(500);
+    // Budżet ×100 nie przynosi więcej niż kampania w ramach briefu.
+    expect(profitInBrief(2000, 1000, 1000)).toBe(2000);
+    expect(profitInBrief(2000, 1100, 1000)).toBe(2000);
+    expect(profitInBrief(200_000, 100_000, 1000)).toBeCloseTo(2200);
+    expect(profitInBrief(-500, 100_000, 1000)).toBe(-500);
     const b = recommendBonuses([{ ...c(1, "z", "published", 90), fee: 1000 }, { ...c(2, "z", "published", 70), fee: 1000 }, { ...c(3, "k", "published", 100), fee: 1000 }]);
     expect(b.get("1:z")).toBe(200);
     expect(b.has("2:z")).toBe(false);

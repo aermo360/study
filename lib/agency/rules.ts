@@ -90,6 +90,15 @@ export function stars(contracts: ContractLite[], teamId: number): number {
   return contracts.filter((c) => c.teamId === teamId && c.status === "published" && (c.pct ?? 0) >= STAR_PCT).length;
 }
 
+/**
+ * Zysk klienta, od którego agencja dostaje udział: tylko w ramach budżetu z briefu (10% tolerancji, jak w ocenie).
+ * Kampania, która wydała więcej, liczy się proporcjonalnie, więc przepalanie budżetu nie wygrywa gry.
+ */
+export function profitInBrief(profit: number, spend: number, briefBudget: number): number {
+  const limit = briefBudget * 1.1;
+  return profit > 0 && spend > limit ? (profit * limit) / spend : profit;
+}
+
 /** Przychód agencji ze zlecenia: honorarium × ocena + udział w zysku klienta (bez premii „poleca”). */
 export function earningsOf(fee: number, pct: number, clientProfit: number): number {
   return Math.round((fee * pct) / 100 + PROFIT_SHARE * Math.max(0, clientProfit));

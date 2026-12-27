@@ -24,6 +24,7 @@ import { canCreateTeam } from "@/lib/game/teams";
 import { clientById, clientsFor } from "@/lib/agency/clients";
 import * as data from "@/lib/agency/data";
 import { rankingOf } from "@/lib/agency/ranking";
+import { briefBudget } from "@/lib/ads/grade";
 import { paidPct } from "@/lib/agency/pay";
 import { phaseOf } from "@/lib/agency/phase";
 import { agencyEvent, type AgencyEvent } from "@/lib/agency/events";
@@ -33,6 +34,7 @@ import {
   bossEarnings,
   earningsOf,
   normalizeSplit,
+  profitInBrief,
   takeProblem,
   type Award,
   type RoundId,
@@ -429,7 +431,7 @@ async function settleContract(ctx: Ctx, contract: data.ContractRow): Promise<voi
       continue;
     }
     const view = resultsView(s, published.data, { seed: seedOf(ctx.session.id, contract.teamId, s.id), grade: row.grade, market: marketAt(row.marketEvent) });
-    profit += view.sim.profit;
+    profit += profitInBrief(view.sim.profit, view.sim.campaign.total.spend, briefBudget(s, view.sim.days));
     rejected += Object.values(view.policy).flat().filter((f) => f.level === "reject").length;
     pcts.push(row.grade.pct);
     paid.push(paidPct(row.grade, row.publishes));

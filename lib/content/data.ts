@@ -1,9 +1,9 @@
 /** Dostęp do bazy symulatora SEO i treści (obszary robocze uczniów, ustawienia sesji). Tylko serwer. */
 import "server-only";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
-import { contentFiles, contentSessionConfig, contentWorkspaces, gameAnswers, type ContentVersion } from "@/db/schema";
+import { contentFiles, contentSessionConfig, contentWorkspaces, type ContentVersion } from "@/db/schema";
 import { db } from "@/lib/db";
-import { invalidateStandings } from "@/lib/game/data";
+import { recordBestPoints } from "@/lib/game/best-points";
 import type { Grade } from "../ads/model";
 import type { ContentDoc } from "./model";
 import { CONTENT_PRESETS } from "./registry";
@@ -115,15 +115,7 @@ export async function resetContent(id: number, start: ContentDoc): Promise<void>
 
 /** Punkty za zadanie do game_answers (task_id „content:<zadanie>”): liczą się w rankingu, panelu i CSV. */
 export async function recordContentPoints(sessionId: number, playerId: number, scenarioId: string, grade: Grade, attempts: number): Promise<void> {
-  const now = new Date();
-  await db
-    .insert(gameAnswers)
-    .values({ playerId, taskId: `content:${scenarioId}`, status: "solved", points: grade.points, score: grade.pct, attempts, finishedAt: now })
-    .onConflictDoUpdate({
-      target: [gameAnswers.playerId, gameAnswers.taskId],
-      set: { status: "solved", points: grade.points, score: grade.pct, attempts, finishedAt: now },
-    });
-  invalidateStandings(sessionId);
+  await recordBestPoints(sessionId, playerId, `content:${scenarioId}`, grade, attempts);
 }
 
 /* ------------------------------------------------------------------ pliki studentów (zadanie z Pomelli) */

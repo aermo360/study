@@ -60,6 +60,10 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
     },
   ];
 
+  // Higiena sama nie zarabia: 30 punktów za spokojne zmiany rośnie razem z zyskiem (decyzja z 27.12.2026).
+  const withProfit = (max: number, ok: boolean) => Math.round((ok ? max : 0) * rel * 10) / 10;
+  const profitNote = decisions.length > 0 && rel < 0.95 ? ` ${tx(lang, "Te punkty rosną razem z zyskiem: na razie masz {pct}% możliwej poprawy.", { pct: Math.round(rel * 100) })}` : "";
+
   // Higiena: skoki budżetu i zbyt częste zmiany w jednym zestawie restartują fazę nauki.
   const budgetOf = new Map<string, number>();
   budgetOf.set(campaign.id, campaign.budget?.amount ?? 0);
@@ -74,10 +78,10 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
   items.push({
     id: "jumps",
     label: tx(lang, "Budżet zmieniany stopniowo"),
-    earned: decisions.length > 0 && jumps === 0 ? 15 : 0,
+    earned: withProfit(15, decisions.length > 0 && jumps === 0),
     max: 15,
-    ok: decisions.length > 0 && jumps === 0,
-    why: jumps === 0 ? tx(lang, "Zmiany budżetu nie wywróciły nauki algorytmu.") : tx(lang, "{jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.", { jumps }),
+    ok: decisions.length > 0 && jumps === 0 && rel >= 0.5,
+    why: jumps === 0 ? tx(lang, "Zmiany budżetu nie wywróciły nauki algorytmu.") + profitNote : tx(lang, "{jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.", { jumps }),
     fix: jumps === 0 ? undefined : tx(lang, "Zwiększaj budżet najwyżej o 20% na raz, co kilka dni."),
     slide: s.platform === "google" ? { deck: "rec-2", slide: 36 } : { deck: "sma-cw-1", slide: 26 },
   });
@@ -96,14 +100,14 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
   items.push({
     id: "calm",
     label: tx(lang, "Bez nerwowego klikania"),
-    earned: decisions.length === 0 ? 0 : busy === 0 ? 15 : 5,
+    earned: withProfit(busy === 0 ? 15 : 5, decisions.length > 0),
     max: 15,
-    ok: decisions.length > 0 && busy === 0,
+    ok: decisions.length > 0 && busy === 0 && rel >= 0.5,
     why:
       busy === 0
-        ? meta
-          ? tx(lang, "Decyzje były przemyślane, nie kilka zmian naraz w jednym zestawie.")
-          : tx(lang, "Decyzje były przemyślane, nie kilka zmian naraz w jednej grupie reklam.")
+        ? (meta
+            ? tx(lang, "Decyzje były przemyślane, nie kilka zmian naraz w jednym zestawie.")
+            : tx(lang, "Decyzje były przemyślane, nie kilka zmian naraz w jednej grupie reklam.")) + profitNote
         : meta
           ? tx(lang, "W jednym zestawie było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało.")
           : tx(lang, "W jednej grupie reklam było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało."),

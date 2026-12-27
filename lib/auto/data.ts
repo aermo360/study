@@ -1,9 +1,9 @@
 /** Dostęp do bazy symulatora automatyzacji (obszary robocze uczniów, ustawienia sesji). Tylko serwer. */
 import "server-only";
 import { and, asc, eq, sql } from "drizzle-orm";
-import { autoSessionConfig, autoWorkspaces, gameAnswers } from "@/db/schema";
+import { autoSessionConfig, autoWorkspaces } from "@/db/schema";
 import { db } from "@/lib/db";
-import { invalidateStandings } from "@/lib/game/data";
+import { recordBestPoints } from "@/lib/game/best-points";
 import type { Grade } from "../ads/model";
 import type { AutoDoc, AutoVersion } from "./model";
 import { parseDoc } from "./schema";
@@ -114,13 +114,5 @@ export async function resetAuto(id: number, start: AutoDoc): Promise<void> {
 
 /** Punkty za zadanie do game_answers (task_id „auto:<zadanie>”): liczą się w rankingu, panelu i CSV. */
 export async function recordAutoPoints(sessionId: number, playerId: number, scenarioId: string, grade: Grade, attempts: number): Promise<void> {
-  const now = new Date();
-  await db
-    .insert(gameAnswers)
-    .values({ playerId, taskId: `auto:${scenarioId}`, status: "solved", points: grade.points, score: grade.pct, attempts, finishedAt: now })
-    .onConflictDoUpdate({
-      target: [gameAnswers.playerId, gameAnswers.taskId],
-      set: { status: "solved", points: grade.points, score: grade.pct, attempts, finishedAt: now },
-    });
-  invalidateStandings(sessionId);
+  await recordBestPoints(sessionId, playerId, `auto:${scenarioId}`, grade, attempts);
 }

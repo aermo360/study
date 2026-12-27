@@ -6,7 +6,7 @@ import { Icon, Modal } from "../ui";
 import { useDialogKeys } from "./helpers";
 
 /** „Przejrzyj i opublikuj”: błędy blokują publikację, ostrzeżenia nie. */
-export function ReviewDialog({ issues, busy, publishes, onClose, onGo, onPublish }: { issues: Issue[]; busy: boolean; publishes: number; onClose: () => void; onGo: (path: string, issue: Issue) => void; onPublish: () => void }) {
+export function ReviewDialog({ issues, busy, publishes, best, onClose, onGo, onPublish }: { issues: Issue[]; busy: boolean; publishes: number; best?: boolean; onClose: () => void; onGo: (path: string, issue: Issue) => void; onPublish: () => void }) {
   const t = useTx();
   const fmt = useFmt();
   useDialogKeys(onClose);
@@ -47,7 +47,7 @@ export function ReviewDialog({ issues, busy, publishes, onClose, onGo, onPublish
           </li>
         ))}
       </ul>
-      {publishes > 0 && <p className="ads-muted">{t("To będzie publikacja nr {n}. Każda kolejna obniża maksymalne punkty o 10% (najwyżej do 70%).", { n: publishes + 1 })}</p>}
+      {publishes > 0 && <p className="ads-muted">{t("To będzie publikacja nr {n}. Każda kolejna obniża maksymalne punkty o 10% (najwyżej do 70%).", { n: publishes + 1 })} {best && t("Liczy się Twój najlepszy wynik: słabsza publikacja nie odbiera punktów.")}</p>}
       <p className="ads-muted">{t("Po publikacji reklamy przejdą weryfikację, a symulator pokaże wyniki z 7 dni.")}</p>
     </Modal>
   );

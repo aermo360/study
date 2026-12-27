@@ -6,7 +6,11 @@ import { Deck, type DeckSlide } from "@/components/slides/Deck";
 import { SlideFooter } from "@/components/slides/SlideFooter";
 import { TitleSlide, slideComponents } from "@/components/slides/layouts";
 import { CodeDemo } from "@/components/slides/web";
+import { SealedQuiz } from "@/components/slides/SealedQuiz";
+import { currentUser } from "@/lib/auth-guard";
 import { courseName } from "@/lib/data";
+import { canSeeDeck } from "@/lib/deck-library";
+import { withoutNotes } from "@/lib/deck-notes";
 import { getDeck } from "@/lib/decks";
 import rehypeUni from "@/lib/rehype-uni";
 import { pageLabel, progressFor, slideFrame } from "@/lib/slide-layout";
@@ -27,6 +31,10 @@ export default async function DeckPage({ params, searchParams }: Props) {
   const deck = await getDeck(slug);
   if (!deck) notFound();
 
+  // Notatki i klucz quizów dostaje tylko prowadzący, do którego należy prezentacja. Student nie ma ich nawet w kodzie strony.
+  const user = await currentUser();
+  const lecturer = !!user && canSeeDeck(deck, user);
+
   // Ta sama prezentacja na różnych przedmiotach: ?course=<id> podmienia tytuł na slajdzie tytułowym i w stopce.
   const courseId = typeof course === "string" && /^\d+$/.test(course) ? Number(course) : null;
   const courseTitle = courseId ? await courseName(courseId) : null;
@@ -34,6 +42,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
     ...slideComponents,
     // Demo zna swoją prezentację, żeby link „Otwórz w piaskownicy” trafił do właściwego kodu.
     CodeDemo: (p: Parameters<typeof CodeDemo>[0]) => <CodeDemo {...p} deck={slug} />,
+    ...(lecturer ? {} : { Quiz: SealedQuiz }),
     ...(courseTitle ? { TitleSlide: (p: Parameters<typeof TitleSlide>[0]) => <TitleSlide {...p} title={courseTitle} /> } : {}),
   };
 
@@ -45,7 +54,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
     deck.slides.map(async (source, i) => {
       const frame = frames[i];
       const { content } = await compileMDX({
-        source,
+        source: lecturer ? source : withoutNotes(source),
         components,
         options: { mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeUni] } },
       });
@@ -73,6 +82,7 @@ export default async function DeckPage({ params, searchParams }: Props) {
       initialUni={isUniversityCode(uni) ? uni : isUniversityCode(deck.uni) ? deck.uni : "wsb"}
       initialTheme={theme === "dark" ? "dark" : "light"}
       view={view === "presenter" ? "presenter" : "audience"}
+      notesAccess={lecturer ? "yes" : user ? "other" : "login"}
       autoPrint={print === "1"}
     />
   );

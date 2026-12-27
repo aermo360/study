@@ -196,6 +196,7 @@ export function TikTokWorkspace({ backend, opened, rev, onBack, onChanged }: { b
 
       {review && (
         <ReviewDialog
+          best={backend.bestCounts}
           issues={serverIssues ?? issues}
           busy={busy}
           publishes={publishes}

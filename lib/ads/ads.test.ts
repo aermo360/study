@@ -272,6 +272,13 @@ describe("rundy", () => {
     expect(roundsFor(r, r.start, [], 12, 4).grade.pct).toBeLessThanOrEqual(35);
   });
 
+  it("spokojne zmiany bez zysku nie dają punktów: szkodliwa decyzja zostaje poniżej 10", () => {
+    expect(roundsFor(r, r.start, [], 12, 4).grade.pct).toBeLessThan(10);
+    const harmful = r.start.adSets.map((x) => roundsFor(r, r.start, [{ day: 4, kind: "toggle", target: x.id, on: false }], 12, 4)).filter((o) => o.result.profit <= o.passiveProfit);
+    expect(harmful.length).toBeGreaterThan(0);
+    for (const o of harmful) expect(o.grade.pct).toBeLessThan(10);
+  });
+
   it("duży skok budżetu obniża ocenę higieny", () => {
     const g = roundsFor(r, r.start, [{ day: 4, kind: "budget", target: "s-broad", amount: 300 }], 12, 4).grade;
     expect(g.items.find((i) => i.id === "jumps")!.ok).toBe(false);

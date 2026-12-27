@@ -1,9 +1,9 @@
 /** Dostęp do bazy symulatora GTM (obszary robocze uczniów, ustawienia sesji). Tylko serwer. */
 import "server-only";
 import { and, asc, eq, sql } from "drizzle-orm";
-import { gameAnswers, gtmSessionConfig, gtmWorkspaces } from "@/db/schema";
+import { gtmSessionConfig, gtmWorkspaces } from "@/db/schema";
 import { db } from "@/lib/db";
-import { invalidateStandings } from "@/lib/game/data";
+import { recordBestPoints } from "@/lib/game/best-points";
 import type { Grade } from "../ads/model";
 import type { GtmDoc, GtmVersion } from "./model";
 import { parseDoc } from "./schema";
@@ -108,13 +108,5 @@ export async function resetGtm(id: number, start: GtmDoc): Promise<void> {
 
 /** Punkty za scenariusz do game_answers (task_id „gtm:<scenariusz>”): liczą się w rankingu, panelu i CSV. */
 export async function recordGtmPoints(sessionId: number, playerId: number, scenarioId: string, grade: Grade, attempts: number): Promise<void> {
-  const now = new Date();
-  await db
-    .insert(gameAnswers)
-    .values({ playerId, taskId: `gtm:${scenarioId}`, status: "solved", points: grade.points, score: grade.pct, attempts, finishedAt: now })
-    .onConflictDoUpdate({
-      target: [gameAnswers.playerId, gameAnswers.taskId],
-      set: { status: "solved", points: grade.points, score: grade.pct, attempts, finishedAt: now },
-    });
-  invalidateStandings(sessionId);
+  await recordBestPoints(sessionId, playerId, `gtm:${scenarioId}`, grade, attempts);
 }

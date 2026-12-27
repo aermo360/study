@@ -4,6 +4,7 @@
  * są tłumaczone w słownikach platform, a zapytania i teksty reklam zostają po polsku (polski rynek).
  */
 export const UK: Record<string, string> = {
+  "Te punkty rosną razem z zyskiem: na razie masz {pct}% możliwej poprawy.": "Ці бали зростають разом із прибутком: поки що маєш {pct}% можливого покращення.",
   "Stawka za kliknięcie na poziomie rynku": "Ставка за клік на рівні ринку",
   "Maksymalna stawka {cpc} zł przy typowej ok. {typical} zł za kliknięcie: reklama prawie nie wchodzi do aukcji.": "Максимальна ставка {cpc} zł за типової близько {typical} zł за клік: оголошення майже не потрапляє в аукціон.",
   "Podnieś limit stawki w pobliże typowej ceny kliknięcia albo go usuń.": "Підніми ліміт ставки ближче до типової ціни кліка або прибери його.",
@@ -333,6 +334,7 @@ export const UK: Record<string, string> = {
 };
 
 export const RU: Record<string, string> = {
+  "Te punkty rosną razem z zyskiem: na razie masz {pct}% możliwej poprawy.": "Эти баллы растут вместе с прибылью: пока у тебя {pct}% возможного улучшения.",
   "Stawka za kliknięcie na poziomie rynku": "Ставка за клик на уровне рынка",
   "Maksymalna stawka {cpc} zł przy typowej ok. {typical} zł za kliknięcie: reklama prawie nie wchodzi do aukcji.": "Максимальная ставка {cpc} zł при типичной около {typical} zł за клик: реклама почти не попадает в аукцион.",
   "Podnieś limit stawki w pobliże typowej ceny kliknięcia albo go usuń.": "Подними лимит ставки ближе к типичной цене клика или убери его.",

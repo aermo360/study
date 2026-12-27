@@ -350,6 +350,7 @@ export function GoogleWorkspace({ backend, opened, rev, onBack, onChanged }: { b
             onPublish={publish}
             busy={busy}
             publishes={publishes}
+            best={backend.bestCounts}
           />
         ) : (
           <main className="gg-main">

@@ -192,6 +192,7 @@ export const RU: Record<string, string> = {
   "Kanał ma się zgadzać z planem: Organic Social, Paid Social, Email.": "Группа каналов должна совпадать с планом: Organic Social, Paid Social, Email.",
   "Kanał: {channel}": "Группа каналов: {channel}",
   "Kask kosztuje 249 zł, a z tym tagiem Meta dostanie 4 299 zł.": "Шлем стоит 249 zł, а с этим тегом Meta получит 4 299 zł.",
+  "Liczy się Twój najlepszy wynik.": "Засчитывается твой лучший результат.",
   "Każda kolejna publikacja obniża maksymalną liczbę punktów o 10% (najwyżej o 30%). Najpierw sprawdź wszystko w podglądzie.": "Каждая следующая публикация снижает максимальное количество баллов на 10% (максимум на 30%). Сначала проверь всё в предварительном просмотре.",
   "Każda strona": "Каждая страница",
   "Każde wyświetlenie strony (po zgodzie)": "Каждый просмотр страницы (после согласия)",

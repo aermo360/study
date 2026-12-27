@@ -15,6 +15,8 @@ export type AdsBackend = {
   progress?: (scenarioId: string, draft: unknown) => ReturnType<typeof adsProgress>;
   /** Zapis szkicu kończy się synchronicznie w przeglądarce (piaskownica), więc wyjście ze strony nic nie gubi. */
   local?: boolean;
+  /** Punkty za najlepszą publikację (symulator w grze). W Wojnie agencji liczy się ostatnia, bo zarabia działająca kampania. */
+  bestCounts?: boolean;
 };
 
 export function gameBackend(code: string): AdsBackend {
@@ -26,5 +28,6 @@ export function gameBackend(code: string): AdsBackend {
     decide: (id, d) => decide(code, id, d),
     next: (id) => nextRound(code, id),
     progress: (id, draft) => adsProgress(code, id, draft),
+    bestCounts: true,
   };
 }

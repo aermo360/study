@@ -37,6 +37,25 @@ function readNotes(el: Element | null | undefined): NotePart[][] {
     .filter((parts) => parts.some((part) => part.text.trim()));
 }
 
+/** Notatki widzi tylko zalogowany właściciel prezentacji. Po zalogowaniu wracamy na ten sam slajd. */
+function NotesLocked({ access }: { access: "login" | "other" }) {
+  if (access === "other") return <span className="presenter-empty">Notatki widzi tylko właściciel tej prezentacji.</span>;
+  return (
+    <span className="presenter-empty">
+      Notatki widzi zalogowany prowadzący.{" "}
+      <a
+        href="/login"
+        onClick={(e) => {
+          // Adres z numerem slajdu znany dopiero po kliknięciu.
+          e.currentTarget.href = `/login?next=${encodeURIComponent(location.pathname + location.search + location.hash)}`;
+        }}
+      >
+        Zaloguj się
+      </a>
+    </span>
+  );
+}
+
 function useReadingMode(enabled: boolean): boolean {
   const [reading, setReading] = useState(false);
   useEffect(() => {
@@ -197,12 +216,15 @@ export function Deck({
   initialTheme,
   view = "audience",
   autoPrint = false,
+  notesAccess,
 }: {
   slides: DeckSlide[];
   initialUni: UniversityCode;
   initialTheme: Theme;
   /** `?print=1`: po wczytaniu krojów i obrazków otwiera okno druku (zapis do PDF, 1 slajd = 1 strona). */
   autoPrint?: boolean;
+  /** Czy strona ma notatki: "login" = trzeba się zalogować, "other" = prezentacja innego konta. */
+  notesAccess: "yes" | "login" | "other";
   /** "presenter" = osobne okno prelegenta: bieżący i następny slajd, notatki, zegar. */
   view?: "audience" | "presenter";
 }) {
@@ -401,7 +423,9 @@ export function Deck({
         <aside className="presenter-side">
           <div className="presenter-label">Notatki</div>
           <div className="presenter-notes" key={index}>
-            {notes.length === 0 ? (
+            {notesAccess !== "yes" ? (
+              <NotesLocked access={notesAccess} />
+            ) : notes.length === 0 ? (
               <span className="presenter-empty">Brak notatek do tego slajdu.</span>
             ) : (
               notes.map((parts, i) => (
@@ -437,6 +461,12 @@ export function Deck({
         <div className="deck-presenter-panel">
           Slajd {index + 1} / {count} · {UNIVERSITIES[uni].short} · ←/→ slajdy, P okno prelegenta, N notatki na slajdzie,
           T uczelnia, D motyw, F pełny ekran
+          {notesAccess !== "yes" && (
+            <>
+              {" · "}
+              <NotesLocked access={notesAccess} />
+            </>
+          )}
         </div>
       )}
     </div>

@@ -7,6 +7,7 @@ import { clientKey, takeAttempt } from "@/lib/rate-limit";
 import { setSessionCookie } from "@/lib/session-cookie";
 import { SESSION_COOKIE } from "@/lib/session";
 import { findUserByEmail, normalizeEmail } from "@/lib/users";
+import { safeNext } from "@/lib/safe-next";
 
 // Hash losowego hasła, którego nikt nie zna — porównanie trwa tyle samo, gdy konta nie ma.
 const DUMMY_HASH = "scrypt:AAAAAAAAAAAAAAAAAAAAAA:" + "A".repeat(86);
@@ -17,9 +18,6 @@ let waiting = 0;
 
 export type LoginState = { error?: string };
 
-function safeNext(value: FormDataEntryValue | null): string {
-  return typeof value === "string" && value.startsWith("/panel") ? value : "/panel";
-}
 
 export async function login(_prev: LoginState, form: FormData): Promise<LoginState> {
   const email = form.get("email");

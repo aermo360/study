@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.95.0] - 2026-12-27
+
+### Security
+- Notatki prelegenta i poprawne odpowiedzi do quizów nie trafiają już do przeglądarki studenta. Notatki widzi tylko zalogowany właściciel prezentacji, a odpowiedź do quizu przychodzi z serwera po kliknięciu.
+
+### Changed
+- Symulatory (kampanie, tagi, automatyzacje, treści): liczy się najlepsza publikacja. Słabsza poprawka nie odbiera punktów.
+- Rundy optymalizacji: 30 punktów za spokojne zmiany rośnie razem z zyskiem.
+- Wojna agencji: zysk klienta liczy się tylko w ramach budżetu z briefu (10% tolerancji).
+- Bonus drużyny za świat i bossa zależy od osób obecnych w chwili ukończenia. Spóźniony gracz go nie odbiera.
+- Po zalogowaniu wracasz na stronę, z której przyszło logowanie, także na slajd w oknie prelegenta.
+
 ## [0.94.0] - 2026-12-27
 
 Migracja 0028 (Wojna agencji).

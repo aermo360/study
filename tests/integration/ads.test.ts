@@ -76,6 +76,11 @@ describe.skipIf(!url)("symulator kampanii (Postgres)", () => {
     const { standingsOf } = await import("@/lib/game/data");
     const st = await standingsOf(s.id, "ads");
     expect(st.players.find((x) => x.id === p.id)?.points).toBe(81);
+    // Słabsza poprawka nie odbiera punktów, a liczba prób rośnie.
+    await data.recordPoints(s.id, p.id, sc.id, { pct: 40, points: 32, items: [] }, 3);
+    expect((await standingsOf(s.id, "ads")).players.find((x) => x.id === p.id)?.points).toBe(81);
+    const [kept] = await dbMod.db.select().from(schema.gameAnswers);
+    expect(kept).toMatchObject({ points: 81, score: 90, attempts: 3 });
 
     const { eq } = await import("drizzle-orm");
     await dbMod.db.delete(schema.gameSessions).where(eq(schema.gameSessions.id, s.id));

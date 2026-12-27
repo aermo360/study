@@ -1008,7 +1008,7 @@ function SubmitDialog({
       ) : (
         <p className="gtm-muted">{t("Brak zmian od ostatniej wersji.")}</p>
       )}
-      {publishes > 0 && <p className="gtm-small gtm-muted">{t("Każda kolejna publikacja obniża maksymalną liczbę punktów o 10% (najwyżej o 30%). Najpierw sprawdź wszystko w podglądzie.")}</p>}
+      {publishes > 0 && <p className="gtm-small gtm-muted">{t("Każda kolejna publikacja obniża maksymalną liczbę punktów o 10% (najwyżej o 30%). Najpierw sprawdź wszystko w podglądzie.")} {t("Liczy się Twój najlepszy wynik.")}</p>}
     </Modal>
   );
 }

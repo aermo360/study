@@ -135,7 +135,8 @@
 .qz__a[data-state="dim"] { opacity: 0.5; }
 /* Ukrywanie przez CSS, nie atrybut hidden (preflight Tailwind wymusza go z !important, zob. slides.css). */
 .uni-slide .qz__why { display: none; margin: 0; max-width: none; padding: 20px 26px; border-left: 6px solid var(--uni-ok); border-radius: 0 var(--radius) var(--radius) 0; background: var(--uni-surface); font-size: var(--type-small); }
-.qz[data-done] .qz__why:not(:empty) { display: block; }
+.qz[data-done] .qz__why:not(:empty), .qz__why[data-error] { display: block; }
+.uni-slide .qz__why[data-error] { border-left-color: var(--uni-accent); }
 .qz__reset { display: none; align-self: flex-start; padding: 0; border: 0; background: none; color: var(--uni-muted); font: inherit; font-size: var(--type-micro); text-decoration: underline; cursor: pointer; }
 .qz[data-done] .qz__reset { display: block; }
 

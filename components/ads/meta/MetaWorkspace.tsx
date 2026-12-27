@@ -244,6 +244,7 @@ export function MetaWorkspace({ backend, opened, rev, onBack, onChanged }: { bac
       )}
       {review && (
         <ReviewDialog
+          best={backend.bestCounts}
           issues={serverIssues ?? issues}
           busy={busy}
           publishes={publishes}

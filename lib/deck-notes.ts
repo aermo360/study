@@ -53,7 +53,7 @@ export function slideOutline(source: string, number: number): SlideOutline {
     .map((p) => p.replace(/\s*\n\s*/g, " ").trim())
     .filter(Boolean);
   // Tytułu szukamy poza notatkami (w notatkach też bywają słowa w rodzaju „## …”).
-  const body = source.replace(/<Notes>[\s\S]*?<\/Notes>/g, "");
+  const body = withoutNotes(source);
 
   let best: { at: number; found: Pick<SlideOutline, "kind" | "title" | "time"> } | null = null;
   for (const { re, read } of CANDIDATES) {
@@ -67,3 +67,8 @@ export function slideOutline(source: string, number: number): SlideOutline {
 }
 
 export const deckOutline = (slides: string[]): SlideOutline[] => slides.map((source, i) => slideOutline(source, i + 1));
+
+/** Slajd bez notatek prelegenta: tak dostaje go każdy, kto nie jest właścicielem prezentacji. */
+export function withoutNotes(source: string): string {
+  return source.replace(/<Notes>[\s\S]*?<\/Notes>/g, "");
+}

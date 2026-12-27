@@ -1,9 +1,9 @@
 /** Dostęp do bazy symulatora (kampanie uczniów, decyzje, ustawienia sesji). Tylko serwer. */
 import "server-only";
 import { and, asc, eq, sql } from "drizzle-orm";
-import { adCampaigns, adDecisions, adSessionConfig, gameAnswers } from "@/db/schema";
+import { adCampaigns, adDecisions, adSessionConfig } from "@/db/schema";
 import { db } from "@/lib/db";
-import { invalidateStandings } from "@/lib/game/data";
+import { recordBestPoints } from "@/lib/game/best-points";
 import type { Campaign, Decision, Grade } from "./model";
 import { campaignSchema, decisionSchema } from "./schema";
 import type { Scenario } from "./scenario-types";
@@ -129,13 +129,5 @@ export async function addDecision(campaignId: number, d: Decision): Promise<void
 
 /** Punkty ucznia za scenariusz trafiają do game_answers (task_id „ads:<scenariusz>”), więc liczą się w panelu i CSV. */
 export async function recordPoints(sessionId: number, playerId: number, scenarioId: string, grade: Grade, attempts: number): Promise<void> {
-  const now = new Date();
-  await db
-    .insert(gameAnswers)
-    .values({ playerId, taskId: `ads:${scenarioId}`, status: "solved", points: grade.points, score: grade.pct, attempts, finishedAt: now })
-    .onConflictDoUpdate({
-      target: [gameAnswers.playerId, gameAnswers.taskId],
-      set: { status: "solved", points: grade.points, score: grade.pct, attempts, finishedAt: now },
-    });
-  invalidateStandings(sessionId);
+  await recordBestPoints(sessionId, playerId, `ads:${scenarioId}`, grade, attempts);
 }

@@ -219,6 +219,7 @@ export function LinkedInWorkspace({ backend, opened, rev, onBack, onChanged }: {
 
       {review && (
         <ReviewDialog
+          best={backend.bestCounts}
           issues={serverIssues ?? issues}
           busy={busy}
           publishes={publishes}

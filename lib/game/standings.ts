@@ -6,7 +6,7 @@ import { answerClean, finished, mainTasks, worldIdsOf, type AnswerLite } from ".
 import { BOSS_TEAM_BONUS, WORLD_FIRST_BONUS, longestStreak } from "./scoring";
 import type { Task, WorldId } from "./types";
 
-export type PlayerLite = { id: number; teamId: number; nickname: string; emoji: string; kicked: boolean };
+export type PlayerLite = { id: number; teamId: number; nickname: string; emoji: string; kicked: boolean; createdAt?: Date };
 export type TeamLite = { id: number; name: string; emoji: string; position: number };
 export type SessionAnswer = AnswerLite & { playerId: number; points: number };
 
@@ -60,6 +60,27 @@ function worldDoneAt(tasks: Task[], answers: Map<string, AnswerLite>, world: Wor
   return new Date(last);
 }
 
+/** Kiedy gracz pokonał bossa (pierwszego), albo null. */
+function bossAt(list: SessionAnswer[], bossIds: Set<string>): number | null {
+  const times = list.filter((a) => bossIds.has(a.taskId) && a.status === "solved").map((a) => a.finishedAt?.getTime() ?? 0);
+  return times.length ? Math.min(...times) : null;
+}
+
+type Attendance = { joined: number; done: number | null };
+
+/**
+ * Najwcześniejsza chwila, w której warunek spełniali wszyscy (albo `need` z nich) obecni wtedy członkowie.
+ * Kto dołączył później, nie odbiera drużynie zdobytego bonusu (decyzja z 27.12.2026).
+ */
+function reachedAt(list: Attendance[], need: (present: number) => number): number | null {
+  const times = list.flatMap((p) => (p.done === null ? [] : [p.done])).sort((a, b) => a - b);
+  for (const at of times) {
+    const present = list.filter((p) => p.joined <= at);
+    if (present.length && present.filter((p) => p.done !== null && p.done <= at).length >= need(present.length)) return at;
+  }
+  return null;
+}
+
 export function computeStandings(
   tasks: Task[],
   teams: TeamLite[],
@@ -93,7 +114,9 @@ export function computeStandings(
 
   const members = groupBy(playerRows, (p) => p.teamId);
 
-  // Pierwsza drużyna, w której wszyscy ukończyli świat: liczy się chwila ukończenia przez ostatniego członka.
+  const joinedAt = new Map(active.map((p) => [p.id, p.createdAt?.getTime() ?? 0]));
+
+  // Pierwsza drużyna, w której wszyscy obecni ukończyli świat.
   const firstIn = new Map<number, WorldId[]>();
   for (const w of worldIds.map((id) => ({ id }))) {
     if (bossWorlds.has(w.id)) continue;
@@ -101,9 +124,11 @@ export function computeStandings(
     for (const t of teams) {
       const list = members.get(t.id) ?? [];
       if (!list.length) continue;
-      const times = list.map((p) => doneAt.get(p.id)!.get(w.id));
-      if (times.some((x) => !x)) continue;
-      const at = Math.max(...times.map((x) => x!.getTime()));
+      const at = reachedAt(
+        list.map((p) => ({ joined: joinedAt.get(p.id)!, done: doneAt.get(p.id)!.get(w.id)?.getTime() ?? null })),
+        (present) => present,
+      );
+      if (at === null) continue;
       if (!best || at < best.at) best = { team: t.id, at };
     }
     if (best) firstIn.set(best.team, [...(firstIn.get(best.team) ?? []), w.id]);
@@ -115,7 +140,11 @@ export function computeStandings(
       const list = members.get(t.id) ?? [];
       const average = list.length ? Math.round(list.reduce((s, p) => s + p.points, 0) / list.length) : 0;
       const first = firstIn.get(t.id) ?? [];
-      const bossBonus = list.length > 0 && list.filter((p) => p.bossBeaten).length >= Math.ceil(list.length / 2);
+      const bossBonus =
+        reachedAt(
+          list.map((p) => ({ joined: joinedAt.get(p.id)!, done: bossAt(byPlayer.get(p.id) ?? [], bossIds) })),
+          (present) => Math.ceil(present / 2),
+        ) !== null;
       const bonus = first.length * WORLD_FIRST_BONUS + (bossBonus ? BOSS_TEAM_BONUS : 0);
       return { id: t.id, name: t.name, emoji: t.emoji, members: list.length, average, bonus, score: average + bonus, firstIn: first, bossBonus };
     })

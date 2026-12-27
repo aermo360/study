@@ -294,6 +294,19 @@ describe("standings", () => {
     expect(p.map((x) => x.nickname)).toEqual(["Ewa", "Ola", "Jan"]);
   });
 
+  it("bonus zależy od osób obecnych przy ukończeniu świata i nie znika po dołączeniu spóźnionych", () => {
+    const joined = (id: number, min: number) => ({ id, teamId: 1, nickname: `g${id}`, emoji: "🦊", kicked: false, createdAt: at(min) });
+    const done = [a(1, "a", 100, 1), a(1, "b", 100, 5)];
+    const of = (list: ReturnType<typeof joined>[], more: SessionAnswer[] = []) => computeStandings(tasks, teams, list, [...done, ...more]).teams.find((t) => t.id === 1)!;
+    expect(of([joined(1, 0)]).firstIn).toEqual([1]);
+    expect(of([joined(1, 0), joined(2, 30)]).firstIn).toEqual([1]); // spóźniony po ukończeniu
+    expect(of([joined(1, 0), joined(2, 3)]).firstIn).toEqual([]); // był już w grze: jedna osoba nie wystarczy
+    expect(of([joined(1, 0), joined(2, 3)], [a(2, "a", 100, 6), a(2, "b", 100, 7)]).firstIn).toEqual([1]);
+    const boss = [a(1, "boss", 1000, 8)];
+    expect(of([joined(1, 0), joined(2, 30), joined(3, 31)], boss).bossBonus).toBe(true);
+    expect(of([joined(1, 0), joined(2, 3), joined(3, 3)], boss).bossBonus).toBe(false);
+  });
+
   it("przyznaje nagrody i liczy trudne pojęcia", () => {
     const awards = computeAwards(tasks, players, answers, [{ playedBy: 2 }]);
     expect(awards.find((x) => x.key === "mvp")?.nickname).toBe("Ewa");

@@ -1,5 +1,6 @@
 /** Przekłady obszaru „common” (polski tekst → przekład). Wspólne dla menedżerów reklam: raport, tabela dzienna, ocena, autozapis, panel prowadzącego, okna przeglądu, multimediów i UTM (używa ich też TikTok), ogólne przyciski. */
 export const UK: Record<string, string> = {
+  "Liczy się Twój najlepszy wynik: słabsza publikacja nie odbiera punktów.": "Зараховується твій найкращий результат: слабша публікація не забирає балів.",
   "Ograniczone przez stawkę": "Обмежено ставкою",
   "Ograniczona przez stawkę": "Обмежена ставкою",
   "Limit kosztu albo stawka jest za niska: reklama przegrywa aukcje i prawie nie wydaje budżetu.": "Ліміт вартості або ставка надто низькі: оголошення програє аукціони й майже не витрачає бюджет.",
@@ -200,6 +201,7 @@ export const UK: Record<string, string> = {
   "Następny krok": "Наступний крок",
 };
 export const RU: Record<string, string> = {
+  "Liczy się Twój najlepszy wynik: słabsza publikacja nie odbiera punktów.": "Засчитывается твой лучший результат: более слабая публикация не отнимает баллы.",
   "Ograniczone przez stawkę": "Ограничено ставкой",
   "Ograniczona przez stawkę": "Ограничена ставкой",
   "Limit kosztu albo stawka jest za niska: reklama przegrywa aukcje i prawie nie wydaje budżetu.": "Лимит стоимости или ставка слишком низкие: реклама проигрывает аукционы и почти не тратит бюджет.",

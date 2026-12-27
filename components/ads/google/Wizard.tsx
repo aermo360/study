@@ -111,7 +111,7 @@ function editTarget(section: string, row: string): [StepId, string | null] {
   return ["ads", null];
 }
 
-function Review({ draft, issues, onGo, onChange, onPublish, busy, publishes }: { draft: Campaign; issues: Issue[]; onGo: (s: StepId, target?: string | null) => void; onChange: (c: Campaign) => void; onPublish: () => void; busy: boolean; publishes: number }) {
+function Review({ best, draft, issues, onGo, onChange, onPublish, busy, publishes }: { best?: boolean; draft: Campaign; issues: Issue[]; onGo: (s: StepId, target?: string | null) => void; onChange: (c: Campaign) => void; onPublish: () => void; busy: boolean; publishes: number }) {
   const t = useTx();
   const lang = useAdsLang();
   // Wiersze w języku gracza; „Edytuj” prowadzi według polskich nazw z tej samej pozycji (summaryRows bez języka).
@@ -220,7 +220,8 @@ function Review({ draft, issues, onGo, onChange, onPublish, busy, publishes }: {
         {t("Publikacja nr {n}: {points}. Ocena liczy się z ustawień, wyniki z 7 dni emisji zobaczysz w tabelach.", {
           n: publishes + 1,
           points: publishes === 0 ? t("pełna pula punktów") : t("maks. {pct}% punktów", { pct: Math.round(Math.max(0.7, 1 - 0.1 * publishes) * 100) }),
-        })}
+        })}{" "}
+        {best && publishes > 0 && t("Liczy się Twój najlepszy wynik: słabsza publikacja nie odbiera punktów.")}
       </p>
       <div className="gg-row">
         <button type="button" className="gg-btn gg-btn--primary" disabled={busy || errors.length > 0} onClick={onPublish}>
@@ -245,6 +246,7 @@ export function Wizard({
   onPublish,
   busy,
   publishes,
+  best,
 }: {
   draft: Campaign;
   onChange: (c: Campaign) => void;
@@ -258,6 +260,7 @@ export function Wizard({
   onPublish: () => void;
   busy: boolean;
   publishes: number;
+  best?: boolean;
 }) {
   const t = useTx();
   const steps = stepLabels(t);
@@ -290,7 +293,7 @@ export function Wizard({
         {step === "aimax" && <AiMaxStep {...props} />}
         {step === "ads" && <AdsStep {...props} />}
         {step === "budget" && <BudgetStep {...props} />}
-        {step === "review" && <Review draft={draft} issues={issues} onGo={go} onChange={onChange} onPublish={onPublish} busy={busy} publishes={publishes} />}
+        {step === "review" && <Review best={best} draft={draft} issues={issues} onGo={go} onChange={onChange} onPublish={onPublish} busy={busy} publishes={publishes} />}
         <div className="gg-wizard__bar">
           <span className={`ads-save ads-save--${saveState}`}>
             {saveState === "saved" ? t("Wersja robocza zapisana") : saveState === "saving" ? t("Zapisywanie…") : saveState === "dirty" ? t("Niezapisane zmiany") : t("Nie udało się zapisać")}
