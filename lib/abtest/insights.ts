@@ -3,7 +3,9 @@
  * kiedy zatrzymywała testy, jak często intuicja zgadzała się z danymi i ilu było „fałszywych zwycięzców”.
  */
 import type { PlayState, Round } from "./model";
+import { NEEDED } from "./grade";
 import { TRUTH } from "./rounds";
+import { people, plural } from "./text";
 
 export type PlayLite = { playerId: number; state: PlayState };
 
@@ -21,7 +23,7 @@ export type RoundInsights = {
   stopDays: Array<{ day: number; right: number; wrong: number }>;
   /** Intuicja kontra dane: typ trafny/nietrafny × decyzja trafna/nietrafna. */
   intuition: { bothRight: number; dataFixed: number; dataMisled: number; bothWrong: number };
-  /** Decyzja „wariant X wygrywa” bez pokrycia w danych: zła albo przy szansie poniżej 95%. */
+  /** Ogłoszony zwycięzca bez pokrycia: szansa wybranego wariantu poniżej 95% albo test, w którym nie wolno ogłaszać wygranej. */
   falseWinners: number;
   /** Mediana szansy drugiego wariantu w chwili zatrzymania (0–100). */
   medianChance: number | null;
@@ -42,7 +44,6 @@ export function roundInsights(round: Round, plays: PlayLite[]): RoundInsights {
   const mine = plays.filter((p) => p.state.prediction !== null);
   const done = mine.filter((p) => p.state.result);
   const results = done.map((p) => p.state.result!);
-  const variantIds = new Set(round.variants.map((v) => v.id));
 
   const decisions = round.decisions.map((d) => ({ id: d.id, label: d.label, count: done.filter((p) => p.state.decision === d.id).length, right: d.id === truth.decision }));
   const predictions = round.predictions.map((d) => ({ id: d.id, label: d.label, count: mine.filter((p) => p.state.prediction === d.id).length, right: d.id === truth.prediction }));
@@ -65,9 +66,10 @@ export function roundInsights(round: Round, plays: PlayLite[]): RoundInsights {
 
   const falseWinners = done.filter((p) => {
     const d = p.state.decision ?? "";
-    if (!variantIds.has(d)) return false;
-    const r = p.state.result!;
-    return !r.correctDecision || (r.confidence !== null && r.confidence < 0.95);
+    if (truth.kind !== "race" || !truth.claims.includes(d)) return false;
+    if (truth.noWinner) return true;
+    const second = p.state.result!.pSecond ?? 0.5;
+    return (d === round.variants[0].id ? 1 - second : second) < NEEDED;
   }).length;
 
   const questions = round.questions.map((q) => {
@@ -103,15 +105,15 @@ export function talkingPoints(round: Round, ins: RoundInsights): string[] {
   const out: string[] = [];
   if (!ins.finished) return out;
   const n = ins.finished;
-  if (ins.falseWinners) out.push(`${ins.falseWinners} z ${n} osób ogłosiło zwycięzcę, którego dane nie potwierdzały (zły wariant albo szansa poniżej 95%).`);
-  if (ins.intuition.dataFixed) out.push(`${ins.intuition.dataFixed} osób typowało źle, ale dane je poprawiły: o to chodzi w testach.`);
-  if (ins.intuition.dataMisled) out.push(`${ins.intuition.dataMisled} osób miało dobrą intuicję, a mimo to podjęło złą decyzję: zapytaj, co ich przekonało.`);
+  if (ins.falseWinners) out.push(`${people(ins.falseWinners)} z ${n} ${plural(ins.falseWinners, "ogłosiła", "ogłosiły", "ogłosiło")} zwycięzcę, którego dane nie potwierdzały.`);
+  if (ins.intuition.dataFixed) out.push(`${people(ins.intuition.dataFixed)} ${plural(ins.intuition.dataFixed, "typowała", "typowały", "typowało")} źle, a mimo to ${plural(ins.intuition.dataFixed, "podjęła", "podjęły", "podjęło")} dobrą decyzję: o to chodzi w testach.`);
+  if (ins.intuition.dataMisled) out.push(`${people(ins.intuition.dataMisled)} ${plural(ins.intuition.dataMisled, "miała", "miały", "miało")} dobrą intuicję, a mimo to ${plural(ins.intuition.dataMisled, "podjęła", "podjęły", "podjęło")} złą decyzję: zapytaj, co ich przekonało.`);
   if (round.kind === "race") {
     const early = ins.stopDays.filter((d) => d.day <= 3).reduce((s, d) => s + d.right + d.wrong, 0);
-    if (early) out.push(`${early} osób zatrzymało test w pierwszych 3 dniach.`);
+    if (early) out.push(`${people(early)} ${plural(early, "zatrzymała", "zatrzymały", "zatrzymało")} test w pierwszych 3 dniach.`);
   }
   const top = [...ins.decisions].sort((a, b) => b.count - a.count)[0];
-  if (top && !top.right && top.count) out.push(`Najczęstsza decyzja była błędna: „${top.label}” (${top.count} osób).`);
+  if (top && !top.right && top.count) out.push(`Najczęstsza decyzja była błędna: „${top.label}” (${people(top.count)}).`);
   for (const q of ins.questions) if (q.rightPct !== null && q.rightPct < 60) out.push(`Pytanie „${q.label}”: tylko ${q.rightPct}% poprawnych odpowiedzi.`);
   return out;
 }

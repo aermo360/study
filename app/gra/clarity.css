@@ -92,6 +92,9 @@
   font-weight: 600;
 }
 .cl-msg--error {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   background: var(--cl-bad-soft);
 }
 .cl-msg button {

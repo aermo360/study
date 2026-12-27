@@ -14,11 +14,11 @@ export const world6: Task[] = [
     options: ["tylko człowiek", "wszyscy trzej", "człowiek i wyszukiwarka", "człowiek i czytnik ekranu"],
     answer: 0,
     whyWrong: {
-      1: "Wyszukiwarka i czytnik ekranu nie patrzą na ekran. Czytają kod HTML.",
-      2: "Wyszukiwarka to program: pobiera HTML i z niego wnioskuje, o czym jest strona. Kolorów i układu nie ocenia.",
+      1: "Czytnik ekranu czyta kod, a nie obraz na ekranie. Wyszukiwarka też opiera się na tekście i znacznikach.",
+      2: "Wyszukiwarka to program. Google potrafi wczytać stronę jak przeglądarka, ale o czym ona jest, wnioskuje z tekstu i znaczników, a nie z urody.",
       3: "Czytnik ekranu zamienia kod na mowę dla osób niewidomych. Słyszy strukturę, a nie wygląd.",
     },
-    explain: "Dwóch z trzech odbiorców w ogóle nie widzi wyglądu. Dla nich liczy się tylko to, jakich znaczników użyłeś.",
+    explain: "Czytnik ekranu nie widzi wyglądu wcale, a wyszukiwarka rozumie stronę z tekstu i znaczników. Dla nich ważne jest to, jakich znaczników użyłeś.",
     concepts: ["semantyka"],
     slide: { deck, index: 3 },
     roasts: ["Google nie doceni Twojego gradientu. Sorry."],
@@ -177,7 +177,7 @@ code { background: rgb(255, 255, 255); padding: 1px 4px; border-radius: 4px; fon
       "link-ok": "Ten link mówi dokładnie, dokąd prowadzi. Wzorowo.",
     },
     explain:
-      "To cztery z sześciu najczęstszych błędów dostępności w internecie: brak `alt`, słaby kontrast, pole bez etykiety i link, który nic nie mówi. Wszystkie naprawisz w minutę.",
+      "Trzy z nich są wśród sześciu najczęstszych błędów dostępności w internecie: brak `alt`, słaby kontrast i pole bez etykiety. Czwarty to link, który nic nie mówi. Wszystkie naprawisz w minutę.",
     concepts: ["alt", "kontrast", "linki-opisowe", "dostepnosc"],
     slide: { deck, index: 27 },
     roasts: ["Ta karta produktu przegrałaby z kartką papieru w kategorii dostępność 💀"],
@@ -384,9 +384,9 @@ code { background: rgb(255, 255, 255); padding: 1px 4px; border-radius: 4px; fon
 <img src="bluza-mgla.jpg" alt="Szara bluza oversize z kapturem, widok z przodu" width="600" height="400" loading="lazy">`,
     },
     rules: [
-      { id: "alt", kind: "attr", sel: "img", attr: "alt", pattern: ".{10,}", fail: "`alt` to {actual}. Opisz, co widać, np. kolor i krój bluzy (min. 10 znaków)." },
-      { id: "width", kind: "attr", sel: "img", attr: "width", pattern: "^\\d+$", fail: "`width`: {actual}. Podaj samą liczbę, np. `width=\"600\"`." },
-      { id: "height", kind: "attr", sel: "img", attr: "height", pattern: "^\\d+$", fail: "`height`: {actual}. Podaj samą liczbę, np. `height=\"400\"`." },
+      { id: "alt", kind: "attr", sel: "img", attr: "alt", pattern: "^(?!\\S*\\.(?:jpe?g|png|webp|gif|avif)$).{10,}", fail: "`alt` to {actual}. Opisz, co widać, np. kolor i krój bluzy (min. 10 znaków)." },
+      { id: "width", kind: "attr", sel: "img", attr: "width", pattern: "^600$", fail: "`width`: {actual}. Podaj samą liczbę: `width=\"600\"`." },
+      { id: "height", kind: "attr", sel: "img", attr: "height", pattern: "^400$", fail: "`height`: {actual}. Podaj samą liczbę: `height=\"400\"`." },
       { id: "lazy", kind: "attr", sel: "img", attr: "loading", pattern: "^lazy$", fail: "`loading`: {actual}. Ma być `loading=\"lazy\"`." },
     ],
     hints: [

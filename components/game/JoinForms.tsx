@@ -170,6 +170,7 @@ export function JoinForm({ code, teams, maxTeamSize, canCreate }: { code: string
       <button type="submit" className="gra-btn gra-btn--primary" disabled={busy || nickname.trim().length < 2}>
         {busy ? t("Dołączam…") : t("Dołączam do bitwy ⚔️")}
       </button>
+      <small className="gra-muted gra-small">{t("Po 6 miesiącach usuwamy nicki, czat i prace. Wyniki zostają bez nazwisk.")}</small>
       <button type="button" className="gra-link" onClick={() => setMode("rejoin")}>
         {t("Już grałem, mam PIN")}
       </button>

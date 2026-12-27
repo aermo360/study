@@ -67,7 +67,7 @@ export const world2: Task[] = [
       2: "`a` to nazwa znacznika (anchor, kotwica). Atrybut dopisuje się dopiero po niej.",
       3: "`</a>` to znacznik zamykający. Atrybuty siedzą tylko w otwierającym.",
     },
-    explain: "Atrybut to para nazwa=\"wartość\" w znaczniku otwierającym. `href` (hypertext reference) mówi linkowi, dokąd prowadzi, a wartość zawsze stoi w cudzysłowie.",
+    explain: "Atrybut to para nazwa=\"wartość\" w znaczniku otwierającym. `href` (hypertext reference) mówi linkowi, dokąd prowadzi, a wartość piszemy w cudzysłowie.",
     concepts: ["atrybut"],
     slide: { deck, index: 5 },
     live: { good: { html: "<p>Sprawdź nasz <a href=\"cennik.html\">Cennik</a>.</p>" }, goodLabel: "Link z atrybutem `href`" },
@@ -110,9 +110,9 @@ export const world2: Task[] = [
 <p>Uczę się z <a href="https://developer.mozilla.org/pl/" target="_blank">MDN</a>.</p>`,
     },
     rules: [
-      { id: "hobby", kind: "source", in: "html", pattern: "<a\\s[^>]*href\\s*=\\s*[\"']hobby\\.html[\"']", fail: "Nie widzę linku z `href=\"hobby.html\"`. Plik leży obok, więc wystarczy sama nazwa." },
+      { id: "hobby", kind: "source", in: "html", pattern: "<a\\s[^>]*href\\s*=\\s*[\"']?(?:\\./)?hobby\\.html[\"'\\s>]", fail: "Nie widzę linku z `href=\"hobby.html\"`. Plik leży obok, więc wystarczy sama nazwa." },
       { id: "hobby-text", kind: "text", sel: "a[href$=\"hobby.html\"]", pattern: "hobby", fail: "Klikalne ma być „moje hobby”, a link do hobby ma: {actual}." },
-      { id: "mdn", kind: "exists", sel: "a[href^=\"https://developer.mozilla.org\"]", fail: "Link do MDN musi mieć pełny adres z `https://`, bo prowadzi do cudzej strony." },
+      { id: "mdn", kind: "text", sel: "a[href^=\"https://developer.mozilla.org\"]", pattern: "mdn", fail: "Klikalne ma być słowo „MDN”. Link musi mieć pełny adres z `https://`, bo prowadzi do cudzej strony." },
       { id: "blank", kind: "attr", sel: "a[href^=\"https://\"]", attr: "target", pattern: "^_blank$", fail: "Link do MDN nie otwiera nowej karty (`target`: {actual}). Nowa karta to `target=\"_blank\"`." },
     ],
     hints: [
@@ -261,9 +261,9 @@ export const world2: Task[] = [
     rules: [
       { id: "table", kind: "exists", sel: "table", fail: "Nie widzę `<table>`." },
       { id: "caption", kind: "text", sel: "table caption", pattern: "program", fail: "Brakuje podpisu `<caption>` z tekstem „Program koncertów” zaraz po `<table>`." },
-      { id: "th", kind: "count", sel: "th", min: 3, max: 3, fail: "Komórek nagłówka `th` jest {actual}, a kolumny są trzy: dzień, godzina, wykonawca." },
+      { id: "th", kind: "count", sel: 'th:not([scope="row" i])', min: 3, max: 3, filled: true, fail: "Komórek nagłówka `th` z tekstem jest {actual}, a kolumny są trzy: dzień, godzina, wykonawca." },
       { id: "rows", kind: "count", sel: "table tr", min: 4, max: 4, fail: "Tabela ma {actual} wierszy `tr`. Potrzebny jest wiersz nagłówków i trzy wiersze koncertów." },
-      { id: "td", kind: "count", sel: "td", min: 9, max: 9, fail: "Komórek z danymi `td` jest {actual}, a powinno być 9 (3 koncerty × 3 kolumny)." },
+      { id: "td", kind: "count", sel: 'td, th[scope="row" i]', min: 9, max: 9, filled: true, fail: "Wypełnionych komórek z danymi `td` jest {actual}, a powinno być 9 (3 koncerty × 3 kolumny)." },
       { id: "no-p", kind: "absent", sel: "body > p", fail: "Koncerty nadal leżą w akapitach `<p>`. Przenieś je do tabeli." },
     ],
     hints: [

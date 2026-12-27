@@ -8,6 +8,7 @@
  * Przykłady fraz i tekstów reklam w nawiasach zostają po polsku (kampanie są na polski rynek), waluta to zł.
  */
 export const UK: Record<string, string> = {
+  "{r} km od centrum": "{r} км від центру",
   "Podgląd reklamy": "Попередній перегляд оголошення",
   "Telefon": "Телефон",
   "Komputer": "Комп’ютер",
@@ -536,6 +537,7 @@ export const UK: Record<string, string> = {
 };
 
 export const RU: Record<string, string> = {
+  "{r} km od centrum": "{r} км от центра",
   "Podgląd reklamy": "Предварительный просмотр объявления",
   "Telefon": "Телефон",
   "Komputer": "Компьютер",

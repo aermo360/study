@@ -7,7 +7,7 @@ import { gtx, type Lang, type Vars } from "../i18n";
 import type { Hit, Run } from "../model";
 import type { GtmCheck, GtmScenario, GtmStep, Journey } from "../scenario-types";
 import { cond, doc, rows, tag, trig, v } from "./build";
-import { baseContainer, CLIENT, HOME, idCheck, J_BUY1, LU } from "./lumi";
+import { baseContainer, CLIENT, HOME, idCheck, pageViewCheck, J_BUY1, LU } from "./lumi";
 
 type T = (pl: string, vars?: Vars) => string;
 const tr = (lang: Lang): T => (pl, vars) => gtx(lang, pl, vars);
@@ -74,7 +74,7 @@ function contactChecks(lang: Lang): GtmCheck[] {
     {
       id: "contact-invalid",
       label: t("Brak generate_lead przy błędzie walidacji"),
-      points: 30,
+      points: 25,
       why: t("Contact Form 7 wysyła formularz w tle. Reguła „Przesłanie formularza” uruchamia się przy każdej próbie, także z pustym e-mailem, więc GA4 pokazuje więcej leadów niż maili w skrzynce."),
       fix: t("Nie używaj reguły „Przesłanie formularza” ani zdarzeń wpcf7submit i wpcf7invalid. Tylko wpcf7mailsent oznacza wysłaną wiadomość."),
       slide: SLIDE(88),
@@ -107,11 +107,11 @@ function contactChecks(lang: Lang): GtmCheck[] {
   ];
 }
 
-function contactStart() {
+function contactStart(t: T) {
   const c = baseContainer();
   c.builtIns.push("Form ID");
   // Poprzednia agencja: lead na każdym przesłaniu dowolnego formularza.
-  c.triggers.push(trig.form("t-form", "Wszystkie formularze"));
+  c.triggers.push(trig.form("t-form", t("Wszystkie formularze")));
   c.tags.push(tag("g-lead", "GA4 - generate_lead", "ga4Event", { measurementId: "{{GA4 - identyfikator pomiaru}}", eventName: "generate_lead" }, ["t-form"]));
   return c;
 }
@@ -152,9 +152,9 @@ function contactSteps(t: T): GtmStep[] {
     },
     {
       title: t("Podgląd i publikacja"),
-      detail: [t("Podgląd: błędna próba nie wysyła nic do GA4, poprawne wysłanie wysyła jedno generate_lead."), t("Prześlij → Opublikuj.")],
+      detail: [t("Podgląd: błędna próba nie wysyła nic do GA4, poprawne wysłanie wysyła jedno generate_lead."), t("Tag Google nadal na wszystkich stronach. Prześlij → Opublikuj.")],
       hint: t("Sprawdź też newsletter na stronie głównej: tam generate_lead nie może się pojawić."),
-      checks: [],
+      checks: ["ga-pageview"],
     },
   ];
 }
@@ -191,10 +191,10 @@ export function contactForm(lang: Lang = "pl"): GtmScenario {
       ],
     },
     steps: contactSteps(t),
-    start: doc(contactStart()),
+    start: doc(contactStart(t)),
     reference: doc(contactReference()),
     journeys: [J_CONTACT_RETRY, J_CONTACT_HOME, J_CONTACT_GIVEUP, J_BUY1],
-    checks: [...contactChecks(lang), idCheck(lang, ["kontakt-poprawka", "kontakt-z-glownej"])],
+    checks: [...contactChecks(lang), idCheck(lang, ["kontakt-poprawka", "kontakt-z-glownej"]), pageViewCheck(lang, ["kontakt-poprawka", "kontakt-z-glownej"], 5, t("page_view nadal raz na każdej stronie"))],
   };
 }
 
@@ -309,7 +309,7 @@ function clarityChecks(lang: Lang): GtmCheck[] {
     {
       id: "clarity-id",
       label: t("Właściwy identyfikator projektu Clarity"),
-      points: 10,
+      points: 5,
       why: t("Z innym identyfikatorem nagrania trafią do cudzego projektu albo donikąd."),
       fix: t("Zapisz {id} w zmiennej typu „Stała” i wpisz ją w polu Clarity Project ID.", { id: CLARITY_ID }),
       test: (runs) => {
@@ -360,9 +360,9 @@ function claritySteps(t: T): GtmStep[] {
     },
     {
       title: t("Podgląd i publikacja"),
-      detail: [t("Podgląd: „Akceptuję wszystkie”, potem blog. Zakładka Clarity: jedno wczytanie na każdej stronie."), t("Prześlij → Opublikuj.")],
+      detail: [t("Podgląd: „Akceptuję wszystkie”, potem blog. Zakładka Clarity: jedno wczytanie na każdej stronie."), t("Tag Google nadal na wszystkich stronach. Prześlij → Opublikuj.")],
       hint: t("Sprawdź też „Odrzuć” i „Tylko analityczne”."),
-      checks: [],
+      checks: ["ga-pageview"],
     },
   ];
 }
@@ -375,7 +375,7 @@ export function clarityConsent(lang: Lang = "pl"): GtmScenario {
     kind: "brief",
     title: t("Microsoft Clarity tylko po zgodzie na analitykę"),
     lead: t("Dodaj Clarity z galerii szablonów tak, żeby nagrywało każdą stronę po zgodzie, także tę, na której ktoś kliknął „Akceptuję”, i nigdy bez zgody."),
-    minutes: 20,
+    minutes: 15,
     maxPoints: 100,
     ready: true,
     site: "lumi",
@@ -407,6 +407,6 @@ export function clarityConsent(lang: Lang = "pl"): GtmScenario {
     start: doc(baseContainer()),
     reference: doc(clarityReference()),
     journeys: [J_CL_ACCEPT, J_CL_REJECT, J_CL_ANALYTICS, J_CL_RETURNING, J_CL_IGNORE],
-    checks: clarityChecks(lang),
+    checks: [...clarityChecks(lang), pageViewCheck(lang, ["clarity-zgoda", "clarity-powrot"], 5, t("page_view nadal raz na każdej stronie"))],
   };
 }

@@ -25,12 +25,12 @@ export function kawiarniaBrief(variant: number, lang?: Lang): Scenario {
     minutes: 20,
     maxPoints: 60,
     ready: true,
-    client: { name: "Ziarno", industry: tx(lang, "Kawiarnia"), page, about: tx(lang, "Kawiarnia specialty przy {address} w mieście {city}, blisko {near}.", place) },
+    client: { name: "Ziarno", industry: tx(lang, "Kawiarnia"), page, about: tx(lang, "Kawiarnia specialty ({address}, {city}), blisko {near}.", place) },
     today: "2026-11-20",
     brief: {
       goal: "visits",
       paragraphs: [
-        tx(lang, "Otworzyliśmy kawiarnię przy {address} ({city}, blisko {near}). Do 10:00 pierwsza kawa jest gratis.", place),
+        tx(lang, "Otworzyliśmy kawiarnię: {address}, {city}, blisko {near}. Do 10:00 pierwsza kawa jest gratis.", place),
         tx(lang, "Chcemy, żeby przyszli ludzie, którzy mieszkają albo pracują w promieniu kilku kilometrów. Z innego końca Polski nikt do nas na kawę nie przyjedzie."),
         tx(lang, "Budżet: 30 zł dziennie przez tydzień od poniedziałku. Sklepu internetowego nie mamy, więc nic nie sprzedajemy online. Mamy stronę z mapą i menu, a na niej piksel Meta (mierzy tylko odwiedziny)."),
       ],
@@ -40,6 +40,7 @@ export function kawiarniaBrief(variant: number, lang?: Lang): Scenario {
         { label: tx(lang, "Termin"), value: tx(lang, "od 23 listopada, 7 dni") },
         { label: tx(lang, "Gdzie"), value: `${place.city}, ${city.address}` },
         { label: tx(lang, "Strona"), value: "https://kawiarnia-ziarno.pl" },
+        { label: tx(lang, "Analityka"), value: tx(lang, "Google Analytics: linki z parametrami UTM") },
       ],
       domain: "kawiarnia-ziarno.pl",
       aov: 24,

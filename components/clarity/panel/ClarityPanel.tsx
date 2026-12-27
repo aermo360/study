@@ -4,6 +4,7 @@ import { clarityConfigOf, openRounds, playsOfSession, stateOf } from "@/lib/clar
 import { roundInsights, STEP_LABEL, talkingPoints, type Bar, type StepId } from "@/lib/clarity/insights";
 import { EVIDENCE_LABEL, EVIDENCE_TABS } from "@/lib/clarity/model";
 import { roundById } from "@/lib/clarity/rounds";
+import { withoutKicked } from "@/lib/abtest/text";
 import { TRUTH } from "@/lib/clarity/truth";
 import type { GamePlayerRow } from "@/lib/game/data";
 import { teamsOf } from "@/lib/game/data";
@@ -49,10 +50,11 @@ function HBars({ rows }: { rows: Bar[] }) {
 
 /** Panel prowadzącego „Detektywa z mapą cieplną”: otwieranie spraw, odsłona na rzutniku i analityka wyborów klasy. */
 export async function ClarityPanel({ gameId, players }: { gameId: number; players: GamePlayerRow[] }) {
-  const [config, rows, teams] = await Promise.all([clarityConfigOf(gameId), playsOfSession(gameId), teamsOf(gameId)]);
+  const [config, allRows, teams] = await Promise.all([clarityConfigOf(gameId), playsOfSession(gameId), teamsOf(gameId)]);
   const open = new Set(openRounds(config));
   const rounds = config.rounds.flatMap((id) => roundById(id) ?? []);
   const active = players.filter((p) => !p.kicked);
+  const rows = withoutKicked(allRows, players);
   const byRound = new Map(rounds.map((r) => [r.id, rows.filter((x) => x.roundId === r.id).map((x) => ({ playerId: x.playerId, state: stateOf(x) }))]));
   const teamName = new Map(teams.map((t) => [t.id, `${t.emoji} ${t.name}`]));
 
@@ -93,7 +95,7 @@ export async function ClarityPanel({ gameId, players }: { gameId: number; player
                 <span className="min-w-56 flex-1">
                   <strong>{r.title}</strong> <span className="text-muted">· {r.lesson}</span>
                 </span>
-                <span className="num text-xs text-muted">{isOpen ? `🔓 ${done}/${active.length} ukończyło` : "🔒 zamknięta"}</span>
+                <span className="num text-xs text-muted">{isOpen ? `🔓 ukończyło ${done}/${active.length}` : "🔒 zamknięta"}</span>
                 {!isOpen ? (
                   <form action={setClarityUnlockedAction}>
                     <input type="hidden" name="id" value={gameId} />
@@ -137,7 +139,7 @@ export async function ClarityPanel({ gameId, players }: { gameId: number; player
                   </h3>
                   <p className="mb-3 text-sm text-muted">Prawda: {TRUTH[r.id].truth}</p>
                   <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-                    <Kpi label="Ukończyło" value={`${ins.finished}/${active.length}`} sub={`${ins.started} zaczęło`} />
+                    <Kpi label="Ukończyło" value={`${ins.finished}/${active.length}`} sub={`zaczęło: ${ins.started}`} />
                     <Kpi label="Trafny element" value={pctOr(ins.bestPct.element)} />
                     <Kpi label="Trafny sygnał" value={pctOr(ins.bestPct.signal)} />
                     <Kpi label="Trafna hipoteza" value={pctOr(ins.bestPct.hypothesis)} />
@@ -248,6 +250,12 @@ export async function ClarityPanel({ gameId, players }: { gameId: number; player
                                   {mark(res.correct.hypothesis)}
                                   {mark(res.correct.change)}
                                 </span>
+                                {s.afterReveal && (
+                                  <span className="text-xs text-accent" title="Decyzja zapisana po pokazaniu omówienia na rzutniku">
+                                    {" "}
+                                    po odsłonie
+                                  </span>
+                                )}
                               </span>
                             )}
                           </td>

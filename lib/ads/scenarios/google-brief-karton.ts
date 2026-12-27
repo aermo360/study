@@ -96,6 +96,7 @@ export function kartonBrief(variant: number, lang?: Lang): Scenario {
         { label: tx(lang, "Średnie zlecenie"), value: "900 zł" },
         { label: tx(lang, "Marża"), value: "35%" },
         { label: tx(lang, "Strona"), value: `https://${DOMAIN}` },
+        { label: tx(lang, "Atuty"), value: tx(lang, "Bezpłatna wycena, ubezpieczenie mienia, praca w soboty, faktura VAT") },
         { label: tx(lang, "Telefon"), value: city.phone },
       ],
       domain: DOMAIN,

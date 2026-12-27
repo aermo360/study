@@ -99,6 +99,32 @@ describe.skipIf(!url)("rdzeń gry przez akcje (Postgres)", () => {
     expect((await als.run(j2, () => act.rejoinGame({ code: CODE, nickname: "ola", pin: r.pin }))).ok).toBe(false);
   });
 
+  it("wyrzucony nie wraca pod nowym nickiem z tej samej przeglądarki; przywrócony i inne osoby grają", async () => {
+    const { j } = await join("Ola");
+    const again = () => als.run(j, () => act.joinGame({ code: CODE, nickname: "Nowa", emoji: "😎", teamId: team }));
+    await q("UPDATE game_players SET kicked = true");
+    expect((await again()).ok).toBe(false);
+    expect((await join("Jan")).r.ok).toBe(true);
+    expect(Number((await q("SELECT count(*)::int n FROM game_players"))[0].n)).toBe(2);
+    await q("UPDATE game_players SET kicked = false");
+    await clock("start");
+    expect((await als.run(j, () => act.nextTask(CODE, 1))).ok).toBe(true);
+  });
+
+  it("numer opcji sprzed aktualizacji nie zużywa próby, a potem właściwy numer przechodzi", async () => {
+    const { j } = await join("Ola");
+    await clock("start");
+    const { tasksOf } = await import("@/lib/game/packs/tasks");
+    const quiz = tasksOf("html").find((t) => t.type === "quiz" && t.world === 1 && !t.rematch)!;
+    const opened = await als.run(j, () => act.openTask(CODE, quiz.id));
+    if (!opened.ok || opened.state.task.type !== "quiz" || quiz.type !== "quiz") throw new Error("quiz");
+    expect((await als.run(j, () => act.submitAnswer(CODE, quiz.id, { kind: "choice", choice: quiz.answer }))).ok).toBe(false);
+    expect(await q("SELECT id FROM game_answers")).toHaveLength(0);
+    const id = opened.state.task.options.find((o) => o.text === quiz.options[quiz.answer])!.id;
+    const r = await als.run(j, () => act.submitAnswer(CODE, quiz.id, { kind: "choice", choice: id }));
+    expect(r.ok && r.feedback.correct).toBe(true);
+  });
+
   it("dziesięć osób naraz nie przekracza kompletu 4 w drużynie", async () => {
     const all = await Promise.all(Array.from({ length: 10 }, (_, i) => join(`Gracz${i}`)));
     expect(all.filter((x) => x.r.ok)).toHaveLength(4);
@@ -110,7 +136,8 @@ describe.skipIf(!url)("rdzeń gry przez akcje (Postgres)", () => {
     await clock("start");
     const { tasksOf } = await import("@/lib/game/packs/tasks");
     const quiz = tasksOf("html").find((t) => t.type === "quiz" && t.world === 1 && !t.rematch)!;
-    const answer = (quiz as unknown as { answer: number }).answer;
+    const { publicId } = await import("@/lib/game/public");
+    const answer = publicId(quiz, (quiz as unknown as { answer: number }).answer);
     const res = await Promise.all(Array.from({ length: 8 }, () => als.run(j, () => act.submitAnswer(CODE, quiz.id, { kind: "choice", choice: answer }))));
     expect(res.filter((r) => r.ok)).toHaveLength(1);
     const rows = await q("SELECT points, attempts FROM game_answers");

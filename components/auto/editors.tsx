@@ -36,7 +36,7 @@ function RowsEditor({
     <div className="auto-rows">
       {rows.map((r, i) => (
         <div key={i} className="auto-rows__row">
-          <input className="gtm-input" value={r.name} placeholder={nameLabel} aria-label={nameLabel} onChange={(e) => set(i, { name: e.target.value })} />
+          <input className="gtm-input" value={r.name} placeholder={nameLabel} aria-label={nameLabel} maxLength={200} onChange={(e) => set(i, { name: e.target.value })} />
           <MapInput value={r.value} onChange={(v) => set(i, { value: v })} sources={sources} placeholder={valueLabel} ariaLabel={valueLabel} />
           <button type="button" className="gtm-icon-btn" aria-label="Usuń wiersz" onClick={() => onChange(rows.filter((_, k) => k !== i))}>
             🗑
@@ -62,7 +62,7 @@ function SchemaEditor({ rows, onChange }: { rows: ParamRow[]; onChange: (r: Para
       </div>
       {rows.map((r, i) => (
         <div key={i} className="auto-rows__row auto-rows__row--schema">
-          <input className="gtm-input" value={r.name} placeholder="np. kategoria" aria-label="Nazwa pola" onChange={(e) => set(i, { name: e.target.value.replace(/[^\p{L}\p{N}_]/gu, "") })} />
+          <input className="gtm-input" value={r.name} placeholder="np. kategoria" aria-label="Nazwa pola" maxLength={200} onChange={(e) => set(i, { name: e.target.value.replace(/[^\p{L}\p{N}_]/gu, "") })} />
           <select className="gtm-select" value={r.type ?? "text"} aria-label="Typ pola" onChange={(e) => set(i, { type: e.target.value })}>
             <option value="text">Tekst</option>
             <option value="boolean">Prawda/fałsz</option>
@@ -74,6 +74,7 @@ function SchemaEditor({ rows, onChange }: { rows: ParamRow[]; onChange: (r: Para
             placeholder={r.type === "boolean" ? "—" : "np. tak, nie"}
             disabled={r.type === "boolean"}
             aria-label="Dozwolone wartości"
+            maxLength={500}
             onChange={(e) => set(i, { values: e.target.value })}
           />
           <button type="button" className="gtm-icon-btn" aria-label="Usuń pole" onClick={() => onChange(rows.filter((_, k) => k !== i))}>
@@ -335,7 +336,7 @@ export function FilterEditor({ link, scenario, onSave, onClose }: { link: Link; 
         „lub” między grupami).
       </p>
       <Field label="Nazwa filtra" htmlFor="flt-label">
-        <input id="flt-label" className="gtm-input" value={label} onChange={(e) => setLabel(e.target.value)} placeholder="np. Pilne reklamacje" />
+        <input id="flt-label" className="gtm-input" maxLength={120} value={label} onChange={(e) => setLabel(e.target.value)} placeholder="np. Pilne reklamacje" />
       </Field>
       {groups.map((g, gi) => (
         <div key={gi} className="auto-group">
@@ -343,7 +344,7 @@ export function FilterEditor({ link, scenario, onSave, onClose }: { link: Link; 
           {g.map((c, ci) => (
             <div key={ci} className="auto-cond">
               {ci > 0 && <span className="auto-cond__and">I</span>}
-              <MapInput value={c.left} onChange={(v) => setCond(gi, ci, { left: v })} sources={sources} placeholder="np. {{2.kategoria}}" ariaLabel="Wartość z modułu" />
+              <MapInput value={c.left} onChange={(v) => setCond(gi, ci, { left: v })} sources={sources} placeholder="np. {{2.kategoria}}" ariaLabel="Wartość z modułu" max={500} />
               <select className="gtm-select" value={c.op} aria-label="Operator" onChange={(e) => setCond(gi, ci, { op: e.target.value as Condition["op"] })}>
                 {Object.entries(OP_LABELS).map(([k, l]) => (
                   <option key={k} value={k}>
@@ -352,7 +353,7 @@ export function FilterEditor({ link, scenario, onSave, onClose }: { link: Link; 
                 ))}
               </select>
               {!NO_RIGHT.has(c.op) ? (
-                <MapInput value={c.right} onChange={(v) => setCond(gi, ci, { right: v })} sources={sources} placeholder="np. reklamacja" ariaLabel="Porównywana wartość" />
+                <MapInput value={c.right} onChange={(v) => setCond(gi, ci, { right: v })} sources={sources} placeholder="np. reklamacja" ariaLabel="Porównywana wartość" max={500} />
               ) : (
                 <span />
               )}

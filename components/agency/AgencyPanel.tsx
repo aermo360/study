@@ -6,7 +6,7 @@ import * as data from "@/lib/agency/data";
 import { agencyEvent } from "@/lib/agency/events";
 import { phaseOf } from "@/lib/agency/phase";
 import { rankingOf } from "@/lib/agency/ranking";
-import { CRISIS_EVENTS, LIMIT_RANGE, ROUNDS } from "@/lib/agency/rules";
+import { CRISIS_EVENTS, LIMIT_RANGE, ROUNDS, eventOf } from "@/lib/agency/rules";
 import { clockOf, type GameSessionRow } from "@/lib/game/data";
 
 const zl = (n: number) => `${Math.round(n).toLocaleString("pl-PL")} zł`;
@@ -42,7 +42,7 @@ export async function AgencyPanel({ session }: { session: GameSessionRow }) {
         <form action={setCrisisEvent} className="flex items-center gap-2">
           <input type="hidden" name="id" value={gameId} />
           <label className="text-muted">Kryzys w rundzie 3:</label>
-          <select name="event" aria-label="Wydarzenie w grze" defaultValue={state.crisisEvent ?? ""} className="input w-auto py-1">
+          <select name="event" aria-label="Wydarzenie w grze" key={`ev-${state.crisisEvent}`} defaultValue={eventOf(3, state.crisisEvent, gameId)!} className="input w-auto py-1">
             {CRISIS_EVENTS.map((e) => (
               <option key={e} value={e}>
                 {agencyEvent(e)?.icon} {agencyEvent(e)?.title}
@@ -104,7 +104,8 @@ export async function AgencyPanel({ session }: { session: GameSessionRow }) {
                             <strong>{clientById(k.clientId)?.name ?? k.clientId}</strong>{" "}
                             {k.status === "published" ? (
                               <span>
-                                {k.pct}% · {zl(k.earned)} · zysk klienta {zl(k.profit)}
+                                {k.pct}% · {zl(k.earned)}
+                                {rank.bonuses.has(`${k.teamId}:${k.clientId}`) && ` + ${zl(rank.bonuses.get(`${k.teamId}:${k.clientId}`)!)} „klient poleca”`} · zysk klienta {zl(k.profit)}
                                 {k.rejected > 0 && ` · odrzucone reklamy: ${k.rejected}`}
                               </span>
                             ) : (

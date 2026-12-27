@@ -39,7 +39,7 @@ export function QuizView({ task, busy, feedback, onSubmit }: ViewProps<"quiz">) 
   return (
     <div className="gra-options">
       {task.options.map((o, i) => {
-        const state = reveal ? (o.id === reveal.answer ? "ok" : o.id === chosen ? "bad" : "dim") : "";
+        const state = reveal ? (o.id === reveal.answerId ? "ok" : o.id === chosen ? "bad" : "dim") : "";
         return (
           <button
             key={o.id}
@@ -76,7 +76,7 @@ export function ColorView({ task, busy, feedback, onSubmit }: ViewProps<"color">
       )}
       <div className={`gra-options ${swatchFirst ? "" : "gra-options--grid"}`}>
         {task.options.map((o, i) => {
-          const state = reveal ? (o.id === reveal.answer ? "ok" : o.id === chosen ? "bad" : "dim") : "";
+          const state = reveal ? (o.id === reveal.answerId ? "ok" : o.id === chosen ? "bad" : "dim") : "";
           return (
             <button
               key={o.id}

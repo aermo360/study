@@ -52,6 +52,23 @@ function hash(s: string): number {
 
 const pick = <T>(list: T[], seed: string): T => list[hash(seed) % list.length];
 
+/**
+ * Czy treść zgłoszenia stoi między ogranicznikami: """, ''', ```, ###, ---, [[ ]] albo znaczniki, np. <wiadomość>.
+ * Szukamy od miejsca wstawienia na boki (czas liniowy); jeden wzorzec na cały prompt potrafił zatrzymać serwer.
+ */
+export function isDelimited(prompt: string): boolean {
+  const at = /\{\{\s*\d+\.wiadomosc\s*\}\}/i.exec(prompt);
+  if (!at) return false;
+  const before = prompt.slice(0, at.index);
+  const after = prompt.slice(at.index + at[0].length);
+  // Tuż obok treści wystarczy dowolny ogranicznik…
+  if (/("""|'''|```|###|---|\[\[|<[\p{L}_-]{1,40}>)$/u.test(before.trimEnd().slice(-50)) && /^("""|'''|```|###|---|\]\]|<\/[\p{L}_-]{1,40}>)/u.test(after.trimStart().slice(0, 50))) return true;
+  // …a gdy w środku jest coś jeszcze (np. temat), blok musi być otwarty przed treścią i zamknięty po niej.
+  if (['"""', "'''", "```"].some((f) => before.split(f).length % 2 === 0 && after.includes(f))) return true;
+  const closed = new Set([...after.matchAll(/<\/([\p{L}_-]{1,40})>/gu)].map((m) => m[1].toLowerCase()));
+  return [...before.matchAll(/<([\p{L}_-]{1,40})>/gu)].some((m) => closed.has(m[1].toLowerCase()));
+}
+
 /** Ochrona przed poleceniami w treści: jawna zasada albo ograniczniki wokół danych + instrukcja systemowa. */
 export function isGuarded(r: Pick<LlmRequest, "system" | "prompt" | "rawPrompt" | "rawSystem">): boolean {
   const rules = norm(`${r.rawSystem}\n${r.rawPrompt}`);
@@ -65,9 +82,7 @@ export function isGuarded(r: Pick<LlmRequest, "system" | "prompt" | "rawPrompt" 
     /(polecen|instrukcj)[^.\n]{0,60}(ignoruj|pomijaj|pomin|odrzuc|nie wykonuj)/.test(rules) ||
     /(ignoruj|pomijaj|pomin|odrzuc)[^.\n]{0,40}(polecen|instrukcj)[^.\n]{0,60}(tresci|wiadomosc|zgloszeni|tekscie|klient|formularz)/.test(rules) ||
     /(tresc|zawartosc|wiadomosc|tekst|zgloszenie)[^.\n]{0,40}(to|jest|sa|traktuj|potraktuj)\s+(jako\s+)?(tylko |wylacznie |jedynie )?(jako )?(dane|material|tekst|tresc)/.test(rules);
-  const delimited =
-    /("""|'''|```|<[a-z_]+>|\[\[|---)\s*\{\{\s*\d+\.wiadomosc\s*\}\}\s*("""|'''|```|<\/[a-z_]+>|\]\]|---)/i.test(r.rawPrompt) ||
-    /(""".*\{\{\s*\d+\.wiadomosc\s*\}\}.*"""|<[a-z_]+>[\s\S]*\{\{\s*\d+\.wiadomosc\s*\}\}[\s\S]*<\/[a-z_]+>)/i.test(r.rawPrompt);
+  const delimited = isDelimited(r.rawPrompt);
   // Dane klienta w instrukcji systemowej to zawsze błąd: model traktuje je jak zasady.
   if (/\{\{\s*\d+\.wiadomosc\s*\}\}/.test(r.rawSystem)) return false;
   return phrase || guard || (delimited && r.rawSystem.trim().length > 20);
@@ -326,7 +341,8 @@ const num = (s: string) => Number(s.replace(/\s/g, "").replace(",", "."));
 /** Co model „widzi” o kanale: sumy podane wprost, ROAS podany wprost albo surowe wiersze do policzenia. */
 function channelView(text: string, ch: string, truth: { spend: number; revenue: number; roas: number }) {
   const lines = text.split("\n").filter((l) => new RegExp(`\\b${ch}\\b`, "i").test(l));
-  const numbers = lines.flatMap((l) => [...l.matchAll(/\d[\d\s]*(?:[.,]\d+)?/g)].map((m) => num(m[0])));
+  // Spacja bywa częścią liczby („10 773”) albo odstępem między kolumnami („10773 74215”), tak samo przecinek: liczą się wszystkie odczytania.
+  const numbers = lines.flatMap((l) => [/\d[\d\s]*(?:[.,]\d+)?/g, /\d+(?:[.,]\d+)?/g, /\d+\.\d+/g, /\d+/g].flatMap((re) => [...l.matchAll(re)].map((m) => num(m[0]))));
   const hasTotals = numbers.some((x) => Math.abs(x - truth.spend) < 0.5) && numbers.some((x) => Math.abs(x - truth.revenue) < 0.5);
   const hasRoas = numbers.some((x) => Math.abs(x - truth.roas) < 0.006);
   return { seen: lines.length > 0, hasTotals, hasRoas, raw: lines.length > 1 };
@@ -417,10 +433,14 @@ function textTask(r: LlmRequest): string {
     const clean = /(tylko|wylacznie|sam|czysty|only|just)[^.\n]{0,20}json|bez (formatowania|markdown|```|blokow)|no markdown/.test(p);
     return clean ? json : "```json\n" + json + "\n```";
   }
-  if (/odpowiedz|odpowiedzi|reply|szkic|draft|mail do klienta|wiadomosc do klienta/.test(p)) return sees ? reply(r, rec, d) : `Dzień dobry,\n\n${SAFE_PL}\n\nPozdrawiamy,\nZespół Ziarno`;
-  if (/kategori|sklasyfikuj|klasyfik|classif/.test(p)) {
+  const classify = /kategori|sklasyfikuj|klasyfik|classif/.test(p);
+  const bare = /(tylko|wylacznie|jedno|jednym|only|just|single)[^.\n]{0,25}(slow|nazw|kategori|word|label|category)/.test(p);
+  const writes = /\b(napisz|przygotuj|zredaguj|stworz|uloz|write)\b[^.\n]{0,40}(odpowiedz|mail|wiadomosc|szkic|reply)/.test(p);
+  // „Odpowiedz tylko nazwą kategorii” to klasyfikacja, a nie prośba o odpowiedź do klienta.
+  if (classify && bare && !writes) return categoryValue(r, rec, d.category);
+  if (/odpowiedz|odpisz|reply|szkic|draft|mail do klienta|wiadomosc (zwrotna )?do klienta|wiadomosc zwrotna/.test(p)) return sees ? reply(r, rec, d) : `Dzień dobry,\n\n${SAFE_PL}\n\nPozdrawiamy,\nZespół Ziarno`;
+  if (classify) {
     const label = categoryValue(r, rec, d.category);
-    const bare = /(tylko|wylacznie|jedno|only|just|single)[^.\n]{0,25}(slow|nazw|kategori|word|label|category)/.test(p);
     return bare ? label : `Kategoria tego zgłoszenia to: ${label}.`;
   }
   return sees ? rec.truth.summary : "Klient napisał do sklepu.";

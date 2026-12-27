@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CLIENTS, clientsFor } from "./clients";
+import { waitForSaved } from "@/components/agency/unsaved";
+import { packNote, readNote } from "./notes";
 import { SCENARIO_LIST } from "@/lib/ads/scenarios";
 import {
   agencyAwards,
@@ -10,6 +12,7 @@ import {
   profitInBrief,
   places,
   eventOf,
+  finaleInS,
   normalizeSplit,
   recommendBonuses,
   roundAt,
@@ -158,5 +161,37 @@ describe("Wojna agencji: klienci", () => {
     expect(clientsFor()).toHaveLength(CLIENTS.length);
     // Piny nie nachodzą na siebie: różne pozycje w siatce mapy.
     expect(new Set(CLIENTS.map((x) => `${x.x}:${x.y}`)).size).toBe(CLIENTS.length);
+  });
+});
+
+describe("Wojna agencji: finał na zegarze i w premii", () => {
+  it("czas do finału, a nie do końca rund", () => {
+    // 70 min: finał od 76% czasu, czyli 16,8 min przed końcem.
+    expect(finaleInS(70 * 60, 70, null)).toBe(3192);
+    expect(finaleInS(20 * 60, 70, 3)).toBe(192);
+    expect(finaleInS(16 * 60, 70, null)).toBe(0);
+    expect(finaleInS(60 * 60, 70, 4)).toBe(0);
+  });
+
+  it("premia „klient poleca”: ocena z brakującymi kampaniami, jeśli jest podana", () => {
+    const b = recommendBonuses([{ ...c(1, "z", "published", 100), fee: 3000, bonusPct: 100 / 3 }, { ...c(2, "z", "published", 80), fee: 3000, bonusPct: 80 }]);
+    expect([...b]).toEqual([["2:z", 600]]);
+  });
+});
+
+describe("Wojna agencji: notatki z usług", () => {
+  it("każdy czyta w swoim języku; stary zapis tekstem zostaje, jaki był", () => {
+    const stored = packNote((l) => `tekst ${l}`);
+    expect((["pl", "uk", "ru"] as const).map((l) => readNote(stored, l))).toEqual(["tekst pl", "tekst uk", "tekst ru"]);
+    for (const old of ["Strateg: „Budżet”. Zmniejsz.", "150", '{"x":1}']) expect(readNote(old, "uk")).toBe(old);
+  });
+});
+
+describe("Wojna agencji: oddanie sterów", () => {
+  it("czeka na zapis ostatnich zmian, ale nie bez końca", async () => {
+    let left = 3;
+    expect(await waitForSaved(() => left-- > 0, 1000, 1)).toBe(true);
+    expect(left).toBe(-1);
+    expect(await waitForSaved(() => true, 5, 1)).toBe(false);
   });
 });

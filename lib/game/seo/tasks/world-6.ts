@@ -233,15 +233,15 @@ export const seoWorld6: Task[] = [
     },
     rules: [
       // Faza 1: indeksowanie
-      { id: "i-noindex", kind: "absent", sel: 'meta[name="robots"][content*="noindex" i]', fail: "Faza 1: w `<head>` nadal jest `noindex`. Z nim Google nie pokaże strony w wynikach, choćby była najlepsza na świecie." },
-      { id: "i-canonical", kind: "attr", sel: 'link[rel="canonical"]', attr: "href", pattern: "^https://szprycha\\.pl/rowery-dzieciece/szprycha-mini-20/?$", fail: "Faza 1: canonical: {actual}. Dodaj w `<head>` `<link rel=\"canonical\" href=\"https://szprycha.pl/rowery-dzieciece/szprycha-mini-20\">`." },
+      { id: "i-noindex", kind: "absent", sel: 'meta:is([name="robots" i], [name="googlebot" i]):is([content*="noindex" i], [content="none" i], [content^="none," i], [content$=",none" i], [content$=", none" i])', fail: "Faza 1: w `<head>` nadal jest `noindex`. Z nim Google nie pokaże strony w wynikach, choćby była najlepsza na świecie." },
+      { id: "i-canonical", kind: "attr", sel: 'head link[rel="canonical"]', attr: "href", pattern: "^https://szprycha\\.pl/rowery-dzieciece/szprycha-mini-20/?$", fail: "Faza 1: canonical: {actual}. Dodaj w `<head>` `<link rel=\"canonical\" href=\"https://szprycha.pl/rowery-dzieciece/szprycha-mini-20\">`." },
       // Faza 2: on-page
       { id: "o-title", kind: "text", sel: "title", pattern: "^rower dziecięcy 20 cali.*szprycha$", fail: "Faza 2: title to {actual}. Zacznij od frazy „Rower dziecięcy 20 cali”, a skończ marką „Szprycha”." },
       { id: "o-title-dlugosc", kind: "text", sel: "title", pattern: "^.{40,60}$", fail: "Faza 2: title {actual} ma złą długość. Ma mieć 40–60 znaków, czyli ok. 600 px w wynikach." },
       { id: "o-description", kind: "attr", sel: 'meta[name="description"]', attr: "content", pattern: "^.{100,160}$", fail: "Faza 2: meta description: {actual}. Dodaj `<meta name=\"description\" content=\"…\">` ze 100–160 znakami (najlepiej ok. 150–160)." },
       { id: "o-h1", kind: "count", sel: "h1", min: 1, max: 1, fail: "Faza 2: na stronie jest {actual} `<h1>`. Ma być jeden: nazwa produktu. Logo zrób zwykłym akapitem." },
       { id: "o-h1-produkt", kind: "text", sel: "h1", pattern: "mini 20", fail: "Faza 2: `<h1>` to {actual}. Nagłówek ma nazywać produkt: „Rower dziecięcy Szprycha Mini 20”." },
-      { id: "o-alt", kind: "attr", sel: "img", attr: "alt", pattern: "rower", fail: "Faza 2: zdjęcie ma `alt`: {actual}. Opisz, co na nim widać, np. „Niebieski rower dziecięcy…”." },
+      { id: "o-alt", kind: "attr", sel: "img", attr: "alt", pattern: "^(?=.*rower)\\S+(?:\\s+\\S+){2,}$", fail: "Faza 2: zdjęcie ma `alt`: {actual}. Opisz, co na nim widać, np. „Niebieski rower dziecięcy…”." },
       // Faza 3: dane strukturalne
       { id: "d-json", kind: "jsonld", fail: "Faza 3: JSON-LD ma błąd składni i Google go pominie. Sprawdź przecinki między polami, cudzysłowy i nawiasy `{ }`." },
       { id: "d-product", kind: "jsonld", type: "Product", fail: "Faza 3: zniknął `\"@type\": \"Product\"`. JSON-LD ma opisywać produkt." },

@@ -139,7 +139,7 @@ function LocationPicker({ g, setG }: { g: GoogleSettings; setG: (p: Partial<Goog
                   <select className="gg-select gg-input--sm" style={{ minWidth: 0 }} aria-label={t("Promień")} value={l.radiusKm ?? (geo.kind === "address" ? DEFAULT_PIN_KM : 0)} onChange={(e) => set(g.locations.map((x, j) => (j === i ? { id: x.id, ...(Number(e.target.value) ? { radiusKm: Number(e.target.value) } : {}) } : x)))}>
                     {(geo.kind === "address" ? PIN_RADII : CITY_RADII).map((r) => (
                       <option key={r} value={r}>
-                        {r ? `+ ${r} km` : t("tylko miasto")}
+                        {r ? t("{r} km od centrum", { r }) : t("tylko miasto")}
                       </option>
                     ))}
                   </select>

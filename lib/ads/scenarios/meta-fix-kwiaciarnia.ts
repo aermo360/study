@@ -18,7 +18,7 @@ const briefOf = (lang?: Lang): Scenario["brief"] => ({
   goal: "sales",
   paragraphs: [
     tx(lang, "Prowadzimy kwiaciarnię w Poznaniu i sprzedajemy bukiety przez sklep bukiecik.pl z dostawą tylko na terenie Poznania i okolic (do 15 km)."),
-    tx(lang, "Poprzednia agencja ustawiła nam kampanię, ale od miesiąca wydajemy pieniądze i nie ma ani jednego zamówienia. Kupują głównie osoby 22–60 lat, kobiety i mężczyźni (mężczyźni częściej na prezent)."),
+    tx(lang, "Poprzednia agencja ustawiła nam kampanię, ale podobna działała cały październik i nie przyniosła ani jednego zamówienia. Kupują głównie osoby 22–60 lat, kobiety i mężczyźni (mężczyźni częściej na prezent)."),
     tx(lang, "Budżet: 50 zł dziennie, kampania ma ruszyć od poniedziałku i trwać bez daty końca. Piksel jest zainstalowany i mierzy zakupy."),
     tx(lang, "Znajdźcie i poprawcie wszystko, co jest nie tak. Opublikujcie poprawioną kampanię."),
   ],

@@ -17,6 +17,16 @@ export function playData(round: Round, seed: number, day: number): RaceData | Ch
   return chartData(CHART_BASE[round.id], seed);
 }
 
+/**
+ * Runda w wersji gracza. Lista decyzji i pytania przychodzą po typie „na oko”, a nazwa pułapki („SRM”, „interakcja”)
+ * i slajd z rozwiązaniem dopiero po decyzji: wcześniej zdradzałyby odpowiedź.
+ */
+export function shownRound(round: Round, state: PlayState): Round {
+  if (state.result) return round;
+  const before = state.prediction === null;
+  return { ...round, lesson: "", slide: undefined, decisions: before ? [] : round.decisions, questions: before ? [] : round.questions };
+}
+
 export function gradePlay(round: Round, state: PlayState, seed: number): RoundResult {
   if (round.kind === "race") return gradeRace(round, TRUTH[round.id] as RaceTruth, state, raceData(round, TRUTH[round.id] as RaceTruth, seed, state.day));
   return gradeChart(round, TRUTH[round.id] as ChartTruth, state, chartData(CHART_BASE[round.id], seed));

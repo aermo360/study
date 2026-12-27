@@ -10,7 +10,7 @@ import * as data from "@/lib/auto/data";
 import { validateScenario } from "@/lib/auto/engine";
 import { gradeDoc, progressOf, withPublishPenalty } from "@/lib/auto/grade";
 import { tryGuarded } from "@/lib/guarded";
-import { parseDoc, versionMetaSchema } from "@/lib/auto/schema";
+import { docProblem, parseDoc, versionMetaSchema } from "@/lib/auto/schema";
 import { publicAutoScenario, type AutoScenario } from "@/lib/auto/scenario-types";
 import { AUTO_SCENARIO_LIST, autoScenario } from "@/lib/auto/scenarios";
 import { CODE_RE } from "@/lib/game/clock";
@@ -89,7 +89,7 @@ export async function autoSave(code: string, scenarioId: string, revision: numbe
   const s = scenarioOf(ctx, scenarioId);
   if (!s) return missing();
   const doc = parseDoc(draft);
-  if (!doc) return fail("Nie udało się zapisać: nieprawidłowe dane scenariusza.");
+  if (!doc) return fail(`Nie udało się zapisać. ${docProblem(draft) ?? "Nieprawidłowe dane scenariusza."}`);
   const rev = Number.isInteger(revision) ? revision : -1;
   const row = await data.ensureWorkspace(ctx.session.id, ctx.player.id, s);
   const next = await data.saveAutoDraft(row.id, rev, doc);
@@ -110,7 +110,7 @@ export async function autoPublish(code: string, scenarioId: string, draft: unkno
   if (!s) return missing();
   const doc = parseDoc(draft);
   const m = versionMetaSchema.safeParse(meta);
-  if (!doc || !m.success) return fail("Nieprawidłowe dane scenariusza.");
+  if (!doc || !m.success) return fail(docProblem(draft) ?? "Nieprawidłowe dane scenariusza.");
   const issues = validateScenario(doc.scenario).filter((i) => i.level === "error");
   if (issues.length) return { ok: false, error: "W scenariuszu są błędy: popraw je przed włączeniem.", issues };
 
@@ -159,7 +159,7 @@ export async function autoProgress(code: string, scenarioId: string, draft: unkn
   const s = scenarioOf(ctx, scenarioId);
   if (!s) return missing();
   const doc = parseDoc(draft);
-  if (!doc) return fail("Nieprawidłowe dane scenariusza.");
+  if (!doc) return fail(docProblem(draft) ?? "Nieprawidłowe dane scenariusza.");
   const graded = tryGuarded(`p${ctx.player.id}`, () => progressOf(s, doc));
   if (!graded.ok) return fail(graded.message);
   return { ok: true, steps: graded.value };

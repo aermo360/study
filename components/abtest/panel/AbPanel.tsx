@@ -3,6 +3,7 @@ import { Card, Empty } from "@/components/panel/ui";
 import { abConfigOf, openRounds, playsOfSession, stateOf } from "@/lib/abtest/data";
 import { roundInsights, talkingPoints, type RoundInsights } from "@/lib/abtest/insights";
 import { roundById, TRUTH_LINE } from "@/lib/abtest/rounds";
+import { withoutKicked } from "@/lib/abtest/text";
 import type { GamePlayerRow } from "@/lib/game/data";
 import { teamsOf } from "@/lib/game/data";
 
@@ -72,10 +73,11 @@ function StopHistogram({ ins }: { ins: RoundInsights }) {
 
 /** Panel prowadzącego „Wyścigu wariantów”: otwieranie rund, odsłona na rzutniku i analityka decyzji klasy. */
 export async function AbPanel({ gameId, players }: { gameId: number; players: GamePlayerRow[] }) {
-  const [config, rows, teams] = await Promise.all([abConfigOf(gameId), playsOfSession(gameId), teamsOf(gameId)]);
+  const [config, allRows, teams] = await Promise.all([abConfigOf(gameId), playsOfSession(gameId), teamsOf(gameId)]);
   const open = new Set(openRounds(config));
   const rounds = config.rounds.flatMap((id) => roundById(id) ?? []);
   const active = players.filter((p) => !p.kicked);
+  const rows = withoutKicked(allRows, players);
   const byRound = new Map(rounds.map((r) => [r.id, rows.filter((x) => x.roundId === r.id).map((x) => ({ playerId: x.playerId, state: stateOf(x) }))]));
   const teamName = new Map(teams.map((t) => [t.id, `${t.emoji} ${t.name}`]));
 
@@ -117,7 +119,7 @@ export async function AbPanel({ gameId, players }: { gameId: number; players: Ga
                   <strong>{r.title}</strong> <span className="text-muted">· {r.lesson}</span>
                 </span>
                 <span className="num text-xs text-muted">
-                  {isOpen ? `🔓 ${done}/${active.length} ukończyło` : "🔒 zamknięta"}
+                  {isOpen ? `🔓 ukończyło ${done}/${active.length}` : "🔒 zamknięta"}
                 </span>
                 {!isOpen ? (
                   <form action={setAbUnlockedAction}>
@@ -161,12 +163,12 @@ export async function AbPanel({ gameId, players }: { gameId: number; players: Ga
                   </h3>
                   <p className="mb-3 text-sm text-muted">Prawda: {TRUTH_LINE[r.id]}</p>
                   <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-                    <Kpi label="Ukończyło" value={`${ins.finished}/${active.length}`} sub={`${ins.started} zaczęło`} />
+                    <Kpi label="Ukończyło" value={`${ins.finished}/${active.length}`} sub={`zaczęło: ${ins.started}`} />
                     <Kpi label="Trafna decyzja" value={ins.correctDecisionPct === null ? "–" : `${ins.correctDecisionPct}%`} />
                     <Kpi label="Trafny typ na oko" value={ins.correctPredictionPct === null ? "–" : `${ins.correctPredictionPct}%`} />
                     <Kpi label="Średnio pkt" value={ins.avgPoints === null ? "–" : String(ins.avgPoints)} sub="na 100" />
                     {r.kind === "race" && <Kpi label="Śr. dzień stopu" value={ins.avgDay === null ? "–" : ins.avgDay.toLocaleString("pl-PL")} sub={`z ${r.maxDays}`} />}
-                    {r.kind === "race" && <Kpi label="Fałszywi zwycięzcy" value={String(ins.falseWinners)} sub="decyzja bez pokrycia" />}
+                    {r.kind === "race" && <Kpi label="Fałszywi zwycięzcy" value={String(ins.falseWinners)} sub="ogłoszeni bez 95% pewności" />}
                     {r.kind === "race" && <Kpi label="Mediana szansy B" value={ins.medianChance === null ? "–" : `${Math.round(ins.medianChance)}%`} sub="w chwili stopu" />}
                   </div>
                   <div className="grid gap-6 lg:grid-cols-2">
@@ -189,7 +191,7 @@ export async function AbPanel({ gameId, players }: { gameId: number; players: Ga
                           ✓ typ, ✓ decyzja: <b className="num">{ins.intuition.bothRight}</b>
                         </div>
                         <div className="rounded-lg bg-sky-soft p-2">
-                          ✗ typ, ✓ decyzja (dane poprawiły): <b className="num">{ins.intuition.dataFixed}</b>
+                          ✗ typ, ✓ decyzja: <b className="num">{ins.intuition.dataFixed}</b>
                         </div>
                         <div className="rounded-lg bg-amber-soft p-2">
                           ✓ typ, ✗ decyzja: <b className="num">{ins.intuition.dataMisled}</b>
@@ -270,6 +272,12 @@ export async function AbPanel({ gameId, players }: { gameId: number; players: Ga
                               <span title={res.lines.map((l) => `${l.label}: ${l.earned}/${l.max}`).join("\n")}>
                                 {res.correctDecision ? "✓" : "✗"} {res.points}
                                 {r.kind === "race" ? <span className="text-xs text-muted"> · d{s.day}</span> : null}
+                                {s.afterReveal && (
+                                  <span className="text-xs text-accent" title="Decyzja zapisana po pokazaniu omówienia na rzutniku">
+                                    {" "}
+                                    po odsłonie
+                                  </span>
+                                )}
                               </span>
                             )}
                           </td>

@@ -2,6 +2,7 @@
  * Wgranie obrazka w zadaniu z plikami (symulator SEO i treści, ćwiczenie z Pomelli).
  * Przeglądarka zmniejsza obrazek przed wysłaniem; serwer sprawdza gracza, zadanie, typ po bajtach i rozmiar.
  */
+import { limitedForm } from "@/lib/limited-body";
 import { randomUUID } from "node:crypto";
 import * as data from "@/lib/content/data";
 import { cleanName, imageMime } from "@/lib/content/files";
@@ -24,14 +25,13 @@ export async function POST(req: Request, ctx: RouteContext<"/gra/[code]/plik">) 
   if (status !== "running") return fail(status === "finished" ? "Prowadzący zakończył grę. Wyniki zostały zapisane." : "Teraz nie można wgrywać plików: poczekaj na prowadzącego.", 409);
   if (!takeAttempt(`content-file:${player.id}`, 20, 60_000)) return fail("Za dużo plików naraz. Odczekaj minutę.", 429);
 
-  const len = Number(req.headers.get("content-length") ?? 0);
-  if (len > MAX_UPLOAD_BYTES + 20_000) return fail("Plik jest za duży (najwyżej ok. 1 MB po zmniejszeniu).", 413);
-  let form: FormData;
+  let form: FormData | "too-large";
   try {
-    form = await req.formData();
+    form = await limitedForm(req, MAX_UPLOAD_BYTES + 20_000);
   } catch {
     return fail("Nie udało się odczytać pliku.");
   }
+  if (form === "too-large") return fail("Plik jest za duży (najwyżej ok. 1 MB po zmniejszeniu).", 413);
   const scenarioId = String(form.get("scenario") ?? "");
   const file = form.get("file");
   const config = await data.contentConfigOf(session.id);

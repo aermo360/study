@@ -1,6 +1,7 @@
 import { clarityConfigOf, openRounds, playsOfSession, stateOf } from "@/lib/clarity/data";
 import { roundInsights, STEP_LABEL, type StepId } from "@/lib/clarity/insights";
 import { roundById } from "@/lib/clarity/rounds";
+import { withoutKicked } from "@/lib/abtest/text";
 import { TRUTH } from "@/lib/clarity/truth";
 import { playersOf, standingsOf } from "@/lib/game/data";
 
@@ -12,8 +13,9 @@ const STEPS: StepId[] = ["element", "signal", "hypothesis", "change"];
  * Odświeża się co 10 s.
  */
 export async function ClarityProjector({ gameId, code, host, title }: { gameId: number; code: string; host: string; title: string }) {
-  const [config, rows, players, standings] = await Promise.all([clarityConfigOf(gameId), playsOfSession(gameId), playersOf(gameId), standingsOf(gameId, "clarity")]);
+  const [config, allRows, players, standings] = await Promise.all([clarityConfigOf(gameId), playsOfSession(gameId), playersOf(gameId), standingsOf(gameId, "clarity")]);
   const active = players.filter((p) => !p.kicked);
+  const rows = withoutKicked(allRows, players);
   const open = new Set(openRounds(config));
   const rounds = config.rounds.flatMap((id) => roundById(id) ?? []);
   const plays = (id: string) => rows.filter((x) => x.roundId === id).map((x) => ({ playerId: x.playerId, state: stateOf(x) }));

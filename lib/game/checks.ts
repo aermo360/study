@@ -25,6 +25,16 @@ export function widthsFor(rules: Rule[], extra: number[] = []): number[] {
   return [...new Set([...extra, ...rules.map((r) => r.width ?? DEFAULT_WIDTH)])].sort((a, b) => a - b);
 }
 
+/** Tekst tak, jak go widać: złamanie linii i wcięcie w kodzie to jedna spacja. */
+export function clean(text: string | null | undefined): string {
+  return (text ?? "").replace(/\s+/g, " ").trim();
+}
+
+/** Kod bez komentarzy: reguła wpisana w komentarzu nie działa, więc się nie liczy. */
+export function withoutComments(lang: "html" | "css", code: string): string {
+  return lang === "html" ? code.replace(/<!--[\s\S]*?-->/g, "") : code.replace(/\/\*[\s\S]*?\*\//g, "");
+}
+
 function all(doc: Document, sel: string): Element[] {
   return Array.from(doc.querySelectorAll(sel));
 }
@@ -80,23 +90,27 @@ function evaluate(rule: Rule, doc: Document, source: { html: string; css: string
       return { ok: n === 0, actual: String(n) };
     }
     case "count": {
-      const n = all(doc, rule.sel).length;
-      return { ok: n >= (rule.min ?? 0) && n <= (rule.max ?? Infinity), actual: String(n) };
+      const els = all(doc, rule.sel);
+      // `filled`: puste elementy nie spełniają minimum, ale do maksimum się liczą.
+      const n = rule.filled ? els.filter((el) => clean(el.textContent)).length : els.length;
+      if (n < (rule.min ?? 0)) return { ok: false, actual: String(n) };
+      return { ok: els.length <= (rule.max ?? Infinity), actual: String(els.length) };
     }
     case "attr": {
       const els = all(doc, rule.sel);
       if (!els.length) return { ok: false, actual: tr(lang, "brak elementu") };
       const re = rule.pattern ? new RegExp(rule.pattern, "i") : null;
       for (const el of els) {
-        const v = el.getAttribute(rule.attr);
+        const raw = el.getAttribute(rule.attr);
+        const v = raw === null ? null : clean(raw);
         if (v === null) return { ok: false, actual: tr(lang, "brak atrybutu") };
-        if (re ? !re.test(v) : v.trim() === "") return { ok: false, actual: v === "" ? tr(lang, "pusty") : `"${v}"` };
+        if (re ? !re.test(v) : v === "") return { ok: false, actual: v === "" ? tr(lang, "pusty") : `"${v}"` };
       }
       return { ok: true, actual: "" };
     }
     case "text": {
       const el = doc.querySelector(rule.sel);
-      const t = el?.textContent?.trim() ?? "";
+      const t = clean(el?.textContent);
       return { ok: !!el && new RegExp(rule.pattern, "i").test(t), actual: el ? `"${t.slice(0, 40)}"` : tr(lang, "brak elementu") };
     }
     case "style": {
@@ -117,6 +131,7 @@ function evaluate(rule: Rule, doc: Document, source: { html: string; css: string
     case "layout": {
       const a = doc.querySelector(rule.a)?.getBoundingClientRect();
       const b = doc.querySelector(rule.b)?.getBoundingClientRect();
+      const box = doc.querySelector(rule.a)?.parentElement?.getBoundingClientRect();
       if (!a || !b) return { ok: false, actual: tr(lang, "brak elementu") };
       const ok = {
         leftOf: a.right <= b.left + 1,
@@ -124,11 +139,13 @@ function evaluate(rule: Rule, doc: Document, source: { html: string; css: string
         sameTop: Math.abs(a.top - b.top) <= 2,
         sameLeft: Math.abs(a.left - b.left) <= 2,
         sameWidth: Math.abs(a.width - b.width) <= 2,
+        // Dwa elementy rozsunięte do brzegów wspólnego rodzica (z zapasem na jego padding), niezależnie od sposobu.
+        edges: !!box && a.left - box.left <= 48 && box.right - b.right <= 48,
       }[rule.relation];
       return { ok, actual: `${Math.round(a.left)},${Math.round(a.top)} / ${Math.round(b.left)},${Math.round(b.top)}` };
     }
     case "source": {
-      const hit = new RegExp(rule.pattern, rule.flags ?? "i").test(rule.in === "html" ? source.html : source.css);
+      const hit = new RegExp(rule.pattern, rule.flags ?? "i").test(withoutComments(rule.in, source[rule.in]));
       return { ok: rule.negate ? !hit : hit, actual: "" };
     }
     case "jsonld":

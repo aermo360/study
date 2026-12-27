@@ -11,7 +11,7 @@ import { gradeDoc, progressOf, withPublishPenalty } from "@/lib/content/grade";
 import { tryGuarded } from "@/lib/guarded";
 import { publicContentScenario, type ContentScenario } from "@/lib/content/scenarios";
 import type { ContentDoc } from "@/lib/content/model";
-import { parseDoc, versionMetaSchema } from "@/lib/content/schema";
+import { docProblem, parseDoc, versionMetaSchema } from "@/lib/content/schema";
 import { contentScenario, contentSummary } from "@/lib/content/server";
 import { CODE_RE } from "@/lib/game/clock";
 import { addEvent, clockOf, currentPlayer, sessionByCode, type GamePlayerRow, type GameSessionRow } from "@/lib/game/data";
@@ -96,7 +96,7 @@ export async function contentSave(code: string, scenarioId: string, revision: nu
   const s = scenarioOf(ctx, scenarioId);
   if (!s) return missing();
   const doc = parseDoc(draft);
-  if (!doc) return fail("Nie udało się zapisać: nieprawidłowe dane pracy.");
+  if (!doc) return fail(`Nie udało się zapisać. ${docProblem(draft) ?? "Nieprawidłowe dane pracy."}`);
   const rev = Number.isInteger(revision) ? revision : -1;
   const row = await data.ensureWorkspace(ctx.session.id, ctx.player.id, s);
   const next = await data.saveContentDraft(row.id, rev, doc);
@@ -117,7 +117,7 @@ export async function contentPublish(code: string, scenarioId: string, draft: un
   if (!s) return missing();
   const parsed = parseDoc(draft);
   const m = versionMetaSchema.safeParse(meta);
-  if (!parsed || !m.success) return fail("Nieprawidłowe dane pracy.");
+  if (!parsed || !m.success) return fail(docProblem(draft) ?? "Nieprawidłowe dane pracy.");
   const doc = await withOwnFiles(ctx, s, parsed);
 
   const row = await data.ensureWorkspace(ctx.session.id, ctx.player.id, s);
@@ -165,7 +165,7 @@ export async function contentProgress(code: string, scenarioId: string, draft: u
   const s = scenarioOf(ctx, scenarioId);
   if (!s) return missing();
   const doc = parseDoc(draft);
-  if (!doc) return fail("Nieprawidłowe dane pracy.");
+  if (!doc) return fail(docProblem(draft) ?? "Nieprawidłowe dane pracy.");
   const own = await withOwnFiles(ctx, s, doc);
   const graded = tryGuarded(`p${ctx.player.id}`, () => progressOf(s, own));
   if (!graded.ok) return fail(graded.message);

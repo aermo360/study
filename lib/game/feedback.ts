@@ -7,10 +7,11 @@ import { LOSE_LINES, RETRY_LINES, STREAK_LINES, WIN_LINES, pick } from "./copy";
 import type { Lang } from "./i18n";
 import { tr } from "./i18n/ui";
 import type { Verdict } from "./judge";
+import { publicId, publicSpot } from "./public";
 import type { SlideRef, Snippet, Task } from "./types";
 
 export type Reveal =
-  | { type: "choice"; answer: number; options: string[] }
+  | { type: "choice"; answer: number; /** Numer poprawnej opcji w przeglądarce (lib/game/public.ts). */ answerId: number; options: string[] }
   | { type: "duel"; answer: string }
   | { type: "swipe"; items: { text: string; fact: boolean; ok: boolean; why: string }[] }
   | { type: "pairs"; pairs: { left: string; right: string }[] }
@@ -65,7 +66,7 @@ export function reveal(task: Task, verdict: Verdict, ctx: Pick<FeedbackContext, 
   switch (task.type) {
     case "quiz":
     case "color":
-      return { type: "choice", answer: task.answer, options: task.options };
+      return { type: "choice", answer: task.answer, answerId: publicId(task, task.answer), options: task.options };
     case "duel":
       return { type: "duel", answer: task.answer === "a" ? task.a : task.b };
     case "swipe":
@@ -86,8 +87,8 @@ export function reveal(task: Task, verdict: Verdict, ctx: Pick<FeedbackContext, 
       return {
         type: "spots",
         spots: [
-          ...Object.entries(task.spots).map(([id, why]) => ({ id, why, problem: true })),
-          ...Object.entries(task.decoys).map(([id, why]) => ({ id, why, problem: false })),
+          ...Object.entries(task.spots).map(([id, why]) => ({ id: publicSpot(task, id), why, problem: true })),
+          ...Object.entries(task.decoys).map(([id, why]) => ({ id: publicSpot(task, id), why, problem: false })),
         ],
       };
     case "code":
@@ -111,6 +112,8 @@ function whyFor(task: Task, verdict: Verdict, chosen: number | string | undefine
       const n = typeof chosen === "number" ? chosen : NaN;
       return [task.whyWrong[n] ?? task.fallbackWhy];
     }
+    case "swipe":
+      return verdict.oneSided ? [tr(lang, "Wszystkie odpowiedzi w tę samą stronę nie dają punktów. Przeczytaj stwierdzenia: są wśród nich fakty i fejki.")] : [];
     case "spot":
       return (verdict.wrong ?? []).map((l) => tr(lang, "Linia {n} jest w porządku: `{code}`.", { n: Number(l) + 1, code: task.lines[Number(l)]?.trim() ?? "undefined" }));
     case "hotspot":
@@ -136,7 +139,11 @@ export function buildFeedback(task: Task, verdict: Verdict, ctx: FeedbackContext
   };
   if (!ctx.finished) {
     // Podpowiedź „co jest jeszcze źle” dopiero od 2. próby: pierwszy błąd to szansa, żeby pomyśleć samemu.
-    return ctx.attempts >= 2 ? { ...base, wrong: verdict.wrong, missing: verdict.missing } : base;
+    // Przy klikaniu błędów wyjaśnienie wskazuje złe kliknięcie, więc też czeka.
+    const picks = task.type === "spot" || task.type === "hotspot";
+    if (ctx.attempts < 2) return picks ? { ...base, why: [] } : base;
+    const wrong = task.type === "hotspot" ? verdict.wrong?.map((id) => publicSpot(task, String(id))) : verdict.wrong;
+    return { ...base, wrong, missing: verdict.missing };
   }
   return {
     ...base,

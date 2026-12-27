@@ -99,7 +99,7 @@ describe("informacja zwrotna", () => {
     expect(f.why).toEqual(["CSS to wygląd."]);
     expect(f.explain).toContain("HTML");
     expect(f.slide).toEqual({ deck: "html-cw-1", index: 3 });
-    expect(f.reveal).toEqual({ type: "choice", answer: 0, options: ["HTML", "CSS"] });
+    expect(f.reveal).toMatchObject({ type: "choice", answer: 0, options: ["HTML", "CSS"] });
     expect(f.rematchScheduled).toBe(true);
   });
 

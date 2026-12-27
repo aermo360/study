@@ -2,6 +2,7 @@
  * Rubryka Google Ads (kampania w sieci wyszukiwania). Jak w grade.ts: liczona wyłącznie z konfiguracji,
  * a pula zapytań scenariusza służy tylko do sprawdzenia, na co kampania MOGŁABY się wyświetlić.
  */
+import { hasFullUtm } from "./utm";
 import type { Check, GradeCtx } from "./grade";
 import { none, orList, quote } from "./grade-text";
 import { overlapUsers, usersIn } from "./geo";
@@ -340,7 +341,7 @@ export const GOOGLE_CHECKS: Check[] = [
         return l === "above" ? 1 : l === "average" ? 0.6 : 0;
       });
       const lpScore = lp.reduce((a, b) => a + b, 0) / lp.length;
-      const tracking = g.autoTagging || ["utm_source", "utm_medium", "utm_campaign"].every((k) => g.urlSuffix.includes(`${k}=`));
+      const tracking = g.autoTagging || hasFullUtm("", g.urlSuffix);
       const score = 0.5 * lpScore + (tracking ? 0.5 : 0);
       return score >= 0.95
         ? { score: 1, why: tx(lang, "Każda reklama prowadzi na podstronę usługi, a kliknięcia są oznaczone (automatyczne tagowanie / UTM).") }

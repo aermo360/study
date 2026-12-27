@@ -11,7 +11,7 @@ import { gradeDoc, progressOf, withPublishPenalty } from "@/lib/content/grade";
 import { tryGuarded } from "@/lib/guarded";
 import type { ContentDoc } from "@/lib/content/model";
 import { publicContentScenario, type ContentScenario } from "@/lib/content/scenarios";
-import { parseDoc, versionMetaSchema } from "@/lib/content/schema";
+import { docProblem, parseDoc, versionMetaSchema } from "@/lib/content/schema";
 import { contentScenario } from "@/lib/content/server";
 import { takeAttempt } from "@/lib/rate-limit";
 
@@ -68,7 +68,7 @@ export async function contentSandboxPublish(id: string, draft: unknown, meta: un
   if (limited()) return { ok: false, error: "Za dużo żądań, spróbuj za chwilę." };
   const doc = parseDoc(draft);
   const m = versionMetaSchema.safeParse(meta);
-  if (!doc || !m.success) return { ok: false, error: "Nieprawidłowe dane pracy." };
+  if (!doc || !m.success) return { ok: false, error: docProblem(draft) ?? "Nieprawidłowe dane pracy." };
   const publishes = Math.max(0, Math.min(1000, Math.floor(publishesBefore) || 0)) + 1;
   const graded = tryGuarded(`sandbox:${id}`, () => gradeDoc(s, doc));
   if (!graded.ok) return { ok: false, error: graded.message };
@@ -88,7 +88,7 @@ export async function contentSandboxProgress(id: string, draft: unknown): Promis
   if (!s) return { ok: false, error: "Nie ma takiego zadania." };
   if (limited()) return { ok: false, error: "Za dużo żądań, spróbuj za chwilę." };
   const doc = parseDoc(draft);
-  if (!doc) return { ok: false, error: "Nieprawidłowe dane pracy." };
+  if (!doc) return { ok: false, error: docProblem(draft) ?? "Nieprawidłowe dane pracy." };
   const graded = tryGuarded(`sandbox:${id}`, () => progressOf(s, doc));
   if (!graded.ok) return { ok: false, error: graded.message };
   return { ok: true, steps: graded.value };

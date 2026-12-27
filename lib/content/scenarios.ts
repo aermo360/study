@@ -3,6 +3,7 @@
  * do przeglądarki trafia publicContentScenario (bez wzorca i sprawdzeń).
  */
 import type { SlideRef } from "../ads/model";
+import { meaningful } from "./analyze";
 import { ARTICLE_KEYWORD, PAA, auditArticle, auditPage, PROFILE } from "./audit";
 import { GROUP_LABELS, GROUP_PAGES, KEYWORDS, KEYWORD_ROWS } from "./keywords";
 import type { ContentDoc, DecideSection, KeywordDoc, KeywordRow, SnippetPage } from "./model";
@@ -159,11 +160,11 @@ function keywordChecks(): ContentCheck[] {
       where: "priorities",
       test: (d) => {
         const pr = kw(d).priorities.slice(0, 3);
-        const score = pr.map((p) => {
+        const score = pr.map((p, i) => {
           const k = KEYWORDS.find((x) => x.keyword === p.keyword);
-          if (!k) return 0;
+          if (!k || pr.findIndex((x) => x.keyword === p.keyword) < i) return 0;
           const base = k.value === 3 && k.kd <= 40 ? 1 : k.value >= 2 && k.kd <= 40 ? 0.6 : 0.2;
-          return p.why.trim().length >= 20 ? base : base / 2;
+          return p.why.trim().length >= 20 && meaningful(p.why) ? base : base / 2;
         });
         return score.reduce((a, b) => a + b, 0) / 3;
       },

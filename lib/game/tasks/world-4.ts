@@ -265,7 +265,7 @@ body {
     rules: [
       { id: "padding", kind: "style", sel: ".karta", prop: "padding-top", equals: "24px", fail: "Padding karty to {actual}. Na celu treść jest odsunięta od ramki o 24px." },
       { id: "padding-x", kind: "style", sel: ".karta", prop: "padding-left", equals: "24px", fail: "Padding z boku to {actual}, a powinno być 24px." },
-      { id: "border", kind: "style", sel: ".karta", prop: "border-top-width", equals: "1px", fail: "Ramka ma grubość {actual}. Na celu jest cienka: 1px." },
+      { id: "border", kind: "style", sel: ".karta", prop: "border-left-width", equals: "1px", fail: "Ramka ma grubość {actual}. Na celu jest cienka: 1px." },
       { id: "border-color", kind: "style", sel: ".karta", prop: "border-top-color", equals: "rgb(221, 221, 221)", fail: "Ramka ma kolor {actual}, a ma być `#ddd`." },
       { id: "radius", kind: "style", sel: ".karta", prop: "border-top-left-radius", equals: "16px", fail: "Zaokrąglenie rogów to {actual}. Na celu: 16px." },
       { id: "shadow", kind: "style", sel: ".karta", prop: "box-shadow", not: "none", fail: "Karta nie ma cienia. Dodaj `box-shadow`." },
@@ -434,8 +434,8 @@ h3 { margin: 8px 0 4px; }
       { id: "padding-y", kind: "style", sel: ".przycisk", prop: "padding-top", equals: "12px", fail: "Padding w pionie to {actual}, a ma być 12px." },
       { id: "padding-x", kind: "style", sel: ".przycisk", prop: "padding-left", equals: "24px", fail: "Padding w poziomie to {actual}, a ma być 24px." },
       { id: "underline", kind: "style", sel: ".przycisk", prop: "text-decoration-line", equals: "none", fail: "Link nadal jest podkreślony ({actual}). Dodaj `text-decoration: none`." },
-      { id: "hover", kind: "source", in: "css", pattern: "\\.przycisk:hover\\s*\\{[^}]*background", fail: "Brakuje reguły `.przycisk:hover` z innym tłem." },
-      { id: "transition", kind: "source", in: "css", pattern: "transition\\s*:", fail: "Zmiana koloru jest skokowa. Dodaj przyciskowi `transition`, np. `transition: background 0.2s;`." },
+      { id: "hover", kind: "source", in: "css", pattern: "(?:\\.przycisk[^\\s{},]*|&):hover\\b[^{}]*\\{[^{}]*background[\\w-]*\\s*:(?!\\s*(?:rgba?\\(\\s*31[\\s,]+111[\\s,]+92|#1f6f5c))", fail: "Brakuje reguły `.przycisk:hover` z innym tłem." },
+      { id: "transition", kind: "style", sel: ".przycisk", prop: "transition-duration", not: "0s", fail: "Zmiana koloru jest skokowa. Dodaj w regule `.przycisk` płynne przejście z czasem, np. `transition: background 0.2s;`." },
     ],
     hints: [
       "Cztery rzeczy w `.przycisk` (`display`, `padding`, `text-decoration`, `transition`) i osobna reguła `.przycisk:hover`.",

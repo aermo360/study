@@ -446,16 +446,23 @@ function num(x: string): number {
   return Number.isFinite(n) ? n : NaN;
 }
 
-/** Prosty selektor CSS: znacznik, #id, .klasa, [atrybut], [atrybut="x"], ^=, *=, $=; lista po przecinku; przodkowie pomijani. */
+/** Prosty selektor CSS: znacznik, #id, .klasa, [atrybut], [atrybut="x"], ^=, *=, $=; lista po przecinku; z przodków sprawdzana jest tylko ostatnia część. */
 export function cssMatch(selector: string, el: ElementInfo | FormInfo): boolean {
   return selector
     .split(",")
     .map((x) => x.trim())
     .filter(Boolean)
     .some((sel) => {
-      const last = sel.split(/\s+|>/).filter(Boolean).pop() ?? "";
+      const parts = selectorParts(sel);
+      const last = parts.at(-1) ?? "";
+      // „.przycisk *” to elementy wewnątrz przycisku, a na stronach demo klikalne elementy nie mają nic w środku.
+      if (last === "*" && parts.length > 1) return false;
       return compound(last, el);
     });
+}
+
+function selectorParts(sel: string): string[] {
+  return sel.split(/\s+|>/).filter(Boolean);
 }
 
 function compound(sel: string, el: ElementInfo | FormInfo): boolean {
@@ -662,6 +669,8 @@ export function safeRegex(pattern: string, flags: string): RegExp | null {
 }
 
 export function riskyRegex(pattern: string): boolean {
+  // ([a-z]+\.)* jest bezpieczne: separator nie należy do klasy przed nim, więc tekst dzieli się tylko na jeden sposób.
+  pattern = pattern.replace(/\((?:\?:)?(?:\\[wd]|\[(?:[a-zA-Z]-[a-zA-Z]|[0-9]-[0-9]|\w)+-?\])\+\\[./](?=\)[*+])\)/g, "x+");
   // grupa z kwantyfikatorem w środku, po której stoi kolejny kwantyfikator: (a+)+, (.*)*, (\w+){2,}
   return /\((?:[^()\\]|\\.)*[+*}](?:[^()\\]|\\.)*\)[+*{]/.test(pattern) || /\\[1-9]/.test(pattern);
 }
@@ -917,6 +926,8 @@ export function validateContainer(c: Container, lang: Lang = "pl"): ContainerIss
         if (/regex/i.test(cnd.op) && !safeRegex(cnd.value, "")) out.push({ level: "error", where: t("Reguła „{name}”", { name: tr.name }), message: t("„{value}” nie jest poprawnym albo bezpiecznym wyrażeniem regularnym", { value: cnd.value.slice(0, 40) }) });
         if (/css/i.test(cnd.op) && cnd.variable !== "Click Element" && cnd.variable !== "Form Element")
           out.push({ level: "warning", where: t("Reguła „{name}”", { name: tr.name }), message: t("Selektor CSS działa tylko ze zmienną Click Element albo Form Element, nie z {ref}", { ref: `{{${cnd.variable}}}` }) });
+        else if (/css/i.test(cnd.op) && cnd.value.split(",").some((x) => selectorParts(x).length > 1))
+          out.push({ level: "warning", where: t("Reguła „{name}”", { name: tr.name }), message: t("Symulator nie zna elementów nadrzędnych: w selektorze „{value}” sprawdza tylko ostatnią część, a „*” na końcu pomija", { value: cnd.value.slice(0, 40) }) });
       }
     }
   }

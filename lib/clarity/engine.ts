@@ -29,6 +29,13 @@ export function playRound(round: Round, seed: number): Round {
   };
 }
 
+/** To, co dostaje przeglądarka: hipotezy i zmiany dopiero w swoim kroku, a „czego uczy runda” po rundzie (zdradzałyby diagnozę). */
+export function shownRound(round: Round, state: PlayState, seed: number): Round {
+  const r = playRound(round, seed);
+  if (state.result) return r;
+  return { ...r, lesson: "", hypotheses: state.step >= 1 ? r.hypotheses : [], changes: state.step >= 2 ? r.changes : [] };
+}
+
 export function gradePlay(round: Round, state: PlayState, seed: number): RoundResult {
   return gradeRound(round, TRUTH[round.id], state, seed);
 }

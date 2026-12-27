@@ -2,6 +2,55 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.98.0] - 2026-12-27
+
+Migracja 0030 (tylko dodaje kolumny).
+
+### Added
+- Dane studentów znikają po 6 miesiącach bez aktywności: nicki i imiona zmieniają się w „Gracz 12”, a czat, wgrane pliki i własne teksty są usuwane. Punkty i oceny zostają. Informacja o tym jest przy dołączaniu do gry i na początku testu.
+- Kopia bazy trafia codziennie, zaszyfrowana, na drugi serwer. Nieudana kopia albo wysyłka daje alert na Telegramie.
+
+### Fixed
+- Kopia bazy sprawdza, czy zrzut jest kompletny. Wcześniej ucięty zrzut wyglądał jak udany.
+
+## [0.97.0] - 2026-12-27
+
+### Added
+- Notatki do 57 slajdów w prezentacjach 1–3 i `sma-cw-1`.
+
+### Changed
+- Prezentacje o reklamie, SEO i analityce: 36 drobnych poprawek faktów, rachunków i odesłań. Czasy na kartach zadań zgadzają się z grą.
+- Tekst w makietach na slajdach ma co najmniej 16 px.
+
+### Fixed
+- Testy: wpisane 0 punktów zostaje zerem, a odpowiedź „nie Chrome” nie przechodzi jako „Chrome”.
+- Listy źródeł i długie zdania nie wychodzą już poza slajd.
+
+## [0.96.0] - 2026-12-27
+
+Migracja 0029 (indeksy).
+
+### Added
+- Menedżer tagów: przycisk „Zacznij od nowa” i szablon Clarity.
+- Symulatory: gdy druga karta zapisała nowszą wersję, można jednym kliknięciem wrócić do swojej.
+- Wyścig wariantów i Detektyw: panel oznacza odpowiedzi oddane po odsłonięciu rundy.
+
+### Changed
+- Symulator kampanii: UTM wpisane w adres się liczą, wyłączona grupa nie blokuje publikacji, częściowe naprawy dają częściowe punkty, a koszt zlecenia w Google jest bliski celowi z briefu.
+- Wojna agencji: brakująca kampania w finale liczy się jako 0% przy premii, a usługi bez efektu są bezpłatne. Premia „klient poleca” jest widoczna u gracza, w panelu i w CSV.
+- Automatyzacje: `round()` działa jak w Make, a za długi tekst ma jasny komunikat.
+- Gry HTML i SEO: więcej poprawnych rozwiązań przechodzi, puste elementy już nie. Klikanie wszystkiego w jedną stronę daje 0 punktów.
+- Statystyki pomijają wyrzuconych graczy, a wyrzucony gracz nie wejdzie z tej samej przeglądarki pod nowym nickiem. Przywraca go odznaczenie „wyrzucony” w panelu.
+
+### Fixed
+- Równoczesne zakupy i publikacje w Wojnie agencji nie dają ujemnej kasy ani podwójnych rozliczeń.
+- Numer opcji w danych gry nie zdradza poprawnej odpowiedzi.
+- Zerwane połączenie w każdej grze daje komunikat zamiast ciszy.
+- Zmiana nazwy zmiennej w Menedżerze tagów obejmuje tabele i adresy.
+
+### Security
+- Wysyłany plik jest czytany tylko do limitu, także gdy przeglądarka nie poda rozmiaru.
+
 ## [0.95.0] - 2026-12-27
 
 ### Security

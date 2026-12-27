@@ -78,4 +78,31 @@ describe.skipIf(!url)("Wyścig wariantów (Postgres)", () => {
     await dbMod.db.delete(schema.gameSessions).where(eq(schema.gameSessions.id, s.id));
     expect((await data.playsOfSession(s.id)).length).toBe(0);
   });
+
+  it("koniec rundy zapisuje wynik i punkty razem: gdy punktów nie da się zapisać, runda zostaje otwarta", async () => {
+    const { s, p } = await setup();
+    const r = rounds.roundById("klik-czy-zakup")!;
+    const st = { ...model.EMPTY_STATE, prediction: "B", day: 14 };
+    await data.savePlay(s.id, p.id, r.id, st, null);
+    const draft = { ...st, stopped: true, decision: "B" };
+    const result = engine.gradePlay(r, draft, engine.playSeed(s.id, p.id, r.id));
+    await expect(data.finishPlay(s.id, p.id, r.id, { ...draft, result: { ...result, points: NaN } }, { day: 14 })).rejects.toThrow();
+    expect((await data.playOf(p.id, r.id))!.finishedAt).toBeNull();
+    expect(await data.finishPlay(s.id, p.id, r.id, { ...draft, result }, { day: 14 })).toBe(true);
+    // Druga karta z tym samym krokiem nic nie zmieni.
+    expect(await data.finishPlay(s.id, p.id, r.id, { ...draft, result }, { day: 14 })).toBe(false);
+    const answers = await dbMod.db.select().from(schema.gameAnswers);
+    expect(answers.map((a) => [a.taskId, a.points])).toEqual([[`ab:${r.id}`, result.points]]);
+  });
+
+  it("ślad odsłony zostaje po powrocie rzutnika do rankingu, a gracze go nie widzą", async () => {
+    const { s, t } = await setup();
+    const { feedOf } = await import("@/lib/game/data");
+    expect(await data.wasRevealed(s.id, "klik-czy-zakup")).toBe(false);
+    await data.updateAbConfig(s.id, { revealed: "klik-czy-zakup" });
+    await data.updateAbConfig(s.id, { revealed: null });
+    expect(await data.wasRevealed(s.id, "klik-czy-zakup")).toBe(true);
+    expect(await data.wasRevealed(s.id, "dostawa")).toBe(false);
+    expect([...(await feedOf(s.id, t.id)), ...(await feedOf(s.id, null))]).toEqual([]);
+  });
 });

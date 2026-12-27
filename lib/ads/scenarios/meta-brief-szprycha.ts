@@ -38,6 +38,7 @@ export function szprychaBrief(variant: number, lang?: Lang): Scenario {
         { label: tx(lang, "Marża"), value: "35%" },
         { label: tx(lang, "Koszt zakupu w zeszłym roku"), value: tx(lang, "ok. {amount}", { amount: "45 zł" }) },
         { label: tx(lang, "Strona"), value: "https://szprycha.pl/black-friday" },
+        { label: tx(lang, "Analityka"), value: tx(lang, "Google Analytics: linki z parametrami UTM") },
       ],
       domain: "szprycha.pl",
       aov: 260,

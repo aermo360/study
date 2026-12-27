@@ -78,6 +78,7 @@ const briefOf = (lang?: Lang): Scenario["brief"] => ({
     { label: tx(lang, "Średnie zlecenie"), value: "290 zł" },
     { label: tx(lang, "Marża"), value: "55%" },
     { label: tx(lang, "Strona"), value: `https://${DOMAIN}` },
+    { label: tx(lang, "Atuty"), value: tx(lang, "Dojazd w 24 h, gwarancja 6 miesięcy, wszystkie marki, płatność kartą") },
     { label: tx(lang, "Telefon"), value: PHONE },
   ],
   domain: DOMAIN,
@@ -155,7 +156,7 @@ const reference: Campaign = searchCampaign({
       { text: "Cennik napraw", line1: "Ceny podane z góry", line2: "Dojazd w cenie naprawy", url: url("/") },
     ],
     callouts: ["Dojazd w 24 h", "Gwarancja 6 miesięcy", "Wszystkie marki", "Płatność kartą"],
-    snippet: { header: "Usługi", values: ["Pralki", "Lodówki", "Zmywarki", "Suszarki"] },
+    snippet: { header: "Usługi", values: ["Pralki", "Lodówki", "Zmywarki"] },
     phone: PHONE,
   },
   adSets: [
@@ -235,7 +236,7 @@ export function agdFix(lang?: Lang): Scenario {
     client: { name: "AGD Medyk", industry: tx(lang, "Serwis AGD"), page: "AGD Medyk", about: tx(lang, "Naprawa pralek, lodówek i zmywarek u klienta w Krakowie.") },
     today: TODAY,
     brief: briefOf(lang),
-    truth: searchTruth({ geo: [{ id: "PL-KRK" }], cvr: 0.14, objectives: ["leads"] }),
+    truth: searchTruth({ geo: [{ id: "PL-KRK" }], cvr: 0.11, objectives: ["leads"] }),
     creatives: [],
     start: broken,
     reference,
@@ -245,6 +246,10 @@ export function agdFix(lang?: Lang): Scenario {
         id: "broad",
         label: tx(lang, "Same słowa w dopasowaniu przybliżonym, bez wykluczeń"),
         present: (c) => termMatches(c, m).some((x) => x.keyword && ["job", "free", "diy"].includes(x.query.intent)),
+        partly: (c) => {
+          const waste = (x: Campaign) => new Set(termMatches(x, m).filter((r) => r.keyword && ["job", "free", "diy"].includes(r.query.intent)).map((r) => r.query.text)).size;
+          return 1 - waste(c) / Math.max(1, waste(broken));
+        },
         why: tx(lang, "Słowa w dopasowaniu przybliżonym i zero wykluczeń: reklama wyświetla się na „praca serwisant agd kraków”, „naprawa pralki za darmo” i „jak samemu naprawić pralkę”. Każde takie kliknięcie to stracone pieniądze."),
         fix: tx(lang, "Zmień główne słowa na dopasowanie do wyrażenia lub ścisłe i dodaj wykluczające słowa kluczowe: praca, darmo, darmowa, jak samemu, kurs (wykluczenia nie obejmują odmian, więc „darmo” nie zablokuje „darmowa”)."),
         slide: SLIDE("rec-2", 30),

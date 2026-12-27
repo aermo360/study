@@ -1,7 +1,7 @@
 /** Baza „Wojny agencji”: stan sesji, zlecenia, kampanie zleceń ze sterami, usługi. Tylko serwer. */
 import "server-only";
-import { and, asc, eq, isNull, lt, or, sql } from "drizzle-orm";
-import { adCampaigns, agencyContracts, agencyPurchases, agencyState, gameSessions } from "@/db/schema";
+import { and, asc, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
+import { adCampaigns, agencyContracts, agencyPurchases, agencyState, gamePlayers, gameSessions } from "@/db/schema";
 import { db } from "@/lib/db";
 import type { Campaign, Grade } from "@/lib/ads/model";
 import { scenarioFor } from "@/lib/ads/scenarios";
@@ -16,6 +16,9 @@ export type AgencyStateRow = typeof agencyState.$inferSelect;
 export type ContractRow = typeof agencyContracts.$inferSelect;
 export type CampaignRow = typeof adCampaigns.$inferSelect;
 export type PurchaseRow = typeof agencyPurchases.$inferSelect;
+export type ContractPatch = Partial<Pick<ContractRow, "status" | "earned" | "pct" | "profit" | "rejected" | "split" | "retryReady">>;
+/** Baza albo trwająca transakcja. */
+type Conn = Pick<typeof db, "select" | "insert" | "update">;
 
 /** Po tylu sekundach bez sygnału stery są wolne (ktoś zamknął kartę albo odszedł od komputera). */
 export const HELM_TIMEOUT_S = 60;
@@ -55,6 +58,17 @@ export const limitsOf = (s: AgencyStateRow): Limits => ({ perClient: s.maxPerCli
 
 export const liteOf = (c: ContractRow): ContractLite => ({ teamId: c.teamId, clientId: c.clientId, status: c.status as ContractLite["status"], pct: c.pct });
 
+/** Ile kampanii każdego z tych zleceń już wystartowało (premia w finale liczy brakujące jako 0%). */
+export async function publishedCounts(contractIds: number[]): Promise<Map<number, number>> {
+  if (!contractIds.length) return new Map();
+  const rows = await db
+    .select({ id: adCampaigns.contractId, n: sql<number>`count(*)::int` })
+    .from(adCampaigns)
+    .where(and(inArray(adCampaigns.contractId, contractIds), sql`${adCampaigns.published} IS NOT NULL`))
+    .groupBy(adCampaigns.contractId);
+  return new Map(rows.map((r) => [r.id!, r.n]));
+}
+
 /** Platforma finału, jeśli to kampania klienta-bossa. */
 export function bossPlatform(scenarioId: string): BossPlatform | null {
   return (Object.keys(BOSS.scenarioIds) as BossPlatform[]).find((p) => BOSS.scenarioIds[p] === scenarioId) ?? null;
@@ -71,12 +85,24 @@ export function scenarioOfCampaign(row: Pick<CampaignRow, "scenarioId">, contrac
 }
 
 /** Finał: po zatwierdzeniu podziału budżetu powstają trzy kampanie (stery wolne: każdy bierze swoją platformę). */
-export async function createBossCampaigns(contract: ContractRow, playerId: number): Promise<void> {
+export async function createBossCampaigns(contract: ContractRow, playerId: number, conn: Conn = db): Promise<void> {
   for (const p of Object.keys(BOSS.scenarioIds) as BossPlatform[]) {
     const s = scenarioOfCampaign({ scenarioId: BOSS.scenarioIds[p] }, contract);
     if (!s) continue;
-    await db.insert(adCampaigns).values({ sessionId: contract.sessionId, playerId, scenarioId: s.id, platform: s.platform, draft: s.start, contractId: contract.id }).onConflictDoNothing();
+    await conn.insert(adCampaigns).values({ sessionId: contract.sessionId, playerId, scenarioId: s.id, platform: s.platform, draft: s.start, contractId: contract.id }).onConflictDoNothing();
   }
+}
+
+/** Zatwierdzenie podziału i trzy kampanie, raz na zlecenie: false, gdy ktoś z drużyny był szybszy. */
+export async function approveSplit(contractId: number, split: NonNullable<ContractRow["split"]>, playerId: number): Promise<boolean> {
+  return db.transaction(async (tx) => {
+    const [contract] = await tx.select().from(agencyContracts).where(eq(agencyContracts.id, contractId)).for("update");
+    const started = await tx.select({ id: adCampaigns.id }).from(adCampaigns).where(eq(adCampaigns.contractId, contractId)).limit(1);
+    if (!contract || contract.status === "dropped" || started.length) return false;
+    await tx.update(agencyContracts).set({ split, updatedAt: new Date() }).where(eq(agencyContracts.id, contractId));
+    await createBossCampaigns({ ...contract, split }, playerId, tx);
+    return true;
+  });
 }
 
 /**
@@ -89,7 +115,9 @@ export async function takeContract(sessionId: number, teamId: number, playerId: 
     // Blokada stanu sesji: równoczesne kliknięcia czekają w kolejce, a limity czytamy aktualne.
     const [state] = await tx.select().from(agencyState).where(eq(agencyState.sessionId, sessionId)).for("update");
     const all = await tx.select().from(agencyContracts).where(eq(agencyContracts.sessionId, sessionId));
-    const problem = takeProblem(client, teamId, round, all.map(liteOf), limitsOf(state), lang);
+    // Agencja, z której wszyscy odeszli, nie blokuje miejsca u klienta (tak samo liczy rankingOf).
+    const live = new Set((await tx.selectDistinct({ id: gamePlayers.teamId }).from(gamePlayers).where(and(eq(gamePlayers.sessionId, sessionId), eq(gamePlayers.kicked, false)))).map((p) => p.id));
+    const problem = takeProblem(client, teamId, round, all.filter((c) => live.has(c.teamId)).map(liteOf), limitsOf(state), lang);
     if (problem) return { error: problem };
     // Porzucone wcześniej zlecenie tego klienta wraca do gry (unikalność drużyna + klient).
     const old = all.find((c) => c.teamId === teamId && c.clientId === client.id);
@@ -113,6 +141,16 @@ export async function takeContract(sessionId: number, teamId: number, playerId: 
 
 export async function setContractStatus(id: number, status: ContractRow["status"]): Promise<void> {
   await db.update(agencyContracts).set({ status, updatedAt: new Date() }).where(eq(agencyContracts.id, id));
+}
+
+/** Porzucenie otwartego zlecenia: false, gdy w tej samej chwili zostało opublikowane. */
+export async function dropActive(id: number): Promise<boolean> {
+  const rows = await db
+    .update(agencyContracts)
+    .set({ status: "dropped", updatedAt: new Date() })
+    .where(and(eq(agencyContracts.id, id), eq(agencyContracts.status, "active")))
+    .returning({ id: agencyContracts.id });
+  return rows.length > 0;
 }
 
 export async function campaignsOfContract(contractId: number): Promise<CampaignRow[]> {
@@ -181,28 +219,47 @@ export async function resetDraft(id: number, start: Campaign): Promise<number> {
   return row.revision;
 }
 
-export async function publishCampaign(id: number, draft: Campaign, grade: Grade, marketEvent: string | null): Promise<CampaignRow> {
-  const [row] = await db
-    .update(adCampaigns)
-    .set({ marketEvent, draft, published: draft, publishedAt: new Date(), publishes: sql`${adCampaigns.publishes} + 1`, revision: sql`${adCampaigns.revision} + 1`, grade, updatedAt: new Date() })
-    .where(eq(adCampaigns.id, id))
-    .returning();
-  return row;
+/**
+ * Publikacja z rozliczeniem zlecenia w jednej transakcji, pod blokadą wiersza zlecenia: porzucenie i publikacje
+ * innych kampanii tego zlecenia czekają w kolejce. `settle` liczy wynik z aktualnych kampanii. Null = zlecenie porzucone.
+ */
+export async function publishCampaign(id: number, contractId: number, draft: Campaign, grade: Grade, marketEvent: string | null, settle: (contract: ContractRow, rows: CampaignRow[]) => ContractPatch): Promise<CampaignRow | null> {
+  return db.transaction(async (tx) => {
+    const [contract] = await tx.select().from(agencyContracts).where(eq(agencyContracts.id, contractId)).for("update");
+    if (!contract || contract.status === "dropped") return null;
+    const [row] = await tx
+      .update(adCampaigns)
+      .set({ marketEvent, draft, published: draft, publishedAt: new Date(), publishes: sql`${adCampaigns.publishes} + 1`, revision: sql`${adCampaigns.revision} + 1`, grade, updatedAt: new Date() })
+      .where(eq(adCampaigns.id, id))
+      .returning();
+    const rows = await tx.select().from(adCampaigns).where(eq(adCampaigns.contractId, contractId)).orderBy(asc(adCampaigns.id));
+    await tx.update(agencyContracts).set({ ...settle(contract, rows), updatedAt: new Date() }).where(eq(agencyContracts.id, contractId));
+    return row;
+  });
 }
 
-export async function updateContract(id: number, patch: Partial<Pick<ContractRow, "status" | "earned" | "pct" | "profit" | "rejected" | "split" | "retryReady">>): Promise<void> {
+export async function updateContract(id: number, patch: ContractPatch): Promise<void> {
   await db
     .update(agencyContracts)
     .set({ ...patch, updatedAt: new Date() })
     .where(eq(agencyContracts.id, id));
 }
 
-/** Zakup usługi: pod blokadą stanu sesji sprawdza, czy drużyna ma gotówkę. */
-export async function buy(sessionId: number, teamId: number, contractId: number, kind: PurchaseRow["kind"], cost: number, cash: () => Promise<number>, note: string | null, lang?: Lang): Promise<{ ok: true } | { error: string }> {
+/**
+ * Zakup usługi: pod blokadą stanu sesji sprawdza, czy drużyna ma gotówkę (przychód `earned` minus wszystkie zakupy).
+ * To samo drugi raz (aktywna druga szansa, identyczna podpowiedź) nic nie daje, więc nic nie kosztuje: `free`.
+ * W środku tylko zapytania przez `tx`: osobne połączenie mogłoby czekać na pulę zajętą przez kolejkę do tej blokady.
+ */
+export async function buy(sessionId: number, teamId: number, contractId: number, kind: PurchaseRow["kind"], cost: number, earned: number, note: string, lang?: Lang): Promise<{ ok: true; free?: true } | { error: string }> {
   return db.transaction(async (tx) => {
     await tx.select({ id: agencyState.sessionId }).from(agencyState).where(eq(agencyState.sessionId, sessionId)).for("update");
-    if ((await cash()) < cost) return { error: i18n.tx(lang, "Za mało gotówki w agencji. Najpierw zarób na zleceniu.") };
+    const [contract] = await tx.select({ retryReady: agencyContracts.retryReady }).from(agencyContracts).where(eq(agencyContracts.id, contractId)).for("update");
+    const mine = await tx.select().from(agencyPurchases).where(eq(agencyPurchases.teamId, teamId));
+    const repeated = kind === "retry" ? contract?.retryReady : mine.some((p) => p.contractId === contractId && p.kind === kind && p.note === note);
+    if (repeated) return { ok: true as const, free: true as const };
+    if (earned - mine.reduce((sum, p) => sum + p.cost, 0) < cost) return { error: i18n.tx(lang, "Za mało gotówki w agencji. Najpierw zarób na zleceniu.") };
     await tx.insert(agencyPurchases).values({ sessionId, teamId, contractId, kind, cost, note });
+    if (kind === "retry") await tx.update(agencyContracts).set({ retryReady: true, updatedAt: new Date() }).where(eq(agencyContracts.id, contractId));
     return { ok: true as const };
   });
 }

@@ -26,6 +26,7 @@ import * as data from "@/lib/agency/data";
 import { rankingOf } from "@/lib/agency/ranking";
 import { briefBudget } from "@/lib/ads/grade";
 import { paidPct } from "@/lib/agency/pay";
+import { packNote, readNote } from "@/lib/agency/notes";
 import { phaseOf } from "@/lib/agency/phase";
 import { agencyEvent, type AgencyEvent } from "@/lib/agency/events";
 import {
@@ -102,6 +103,8 @@ export type ContractView = {
   status: string;
   fee: number;
   earned: number;
+  /** Premia „klient poleca” w zł (0 = brak): w rankingu, ale nie w `earned`. */
+  bonus: number;
   pct: number | null;
   profit: number;
   final: boolean;
@@ -173,6 +176,7 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
         status: k.status,
         fee: k.fee,
         earned: k.earned,
+        bonus: rank.bonuses.get(`${k.teamId}:${k.clientId}`) ?? 0,
         pct: k.pct,
         profit: k.profit,
         final: cl?.round === 4,
@@ -195,7 +199,7 @@ export async function agencyHome(code: string, viewing?: number): Promise<Result
               publishes: c.publishes,
             };
           }),
-        notes: rank.purchases.filter((p) => p.contractId === k.id && p.note).map((p) => ({ kind: p.kind, note: p.note! })),
+        notes: rank.purchases.filter((p) => p.contractId === k.id && p.note).map((p) => ({ kind: p.kind, note: readNote(p.note!, ctx.lang) })),
       };
     });
   const info = ROUNDS.find((r) => r.id === round)!;
@@ -263,8 +267,7 @@ export async function dropContract(code: string, contractId: number): Promise<Re
   if (!ctx) return expired();
   const k = await data.contractById(Number(contractId));
   if (!k || k.teamId !== ctx.player.teamId) return fail(tx(ctx.lang, "To nie jest zlecenie Waszej agencji."));
-  if (k.status !== "active") return fail(tx(ctx.lang, "Opublikowanego zlecenia nie da się porzucić."));
-  await data.setContractStatus(k.id, "dropped");
+  if (!(await data.dropActive(k.id))) return fail(tx(ctx.lang, "Opublikowanego zlecenia nie da się porzucić."));
   return { ok: true };
 }
 
@@ -394,13 +397,14 @@ export async function agencyPublish(code: string, key: string, draft: unknown): 
   const issues = validateFor(own.s, parsed.data, ctx.lang);
   if (issues.some((i) => i.level === "error")) return { ok: true, outcome: { issues } };
 
-  // „Druga szansa”: ta publikacja liczy się jak pierwsza. Zapis oceny po polsku, z numerem próby (shownGrade).
-  const attempt = own.contract.retryReady ? 1 : own.row.publishes + 1;
+  // „Druga szansa”: ta poprawka liczy się jak pierwsza publikacja (przy pierwszej nie ma kary, więc szansa czeka dalej). Zapis oceny po polsku, z numerem próby (shownGrade).
+  const retry = own.contract.retryReady && own.row.publishes > 0;
+  const attempt = retry ? 1 : own.row.publishes + 1;
   const stored = { ...gradeFor(own.s, parsed.data, attempt, marketAt(ctx.event)), attempt };
-  const saved = await data.publishCampaign(own.row.id, parsed.data, stored, ctx.event);
+  const saved = await data.publishCampaign(own.row.id, own.contract.id, parsed.data, stored, ctx.event, (k, rows) => ({ ...settled(ctx, k, rows), ...(retry ? { retryReady: false } : {}) }));
+  if (!saved) return fail(tx(ctx.lang, "To nie jest kampania Waszej agencji."));
   const results = resultsOf(ctx, { ...own, row: saved })!;
   const grade = shownGrade(ctx, { ...own, row: saved })!;
-  await settleContract(ctx, own.contract);
   const teams = await teamsOf(ctx.session.id);
   const team = teams.find((t) => t.id === ctx.player.teamId);
   const client = clientById(own.contract.clientId);
@@ -414,10 +418,9 @@ export async function agencyPublish(code: string, key: string, draft: unknown): 
   return { ok: true, outcome: { grade, results, revision: saved.revision, publishes: saved.publishes } };
 }
 
-/** Przelicza wynik zlecenia z opublikowanych kampanii (przychód, ocena, zysk klienta, odrzucone reklamy). */
-async function settleContract(ctx: Ctx, contract: data.ContractRow): Promise<void> {
+/** Wynik zlecenia z opublikowanych kampanii (przychód, ocena, zysk klienta, odrzucone reklamy). */
+function settled(ctx: Ctx, contract: data.ContractRow, rows: data.CampaignRow[]): data.ContractPatch {
   const client = clientById(contract.clientId);
-  const rows = await data.campaignsOfContract(contract.id);
   let profit = 0;
   let rejected = 0;
   const pcts: (number | null)[] = [];
@@ -437,7 +440,7 @@ async function settleContract(ctx: Ctx, contract: data.ContractRow): Promise<voi
     paid.push(paidPct(row.grade, row.publishes));
   }
   const done = pcts.filter((p): p is number => p !== null);
-  if (!done.length) return;
+  if (!done.length) return {};
   const pct = Math.round(done.reduce((a, b) => a + b, 0) / done.length);
   // Gwiazdki i nagrody liczą się z oceny kampanii, a honorarium z oceny po karze za poprawki.
   const paidDone = paid.filter((p): p is number => p !== null);
@@ -446,7 +449,7 @@ async function settleContract(ctx: Ctx, contract: data.ContractRow): Promise<voi
     client?.round === 4
       ? bossEarnings(contract.fee, paid, splitScore(contract.split ?? {}), profit)
       : earningsOf(contract.fee, paidAvg, profit);
-  await data.updateContract(contract.id, { status: "published", pct, profit: Math.round(profit), rejected, earned, retryReady: false });
+  return { status: "published", pct, profit: Math.round(profit), rejected, earned };
 }
 
 /**
@@ -465,8 +468,7 @@ export async function setSplit(code: string, contractId: number, split: Partial<
   const amounts = splitAmounts(next);
   const low = belowMinimum(amounts);
   if (low.length) return fail(low.map((p) => tx(ctx.lang, "Za mało na kanał {platform}: minimum {min}. Platforma nie przyjmie tak małej kampanii.", { platform: PLATFORM_NAME[p], min: zl(ctx.lang, BOSS.minAmount[p]) })).join(" "));
-  await data.updateContract(k.id, { split: next });
-  await data.createBossCampaigns({ ...k, split: next }, ctx.player.id);
+  if (!(await data.approveSplit(k.id, next, ctx.player.id))) return fail(tx(ctx.lang, "Podział jest już zatwierdzony. Teraz konfigurujcie kampanie."));
   return { ok: true, split: next };
 }
 
@@ -479,7 +481,8 @@ const PLATFORM_NAME: Record<string, string> = { meta: "Meta", tiktok: "TikTok", 
 
 // ── Usługi agencji ───────────────────────────────────────────────────────────────
 
-export async function buyService(code: string, contractId: number, kind: string): Promise<Result<{ note: string }>> {
+/** `free` = usługa nic by nie dała (nie ma czego poprawić albo już ją macie), więc nic nie kosztuje. */
+export async function buyService(code: string, contractId: number, kind: string): Promise<Result<{ note: string; free?: true }>> {
   const ctx = await agencyContext(code);
   if (!ctx) return expired();
   const stop = blocked(ctx.session, ctx.lang);
@@ -493,23 +496,29 @@ export async function buyService(code: string, contractId: number, kind: string)
   const s = row ? data.scenarioOfCampaign(row, k, ctx.lang) : null;
   if (!row || !s) return fail(tx(ctx.lang, "To zlecenie nie ma kampanii."));
 
-  let note = "";
+  let text: (lang: Lang) => string;
   if (id === "strategist") {
     const draft = campaignSchema.safeParse(row.draft);
-    const g = draft.success ? gradeFor(s, draft.data, 1, marketAt(ctx.event), ctx.lang) : null;
-    const miss = g?.items.filter((i) => !i.ok).sort((a, b) => b.max - b.earned - (a.max - a.earned))[0];
-    note = miss ? tx(ctx.lang, "Strateg: „{label}”. {advice}", { label: miss.label, advice: miss.fix ?? miss.why }) : tx(ctx.lang, "Strateg: wersja robocza wygląda dobrze. Sprawdźcie jeszcze teksty i daty.");
+    /** Najdroższy błąd wersji roboczej; ogólna ocena („napraw konto”) dopiero, gdy nie ma już konkretnych błędów. */
+    const missIn = (lang: Lang) => {
+      const scenario = data.scenarioOfCampaign(row, k, lang);
+      const items = draft.success && scenario ? gradeFor(scenario, draft.data, 1, marketAt(ctx.event), lang).items.filter((i) => !i.ok) : [];
+      const single = items.filter((i) => i.id !== "general");
+      return (single.length ? single : items).sort((a, b) => b.max - b.earned - (a.max - a.earned))[0];
+    };
+    if (!missIn("pl")) return { ok: true, free: true, note: tx(ctx.lang, "Strateg: wersja robocza wygląda dobrze. Sprawdźcie jeszcze teksty i daty.") };
+    text = (lang) => {
+      const miss = missIn(lang)!;
+      return tx(lang, "Strateg: „{label}”. {advice}", { label: miss.label, advice: miss.fix ?? miss.why });
+    };
   } else if (id === "research") {
     const files = s.truth.bestCreatives.map((c) => creativeOf(c)?.file ?? c);
-    note = files.length
-      ? tx(ctx.lang, "Badanie rynku: najlepiej trafią materiały {files}.", { files: files.map((f) => `„${f}”`).join(", ") })
-      : tx(ctx.lang, "Badanie rynku: w tej kampanii liczą się słowa kluczowe i teksty reklam, nie obrazy.");
+    if (!files.length) return { ok: true, free: true, note: tx(ctx.lang, "Badanie rynku: w tej kampanii liczą się słowa kluczowe i teksty reklam, nie obrazy.") };
+    text = (lang) => tx(lang, "Badanie rynku: najlepiej trafią materiały {files}.", { files: files.map((f) => `„${f}”`).join(", ") });
   } else {
-    note = tx(ctx.lang, "Druga szansa: najbliższa ponowna publikacja bez kary.");
+    text = (lang) => tx(lang, "Druga szansa: najbliższa ponowna publikacja bez kary.");
   }
-  const rank = await rankingOf(ctx.session.id);
-  const r = await data.buy(ctx.session.id, k.teamId, k.id, id, SERVICES[id].cost, async () => rank.standings.find((x) => x.id === k.teamId)?.cash ?? 0, note, ctx.lang);
-  if ("error" in r) return fail(r.error);
-  if (id === "retry") await data.updateContract(k.id, { retryReady: true });
-  return { ok: true, note };
+  const earned = (await rankingOf(ctx.session.id)).standings.find((x) => x.id === k.teamId)?.earned ?? 0;
+  const r = await data.buy(ctx.session.id, k.teamId, k.id, id, SERVICES[id].cost, earned, packNote(text), ctx.lang);
+  return "error" in r ? fail(r.error) : { ...r, note: text(ctx.lang) };
 }

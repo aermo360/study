@@ -7,6 +7,8 @@
  * cel skuteczności = cel optymalizacji, Advantage+ odbiorców = automatyczne targetowanie,
  * umiejscowienia Advantage+ = automatyczne umiejscowienie, budżet kampanii Advantage+ = optymalizacja budżetu kampanii (CBO).
  */
+import { liveIssues } from "../live-issues";
+import { hasAnyUtm } from "../utm";
 import { geoOf, usersIn, within } from "../geo";
 import { tx, type Lang } from "../i18n";
 import type { Aspect, Campaign, Issue } from "../model";
@@ -285,7 +287,7 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
         if (!ad.url.trim()) err(`${q}.url`, tx(lang, "Podaj adres URL witryny."));
         else if (!validUrl(ad.url)) err(`${q}.url`, tx(lang, "Adres URL jest nieprawidłowy."));
       }
-      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z TikToka nie będzie odróżniony od innego."));
+      if (ad.url && !hasAnyUtm(ad.url, ad.urlParams)) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z TikToka nie będzie odróżniony od innego."));
       const aspects = ad.media.map((m) => (m.kind === "upload" ? m.aspect : aspectOf(m.id))).filter((x): x is Aspect => !!x);
       if (placements.includes("tiktok") && aspects.some((asp) => asp !== "9:16")) {
         warn(`${q}.media`, tx(lang, "Kanał TikToka jest pionowy (9:16). Ta kreacja wyświetli się z pasami i od razu wygląda jak reklama."));
@@ -293,8 +295,9 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
     });
   });
 
-  if (allAds(c).length > 0 && c.adSets.length > 3) {
-    const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / c.adSets.length : Math.min(...c.adSets.map((s) => s.budget?.amount ?? 0));
+  const on = c.adSets.filter((s) => s.on);
+  if (allAds(c).length > 0 && on.length > 3) {
+    const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / on.length : Math.min(...on.map((s) => s.budget?.amount ?? 0));
     if (perSet < 150) warn("adSets", tx(lang, "Wiele grup z małym budżetem: żadna nie zbierze danych, żeby wyjść z fazy nauki."));
   }
   return out;
@@ -347,5 +350,5 @@ export const tiktokPlatform: PlatformDef = {
     utm: { deck: "sma-cw-3", slide: 10 },
     special: { deck: "sma-cw-3", slide: 11 },
   },
-  validate,
+  validate: (c, today, aspectOf, lang) => liveIssues(c, validate(c, today, aspectOf, lang)),
 };

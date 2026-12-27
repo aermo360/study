@@ -318,7 +318,7 @@ export const MODULE_DEFS: Record<ModuleType, ModuleDef> = {
     type: "tools.setVars",
     app: "tools",
     label: "Ustaw zmienne / oblicz",
-    description: "Tworzy zmienne. Wartość może być działaniem: + − × ÷ i nawiasy, np. {{3.przychod}} / {{3.wydatek}}; round(x; 2) zaokrągla.",
+    description: "Tworzy zmienne. Wartość może być działaniem: + − × ÷ i nawiasy, np. {{3.przychod}} / {{3.wydatek}}; round(x) zaokrągla do całości, a round(x * 100) / 100 do dwóch miejsc po przecinku.",
     fields: [
       {
         key: "vars",

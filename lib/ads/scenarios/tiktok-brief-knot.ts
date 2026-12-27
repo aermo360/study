@@ -48,6 +48,7 @@ export function knotBrief(variant: number, lang?: Lang): Scenario {
         { label: tx(lang, "Średni koszyk"), value: "110 zł" },
         { label: tx(lang, "Marża"), value: "55%" },
         { label: tx(lang, "Strona"), value: url },
+        { label: tx(lang, "Analityka"), value: tx(lang, "Google Analytics: linki z parametrami UTM") },
       ],
       domain: DOMAIN,
       aov: 110,

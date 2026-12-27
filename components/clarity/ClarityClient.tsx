@@ -3,7 +3,10 @@
 /** Klient „Detektywa z mapą cieplną”: lista spraw (rundy odblokowuje prowadzący) i widok otwartej sprawy (stan widoku w adresie #r=…). Tylko po polsku. */
 import { useCallback, useEffect, useState } from "react";
 import { clHome, clOpen, type ClHome, type ClOpened } from "@/app/gra/clarity-actions";
+import { NETWORK_ERROR } from "@/lib/abtest/text";
 import { RoundView } from "./RoundView";
+
+const offline = () => ({ ok: false as const, error: NETWORK_ERROR });
 
 const STATUS: Record<string, string> = {
   lobby: "Czekamy na start prowadzącego",
@@ -24,7 +27,7 @@ export function ClarityClient({ code }: { code: string }) {
   const [state, setState] = useState<{ status: string; rev: number } | null>(null);
 
   const loadHome = useCallback(async () => {
-    const r = await clHome(code);
+    const r = await clHome(code).catch(offline);
     if (r.ok) setHome(r.home);
     else setError(r.error);
   }, [code]);
@@ -32,7 +35,7 @@ export function ClarityClient({ code }: { code: string }) {
   const open = useCallback(
     async (id: string | null) => {
       if (!id) return setOpened(null);
-      const r = await clOpen(code, id);
+      const r = await clOpen(code, id).catch(offline);
       if (r.ok) {
         setOpened(r.opened);
         window.scrollTo({ top: 0 });

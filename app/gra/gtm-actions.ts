@@ -105,7 +105,7 @@ export async function gtmSave(code: string, scenarioId: string, revision: number
   return { ok: true, revision: next };
 }
 
-export async function gtmPublish(code: string, scenarioId: string, draft: unknown, meta: unknown): Promise<PublishResult> {
+export async function gtmPublish(code: string, scenarioId: string, draft: unknown, meta: unknown, revision: number): Promise<PublishResult> {
   const ctx = await gtmContext(code);
   if (!ctx) return expired();
   const stop = blocked(ctx.session, ctx.lang);
@@ -120,6 +120,8 @@ export async function gtmPublish(code: string, scenarioId: string, draft: unknow
   if (issues.length && s.kind !== "utm") return { ok: false, error: gtx(ctx.lang, "W kontenerze są błędy: popraw je przed publikacją."), issues };
 
   const row = await data.ensureWorkspace(ctx.session.id, ctx.player.id, s);
+  // Stara karta albo drugi komputer: bez tego publikacja nadpisałaby nowszy szkic.
+  if (row.revision !== revision) return fail(gtx(ctx.lang, "Ta karta ma starszą wersję kontenera. Odśwież stronę (F5), sprawdź najnowszą wersję i opublikuj jeszcze raz."));
   // W bazie ocena po polsku (panel prowadzącego); uczeń dostaje ją w swoim języku.
   const sPl = scenarioOf(ctx, scenarioId, true)!;
   const graded = tryGuarded(`p${ctx.player.id}`, () => gradeDoc(sPl, doc));

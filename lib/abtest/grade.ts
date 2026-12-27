@@ -8,6 +8,7 @@
 import type { ChartData, ChartRound, ChartTruth, PlayState, RaceData, RaceRound, RaceTruth, RoundResult, ScoreLine } from "./model";
 import { TRUTH_LINE } from "./rounds";
 import { chanceBetter, cumulative } from "./stats";
+import { plural } from "./text";
 
 export const NEEDED = 0.95;
 
@@ -88,7 +89,7 @@ export function gradeRace(round: RaceRound, truth: RaceTruth, state: PlayState, 
     label: "Oszczędność budżetu",
     earned: saving,
     max: 15,
-    note: tooEarly ? `Zatrzymanie przed ${truth.minDays}. dniem to podglądanie, nie oszczędność.` : correctDecision ? `Test trwał ${day} dni (rozsądnie: do ${truth.goodDays}).` : "Punkty za oszczędność tylko przy trafnej decyzji.",
+    note: tooEarly ? `Zatrzymanie przed ${truth.minDays}. dniem to podglądanie, nie oszczędność.` : correctDecision ? `Test trwał ${day} ${plural(day, "dzień", "dni", "dni")} (rozsądnie: do ${truth.goodDays}).` : "Punkty za oszczędność tylko przy trafnej decyzji.",
   });
 
   const points = lines.reduce((s, l) => s + l.earned, 0);

@@ -31,25 +31,38 @@ function pageFacts(p: PageDoc): { score: number; detail: string } {
   return { score: unique < 40 ? 0 : problems.length ? 0.3 : 1, detail: problems.join(" · ") || "ceny i miasto się zgadzają" };
 }
 
+/** Fraza w tytule i nagłówku: także „serwis i naprawa rowerów”. */
+const SERVICE = /serwis (\w+ ){0,2}rowerow/;
+
+/** Link do naszej strony jako ścieżka: „https://szprycha.pl/kontakt” i „kontakt” to to samo co „/kontakt”. */
+function localPath(href: string): string {
+  const h = href.trim().replace(/^https?:\/\/(www\.)?szprycha\.pl(?=\/|$)/i, "").toLowerCase();
+  return /^[a-z0-9][a-z0-9/-]*$/.test(h) ? `/${h}` : h;
+}
+
+const street = (s: string) => norm(s).trim().replace(/^(ulica\s|ul\.?\s*)/, "").replace(/\s+/g, " ");
+
 const digits = (s: string) => s.replace(/\D/g, "");
 
 export function auditPage(p: PageDoc): AuditItem[] {
   const st = stats(p.body);
   const t = p.title.trim();
-  const titleChecks = [has(t.slice(0, 35), /serwis rowerow/), has(t, /szprycha/), pixelWidth(t) <= TITLE_PX, !!t && !has(t, /^strona glowna$|^home$/)];
+  const titleChecks = [has(t.slice(0, 35), SERVICE), has(t, /szprycha/), pixelWidth(t) <= TITLE_PX, !!t && !has(t, /^strona glowna$|^home$/)];
   const m = p.meta.trim();
-  const metaChecks = [m.length >= 70 && pixelWidth(m, 14) <= META_PX, has(m, /serwis|przeglad|napraw/), has(m, /umow|zadzwon|sprawdz|zarezerwuj|zapisz|zamow/)];
-  const slug = p.slug.trim();
-  const slugOk = /^\/[a-z0-9-]+$/.test(slug) && slug.includes("serwis-rowerowy") && slug.split("-").length <= 5 && !slug.includes("strona-glowna");
+  const metaChecks = [m.length >= 70 && pixelWidth(m, 14) <= META_PX, has(m, /serwis|przeglad|napraw/), has(m, /umow|\b(za)?dzwon(cie)?\b|sprawdz|rezerwuj|zapisz|zamow|zapraszamy|przyjedz|przyjdz|wpadnij|odwiedz|skorzystaj/)];
+  // Liczy się ostatni człon adresu; pełny adres, ukośnik na końcu i jeden folder (np. /uslugi/…) są w porządku.
+  const path = /^(\/[a-z0-9-]+)?\/([a-z0-9-]+)\/?$/.exec(localPath(p.slug));
+  const slug = path?.[2] ?? "";
+  const slugOk = /serwis-rowerow/.test(slug) && slug.split("-").length <= 5 && !slug.includes("strona-glowna") && !/[A-Z]/.test(p.slug);
   const h1 = st.h1;
   const imgs = st.images;
   const goodAlt = (a: string) => words(a).length >= 3 && !/^(obraz|zdjecie|img|foto|image)\b/.test(norm(a));
-  const links = st.links.map((l) => l.href);
+  const links = st.links.map((l) => localPath(l.href));
   const d = inflected(p.body, /serwis\w*\s+rower\w*/);
   const repeated = repeatedShare(p.body);
   const facts = pageFacts(p);
   const s = p.schema;
-  const schemaChecks = [s.enabled, has(s.name, /szprycha/), norm(s.street).replace(/\s/g, "") === norm(PROFILE.street).replace(/\s/g, ""), digits(s.postal) === digits(PROFILE.postal), digits(s.phone).endsWith(digits(PROFILE.phone)), norm(s.city).trim() === norm(PROFILE.city)];
+  const schemaChecks = [s.enabled, has(s.name, /szprycha/), street(s.street) === street(PROFILE.street), digits(s.postal) === digits(PROFILE.postal), digits(s.phone).endsWith(digits(PROFILE.phone)), norm(s.city).trim() === norm(PROFILE.city)];
   const share = (l: boolean[]) => l.filter(Boolean).length / l.length;
   return [
     {
@@ -85,7 +98,7 @@ export function auditPage(p: PageDoc): AuditItem[] {
       id: "h1",
       label: "Jeden nagłówek H1 z frazą",
       points: 10,
-      score: h1.length === 1 ? (has(h1[0], /serwis rowerow/) ? 1 : 0.5) : 0,
+      score: h1.length === 1 ? (has(h1[0], SERVICE) ? 1 : 0.5) : 0,
       why: "H1 to tytuł strony dla czytelnika i Google. Dwa H1 to dwa tytuły jednej strony.",
       fix: "Zostaw jeden nagłówek „# …” z frazą, np. „# Serwis rowerowy we Wrocławiu”. Pozostałe zamień na „## …”.",
       where: "editor",
@@ -199,7 +212,7 @@ export function auditArticle(a: ArticleDoc): AuditItem[] {
   const text = norm(a.body);
   const steps = st.lists.some((l) => l.kind === "ol" && l.count >= 4) || st.h2.filter((h) => /^krok|^\d/.test(norm(h))).length >= 3;
   const eeat = [/autor|autorka|napisal|mechanik szprychy/.test(text), /w naszym serwisie|z naszego doswiadczenia|widzimy|na warsztacie|nasi mechanicy|w szprysze|u nas w serwisie/.test(text), st.links.some((l) => /^https?:\/\//.test(l.href)) || /aktualizac|zaktualizowan|\b20\d\d\b/.test(text)];
-  const links = st.links.map((l) => l.href);
+  const links = st.links.map((l) => localPath(l.href));
   const d = inflected(a.body, /rower\w*\s+(\w+\s+)?zim\w*/);
   const repeated = repeatedShare(a.body);
   const share = (l: boolean[]) => l.filter(Boolean).length / l.length;

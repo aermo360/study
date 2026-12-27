@@ -135,8 +135,8 @@ export type Truth = {
   element: { best: string; full?: string[]; ok?: string[] };
   signal: { best: string; ok?: string[] };
   hypothesis: string;
-  /** Punkty (0–30) i prawdziwy efekt każdej zmiany (względna zmiana metryki testu, np. 0,14 = +14%). „skip” = nie testujemy. */
-  changes: Record<string, { score: number; uplift: number; skip?: boolean }>;
+  /** Punkty (0–30) i prawdziwy efekt każdej zmiany (względna zmiana metryki testu, np. 0,14 = +14%). „skip” = nie testujemy, „untestable” = tego nie sprawdzi test A/B strony. */
+  changes: Record<string, { score: number; uplift: number; skip?: boolean; untestable?: boolean }>;
   /** Przy „nie testujemy”: zmiana, której test pokazujemy jako „co by było”. */
   ghost?: string;
   /** Dlaczego błędne odpowiedzi są błędne (krok → id opcji → wyjaśnienie, pokazywane po rundzie). */
@@ -159,6 +159,8 @@ export type PlayState = {
   /** Zakładki dowodów, które gracz otworzył przed diagnozą. */
   seen: string[];
   result: RoundResult | null;
+  /** Ostatni krok zapisany po omówieniu sprawy na rzutniku (znacznik w panelu, bez wpływu na punkty). */
+  afterReveal?: boolean;
 };
 
 export const EMPTY_STATE: PlayState = { step: 0, element: null, signal: null, hypothesis: null, change: null, seen: [], result: null };
@@ -182,6 +184,8 @@ export type TestResult = {
   days: number;
   /** Gracz wybrał „nie testujemy”: pokazujemy test zmiany-pokusy jako „co by było”. */
   skipped: boolean;
+  /** Wybór nie zmienia strony (np. wyłączenie reklamy), więc testu A/B nie ma: liczb nie pokazujemy. */
+  untestable?: boolean;
   /** Zmiana, której test pokazujemy. */
   tested: string;
   a: TestArm;

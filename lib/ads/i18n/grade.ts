@@ -4,6 +4,11 @@
  * są tłumaczone w słownikach platform, a zapytania i teksty reklam zostają po polsku (polski rynek).
  */
 export const UK: Record<string, string> = {
+  "utm_source={source} wskazuje inną platformę: w Google Analytics ta kampania zostanie policzona jako inny kanał.": "utm_source={source} вказує на іншу платформу: у Google Analytics ця кампанія буде зарахована як інший канал.",
+  "Wpisz utm_source={source}.": "Введи utm_source={source}.",
+  "Społeczność jest trafna, ale tylko jedna: te same osoby szybko zobaczą post wiele razy i przestaną klikać.": "Спільнота влучна, але лише одна: ті самі люди швидко побачать пост багато разів і перестануть натискати.",
+  "Dodaj jeszcze 2–3 trafne społeczności (np. {wanted}).": "Додай ще 2–3 влучні спільноти (наприклад, {wanted}).",
+  "Nie było żadnej decyzji, więc nie ma czego ocenić.": "Не було жодного рішення, тож немає чого оцінювати.",
   "Te punkty rosną razem z zyskiem: na razie masz {pct}% możliwej poprawy.": "Ці бали зростають разом із прибутком: поки що маєш {pct}% можливого покращення.",
   "Stawka za kliknięcie na poziomie rynku": "Ставка за клік на рівні ринку",
   "Maksymalna stawka {cpc} zł przy typowej ok. {typical} zł za kliknięcie: reklama prawie nie wchodzi do aukcji.": "Максимальна ставка {cpc} zł за типової близько {typical} zł за клік: оголошення майже не потрапляє в аукціон.",
@@ -158,7 +163,7 @@ export const UK: Record<string, string> = {
   "Budżet idzie głównie do kanału TikToka, gdzie ludzie kupują, a nie do przypadkowych kliknięć w aplikacjach partnerskich.":
     "Бюджет іде переважно в стрічку TikTok, де люди купують, а не на випадкові кліки в партнерських застосунках.",
   "Zostaw tylko TikTok albo automatyczne umiejscowienie, które samo ogranicza słabe miejsca.": "Залиште лише TikTok або автоматичне розміщення, яке саме обмежує слабкі місця.",
-  "Wybrane godziny obejmują większość ruchu w aplikacji.": "Вибрані години охоплюють більшу частину трафіку в застосунку.",
+  "Wybrane godziny obejmują dużą część ruchu w aplikacji. Najwięcej osób ogląda wieczorem.": "Вибрані години охоплюють велику частину трафіку в застосунку. Найбільше людей дивиться ввечері.",
   "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem, ale to nie cały ruch). Im węższe godziny, tym drożej wydaje się budżet.":
     "Вибрані години — це лише бл. {pct}% трафіку в застосунку (найбільше людей дивиться ввечері, але це не весь трафік). Що вужчі години, то дорожче витрачається бюджет.",
   "Ustaw „Cały dzień” albo zostaw co najmniej popołudnie i wieczór.": "Установіть «Увесь день» або залиште принаймні другу половину дня й вечір.",
@@ -334,6 +339,11 @@ export const UK: Record<string, string> = {
 };
 
 export const RU: Record<string, string> = {
+  "utm_source={source} wskazuje inną platformę: w Google Analytics ta kampania zostanie policzona jako inny kanał.": "utm_source={source} указывает на другую платформу: в Google Analytics эта кампания будет засчитана как другой канал.",
+  "Wpisz utm_source={source}.": "Введи utm_source={source}.",
+  "Społeczność jest trafna, ale tylko jedna: te same osoby szybko zobaczą post wiele razy i przestaną klikać.": "Сообщество подходит, но только одно: те же люди быстро увидят пост много раз и перестанут кликать.",
+  "Dodaj jeszcze 2–3 trafne społeczności (np. {wanted}).": "Добавь ещё 2–3 подходящих сообщества (например, {wanted}).",
+  "Nie było żadnej decyzji, więc nie ma czego ocenić.": "Не было ни одного решения, поэтому оценивать нечего.",
   "Te punkty rosną razem z zyskiem: na razie masz {pct}% możliwej poprawy.": "Эти баллы растут вместе с прибылью: пока у тебя {pct}% возможного улучшения.",
   "Stawka za kliknięcie na poziomie rynku": "Ставка за клик на уровне рынка",
   "Maksymalna stawka {cpc} zł przy typowej ok. {typical} zł za kliknięcie: reklama prawie nie wchodzi do aukcji.": "Максимальная ставка {cpc} zł при типичной около {typical} zł за клик: реклама почти не попадает в аукцион.",
@@ -488,7 +498,7 @@ export const RU: Record<string, string> = {
   "Budżet idzie głównie do kanału TikToka, gdzie ludzie kupują, a nie do przypadkowych kliknięć w aplikacjach partnerskich.":
     "Бюджет идёт в основном в ленту TikTok, где люди покупают, а не на случайные клики в партнёрских приложениях.",
   "Zostaw tylko TikTok albo automatyczne umiejscowienie, które samo ogranicza słabe miejsca.": "Оставьте только TikTok или автоматическое размещение, которое само ограничивает слабые места.",
-  "Wybrane godziny obejmują większość ruchu w aplikacji.": "Выбранные часы охватывают большую часть трафика в приложении.",
+  "Wybrane godziny obejmują dużą część ruchu w aplikacji. Najwięcej osób ogląda wieczorem.": "Выбранные часы охватывают значительную часть трафика в приложении. Больше всего людей смотрит вечером.",
   "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem, ale to nie cały ruch). Im węższe godziny, tym drożej wydaje się budżet.":
     "Выбранные часы — это лишь ок. {pct}% трафика в приложении (больше всего людей смотрят вечером, но это не весь трафик). Чем уже часы, тем дороже тратится бюджет.",
   "Ustaw „Cały dzień” albo zostaw co najmniej popołudnie i wieczór.": "Установите «Весь день» или оставьте хотя бы вторую половину дня и вечер.",

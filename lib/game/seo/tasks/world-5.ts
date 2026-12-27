@@ -136,7 +136,7 @@ export const seoWorld5: Task[] = [
 </article>`,
     },
     rules: [
-      { id: "anchor", kind: "text", sel: 'a[href="/serwis/przerzutki"]', pattern: "przerzut", fail: "Tekst linku do serwisu to {actual}. Napisz, co jest po kliknięciu, np. „regulacja przerzutki od 49 zł”." },
+      { id: "anchor", kind: "text", sel: 'a[href="/serwis/przerzutki"]', pattern: "przerzut|bieg", fail: "Tekst linku do serwisu to {actual}. Napisz, co jest po kliknięciu, np. „regulacja przerzutki od 49 zł”." },
       { id: "bez-tutaj", kind: "source", in: "html", pattern: "kliknij tutaj", negate: true, fail: "„Kliknij tutaj” nadal jest w kodzie. Taki anchor nie mówi ani Google, ani człowiekowi, dokąd prowadzi link." },
       { id: "sponsored", kind: "attr", sel: 'a[href*="smary-partner"]', attr: "rel", pattern: "\\bsponsored\\b", fail: "Link do partnera ma `rel`: {actual}. Link za pieniądze albo w zamian za coś to `rel=\"sponsored\"`." },
       { id: "ugc", kind: "attr", sel: ".komentarz a", attr: "rel", pattern: "\\bugc\\b", fail: "Link w komentarzu ma `rel`: {actual}. Link dodany przez użytkownika to `rel=\"ugc\"` (user-generated content)." },
@@ -379,7 +379,7 @@ export const seoWorld5: Task[] = [
 </p>`,
     gaps: [
       { accept: ["regulacja hamulców od 39 zł"], options: ["regulacja hamulców od 39 zł", "kliknij tutaj, żeby dowiedzieć się więcej", "sprawdź szczegóły naszej oferty", "rowery dziecięce 20 cali w promocji"], why: "Anchor opisuje cel: co jest po kliknięciu i za ile. „Kliknij tutaj” i „sprawdź szczegóły” nic nie mówią, a „rowery dziecięce” opisują zupełnie inną stronę niż cennik hamulców." },
-      { accept: ["ugc"], options: ["ugc", "sponsored", "nofollow", "canonical"], why: "Link dodany przez użytkownika to `ugc` (user-generated content). `sponsored` jest dla płatnych, `canonical` w ogóle nie jest do linków w treści." },
+      { accept: ["ugc"], options: ["ugc", "sponsored", "alternate", "canonical"], why: "Link dodany przez użytkownika to `ugc` (user-generated content). `sponsored` jest dla płatnych, a `canonical` i `alternate` stoją w `<head>`, nie w treści." },
     ],
     explain: "Tekst linku mówi robotowi i człowiekowi, czego się spodziewać. Link od użytkownika oznaczasz `rel=\"ugc\"`, płatny `rel=\"sponsored\"`, a niepolecany `rel=\"nofollow\"`.",
     concepts: ["anchor", "rel-linki"],

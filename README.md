@@ -183,6 +183,19 @@ healthcheck → przy błędzie powrót do poprzedniego obrazu. Zostają dwa osta
 Backup: codziennie 03:17 (`/etc/cron.d/study-backup` → `deploy/backup.sh`), `/root/backups/study/` (700), rotacja 14 dni.
 Migracje uruchamiają się same przy starcie kontenera (`RUN_MIGRATIONS=true`).
 
+### Kopie bazy poza serwerem
+`deploy/backup.sh` szyfruje kopię kluczem publicznym `deploy/backup-key.pub.asc` i wysyła ją na SEO-2 (`/opt/backups/study`, 30 dni).
+Ustawienia: `/etc/study-backup.conf` na brandico (`OFFSITE_TARGET`, `OFFSITE_KEY`). Klucz SSH może tylko dopisywać do tego katalogu.
+Nieudana kopia albo wysyłka daje wiadomość na Telegramie. Klucz prywatny jest wyłącznie u właściciela (`~/.config/study-backup/klucz-prywatny.asc`
+i menedżer haseł). Bez niego kopii z SEO-2 nie da się odczytać.
+
+Odtworzenie do pustej bazy (na Macu):
+`GNUPGHOME=~/.config/study-backup/gnupg gpg -d study-….sql.gz.gpg | gunzip | psql <adres pustej bazy>`
+
+### Dane studentów po 6 miesiącach
+`lib/retention.ts` działa w aplikacji: minutę po starcie i potem co dobę. `RETENTION=on` w `/opt/study/.env` usuwa, `dry-run` (domyślnie)
+tylko zapisuje liczby w logu. Gra liczy się od ostatniej aktywności, odpowiedź w teście od wysłania. Kopie sprzed usunięcia znikają po 14 i 30 dniach.
+
 Zmiana hasła właściciela: `npm run hash-password`, podmień `ADMIN_PASSWORD_HASH` w `/opt/study/.env`, potem `docker compose up -d`.
 
 ### Konta

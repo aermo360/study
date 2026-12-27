@@ -599,7 +599,7 @@ export function gaFix(lang: Lang = "pl"): GtmScenario {
   reference.tags.find((x) => x.id === "g5")!.firing = ["t8"];
   reference.triggers = reference.triggers.filter((x) => !["t1", "t2", "t3", "t4", "t5"].includes(x.id));
 
-  const [scClick, , , lead] = socialChecks(lang);
+  const [scClick, scPlatform, scUrl, lead] = socialChecks(lang);
   const [, , , pOnce, pData] = ecommerceChecks(lang);
   return {
     id: "gtm-ga4-fix-lumi",
@@ -667,7 +667,14 @@ export function gaFix(lang: Lang = "pl"): GtmScenario {
     checks: [
       pageViewCheck(lang, ["social", "analityczne", "zakup1"], 15, t("Błąd: odsłony tylko na stronie głównej")),
       { ...idCheck(lang, ["social", "analityczne", "zakup1"], 15), label: t("Błąd: zdarzenia idą do złego identyfikatora") },
-      { ...scClick, points: 15, label: t("Błąd: social_click przy każdym kliknięciu") },
+      {
+        ...scClick,
+        points: 15,
+        label: t("Błąd: social_click przy każdym kliknięciu"),
+        fix: `${scClick.fix} ${t("Parametry platform i link_url zostają w tagu: są w planie pomiaru.")}`,
+        // Parametry na starcie są dobre: usunięte przy naprawie kosztują do połowy punktów.
+        test: (runs, d) => Number(scClick.test(runs, d)) * (0.5 + 0.25 * Number(scPlatform.test(runs, d)) + 0.25 * Number(scUrl.test(runs, d))),
+      },
       { ...lead, points: 15, label: t("Błąd: generate_lead liczony podwójnie") },
       { ...pData, points: 15, label: t("Błąd: zakup bez przychodu i produktów") },
       { ...pOnce, points: 5 },
@@ -701,6 +708,9 @@ function urlOk(l: UtmLink | undefined, path: (p: string) => boolean): boolean {
   }
 }
 
+/** Sklep albo podstrona w sklepie; „/sklepik” to już inny (nieistniejący) adres. */
+const isShop = (p: string) => p === "/sklep" || p.startsWith("/sklep/");
+
 /** Wartości UTM z gotowego adresu (pola kreatora albo parametry wpisane od razu w adres). */
 function eff(l: UtmLink | undefined): { source: string; medium: string; campaign: string; content: string } | null {
   if (!l) return null;
@@ -731,11 +741,11 @@ function utmChecks(lang: Lang): GtmCheck[] {
     },
     {
       id: "utm-ig-url",
-      label: t("Link w bio prowadzi na /link-w-bio"),
+      label: t("Link w bio prowadzi na /link-w-bio i ma nazwę kampanii"),
       points: 5,
-      why: t("Strona z linkami z bio to wejście z Instagrama."),
-      fix: t("Adres witryny: https://lumiswiece.pl/link-w-bio"),
-      test: (_r, d) => urlOk(link(d, "ig-bio"), (p) => p === "/link-w-bio"),
+      why: t("Strona z linkami z bio to wejście z Instagrama. Nazwa kampanii (np. bio) odróżnia ten link od innych linków na Instagramie."),
+      fix: t("Adres witryny: https://lumiswiece.pl/link-w-bio, utm_campaign np. bio."),
+      test: (_r, d) => share([urlOk(link(d, "ig-bio"), (p) => p === "/link-w-bio"), !!eff(link(d, "ig-bio"))?.campaign]),
     },
     {
       id: "utm-tt-channel",
@@ -752,7 +762,7 @@ function utmChecks(lang: Lang): GtmCheck[] {
       points: 10,
       why: t("Ta sama nazwa kampanii w każdym kanale pozwala zsumować wyniki akcji świątecznej."),
       fix: `utm_campaign=${LU.campaign}`,
-      test: (_r, d) => eff(link(d, "tiktok-ad"))?.campaign === LU.campaign && urlOk(link(d, "tiktok-ad"), (p) => p.startsWith("/sklep")),
+      test: (_r, d) => eff(link(d, "tiktok-ad"))?.campaign === LU.campaign && urlOk(link(d, "tiktok-ad"), isShop),
     },
     {
       id: "utm-nl-channel",
@@ -772,7 +782,7 @@ function utmChecks(lang: Lang): GtmCheck[] {
       test: (_r, d) => {
         const l = link(d, "newsletter");
         const e = eff(l);
-        return !!e && e.campaign === LU.campaign && e.content !== "" && urlOk(l, (p) => p.startsWith("/sklep"));
+        return !!e && e.campaign === LU.campaign && e.content !== "" && urlOk(l, isShop);
       },
     },
     {

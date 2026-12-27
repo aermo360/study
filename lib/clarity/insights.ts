@@ -3,6 +3,7 @@
  * jak klasa diagnozowała każdą rundę, które pułapki działały, jakie dowody oglądała i jakie zmiany wybierała.
  */
 import "server-only";
+import { people, plural } from "../abtest/text";
 import { EVIDENCE_TABS, type EvidenceTab, type Option, type PlayState, type Round, type Truth } from "./model";
 import { TRUTH } from "./truth";
 
@@ -93,6 +94,7 @@ export function roundInsights(round: Round, plays: PlayLite[]): RoundInsights {
   const verdicts = { win: 0, lose: 0, flat: 0, skipped: 0 };
   for (const p of done) {
     const t = p.state.result!.test;
+    if (t.untestable) continue;
     if (t.skipped) verdicts.skipped++;
     else verdicts[t.verdict]++;
   }
@@ -115,15 +117,15 @@ export function talkingPoints(round: Round, ins: RoundInsights): string[] {
   const out: string[] = [];
   if (!ins.started) return out;
   const top = ins.topWrong[0];
-  if (top && top.count >= 2) out.push(`Najczęstszy błąd (${STEP_LABEL[top.step].toLowerCase()}): „${top.label}” (${top.count} os.)${top.trap ? `: pułapka „${top.trap}”` : ""}.`);
+  if (top && top.count >= 2) out.push(`Najczęstszy błąd (${STEP_LABEL[top.step].toLowerCase()}): „${top.label}” (${people(top.count)})${top.trap ? `: pułapka „${top.trap}”` : ""}.`);
   const volume = ins.bars.signal.find((b) => b.id === "volume");
-  if (volume && volume.verdict === "wrong" && volume.count) out.push(`${volume.count} os. uznało najjaśniejszą plamę za dowód: przypomnij, że liczba kliknięć to popularność, a nie frustracja.`);
-  if (ins.seen.recordings !== null && ins.seen.recordings < 60) out.push(`Tylko ${ins.seen.recordings}% osób obejrzało nagrania przed diagnozą: zapytaj, co z nich widać.`);
-  if (ins.seen.scroll !== null && ins.seen.scroll < 50 && round.id === "newsletter") out.push(`Mapę przewijania otworzyło tylko ${ins.seen.scroll}% osób, a to w niej jest odpowiedź.`);
+  if (volume && volume.verdict === "wrong" && volume.count) out.push(`${people(volume.count)} ${plural(volume.count, "uznała", "uznały", "uznało")} najjaśniejszą plamę za dowód: przypomnij, że liczba kliknięć to popularność, a nie frustracja.`);
+  if (ins.seen.recordings !== null && ins.seen.recordings < 60) out.push(`${ins.seen.recordings ? `Tylko ${ins.seen.recordings}% osób obejrzało nagrania` : "Nikt nie obejrzał nagrań"} przed diagnozą: zapytaj, co z nich widać.`);
+  if (ins.seen.scroll !== null && ins.seen.scroll < 50 && round.id === "newsletter") out.push(`${ins.seen.scroll ? `Mapę przewijania otworzyło tylko ${ins.seen.scroll}% osób` : "Nikt nie otworzył mapy przewijania"}, a to w niej jest odpowiedź.`);
   const el = ins.bestPct.element;
   const hy = ins.bestPct.hypothesis;
   if (el !== null && hy !== null && el - hy >= 25) out.push(`Element trafia ${el}% osób, a hipotezę tylko ${hy}%: łatwo wskazać miejsce, trudniej wyjaśnić przyczynę.`);
-  if (ins.verdicts.flat) out.push(`${ins.verdicts.flat} test(ów) skończyło się bez rozstrzygnięcia: dobra okazja, by omówić moc testu i wielkość efektu.`);
-  if (ins.verdicts.skipped) out.push(`${ins.verdicts.skipped} os. zdecydowało, żeby niczego nie testować: zapytaj, po czym to poznali.`);
+  if (ins.verdicts.flat) out.push(`${ins.verdicts.flat} ${plural(ins.verdicts.flat, "test skończył", "testy skończyły", "testów skończyło")} się bez rozstrzygnięcia: dobra okazja, by omówić moc testu i wielkość efektu.`);
+  if (ins.verdicts.skipped) out.push(`${people(ins.verdicts.skipped)} ${plural(ins.verdicts.skipped, "zdecydowała", "zdecydowały", "zdecydowało")}, żeby niczego nie testować: zapytaj, po czym to poznali.`);
   return out;
 }

@@ -10,6 +10,8 @@
  * (sieci, lokalizacje, języki, daty, zasoby, wykluczenia) jest w `Campaign.google`.
  * Ten moduł trafia do przeglądarki: nie importuj tu scenariuszy.
  */
+import { liveIssues } from "../live-issues";
+import { hasAnyUtm } from "../utm";
 import { geoOf } from "../geo";
 import { coverage, parseKeyword, tokens } from "../keywords";
 import type { Ad, AdSet, Campaign, GoogleSettings, Issue, Rsa } from "../model";
@@ -322,7 +324,7 @@ function validate(c: Campaign, today: string, lang?: Lang): Issue[] {
   if (g.end && g.end < today) err("google.end", tx(lang, "Data zakończenia jest w przeszłości."));
   if (g.trackingTemplate && !g.trackingTemplate.includes("{lpurl}")) err("google.trackingTemplate", tx(lang, "Szablon śledzenia musi zawierać {lpurl}."));
   if (g.urlSuffix && /^[?&]/.test(g.urlSuffix)) err("google.urlSuffix", tx(lang, "Sufiks końcowego URL wpisz bez „?” na początku."));
-  if (!g.autoTagging && !g.urlSuffix.includes("utm_")) warn("google.urlSuffix", tx(lang, "Automatyczne tagowanie jest wyłączone i brak parametrów UTM: Google Analytics nie odróżni ruchu z reklam."));
+  if (!g.autoTagging && !hasAnyUtm("", g.urlSuffix)) warn("google.urlSuffix", tx(lang, "Automatyczne tagowanie jest wyłączone i brak parametrów UTM: Google Analytics nie odróżni ruchu z reklam."));
 
   // Zasoby
   g.sitelinks.forEach((s, i) => {
@@ -435,5 +437,5 @@ export const googlePlatform: PlatformDef = {
     url: { deck: "paid-ads", slide: 32 },
     quality: { deck: "rec-2", slide: 25 },
   },
-  validate: (c, today, _aspectOf, lang) => validate(c, today, lang),
+  validate: (c, today, _aspectOf, lang) => liveIssues(c, validate(c, today, lang)),
 };

@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { clChange, clDiagnose, clHypothesis, type ClOpened } from "@/app/gra/clarity-actions";
 import type { EvidenceTab, Option, Round, RoundResult, TestResult } from "@/lib/clarity/model";
+import { NETWORK_ERROR } from "@/lib/abtest/text";
 import { Evidence } from "./Evidence";
 
 type Res = { ok: true; opened: ClOpened } | { ok: false; error: string };
@@ -48,6 +49,8 @@ export function RoundView({ code, opened, onChange, onError, onBack }: Props) {
       const r = await fn();
       if (r.ok) onChange(r.opened);
       else onError(r.error);
+    } catch {
+      onError(NETWORK_ERROR);
     } finally {
       setBusy(false);
     }
@@ -157,6 +160,13 @@ export function RoundView({ code, opened, onChange, onError, onBack }: Props) {
 }
 
 function TestCard({ round, test }: { round: Round; test: TestResult }) {
+  if (test.untestable)
+    return (
+      <section className="cl-card cl-test">
+        <h2>Test A/B</h2>
+        <p>Tego wyboru nie da się sprawdzić testem A/B: strona zostaje taka sama, więc nie ma wariantu B do porównania.</p>
+      </section>
+    );
   const pa = test.a.conv / Math.max(1, test.a.sessions);
   const pb = test.b.conv / Math.max(1, test.b.sessions);
   const top = Math.max(pa, pb, 1e-6) * 1.15;
@@ -169,7 +179,7 @@ function TestCard({ round, test }: { round: Round; test: TestResult }) {
       <p className="cl-muted">{test.metric}</p>
       {test.skipped && (
         <p className="cl-skip">
-          Nie uruchomiłeś testu. Tak wyglądałby test zmiany „{labelOf(round.changes, test.tested)}”, gdyby zabrał miejsce na stronie:
+          Bez testu. Tak wyglądałby test zmiany „{labelOf(round.changes, test.tested)}”, gdyby zabrał miejsce na stronie:
         </p>
       )}
       <div className="cl-arms">

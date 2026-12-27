@@ -2,6 +2,8 @@
  * Menedżer reklam Meta (Facebook, Instagram, Messenger, Audience Network): stan interfejsu z listopada 2026.
  * Etykiety po polsku jak w polskiej wersji narzędzia. Gdy Meta zmieni nazwy, poprawiamy tylko ten plik.
  */
+import { liveIssues } from "../live-issues";
+import { hasAnyUtm } from "../utm";
 import { geoOf, usersIn } from "../geo";
 import { tx, type Lang } from "../i18n";
 import type { Aspect, Campaign, Issue } from "../model";
@@ -190,7 +192,7 @@ const specialCategories = [
   { id: "financial", label: "Produkty i usługi finansowe", help: "Kredyty, pożyczki, karty, ubezpieczenia, inwestycje." },
   { id: "employment", label: "Zatrudnienie", help: "Oferty pracy, staże, agencje pracy." },
   { id: "housing", label: "Mieszkalnictwo", help: "Sprzedaż i wynajem nieruchomości, ubezpieczenia domu." },
-  { id: "social", label: "Kwestie społeczne, wybory lub polityka", help: "Wymaga autoryzacji i oznaczenia „Opłacone przez”." },
+  { id: "social", label: "Kwestie społeczne, wybory lub polityka", help: "Wymaga autoryzacji i oznaczenia „Opłacone przez”. W Unii Europejskiej Meta nie przyjmuje takich reklam od października 2025." },
 ];
 
 const events = [
@@ -269,7 +271,7 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
     if (special) {
       if (a.ageMin !== 18 || a.ageMax !== 65) err(`${p}.audience.age`, tx(lang, "W kategorii reklam specjalnych wiek musi obejmować 18–65+."));
       if (a.gender !== "all") err(`${p}.audience.gender`, tx(lang, "W kategorii reklam specjalnych nie można wybrać płci."));
-      if (a.locations.some((l) => l.radiusKm !== undefined && l.radiusKm < 15)) err(`${p}.audience.locations`, tx(lang, "W kategorii reklam specjalnych promień musi mieć co najmniej 15 km."));
+      if (a.locations.some((l) => l.radiusKm !== undefined && l.radiusKm < 25)) err(`${p}.audience.locations`, tx(lang, "W kategorii reklam specjalnych promień musi mieć co najmniej 25 km (15 mil)."));
     } else if (a.ageMin < 18) {
       warn(`${p}.audience.age`, tx(lang, "Grupa obejmuje niepełnoletnich. Część produktów (np. alkohol, kredyty) wymaga 18+."));
     }
@@ -297,7 +299,7 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
         if (!ad.url.trim()) err(`${q}.url`, tx(lang, "Podaj adres URL witryny."));
         else if (!validUrl(ad.url)) err(`${q}.url`, tx(lang, "Adres URL jest nieprawidłowy."));
       }
-      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z reklamy nie będzie odróżniony od innego."));
+      if (ad.url && !hasAnyUtm(ad.url, ad.urlParams)) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z reklamy nie będzie odróżniony od innego."));
       const aspects = ad.media.map((m) => (m.kind === "upload" ? m.aspect : aspectOf(m.id))).filter((x): x is Aspect => !!x);
       const onlyVertical = placements.length > 0 && placements.every((pl) => VERTICAL_PLACEMENTS.has(pl));
       if (onlyVertical && aspects.some((asp) => asp !== "9:16")) {
@@ -306,8 +308,9 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
     });
   });
 
-  if (allAds(c).length > 0 && c.adSets.length > 3) {
-    const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / c.adSets.length : Math.min(...c.adSets.map((s) => s.budget?.amount ?? 0));
+  const on = c.adSets.filter((s) => s.on);
+  if (allAds(c).length > 0 && on.length > 3) {
+    const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / on.length : Math.min(...on.map((s) => s.budget?.amount ?? 0));
     if (perSet < 20) warn("adSets", tx(lang, "Wiele zestawów z małym budżetem: żaden nie zbierze danych, żeby wyjść z fazy nauki."));
   }
   return out;
@@ -333,5 +336,5 @@ export const metaPlatform: PlatformDef = {
     purchase: "Zakup",
     utmSource: "facebook",
   },
-  validate,
+  validate: (c, today, aspectOf, lang) => liveIssues(c, validate(c, today, aspectOf, lang)),
 };

@@ -98,7 +98,7 @@ export function PageView({ doc, start, onChange, onShow }: { doc: PageDoc; start
         </section>
         <section className="ct-card">
           <h3>Treść strony</h3>
-          <MarkdownEditor value={doc.body} onChange={(body) => set({ body })} />
+          <MarkdownEditor value={doc.body} onChange={(body) => set({ body })} max={20_000} />
         </section>
         <section className="ct-card" data-coach="schema">
           <h3>Dane strukturalne: LocalBusiness</h3>
@@ -109,16 +109,16 @@ export function PageView({ doc, start, onChange, onShow }: { doc: PageDoc; start
             <div className="ct-schema">
               {(
                 [
-                  ["name", "Nazwa firmy"],
-                  ["street", "Ulica i numer"],
-                  ["postal", "Kod pocztowy"],
-                  ["city", "Miasto"],
-                  ["phone", "Telefon"],
+                  ["name", "Nazwa firmy", 200],
+                  ["street", "Ulica i numer", 200],
+                  ["postal", "Kod pocztowy", 20],
+                  ["city", "Miasto", 100],
+                  ["phone", "Telefon", 40],
                 ] as const
-              ).map(([k, l]) => (
+              ).map(([k, l, max]) => (
                 <label key={k} className="ct-field">
                   <span>{l}</span>
-                  <input className="gtm-input" value={sch[k]} onChange={(e) => set({ schema: { ...sch, [k]: e.target.value } })} />
+                  <input className="gtm-input" value={sch[k]} onChange={(e) => set({ schema: { ...sch, [k]: e.target.value } })} maxLength={max} />
                 </label>
               ))}
               <pre className="ct-code">
@@ -152,7 +152,7 @@ export function ArticleView({ doc, start, paa, onChange, onShow }: { doc: Articl
           <div className="ct-brief">
             <label className="ct-field">
               <span>Fraza główna</span>
-              <input className="gtm-input" value={b.keyword} onChange={(e) => setB({ keyword: e.target.value })} placeholder="np. jak przygotować rower na zimę" />
+              <input className="gtm-input" value={b.keyword} onChange={(e) => setB({ keyword: e.target.value })} placeholder="np. jak przygotować rower na zimę" maxLength={200} />
             </label>
             <label className="ct-field">
               <span>Intencja</span>
@@ -167,19 +167,19 @@ export function ArticleView({ doc, start, paa, onChange, onShow }: { doc: Articl
             </label>
             <label className="ct-field ct-field--wide">
               <span>Kąt (czym ten tekst różni się od innych)</span>
-              <input className="gtm-input" value={b.angle} onChange={(e) => setB({ angle: e.target.value })} />
+              <input className="gtm-input" value={b.angle} onChange={(e) => setB({ angle: e.target.value })} maxLength={1000} />
             </label>
             <label className="ct-field ct-field--wide">
               <span>Konspekt (jeden punkt w linii)</span>
-              <textarea className="gtm-textarea" rows={5} value={b.outline} onChange={(e) => setB({ outline: e.target.value })} />
+              <textarea className="gtm-textarea" rows={5} value={b.outline} onChange={(e) => setB({ outline: e.target.value })} maxLength={3000} />
             </label>
             <label className="ct-field ct-field--wide">
               <span>E-E-A-T (autor, doświadczenie, źródła)</span>
-              <input className="gtm-input" value={b.eeat} onChange={(e) => setB({ eeat: e.target.value })} />
+              <input className="gtm-input" value={b.eeat} onChange={(e) => setB({ eeat: e.target.value })} maxLength={1000} />
             </label>
             <label className="ct-field ct-field--wide">
               <span>Wezwanie do działania (CTA)</span>
-              <input className="gtm-input" value={b.cta} onChange={(e) => setB({ cta: e.target.value })} />
+              <input className="gtm-input" value={b.cta} onChange={(e) => setB({ cta: e.target.value })} maxLength={300} />
             </label>
           </div>
           <div className="ct-paa">
@@ -200,13 +200,13 @@ export function ArticleView({ doc, start, paa, onChange, onShow }: { doc: Articl
           <h3>Artykuł</h3>
           <label className="ct-field" data-coach="field-title">
             <span>Title</span>
-            <input className="gtm-input" value={doc.title} onChange={(e) => onChange({ ...doc, title: e.target.value })} />
+            <input className="gtm-input" value={doc.title} onChange={(e) => onChange({ ...doc, title: e.target.value })} maxLength={300} />
           </label>
           <label className="ct-field" data-coach="field-meta">
             <span>Opis (meta description)</span>
-            <textarea className="gtm-textarea" rows={2} value={doc.meta} onChange={(e) => onChange({ ...doc, meta: e.target.value })} />
+            <textarea className="gtm-textarea" rows={2} value={doc.meta} onChange={(e) => onChange({ ...doc, meta: e.target.value })} maxLength={600} />
           </label>
-          <MarkdownEditor value={doc.body} onChange={(body) => onChange({ ...doc, body })} rows={22} />
+          <MarkdownEditor value={doc.body} onChange={(body) => onChange({ ...doc, body })} rows={22} max={30_000} />
           <p className="ct-muted">Możesz pisać z pomocą AI (np. Gemini z briefem), ale doświadczenie i fakty mają być Szprychy.</p>
         </section>
       </div>
@@ -371,7 +371,7 @@ export function KeywordsView({ doc, rows, onChange }: { doc: KeywordDoc; rows: K
             return (
               <div key={c.id} className={`ct-cluster${dup ? " is-bad" : ""}`}>
                 <div className="ct-row">
-                  <input className="gtm-input" value={c.name} onChange={(e) => set({ clusters: doc.clusters.map((x) => (x.id === c.id ? { ...x, name: e.target.value } : x)) })} aria-label="Nazwa klastra" />
+                  <input className="gtm-input" value={c.name} onChange={(e) => set({ clusters: doc.clusters.map((x) => (x.id === c.id ? { ...x, name: e.target.value } : x)) })} aria-label="Nazwa klastra" maxLength={120} />
                   <select className="gtm-select" value={c.page} onChange={(e) => set({ clusters: doc.clusters.map((x) => (x.id === c.id ? { ...x, page: e.target.value } : x)) })} aria-label="Podstrona">
                     <option value="">(podstrona)</option>
                     {PAGES.map((p) => (
@@ -408,7 +408,7 @@ export function KeywordsView({ doc, rows, onChange }: { doc: KeywordDoc; rows: K
           {doc.priorities.map((p) => (
             <label key={p.keyword} className="ct-field">
               <span>★ {p.keyword}: dlaczego?</span>
-              <textarea className="gtm-textarea" rows={2} value={p.why} onChange={(e) => set({ priorities: doc.priorities.map((x) => (x.keyword === p.keyword ? { ...x, why: e.target.value } : x)) })} placeholder="Kto szuka, dlaczego zarobimy, jak trudno?" />
+              <textarea className="gtm-textarea" rows={2} value={p.why} onChange={(e) => set({ priorities: doc.priorities.map((x) => (x.keyword === p.keyword ? { ...x, why: e.target.value } : x)) })} placeholder="Kto szuka, dlaczego zarobimy, jak trudno?" maxLength={1000} />
             </label>
           ))}
         </section>

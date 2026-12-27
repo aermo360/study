@@ -64,4 +64,34 @@ export function parseDoc(x: unknown): ContentDoc | null {
   return r.success ? (r.data as ContentDoc) : null;
 }
 
+const FIELD_NAMES: Record<string, string> = {
+  why: "Uzasadnienie priorytetu",
+  name: "Nazwa",
+  title: "Title",
+  meta: "Opis",
+  slug: "Adres (URL)",
+  body: "Treść",
+  street: "Ulica i numer",
+  postal: "Kod pocztowy",
+  city: "Miasto",
+  phone: "Telefon",
+  keyword: "Fraza główna",
+  angle: "Kąt",
+  outline: "Konspekt",
+  eeat: "E-E-A-T",
+  cta: "Wezwanie do działania",
+  url: "Adres strony",
+  prompt: "Polecenie",
+  fix: "Co poprawiłeś/-aś",
+};
+
+/** Dlaczego praca się nie zapisuje, zdaniem dla studenta: które pole jest za długie (null = powód techniczny). */
+export function docProblem(x: unknown): string | null {
+  const r = docSchema.safeParse(x);
+  const long = r.success ? undefined : r.error.issues.find((i) => i.code === "too_big" && i.origin === "string");
+  if (!long || long.code !== "too_big") return null;
+  const name = FIELD_NAMES[String(long.path.at(-1))];
+  return `${name ? `Pole „${name}”` : "Jedno z pól"} jest za długie (najwyżej ${long.maximum} znaków). Skróć tekst.`;
+}
+
 export const versionMetaSchema = z.object({ name: text(200), description: text(2000) });

@@ -6,7 +6,7 @@
  */
 import { z } from "zod";
 import * as data from "@/lib/abtest/data";
-import { gradePlay, playData, playSeed } from "@/lib/abtest/engine";
+import { gradePlay, playData, playSeed, shownRound } from "@/lib/abtest/engine";
 import type { ChartData, PlayState, RaceData, Round, RoundResult } from "@/lib/abtest/model";
 import { roundById } from "@/lib/abtest/rounds";
 import { CODE_RE } from "@/lib/game/clock";
@@ -52,9 +52,7 @@ function view(ctx: Ctx, round: Round, state: PlayState): AbOpened {
   const seed = playSeed(ctx.session.id, ctx.player.id, round.id);
   // Dane widać dopiero po typie „na oko”, żeby typ nie był podglądaniem.
   const visible = state.prediction !== null;
-  // Nazwa pułapki („SRM”, „interakcja”) zdradzałaby odpowiedź: uczeń zobaczy ją dopiero po decyzji.
-  const shown = state.result ? round : { ...round, lesson: "" };
-  return { round: shown, state, data: visible ? playData(round, seed, state.day) : null };
+  return { round: shownRound(round, state), state, data: visible ? playData(round, seed, state.day) : null };
 }
 
 export async function abHome(code: string): Promise<{ ok: true; home: AbHome } | { ok: false; error: string }> {
@@ -132,6 +130,7 @@ export async function abDecide(
   roundId: string,
   decision: string,
   answers: Record<string, number | null>,
+  day: number,
 ): Promise<{ ok: true; opened: AbOpened; result: RoundResult } | { ok: false; error: string }> {
   const ctx = await context(code);
   if (!ctx) return expired();
@@ -147,14 +146,15 @@ export async function abDecide(
   const current = data.stateOf(row);
   if (!row || current.prediction === null) return fail("Najpierw wytypuj zwycięzcę.");
   if (current.result) return { ok: true, opened: view(ctx, round, current), result: current.result };
+  // Druga karta mogła przesunąć test dalej: gracz decyduje tylko o danych, które widzi.
+  if (day !== current.day) return fail("W innej karcie test poszedł dalej. Odśwież stronę, zobacz nowe dane i zdecyduj jeszcze raz.");
   const known = new Set(round.questions.map((q) => q.id));
   const clean = Object.fromEntries(Object.entries(parsed.data).filter(([k]) => known.has(k)));
   const draft: PlayState = { ...current, stopped: true, decision, answers: clean };
   const result = gradePlay(round, draft, playSeed(ctx.session.id, ctx.player.id, round.id));
-  const state: PlayState = { ...draft, result };
-  const saved = await data.savePlay(ctx.session.id, ctx.player.id, round.id, state, { day: current.day });
+  const state = { ...draft, result, afterReveal: await data.wasRevealed(ctx.session.id, round.id) };
+  const saved = await data.finishPlay(ctx.session.id, ctx.player.id, round.id, state, { day: current.day });
   if (!saved) return fail("Runda zmieniła się w innej karcie. Odśwież stronę.");
-  await data.recordAbPoints(ctx.session.id, ctx.player.id, round.id, result);
   await addEvent({
     sessionId: ctx.session.id,
     teamId: ctx.player.teamId,

@@ -139,7 +139,7 @@ const TOOLS: Tool[] = [
 ];
 
 /** Edytor Markdown z paskiem: wstawia nagłówki, listy, pogrubienia, linki i obrazy w miejscu kursora. */
-export function MarkdownEditor({ value, onChange, rows = 18 }: { value: string; onChange: (v: string) => void; rows?: number }) {
+export function MarkdownEditor({ value, onChange, rows = 18, max }: { value: string; onChange: (v: string) => void; rows?: number; max: number }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const apply = (t: Tool) => {
     const el = ref.current;
@@ -172,6 +172,11 @@ export function MarkdownEditor({ value, onChange, rows = 18 }: { value: string; 
         ))}
       </div>
       <textarea ref={ref} className="ct-editor__area" rows={rows} value={value} onChange={(e) => onChange(e.target.value)} spellCheck aria-label="Treść strony (Markdown)" />
+      {value.length > max && (
+        <p className="ct-bad" role="alert">
+          Za długi tekst: {value.length} z {max} znaków. Skróć go, inaczej praca się nie zapisze.
+        </p>
+      )}
       <div className="ct-editor__help">
         <code># Tytuł</code> <code>## Śródtytuł</code> <code>- lista</code> <code>1. krok</code> <code>**pogrubienie**</code> <code>[link](/cennik)</code> <code>![opis](/obraz.jpg)</code> · pusta linia = nowy akapit
       </div>

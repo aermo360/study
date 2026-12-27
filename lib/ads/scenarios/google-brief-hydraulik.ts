@@ -110,6 +110,7 @@ export function hydraulikBrief(variant: number, lang?: Lang): Scenario {
         { label: tx(lang, "Średnie zlecenie"), value: "380 zł" },
         { label: tx(lang, "Marża"), value: "50%" },
         { label: tx(lang, "Strona"), value: `https://${DOMAIN}` },
+        { label: tx(lang, "Atuty"), value: tx(lang, "Gwarancja 12 miesięcy, płatność kartą, cena podana przed pracą") },
         { label: tx(lang, "Telefon"), value: city.phone },
       ],
       domain: DOMAIN,
@@ -121,7 +122,7 @@ export function hydraulikBrief(variant: number, lang?: Lang): Scenario {
       cpa: 45,
       outcome: tx(lang, "Zlecenia (telefony i formularze)"),
     },
-    truth: searchTruth({ geo: [{ id: city.geo }], cvr: 0.15, objectives: ["leads"] }),
+    truth: searchTruth({ geo: [{ id: city.geo }], cvr: 0.105, objectives: ["leads"] }),
     creatives: [],
     start: { id: "c-gh", name: "", on: true, objective: null, specialCategories: [], campaignBudget: true, budget: null, bidStrategy: "conversions", adSets: [] },
     reference: searchCampaign({

@@ -67,6 +67,8 @@ export type FixSeed = {
   label: string;
   /** true = błąd wciąż jest w kampanii. */
   present: (c: Campaign) => boolean;
+  /** Jaka część błędu jest już naprawiona (0–1), gdy `present` jeszcze zwraca true. */
+  partly?: (c: Campaign) => number;
   why: string;
   fix: string;
   slide?: SlideRef;

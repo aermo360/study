@@ -98,15 +98,16 @@ footer { padding: 16px; font-size: 14px; color: rgb(85, 85, 85); }
     },
     rules: [
       // Faza 1: semantyka
-      { id: "s-header", kind: "exists", sel: "header", fail: "Faza 1: brakuje `<header>`. Tytuł festiwalu i menu idą do nagłówka strony." },
-      { id: "s-nav", kind: "count", sel: "nav a", min: 3, fail: "Faza 1: linków w `<nav>`: {actual}, a menu ma trzy." },
+      { id: "s-header", kind: "exists", sel: "header:has(h1):has(nav)", fail: "Faza 1: brakuje `<header>`, w którym są `h1` z nazwą festiwalu i `nav` z menu." },
+      { id: "s-nav", kind: "count", sel: "nav a", min: 3, filled: true, fail: "Faza 1: linków w `<nav>`: {actual}, a menu ma trzy." },
       { id: "s-main", kind: "count", sel: "main", min: 1, max: 1, fail: "Faza 1: jest {actual} `<main>`. Główna treść to dokładnie jeden `main`." },
-      { id: "s-footer", kind: "exists", sel: "footer", fail: "Faza 1: stopka to `<footer>`, a nie `div class=\"dol\"`." },
+      { id: "s-footer", kind: "count", sel: "footer", min: 1, filled: true, fail: "Faza 1: stopka z tekstem to `<footer>`, a nie `div class=\"dol\"`." },
       { id: "s-h1", kind: "count", sel: "h1", min: 1, max: 1, fail: "Faza 1: na stronie jest {actual} `<h1>`. Nazwa festiwalu to jedyny `h1`." },
-      { id: "s-h2", kind: "count", sel: "main h2", min: 2, fail: "Faza 1: w `main` jest {actual} `<h2>`. „Program” i „Bilety” to rozdziały, czyli dwa `h2`." },
-      { id: "s-alt", kind: "attr", sel: "img", attr: "alt", fail: "Faza 1: zdjęcie ma `alt`: {actual}. Opisz, co na nim widać." },
+      { id: "s-h2", kind: "count", sel: "main h2", min: 2, filled: true, fail: "Faza 1: w `main` jest {actual} `<h2>`. „Program” i „Bilety” to rozdziały, czyli dwa `h2`." },
+      { id: "s-h3", kind: "count", sel: "main h3", min: 2, filled: true, fail: "Faza 1: w `main` jest {actual} `<h3>`. Piątek i sobota to dwa `h3`." },
+      { id: "s-alt", kind: "attr", sel: "img", attr: "alt", pattern: "^(?!\\S*\\.(?:jpe?g|png|webp|gif|avif)$).+", fail: "Faza 1: zdjęcie ma `alt`: {actual}. Opisz, co na nim widać." },
       { id: "s-bez-b-br", kind: "absent", sel: "b, br", fail: "Faza 1: znaczników `<b>`/`<br>` zostało: {actual}. Dni to nagłówki `h3`, a odstępy robi CSS." },
-      { id: "s-link", kind: "source", in: "html", pattern: "kliknij tutaj", negate: true, fail: "Faza 1: link „Kliknij tutaj” nic nie mówi. Napisz, dokąd prowadzi, np. „Kup karnet”." },
+      { id: "s-link", kind: "source", in: "html", pattern: "kliknij tutaj|>\\s*(?:kliknij|tutaj|tu)\\s*</a", negate: true, fail: "Faza 1: link „Kliknij tutaj” albo „tutaj” nic nie mówi. Napisz, dokąd prowadzi, np. „Kup karnet”." },
       // Faza 2: wygląd
       { id: "w-kontener", kind: "style", sel: "main", prop: "max-width", equals: "960px", fail: "Faza 2: `max-width` na `main`: {actual}. Ma być `960px`." },
       { id: "w-menu-flex", kind: "style", sel: "nav", prop: "display", equals: "flex", width: 900, fail: "Faza 2: `display` menu: {actual}. Ma być `flex`." },
@@ -114,7 +115,7 @@ footer { padding: 16px; font-size: 14px; color: rgb(85, 85, 85); }
       // Faza 3: telefon
       { id: "t-menu-kolumna", kind: "layout", a: "nav a", b: "nav a + a, nav li + li a", relation: "above", width: 375, fail: "Faza 3: przy 375 px linki menu nadal stoją obok siebie. Daj `flex-direction: column` w `@media`." },
       { id: "t-menu-rzad", kind: "layout", a: "nav a", b: "nav a + a, nav li + li a", relation: "leftOf", width: 900, fail: "Faza 3: przy 900 px linki menu mają stać obok siebie. Kolumna tylko na telefonie." },
-      { id: "t-img", kind: "style", sel: "img", prop: "max-width", equals: "100%", fail: "Faza 3: zdjęcie ma `max-width: {actual}` i wystaje poza ekran. Daj `max-width: 100%`." },
+      { id: "t-img", kind: "style", sel: "img", prop: "max-width", equals: "100%", width: 375, fail: "Faza 3: zdjęcie ma `max-width: {actual}` i wystaje poza ekran. Daj `max-width: 100%`." },
     ],
     hints: [
       "HTML: `header`, `h1`, `nav`, `main`, `section`, `article class=\"karta\"`, `h2`, `h3`, `footer`, `alt`. CSS: `max-width`, `display: flex`, `padding`, `@media (max-width: 600px)` z `flex-direction: column`, `img { max-width: 100%; }`.",

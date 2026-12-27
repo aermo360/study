@@ -159,13 +159,13 @@ export async function GET(_req: Request, ctx: RouteContext<"/panel/gra/[id]/csv"
     // Wojna agencji: agencja, gotówka, reputacja i każde zlecenie (ocena, przychód, zysk klienta).
     const rank = await rankingOf(id);
     rows = [
-      ["miejsce", "agencja", "gotówka", "przychód", "usługi", "gwiazdki", "zlecenie", "status", "ocena %", "przychód ze zlecenia", "zysk klienta", "odrzucone reklamy", "członkowie"],
+      ["miejsce", "agencja", "gotówka", "przychód", "usługi", "gwiazdki", "zlecenie", "status", "ocena %", "przychód ze zlecenia", "premia klient poleca", "zysk klienta", "odrzucone reklamy", "członkowie"],
       ...rank.standings.flatMap((t) => {
         const members = rank.players.filter((p) => p.teamId === t.id && !p.kicked).map((p) => p.nickname).join(", ");
         const own = rank.contracts.filter((k) => k.teamId === t.id);
         const head = [t.rank, t.name, t.cash, t.earned, t.spent, t.stars];
-        if (!own.length) return [[...head, "", "", "", "", "", "", members]];
-        return own.map((k) => [...head, clientById(k.clientId)?.name ?? k.clientId, k.status, k.pct ?? "", k.earned, k.profit, k.rejected, members]);
+        if (!own.length) return [[...head, "", "", "", "", "", "", "", members]];
+        return own.map((k) => [...head, clientById(k.clientId)?.name ?? k.clientId, k.status, k.pct ?? "", k.earned, rank.bonuses.get(`${k.teamId}:${k.clientId}`) ?? 0, k.profit, k.rejected, members]);
       }),
     ];
   }

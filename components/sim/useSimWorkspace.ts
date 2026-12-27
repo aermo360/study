@@ -4,12 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useGt } from "@/components/gtm/i18n";
 import type { Grade } from "@/lib/ads/model";
 import { stable } from "@/lib/gtm/stable";
+import { copyFor, dropCopy, saveCopy } from "@/lib/local-copy";
 
 const AUTOSAVE_MS = 1200;
 const RETRY_MS = 4000;
 
 export type SaveState = "saved" | "saving" | "dirty" | "error";
-export type Message = { kind: "error" | "info"; text: string; offline?: boolean } | null;
+export type Message = { kind: "error" | "info"; text: string; offline?: boolean; /** Po konflikcie dwóch kart: wraca do wersji z tej karty. */ restore?: () => void } | null;
 
 export type VersionMeta = { n: number; name: string; description: string; at: string };
 
@@ -32,9 +33,12 @@ export type SimBackend<D, I> = {
 
 const LOCAL = (prefix: string, id: string) => `${prefix}:${id}`;
 
-function remember(key: string, doc: unknown) {
+/** Znacznik tej karty: kopię szkicu kasuje tylko karta, która ją zapisała. */
+const TAB = Math.random().toString(36).slice(2);
+
+function remember(key: string, rev: number, doc: unknown) {
   try {
-    localStorage.setItem(key, JSON.stringify(doc));
+    saveCopy(localStorage, key, TAB, rev, doc);
   } catch {
     /* brak miejsca albo prywatne okno */
   }
@@ -42,7 +46,7 @@ function remember(key: string, doc: unknown) {
 
 function forget(key: string) {
   try {
-    localStorage.removeItem(key);
+    dropCopy(localStorage, key, TAB);
   } catch {
     /* bez znaczenia */
   }
@@ -85,6 +89,8 @@ export function useSimWorkspace<D, I>({ backend, opened, onChanged, prefix }: { 
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flushRef = useRef<() => Promise<void>>(async () => {});
   const failRef = useRef(0);
+  const conflicts = useRef(0);
+  const setDocRef = useRef<(d: D) => void>(() => {});
 
   useEffect(() => {
     flushRef.current = async function flush(): Promise<void> {
@@ -123,16 +129,26 @@ export function useSimWorkspace<D, I>({ backend, opened, onChanged, prefix }: { 
           revRef.current = r.revision;
           savedRef.current = snapshot;
           if (docRef.current === snapshot) forget(id);
+          else if (!backend.local) remember(id, r.revision, docRef.current);
           setSaveState(docRef.current === snapshot ? "saved" : "dirty");
           setMessage((m) => (m?.offline ? null : m));
         } else if ("conflict" in r) {
+          conflicts.current++;
           forget(id);
           revRef.current = r.revision;
           savedRef.current = r.draft;
+          const mine = docRef.current;
           docRef.current = r.draft;
           setDocState(r.draft);
           setSaveState("saved");
-          setMessage({ kind: "info", text: t("Obszar roboczy zmienił się w innej karcie: wczytałem najnowszą wersję.") });
+          setMessage({
+            kind: "info",
+            text: t("Obszar roboczy zmienił się w innej karcie: wczytałem najnowszą wersję."),
+            restore: () => {
+              setDocRef.current(mine);
+              setMessage(null);
+            },
+          });
         } else {
           setSaveState("error");
           setMessage({ kind: "error", text: t(r.error), offline: r.offline });
@@ -152,20 +168,23 @@ export function useSimWorkspace<D, I>({ backend, opened, onChanged, prefix }: { 
       docRef.current = value;
       setDocState(value);
       setSaveState("dirty");
-      if (!backend.local) remember(id, value);
+      if (!backend.local) remember(id, revRef.current, value);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => void flushRef.current(), backend.local ? 150 : AUTOSAVE_MS);
     },
     [backend.local, id],
   );
 
+  useEffect(() => {
+    setDocRef.current = setDoc;
+  }, [setDoc]);
+
   // Kopia z localStorage po zerwanym połączeniu (ta sama przeglądarka): przywróć, jeśli różni się od serwera.
   useEffect(() => {
     if (backend.local) return;
     try {
-      const raw = localStorage.getItem(id);
-      if (!raw) return;
-      const local = JSON.parse(raw) as D;
+      const local = copyFor(localStorage, id, opened.revision) as D | null;
+      if (!local) return;
       if (stable(local) !== stable(opened.draft)) {
         const t = tRef.current;
         queueMicrotask(() => {
@@ -176,7 +195,7 @@ export function useSimWorkspace<D, I>({ backend, opened, onChanged, prefix }: { 
     } catch {
       /* uszkodzona kopia */
     }
-  }, [backend.local, id, opened.draft, setDoc]);
+  }, [backend.local, id, opened.draft, opened.revision, setDoc]);
 
   useEffect(() => {
     const onHide = () => void flushRef.current();
@@ -194,7 +213,10 @@ export function useSimWorkspace<D, I>({ backend, opened, onChanged, prefix }: { 
       setBusy(true);
       setIssues(null);
       try {
+        const before = conflicts.current;
         await flushRef.current();
+        // Druga karta zapisała coś nowszego: najpierw pokazujemy tę wersję, a publikuje dopiero kolejne kliknięcie.
+        if (conflicts.current !== before) return false;
         let r: Awaited<ReturnType<SimBackend<D, I>["publish"]>>;
         try {
           r = await backend.publish(scenarioId, docRef.current, meta);

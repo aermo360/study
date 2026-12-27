@@ -90,8 +90,8 @@ const clickbait: RaceRound = {
     { id: "same", label: "Bez różnicy" },
   ],
   decisions: [
-    { id: "A", label: "Skalujemy A (wyższy CTR)" },
-    { id: "B", label: "Skalujemy B (niższy koszt zakupu)" },
+    { id: "A", label: "Skalujemy A" },
+    { id: "B", label: "Skalujemy B" },
     { id: "same", label: "Bez różnicy" },
   ],
   questions: [{ id: "cpaB", label: "Koszt zakupu (CPA) wariantu B w dniu zakończenia testu", unit: "zł", hint: "Tabela pod wykresem, kolumna CPA." }],
@@ -111,6 +111,7 @@ const clickbaitTruth: RaceTruth = {
   split: { A: 0.5, B: 0.5 },
   prediction: "B",
   decision: "B",
+  claims: ["A", "B"],
   confidence: [{ better: "B", worse: "A", segment: null }],
   goodDays: 10,
   minDays: 7,
@@ -140,7 +141,7 @@ const aa: RaceRound = {
   decisions: [
     { id: "A", label: "A jest lepsze" },
     { id: "A2", label: "A′ jest lepsze" },
-    { id: "same", label: "Brak różnicy: narzędzie losuje poprawnie" },
+    { id: "same", label: "Brak różnicy" },
   ],
   questions: [],
   top: "impressions",
@@ -159,11 +160,13 @@ const aaTruth: RaceTruth = {
   split: { A: 0.5, A2: 0.5 },
   prediction: "same",
   decision: "same",
+  claims: ["A", "A2"],
+  noWinner: true,
   goodDays: 14,
   minDays: 10,
   answers: {},
   reveal:
-    "Obie reklamy są identyczne, więc każda „wygrana” to szum. Przy ok. 2 zakupach dziennie na wariant wskaźnik szansy skacze przez pierwsze dni i czasem na chwilę przekracza 90%. Kto zatrzymał test w takiej chwili, ogłosił fałszywego zwycięzcę. Kto po dwóch dniach ogłosił „brak różnicy”, też zgadywał: przy tak małej próbie nie dało się wykluczyć nawet dużej różnicy. Dlatego długość testu ustala się przed startem i nie kończy go przy pierwszym ładnym wyniku.",
+    "Obie reklamy są identyczne, więc każda „wygrana” to szum. Przy ok. 2 zakupach dziennie na wariant wskaźnik szansy skacze przez pierwsze dni i czasem na chwilę przekracza 90%. Kto zatrzymał test w takiej chwili, ogłosił fałszywego zwycięzcę. Kto po dwóch dniach ogłosił „brak różnicy”, też zgadywał: przy tak małej próbie nie dało się wykluczyć nawet dużej różnicy. Czekanie do końca też nie usuwa szumu: po 14 dniach mniej więcej co szósta osoba nadal widzi szansę powyżej 90% albo poniżej 10%. Dlatego długość testu ustala się przed startem i nie kończy go przy pierwszym ładnym wyniku.",
 };
 
 /* ------------------------------------------------------------------ 4. segmenty */
@@ -214,6 +217,7 @@ const segmentsTruth: RaceTruth = {
   split: { A: 0.5, B: 0.5 },
   prediction: "same",
   decision: "split",
+  claims: ["A", "B"],
   confidence: [
     { better: "B", worse: "A", segment: "reels" },
     { better: "A", worse: "B", segment: "feed" },
@@ -247,7 +251,7 @@ const srm: RaceRound = {
     { id: "B", label: "Wdrażamy nową stronę (B)" },
     { id: "A", label: "Zostajemy przy obecnej (A)" },
     { id: "same", label: "Bez różnicy" },
-    { id: "srm", label: "Nie ufamy wynikowi: podział ruchu jest zły, test do naprawy" },
+    { id: "srm", label: "Nie ufamy wynikowi: naprawiamy test i powtarzamy" },
   ],
   questions: [{ id: "shareB", label: "Jaki odsetek wejść trafił do wariantu B?", unit: "%", hint: "Pasek „Podział ruchu” pod wykresem." }],
   top: "visits",
@@ -266,6 +270,8 @@ const srmTruth: RaceTruth = {
   split: { A: 0.56, B: 0.44 },
   prediction: "A",
   decision: "srm",
+  claims: ["B"],
+  noWinner: true,
   goodDays: 5,
   answers: {
     shareB: {
@@ -300,8 +306,8 @@ const shipping: RaceRound = {
     { id: "same", label: "Bez różnicy" },
   ],
   decisions: [
-    { id: "B", label: "Wdrażamy próg 99 zł (więcej zakupów)" },
-    { id: "A", label: "Zostajemy przy 150 zł (przychód nie rośnie, dostawa kosztuje)" },
+    { id: "B", label: "Wdrażamy próg 99 zł" },
+    { id: "A", label: "Zostajemy przy progu 150 zł" },
     { id: "same", label: "Bez różnicy w zakupach" },
   ],
   questions: [{ id: "revB", label: "Przychód na 1000 wyświetleń wariantu B", unit: "zł", hint: "Zakładka „Przychód na 1000”." }],
@@ -321,10 +327,11 @@ const shippingTruth: RaceTruth = {
   split: { A: 0.5, B: 0.5 },
   prediction: "same",
   decision: "A",
+  claims: ["B"],
   unclear: { decision: "same", better: "B", worse: "A" },
   goodDays: 12,
   minDays: 7,
-  answers: { revB: { value: (d) => metric(cumulative(d, "B", last(d), null), "revMille", 24) ?? 0, tol: 0.1, rel: true } },
+  answers: { revB: { value: (d) => metric(cumulative(d, "B", last(d), null), "revMille", 24) ?? 0, tol: 0.03, rel: true } },
   reveal:
     "Niższy próg podniósł liczbę zakupów o ok. 18%, ale klienci przestali dobierać trzecią świecę, żeby dobić do 150 zł: średni koszyk spadł ze 104 do 88 zł. Przychód na 1000 wyświetleń jest praktycznie taki sam, a sklep płaci za więcej darmowych dostaw. Metryka główna (zakupy) wygrała, metryka ochronna (koszyk, marża) przegrała. Taki test wymaga z góry ustalonej metryki ochronnej. Jeśli u Ciebie szansa na więcej zakupów nie doszła do 95%, „bez różnicy w zakupach” też jest uczciwą odpowiedzią: wtedy zostaje tańszy próg 150 zł.",
 };
@@ -338,16 +345,16 @@ const fatigue: ChartRound = {
   chart: "fatigue",
   title: "Zmęczenie kreacji",
   lesson: "Częstotliwość, CTR i moment wymiany kreacji",
-  story: "Zwycięska reklama z rundy 2 leci od 8 tygodni do tej samej grupy odbiorców, z tym samym budżetem. Cel: koszt zakupu najwyżej 45 zł.",
+  story: "Reklama w stylu „Rzemiosło” leci od 8 tygodni do tej samej, małej grupy: osób, które były już w sklepie. Dlatego na starcie klikają i kupują chętniej niż nowe osoby z rundy 2. Budżet się nie zmienia. Cel: koszt zakupu najwyżej 45 zł.",
   variants: [{ id: "A", name: "Rzemiosło", art: { emoji: "🤲", bg: "soft", text: "Ręcznie lane w Krakowie", caption: "Ta sama reklama od 8 tygodni", format: "post" } }],
   predictions: [
-    { id: "early", label: "Zmęczy się w ciągu miesiąca" },
+    { id: "early", label: "Zmęczy się, zanim miną 2 miesiące" },
     { id: "late", label: "Wytrzyma 2 miesiące" },
   ],
   decisions: [
-    { id: "keep", label: "Zostawiamy: CTR wciąż jest powyżej 0,6%" },
-    { id: "w4", label: "Nowa kreacja, gdy częstotliwość przekracza ok. 3 (przed przekroczeniem celu)" },
-    { id: "w8", label: "Wymieniamy dopiero, gdy CPA przekroczy 70 zł" },
+    { id: "keep", label: "Zostawiamy ją, dopóki CTR jest powyżej 0,6%" },
+    { id: "w4", label: "Wymieniamy kreację, gdy częstotliwość przekroczy ok. 3" },
+    { id: "w8", label: "Wymieniamy kreację, gdy CPA przekroczy 70 zł" },
   ],
   questions: [
     { id: "week", label: "W którym tygodniu CPA pierwszy raz przekracza cel 45 zł?", unit: "tydz.", hint: "Linia CPA i przerywana linia celu." },

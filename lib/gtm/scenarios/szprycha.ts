@@ -88,6 +88,14 @@ export const J_GCLID: Journey = {
   ],
 };
 
+/** Reklama prowadzi na stronę główną: tag łączący tylko na stronie produktu zgubi gclid. */
+export const J_GCLID_HOME: Journey = {
+  id: "gclid-glowna",
+  label: "Powracający klient z reklamy Google (gclid) → strona główna → kask",
+  init: { orderSeq: 37, consent: "all" },
+  steps: [{ kind: "visit", url: `${HOME}?gclid=Cj0KCQszprycha` }, { kind: "click", key: "home-product-kask-lekki-mips" }, ...J_GCLID.steps.slice(1)],
+};
+
 /* ------------------------------------------------------------------ sprawdzenia */
 
 function consentAt(run: Run, h: Hit) {
@@ -678,8 +686,8 @@ function threeChecks(lang: Lang): GtmCheck[] {
       why: t("Tag łączący zapisuje gclid z adresu reklamy. Bez niego zakup kilka stron dalej nie połączy się z kliknięciem w reklamę."),
       fix: t("Tag łączący konwersje na regule „Wszystkie strony”."),
       test: (runs, d) => {
-        const hs = ads(runs.gclid);
-        if (hs.length) return hs.every((h) => h.params.gclid_cookie === true);
+        const hs = [...ads(runs.gclid), ...ads(runs["gclid-glowna"])];
+        if (hs.length) return share(hs.map((h) => h.params.gclid_cookie === true));
         return d.container.tags.some((x) => x.type === "conversionLinker" && !x.paused && x.firing.includes("_all_pages")) ? 0.5 : 0;
       },
     },
@@ -823,7 +831,7 @@ export function threePlatforms(lang: Lang = "pl"): GtmScenario {
     ],
     start: doc(start),
     reference: doc(reference),
-    journeys: [J_A, J_B, J_REJECT, J_ANALYTICS_ONLY, J_GCLID],
+    journeys: [J_A, J_B, J_REJECT, J_ANALYTICS_ONLY, J_GCLID, J_GCLID_HOME],
     checks: threeChecks(lang),
   };
 }
@@ -1025,7 +1033,7 @@ export function adsPurchaseStart(lang: Lang = "pl"): GtmScenario {
     ],
     start: doc(start),
     reference: doc(reference),
-    journeys: [J_A, J_B, J_GCLID],
+    journeys: [J_A, J_B, J_GCLID, J_GCLID_HOME],
     checks: [pick("ads-conversion", 40), pick("ads-value", 35), pick("ads-linker", 25)],
   };
 }

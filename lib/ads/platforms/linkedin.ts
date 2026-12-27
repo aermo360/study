@@ -9,6 +9,8 @@
  * Sieć odbiorców LinkedIn = umiejscowienie `li_network`, budżet kampanii Advantage+ = „Dynamiczny budżet grupy”,
  * Insight Tag = piksel. Tekst wstępu to `primaryText`, formularz `Ad.leadForm`, atrybuty odbiorców `AdSet.linkedin`.
  */
+import { liveIssues } from "../live-issues";
+import { hasAnyUtm } from "../utm";
 import { geoOf } from "../geo";
 import { tx, type Lang } from "../i18n";
 import { LI_MAX_FIELDS, LI_MAX_QUESTIONS, LI_MIN_AUDIENCE, linkedinAdCvr, linkedinAudience, linkedinLeadRate, linkedinTargetingFit } from "../linkedin-audience";
@@ -238,14 +240,15 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
         if (!ad.url.trim()) err(`${q}.url`, tx(lang, "Podaj adres strony docelowej."));
         else if (!validUrl(ad.url)) err(`${q}.url`, tx(lang, "Adres URL jest nieprawidłowy."));
       }
-      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z LinkedIna nie będzie odróżniony od innego."));
+      if (ad.url && !hasAnyUtm(ad.url, ad.urlParams)) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z LinkedIna nie będzie odróżniony od innego."));
       const aspects = ad.media.map((m) => (m.kind === "upload" ? m.aspect : aspectOf(m.id))).filter((x): x is Aspect => !!x);
       if (ad.format !== "video" && aspects.some((asp) => asp === "9:16")) warn(`${q}.media`, tx(lang, "Obraz 9:16 w kanale LinkedIn jest przycinany. Najlepiej działa 1,91:1 (1200 × 628), kwadrat albo 4:5."));
     });
   });
 
-  if (allAds(c).length > 0 && c.adSets.length > 3) {
-    const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / c.adSets.length : Math.min(...c.adSets.map((s) => s.budget?.amount ?? 0));
+  const on = c.adSets.filter((s) => s.on);
+  if (allAds(c).length > 0 && on.length > 3) {
+    const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / on.length : Math.min(...on.map((s) => s.budget?.amount ?? 0));
     if (perSet < 150) warn("adSets", tx(lang, "Wiele grup z małym budżetem: żadna nie zbierze danych, żeby wyjść z fazy nauki."));
   }
   return out;
@@ -283,12 +286,8 @@ export const linkedinPlatform: PlatformDef = {
   },
   // Slajdy w pem-ppc, blok 4, temat 3 „LinkedIn” (116 kierowanie, 117 reklama i formularz, 118 koszt leada, 119 domyślne przełączniki i formularz).
   slides: {
-    objective: { deck: "pem-ppc", slide: 117 },
     goal: { deck: "pem-ppc", slide: 118 },
-    tracking: { deck: "pem-ppc", slide: 118 },
-    utm: { deck: "pem-ppc", slide: 117 },
     budget: { deck: "pem-ppc", slide: 118 },
-    schedule: { deck: "pem-ppc", slide: 118 },
     geo: { deck: "pem-ppc", slide: 116 },
     demo: { deck: "pem-ppc", slide: 116 },
     breadth: { deck: "pem-ppc", slide: 116 },
@@ -300,7 +299,7 @@ export const linkedinPlatform: PlatformDef = {
     copy: { deck: "pem-ppc", slide: 117 },
     leadform: { deck: "pem-ppc", slide: 119 },
   },
-  validate,
+  validate: (c, today, aspectOf, lang) => liveIssues(c, validate(c, today, aspectOf, lang)),
   audienceUsers: linkedinAudience,
   targetingFit: linkedinTargetingFit,
   adCvr: linkedinAdCvr,

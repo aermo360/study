@@ -107,6 +107,11 @@ export function ContentWorkspace({ backend, opened, onBack, extra, onChanged }: 
       {ws.message && (
         <div className={`gtm-msg${ws.message.kind === "error" ? " gtm-msg--error" : ""}`}>
           {ws.message.text}
+          {ws.message.restore && (
+            <button type="button" className="gtm-btn gtm-btn--small" onClick={ws.message.restore}>
+              Przywróć moją wersję
+            </button>
+          )}
           <button type="button" onClick={() => ws.setMessage(null)}>
             OK
           </button>

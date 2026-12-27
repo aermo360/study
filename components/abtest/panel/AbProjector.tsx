@@ -1,6 +1,7 @@
 import { abConfigOf, openRounds, playsOfSession, stateOf } from "@/lib/abtest/data";
 import { roundInsights } from "@/lib/abtest/insights";
 import { roundById, TRUTH, TRUTH_LINE } from "@/lib/abtest/rounds";
+import { withoutKicked } from "@/lib/abtest/text";
 import { playersOf, standingsOf } from "@/lib/game/data";
 
 /**
@@ -9,8 +10,9 @@ import { playersOf, standingsOf } from "@/lib/game/data";
  * Odświeża się co 10 s.
  */
 export async function AbProjector({ gameId, code, host, title }: { gameId: number; code: string; host: string; title: string }) {
-  const [config, rows, players, standings] = await Promise.all([abConfigOf(gameId), playsOfSession(gameId), playersOf(gameId), standingsOf(gameId, "abtest")]);
+  const [config, allRows, players, standings] = await Promise.all([abConfigOf(gameId), playsOfSession(gameId), playersOf(gameId), standingsOf(gameId, "abtest")]);
   const active = players.filter((p) => !p.kicked);
+  const rows = withoutKicked(allRows, players);
   const open = new Set(openRounds(config));
   const rounds = config.rounds.flatMap((id) => roundById(id) ?? []);
   const plays = (id: string) => rows.filter((x) => x.roundId === id).map((x) => ({ playerId: x.playerId, state: stateOf(x) }));
@@ -72,8 +74,8 @@ export async function AbProjector({ gameId, code, host, title }: { gameId: numbe
                 <>
                   <h2>Intuicja kontra dane</h2>
                   <p>✓ typ i ✓ decyzja: {ins.intuition.bothRight}</p>
-                  <p>✗ typ, ale dane poprawiły decyzję: {ins.intuition.dataFixed}</p>
-                  <p>✓ typ, ✗ decyzja: {ins.intuition.dataMisled}</p>
+                  <p>✗ typ i ✓ decyzja: {ins.intuition.dataFixed}</p>
+                  <p>✓ typ i ✗ decyzja: {ins.intuition.dataMisled}</p>
                   <p>✗ typ i ✗ decyzja: {ins.intuition.bothWrong}</p>
                 </>
               )}

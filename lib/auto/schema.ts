@@ -3,11 +3,15 @@ import { z } from "zod";
 import type { AutoDoc } from "./model";
 import { MODULE_DEFS } from "./modules";
 
+/** Najdłuższy tekst w polu modułu (prompt, treść maila) i w filtrze: te same limity pokazuje edytor. */
+export const MAX_FIELD = 4000;
+export const MAX_CONDITION = 500;
+
 const text = (max: number) => z.string().max(max);
 const MODULE_TYPES = Object.keys(MODULE_DEFS) as [string, ...string[]];
 
-const paramRow = z.object({ name: text(200), value: text(4000), type: text(20).optional(), values: text(500).optional() });
-const paramValue = z.union([text(4000), z.number().finite(), z.boolean(), z.array(paramRow).max(40)]);
+const paramRow = z.object({ name: text(200), value: text(MAX_FIELD), type: text(20).optional(), values: text(500).optional() });
+const paramValue = z.union([text(MAX_FIELD), z.number().finite(), z.boolean(), z.array(paramRow).max(40)]);
 
 const moduleSchema = z.object({
   id: z.number().int().min(1).max(999),
@@ -19,9 +23,9 @@ const moduleSchema = z.object({
 });
 
 const condition = z.object({
-  left: text(500),
+  left: text(MAX_CONDITION),
   op: z.enum(["equals", "notEquals", "contains", "notContains", "exists", "notExists", "gt", "lt", "startsWith", "isTrue", "isFalse"]),
-  right: text(500),
+  right: text(MAX_CONDITION),
 });
 
 const linkSchema = z.object({
@@ -57,6 +61,18 @@ export function parseDoc(x: unknown): AutoDoc | null {
   if (ids.size !== doc.scenario.modules.length) return null;
   if (doc.scenario.links.some((l) => !ids.has(l.from) || !ids.has(l.to) || l.from === l.to)) return null;
   return doc;
+}
+
+/** Dlaczego praca się nie zapisuje, zdaniem dla studenta: które pole jest za długie (null = powód techniczny). */
+export function docProblem(x: unknown): string | null {
+  const r = docSchema.safeParse(x);
+  const long = r.success ? undefined : r.error.issues.find((i) => i.code === "too_big" && i.origin === "string");
+  if (!long || long.code !== "too_big") return null;
+  const [, list, index, , key] = long.path;
+  const m = list === "modules" ? (x as AutoDoc).scenario.modules[Number(index)] : undefined;
+  const field = m ? MODULE_DEFS[m.type]?.fields.find((f) => f.key === key)?.label : undefined;
+  const where = m ? `Pole ${field ? `„${field}” ` : ""}w module ${m.id}` : list === "links" ? "Tekst w filtrze" : "Jedno z pól";
+  return `${where} jest za długi${list === "links" ? "" : "e"} (najwyżej ${long.maximum} znaków). Skróć tekst.`;
 }
 
 export const versionMetaSchema = z.object({ name: text(200), description: text(2000) });

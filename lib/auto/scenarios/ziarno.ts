@@ -408,8 +408,8 @@ function reportReference(): AutoDoc {
       }),
       mod(4, "tools.setVars", {
         vars: [
-          { name: "roas", value: "round({{3.przychod}} / {{3.wydatek}}; 2)" },
-          { name: "cpa", value: "round({{3.wydatek}} / {{3.konwersje}}; 2)" },
+          { name: "roas", value: "round({{3.przychod}} / {{3.wydatek}} * 100) / 100" },
+          { name: "cpa", value: "round({{3.wydatek}} / {{3.konwersje}} * 100) / 100" },
         ],
       }),
       mod(5, "tools.textAggregator", {
@@ -489,7 +489,7 @@ function reportChecks(): AutoCheck[] {
       label: "ROAS per kanał policzony poprawnie",
       points: 20,
       why: "Dzielenie to zadanie dla narzędzia, nie dla modelu językowego.",
-      fix: "Ustaw zmienne / oblicz: roas = round({{3.przychod}} / {{3.wydatek}}; 2) i wstaw wynik do tekstu dla modelu.",
+      fix: "Ustaw zmienne / oblicz: roas = round({{3.przychod}} / {{3.wydatek}} * 100) / 100 i wstaw wynik do tekstu dla modelu.",
       slide: SLIDE(12),
       test: (run) => {
         const body = reportMail(run)[0]?.body ?? "";
@@ -546,8 +546,8 @@ const REPORT_STEPS: AutoStep[] = [
   {
     title: "Policz ROAS i CPA narzędziem",
     where: "module:tools.setVars",
-    detail: ["Narzędzia → Ustaw zmienne / oblicz: roas = round({{3.przychod}} / {{3.wydatek}}; 2), cpa = round({{3.wydatek}} / {{3.konwersje}}; 2)."],
-    hint: "Model językowy przewiduje słowa, nie liczy. Dzielenie zostaw narzędziu.",
+    detail: ["Narzędzia → Ustaw zmienne / oblicz: roas = round({{3.przychod}} / {{3.wydatek}} * 100) / 100, cpa = round({{3.wydatek}} / {{3.konwersje}} * 100) / 100."],
+    hint: "Model językowy przewiduje słowa, nie liczy. Dzielenie zostaw narzędziu. round() w Make zaokrągla do całości, stąd × 100 i / 100: zostają dwa miejsca po przecinku.",
     checks: ["roas"],
   },
   {
@@ -710,7 +710,7 @@ const FIX_STEPS: AutoStep[] = [
     title: "Temperatura 0",
     where: "module:gemini.json",
     detail: ["Moduł Gemini (JSON): temperatura 0."],
-    hint: "Uruchom kilka razy zgłoszenie Oli Wiśniewskiej: przy temperaturze 1 to raz pytanie, raz reklamacja.",
+    hint: "Uruchom zgłoszenie Oli Wiśniewskiej przy temperaturze 1, a potem przy 0: raz wyjdzie reklamacja, raz pytanie.",
     checks: ["temperature"],
   },
   {
@@ -755,7 +755,7 @@ export function fixTickets(): AutoScenario {
     client: CLIENT,
     brief: {
       paragraphs: [
-        "Stażysta zbudował w piątek scenariusz obsługi zgłoszeń i włączył go przed wyjściem. W poniedziałek: klient dostał odpowiedź z obietnicą, której sklep nie składa, jedno zgłoszenie zniknęło, a rachunek za AI jest pięć razy wyższy niż zwykle.",
+        "Stażysta zbudował w piątek scenariusz obsługi zgłoszeń i włączył go przed wyjściem. W poniedziałek: odpowiedzi AI poszły do klientów, zanim ktokolwiek je przeczytał, jedno zgłoszenie zniknęło, a rachunek za AI jest trzy razy wyższy niż zwykle.",
         "Znajdź i popraw sześć błędów. Nie przebudowuj wszystkiego od zera: zmień tylko to, co trzeba.",
       ],
       requirements: [

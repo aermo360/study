@@ -58,13 +58,13 @@ export const seoWorld1: Task[] = [
     lines: [
       "RankBrain: uczenie maszynowe pomaga rozumieć nowe, nieznane zapytania",
       "BERT: model językowy rozumie kontekst i małe słowa, jak „do” czy „bez”",
-      "Mobile-first i Page Experience: liczy się wersja na telefon i wygoda strony",
+      "Page Experience: liczy się szybkość i wygoda strony na telefonie",
       "Helpful Content: cios w treści pisane pod wyszukiwarkę, a nie dla ludzi",
       "Polityki spamu i AI Overviews: koniec masowych treści, odpowiedzi AI nad wynikami",
       "Tryb AI w Polsce: rozmowa z wyszukiwarką zamiast listy linków",
     ],
     explain:
-      "RankBrain (2015), BERT (2019), Mobile-first i Page Experience (2021), Helpful Content (2022), polityki spamu i AI Overviews (2024), tryb AI w Polsce (2025). Kierunek jest jeden: od dopasowania słów do rozumienia pytania i podawania gotowej odpowiedzi.",
+      "RankBrain (2015), BERT (2019), Page Experience (2021), Helpful Content (2022), polityki spamu i AI Overviews (2024), tryb AI w Polsce (2025). Kierunek jest jeden: od dopasowania słów do rozumienia pytania i podawania gotowej odpowiedzi.",
     concepts: ["historia"],
     slide: { deck, index: 7 },
     roasts: ["Tryb AI przed RankBrainem? Ktoś tu ma wehikuł czasu i zero historii przeglądania."],

@@ -12,6 +12,7 @@ import { GOOGLE_CHECKS } from "./grade-google";
 import { GUARDS } from "./grade-guards";
 import { none, orList, quote } from "./grade-text";
 import type { Aspect, Campaign, Grade, GradeItem, MediaRef, PlatformId, SlideRef } from "./model";
+import { foreignSource, hasFullUtm } from "./utm";
 import { allAds, isLive, scheduleDays } from "./model";
 import { reviewAd } from "./policy";
 import { LI_NETWORK } from "./platforms/linkedin";
@@ -184,10 +185,17 @@ const CHECKS: Check[] = [
     label: "Parametry UTM w adresie",
     max: 5,
     slide: S.utm,
-    run: (c, { lang }) => {
-      const ads = allAds(c).filter((x) => x.ad.on && x.ad.url);
+    run: (c, { platform, lang }) => {
+      const ads = allAds(c).filter((x) => x.adSet.on && x.ad.on && x.ad.url);
       if (ads.length === 0) return null;
-      const good = ads.filter(({ ad }) => ["utm_source", "utm_medium", "utm_campaign"].every((k) => ad.urlParams.includes(`${k}=`))).length;
+      const good = ads.filter(({ ad }) => hasFullUtm(ad.url, ad.urlParams)).length;
+      const foreign = ads.map(({ ad }) => foreignSource(ad.url, ad.urlParams, platform.id)).find(Boolean);
+      if (good === ads.length && foreign)
+        return {
+          score: 0.5,
+          why: tx(lang, "utm_source={source} wskazuje inną platformę: w Google Analytics ta kampania zostanie policzona jako inny kanał.", { source: foreign }),
+          fix: tx(lang, "Wpisz utm_source={source}.", { source: platform.terms.utmSource }),
+        };
       return good === ads.length
         ? { score: 1, why: tx(lang, "W Google Analytics ruch z kampanii będzie podpisany.") }
         : {
@@ -345,7 +353,9 @@ const CHECKS: Check[] = [
       const sets = c.adSets.filter((s) => s.on);
       const users = (s: Campaign["adSets"][number]) => (platform.audienceUsers ? platform.audienceUsers(s) : estimateAudience(s.audience).users);
       // LinkedIn: mała grupa dokładnie z briefu to dobra decyzja (B2B), dopóki jest kogo pokazać.
-      const enough = (s: Campaign["adSets"][number]) => (platform.id === "linkedin" && narrowedByBrief(s, scenario.truth) ? 2_000 : (platform.bench.minAudience ?? 30_000));
+      // Lokal, do którego się przychodzi (brief: kilka km): mała okolica jest celem, a nie błędem.
+      const local = scenario.truth.geo.length > 0 && scenario.truth.geo.every((g) => (g.radiusKm ?? 99) <= 5);
+      const enough = (s: Campaign["adSets"][number]) => (platform.id === "linkedin" && narrowedByBrief(s, scenario.truth) ? 2_000 : local ? 5_000 : (platform.bench.minAudience ?? 30_000));
       const good = sets.filter((s) => users(s) >= enough(s)).length;
       const fix =
         platform.id === "reddit"
@@ -523,10 +533,10 @@ const CHECKS: Check[] = [
       const sets = c.adSets.filter((s) => s.on && s.dayparting);
       if (sets.length === 0) return null;
       const volume = Math.min(...sets.map((s) => daypartFactor(s.dayparting).volume));
-      return volume >= 0.6
-        ? { score: 1, why: tx(lang, "Wybrane godziny obejmują większość ruchu w aplikacji.") }
+      return volume >= 0.43
+        ? { score: 1, why: tx(lang, "Wybrane godziny obejmują dużą część ruchu w aplikacji. Najwięcej osób ogląda wieczorem.") }
         : {
-            score: volume / 0.6,
+            score: volume / 0.43,
             why: tx(lang, "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem, ale to nie cały ruch). Im węższe godziny, tym drożej wydaje się budżet.", { pct: Math.round(volume * 100) }),
             fix: tx(lang, "Ustaw „Cały dzień” albo zostaw co najmniej popołudnie i wieczór."),
           };
@@ -542,16 +552,27 @@ const CHECKS: Check[] = [
       if (sets.length === 0) return null;
       let sum = 0;
       const off = new Set<string>();
+      let single = false;
       for (const s of sets) {
         const ids = s.communities ?? [];
         const p = communityPrecision(ids, scenario.truth);
         // Bez społeczności: Reddit szuka po zainteresowaniach albo szeroko, więc trafia obok rozmów o produkcie.
-        sum += p === null ? 0.25 : p >= 0.8 ? 1 : p;
+        const fit = p === null ? 0.25 : p >= 0.8 ? 1 : p;
+        // Jedna społeczność szybko się opatrzy: przy kilku trafnych do wyboru to jeszcze nie pełne punkty.
+        const lonely = ids.length === 1 && (scenario.truth.communities?.length ?? 0) > 1 && !s.audience.interests.length;
+        if (lonely) single = true;
+        sum += lonely ? Math.min(fit, 0.9) : fit;
         ids.filter((id) => communityRelevance(id, scenario.truth) < 0.5).forEach((id) => off.add(communityOf(id)?.id ?? id));
       }
       const score = sum / sets.length;
       const wanted = (scenario.truth.communities ?? []).slice(0, 3).join(", ");
       if (score >= 0.95) return { score: 1, why: tx(lang, "Reklama trafia do społeczności, w których ludzie rozmawiają o tym, co sprzedaje klient. Na Reddicie to najważniejsza decyzja w targetowaniu.") };
+      if (single && !off.size)
+        return {
+          score,
+          why: tx(lang, "Społeczność jest trafna, ale tylko jedna: te same osoby szybko zobaczą post wiele razy i przestaną klikać."),
+          fix: tx(lang, "Dodaj jeszcze 2–3 trafne społeczności (np. {wanted}).", { wanted }),
+        };
       return {
         score,
         why: off.size
@@ -708,9 +729,9 @@ const CHECKS: Check[] = [
         if (!f) continue;
         let s = 1;
         const extra = f.fields.filter((id) => !LI_DEFAULT_FIELDS.includes(id) && !need.includes(id)).length + f.questions.filter((q) => q.trim()).length;
-        const missing = need.filter((id) => !f.fields.includes(id));
+        const missing = [...LI_DEFAULT_FIELDS, ...need].filter((id) => !f.fields.includes(id));
         if (missing.length) {
-          s -= 0.3;
+          s -= Math.min(0.6, 0.3 * missing.length);
           missing.forEach((id) => notes.add(tx(lang, "brakuje pola „{field}”", { field: tx(lang, liField(id)?.label ?? id) })));
         }
         if (extra > 1) {
@@ -797,7 +818,8 @@ export function gradeFix(c: Campaign, ctx: GradeCtx): Grade {
   const per = seeds.length ? 70 / seeds.length : 0;
   const items: GradeItem[] = seeds.map((s) => {
     const fixed = !s.present(c);
-    return { id: `seed:${s.id}`, label: s.label, earned: fixed ? Math.round(per * 10) / 10 : 0, max: Math.round(per * 10) / 10, ok: fixed, why: s.why, fix: fixed ? undefined : s.fix, slide: s.slide };
+    const done = fixed ? 1 : Math.max(0, Math.min(0.9, s.partly?.(c) ?? 0));
+    return { id: `seed:${s.id}`, label: s.label, earned: Math.round(per * done * 10) / 10, max: Math.round(per * 10) / 10, ok: fixed, why: s.why, fix: fixed ? undefined : s.fix, slide: s.slide };
   });
   const general = gradeCampaign(c, ctx);
   items.push({

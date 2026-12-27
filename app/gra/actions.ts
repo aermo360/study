@@ -8,6 +8,7 @@ import { CARDS, MAX_CARDS_HELD, cooldownLeft, drawCard, earnsCard } from "@/lib/
 import { CODE_RE } from "@/lib/game/clock";
 import { PLAYER_EMOJIS } from "@/lib/game/copy";
 import {
+  PLAYER_COOKIE,
   addEvent,
   answersOf,
   clockOf,
@@ -42,7 +43,7 @@ import {
   type WorldProgress,
   taskNumber as numberOf,
 } from "@/lib/game/progress";
-import { publicTask, type PublicTask } from "@/lib/game/public";
+import { fromPublic, publicTask, type PublicTask } from "@/lib/game/public";
 import { SOLUTION_AFTER_FAILS, computePoints, countsAsCorrect, currentStreak } from "@/lib/game/scoring";
 import { CODE_TYPES, SINGLE_SHOT, type Task, type WorldId } from "@/lib/game/types";
 import { isLang, type Lang } from "@/lib/game/i18n";
@@ -50,7 +51,7 @@ import { tr } from "@/lib/game/i18n/ui";
 import { packMeta } from "@/lib/game/packs";
 import { taskOf, tasksOf } from "@/lib/game/packs/tasks";
 import { worldOf, type PackMeta } from "@/lib/game/packs/types";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { clientKey, takeAttempt } from "@/lib/rate-limit";
 import { ACHIEVEMENTS, isAchievement } from "@/lib/game/adventure/achievements";
 import { markHelp } from "@/lib/game/presence";
@@ -164,6 +165,17 @@ async function hasRoom(tx: Tx, session: GameSessionRow, teamId: number, except?:
   return n < session.maxTeamSize;
 }
 
+/** Ta przeglądarka ma ciasteczko gracza wyrzuconego z tej gry. */
+async function wasKicked(sessionId: number): Promise<boolean> {
+  const id = /^(\d{1,9})\./.exec((await cookies()).get(PLAYER_COOKIE)?.value ?? "")?.[1];
+  if (!id) return false;
+  const [row] = await db
+    .select({ id: gamePlayers.id })
+    .from(gamePlayers)
+    .where(and(eq(gamePlayers.id, Number(id)), eq(gamePlayers.sessionId, sessionId), eq(gamePlayers.kicked, true)));
+  return !!row;
+}
+
 export async function joinGame(input: { code: string; nickname: string; emoji: string; teamId?: number; newTeam?: NewTeam; lang?: string }): Promise<Result<{ pin: string }>> {
   // Przed dołączeniem język z formularza (paczka zawęża go niżej, przy zapisie gracza).
   const lang: Lang = isLang(input.lang) ? input.lang : "pl";
@@ -180,6 +192,7 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
   const session = await sessionByCode(code.data);
   if (!session) return fail(tr(lang, "Nie ma gry o takim kodzie."));
   if (clockOf(session).status === "finished") return fail(tr(lang, "Ta gra już się skończyła."));
+  if (await wasKicked(session.id)) return fail(tr(lang, "Prowadzący usunął Cię z tej gry. Jeśli to pomyłka, poproś go o przywrócenie."));
   const creating = !!input.newTeam;
   const [chosen] = creating
     ? []
@@ -564,7 +577,8 @@ export async function submitAnswer(code: string, taskId: string, payload: unknow
   if (!task || !parsed.success) return fail(tr(ctx.lang, "Nie rozumiem tej odpowiedzi."));
   const answers = await answersOf(ctx.player.id);
   if (!available(ctx, task, answers)) return fail(tr(ctx.lang, "To zadanie nie jest teraz dostępne."));
-  const p = parsed.data;
+  const p = fromPublic(task, parsed.data);
+  if (!p) return fail(tr(ctx.lang, "Gra została właśnie zaktualizowana. Odśwież stronę i odpowiedz jeszcze raz (próba się nie liczy)."));
 
   const feedback = await db.transaction(async (tx) => {
     const row = await lockedRow(tx, ctx.player.id, task.id);

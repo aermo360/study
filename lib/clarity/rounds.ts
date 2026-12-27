@@ -43,7 +43,7 @@ const zoom: Round = {
     { id: "reviews", kind: "reviews", label: "Opinie", text: "★★★★★ 4,8", sub: "126 opinii", h: P(90, 70) },
     FOOTER(),
   ],
-  notes: [{ icon: "📸", title: "Skąd ruch", text: "70% wejść na kartę to telefony, głównie z rolek i relacji na Instagramie." }],
+  notes: [{ icon: "📸", title: "Skąd ruch", text: "Ok. 80% wejść na kartę to telefony, głównie z rolek i relacji na Instagramie." }],
   evidence: {
     period: PERIOD,
     sessions: P(5200, 1400),
@@ -65,12 +65,12 @@ const zoom: Round = {
       ],
     },
     scroll: {
-      phone: { fold: 600, reach: { nav: 100, image: 100, thumbs: 97, title: 95, price: 94, button: 92, desc: 63, reviews: 45, footer: 30 } },
-      desktop: { fold: 700, reach: { nav: 100, image: 100, thumbs: 99, title: 98, price: 98, button: 97, desc: 74, reviews: 58, footer: 41 } },
+      phone: { fold: 600, reach: { nav: 100, image: 100, thumbs: 97, title: 95, price: 94, button: 92, desc: 79, reviews: 52, footer: 30 } },
+      desktop: { fold: 700, reach: { nav: 100, image: 100, thumbs: 99, title: 98, price: 98, button: 97, desc: 92, reviews: 78, footer: 60 } },
     },
     signals: [
       { id: "dead", phone: 38, desktop: 21, norm: 8 },
-      { id: "rage", phone: 4, desktop: 2, norm: 2 },
+      { id: "rage", phone: 3, desktop: 2, norm: 2 },
       { id: "excessive", phone: 6, desktop: 5, norm: 6 },
       { id: "quickback", phone: 7, desktop: 6, norm: 8 },
     ],
@@ -303,7 +303,7 @@ const shipping: Round = {
   title: "Gdzie jest dostawa?",
   lesson: "Nadmierne przewijanie: klienci szukają informacji, której nie ma tam, gdzie decydują",
   story:
-    "Karta świecy „Cynamon i pomarańcza” ma sporo wejść, ale mało dodań do koszyka. W Clarity widać dużo przewijania tam i z powrotem. Ustal, czego klienci szukają.",
+    "Karta świecy „Cynamon i pomarańcza” ma dużo wejść, ale do koszyka dodaje ją tylko ok. 5% odwiedzających, trochę mniej niż średnio w sklepie (5,5%). W Clarity widać dużo przewijania tam i z powrotem. Ustal, czego klienci szukają.",
   page: { url: "lumiswiece.pl/swieca-cynamon-i-pomarancza", title: "Karta produktu" },
   device: "phone",
   blocks: [
@@ -340,8 +340,8 @@ const shipping: Round = {
       ],
     },
     scroll: {
-      phone: { fold: 600, reach: { nav: 100, image: 100, title: 97, price: 96, button: 94, desc: 71, specs: 60, reviews: 53, related: 50, footer: 48 } },
-      desktop: { fold: 700, reach: { nav: 100, image: 100, title: 98, price: 97, button: 96, desc: 82, specs: 74, reviews: 66, related: 61, footer: 58 } },
+      phone: { fold: 600, reach: { nav: 100, image: 100, title: 97, price: 96, button: 94, desc: 92, specs: 72, reviews: 53, related: 50, footer: 48 } },
+      desktop: { fold: 700, reach: { nav: 100, image: 100, title: 98, price: 97, button: 96, desc: 94, specs: 92, reviews: 82, related: 76, footer: 58 } },
     },
     signals: [
       { id: "dead", phone: 3.5, desktop: 3.7, norm: 8 },
@@ -440,7 +440,7 @@ const tiktok: Round = {
     NAV,
     { id: "hero", kind: "hero", label: "Baner główny na górze strony", text: "Zimowa kolekcja Lumi", sub: "Świece na długie wieczory", items: ["Zobacz kolekcję"], h: P(280, 220) },
     { id: "tiles", kind: "tiles", label: "Siatka produktów z cenami", items: ["🕯️ Las po deszczu · 69 zł", "🍊 Cynamon i pomarańcza · 59 zł", "🌲 Zimowy las · 69 zł", "🍪 Piernik · 59 zł"], h: P(360, 200) },
-    { id: "about", kind: "text", label: "O marce", text: "O marce", sub: "Ręcznie lane świece sojowe z Wrocławia.", h: P(140, 90) },
+    { id: "about", kind: "text", label: "O marce", text: "O marce", sub: "Ręcznie lane świece sojowe z Krakowa.", h: P(140, 90) },
     FOOTER(P(100, 70)),
   ],
   notes: [
@@ -464,8 +464,8 @@ const tiktok: Round = {
       ],
     },
     scroll: {
-      phone: { fold: 620, reach: { nav: 100, hero: 100, tiles: 72, about: 31, footer: 22 } },
-      desktop: { fold: 700, reach: { nav: 100, hero: 100, tiles: 90, about: 64, footer: 50 } },
+      phone: { fold: 620, reach: { nav: 100, hero: 100, tiles: 92, about: 31, footer: 22 } },
+      desktop: { fold: 700, reach: { nav: 100, hero: 100, tiles: 96, about: 93, footer: 91 } },
     },
     signals: [
       { id: "dead", phone: 1.8, desktop: 3.2, norm: 5 },
@@ -570,7 +570,7 @@ const fold: Round = {
   device: "phone",
   blocks: [
     NAV,
-    { id: "hero", kind: "hero", label: "Duże zdjęcie na górze", text: "Świece, które pachną domem", sub: "Ręcznie lane, sojowe, z Wrocławia", items: ["Zobacz bestsellery"], h: P(420, 260) },
+    { id: "hero", kind: "hero", label: "Duże zdjęcie na górze", text: "Świece, które pachną domem", sub: "Ręcznie lane, sojowe, z Krakowa", items: ["Zobacz bestsellery"], h: P(420, 260) },
     { id: "intro", kind: "text", label: "Dlaczego Lumi", text: "Dlaczego Lumi", sub: "Wosk sojowy, naturalne olejki, 40 h palenia.", h: P(150, 80) },
     { id: "tiles", kind: "tiles", label: "Bestsellery", items: ["🕯️ Las po deszczu · 69 zł", "🍊 Cynamon i pomarańcza · 59 zł", "🌲 Zimowy las · 69 zł", "🍪 Piernik · 59 zł"], h: P(520, 220) },
     { id: "newsletter", kind: "newsletter", label: "Formularz newslettera", text: "Zapisz się i odbierz 10% rabatu", items: ["Twój e-mail", "Zapisz się"], h: P(200, 140) },
@@ -597,7 +597,7 @@ const fold: Round = {
       ],
     },
     scroll: {
-      phone: { fold: 640, reach: { nav: 100, hero: 100, intro: 76, tiles: 61, newsletter: 30, reviews: 24, footer: 18 } },
+      phone: { fold: 640, reach: { nav: 100, hero: 100, intro: 92, tiles: 76, newsletter: 30, reviews: 24, footer: 18 } },
       desktop: { fold: 720, reach: { nav: 100, hero: 100, intro: 98, tiles: 95, newsletter: 88, reviews: 63, footer: 47 } },
     },
     signals: [
@@ -694,7 +694,7 @@ const decoy: Round = {
     NAV,
     { id: "hero", kind: "hero", label: "Baner świąteczny", text: "Świąteczne zestawy Lumi", sub: "3 świece w pudełku · od 149 zł", items: ["Zobacz zestawy"], h: P(300, 240) },
     { id: "tiles", kind: "tiles", label: "Bestsellery", items: ["🕯️ Las po deszczu · 69 zł", "🍊 Cynamon i pomarańcza · 59 zł", "🌲 Zimowy las · 69 zł", "🍪 Piernik · 59 zł"], h: P(400, 200) },
-    { id: "about", kind: "text", label: "O marce", text: "O marce", sub: "Ręcznie lane świece sojowe z Wrocławia.", h: P(120, 80) },
+    { id: "about", kind: "text", label: "O marce", text: "O marce", sub: "Ręcznie lane świece sojowe z Krakowa.", h: P(120, 80) },
     FOOTER(P(100, 70)),
   ],
   notes: [{ icon: "📣", title: "Wiadomość od szefowej", text: "„Baner świeci się na czerwono! Zmieńmy go od razu.”" }],
@@ -716,8 +716,8 @@ const decoy: Round = {
       ],
     },
     scroll: {
-      phone: { fold: 620, reach: { nav: 100, hero: 100, tiles: 78, about: 46, footer: 34 } },
-      desktop: { fold: 720, reach: { nav: 100, hero: 100, tiles: 97, about: 80, footer: 66 } },
+      phone: { fold: 620, reach: { nav: 100, hero: 100, tiles: 94, about: 46, footer: 34 } },
+      desktop: { fold: 720, reach: { nav: 100, hero: 100, tiles: 97, about: 94, footer: 91 } },
     },
     signals: [
       { id: "dead", phone: 0.6, desktop: 0.5, norm: 8 },

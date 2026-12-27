@@ -180,7 +180,7 @@ export const world5: Task[] = [
     rules: [
       { id: "flex", kind: "style", sel: ".naglowek", prop: "display", equals: "flex", fail: "Nagłówek ma `display: {actual}`. Logo i menu staną obok siebie dopiero przy `flex` na rodzicu." },
       { id: "row", kind: "layout", a: ".logo", b: ".menu", relation: "leftOf", fail: "Logo nie stoi na lewo od menu. Na razie są jedno pod drugim." },
-      { id: "between", kind: "style", sel: ".naglowek", prop: "justify-content", equals: "space-between", fail: "`justify-content` to {actual}. Żeby rozsunąć logo i menu do brzegów, użyj `space-between`." },
+      { id: "between", kind: "layout", a: ".logo", b: ".menu", relation: "edges", fail: "Logo ma stać przy lewym brzegu nagłówka, a menu przy prawym. Rozsuń logo i menu, np. przez `justify-content: space-between`." },
       { id: "center", kind: "style", sel: ".naglowek", prop: "align-items", equals: "center", fail: "`align-items` to {actual}. Wyrównanie w pionie do środka to `center`." },
       { id: "menu-flex", kind: "style", sel: ".menu", prop: "display", equals: "flex", fail: "Menu ma `display: {actual}`. Też jest kontenerem: daj mu `flex`." },
       { id: "gap", kind: "style", sel: ".menu", prop: "column-gap", equals: "24px", fail: "Odstęp między linkami to {actual}, a ma być `gap: 24px`." },
@@ -423,7 +423,7 @@ body {
 }`,
     },
     rules: [
-      { id: "media", kind: "source", in: "css", pattern: "@media[^{]*width", width: 900, fail: "Nie widzę media query z szerokością, np. `@media (max-width: 600px) { ... }`." },
+      { id: "media", kind: "source", in: "css", pattern: "@media[^{]*width[^{]*\\b(?:600|599(?:\\.\\d+)?)px|@media[^{]*\\b(?:600|599(?:\\.\\d+)?)px[^{]*width", width: 900, fail: "Nie widzę media query z progiem 600px, np. `@media (max-width: 600px) { ... }`." },
       { id: "phone", kind: "layout", a: ".k1", b: ".k2", relation: "above", width: 375, fail: "Na telefonie (375 px) kafle nadal stoją obok siebie. W media query zmień kierunek osi na kolumnę." },
       { id: "desktop", kind: "layout", a: ".k1", b: ".k2", relation: "leftOf", width: 900, fail: "Na komputerze (900 px) kafle mają stać obok siebie. Reguła dla telefonu działa na każdej szerokości? Sprawdź warunek." },
     ],
@@ -512,7 +512,7 @@ body {
     whyWrong: {
       1: "Linki to wnuki `ul`. Flex ustawia tylko bezpośrednie dzieci, czyli `li`.",
       2: "`ul` to kontener. Sam siebie nie ustawia, ustawia swoje dzieci.",
-      3: "Flex działa na każdym elemencie, także na liście. Kropki znikną, bo `li` przestaną być zwykłymi punktami listy.",
+      3: "Flex działa na każdym elemencie, także na liście.",
     },
     explain: "Kontener flex układa tylko swoje **bezpośrednie** dzieci. Linki jadą razem z `li`, w których siedzą.",
     concepts: ["flex-kontener"],

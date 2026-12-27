@@ -13,6 +13,8 @@ import { CopyLink } from "@/components/panel/CopyLink";
 import { Card, Empty, PageTitle } from "@/components/panel/ui";
 import { packMeta } from "@/lib/game/packs";
 import { tasksOf } from "@/lib/game/packs/tasks";
+import { stateOf } from "@/lib/agency/data";
+import { finaleInS } from "@/lib/agency/rules";
 import { formatClock, isUnlimited } from "@/lib/game/clock";
 import { chatLog, clockOf, playersOf, sessionAnswers, standingsOf, teamsOf } from "@/lib/game/data";
 import { requireOwnGame } from "@/lib/game/lecturer";
@@ -24,14 +26,20 @@ export const metadata = { title: "Gra · Study" };
 
 const STATUS = { lobby: "Lobby: czekamy na graczy", running: "Gra trwa", paused: "Pauza", finished: "Koniec gry" } as const;
 
-function ClockButton({ id, action, label, primary }: { id: number; action: string; label: string; primary?: boolean }) {
+function ClockButton({ id, action, label, primary, confirm }: { id: number; action: string; label: string; primary?: boolean; confirm?: string }) {
   return (
     <form action={clockAction}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="action" value={action} />
-      <button type="submit" className={primary ? "btn btn-primary" : "btn btn-ghost"}>
-        {label}
-      </button>
+      {confirm ? (
+        <ConfirmButton message={confirm} className="btn btn-ghost">
+          {label}
+        </ConfirmButton>
+      ) : (
+        <button type="submit" className={primary ? "btn btn-primary" : "btn btn-ghost"}>
+          {label}
+        </button>
+      )}
     </form>
   );
 }
@@ -50,6 +58,8 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   ]);
   const clock = clockOf(session);
   const pack = packMeta(session.game);
+  // „Wojna agencji”: finał zaczyna się przed końcem czasu rund, więc liczymy do niego, a nie do zera na zegarze.
+  const toFinale = pack.kind === "agency" ? finaleInS(clock.remainingS, session.durationMin, (await stateOf(gameId)).forcedRound) : clock.remainingS;
   const tasks = tasksOf(pack.id);
   const insights = classInsights(tasks, answers);
   const byId = new Map(tasks.map((t) => [t.id, t]));
@@ -59,7 +69,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
     <>
       <PageTitle
         eyebrow={<Link href="/panel/gra">← Gry</Link>}
-        sub={`${STATUS[clock.status]} · ${isUnlimited(session) ? "bez limitu czasu" : clock.remainingS > 0 ? `do finału ${formatClock(clock.remainingS)}` : "runda finałowa"} · ${players.filter((p) => !p.kicked).length} graczy`}
+        sub={`${STATUS[clock.status]} · ${isUnlimited(session) ? "bez limitu czasu" : toFinale > 0 ? `do finału ${formatClock(toFinale)}` : "runda finałowa"} · ${players.filter((p) => !p.kicked).length} graczy`}
         actions={
           <>
             <Link href={`/panel/gra/${gameId}/ekran`} className="btn btn-primary" target="_blank">
@@ -74,6 +84,8 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         {session.title}
       </PageTitle>
 
+      {session.anonymizedAt && <p className="mb-4 text-sm text-muted">Dane studentów z tej gry zostały usunięte po 6 miesiącach. Punkty i oceny zostały, a zamiast prac zobaczysz stan początkowy zadań.</p>}
+
       <Card title="Sterowanie" i={1} aside={<CopyLink path={`/gra/${session.code}`} label="Kopiuj link do gry" />}>
         <p className="mb-4 text-sm text-muted">
           Studenci wchodzą na <strong className="text-ink">/gra</strong> i wpisują kod <span className="num text-3xl font-bold text-ink">{session.code}</span>
@@ -84,7 +96,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
           {clock.status === "paused" && <ClockButton id={gameId} action="resume" label="▶ Wznów" primary />}
           {clock.status !== "lobby" && clock.status !== "finished" && !isUnlimited(session) && <ClockButton id={gameId} action="extend" label="+10 min" />}
           {session.status !== "finished" && !isUnlimited(session) && pack.kind !== "agency" && <ClockButton id={gameId} action="unlimit" label="♾️ Bez limitu" />}
-          {clock.status !== "finished" && <ClockButton id={gameId} action="finish" label="🏁 Koniec" />}
+          {clock.status !== "finished" && <ClockButton id={gameId} action="finish" label="🏁 Koniec" confirm={pack.kind === "agency" && toFinale > 0 ? "Zakończyć grę teraz? Finału jeszcze nie było. Jeśli otworzysz ją ponownie, od razu zacznie się finał, a pominięte rundy nie wrócą." : undefined} />}
           {clock.status === "finished" && <ClockButton id={gameId} action="reopen" label="↺ Otwórz grę ponownie" primary />}
           {pack.kind === "quest" && (
             <form action={toggleCards}>

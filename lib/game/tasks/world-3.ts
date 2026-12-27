@@ -288,7 +288,7 @@ nav a:hover {
       { id: "deco", kind: "style", sel: "nav a", prop: "text-decoration-line", equals: "none", fail: "Linki w menu są nadal podkreślone ({actual}). Zdejmij to przez `text-decoration`." },
       { id: "upper", kind: "style", sel: "nav a", prop: "text-transform", equals: "uppercase", fail: "Litery w menu: {actual}. Wielkie litery daje `text-transform: uppercase`." },
       { id: "spacing", kind: "style", sel: "nav a", prop: "letter-spacing", equals: "2px", fail: "Odstęp między literami to {actual}, a ma być `2px`." },
-      { id: "hover", kind: "source", in: "css", pattern: "a:hover\\s*\\{", fail: "Brakuje reguły `nav a:hover`: po najechaniu link ma zmienić kolor." },
+      { id: "hover", kind: "source", in: "css", pattern: "(?:\\ba[^\\s{},]*|&):hover\\b[^{}]*\\{(?:[^{}]*[;\\s])?color\\s*:\\s*(?:rgba?\\(\\s*17[\\s,]+24[\\s,]+39|#111827)", fail: "Brakuje reguły `nav a:hover` z kolorem `rgb(17, 24, 39)`: po najechaniu link ma zmienić kolor." },
       { id: "text-link", kind: "style", sel: "p a", prop: "text-transform", equals: "none", fail: "Link w akapicie też ma wielkie litery. Styluj tylko linki w `nav`, nie wszystkie `a`." },
     ],
     hints: [

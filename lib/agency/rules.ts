@@ -29,6 +29,12 @@ export function roundAt(elapsedS: number, durationS: number, forced: number | nu
   return Math.max(byTime, Math.min(4, forced ?? 1)) as RoundId;
 }
 
+/** Ile sekund zostało do finału (0 = już trwa); `remainingS` to czas do końca wszystkich rund. */
+export function finaleInS(remainingS: number, durationMin: number, forced: number | null): number {
+  const from = ROUNDS.find((r) => r.id === 4)!.from;
+  return (forced ?? 1) >= 4 ? 0 : Math.max(0, Math.ceil(remainingS - (1 - from) * durationMin * 60));
+}
+
 /** Wydarzenie aktywne w rundzie (runda 3: wybór prowadzącego albo losowanie z ziarna sesji). */
 export function eventOf(round: RoundId, chosen: string | null, sessionId: number): string | null {
   if (round === 2) return "black-friday";
@@ -64,7 +70,7 @@ export function nextRound(from: number, current: RoundId, status: string): Round
   return (current + 1) as RoundId;
 }
 
-export type ContractLite = { teamId: number; clientId: string; status: "active" | "published" | "dropped"; pct: number | null };
+export type ContractLite = { teamId: number; clientId: string; status: "active" | "published" | "dropped"; pct: number | null; /** Ocena do premii „klient poleca”, gdy różni się od `pct` (finał: brakujące kampanie jako 0%). */ bonusPct?: number };
 
 /** Powód, dla którego agencja nie może przyjąć zlecenia, albo null. */
 export function takeProblem(
@@ -108,11 +114,12 @@ export function earningsOf(fee: number, pct: number, clientProfit: number): numb
 export function recommendBonuses(contracts: (ContractLite & { fee: number })[]): Map<string, number> {
   const out = new Map<string, number>();
   const byClient = new Map<string, (ContractLite & { fee: number })[]>();
+  const score = (c: ContractLite) => c.bonusPct ?? c.pct!;
   for (const c of contracts) if (c.status === "published" && c.pct !== null) byClient.set(c.clientId, [...(byClient.get(c.clientId) ?? []), c]);
   for (const [clientId, list] of byClient) {
     if (list.length < 2) continue;
-    const best = Math.max(...list.map((c) => c.pct!));
-    for (const c of list) if (c.pct === best) out.set(`${c.teamId}:${clientId}`, Math.round(c.fee * RECOMMEND_BONUS));
+    const best = Math.max(...list.map(score));
+    for (const c of list) if (score(c) === best) out.set(`${c.teamId}:${clientId}`, Math.round(c.fee * RECOMMEND_BONUS));
   }
   return out;
 }

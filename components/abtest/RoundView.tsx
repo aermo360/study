@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { abAdvance, abDecide, abPredict, type AbOpened } from "@/app/gra/abtest-actions";
 import { METRIC_LABEL, type ChartData, type ChartRound, type MetricId, type RaceData, type RaceRound, type RoundResult } from "@/lib/abtest/model";
 import { chanceBetter, cumulative, fmt, interval, metric, srmPValue } from "@/lib/abtest/stats";
+import { NETWORK_ERROR, parseNum } from "@/lib/abtest/text";
 import { BarChart, ChanceGauge, LineChart, type Series } from "./charts";
 import { Mockup } from "./Mockup";
 
@@ -23,13 +24,6 @@ const mf = (m: MetricId) => (y: number) => `${fmt(y, UNIT[m].digits)}${UNIT[m].s
 const zl = (x: number) => `${Math.round(x).toLocaleString("pl-PL")} zł`;
 const int = (x: number) => Math.round(x).toLocaleString("pl-PL");
 
-export function parseNum(s: string): number | null {
-  const t = s.replace(/\s/g, "").replace(/zł|%|×|s$/gi, "").replace(",", ".");
-  if (!t) return null;
-  const n = Number(t);
-  return Number.isFinite(n) ? n : null;
-}
-
 type Props = { code: string; opened: AbOpened; onChange: (o: AbOpened) => void; onError: (e: string) => void; onBack: () => void; /** Gra skończona: dopiero wtedy link do slajdów (są na nich rozwiązania następnych rund). */ ended: boolean };
 
 export function RoundView({ code, opened, onChange, onError, onBack, ended }: Props) {
@@ -38,6 +32,8 @@ export function RoundView({ code, opened, onChange, onError, onBack, ended }: Pr
   const [deciding, setDeciding] = useState(false);
   const [decision, setDecision] = useState<string>("");
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [note, setNote] = useState("");
+  const [emptyOk, setEmptyOk] = useState(false);
   const result = state.result;
 
   const run = async (fn: () => Promise<{ ok: true; opened: AbOpened } | { ok: false; error: string }>) => {
@@ -46,6 +42,8 @@ export function RoundView({ code, opened, onChange, onError, onBack, ended }: Pr
       const r = await fn();
       if (r.ok) onChange(r.opened);
       else onError(r.error);
+    } catch {
+      onError(NETWORK_ERROR);
     } finally {
       setBusy(false);
     }
@@ -54,7 +52,15 @@ export function RoundView({ code, opened, onChange, onError, onBack, ended }: Pr
   const submit = async () => {
     if (!decision) return onError("Wybierz decyzję.");
     const parsed = Object.fromEntries(round.questions.map((q) => [q.id, parseNum(answers[q.id] ?? "")]));
-    await run(() => abDecide(code, round.id, decision, parsed));
+    // Decyzji nie da się cofnąć, więc nieczytelna liczba zatrzymuje wysłanie, a puste pole wymaga potwierdzenia.
+    const unread = round.questions.find((q) => parsed[q.id] === null && (answers[q.id] ?? "").trim());
+    if (unread) return setNote(`Nie rozumiem liczby w polu „${unread.label}”. Wpisz jedną liczbę, np. 12,5.`);
+    if (!emptyOk && round.questions.some((q) => parsed[q.id] === null)) {
+      setEmptyOk(true);
+      return setNote("Puste pole to 0 punktów za to pytanie. Uzupełnij je albo zatwierdź jeszcze raz.");
+    }
+    setNote("");
+    await run(() => abDecide(code, round.id, decision, parsed, state.day));
   };
 
   // Klik w wykres wpisuje odpowiedź do pierwszego pytania z sekundą albo tygodniem.
@@ -134,6 +140,11 @@ export function RoundView({ code, opened, onChange, onError, onBack, ended }: Pr
                   </span>
                 </label>
               ))}
+              {note && (
+                <p className="ab-msg ab-msg--error" role="alert">
+                  {note}
+                </p>
+              )}
               <div className="ab-options">
                 {round.kind === "race" && (
                   <button type="button" className="ab-btn ab-btn--ghost" disabled={busy} onClick={() => setDeciding(false)}>

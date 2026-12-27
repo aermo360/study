@@ -10,7 +10,7 @@ import { validateScenario } from "@/lib/auto/engine";
 import { gradeDoc, progressOf, withPublishPenalty } from "@/lib/auto/grade";
 import { tryGuarded } from "@/lib/guarded";
 import type { AutoDoc } from "@/lib/auto/model";
-import { parseDoc, versionMetaSchema } from "@/lib/auto/schema";
+import { docProblem, parseDoc, versionMetaSchema } from "@/lib/auto/schema";
 import { publicAutoScenario, type AutoScenario } from "@/lib/auto/scenario-types";
 import { autoScenario } from "@/lib/auto/scenarios";
 import { requireGames } from "@/lib/auth-guard";
@@ -71,7 +71,7 @@ export async function autoSandboxPublish(id: string, draft: unknown, meta: unkno
   if (limited()) return { ok: false, error: "Za dużo żądań, spróbuj za chwilę." };
   const doc = parseDoc(draft);
   const m = versionMetaSchema.safeParse(meta);
-  if (!doc || !m.success) return { ok: false, error: "Nieprawidłowy scenariusz." };
+  if (!doc || !m.success) return { ok: false, error: docProblem(draft) ?? "Nieprawidłowy scenariusz." };
   const issues = validateScenario(doc.scenario).filter((i) => i.level === "error");
   if (issues.length) return { ok: false, error: "W scenariuszu są błędy: popraw je przed włączeniem.", issues };
   const publishes = Math.max(0, Math.min(1000, Math.floor(publishesBefore) || 0)) + 1;
@@ -93,7 +93,7 @@ export async function autoSandboxProgress(id: string, draft: unknown): Promise<P
   if (!s) return { ok: false, error: "Nie ma takiego zadania." };
   if (limited()) return { ok: false, error: "Za dużo żądań, spróbuj za chwilę." };
   const doc = parseDoc(draft);
-  if (!doc) return { ok: false, error: "Nieprawidłowy scenariusz." };
+  if (!doc) return { ok: false, error: docProblem(draft) ?? "Nieprawidłowy scenariusz." };
   const graded = tryGuarded(`sandbox:${id}`, () => progressOf(s, doc));
   if (!graded.ok) return { ok: false, error: graded.message };
   return { ok: true, steps: graded.value };

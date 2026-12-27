@@ -39,6 +39,7 @@ import {
   type Variable,
   type VariableType,
 } from "@/lib/gtm/model";
+import { variableUsers } from "@/lib/gtm/variables";
 import { gtx, type Vars } from "@/lib/gtm/i18n";
 import { useGt } from "./i18n";
 import { Field, Modal, Sheet, TagIcon, TriggerChip, TriggerIcon, VarIcon, VarInput, trigName, triggerTypeLabel } from "./ui";
@@ -803,9 +804,7 @@ export function VariableEditor({
     onSave(clean);
   };
 
-  const usedBy = initial
-    ? container.tags.filter((x) => JSON.stringify(x.params).includes(`{{${initial.name}}}`)).map((x) => x.name).concat(container.triggers.filter((x) => x.conditions.some((c) => c.variable === initial.name)).map((x) => x.name))
-    : [];
+  const usedBy = initial ? variableUsers(container, initial.name) : [];
 
   return (
     <Sheet

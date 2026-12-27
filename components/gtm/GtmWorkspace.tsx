@@ -10,6 +10,7 @@ import type { StepProgress } from "@/lib/gtm/grade";
 import type { Vars } from "@/lib/gtm/i18n";
 import type { GtmStep } from "@/lib/gtm/scenario-types";
 import { stable } from "@/lib/gtm/stable";
+import { saveVariable } from "@/lib/gtm/variables";
 import { allTriggers, type Container, type GtmDoc, type Tag, type Trigger, type UtmLink, type Variable } from "@/lib/gtm/model";
 import { BuiltInsConfig, TagEditor, TriggerEditor, VariableEditor, triggerSummary } from "./editors";
 import { Preview, PreviewConnect } from "./Preview";
@@ -101,6 +102,13 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
       setProgressBusy(false);
     }
   };
+  // Tylko szkic: wersje, liczba publikacji i najlepszy wynik zostają. Zapis idzie zwykłym autozapisem.
+  const restart = () => {
+    if (!confirm(t("Zacząć zadanie od nowa? Obecny kontener zastąpi stan początkowy. Opublikowane wersje i najlepszy wynik zostają."))) return;
+    ws.setDoc(structuredClone(s.start));
+    setProgress(null);
+    setEditing(null);
+  };
   const installed = !s.install || installStatus(ws.doc.site?.html ?? "", c.publicId).head;
 
   const nav: { id: View; label: string; count?: number; hide?: boolean }[] = [
@@ -134,6 +142,11 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
         {ws.grade && (
           <button type="button" onClick={() => setReport(true)}>
             {t("Ocena: {pct}%", { pct: ws.grade.pct })}
+          </button>
+        )}
+        {!backend.local && (
+          <button type="button" onClick={restart}>
+            {t("Zacznij od nowa")}
           </button>
         )}
         {extra}
@@ -185,6 +198,11 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
       {ws.message && (
         <div className={`gtm-msg${ws.message.kind === "error" ? " gtm-msg--error" : ""}`}>
           {ws.message.text}
+          {ws.message.restore && (
+            <button type="button" className="gtm-btn gtm-btn--small" onClick={ws.message.restore}>
+              {t("Przywróć moją wersję")}
+            </button>
+          )}
           <button type="button" onClick={() => ws.setMessage(null)}>
             OK
           </button>
@@ -289,21 +307,7 @@ export function GtmWorkspace({ backend, opened, onBack, extra, onChanged }: { ba
             setEditing(null);
           }}
           onSave={(v) => {
-            setContainer((x) => {
-              const old = x.variables.find((y) => y.id === v.id);
-              // Zmiana nazwy zmiennej: popraw odwołania {{…}} w tagach i warunkach, jak robi GTM.
-              const rename = old && old.name !== v.name ? (txt: string) => txt.split(`{{${old.name}}}`).join(`{{${v.name}}}`) : null;
-              const tags = rename
-                ? x.tags.map((t) => ({
-                    ...t,
-                    params: Object.fromEntries(
-                      Object.entries(t.params).map(([k, p]) => [k, typeof p === "string" ? rename(p) : Array.isArray(p) ? p.map((r) => ({ name: rename(r.name), value: rename(r.value) })) : p]),
-                    ),
-                  }))
-                : x.tags;
-              const triggers = rename && old ? x.triggers.map((t) => ({ ...t, conditions: t.conditions.map((cc) => (cc.variable === old.name ? { ...cc, variable: v.name } : cc)) })) : x.triggers;
-              return { ...x, tags, triggers, variables: upsert(x.variables, v) };
-            });
+            setContainer((x) => saveVariable(x, v));
             setEditing(null);
           }}
         />
@@ -442,7 +446,7 @@ function Overview({ lead, changes, liveVersion, onNewTag, onBrief }: { lead: str
   );
 }
 
-function ListHead({ title, onNew, q, setQ }: { title: string; onNew?: () => void; q: string; setQ: (v: string) => void }) {
+function ListHead({ title, onNew, newLabel, q, setQ }: { title: string; onNew?: () => void; newLabel?: string; q: string; setQ: (v: string) => void }) {
   const t = useGt();
   return (
     <div className="gtm-card__head">
@@ -450,7 +454,7 @@ function ListHead({ title, onNew, q, setQ }: { title: string; onNew?: () => void
       <input className="gtm-search" placeholder={t("Szukaj")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Szukaj: {title}", { title })} />
       {onNew && (
         <button type="button" className="gtm-btn gtm-btn--primary" onClick={onNew}>
-          {t("Nowy")}
+          {newLabel ?? t("Nowy")}
         </button>
       )}
     </div>
@@ -525,7 +529,7 @@ function TriggersView({ container, onOpen, onNew }: { container: Container; onOp
   const t = useGt();
   return (
     <section className="gtm-card">
-      <ListHead title={t("Reguły")} onNew={onNew} q={q} setQ={setQ} />
+      <ListHead title={t("Reguły")} onNew={onNew} newLabel={t("Nowa")} q={q} setQ={setQ} />
       {list.length ? (
         <div style={{ overflowX: "auto" }}>
           <table className="gtm-table">
@@ -594,7 +598,7 @@ function VariablesView({ container, onOpen, onNew, onBuiltIns }: { container: Co
         </div>
       </section>
       <section className="gtm-card">
-        <ListHead title={t("Zmienne zdefiniowane przez użytkownika")} onNew={onNew} q={q} setQ={setQ} />
+        <ListHead title={t("Zmienne zdefiniowane przez użytkownika")} onNew={onNew} newLabel={t("Nowa")} q={q} setQ={setQ} />
         {list.length ? (
           <table className="gtm-table">
             <thead>
@@ -693,6 +697,10 @@ function TemplatesView() {
             <tr>
               <td>TikTok Pixel</td>
               <td>TikTok ({t("Galeria szablonów społeczności")})</td>
+            </tr>
+            <tr>
+              <td>{t(TAG_DEFS.clarity.label)}</td>
+              <td>Microsoft ({t("Galeria szablonów społeczności")})</td>
             </tr>
           </tbody>
         </table>

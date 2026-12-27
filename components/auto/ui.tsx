@@ -56,6 +56,7 @@ export function MapInput({
   placeholder,
   id,
   ariaLabel,
+  max = 4000,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -65,6 +66,8 @@ export function MapInput({
   placeholder?: string;
   id?: string;
   ariaLabel?: string;
+  /** Limit znaków z `lib/auto/schema.ts`: dłuższy tekst się nie zapisze, więc mówimy o tym od razu. */
+  max?: number;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
@@ -81,7 +84,7 @@ export function MapInput({
     });
   };
   return (
-    <div className="auto-map">
+    <div className="auto-map" style={value.length > max ? { flexWrap: "wrap" } : undefined}>
       {multiline ? (
         <textarea
           ref={ref}
@@ -101,6 +104,11 @@ export function MapInput({
         + Wstaw
       </button>
       {open && <MapPicker sources={sources} onPick={insert} onClose={() => setOpen(false)} />}
+      {value.length > max && (
+        <p className="gtm-small" style={{ color: "var(--gtm-red)", flexBasis: "100%", margin: 0 }} role="alert">
+          Za długi tekst: {value.length} z {max} znaków. Skróć go, inaczej scenariusz się nie zapisze.
+        </p>
+      )}
     </div>
   );
 }

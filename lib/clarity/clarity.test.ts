@@ -2,9 +2,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { gradeRound } from "./grade";
+import { withoutKicked } from "../abtest/text";
 import { roundInsights, talkingPoints } from "./insights";
 import { blockTops, EMPTY_STATE, MAX_POINTS, type Device, type PlayState, type Round, type Truth } from "./model";
-import { playRound } from "./engine";
+import { playRound, shownRound } from "./engine";
 import { ROUNDS, roundById, SIGNAL_OPTIONS } from "./rounds";
 import { chanceBetter, evidenceOf, simulateTest } from "./sim";
 import { TRUTH } from "./truth";
@@ -295,5 +296,85 @@ describe("odpowiedzi nie zdradzają się same, a dane sobie nie przeczą (audyt 
   it("sprawa 3: miejsce przy cenie i link w stopce to równorzędne wskazania", () => {
     const r = roundById("dostawa")!;
     for (const element of ["footer", "price"]) expect(gradeRound(r, TRUTH.dostawa, { ...perfect(r), element }, 1).points).toBe(100);
+  });
+});
+
+describe("drobne poprawki z audytu 12.2026", () => {
+  it("każda odpowiedź poniżej pełnych punktów ma wyjaśnienie", () => {
+    const missing: string[] = [];
+    for (const r of ROUNDS) {
+      const t = TRUTH[r.id];
+      const full = (k: { best: string; full?: string[] }) => [k.best, ...(k.full ?? [])];
+      for (const o of r.suspects) if (!full(t.element).includes(o.id) && !t.why.element[o.id]) missing.push(`${r.id} element ${o.id}`);
+      for (const o of r.signals) if (o.id !== t.signal.best && !t.why.signal[o.id]) missing.push(`${r.id} signal ${o.id}`);
+      for (const o of r.changes) if (t.changes[o.id].score < MAX_POINTS.change && !t.why.change[o.id]) missing.push(`${r.id} change ${o.id}`);
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it("mapa przewijania zgadza się z linią zgięcia: co widać bez przewijania, widzi większość osób", () => {
+    for (const r of ROUNDS)
+      for (const d of DEVICES) {
+        const { tops } = blockTops(r.blocks, d);
+        const { fold, reach } = r.evidence.scroll[d];
+        r.blocks.forEach((b, i) => {
+          const min = tops[i] <= 0.8 * fold ? 90 : tops[i] <= fold ? 75 : 0;
+          expect(reach[b.id], `${r.id} ${d} ${b.id}`).toBeGreaterThanOrEqual(min);
+        });
+      }
+  });
+
+  it("sygnał, który nie jest odpowiedzią, nie przeskakuje losowo progu „powyżej normy”", () => {
+    for (const r of ROUNDS) {
+      const flags = Object.fromEntries(r.evidence.signals.map((s) => [s.id, 0]));
+      for (const s of seeds) for (const x of evidenceOf(r, s).signals) if (Math.max(x.phone, x.desktop) >= 2 * x.norm) flags[x.id]++;
+      for (const [id, n] of Object.entries(flags)) expect(n === 0 || n === seeds.length, `${r.id} ${id}: ${n}`).toBe(true);
+    }
+  });
+
+  it("teksty zgadzają się z danymi: udział telefonów, koszyk w sprawie 3, miasto marki", () => {
+    const zoom = roundById("zdjecie")!;
+    const { phone, desktop } = zoom.evidence.sessions;
+    expect(zoom.notes[0].text).toContain(`${Math.round((phone / (phone + desktop)) * 10) * 10}% wejść`);
+    expect(TRUTH.zdjecie.why.signal.volume).not.toContain("ponad 3/4");
+    expect(roundById("dostawa")!.story).toContain("5,5%");
+    expect(JSON.stringify(ROUNDS)).not.toContain("Wrocław");
+    expect(JSON.stringify(ROUNDS)).toContain("Krakowa");
+  });
+
+  it("wyłączenie reklamy nie dostaje testu A/B, bo nie zmienia strony", () => {
+    const r = roundById("tiktok")!;
+    const state = { ...perfect(r), change: "stop" };
+    const res = gradeRound(r, TRUTH.tiktok, state, 3);
+    expect(res.test.untestable).toBe(true);
+    expect(gradeRound(r, TRUTH.tiktok, perfect(r), 3).test.untestable).toBeFalsy();
+    const ins = roundInsights(r, [{ playerId: 1, state: { ...state, result: res } }]);
+    expect(ins.verdicts).toEqual({ win: 0, lose: 0, flat: 0, skipped: 0 });
+  });
+
+  it("hipotezy i zmiany idą do przeglądarki dopiero w swoim kroku", () => {
+    const r = roundById("platnosc")!;
+    const n = (step: number) => {
+      const v = shownRound(r, { ...EMPTY_STATE, step }, 5);
+      return [v.hypotheses.length, v.changes.length, v.lesson];
+    };
+    expect(n(0)).toEqual([0, 0, ""]);
+    expect(n(1)).toEqual([4, 0, ""]);
+    expect(n(2)).toEqual([4, 4, ""]);
+    const res = gradeRound(r, TRUTH.platnosc, perfect(r), 5);
+    expect(shownRound(r, { ...perfect(r), result: res }, 5)).toEqual(playRound(r, 5));
+  });
+
+  it("wyrzuceni gracze nie liczą się do statystyk, a wnioski odmieniają liczebniki", () => {
+    const rows = [{ playerId: 1 }, { playerId: 2 }];
+    expect(withoutKicked(rows, [{ id: 1, kicked: true }, { id: 2, kicked: false }])).toEqual([{ playerId: 2 }]);
+    const r = roundById("zdjecie")!;
+    const ins = roundInsights(r, [{ playerId: 1, state: { ...EMPTY_STATE, step: 1, element: "image", signal: "volume", seen: ["clicks"] } }]);
+    const text = talkingPoints(r, { ...ins, verdicts: { win: 0, lose: 0, flat: 1, skipped: 2 } }).join(" ");
+    expect(text).toContain("Nikt nie obejrzał nagrań");
+    expect(text).toContain("1 osoba uznała");
+    expect(text).toContain("1 test skończył się");
+    expect(text).toContain("2 osoby zdecydowały");
+    expect(text).not.toMatch(/0% osób|test\(ów\)| os\./);
   });
 });

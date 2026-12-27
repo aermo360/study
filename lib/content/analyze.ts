@@ -36,7 +36,8 @@ function parseBlocks(md: string): Block[] {
   const lines = md.replace(/\r/g, "").split("\n");
   let para: string[] = [];
   let paraLine = 0;
-  let list: { kind: "ul" | "ol"; items: Inline[]; line: number } | null = null;
+  // Punkty trzymamy jako surowy tekst: dopisek z wciętej linii trafia do punktu, zanim policzymy linki i pogrubienia.
+  let list: { kind: "ul" | "ol"; items: string[]; line: number } | null = null;
   const flushPara = () => {
     if (para.length) {
       const t = para.join(" ").trim();
@@ -48,7 +49,7 @@ function parseBlocks(md: string): Block[] {
     para = [];
   };
   const flushList = () => {
-    if (list) out.push(list);
+    if (list) out.push({ ...list, items: list.items.map(inline) });
     list = null;
   };
   lines.forEach((raw, i) => {
@@ -58,8 +59,11 @@ function parseBlocks(md: string): Block[] {
     const ul = /^[-*•]\s+(.*)$/.exec(line);
     const ol = /^\d+[.)]\s+(.*)$/.exec(line);
     if (!line) {
+      // Pusta linia nie kończy listy: czaty AI często oddzielają nią kolejne punkty.
       flushPara();
-      flushList();
+    } else if (list && !h && !img && /^(\t| {2,})/.test(raw) && !(ul && list.kind === "ul") && !(ol && list.kind === "ol")) {
+      // Wcięta linia pod punktem (podpunkt albo opis) należy do tego punktu.
+      list.items[list.items.length - 1] += ` · ${ul?.[1] ?? ol?.[1] ?? line}`;
     } else if (h) {
       flushPara();
       flushList();
@@ -75,7 +79,7 @@ function parseBlocks(md: string): Block[] {
         flushList();
         list = { kind, items: [], line: i };
       }
-      list.items.push(inline((ul ?? ol)![1]));
+      list.items.push((ul ?? ol)![1]);
     } else {
       flushList();
       if (!para.length) paraLine = i;
@@ -217,6 +221,11 @@ export function repeatedShare(md: string): number {
     .filter((s) => words(s).length >= 3)
     .map((s) => norm(s).replace(/[^a-z0-9 ]/g, "").trim());
   return all.length ? 1 - new Set(all).size / all.length : 0;
+}
+
+/** Czy to zdanie, a nie „asdf asdf asdf” ani „a b c d”: co najmniej trzy różne słowa od trzech liter. */
+export function meaningful(text: string): boolean {
+  return new Set(words(text).map(norm).filter((w) => /[a-z]{3}/.test(w))).size >= 3;
 }
 
 /** Ile razy pada fraza w dowolnej odmianie (wzorzec na tekście bez polskich znaków) i ile to wystąpień na 100 słów. */

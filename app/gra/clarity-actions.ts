@@ -6,7 +6,7 @@
  */
 import { z } from "zod";
 import * as data from "@/lib/clarity/data";
-import { gradePlay, playRound, playSeed } from "@/lib/clarity/engine";
+import { gradePlay, shownRound, playSeed } from "@/lib/clarity/engine";
 import { EVIDENCE_TABS, type PlayState, type Round, type RoundResult } from "@/lib/clarity/model";
 import { roundById } from "@/lib/clarity/rounds";
 import { CODE_RE } from "@/lib/game/clock";
@@ -50,9 +50,7 @@ function roundOf(ctx: Ctx, id: unknown): Round | null {
 }
 
 function view(ctx: Ctx, round: Round, state: PlayState): ClOpened {
-  const shown = playRound(round, playSeed(ctx.session.id, ctx.player.id, round.id));
-  // „Czego uczy runda” zdradza odpowiedź: uczeń zobaczy to dopiero po rundzie.
-  return { round: state.result ? shown : { ...shown, lesson: "" }, state };
+  return { round: shownRound(round, state, playSeed(ctx.session.id, ctx.player.id, round.id)), state };
 }
 
 export async function clHome(code: string): Promise<{ ok: true; home: ClHome } | { ok: false; error: string }> {
@@ -140,10 +138,9 @@ export async function clChange(code: string, roundId: string, change: string): P
   if (current.result) return { ok: true, opened: view(ctx, round, current), result: current.result };
   const draft: PlayState = { ...current, step: 3, change };
   const result = gradePlay(round, draft, playSeed(ctx.session.id, ctx.player.id, round.id));
-  const state: PlayState = { ...draft, result };
-  const saved = await data.savePlay(ctx.session.id, ctx.player.id, round.id, state, { step: 2 });
+  const state = { ...draft, result, afterReveal: await data.wasRevealed(ctx.session.id, round.id) };
+  const saved = await data.finishPlay(ctx.session.id, ctx.player.id, round.id, state, { step: 2 });
   if (!saved) return fail("Runda zmieniła się w innej karcie. Odśwież stronę.");
-  await data.recordClarityPoints(ctx.session.id, ctx.player.id, round.id, result);
   await addEvent({
     sessionId: ctx.session.id,
     teamId: ctx.player.teamId,

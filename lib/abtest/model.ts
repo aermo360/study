@@ -71,6 +71,10 @@ export type RaceTruth = {
   split: Record<string, number>;
   prediction: string;
   decision: string;
+  /** Decyzje, które ogłaszają zwycięzcę testu (do licznika „fałszywi zwycięzcy”; „zostajemy przy obecnej” to nie wygrana). */
+  claims: string[];
+  /** Zwycięzcy nie da się tu uczciwie ogłosić przy żadnym wyniku (test A/A, zły podział ruchu). */
+  noWinner?: boolean;
   /** Decyzja „zwycięzca” wymaga pewności: [wariant lepszy, wariant gorszy, segment] (null = razem). */
   confidence?: Array<{ better: string; worse: string; segment: string | null }>;
   /** Do tylu dni test jest „oszczędny”. */
@@ -110,6 +114,8 @@ export type PlayState = {
   decision: string | null;
   answers: Record<string, number | null>;
   result: RoundResult | null;
+  /** Decyzja zapisana po odsłonie rundy na rzutniku (znacznik w panelu, bez wpływu na punkty). */
+  afterReveal?: boolean;
 };
 
 export type ScoreLine = { id: string; label: string; earned: number; max: number; note?: string };

@@ -43,7 +43,7 @@ export function gradeRound(round: Round, truth: Truth, state: PlayState, seed: n
   });
 
   const bestChange = Object.entries(truth.changes).sort((a, b) => b[1].score - a[1].score)[0][0];
-  const chosen = truth.changes[state.change ?? ""] ?? { score: 0, uplift: 0 };
+  const chosen = truth.changes[state.change ?? ""] ?? { score: 0, uplift: 0, skip: false, untestable: false };
   lines.push({
     id: "change",
     label: "Zmiana do testu",
@@ -55,7 +55,7 @@ export function gradeRound(round: Round, truth: Truth, state: PlayState, seed: n
   // Test wybranej zmiany; przy „nie testujemy” pokazujemy test zmiany-pokusy jako „co by było”.
   const skipped = Boolean(chosen.skip);
   const tested = skipped ? (truth.ghost ?? bestChange) : (state.change ?? bestChange);
-  const test = simulateTest(round, tested, truth.changes[tested]?.uplift ?? 0, skipped, seed);
+  const test = { ...simulateTest(round, tested, truth.changes[tested]?.uplift ?? 0, skipped, seed), untestable: Boolean(chosen.untestable) };
 
   const why: string[] = [];
   if (el < MAX_POINTS.element && state.element && truth.why.element[state.element]) why.push(truth.why.element[state.element]);

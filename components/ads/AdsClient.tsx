@@ -20,6 +20,8 @@ function hashScenario(): string | null {
 }
 
 /** Klient symulatora: lista zadań i menedżer reklam wybranego scenariusza. Stan widoku w adresie (#s=…). */
+const OFFLINE = "Brak połączenia z serwerem. Sprawdź internet i odśwież stronę.";
+
 export function AdsClient({ code }: { code: string }) {
   const [home, setHome] = useState<AdsHome | null>(null);
   const [opened, setOpened] = useState<OpenedScenario | null>(null);
@@ -28,7 +30,7 @@ export function AdsClient({ code }: { code: string }) {
   const [state, setState] = useState<{ status: string; rev: number } | null>(null);
 
   const loadHome = useCallback(async () => {
-    const r = await adsHome(code);
+    const r = await adsHome(code).catch(() => ({ ok: false as const, error: OFFLINE }));
     if (r.ok) setHome(r.home);
     else setError(r.error);
   }, [code]);
@@ -36,8 +38,11 @@ export function AdsClient({ code }: { code: string }) {
   const open = useCallback(
     async (id: string | null) => {
       if (!id) return setOpened(null);
-      const r = await openScenario(code, id);
-      if (r.ok) setOpened(r.opened);
+      const r = await openScenario(code, id).catch(() => ({ ok: false as const, error: OFFLINE }));
+      if (r.ok) {
+        setError("");
+        setOpened(r.opened);
+      }
       else {
         setError(r.error);
         setOpened(null);

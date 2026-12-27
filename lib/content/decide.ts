@@ -191,7 +191,7 @@ export const funnelTask = build({
       checkLabel: "Etap lejka i kanał PESO",
       why: "Lejek pilnuje, żeby treści były na każdym etapie, a PESO, żeby nie opierać się na jednym kanale. Bez tego blog ma same poradniki, a nikt nie dostaje powodu do decyzji.",
       fix: "Pytaj: co ta osoba wie o Szprysze, gdy widzi treść? I kto ją opublikował: my, platforma za pieniądze, media czy ludzie w social mediach?",
-      stepHint: "Poradnik i porównanie = rozważanie. Cennik z przyciskiem = decyzja. Newsletter do klientów = lojalność.",
+      stepHint: "Porównanie dwóch rozwiązań = rozważanie. Cennik z przyciskiem = decyzja. Newsletter do klientów = lojalność.",
       fields: [STAGE, PESO],
       items: [
         { id: "f1", title: "Rolka na Instagramie Szprychy: 5 tras gravelowych pod Wrocławiem", visual: { type: "post", channel: "Instagram", text: "5 tras na gravel bliżej niż myślisz 🌲" } },

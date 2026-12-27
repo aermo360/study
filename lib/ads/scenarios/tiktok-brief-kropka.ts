@@ -47,6 +47,7 @@ export function kropkaBrief(variant: number, lang?: Lang): Scenario {
         { label: tx(lang, "Koszt zakupu w poprzedniej kampanii"), value: tx(lang, "ok. {amount}", { amount: "30 zł" }) },
         { label: "Spark Ads", value: tx(lang, "Post {account} (autoryzacja aktywna)", { account: "@ola.vibes" }) },
         { label: tx(lang, "Strona"), value: "https://kropkacase.pl/shield" },
+        { label: tx(lang, "Analityka"), value: tx(lang, "Google Analytics: linki z parametrami UTM") },
       ],
       domain: "kropkacase.pl",
       aov: 89,

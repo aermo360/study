@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { gradePlay, playData } from "./engine";
+import { gradePlay, playData, shownRound } from "./engine";
 import { confidenceAt } from "./grade";
+import { roundInsights, talkingPoints } from "./insights";
 import { EMPTY_STATE, type ChartData, type PlayState, type RaceData, type RaceRound, type RaceTruth } from "./model";
 import { ROUNDS, TRUTH, roundById } from "./rounds";
 import { chanceBetter, cumulative, metric, srmPValue, wilson } from "./stats";
+import { parseNum, plural, withoutKicked } from "./text";
 
 const race = (id: string) => roundById(id) as RaceRound;
 const seeds = Array.from({ length: 60 }, (_, i) => 1000 + i * 7919);
@@ -176,8 +178,7 @@ describe("rundy", () => {
 });
 
 describe("analityka prowadzącego", () => {
-  it("liczy decyzje, dni zatrzymania, intuicję i fałszywych zwycięzców", async () => {
-    const { roundInsights } = await import("./insights");
+  it("liczy decyzje, dni zatrzymania, intuicję i fałszywych zwycięzców", () => {
     const r = race("klik-czy-zakup");
     const mk = (playerId: number, prediction: string, decision: string, day: number) => {
       const base: PlayState = { ...EMPTY_STATE, prediction, decision, day, stopped: true, answers: {} };
@@ -256,5 +257,97 @@ describe("uczciwa punktacja (audyt 12.2026)", () => {
   it("zły podział ruchu zauważony pierwszego dnia dostaje komplet za decyzję", () => {
     const line = play("srm", 7, 1, "srm").lines.find((l) => l.id === "decision")!;
     expect(line.earned).toBe(line.max);
+  });
+});
+
+describe("drobne poprawki z audytu 12.2026", () => {
+  const played = (id: string, playerId: number, decision: string, day: number, seed: number) => {
+    const r = race(id);
+    const base: PlayState = { ...EMPTY_STATE, prediction: TRUTH[id].prediction, decision, day, stopped: true, answers: {} };
+    return { playerId, state: { ...base, result: gradePlay(r, base, seed) } };
+  };
+
+  it("fałszywy zwycięzca to tylko ogłoszona wygrana bez pokrycia: nie „zostajemy przy A” i nie próg 99 zł przy 95%", () => {
+    const n = (id: string, plays: ReturnType<typeof played>[]) => roundInsights(race(id), plays).falseWinners;
+    expect(n("srm", [played("srm", 1, "A", 5, 7)])).toBe(0);
+    expect(n("srm", [played("srm", 1, "B", 14, 7)])).toBe(1);
+    expect(n("dostawa", [played("dostawa", 1, "A", 14, 7)])).toBe(0);
+    expect(n("aa", [played("aa", 1, "A", 14, 7), played("aa", 2, "same", 14, 7)])).toBe(1);
+    const b = seeds.slice(0, 40).map((s) => played("dostawa", 1, "B", 14, s));
+    const sure = b.find((p) => p.state.result!.pSecond! >= 0.95)!;
+    const unsure = b.find((p) => p.state.result!.pSecond! < 0.95)!;
+    expect(n("dostawa", [sure])).toBe(0);
+    expect(n("dostawa", [unsure])).toBe(1);
+    // Wykres nie ma progu 95%, więc nie ma też fałszywych zwycięzców.
+    const hook = roundById("haczyk")!;
+    const st: PlayState = { ...EMPTY_STATE, prediction: "A", decision: "A" };
+    expect(roundInsights(hook, [{ playerId: 1, state: { ...st, result: gradePlay(hook, st, 1) } }]).falseWinners).toBe(0);
+  });
+
+  it("wyrzuceni gracze nie liczą się do statystyk", () => {
+    const rows = [{ playerId: 1 }, { playerId: 2 }, { playerId: 3 }];
+    expect(withoutKicked(rows, [{ id: 1, kicked: false }, { id: 2, kicked: true }])).toEqual([{ playerId: 1 }]);
+  });
+
+  it("wnioski do omówienia odmieniają liczebniki", () => {
+    const one = talkingPoints(race("klik-czy-zakup"), roundInsights(race("klik-czy-zakup"), [played("klik-czy-zakup", 1, "A", 1, 7)])).join(" ");
+    expect(one).toContain("1 osoba z 1 ogłosiła zwycięzcę");
+    expect(one).toContain("1 osoba zatrzymała test");
+    expect([1, 2, 5, 12, 22, 25].map((n) => plural(n, "osoba", "osoby", "osób"))).toEqual(["osoba", "osoby", "osób", "osób", "osoby", "osób"]);
+    const g = gradePlay(race("srm"), { ...EMPTY_STATE, decision: "srm", day: 1, stopped: true, answers: {} }, 7);
+    expect(g.lines.find((l) => l.id === "budget")!.note).toContain("1 dzień");
+  });
+
+  it("pole liczbowe rozumie typowe zapisy, a dwuznaczne odrzuca", () => {
+    const ok: Array<[string, number]> = [["ok. 44", 44], ["44zł", 44], ["44 zl", 44], ["3,8x", 3.8], ["3.8×", 3.8], ["9 sek", 9], ["5 tydz.", 5], ["w 5. tygodniu", 5], ["1 234,5 zł", 1234.5], ["12,5 %", 12.5]];
+    for (const [s, n] of ok) expect(parseNum(s), s).toBe(n);
+    for (const s of ["", "  ", "nie wiem", "40-45", "44/45", "44 45", "-5"]) expect(parseNum(s), s).toBeNull();
+  });
+
+  it("etykiety decyzji nie podpowiadają uzasadnienia", () => {
+    for (const r of ROUNDS) for (const d of r.decisions) expect(d.label, `${r.id}:${d.id}`).not.toMatch(/\((?![AB]\))|wyższy|niższy|więcej|kosztuje|przekroczeniem celu|podział/);
+  });
+
+  it("przed typem gracz nie dostaje decyzji ani pytań, a slajdu z rozwiązaniem przed końcem rundy", () => {
+    const r = race("srm");
+    const before = shownRound(r, EMPTY_STATE);
+    expect([before.decisions, before.questions, before.slide, before.lesson]).toEqual([[], [], undefined, ""]);
+    const mid = shownRound(r, { ...EMPTY_STATE, prediction: "A", day: 1 });
+    expect([mid.decisions.length, mid.slide]).toEqual([r.decisions.length, undefined]);
+    const done = played("srm", 1, "srm", 1, 7).state;
+    expect(shownRound(r, done)).toEqual(r);
+  });
+
+  it("dostawa: przychód B odczytany z tabeli (po zaokrągleniu) przechodzi zawsze, przychód A tylko czasem", () => {
+    const r = race("dostawa");
+    let other = 0;
+    for (const s of seeds) {
+      const d = playData(r, s, 14) as RaceData;
+      const rev = (v: string) => Math.round(metric(cumulative(d, v, 14, null), "revMille", 24)!);
+      const earned = (x: number) => gradePlay(r, { ...EMPTY_STATE, decision: "A", day: 14, stopped: true, answers: { revB: x } }, s).lines.find((l) => l.id === "q:revB")!.earned;
+      expect(earned(rev("B"))).toBe(25);
+      if (earned(rev("A"))) other++;
+    }
+    expect(other / seeds.length).toBeLessThan(0.3);
+  });
+
+  it("test A/A: po 14 dniach ok. 1/6 osób nadal widzi szansę poza 10–90%, tak jak mówi omówienie", () => {
+    const r = race("aa");
+    let out = 0;
+    const N = 600;
+    for (let i = 0; i < N; i++) {
+      const d = playData(r, 5000 + i * 7919, 14) as RaceData;
+      const p = chanceBetter(cumulative(d, "A", 14, null), cumulative(d, "A2", 14, null), "perMille")!;
+      if (p >= 0.9 || p <= 0.1) out++;
+    }
+    expect(out / N).toBeGreaterThan(0.12);
+    expect(out / N).toBeLessThan(0.22);
+    expect(TRUTH.aa.reveal).toContain("co szósta osoba");
+  });
+
+  it("zmęczenie: typ „wcześniej” zgadza się z 5. tygodniem, a historia tłumaczy inne liczby niż w rundzie 2", () => {
+    const r = roundById("zmeczenie")!;
+    expect(r.predictions.find((p) => p.id === "early")!.label).not.toContain("miesiąca");
+    expect(r.story).not.toContain("Zwycięska reklama z rundy 2");
   });
 });

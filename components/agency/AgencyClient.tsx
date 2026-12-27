@@ -20,6 +20,7 @@ import type { Lang } from "@/lib/game/i18n";
 import { places } from "@/lib/agency/rules";
 import { CityMap, usePlatformLabel } from "./CityMap";
 import { teamBackend } from "./teamBackend";
+import { hasUnsaved, waitForSaved } from "./unsaved";
 
 type Home = AgencyHome & { serverNow: number };
 type BriefView = { title: string; lead: string; paragraphs: string[]; facts: { label: string; value: string }[] };
@@ -453,6 +454,14 @@ function ContractCard({ code, k, services, cash, onOpen, onChanged, say }: { cod
       if (ok) say("ok", ok);
       onChanged();
     });
+  const buy = (s: AgencyHome["services"][number]) =>
+    start(async () => {
+      const r = await buyService(code, k.id, s.id);
+      if (!r.ok) return say("error", r.error);
+      // Usługa, która nic by nie dała, nie kosztuje: pokazujemy samą odpowiedź.
+      say("ok", r.free ? r.note : t("Kupione: {name}.", { name: s.name }));
+      onChanged();
+    });
   return (
     <article className={`agency-contract${k.status === "published" ? " is-done" : ""}`}>
       <header>
@@ -461,6 +470,7 @@ function ContractCard({ code, k, services, cash, onOpen, onChanged, say }: { cod
         {k.pct !== null && (
           <span className="agency-score">
             {k.pct}% · {fmt.zl(k.earned)}
+            {k.bonus > 0 && ` + 👍 ${t("Premia „klient poleca”")}: ${fmt.zl(k.bonus)}`}
           </span>
         )}
       </header>
@@ -511,7 +521,7 @@ function ContractCard({ code, k, services, cash, onOpen, onChanged, say }: { cod
       <details className="agency-services">
         <summary>{t("Usługi agencji (gotówka: {cash})", { cash: fmt.zl(cash) })}</summary>
         {services.map((s) => (
-          <button key={s.id} type="button" className="agency-service" disabled={busy || cash < s.cost || (s.id === "retry" && k.retryReady)} onClick={() => act(() => buyService(code, k.id, s.id), t("Kupione: {name}.", { name: s.name }))} title={s.text}>
+          <button key={s.id} type="button" className="agency-service" disabled={busy || cash < s.cost || (s.id === "retry" && k.retryReady)} onClick={() => buy(s)} title={s.text}>
             <strong>{s.name}</strong> <span>{fmt.zl(s.cost)}</span>
             <small>{s.id === "retry" && k.retryReady ? t("Aktywna: następna publikacja bez kary.") : s.text}</small>
           </button>
@@ -648,9 +658,16 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
     };
   }, [code, campaign.id, mine, say]);
 
+  /** Powrót do biura: ze sterami dopiero po zapisie ostatnich zmian (wyjście z ekranu wyłącza autozapis). */
+  const leave = () =>
+    start(async () => {
+      if (mine) await waitForSaved(() => hasUnsaved(campaign.id));
+      onBack();
+    });
+
   const strip = (
     <div className="agency-helm">
-      <button type="button" className="agency-btn agency-btn--small" onClick={onBack}>
+      <button type="button" className="agency-btn agency-btn--small" onClick={leave}>
         {t("← Biuro agencji")}
       </button>
       <span>
@@ -663,6 +680,8 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
           disabled={busy}
           onClick={() =>
             start(async () => {
+              // Ostatnie zmiany muszą dojść do serwera, zanim stery weźmie ktoś inny.
+              await waitForSaved(() => hasUnsaved(campaign.id));
               await releaseHelm(code, campaign.id);
               onChanged();
               onBack();
@@ -676,7 +695,7 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
           type="button"
           className="agency-btn agency-btn--primary agency-btn--small"
           disabled={busy}
-          title={campaign.holder ? t("Stery są wolne dopiero, gdy trzymający je odda albo minie minuta bez jego aktywności.") : undefined}
+          title={campaign.holder ? t("Stery są wolne dopiero, gdy trzymający je odda albo miną około 2 minuty bez jego aktywności.") : undefined}
           onClick={() =>
             start(async () => {
               const r = await claimHelm(code, campaign.id);
@@ -707,7 +726,7 @@ function CampaignScreen({ code, campaign, onBack, onChanged, say }: { code: stri
         <div className="ads-ribbon" role="note">
           <strong>{t("Symulator do nauki")}</strong> · {t("to nie jest prawdziwy menedżer reklam ani produkt Meta, TikToka, Google czy Reddita. Budżety są wirtualne.")}
         </div>
-        {Workspace ? <Workspace backend={backend} opened={opened} rev={0} onBack={onBack} onChanged={onChanged} /> : <p className="ads-page">{t("Ta platforma nie jest dostępna.")}</p>}
+        {Workspace ? <Workspace backend={backend} opened={opened} rev={0} onBack={leave} onChanged={onChanged} /> : <p className="ads-page">{t("Ta platforma nie jest dostępna.")}</p>}
       </div>
     </>
   );

@@ -6,10 +6,10 @@ import { z } from "zod";
 import type { Task } from "./types";
 
 export const answerPayload = z.union([
-  z.object({ kind: z.literal("choice"), choice: z.number().int().min(0).max(20) }),
+  z.object({ kind: z.literal("choice"), choice: z.number().int().min(0).max(200) }),
   z.object({ kind: z.literal("duel"), choice: z.enum(["a", "b"]) }),
   z.object({ kind: z.literal("swipe"), answers: z.array(z.boolean().nullable()).max(30) }),
-  z.object({ kind: z.literal("order"), order: z.array(z.number().int().min(0).max(50)).max(50) }),
+  z.object({ kind: z.literal("order"), order: z.array(z.number().int().min(0).max(200)).max(50) }),
   z.object({ kind: z.literal("values"), values: z.array(z.string().max(200)).max(20) }),
   z.object({ kind: z.literal("picks"), picks: z.array(z.string().max(40)).max(50) }),
   z.object({ kind: z.literal("number"), value: z.number().finite() }),
@@ -23,6 +23,8 @@ export type Verdict = {
   /** Swipe: odsetek trafionych; score = liczba trafionych. */
   fraction?: number;
   score?: number;
+  /** Swipe: wszystkie odpowiedzi w tę samą stronę (klikanie bez czytania), bez punktów. */
+  oneSided?: boolean;
   /** Indeksy (albo id) części, które są jeszcze źle: podpowiedź po 2. błędzie. */
   wrong?: (number | string)[];
   /** Spot/hotspot: ile problemów jeszcze nie znaleziono. */
@@ -68,6 +70,10 @@ export function judge(task: Task, p: AnswerPayload): Verdict {
       });
       const score = task.statements.length - wrong.length;
       const fraction = score / task.statements.length;
+      // Klikanie w jedną stronę trafiałoby ok. połowę stwierdzeń. Liczymy je dopiero przy co najmniej połowie odpowiedzi, bo komuś mógł skończyć się czas.
+      const given = p.answers.slice(0, task.statements.length).filter((a) => a !== null);
+      const mixed = task.statements.some((s) => s.fact) && task.statements.some((s) => !s.fact);
+      if (mixed && given.length * 2 >= task.statements.length && new Set(given).size === 1) return { correct: false, fraction: 0, score, wrong, oneSided: true };
       return { correct: fraction >= 0.75, fraction, score, wrong };
     }
     case "match":

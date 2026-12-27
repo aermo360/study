@@ -3,6 +3,7 @@
  * adres strony, swoje polecenie i poprawkę oraz wgrywa zrzut Business DNA i gotową kreację.
  * Ocena sprawdza kompletność (narzędzie jest poza symulatorem); jakość prowadzący ogląda w panelu.
  */
+import { meaningful } from "./analyze";
 import type { ContentDoc, UploadDoc, UploadKind } from "./model";
 import type { ContentCheck, ContentScenario } from "./scenarios";
 
@@ -11,8 +12,8 @@ const up = (d: ContentDoc): UploadDoc => d.upload ?? EMPTY;
 const words = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
 const has = (d: ContentDoc, kind: UploadKind) => up(d).files.some((f) => f.kind === kind);
 
-/** Adres strony: domena z kropką, z protokołem albo bez. */
-export const URL_RE = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i;
+/** Adres strony: domena z kropką (także z polskimi literami), z protokołem albo bez. */
+export const URL_RE = /^(https?:\/\/)?([\p{L}\d-]+\.)+\p{L}{2,}(\/\S*)?$/iu;
 
 export const UPLOAD_SLOTS: { kind: UploadKind; label: string; hint: string }[] = [
   { kind: "dna", label: "Zrzut ekranu Business DNA", hint: "Profil marki w Pomelli po Twojej poprawce: kolory, czcionki, ton." },
@@ -45,7 +46,7 @@ const checks: ContentCheck[] = [
     why: "Gotowe pomysły Pomelli są ogólne. Polecenie z usługą, odbiorcą i okazją daje kreacje, które pasują do celu.",
     fix: "Wpisz polecenie, którego użyłeś/-aś, np. „Przegląd roweru po zimie dla osób dojeżdżających do pracy, kampania na marzec”. Co najmniej 6 słów.",
     where: "prompt",
-    test: (d) => Math.min(1, words(up(d).prompt) / 6),
+    test: (d) => (meaningful(up(d).prompt) ? Math.min(1, words(up(d).prompt) / 6) : 0),
   },
   {
     id: "creative",
@@ -63,7 +64,7 @@ const checks: ContentCheck[] = [
     why: "Ocena pracy AI to umiejętność, której szuka pracodawca: zauważyć błąd i umieć go nazwać.",
     fix: "Jedno, dwa zdania: co Pomelli zrobił źle (DNA albo kreacja) i jak to poprawiłeś/-aś. Co najmniej 8 słów.",
     where: "fix",
-    test: (d) => Math.min(1, words(up(d).fix) / 8),
+    test: (d) => (meaningful(up(d).fix) ? Math.min(1, words(up(d).fix) / 8) : 0),
   },
 ];
 

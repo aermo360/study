@@ -21,9 +21,15 @@ export const TRUTH: Record<string, Truth> = {
         thumbs: "Miniatury działają (zmieniają zdjęcie), a martwe kliknięcia skupiają się na głównym zdjęciu.",
         price: "Na cenie prawie nikt nie klika i nie ma przy niej sygnałów frustracji.",
         button: "Przycisk działa: martwych i wściekłych kliknięć prawie na nim nie ma.",
+        reviews: "Opinie nie mają sygnałów frustracji, a problem widać wyżej, na zdjęciu.",
       },
       signal: {
-        volume: "Jasna plama to jeszcze nie dowód. Dowodem jest filtr „Martwe kliknięcia”: ponad 3/4 kliknięć w zdjęcie nic nie robi.",
+        volume: "Jasna plama to jeszcze nie dowód. Dowodem jest filtr „Martwe kliknięcia”: ok. 3/4 kliknięć w zdjęcie nic nie robi.",
+        rage: "Wściekłych kliknięć jest niewiele: tylko ok. 3% sesji na telefonie. Martwe kliknięcia ma prawie 4 na 10 sesji.",
+        excessive: "Przewijanie jest tu w normie. Ludzie nie szukają czegoś na stronie, tylko próbują powiększyć zdjęcie.",
+        quickback: "Szybkich powrotów jest tyle, co zwykle w sklepie.",
+        fold: "Zdjęcie jest na samej górze, więc widzi je każdy. Problemem jest to, że nie reaguje na dotknięcie.",
+        calm: "Martwe kliknięcia są kilka razy powyżej normy, a do koszyka trafia mało osób: to nie jest spokojna strona.",
       },
       hypothesis: {
         distract: "To korelacja, nie przyczyna. Nagrania pokazują próby powiększenia zdjęcia, a nie zachwyt nad nim.",
@@ -60,6 +66,11 @@ export const TRUTH: Record<string, Truth> = {
       },
       signal: {
         dead: "Martwych kliknięć jest tu tyle, co zwykle. Wyróżniają się wściekłe kliknięcia: 19% sesji na telefonie.",
+        excessive: "Przewijania jest na telefonie trochę więcej niż zwykle, ale to skutek uboczny. Najmocniej odstają wściekłe kliknięcia: 19% sesji przy normie 2%.",
+        quickback: "Szybkich powrotów jest mniej niż zwykle: ludzie zostają i próbują zapłacić.",
+        fold: "Do przycisku dociera prawie 90% osób. Niewidoczny jest komunikat nad ekranem, a mapa przewijania tego nie pokaże: widać to po wściekłych kliknięciach i na nagraniach.",
+        volume: "Dużo kliknięć w przycisk zamówienia to nic dziwnego. Dowodem jest filtr „Wściekłe kliknięcia”: ponad połowa kliknięć w ten przycisk.",
+        calm: "Wściekłe kliknięcia ma co piąta sesja na telefonie, a do płatności dochodzi mniej niż połowa osób.",
       },
       hypothesis: {
         blik: "Na komputerze ten sam BLIK działa, a wściekłych kliknięć jest tylko 3%. Nagrania pokazują, że klient nie dochodzi do płatności: błąd jest przed operatorem.",
@@ -95,6 +106,11 @@ export const TRUTH: Record<string, Truth> = {
       },
       signal: {
         fold: "Link jest pod linią zgięcia, ale ludzie do niego docierają: dowodem jest nadmierne przewijanie i kliknięcia w link w stopce.",
+        dead: "Martwych kliknięć jest mniej niż zwykle w sklepie.",
+        rage: "Wściekłych kliknięć prawie nie ma: ludzie nie złoszczą się na element, tylko czegoś szukają.",
+        quickback: "Szybkich powrotów jest tyle, co zwykle. Najmocniej odstaje przewijanie: 24% sesji na telefonie przy normie 6%.",
+        volume: "Duża liczba kliknięć w link w stopce pomaga zgadnąć, czego ludzie szukają, ale sama nie mówi o problemie. Mówi o nim przewijanie tam i z powrotem.",
+        calm: "Nadmierne przewijanie jest kilka razy powyżej normy, a do koszyka trafia mniej osób niż średnio w sklepie.",
       },
       hypothesis: {
         long: "Ludzie nie czytają opisu z nudów, tylko go przeskakują w drodze do stopki.",
@@ -119,7 +135,7 @@ export const TRUTH: Record<string, Truth> = {
     changes: {
       banner: { score: 30, uplift: 0.28 },
       footer: { score: 10, uplift: 0.04 },
-      stop: { score: 0, uplift: 0 },
+      stop: { score: 0, uplift: 0, untestable: true },
       story: { score: 0, uplift: -0.02 },
     },
     why: {
@@ -130,6 +146,12 @@ export const TRUTH: Record<string, Truth> = {
         footer: "Do stopki dociera ok. 1/5 osób z reklamy.",
       },
       signal: {
+        dead: "Martwych kliknięć jest mniej niż zwykle w sklepie.",
+        rage: "Wściekłych kliknięć prawie nie ma: ludzie się nie złoszczą, tylko od razu wychodzą.",
+        excessive: "Przewijania jest mniej niż zwykle: ludzie nie szukają długo, wracają po kilku sekundach.",
+        fold: "Baner i ceny prawie wszyscy widzą bez przewijania. Kłopot w tym, czego na nich nie ma: obiecanego rabatu.",
+        volume: "Najwięcej kliknięć zbierają produkty i baner, ale to tylko popularność. Problem pokazują szybkie powroty: ok. 41% sesji na telefonie.",
+        calm: "Szybkich powrotów jest pięć razy więcej niż zwykle, a zakupów prawie nie ma.",
       },
       hypothesis: {
         quality: "To ignoruje segment i dowody: ta sama strona sprzedaje ruchowi z Instagramu, a osoby z TikToka wychodzą po 6 s, szukając rabatu.",
@@ -137,6 +159,7 @@ export const TRUTH: Record<string, Truth> = {
         short: "To korelacja: krótkie wizyty nie powodują braku zakupów, oba wynikają z niespełnionej obietnicy.",
       },
       change: {
+        footer: "Do stopki dociera ok. 1/5 osób z reklamy, więc większość nadal nie zobaczy kodu.",
         stop: "Wyłączenie reklamy to nie test zmiany na stronie: tracisz tani ruch, a problem jest na stronie, nie w kanale.",
         story: "Dłuższa strona nie pokaże rabatu, po który przyszli ludzie.",
       },
@@ -166,6 +189,10 @@ export const TRUTH: Record<string, Truth> = {
       signal: {
         volume: "Najjaśniejsza plama to bestsellery i zdjęcie, a one działają. Tu liczy się, ile osób w ogóle zobaczyło formularz.",
         calm: "Sygnałów frustracji rzeczywiście nie ma, ale lejek nie jest dobry: na telefonie 70% osób nie widzi formularza.",
+        dead: "Martwych kliknięć prawie nie ma: elementy strony działają.",
+        rage: "Wściekłych kliknięć nie ma: nikt się nie złości, bo mało kto widzi formularz.",
+        excessive: "Przewijanie jest w normie. Większość osób po prostu nie dochodzi tak nisko.",
+        quickback: "Szybkich powrotów jest tyle, co zwykle w sklepie.",
       },
       hypothesis: {
         average: "Średnia dla całej strony ukrywa segment. Na komputerze formularz widzi 88% osób, na telefonie 30%: problem dotyczy telefonów.",
@@ -205,6 +232,9 @@ export const TRUTH: Record<string, Truth> = {
         volume: "Jasna plama pokazuje tylko, gdzie ludzie klikają, nie czy coś jest źle. Sprawdź filtry martwych i wściekłych kliknięć oraz lejek.",
         dead: "Martwych kliknięć jest mniej niż zwykle w sklepie.",
         rage: "Wściekłych kliknięć jest mniej niż zwykle w sklepie.",
+        excessive: "Przewijanie jest w normie: ludzie znajdują to, czego szukają.",
+        quickback: "Szybkich powrotów jest tyle, co zwykle w sklepie.",
+        fold: "Baner jest na samej górze i widzą go wszyscy.",
       },
       hypothesis: {
         steal: "To korelacja: baner i bestsellery nie konkurują, osoby z banera kupują częściej niż średnio.",

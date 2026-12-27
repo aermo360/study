@@ -64,8 +64,8 @@ export default async function RatesPage() {
               name="rate"
               inputMode="decimal"
               placeholder="150,00"
-              pattern="\d+([.,]\d{1,2})?"
-              title="Kwota w złotych, np. 150 lub 150,50"
+              pattern="0*[1-9]\d*([.,]\d{1,2})?"
+              title="Kwota w złotych, większa od zera, np. 150 lub 150,50"
               className="input"
               required
             />

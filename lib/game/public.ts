@@ -2,6 +2,7 @@
  * Wersja zadania wysyłana do przeglądarki przed odpowiedzią: bez klucza, wyjaśnień i rozwiązań.
  * Kolejność elementów do ułożenia jest tasowana deterministycznie (odświeżenie strony daje to samo).
  */
+import type { AnswerPayload } from "./judge";
 import type { Rule, Snippet, Task, WorldId } from "./types";
 
 type PublicBase = {
@@ -88,6 +89,46 @@ function byHash(items: string[], seed: string): string[] {
   return items.map((x) => ({ x, h: seedOf(`${seed}:${x}`) })).sort((a, b) => a.h - b.h || (a.x < b.x ? -1 : 1)).map((o) => o.x);
 }
 
+/**
+ * Numery elementów wysyłane do przeglądarki: 100 + miejsce na ekranie. Numer z treści zdradzałby klucz
+ * (poprawna opcja ma tam zwykle 0, a w parach i kolejności numer to właściwe miejsce).
+ */
+const FIRST_ID = 100;
+
+/** Numery z treści w kolejności wyświetlania; null, gdy zadanie nie ma numerowanych elementów. */
+function shownOrder(task: Task): number[] | null {
+  const n = task.type === "quiz" || task.type === "color" ? task.options.length : task.type === "match" ? task.pairs.length : task.type === "order" ? task.lines.length : 0;
+  return n ? shuffled(Array.from({ length: n }, (_, i) => i), task.id) : null;
+}
+
+const withIds = (task: Task, texts: string[]) => shownOrder(task)!.map((index, place) => ({ id: FIRST_ID + place, text: texts[index] }));
+
+/** Nazwy elementów makiety z treści (np. „link-ok”) w kolejności dokumentu; w przeglądarce to h1, h2… */
+const hotspotNames = (task: Extract<Task, { type: "hotspot" }>) => [...task.page.html.matchAll(/data-hs="([^"]+)"/g)].map((m) => m[1]);
+
+/** Numer z treści → numer w przeglądarce (do pokazania poprawnej odpowiedzi). */
+export function publicId(task: Task, index: number): number {
+  return FIRST_ID + (shownOrder(task)?.indexOf(index) ?? 0);
+}
+
+export function publicSpot(task: Extract<Task, { type: "hotspot" }>, name: string): string {
+  return `h${hotspotNames(task).indexOf(name) + 1}`;
+}
+
+/** Odpowiedź z przeglądarki → numery i nazwy z treści. Null: numery spoza tego zadania, np. ze strony otwartej przed aktualizacją. */
+export function fromPublic(task: Task, p: AnswerPayload): AnswerPayload | null {
+  if (p.kind === "picks" && task.type === "hotspot") {
+    const names = hotspotNames(task);
+    const picks = p.picks.map((id) => names[/^h\d+$/.test(id) ? Number(id.slice(1)) - 1 : -1]);
+    return picks.includes(undefined as never) ? null : { ...p, picks };
+  }
+  const shown = shownOrder(task);
+  if (!shown || (p.kind !== "choice" && p.kind !== "order")) return p;
+  const ids = (p.kind === "choice" ? [p.choice] : p.order).map((id) => shown[id - FIRST_ID]);
+  if (ids.includes(undefined as never)) return null;
+  return p.kind === "choice" ? { ...p, choice: ids[0] } : { ...p, order: ids };
+}
+
 export function publicTask(task: Task): PublicTask {
   const base: PublicBase = {
     id: task.id,
@@ -99,11 +140,11 @@ export function publicTask(task: Task): PublicTask {
     isCode: task.type === "code" || task.type === "selector",
   };
   switch (task.type) {
-    // Opcje tasowane: w treści poprawna bywa pierwsza, a gracz nie może zgadywać z pozycji. `id` = indeks w treści.
+    // Opcje tasowane: w treści poprawna bywa pierwsza, a gracz nie może zgadywać z pozycji ani z numeru.
     case "quiz":
-      return { ...base, type: "quiz", options: shuffled(task.options.map((text, id) => ({ id, text })), task.id) };
+      return { ...base, type: "quiz", options: withIds(task, task.options) };
     case "color":
-      return { ...base, type: "color", mode: task.mode, color: task.color, options: shuffled(task.options.map((text, id) => ({ id, text })), task.id) };
+      return { ...base, type: "color", mode: task.mode, color: task.color, options: withIds(task, task.options) };
     case "duel":
       return { ...base, type: "duel", html: task.html, a: task.a, b: task.b };
     case "swipe":
@@ -113,13 +154,10 @@ export function publicTask(task: Task): PublicTask {
         ...base,
         type: "match",
         left: task.pairs.map((p) => p.left),
-        right: shuffled(
-          task.pairs.map((p, id) => ({ id, text: p.right })),
-          task.id,
-        ),
+        right: withIds(task, task.pairs.map((p) => p.right)),
       };
     case "order":
-      return { ...base, type: "order", lines: shuffled(task.lines.map((text, id) => ({ id, text })), task.id) };
+      return { ...base, type: "order", lines: withIds(task, task.lines) };
     case "cloze":
       return { ...base, type: "cloze", code: task.code, gaps: task.gaps.map((g, i) => ({ options: g.options && byHash(g.options, `${task.id}:${i}`) })) };
     case "spot":
@@ -129,7 +167,12 @@ export function publicTask(task: Task): PublicTask {
     case "rebus":
       return { ...base, type: "rebus", emoji: task.emoji };
     case "hotspot":
-      return { ...base, type: "hotspot", page: task.page, candidates: [...Object.keys(task.spots), ...Object.keys(task.decoys)].sort() };
+      return {
+        ...base,
+        type: "hotspot",
+        page: { ...task.page, html: task.page.html.replace(/data-hs="([^"]+)"/g, (_m, name: string) => `data-hs="${publicSpot(task, name)}"`) },
+        candidates: hotspotNames(task).map((name) => publicSpot(task, name)),
+      };
     case "code":
       return {
         ...base,

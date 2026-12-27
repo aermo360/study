@@ -391,6 +391,7 @@ jaki rower dla dziecka 120 cm`,
         kind: "attr",
         sel: "img.hero, img.galeria",
         attr: "alt",
+        pattern: "^(?!\\S*\\.(?:jpe?g|png|webp|gif|avif)$).+",
         fail: "Zdjęcia produktu potrzebują opisowego `alt` (teraz: {actual}). Opisz, co widać na zdjęciu.",
       },
       {

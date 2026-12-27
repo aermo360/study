@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { setLanguage } from "@/app/gra/actions";
-import { gtmHome, gtmOpen, gtmProgress, gtmPublish, gtmReset, gtmSave } from "@/app/gra/gtm-actions";
+import { gtmHome, gtmOpen } from "@/app/gra/gtm-actions";
 import { LangProvider, useLang } from "@/components/game/lang-context";
 import type { Lang } from "@/lib/game/i18n";
 import { gtmPack } from "@/lib/game/packs/gtm";
 import { GTM_KIND_LABELS, GTM_STATUS_LABELS } from "@/lib/gtm/i18n/keys";
-import type { GtmBackend, OpenedGtm } from "@/lib/gtm/api-types";
+import type { OpenedGtm } from "@/lib/gtm/api-types";
+import { createRevisions, gameGtmBackend } from "./backend";
 import { GtmWorkspace } from "./GtmWorkspace";
 import { useGt } from "./i18n";
 import { GtmLangSwitch } from "./ui";
@@ -16,17 +17,6 @@ type Home = Extract<Awaited<ReturnType<typeof gtmHome>>, { ok: true }>["home"];
 
 const KIND = GTM_KIND_LABELS;
 const STATUS = GTM_STATUS_LABELS;
-
-export function gameGtmBackend(code: string, player = ""): GtmBackend {
-  return {
-    localKey: `${code}:${player}`,
-    open: (id) => gtmOpen(code, id),
-    save: (id, revision, draft) => gtmSave(code, id, revision, draft),
-    publish: (id, draft, meta) => gtmPublish(code, id, draft, meta),
-    reset: (id) => gtmReset(code, id),
-    progress: (id, draft) => gtmProgress(code, id, draft),
-  };
-}
 
 function hashScenario(): string | null {
   const m = /[#&]s=([a-z0-9-]+)/.exec(window.location.hash);
@@ -50,7 +40,8 @@ function GtmGame({ code }: { code: string }) {
   const [opened, setOpened] = useState<OpenedGtm | null>(null);
   const [error, setError] = useState("");
   const [state, setState] = useState<{ status: string; rev: number } | null>(null);
-  const backend = useMemo(() => gameGtmBackend(code, home?.nickname ?? ""), [code, home?.nickname]);
+  const [revisions] = useState(createRevisions);
+  const backend = useMemo(() => gameGtmBackend(code, home?.nickname ?? "", revisions), [code, home?.nickname, revisions]);
 
   const loadHome = useCallback(async () => {
     const r = await gtmHome(code);
@@ -62,13 +53,15 @@ function GtmGame({ code }: { code: string }) {
     async (id: string | null) => {
       if (!id) return setOpened(null);
       const r = await gtmOpen(code, id);
-      if (r.ok) setOpened(r.opened);
-      else {
+      if (r.ok) {
+        revisions.set(id, r.opened.revision);
+        setOpened(r.opened);
+      } else {
         setError(r.error);
         setOpened(null);
       }
     },
-    [code],
+    [code, revisions],
   );
 
   useEffect(() => {

@@ -143,13 +143,13 @@ export type HotspotTask = Base & {
 export type Rule = { id: string; fail: string; width?: number } & (
   | { kind: "exists"; sel: string }
   | { kind: "absent"; sel: string }
-  | { kind: "count"; sel: string; min?: number; max?: number }
+  | { kind: "count"; sel: string; min?: number; max?: number; /** Do minimum liczą się tylko elementy z tekstem. */ filled?: boolean }
   | { kind: "attr"; sel: string; attr: string; pattern?: string }
   | { kind: "text"; sel: string; pattern: string }
   /** Styl wyliczony. `equals` porównuje dokładnie (po normalizacji), `approx` w px z tolerancją. */
   | { kind: "style"; sel: string; prop: string; equals?: string; oneOf?: string[]; not?: string; approx?: number; tolerance?: number }
   /** Położenie dwóch elementów względem siebie. */
-  | { kind: "layout"; a: string; b: string; relation: "leftOf" | "above" | "sameTop" | "sameLeft" | "sameWidth" }
+  | { kind: "layout"; a: string; b: string; relation: "leftOf" | "above" | "sameTop" | "sameLeft" | "sameWidth" | "edges" }
   /** Wyrażenie regularne na źródle (np. CSS musi mieć `@media`). */
   | { kind: "source"; in: "html" | "css"; pattern: string; flags?: string; negate?: boolean }
   /**

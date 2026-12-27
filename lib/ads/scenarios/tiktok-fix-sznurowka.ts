@@ -19,7 +19,7 @@ const briefOf = (lang?: Lang): Scenario["brief"] => ({
   goal: "sales",
   paragraphs: [
     tx(lang, "Sprzedajemy limitowane sneakersy w sklepie sznurowka.pl, wysyłka w 24 h w całej Polsce. Każdą parę sprawdzamy, czy jest oryginalna."),
-    tx(lang, "Freelancer ustawił nam kampanię na TikToku. Wydaje pieniądze, a zamówień z TikToka prawie nie ma. Kupują osoby 18–34 lata, coraz więcej dziewczyn."),
+    tx(lang, "Freelancer ustawił nam kampanię na TikToku. Podobna działała w grudniu: wydała pieniądze, a zamówień z TikToka prawie nie było. Kupują osoby 18–34 lata, coraz więcej dziewczyn."),
     tx(lang, "Budżet: 150 zł dziennie, start w poniedziałek 11 stycznia, bez daty końca. Piksel TikTok mamy zainstalowany i mierzy płatności."),
     tx(lang, "Znajdźcie i poprawcie wszystko, co jest nie tak. Opublikujcie poprawioną kampanię."),
   ],

@@ -49,6 +49,7 @@ export function pazurekBrief(variant: number, lang?: Lang): Scenario {
         { label: tx(lang, "Marża"), value: "60%" },
         { label: tx(lang, "Piksel"), value: tx(lang, "Rezerwacja = zdarzenie „Kontakt”") },
         { label: tx(lang, "Strona"), value: url },
+        { label: tx(lang, "Analityka"), value: tx(lang, "Google Analytics: linki z parametrami UTM") },
       ],
       domain: DOMAIN,
       aov: 130,

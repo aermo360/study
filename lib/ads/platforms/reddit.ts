@@ -9,6 +9,8 @@
  * „Automatic placement”, budżet kampanii Advantage+ = „Campaign budget optimization”. Nagłówek posta to `primaryText`,
  * treść posta `body`, komentarze `allowComments`; społeczności `AdSet.communities`, słowa kluczowe `AdSet.keywords`.
  */
+import { liveIssues } from "../live-issues";
+import { hasAnyUtm } from "../utm";
 import { communityOf, redditAudience, redditTargetingFit } from "../communities";
 import { geoOf } from "../geo";
 import { tx, type Lang } from "../i18n";
@@ -290,7 +292,7 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
         if (!ad.url.trim()) err(`${q}.url`, tx(lang, "Podaj adres strony (Destination URL)."));
         else if (!validUrl(ad.url)) err(`${q}.url`, tx(lang, "Adres URL jest nieprawidłowy."));
       }
-      if (ad.url && !ad.urlParams.includes("utm_")) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z Reddita nie będzie odróżniony od innego."));
+      if (ad.url && !hasAnyUtm(ad.url, ad.urlParams)) warn(`${q}.urlParams`, tx(lang, "Brak parametrów UTM: w Google Analytics ruch z Reddita nie będzie odróżniony od innego."));
       const tone = redditTone(ad);
       if (tone.salesy.length >= 2 || tone.caps) warn(`${q}.primaryText`, tx(lang, "Ton jak z ulotki: na Reddicie takie posty zbierają minusy i złośliwe komentarze. Pisz jak człowiek z firmy, konkretnie."));
       const aspects = ad.media.map((m) => (m.kind === "upload" ? m.aspect : aspectOf(m.id))).filter((x): x is Aspect => !!x);
@@ -298,8 +300,9 @@ function validate(c: Campaign, today: string, aspectOf: (mediaId: string) => Asp
     });
   });
 
-  if (allAds(c).length > 0 && c.adSets.length > 3) {
-    const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / c.adSets.length : Math.min(...c.adSets.map((s) => s.budget?.amount ?? 0));
+  const on = c.adSets.filter((s) => s.on);
+  if (allAds(c).length > 0 && on.length > 3) {
+    const perSet = c.campaignBudget ? (c.budget?.amount ?? 0) / on.length : Math.min(...on.map((s) => s.budget?.amount ?? 0));
     if (perSet < 100) warn("adSets", tx(lang, "Wiele grup z małym budżetem: żadna nie zbierze danych, żeby wyjść z fazy nauki."));
   }
   return out;
@@ -352,7 +355,7 @@ export const redditPlatform: PlatformDef = {
     copy: { deck: "sma-cw-5", slide: 8 },
     comments: { deck: "sma-cw-5", slide: 9 },
   },
-  validate,
+  validate: (c, today, aspectOf, lang) => liveIssues(c, validate(c, today, aspectOf, lang)),
   audienceUsers: redditAudience,
   targetingFit: redditTargetingFit,
   adCtr: redditAdCtr,

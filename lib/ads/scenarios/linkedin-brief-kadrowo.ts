@@ -50,7 +50,7 @@ export function kadrowoBrief(variant: number, lang?: Lang): Scenario {
     minutes: 30,
     maxPoints: 100,
     ready: true,
-    client: { name: "Kadrowo", industry: tx(lang, "Oprogramowanie kadrowo-płacowe (SaaS B2B)"), page, about: tx(lang, "Wrocławska firma, która robi program do kadr i płac w chmurze dla firm zatrudniających od 50 do 500 osób. Abonament od 900 zł miesięcznie.") },
+    client: { name: "Kadrowo", industry: tx(lang, "Oprogramowanie kadrowo-płacowe (SaaS B2B)"), page, about: tx(lang, "Wrocławska firma, która robi program do kadr i płac w chmurze dla firm zatrudniających od 50 do 500 osób. Abonament od 600 zł miesięcznie.") },
     today: "2027-01-08",
     brief: {
       goal: "leads",

@@ -65,7 +65,7 @@ export function refsIn(text: string): string[] {
 
 /* ------------------------------------------------------------------ obliczenia */
 
-/** Bezpieczne działania: liczby, + − * /, nawiasy i round(x; n). Inny tekst zostaje tekstem. */
+/** Bezpieczne działania: liczby, + − * /, nawiasy i round(x), jak w Make. Starsze prace mają round(x; n), dlatego działa nadal. Inny tekst zostaje tekstem. */
 export function calc(expr: string): number | null {
   const src = expr.replace(/(\d),(\d)/g, "$1.$2").replace(/\s+/g, "");
   if (!src || !/^[\d.+\-*/()round;,]+$/.test(src) || !/[+\-*/(]|round/.test(src.replace(/^-/, ""))) return null;
