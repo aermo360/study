@@ -148,6 +148,7 @@ export function biuroLiczyFix(lang?: Lang): Scenario {
       gender: "all",
       interests: [],
       cvr: 0.02,
+      leadsPerCustomer: 8,
       objectives: ["conversions"],
       goals: ["conversions"],
       event: "lead",
@@ -188,7 +189,8 @@ export function biuroLiczyFix(lang?: Lang): Scenario {
         id: "junior",
         slide: SLIDE(116),
         label: tx(lang, "Poziomy „Początkujący”, „Szkolenie” i „Bez wynagrodzenia” w grupie odbiorców"),
-        present: (c) => on(c).some((s) => (s.linkedin?.seniorities ?? []).some((x) => JUNIOR.includes(x))),
+        // Skasowanie całego kierowania to nie naprawa: reklama idzie wtedy do wszystkich, także do początkujących.
+        present: (c) => on(c).some((s) => (s.linkedin?.seniorities ?? []).some((x) => JUNIOR.includes(x)) || !(s.linkedin?.seniorities.length || s.linkedin?.titles.length)),
         why: tx(lang, "Początkujący, stażyści i wolontariusze to duża część członków LinkedIn. Chętnie klikają, ale nie wybierają biura rachunkowego dla firmy. Płacisz za nich tyle samo co za prezesów."),
         fix: tx(lang, "W „Poziomie w hierarchii” zostaw tylko Właściciel, Członek zarządu, Partner i Dyrektor."),
       },

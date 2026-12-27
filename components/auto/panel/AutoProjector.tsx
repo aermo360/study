@@ -9,7 +9,6 @@ export async function AutoProjector({ gameId, code, host, title }: { gameId: num
   const active = AUTO_SCENARIO_LIST.filter((s) => config.scenarios.includes(s.id));
   return (
     <div className="gtm-root auto-root">
-      <meta httpEquiv="refresh" content="15" />
       <main className="gtm-home" style={{ maxWidth: 1400 }}>
         <h1 style={{ fontWeight: 400, fontSize: 36, margin: "8px 0" }}>{title}</h1>
         <p style={{ fontSize: 28 }}>

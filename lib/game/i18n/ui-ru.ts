@@ -276,6 +276,7 @@ export const RU: Record<string, string> = {
   "Najwyżej 200 znaków. To czat, nie wypracowanie.": "Не больше 200 символов. Это чат, а не сочинение.",
   "Masz wyciszony czat. Porozmawiaj z prowadzącym. 🤐": "Тебе отключили чат. Поговори с ведущим. 🤐",
   "Zła wiadomość.": "Некорректное сообщение.",
+  "Za dużo prób naraz. Odczekaj chwilę.": "Слишком много попыток сразу. Подожди немного.",
   "Wolniej, bo klawiatura się przegrzeje. 🔥": "Помедленнее, а то клавиатура перегреется. 🔥",
   "brak elementu": "нет элемента",
   "brak atrybutu": "нет атрибута",

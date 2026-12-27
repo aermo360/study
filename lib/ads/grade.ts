@@ -3,12 +3,13 @@
  * dobra kampania dostaje punkty, nawet jeśli w symulacji miała „pecha”.
  */
 import { communityOf, communityPrecision, communityRelevance } from "./communities";
-import { LI_DEFAULT_FIELDS, liField, linkedinPrecision, liFunction, liSeniority, liSize } from "./linkedin-audience";
+import { LI_DEFAULT_FIELDS, liField, linkedinPrecision, narrowedByBrief, liFunction, liSeniority, liSize } from "./linkedin-audience";
 import { estimateAudience } from "./estimate";
 import { plural, tx, type Lang } from "./i18n";
 import { ageShare, overlapUsers, usersIn } from "./geo";
 import { daypartFactor } from "./factors";
 import { GOOGLE_CHECKS } from "./grade-google";
+import { GUARDS } from "./grade-guards";
 import { none, orList, quote } from "./grade-text";
 import type { Aspect, Campaign, Grade, GradeItem, MediaRef, PlatformId, SlideRef } from "./model";
 import { allAds, isLive, scheduleDays } from "./model";
@@ -121,14 +122,6 @@ const CHECKS: Check[] = [
           return o ? tx(lang, o.label) : id;
         }),
       );
-      // Google: „Sprzedaż” przy usłudze z telefonami i formularzami to pół błędu (kafel wspomina o telefonach).
-      const near = !ok && platform.id === "google" && c.objective === "sales" && scenario.truth.objectives.includes("leads");
-      if (near)
-        return {
-          score: 0.5,
-          why: tx(lang, "Przy usłudze, w której klient dzwoni albo wysyła formularz, właściwy cel to „Potencjalni klienci”: to zapytania, a nie sprzedaż w sklepie."),
-          fix: tx(lang, "Wybierz cel: {wanted}.", { wanted }),
-        };
       return ok
         ? { score: 1, why: tx(lang, "„{chosen}” to instrukcja dla systemu zgodna z tym, czego chce klient.", { chosen }) }
         : {
@@ -342,10 +335,12 @@ const CHECKS: Check[] = [
     label: "Grupa nie jest zawężona na siłę",
     max: 5,
     slide: S.audience,
-    run: (c, { platform, lang }) => {
+    run: (c, { platform, scenario, lang }) => {
       const sets = c.adSets.filter((s) => s.on);
       const users = (s: Campaign["adSets"][number]) => (platform.audienceUsers ? platform.audienceUsers(s) : estimateAudience(s.audience).users);
-      const good = sets.filter((s) => users(s) >= (platform.bench.minAudience ?? 30_000)).length;
+      // LinkedIn: mała grupa dokładnie z briefu to dobra decyzja (B2B), dopóki jest kogo pokazać.
+      const enough = (s: Campaign["adSets"][number]) => (platform.id === "linkedin" && narrowedByBrief(s, scenario.truth) ? 2_000 : (platform.bench.minAudience ?? 30_000));
+      const good = sets.filter((s) => users(s) >= enough(s)).length;
       const fix =
         platform.id === "reddit"
           ? tx(lang, "Dodaj więcej trafnych społeczności (albo zainteresowanie), poszerz lokalizację albo włącz „Automated targeting”.")
@@ -526,7 +521,7 @@ const CHECKS: Check[] = [
         ? { score: 1, why: tx(lang, "Wybrane godziny obejmują większość ruchu w aplikacji.") }
         : {
             score: volume / 0.6,
-            why: tx(lang, "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem). Budżet jest wydawany drożej, w porach, gdy mało kto kupuje.", { pct: Math.round(volume * 100) }),
+            why: tx(lang, "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem, ale to nie cały ruch). Im węższe godziny, tym drożej wydaje się budżet.", { pct: Math.round(volume * 100) }),
             fix: tx(lang, "Ustaw „Cały dzień” albo zostaw co najmniej popołudnie i wieczór."),
           };
     },
@@ -630,7 +625,9 @@ const CHECKS: Check[] = [
       const fits = sets.map((s) => linkedinPrecision(s, scenario.truth)!);
       // Każdy atrybut: precyzja 0,8+ to pełne trafienie (LinkedIn i tak nie trafia w 100%).
       const part = (x: number) => Math.min(1, x / 0.8);
-      const score = fits.reduce((a, f) => a + (part(f.job) * 0.4 + part(f.seniority) * 0.3 + part(f.size) * 0.2 + part(f.industry) * 0.1), 0) / fits.length;
+      // Bez stanowisk i bez poziomu reklama trafia do wszystkich członków LinkedIn: nie ma za co dać punktów.
+      const open = sets.filter((s) => !s.linkedin || (!s.linkedin.functions.length && !s.linkedin.titles.length && !s.linkedin.seniorities.length)).length;
+      const score = (1 - open / sets.length) * fits.reduce((a, f) => a + (part(f.job) * 0.4 + part(f.seniority) * 0.3 + part(f.size) * 0.2 + part(f.industry) * 0.1), 0) / fits.length;
       if (score >= 0.95) return { score: 1, why: tx(lang, "Reklama trafia do osób, które podejmują decyzję o zakupie: właściwe stanowiska, poziom w hierarchii i wielkość firmy. Na LinkedIn to najważniejsza decyzja, bo każde wyświetlenie jest drogie.") };
       const worst = fits.reduce((a, f) => (f.all < a.all ? f : a));
       const missing = [
@@ -738,7 +735,7 @@ const CHECKS: Check[] = [
 
 /** Etykiety pozycji oceny zapisane jako tekst (do słownika: lib/ads/i18n/keys-grade.ts). */
 export function checkLabels(): string[] {
-  return [...CHECKS, ...GOOGLE_CHECKS].flatMap((c) => (typeof c.label === "string" ? [c.label] : []));
+  return [...CHECKS, ...GOOGLE_CHECKS, ...GUARDS].flatMap((c) => (typeof c.label === "string" ? [c.label] : []));
 }
 
 /** Kampania, w której nic się nie wyświetla, nie dostaje punktów (inaczej „wyłącz wszystko” zaliczałoby błędy). */
@@ -772,6 +769,10 @@ export function gradeCampaign(c: Campaign, ctx: GradeCtx): Grade {
     const slide = ctx.platform.slides?.[check.id] ?? check.slide;
     const label = typeof check.label === "string" ? tx(ctx.lang, check.label) : check.label(ctx.platform, ctx.lang);
     items.push({ id: check.id, label, earned, max: check.max, ok: score >= 0.95, why: r.why, fix: score >= 0.95 ? undefined : r.fix, slide });
+  }
+  for (const guard of GUARDS) {
+    const r = guard.run(c, ctx);
+    if (r) items.push({ id: guard.id, label: tx(ctx.lang, guard.label), earned: 0, max: guard.max, ok: false, ...r });
   }
   return finish(items, ctx.scenario.maxPoints);
 }
@@ -828,7 +829,8 @@ export function commonErrors(grades: Grade[]): { id: string; label: string; fail
     }
   }
   return [...stats.entries()]
-    .map(([id, s]) => ({ id, label: s.label, failPct: Math.round((s.fail / s.total) * 100), slide: s.slide }))
+    .map(([id, s]) => ({ id, label: s.label, // „guard:” jest w ocenie tylko wtedy, gdy błąd wystąpił, więc odsetek liczy się od wszystkich kampanii.
+      failPct: Math.round((s.fail / (id.startsWith("guard:") ? grades.length : s.total)) * 100), slide: s.slide }))
     .filter((x) => x.failPct > 0)
     .sort((a, b) => b.failPct - a.failPct);
 }

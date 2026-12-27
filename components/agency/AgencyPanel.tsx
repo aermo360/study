@@ -40,7 +40,7 @@ export async function AgencyPanel({ session }: { session: GameSessionRow }) {
         <form action={setCrisisEvent} className="flex items-center gap-2">
           <input type="hidden" name="id" value={gameId} />
           <label className="text-muted">Kryzys w rundzie 3:</label>
-          <select name="event" defaultValue={state.crisisEvent ?? ""} className="input w-auto py-1">
+          <select name="event" aria-label="Wydarzenie w grze" defaultValue={state.crisisEvent ?? ""} className="input w-auto py-1">
             {CRISIS_EVENTS.map((e) => (
               <option key={e} value={e}>
                 {agencyEvent(e)?.icon} {agencyEvent(e)?.title}

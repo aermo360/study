@@ -12,13 +12,14 @@ export { canUseGames } from "./access";
 
 export const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
-export async function getActiveUser(id: number): Promise<CurrentUser | null> {
+/** Aktywne konto razem z hashem hasła (tylko do porównania z sesją, nie wychodzi poza auth-guard). */
+export async function getSessionUser(id: number): Promise<{ user: CurrentUser; passwordHash: string | null } | null> {
   const [row] = await db
-    .select({ id: users.id, email: users.email, name: users.name, role: users.role, canGames: users.canGames, isActive: users.isActive })
+    .select({ id: users.id, email: users.email, name: users.name, role: users.role, canGames: users.canGames, isActive: users.isActive, passwordHash: users.passwordHash })
     .from(users)
     .where(eq(users.id, id));
   if (!row?.isActive) return null;
-  return { id: row.id, email: row.email, name: row.name, role: row.role, canGames: row.canGames };
+  return { user: { id: row.id, email: row.email, name: row.name, role: row.role, canGames: row.canGames }, passwordHash: row.passwordHash };
 }
 
 export async function findUserByEmail(email: string): Promise<UserRow | null> {
@@ -52,6 +53,9 @@ export async function createMember(email: string, name: string, password: string
   return row ?? null; // null = e-mail zajęty
 }
 
-export async function setPassword(userId: number, password: string) {
-  await db.update(users).set({ passwordHash: await hashPassword(password) }).where(eq(users.id, userId));
+/** Zwraca nowy hash: kto zmienia własne hasło, dostaje od razu nową sesję (stare wygasają). */
+export async function setPassword(userId: number, password: string): Promise<string> {
+  const passwordHash = await hashPassword(password);
+  await db.update(users).set({ passwordHash }).where(eq(users.id, userId));
+  return passwordHash;
 }

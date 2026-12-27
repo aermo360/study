@@ -26,6 +26,8 @@ export function ttDelivery(t: T, d: Delivery): string {
       return t("Zakończona");
     case "scheduled":
       return t("Nie rozpoczęła się");
+    case "limited_bid":
+      return t("Ograniczone przez stawkę");
     case "limited_audience":
       return t("Aktywna · mała grupa odbiorców");
   }
@@ -53,6 +55,7 @@ export const TT_COLUMNS: { key: Col; label: string; extra?: boolean }[] = [
 export const TT_DOT: Record<Delivery, string> = {
   active: "green",
   limited_audience: "green",
+  limited_bid: "yellow",
   learning: "blue",
   learning_limited: "yellow",
   rejected: "red",

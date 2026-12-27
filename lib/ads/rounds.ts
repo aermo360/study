@@ -78,7 +78,7 @@ export function gradeRounds(s: Scenario, results: { student: SimResult; passive:
     max: 15,
     ok: decisions.length > 0 && jumps === 0,
     why: jumps === 0 ? tx(lang, "Zmiany budżetu nie wywróciły nauki algorytmu.") : tx(lang, "{jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.", { jumps }),
-    fix: jumps === 0 ? undefined : tx(lang, "Zwiększaj budżet o 20–30% co kilka dni."),
+    fix: jumps === 0 ? undefined : tx(lang, "Zwiększaj budżet najwyżej o 20% na raz, co kilka dni."),
     slide: s.platform === "google" ? { deck: "rec-2", slide: 36 } : { deck: "sma-cw-1", slide: 26 },
   });
 

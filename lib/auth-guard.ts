@@ -1,13 +1,16 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
-import { SESSION_COOKIE, verifySessionToken } from "./session";
-import { canUseGames, getActiveUser, type CurrentUser } from "./users";
+import { SESSION_COOKIE, passwordVersion, verifySessionToken } from "./session";
+import { canUseGames, getSessionUser, type CurrentUser } from "./users";
 
 /** Zalogowany i aktywny użytkownik albo null. Jedno zapytanie na żądanie (React cache). */
 export const currentUser = cache(async (): Promise<CurrentUser | null> => {
-  const userId = await verifySessionToken((await cookies()).get(SESSION_COOKIE)?.value);
-  return userId === null ? null : getActiveUser(userId);
+  const claims = await verifySessionToken((await cookies()).get(SESSION_COOKIE)?.value);
+  if (!claims) return null;
+  const found = await getSessionUser(claims.userId);
+  // Zmiana albo reset hasła unieważnia sesje na wszystkich urządzeniach.
+  return found && (await passwordVersion(found.passwordHash)) === claims.version ? found.user : null;
 });
 
 /** Wymagane w każdej server action i stronie panelu (akcje są wywoływalne z dowolnej ścieżki). */

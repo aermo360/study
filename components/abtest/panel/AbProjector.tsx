@@ -21,7 +21,6 @@ export async function AbProjector({ gameId, code, host, title }: { gameId: numbe
     const max = Math.max(1, ...ins.stopDays.map((d) => d.right + d.wrong));
     return (
       <div className="ab-root">
-        <meta httpEquiv="refresh" content="10" />
         <main className="ab-proj">
           <span className="ab-chip">Runda {revealed.n} · odsłona</span>
           <h1>{revealed.title}</h1>
@@ -92,7 +91,6 @@ export async function AbProjector({ gameId, code, host, title }: { gameId: numbe
   const ranking = standings.teams.slice(0, 8);
   return (
     <div className="ab-root">
-      <meta httpEquiv="refresh" content="10" />
       <main className="ab-proj">
         <h1>{title}</h1>
         <p style={{ fontSize: 28, margin: 0 }}>

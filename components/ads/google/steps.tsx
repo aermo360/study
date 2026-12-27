@@ -214,7 +214,7 @@ export function SettingsStep({ g, setG, issues, target }: StepProps) {
         </div>
       </Card>
 
-      <Card title={t("Języki")} id={anchor("google.languages")} sub={t("Wybierz języki, którymi posługują się Twoi klienci")}>
+      <Card title={t("Języki")} id={anchor("google.languages")} sub={t("Wybierz języki, którymi posługują się Twoi klienci. W prawdziwym Google Ads tego ustawienia nie ma od września 2026: system dobiera język sam.")}>
         <div className="gg-row">
           {g.languages.map((id) => (
             <span key={id} className="gg-chip">

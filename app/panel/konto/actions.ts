@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth-guard";
 import { db } from "@/lib/db";
 import { verifyPassword } from "@/lib/password";
 import { clientKey, takeAttempt } from "@/lib/rate-limit";
+import { setSessionCookie } from "@/lib/session-cookie";
 import { setPassword } from "@/lib/users";
 
 export type PasswordState = { error?: string; ok?: boolean };
@@ -26,6 +27,6 @@ export async function changePassword(_prev: PasswordState, form: FormData): Prom
   if (next !== repeat) return { error: "Nowe hasła się różnią." };
   const [row] = await db.select({ passwordHash: users.passwordHash }).from(users).where(eq(users.id, user.id));
   if (!(await verifyPassword(current, row?.passwordHash ?? undefined))) return { error: "Obecne hasło jest nieprawidłowe." };
-  await setPassword(user.id, next);
+  await setSessionCookie(user.id, await setPassword(user.id, next));
   return { ok: true };
 }

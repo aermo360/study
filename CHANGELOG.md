@@ -2,6 +2,29 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.93.0] - 2026-12-27
+
+### Security
+- Po tej wersji każdy musi raz zalogować się ponownie. Sesja zależy od hasła, więc zmiana albo reset hasła wylogowuje wszystkie inne urządzenia.
+- Logowanie: limit prób liczony na adres i konto. Obca osoba nie zablokuje już logowania wszystkim.
+- Dołączanie do gry ma limit prób (240 na minutę z jednej sieci, wystarcza na całą salę).
+
+### Added
+- Ocena kampanii wykrywa ustawienia, które psują kampanię: zła domena, tekst bez treści, emisja przez godzinę na dobę, koszt docelowy albo stawka nie do osiągnięcia, zły język. Poprawna kampania ma tę samą ocenę co wcześniej.
+- Limit kosztu, limit stawki, stawka ręczna i docelowy ROAS działają w Meta, TikToku, Reddicie i LinkedIn: za niska kwota przegrywa aukcje i nie wydaje budżetu (stan „Ograniczone przez stawkę”).
+
+### Changed
+- Rzutnik Symulatora kampanii, Menedżera tagów, Automatyzacji, SEO i treści, Wyścigu wariantów i Detektywa zajmuje cały ekran, bez menu panelu, i odświeża się bez migania.
+- Ciemniejszy szary tekst w panelu i grach.
+- Decki i podpowiedzi o reklamach zgodne ze stanem na grudzień 2026: Google bez wyboru języka i z budżetem całkowitym, budżet w górę najwyżej o 20% na raz, liczby Andromedy, reklamy polityczne w UE, Pangle niedostępny w Polsce.
+
+### Fixed
+- Test z linku przyjmuje odpowiedzi od całej sali naraz (wcześniej 8 na minutę z jednej sieci).
+- Telefon: brief da się zamknąć, a edytory Meta, TikToka, Google i LinkedIn, Menedżer tagów i mapa Wojny agencji mieszczą się na ekranie.
+- Google: „Sprzedaż” zamiast „Potencjalnych klientów” to pół punktów, tak jak mówi opis.
+- Zadania z leadami: leadów nie jest już mniej niż klientów.
+- LinkedIn: skasowanie całego kierowania nie jest naprawą, a wąski wybór dokładnie z briefu nie traci punktów.
+
 ## [0.92.2] - 2026-12-27
 
 ### Security

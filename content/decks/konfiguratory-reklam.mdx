@@ -145,7 +145,7 @@ description: "Wykład porównawczy: wspólny szkielet kampanii (kampania, zestaw
 
 **Co widać:** Po lewej logika kierowania i formaty, po prawej pieniądze, pomiar i najczęstsze powody odrzucenia reklamy.
 
-**Pojęcia:** Advantage+ to nazwa zestawu automatyzacji Meta: odbiorcy Advantage+ (system może wyjść poza podane zainteresowania, jeśli znajdzie tam kupujących), umiejscowienia Advantage+ (system rozdziela budżet między kanały, relacje i rolki) i budżet kampanii Advantage+. Faza nauki to pierwsze dni zestawu, kiedy system testuje, komu pokazywać reklamę; wychodzi z niej po ok. 50 zdarzeniach optymalizacji w 7 dni. Piksel Meta (w panelu „zbiór danych”) to kod na stronie sklepu, który zgłasza zdarzenia. Conversions API (CAPI) to wysyłanie tych samych zdarzeń z serwera sklepu, odporne na blokowanie skryptów w przeglądarce. Kategorie reklam specjalnych to kredyty, zatrudnienie, mieszkalnictwo i polityka: trzeba je zaznaczyć, a wtedy nie wolno zawężać wieku i płci.
+**Pojęcia:** Advantage+ to nazwa zestawu automatyzacji Meta: odbiorcy Advantage+ (system może wyjść poza podane zainteresowania, jeśli znajdzie tam kupujących), umiejscowienia Advantage+ (system rozdziela budżet między kanały, relacje i rolki) i budżet kampanii Advantage+. Faza nauki to pierwsze dni zestawu, kiedy system testuje, komu pokazywać reklamę; wychodzi z niej po ok. 50 zdarzeniach optymalizacji w 7 dni. Piksel Meta (w panelu „zbiór danych”) to kod na stronie sklepu, który zgłasza zdarzenia. Conversions API (CAPI) to wysyłanie tych samych zdarzeń z serwera sklepu, odporne na blokowanie skryptów w przeglądarce. Kategorie reklam specjalnych to usługi finansowe, zatrudnienie i mieszkalnictwo: trzeba je zaznaczyć, a wtedy nie wolno zawężać wieku i płci. Reklam politycznych i społecznych Meta w Unii Europejskiej w ogóle nie przyjmuje (od października 2025).
 
 **Pułapki:** Meta od sierpnia 2026 wycofuje wykluczanie pojedynczych umiejscowień w zestawie, więc stare instrukcje „wyłącz Audience Network” mogą nie pasować do aktualnego panelu. W symulatorze minimalny budżet zestawu to 5 zł dziennie, ale minimum techniczne to nie budżet, który pozwala wyjść z fazy nauki.
 
@@ -184,7 +184,7 @@ description: "Wykład porównawczy: wspólny szkielet kampanii (kampania, zestaw
 
 **Pojęcia:** Zachowania w TikToku to świeże sygnały: interakcje z filmami danej kategorii w ostatnich 15 dniach albo z twórcami w ostatnich 30 dniach. Spark Ads to promowanie istniejącego posta z konta TikTok, z prawdziwą nazwą, polubieniami i komentarzami; twórca daje marce kod autoryzacji. Dayparting (od „day parts”, pory dnia) to ograniczenie emisji do wybranych godzin. Hook (haczyk) to pierwsze 1–2 sekundy filmu. Piksel TikTok zgłasza zdarzenia ze strony, a Events API robi to samo z serwera.
 
-**Pułapki:** Niski CPM (cost per mille, koszt tysiąca wyświetleń) nie znaczy taniej sprzedaży. Ręcznie wybrany Pangle (sieć aplikacji partnerskich, głównie gier) daje tanie, przypadkowe kliknięcia. Emisja tylko w nocy (błąd ze „Sznurówki”) zabiera ruch i podnosi koszt.
+**Pułapki:** Niski CPM (cost per mille, koszt tysiąca wyświetleń) nie znaczy taniej sprzedaży. Ręcznie wybrany Pangle (sieć aplikacji partnerskich, głównie gier) daje tanie, przypadkowe kliknięcia. W Polsce to umiejscowienie nie jest dostępne, więc jest tylko w symulatorze. Emisja tylko w nocy (błąd ze „Sznurówki”) zabiera ruch i podnosi koszt.
 
 **Czas:** 3 minuty.
 
@@ -400,7 +400,7 @@ description: "Wykład porównawczy: wspólny szkielet kampanii (kampania, zestaw
 | --- | --- | --- | --- | --- |
 | Meta | dzienny lub całkowity; zestaw albo kampania | symulator: **5 zł** dziennie | Najwyższy wolumen, Docelowy koszt na wynik, Limit stawki, ROAS | ok. 50 zdarzeń w 7 dni |
 | TikTok | dzienny lub całkowity; grupa albo kampania | symulator: **80 zł** na grupę | Maksymalne dostarczanie, Limit kosztów, Limit stawki | ok. 50 zdarzeń w 7 dni |
-| Google | dzienny kampanii (miesięcznie × 30,4) | brak; zasada **10 × CPC** | Konwersje, Wartość konwersji, Kliknięcia, docelowy CPA | ok. 30 konwersji (symulator) |
+| Google | dzienny kampanii (miesięcznie × 30,4), od 2026 także całkowity na 3–90 dni | brak; zasada **10 × CPC** | Konwersje, Wartość konwersji, Kliknięcia, docelowy CPA | ok. 30 konwersji (symulator) |
 | Reddit | dzienny lub całkowity; grupa albo CBO | ok. **5 USD** na grupę | Lowest cost, Cost cap, Manual | podobnie: dziesiątki zdarzeń |
 
 <Notes>
@@ -448,7 +448,7 @@ description: "Wykład porównawczy: wspólny szkielet kampanii (kampania, zestaw
 
 | Platforma | Najczęstsze odrzucenia | Kategorie ograniczone |
 | --- | --- | --- |
-| Meta | sugerowanie cech odbiorcy („Masz…?”), obietnice zdrowotne, przed i po | kredyty, zatrudnienie, mieszkania, polityka |
+| Meta | sugerowanie cech odbiorcy („Masz…?”), obietnice zdrowotne, przed i po | finanse, zatrudnienie, mieszkania (polityka: w UE niedostępna) |
 | TikTok | obietnice efektu, „gwarantowane”, krzyk WIELKIMI LITERAMI i „!!!” | kredyty, praca, mieszkania; ostro: odchudzanie |
 | Google | wykrzyknik w nagłówku, WIELKIE LITERY, „najlepszy” bez potwierdzenia | zdrowie, finanse, hazard, alkohol |
 | Reddit | wprowadzanie w błąd, podszywanie się pod inne osoby lub marki | polityka, alkohol, hazard, zdrowie, finanse |
@@ -602,7 +602,7 @@ description: "Wykład porównawczy: wspólny szkielet kampanii (kampania, zestaw
 
 **Pojęcia:** Budżet dzienny to średnia kwota na dzień, budżet całkowity (lifetime) to kwota na cały okres od startu do daty końca; system sam rozkłada ją na dni. Pozycja „Budżet zgodny z briefem i z fazą nauki” daje połowę punktów za zgodność kwoty z briefem (z tolerancją 10%, przy budżecie całkowitym liczy się suma w okresie akcji) i połowę za to, że budżet nie jest rozdrobniony: maksymalna liczba zestawów wynika z kosztu konwersji z briefu i liczby zdarzeń potrzebnych w fazie nauki. Pozycja „Daty emisji z briefu” sprawdza start i koniec.
 
-**Pułapki:** Budżet kampanii (Advantage+, CBO) przy dwóch zestawach jest w ocenie w porządku, ale przy dziesięciu nadal dzieli dane. W Google budżet jest tylko dzienny, więc kwotę „na miesiąc” dzieli się przez 30,4.
+**Pułapki:** Budżet kampanii (Advantage+, CBO) przy dwóch zestawach jest w ocenie w porządku, ale przy dziesięciu nadal dzieli dane. W Google budżet dzienny jest standardem, więc kwotę „na miesiąc” dzieli się przez 30,4. Od 2026 przy tworzeniu kampanii można wybrać też budżet całkowity na 3–90 dni; w symulatorze jest tylko dzienny.
 
 **Czas:** 3 minuty.
 

@@ -73,7 +73,7 @@ describe("modyfikatory rynku: zgodność wsteczna", () => {
     }
     const saved = JSON.parse(readFileSync(FIXTURE, "utf8")) as Record<string, string>;
     expect(Object.keys(now).length).toBeGreaterThan(100);
-    // Wzorzec obejmuje scenariusze z 0.41.0; nowsze scenariusze nie mają z czym się porównać.
+    // Wzorzec obejmuje wszystkie gotowe scenariusze z ostatniego odświeżenia (0.93.0); nowsze nie mają z czym się porównać.
     expect(Object.fromEntries(Object.keys(saved).map((k) => [k, now[k]]))).toEqual(saved);
   });
 

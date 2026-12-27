@@ -50,7 +50,8 @@ import { tr } from "@/lib/game/i18n/ui";
 import { packMeta } from "@/lib/game/packs";
 import { taskOf, tasksOf } from "@/lib/game/packs/tasks";
 import { worldOf, type PackMeta } from "@/lib/game/packs/types";
-import { takeAttempt } from "@/lib/rate-limit";
+import { headers } from "next/headers";
+import { clientKey, takeAttempt } from "@/lib/rate-limit";
 import { ACHIEVEMENTS, isAchievement } from "@/lib/game/adventure/achievements";
 import { markHelp } from "@/lib/game/presence";
 import { censor, isOffensive } from "@/lib/game/censor";
@@ -64,6 +65,9 @@ const fail = (error: string) => ({ ok: false as const, error });
  * a klient tłumaczy go słownikiem przy wyświetleniu (`t(error)`).
  */
 const expired = () => fail(tr("pl", "Sesja gracza wygasła. Dołącz ponownie."));
+
+/** Id z żądania: liczba całkowita mieszcząca się w kolumnie `integer`, inaczej 0 (takiego wiersza nie ma). */
+const idOf = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v > 0 && v <= 2_147_483_647 ? v : 0);
 
 const codeSchema = z.string().trim().toUpperCase().regex(CODE_RE);
 const nicknameSchema = (lang: Lang) =>
@@ -170,6 +174,9 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
   if (isOffensive(nick.data)) return fail(tr(lang, "Wybierz inny nick."));
   const emoji = PLAYER_EMOJIS.includes(input.emoji) ? input.emoji : PLAYER_EMOJIS[0];
 
+  // Cała sala ma zwykle jeden adres, więc limit jest wysoki: zatrzymuje skrypt, a nie 60 osób z literówkami.
+  if (!takeAttempt(`gra-join:${clientKey(await headers())}`, 240, 60_000)) return fail(tr(lang, "Za dużo prób naraz. Odczekaj chwilę."));
+
   const session = await sessionByCode(code.data);
   if (!session) return fail(tr(lang, "Nie ma gry o takim kodzie."));
   if (clockOf(session).status === "finished") return fail(tr(lang, "Ta gra już się skończyła."));
@@ -179,7 +186,7 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
     : await db
         .select()
         .from(gameTeams)
-        .where(and(eq(gameTeams.id, Number(input.teamId) || 0), eq(gameTeams.sessionId, session.id)));
+        .where(and(eq(gameTeams.id, idOf(input.teamId)), eq(gameTeams.sessionId, session.id)));
   if (!creating && !chosen) return fail(tr(lang, "Wybierz drużynę."));
 
   const pin = newPin();
@@ -222,6 +229,7 @@ export async function joinGame(input: { code: string; nickname: string; emoji: s
  * która zostaje pusta, znika (w lobby nie ma jeszcze odpowiedzi ani kart).
  */
 export async function switchTeam(code: string, input: { teamId?: number; newTeam?: NewTeam }): Promise<Result<object>> {
+  input = input ?? {};
   const ctx = await context(code);
   if (!ctx) return expired();
   const { session, player, lang } = ctx;
@@ -237,7 +245,7 @@ export async function switchTeam(code: string, input: { teamId?: number; newTeam
       [team] = await tx
         .select()
         .from(gameTeams)
-        .where(and(eq(gameTeams.id, Number(input.teamId) || 0), eq(gameTeams.sessionId, session.id)));
+        .where(and(eq(gameTeams.id, idOf(input.teamId)), eq(gameTeams.sessionId, session.id)));
       if (!team) return { error: tr(lang, "Wybierz drużynę.") };
       if (team.id === player.teamId) return { team };
       if (!(await hasRoom(tx, session, team.id, player.id))) return { error: tr(lang, "{team} ma już komplet. Wybierz inną drużynę.", { team: team.name }) };
@@ -674,7 +682,7 @@ export async function playCard(code: string, cardId: number, targetTeamId?: numb
     const [card] = await tx
       .select()
       .from(gameCards)
-      .where(and(eq(gameCards.id, Number(cardId) || 0), eq(gameCards.teamId, ctx.player.teamId), isNull(gameCards.playedAt)))
+      .where(and(eq(gameCards.id, idOf(cardId)), eq(gameCards.teamId, ctx.player.teamId), isNull(gameCards.playedAt)))
       .for("update");
     if (!card) return { error: tr(ctx.lang, "Tej karty już nie ma. Ktoś z drużyny był szybszy.") };
     const info = CARDS[card.kind];
@@ -699,7 +707,7 @@ export async function playCard(code: string, cardId: number, targetTeamId?: numb
     const [target] = await tx
       .select()
       .from(gameTeams)
-      .where(and(eq(gameTeams.id, Number(targetTeamId) || 0), eq(gameTeams.sessionId, ctx.session.id)))
+      .where(and(eq(gameTeams.id, idOf(targetTeamId)), eq(gameTeams.sessionId, ctx.session.id)))
       .for("update");
     if (!target || target.id === mine.id) return { error: tr(ctx.lang, "Wybierz drużynę rywali.") };
     const wait = cooldownLeft(target.lastHitAt, now);
@@ -729,9 +737,11 @@ const chatInput = (lang: Lang) =>
     channel: z.enum(["team", "all"]),
     text: z
       .string()
-      .trim()
+      // Znak zerowy nie mieści się w kolumnie `text` Postgresa.
+      .transform((v) => v.replace(/\u0000/g, "").trim())
+      .pipe(z.string()
       .min(1, tr(lang, "Pusta wiadomość? Nawet NPC ma więcej do powiedzenia."))
-      .max(200, tr(lang, "Najwyżej 200 znaków. To czat, nie wypracowanie.")),
+      .max(200, tr(lang, "Najwyżej 200 znaków. To czat, nie wypracowanie."))),
   });
 
 /** Wiadomość na czacie drużyny albo „Wszyscy”, po zabawnej cenzurze (lib/game/censor.ts). */

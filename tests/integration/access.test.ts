@@ -78,7 +78,7 @@ describe.skipIf(!url)("macierz dostępu do akcji panelu (Postgres)", () => {
     const { createSessionToken, SESSION_COOKIE } = await import("@/lib/session");
     login = async (userId) => {
       jar.clear();
-      if (userId) jar.set(SESSION_COOKIE, await createSessionToken(userId));
+      if (userId) jar.set(SESSION_COOKIE, await createSessionToken(userId, ((await sql(`SELECT password_hash FROM users WHERE id = ${userId}`))[0]?.password_hash as string) ?? null));
     };
   });
 

@@ -24,7 +24,6 @@ export async function ClarityProjector({ gameId, code, host, title }: { gameId: 
     const truth = TRUTH[revealed.id];
     return (
       <div className="cl-root">
-        <meta httpEquiv="refresh" content="10" />
         <main className="cl-proj">
           <span className="cl-chip">Sprawa {revealed.n} · omówienie</span>
           <h1>{revealed.title}</h1>
@@ -68,7 +67,6 @@ export async function ClarityProjector({ gameId, code, host, title }: { gameId: 
   const ranking = standings.teams.slice(0, 8);
   return (
     <div className="cl-root">
-      <meta httpEquiv="refresh" content="10" />
       <main className="cl-proj">
         <h1>{title}</h1>
         <p style={{ fontSize: 28, margin: 0 }}>

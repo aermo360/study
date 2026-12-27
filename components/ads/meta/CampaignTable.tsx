@@ -40,6 +40,7 @@ function sumRange(e: EntityResult, range: Range): Metrics & { frequency: number 
 const DOT: Record<Delivery, string> = {
   active: "green",
   limited_audience: "green",
+  limited_bid: "yellow",
   learning: "blue",
   learning_limited: "yellow",
   rejected: "red",

@@ -90,7 +90,7 @@ export const CREATIVES: LibraryCreative[] = [
   { id: "kr-creator-spark", kind: "video", aspect: "9:16", seconds: 19, file: "ola_vibes_post_1080x1920.mp4", alt: "Post twórczyni @ola.vibes: upuszcza telefon ze schodów, telefon w etui Kropka przeżywa", art: { scene: "ugc", palette: CASES, icon: "phone", caption: "Upuściłam telefon ze schodów…" }, frames: [
     { scene: "ugc", palette: CASES, icon: "person", caption: "Upuściłam telefon ze schodów…" },
     { scene: "ugc", palette: CASES, icon: "phone", caption: "…i ani jednej rysy?!" },
-    { scene: "product", palette: CASES, icon: "phone", overlay: "Kropka · kod OLA15" },
+    { scene: "product", palette: CASES, icon: "phone", overlay: "Kropka · kod w opisie" },
   ] },
   { id: "kr-drop-test", kind: "video", aspect: "9:16", seconds: 15, file: "kropka_test_upadku_1080x1920.mp4", alt: "Nagranie telefonem: trzy etui, test upadku z wysokości 2 metrów", art: { scene: "ugc", palette: ["#24243e", "#ffffff", "#ffd23f"], icon: "phone", caption: "3 etui, 2 metry. Które przeżyje?" }, frames: [
     { scene: "ugc", palette: ["#24243e", "#ffffff", "#ffd23f"], icon: "phone", caption: "3 etui, 2 metry. Które przeżyje?" },

@@ -7,7 +7,7 @@
   --agency-paper: #ffffff;
   --agency-ink: #14151c;
   --agency-ink-2: #41465a;
-  --agency-muted: #767c90;
+  --agency-muted: #62687b;
   --agency-line: #e6e8f0;
   --agency-accent: #ff5a36;
   --agency-accent-soft: #fff0eb;
@@ -85,7 +85,7 @@
 .agency-switch summary { cursor: pointer; font-weight: 700; color: var(--agency-accent-ink); }
 .agency-switch[open] { display: flex; flex-direction: column; gap: 0.6rem; }
 @media (max-width: 1100px) {
-  .agency-office, .agency-lobby { grid-template-columns: 1fr; }
+  .agency-office, .agency-lobby { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Przyciski */
@@ -99,6 +99,8 @@
 
 /* Mapa */
 .agency-map { position: relative; aspect-ratio: 100 / 62; min-height: 340px; border-radius: 14px; overflow: hidden; border: 1px solid var(--agency-line); }
+/* min-height razem z aspect-ratio wymusza szerokość 548 px: na telefonie karta klienta wychodziła poza ekran. */
+@media (max-width: 640px) { .agency-map { min-height: 0; } }
 .agency-map--big { min-height: 0; height: 100%; }
 .agency-map__art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .agency-map__ground { fill: var(--agency-ground); }
@@ -131,6 +133,8 @@
 .agency-client h3 { margin: 0; font-size: 1.25rem; }
 .agency-client { max-height: calc(100% - 5.5rem); overflow: auto; }
 .agency-client .agency-brief { font-size: 0.9rem; }
+/* Na telefonie mapa jest za niska na kartę z briefem i przyciskiem, więc karta wysuwa się od dołu ekranu. */
+@media (max-width: 640px) { .agency-client { position: fixed; z-index: 60; inset: auto 0 0; width: 100%; max-height: 80dvh; border-radius: 14px 14px 0 0; } }
 .agency-lobby .agency-office__map { position: relative; }
 .agency-client p { margin: 0; }
 .agency-facts { display: grid; gap: 0.35rem; margin: 0; }

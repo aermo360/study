@@ -117,7 +117,7 @@ export function szprychaRounds(lang?: Lang): Scenario {
         tx(lang, "Zestaw „kolarstwo górskie” jest za wąski i ma słabą kreację (studyjny spot): utknie w ograniczonej fazie nauki."),
         tx(lang, "Reklama „Schudnij” została odrzucona (obietnica zdrowotna): nie wydaje pieniędzy, ale i nie sprzedaje."),
         tx(lang, "We Wrocławiu grupa jest mała: częstotliwość rośnie, CTR spada. Pomaga świeża kreacja."),
-        tx(lang, "Szeroki zestaw Advantage+ ma najlepszy koszt zakupu: to tam warto stopniowo dokładać budżet (o 20–25% na raz)."),
+        tx(lang, "Szeroki zestaw Advantage+ ma najlepszy koszt zakupu: to tam warto stopniowo dokładać budżet (najwyżej o 20% na raz)."),
       ],
     },
   };

@@ -57,6 +57,14 @@ export const GOOGLE_CHECKS: Check[] = [
           return o ? tx(lang, o.label) : id;
         }),
       );
+      // „Sprzedaż” przy usłudze z telefonami i formularzami to pół błędu (kafel wspomina o telefonach).
+      const near = !ok && c.objective === "sales" && scenario.truth.objectives.includes("leads");
+      if (near)
+        return {
+          score: 0.5,
+          why: tx(lang, "Przy usłudze, w której klient dzwoni albo wysyła formularz, właściwy cel to „Potencjalni klienci”: to zapytania, a nie sprzedaż w sklepie."),
+          fix: tx(lang, "Wybierz cel: {wanted}.", { wanted }),
+        };
       return ok
         ? { score: 1, why: tx(lang, "„{chosen}”: kreator od razu proponuje strategię i ustawienia pod to, na czym zarabia klient.", { chosen }) }
         : {

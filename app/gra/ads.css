@@ -249,9 +249,9 @@
 @media (max-width: 1000px) { .ads-grid { grid-template-columns: 1fr; } }
 
 /* ── Brief ──────────────────────────────────────────────────────────── */
-/* Brief wysuwa się nad treścią (nie ściska edytora). */
-.ads-brief { position: fixed; z-index: 35; right: 0; top: 29px; bottom: 0; width: min(380px, 100%); overflow: auto; background: #fffdf5; border-left: 1px solid var(--ads-line); box-shadow: -8px 0 24px rgb(0 0 0 / 0.12); padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
-.ads-brief header { display: flex; justify-content: space-between; align-items: center; }
+/* Brief wysuwa się nad treścią (nie ściska edytora). Nad paskiem „symulator”: na telefonie pasek ma kilka linii i zasłaniał „Zamknij brief”. */
+.ads-brief { position: fixed; z-index: 45; right: 0; top: 29px; bottom: 0; width: min(380px, 100%); overflow: auto; background: #fffdf5; border-left: 1px solid var(--ads-line); box-shadow: -8px 0 24px rgb(0 0 0 / 0.12); padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; }
+.ads-brief header { display: flex; justify-content: space-between; align-items: center; position: sticky; top: -16px; z-index: 1; margin: -16px -16px 0; padding: 12px 16px; background: #fffdf5; border-bottom: 1px solid var(--ads-line-2); }
 .ads-brief h3 { display: flex; gap: 6px; align-items: center; font-size: 15px; }
 .ads-brief__hint { padding: 8px 10px; border-radius: var(--ads-radius); background: var(--ads-yellow-soft); font-weight: 600; }
 .ads-facts { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; border: 1px solid var(--ads-line-2); border-radius: var(--ads-radius); background: #fff; }
@@ -334,7 +334,7 @@
 /* ── Edytor ─────────────────────────────────────────────────────────── */
 .ads-editor { display: grid; grid-template-columns: 260px minmax(0, 1fr) 340px; grid-template-rows: 1fr auto; min-height: calc(100dvh - 90px); }
 @media (max-width: 1250px) { .ads-editor { grid-template-columns: 230px minmax(0, 1fr); } .ads-editor__side { grid-column: 2; } }
-@media (max-width: 760px) { .ads-editor { grid-template-columns: 1fr; } .ads-editor__side { grid-column: 1; } }
+@media (max-width: 760px) { .ads-editor { grid-template-columns: minmax(0, 1fr); } .ads-editor__side { grid-column: 1; } }
 .ads-tree { background: var(--ads-paper); border-right: 1px solid var(--ads-line); padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; overflow: auto; }
 .ads-tree__item { display: flex; align-items: center; gap: 4px; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--ads-radius); cursor: pointer; text-align: left; }
 button.ads-tree__item { padding: 8px; gap: 8px; }
@@ -476,6 +476,8 @@ button.ads-tree__item { padding: 8px; gap: 8px; }
 .ads-store .ads-field__msg { margin-top: 6px; }
 
 @media (max-width: 760px) {
+  .ads-brief { top: 0; }
+  .ads-ribbon { position: static; }
   .ads-rail { display: none; }
   .ads-top { padding: 10px 12px; }
   .ads-page { padding: 12px; }
@@ -974,7 +976,7 @@ button.tt-phone__cta { width: 100%; border: 0; font: inherit; font-weight: 600; 
 
 /* Kreator: kroki po lewej */
 .gg-wizard { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 0; }
-@media (max-width: 900px) { .gg-wizard { grid-template-columns: 1fr; } .gg-steps { position: static; flex-direction: row; overflow-x: auto; } }
+@media (max-width: 900px) { .gg-wizard { grid-template-columns: minmax(0, 1fr); } .gg-steps { position: static; flex-direction: row; overflow-x: auto; } }
 .gg-steps { position: sticky; top: 89px; align-self: start; display: flex; flex-direction: column; padding: 20px 0; }
 .gg-steps__campaign { padding: 0 20px 14px; font-size: 13px; color: var(--ads-google-muted); }
 .gg-steps__campaign strong { display: block; color: var(--ads-google-ink); font-size: 14px; font-weight: 500; word-break: break-word; }
@@ -1502,3 +1504,29 @@ section.rd-card { padding: 16px; display: flex; flex-direction: column; gap: 10p
 .li-form__privacy { margin: 0; font-size: 12px; color: var(--ads-linkedin-muted); }
 .li-form--thanks { align-items: flex-start; }
 .li-form--thanks p { margin: 0; }
+
+/* ── Telefon: nic nie wychodzi poza ekran (na końcu, żeby wygrać z regułami platform) ── */
+@media (max-width: 760px) {
+  .gg-top, .rd-nav, .tt-nav { position: static; flex-wrap: wrap; height: auto; min-height: 52px; gap: 8px; padding-top: 6px; padding-bottom: 6px; }
+  .gg-top__brand { min-width: 0; }
+  .gg-top__brand strong { font-size: 16px; }
+  .gg-shell, .gg-shell--wizard { grid-template-columns: 60px minmax(0, 1fr); }
+  .gg-rail__create span { width: 44px; height: 44px; }
+  .gg-rail__item i { width: 44px; }
+  .gg-wizard__page { padding: 14px 12px 0; }
+  .gg-wizard__bar { flex-wrap: wrap; margin: 8px -12px 0; padding: 10px 12px; }
+  .gg-pagehead { flex-wrap: wrap; }
+  .gg-btn { height: auto; min-height: 36px; padding-top: 6px; padding-bottom: 6px; white-space: normal; }
+  .gg-link { white-space: normal; text-align: left; }
+  .ads-top { flex-wrap: wrap; }
+  .ads-top__title { min-width: 0; }
+  .ads-top__actions { flex-wrap: wrap; }
+  .ads-editor__bar { flex-wrap: wrap; }
+  .ads-tabs { flex-wrap: wrap; }
+  .gg-review dl > div { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .gg-review dd { grid-column: 1; overflow-wrap: anywhere; }
+  .gg-review dl > div > .gg-link { grid-column: 2; grid-row: 1; }
+  .ads-folders { flex-wrap: wrap; }
+  .gg-issues li { flex-wrap: wrap; }
+  .gg-issues li > * { min-width: 0; }
+}

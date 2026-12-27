@@ -1,5 +1,5 @@
 /**
- * Stateless session token: `<userId>.<expiresAtMs>.<hmac>` signed with SESSION_SECRET.
+ * Session token: `<userId>.<expiresAtMs>.<passwordVersion>.<hmac>` signed with SESSION_SECRET.
  * Uses Web Crypto so it works both in proxy.ts and in server code.
  */
 export const SESSION_COOKIE = "study_session";
@@ -28,17 +28,24 @@ function timingSafeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-/** Token: `<userId>.<expiresAtMs>.<hmac>`. Konto (aktywne, istniejące) sprawdza dalej lib/auth-guard.ts. */
-export async function createSessionToken(userId: number, now = Date.now()): Promise<string> {
-  const payload = `${userId}.${now + SESSION_TTL_MS}`;
+/** Skrót hasha hasła: zmienia się razem z hasłem, więc stare sesje przestają pasować do konta. */
+export async function passwordVersion(passwordHash: string | null | undefined): Promise<string> {
+  return (await hmac(`password:${passwordHash ?? ""}`)).slice(0, 16);
+}
+
+/** Konto (aktywne, istniejące, to samo hasło) sprawdza dalej lib/auth-guard.ts. */
+export async function createSessionToken(userId: number, passwordHash: string | null, now = Date.now()): Promise<string> {
+  const payload = `${userId}.${now + SESSION_TTL_MS}.${await passwordVersion(passwordHash)}`;
   return `${payload}.${await hmac(payload)}`;
 }
 
-/** Zwraca id użytkownika z ważnego tokenu albo null. */
-export async function verifySessionToken(token: string | undefined, now = Date.now()): Promise<number | null> {
+export type SessionClaims = { userId: number; version: string };
+
+/** Treść ważnego tokenu albo null. Podpis nie mówi, czy hasło jest nadal to samo: to sprawdza auth-guard. */
+export async function verifySessionToken(token: string | undefined, now = Date.now()): Promise<SessionClaims | null> {
   if (!token) return null;
-  const [userId, expires, sig] = token.split(".");
-  if (!userId || !expires || !sig || !/^\d+$/.test(userId) || !/^\d+$/.test(expires)) return null;
+  const [userId, expires, version, sig] = token.split(".");
+  if (!userId || !expires || !version || !sig || !/^\d+$/.test(userId) || !/^\d+$/.test(expires)) return null;
   if (Number(expires) < now) return null;
-  return timingSafeEqual(sig, await hmac(`${userId}.${expires}`)) ? Number(userId) : null;
+  return timingSafeEqual(sig, await hmac(`${userId}.${expires}.${version}`)) ? { userId: Number(userId), version } : null;
 }

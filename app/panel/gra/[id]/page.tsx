@@ -107,7 +107,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         <div className="mb-4 flex flex-wrap items-end gap-4 text-sm">
           <form action={setTeamMode} className="flex flex-wrap items-center gap-2">
             <input type="hidden" name="id" value={gameId} />
-            <select name="teamMode" defaultValue={session.teamMode} className="input w-auto py-1">
+            <select name="teamMode" aria-label="Kto tworzy drużyny" defaultValue={session.teamMode} className="input w-auto py-1">
               <option value="fixed">Drużyny ustalam ja</option>
               <option value="open">Studenci mogą zakładać drużyny</option>
             </select>
@@ -164,8 +164,8 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                           <input type="hidden" name="id" value={p.id} />
                           <input type="hidden" name="gameId" value={gameId} />
                           <span>{p.emoji}</span>
-                          <input name="nickname" defaultValue={p.nickname} className="input w-36 py-1" maxLength={20} />
-                          <select name="teamId" defaultValue={p.teamId} className="input w-36 py-1">
+                          <input name="nickname" aria-label={`Nick gracza ${p.nickname}`} defaultValue={p.nickname} className="input w-36 py-1" maxLength={20} />
+                          <select name="teamId" aria-label={`Drużyna gracza ${p.nickname}`} defaultValue={p.teamId} className="input w-36 py-1">
                             {teams.map((x) => (
                               <option key={x.id} value={x.id}>
                                 {x.emoji} {x.name}

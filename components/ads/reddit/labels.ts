@@ -16,6 +16,7 @@ export const RD_DELIVERY: Record<Delivery, string> = {
   completed: "Completed",
   scheduled: "Scheduled",
   limited_audience: "Active · small audience",
+  limited_bid: "Limited by bid",
 };
 
 /** Funkcja przekładu z useTx() (polski tekst = klucz, lib/ads/i18n). */
@@ -40,6 +41,8 @@ export function rdDeliveryHelp(t: T, d: Delivery): string {
       return t("Zakończone: minęła data końca.");
     case "scheduled":
       return t("Zaplanowane: data startu jeszcze nie nadeszła.");
+    case "limited_bid":
+      return t("Limit kosztu albo stawka jest za niska: reklama przegrywa aukcje i prawie nie wydaje budżetu.");
     case "limited_audience":
       return t("Emituje się, ale grupa jest mała: częstotliwość rośnie, reklama szybciej się męczy.");
   }
@@ -62,6 +65,7 @@ export const RD_COLUMNS: { key: string; label: string; tip?: string }[] = [
 export const RD_DOT: Record<Delivery, string> = {
   active: "green",
   limited_audience: "green",
+  limited_bid: "yellow",
   learning: "blue",
   learning_limited: "yellow",
   rejected: "red",

@@ -9,7 +9,6 @@ export async function GtmProjector({ gameId, code, host, title }: { gameId: numb
   const active = GTM_SCENARIO_LIST.filter((s) => config.scenarios.includes(s.id));
   return (
     <div className="gtm-root">
-      <meta httpEquiv="refresh" content="15" />
       <main className="gtm-home" style={{ maxWidth: 1400 }}>
         <h1 style={{ fontWeight: 400, fontSize: 36, margin: "8px 0" }}>{title}</h1>
         <p style={{ fontSize: 28 }}>

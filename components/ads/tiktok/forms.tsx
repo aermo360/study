@@ -507,7 +507,7 @@ export function AdGroupForm({ value: s, onChange, issues, base, platform, scenar
           </div>
           <span className="ads-field__hint">{t("Emisja według strefy czasowej konta (UTC+01:00, Warszawa). Dziś w kalendarzu zadania: {today}.", { today: scenario.today })}</span>
         </Field>
-        <Field label="Dayparting" tip={t("Wybór godzin i dni emisji. Najwięcej osób ogląda TikToka wieczorem; zawężanie godzin podnosi koszt wyświetleń.")} error={errOf(issues, `${base}.dayparting`)} warning={warnOf(issues, `${base}.dayparting`)}>
+        <Field label="Dayparting" tip={t("Wybór godzin i dni emisji. Najwięcej osób ogląda TikToka wieczorem, ale sam wieczór to za wąsko: zawężanie godzin podnosi koszt wyświetleń.")} error={errOf(issues, `${base}.dayparting`)} warning={warnOf(issues, `${base}.dayparting`)}>
           <Segmented
             label="Dayparting"
             value={daypart ? "custom" : "all"}
@@ -675,7 +675,7 @@ export function AdForm({ value: ad, onChange, issues, base, platform, scenario, 
         </Field>
         <Field
           label={t("Tekst")}
-          tip={t("Tekst nad nazwą konta w kanale. Najwyżej 100 znaków; przy Spark Ads tekstem jest opis posta.")}
+          tip={t("Tekst pod nazwą konta w kanale. Najwyżej 100 znaków; przy Spark Ads tekstem jest opis posta.")}
           error={errOf(issues, `${base}.primaryText`)}
           warning={warnOf(issues, `${base}.primaryText`)}
         >

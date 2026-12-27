@@ -23,29 +23,46 @@ describe("password", () => {
 describe("session token", () => {
   it("accepts a fresh token and rejects expired or tampered ones", async () => {
     const now = Date.now();
-    const token = await createSessionToken(7, now);
-    expect(await verifySessionToken(token, now)).toBe(7);
+    const token = await createSessionToken(7, null, now);
+    expect(await verifySessionToken(token, now)).toMatchObject({ userId: 7 });
     expect(await verifySessionToken(token, now + SESSION_TTL_MS + 1)).toBe(null);
-    const [user, exp, sig] = token.split(".");
-    expect(await verifySessionToken(`${user}.${Number(exp) + 1000}.${sig}`, now)).toBe(null);
+    const [user, exp, ver, sig] = token.split(".");
+    expect(await verifySessionToken(`${user}.${Number(exp) + 1000}.${ver}.${sig}`, now)).toBe(null);
     expect(await verifySessionToken(undefined, now)).toBe(null);
   });
   it("binds the token to the user (no swapping the user id)", async () => {
     const now = Date.now();
-    const [, exp, sig] = (await createSessionToken(7, now)).split(".");
-    expect(await verifySessionToken(`1.${exp}.${sig}`, now)).toBe(null);
-    // Stary format sprzed kont (`<exp>.<sig>`) nie jest już przyjmowany.
-    expect(await verifySessionToken(`${exp}.${sig}`, now)).toBe(null);
+    const [, exp, ver, sig] = (await createSessionToken(7, null, now)).split(".");
+    expect(await verifySessionToken(`1.${exp}.${ver}.${sig}`, now)).toBe(null);
+    // Starszy format bez wersji hasła nie jest już przyjmowany.
+    expect(await verifySessionToken(`7.${exp}.${sig}`, now)).toBe(null);
   });
   it("rejects tokens signed with another secret", async () => {
-    const token = await createSessionToken(1);
+    const token = await createSessionToken(1, null);
     process.env.SESSION_SECRET = "y".repeat(32);
     expect(await verifySessionToken(token)).toBe(null);
     process.env.SESSION_SECRET = "x".repeat(32);
   });
 });
 
+describe("sesja a hasło", () => {
+  it("wersja w tokenie zmienia się razem z hasłem", async () => {
+    const { passwordVersion } = await import("./session");
+    const claims = await verifySessionToken(await createSessionToken(3, "scrypt:a:b"));
+    expect(claims?.version).toBe(await passwordVersion("scrypt:a:b"));
+    expect(claims?.version).not.toBe(await passwordVersion("scrypt:c:d"));
+  });
+});
+
 describe("rate limit", () => {
+  it("wygasłe wpisy znikają", async () => {
+    const { trackedKeys } = await import("./rate-limit");
+    const t = 5_000_000_000_000;
+    for (let i = 0; i < 2000; i++) takeAttempt(`old:${i}`, 1, 1000, t);
+    expect(trackedKeys()).toBeGreaterThanOrEqual(2000);
+    takeAttempt("nowy", 1, 1000, t + 120_000);
+    expect(trackedKeys()).toBeLessThan(10);
+  });
   it("blocks after the limit within the window and resets after it", () => {
     const t = 1_000_000;
     for (let i = 0; i < 5; i++) expect(takeAttempt("k", 5, 1000, t)).toBe(true);

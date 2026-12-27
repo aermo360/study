@@ -4,6 +4,24 @@
  * są tłumaczone w słownikach platform, a zapytania i teksty reklam zostają po polsku (polski rynek).
  */
 export const UK: Record<string, string> = {
+  "Stawka za kliknięcie na poziomie rynku": "Ставка за клік на рівні ринку",
+  "Maksymalna stawka {cpc} zł przy typowej ok. {typical} zł za kliknięcie: reklama prawie nie wchodzi do aukcji.": "Максимальна ставка {cpc} zł за типової близько {typical} zł за клік: оголошення майже не потрапляє в аукціон.",
+  "Podnieś limit stawki w pobliże typowej ceny kliknięcia albo go usuń.": "Підніми ліміт ставки ближче до типової ціни кліка або прибери його.",
+  "Reklama prowadzi na stronę klienta": "Оголошення веде на сайт клієнта",
+  "Reklama ma prawdziwy tekst": "Оголошення має справжній текст",
+  "Godziny emisji nie odcinają klientów": "Години показу не відсікають клієнтів",
+  "Koszt docelowy możliwy do osiągnięcia": "Цільова вартість досяжна",
+  "Język odbiorców": "Мова аудиторії",
+  "Adres docelowy nie prowadzi na stronę klienta ({domain}): płacisz za kliknięcia, które trafiają w inne miejsce.": "Цільова адреса не веде на сайт клієнта ({domain}): ти платиш за кліки, які потрапляють в інше місце.",
+  "Wpisz adres w domenie {domain}.": "Введи адресу в домені {domain}.",
+  "Tekst reklamy nic nie mówi o ofercie: odbiorca nie wie, co kupuje i dlaczego ma kliknąć.": "Текст оголошення нічого не каже про пропозицію: людина не знає, що купує і навіщо натискати.",
+  "Napisz, co sprzedaje klient, dla kogo i co odbiorca z tego ma.": "Напиши, що продає клієнт, для кого і яка від цього користь.",
+  "Harmonogram obejmuje tylko ok. {pct}% ruchu w tygodniu: przez resztę czasu klient nie zobaczy reklamy, a budżet nie zostanie wydany albo wyda się drożej.": "Розклад охоплює лише близько {pct}% трафіку за тиждень: решту часу клієнт не побачить оголошення, а бюджет не витратиться або витратиться дорожче.",
+  "Zostaw cały dzień albo wyłącz tylko te godziny, w których naprawdę nie ma klientów.": "Залиш увесь день або вимкни лише ті години, коли клієнтів справді немає.",
+  "Docelowy koszt {amount} zł jest dużo niższy niż to, ile realnie kosztuje wynik (ok. {cpa} zł): system przegrywa aukcje i prawie nie wydaje budżetu.": "Цільова вартість {amount} zł набагато нижча за реальну вартість результату (близько {cpa} zł): система програє аукціони й майже не витрачає бюджет.",
+  "Usuń kwotę albo ustaw ją blisko kosztu z briefu, a obniżaj dopiero po zebraniu wyników.": "Прибери суму або встанови її близько до вартості з брифу, а знижуй лише після перших результатів.",
+  "Wybrany język pomija osoby, które korzystają z polskiego interfejsu, czyli prawie wszystkich klientów.": "Вибрана мова оминає людей, які користуються польським інтерфейсом, тобто майже всіх клієнтів.",
+  "Dodaj język polski.": "Додай польську мову.",
   "Społeczności (subreddity) pasują do klienta": "Спільноти (сабреддити) підходять клієнту",
   "Ton posta pasuje do Reddita": "Тон поста пасує до Reddit",
   // ── Etykiety pozycji oceny ──
@@ -140,8 +158,8 @@ export const UK: Record<string, string> = {
     "Бюджет іде переважно в стрічку TikTok, де люди купують, а не на випадкові кліки в партнерських застосунках.",
   "Zostaw tylko TikTok albo automatyczne umiejscowienie, które samo ogranicza słabe miejsca.": "Залиште лише TikTok або автоматичне розміщення, яке саме обмежує слабкі місця.",
   "Wybrane godziny obejmują większość ruchu w aplikacji.": "Вибрані години охоплюють більшу частину трафіку в застосунку.",
-  "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem). Budżet jest wydawany drożej, w porach, gdy mało kto kupuje.":
-    "Вибрані години — це лише бл. {pct}% трафіку в застосунку (найбільше людей дивиться ввечері). Бюджет витрачається дорожче, у години, коли мало хто купує.",
+  "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem, ale to nie cały ruch). Im węższe godziny, tym drożej wydaje się budżet.":
+    "Вибрані години — це лише бл. {pct}% трафіку в застосунку (найбільше людей дивиться ввечері, але це не весь трафік). Що вужчі години, то дорожче витрачається бюджет.",
   "Ustaw „Cały dzień” albo zostaw co najmniej popołudnie i wieczór.": "Установіть «Увесь день» або залиште принаймні другу половину дня й вечір.",
 
   // ── Ocena: kampania wyłączona, napraw konto ──
@@ -268,7 +286,7 @@ export const UK: Record<string, string> = {
   "Zmiany budżetu nie wywróciły nauki algorytmu.": "Зміни бюджету не зірвали навчання алгоритму.",
   "{jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.":
     "Різких змін бюджету (понад 50% за раз): {jumps}. Кожна велика зміна перезапускає етап навчання.",
-  "Zwiększaj budżet o 20–30% co kilka dni.": "Збільшуйте бюджет на 20–30% раз на кілька днів.",
+  "Zwiększaj budżet najwyżej o 20% na raz, co kilka dni.": "Збільшуйте бюджет щонайбільше на 20% за раз, раз на кілька днів.",
   "Decyzje były przemyślane, nie kilka zmian naraz w jednym zestawie.": "Рішення були виважені, без кількох змін одночасно в одному наборі.",
   "Decyzje były przemyślane, nie kilka zmian naraz w jednej grupie reklam.": "Рішення були виважені, без кількох змін одночасно в одній групі оголошень.",
   "W jednym zestawie było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało.": "В одному наборі було кілька змін за один день: потім важко оцінити, що спрацювало.",
@@ -315,6 +333,24 @@ export const UK: Record<string, string> = {
 };
 
 export const RU: Record<string, string> = {
+  "Stawka za kliknięcie na poziomie rynku": "Ставка за клик на уровне рынка",
+  "Maksymalna stawka {cpc} zł przy typowej ok. {typical} zł za kliknięcie: reklama prawie nie wchodzi do aukcji.": "Максимальная ставка {cpc} zł при типичной около {typical} zł за клик: реклама почти не попадает в аукцион.",
+  "Podnieś limit stawki w pobliże typowej ceny kliknięcia albo go usuń.": "Подними лимит ставки ближе к типичной цене клика или убери его.",
+  "Reklama prowadzi na stronę klienta": "Реклама ведёт на сайт клиента",
+  "Reklama ma prawdziwy tekst": "В рекламе есть настоящий текст",
+  "Godziny emisji nie odcinają klientów": "Часы показа не отсекают клиентов",
+  "Koszt docelowy możliwy do osiągnięcia": "Целевая стоимость достижима",
+  "Język odbiorców": "Язык аудитории",
+  "Adres docelowy nie prowadzi na stronę klienta ({domain}): płacisz za kliknięcia, które trafiają w inne miejsce.": "Целевой адрес не ведёт на сайт клиента ({domain}): ты платишь за клики, которые попадают в другое место.",
+  "Wpisz adres w domenie {domain}.": "Введи адрес в домене {domain}.",
+  "Tekst reklamy nic nie mówi o ofercie: odbiorca nie wie, co kupuje i dlaczego ma kliknąć.": "Текст рекламы ничего не говорит о предложении: человек не знает, что покупает и зачем нажимать.",
+  "Napisz, co sprzedaje klient, dla kogo i co odbiorca z tego ma.": "Напиши, что продаёт клиент, для кого и какая от этого польза.",
+  "Harmonogram obejmuje tylko ok. {pct}% ruchu w tygodniu: przez resztę czasu klient nie zobaczy reklamy, a budżet nie zostanie wydany albo wyda się drożej.": "Расписание охватывает только около {pct}% трафика за неделю: остальное время клиент не увидит рекламу, а бюджет не потратится или потратится дороже.",
+  "Zostaw cały dzień albo wyłącz tylko te godziny, w których naprawdę nie ma klientów.": "Оставь весь день или отключи только те часы, когда клиентов действительно нет.",
+  "Docelowy koszt {amount} zł jest dużo niższy niż to, ile realnie kosztuje wynik (ok. {cpa} zł): system przegrywa aukcje i prawie nie wydaje budżetu.": "Целевая стоимость {amount} zł намного ниже реальной стоимости результата (около {cpa} zł): система проигрывает аукционы и почти не тратит бюджет.",
+  "Usuń kwotę albo ustaw ją blisko kosztu z briefu, a obniżaj dopiero po zebraniu wyników.": "Убери сумму или поставь её близко к стоимости из брифа, а снижай только после первых результатов.",
+  "Wybrany język pomija osoby, które korzystają z polskiego interfejsu, czyli prawie wszystkich klientów.": "Выбранный язык пропускает людей с польским интерфейсом, то есть почти всех клиентов.",
+  "Dodaj język polski.": "Добавь польский язык.",
   "Społeczności (subreddity) pasują do klienta": "Сообщества (сабреддиты) подходят клиенту",
   "Ton posta pasuje do Reddita": "Тон поста подходит для Reddit",
   // ── Etykiety pozycji oceny ──
@@ -451,8 +487,8 @@ export const RU: Record<string, string> = {
     "Бюджет идёт в основном в ленту TikTok, где люди покупают, а не на случайные клики в партнёрских приложениях.",
   "Zostaw tylko TikTok albo automatyczne umiejscowienie, które samo ogranicza słabe miejsca.": "Оставьте только TikTok или автоматическое размещение, которое само ограничивает слабые места.",
   "Wybrane godziny obejmują większość ruchu w aplikacji.": "Выбранные часы охватывают большую часть трафика в приложении.",
-  "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem). Budżet jest wydawany drożej, w porach, gdy mało kto kupuje.":
-    "Выбранные часы — это лишь ок. {pct}% трафика в приложении (больше всего людей смотрят вечером). Бюджет тратится дороже, в часы, когда мало кто покупает.",
+  "Wybrane godziny to tylko ok. {pct}% ruchu w aplikacji (najwięcej osób ogląda wieczorem, ale to nie cały ruch). Im węższe godziny, tym drożej wydaje się budżet.":
+    "Выбранные часы — это лишь ок. {pct}% трафика в приложении (больше всего людей смотрят вечером, но это не весь трафик). Чем уже часы, тем дороже тратится бюджет.",
   "Ustaw „Cały dzień” albo zostaw co najmniej popołudnie i wieczór.": "Установите «Весь день» или оставьте хотя бы вторую половину дня и вечер.",
 
   // ── Ocena: kampania wyłączona, napraw konto ──
@@ -579,7 +615,7 @@ export const RU: Record<string, string> = {
   "Zmiany budżetu nie wywróciły nauki algorytmu.": "Изменения бюджета не сорвали обучение алгоритма.",
   "{jumps} razy budżet zmienił się o ponad 50% naraz. Każda duża zmiana restartuje fazę nauki.":
     "Резких изменений бюджета (больше 50% за раз): {jumps}. Каждое крупное изменение перезапускает этап обучения.",
-  "Zwiększaj budżet o 20–30% co kilka dni.": "Увеличивайте бюджет на 20–30% раз в несколько дней.",
+  "Zwiększaj budżet najwyżej o 20% na raz, co kilka dni.": "Увеличивайте бюджет не больше чем на 20% за раз, раз в несколько дней.",
   "Decyzje były przemyślane, nie kilka zmian naraz w jednym zestawie.": "Решения были взвешенными, без нескольких изменений сразу в одной группе объявлений.",
   "Decyzje były przemyślane, nie kilka zmian naraz w jednej grupie reklam.": "Решения были взвешенными, без нескольких изменений сразу в одной группе объявлений.",
   "W jednym zestawie było kilka zmian jednego dnia: trudno potem ocenić, co zadziałało.": "В одной группе объявлений было несколько изменений за один день: потом трудно оценить, что сработало.",

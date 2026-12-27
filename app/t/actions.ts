@@ -21,18 +21,28 @@ const payloadSchema = z.object({
   hintsUsed: z.array(z.string().max(24)).max(80).default([]),
 });
 
+/** Znak zerowy nie mieści się w Postgresie (ani w `text`, ani w `jsonb`). */
+function noNul(v: unknown): unknown {
+  if (typeof v === "string") return v.split("\0").join("");
+  if (Array.isArray(v)) return v.map(noNul);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, noNul(x)]));
+  return v;
+}
+
 type SubmitRes = { ok: true; token: string } | { ok: false; error: string };
 
 export async function submitTest(shareId: string, payload: unknown): Promise<SubmitRes> {
   if (!shareIdRe.test(shareId)) return { ok: false, error: "Nie ma takiego testu." };
   const ip = clientKey(await headers());
-  if (!takeAttempt(`test-submit:${ip}`, 8, 60_000) || !takeAttempt("test-submit:all", 400, 60_000)) {
+  // Cała sala wysyła test w tej samej minucie z jednego adresu: limit na adres i test z zapasem, na osobę niski.
+  const person = typeof (payload as { name?: unknown } | null)?.name === "string" ? (payload as { name: string }).name.trim().toLowerCase().slice(0, 80) : "";
+  if (!takeAttempt(`test-submit:${ip}:${shareId}:${person}`, 5, 60_000) || !takeAttempt(`test-submit:${ip}`, 200, 60_000) || !takeAttempt(`test-submit:${shareId}`, 400, 60_000)) {
     return { ok: false, error: "Za dużo wysłań naraz. Spróbuj za minutę, odpowiedzi są zapisane w tej przeglądarce." };
   }
   const test = await testByShareId(shareId);
   if (!test) return { ok: false, error: "Nie ma takiego testu." };
   if (!test.isOpen) return { ok: false, error: "Prowadzący zamknął ten test. Odpowiedzi nie zostały wysłane." };
-  const parsed = payloadSchema.safeParse(payload);
+  const parsed = payloadSchema.safeParse(noNul(payload));
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Złe dane." };
   const byId = new Map(test.questions.map((q) => [q.id, q]));
   const answers: Answers = {};
@@ -52,7 +62,7 @@ export type MyResult = { ok: true; name: string; answers: Answers; result: Publi
 export async function myResult(shareId: string, token: string): Promise<MyResult> {
   if (!shareIdRe.test(shareId) || !tokenRe.test(token)) return { ok: false };
   const ip = clientKey(await headers());
-  if (!takeAttempt(`test-result:${ip}`, 60, 60_000)) return { ok: false };
+  if (!takeAttempt(`test-result:${ip}`, 400, 60_000)) return { ok: false };
   const test = await testByShareId(shareId);
   if (!test) return { ok: false };
   const sub = await submissionByToken(test.id, token);

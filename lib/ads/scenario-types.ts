@@ -34,6 +34,8 @@ export type Truth = {
   interests: string[];
   /** Prawdziwa konwersja z wejścia na stronę przy idealnym celu i odbiorcach. */
   cvr: number;
+  /** Ile leadów przypada na jednego klienta (zdarzenie „Lead”). Brak = 1,6. */
+  leadsPerCustomer?: number;
   objectives: string[];
   goals: string[];
   event?: string;

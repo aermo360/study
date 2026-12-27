@@ -5,14 +5,13 @@ import { SCENARIO_LIST } from "@/lib/ads/scenarios";
 
 /**
  * Rzutnik symulatora: kod do dołączenia i najczęstsze błędy do omówienia. Bez rankingu (decyzja prowadzącego).
- * Odświeża się co 15 s (meta refresh), bo to zwykła strona serwerowa.
+ * Odświeża się co 15 s (ProjectorFrame).
  */
 export async function AdsProjector({ gameId, code, host, title }: { gameId: number; code: string; host: string; title: string }) {
   const [config, campaigns] = await Promise.all([configOf(gameId), campaignsOfSession(gameId)]);
   const active = SCENARIO_LIST.filter((s) => config.scenarios.includes(s.id));
   return (
     <div className="ads-root">
-      <meta httpEquiv="refresh" content="15" />
       <main className="ads-home" style={{ width: "min(1400px, 100%)" }}>
         <header className="ads-home__head">
           <h1>{title}</h1>

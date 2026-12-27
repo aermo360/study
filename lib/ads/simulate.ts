@@ -65,7 +65,7 @@ export type Metrics = {
   results: number;
 };
 
-export type Delivery = "active" | "learning" | "learning_limited" | "rejected" | "off" | "not_delivering" | "completed" | "scheduled" | "limited_audience";
+export type Delivery = "active" | "learning" | "learning_limited" | "rejected" | "off" | "not_delivering" | "completed" | "scheduled" | "limited_audience" | "limited_bid";
 
 export type DayRow = Metrics & { day: number; date: string; frequency: number };
 
@@ -223,7 +223,7 @@ export function simulate(input: SimInput): SimResult {
       const events7 = st.events.slice(-7).reduce((a, b) => a + b, 0);
       const learning: LearningState = learningState(daysSinceReset, events7, platform.bench.learningEvents);
 
-      const cpm =
+      const baseCpm =
         platform.bench.cpm *
         seasonality(date) *
         narrowness(users) *
@@ -234,7 +234,19 @@ export function simulate(input: SimInput): SimResult {
         (1 + 0.06 * Math.max(0, freq - 3)) *
         noise(rand, 0.08) *
         mk.cpm;
-      let impressions = (budget / cpm) * 1000;
+      const pressure = bidPressure(c.bidStrategy, s.bidAmount, platform, {
+        cpm: baseCpm,
+        clickRate: platform.bench.ctr * plan.quality * (0.6 + 0.4 * Math.min(plan.fit, 1)) * GOAL_CTR[kind] * mk.ctr,
+        customerRate: scenario.truth.cvr * plan.fit * daypart.cvr * Math.min(1.05, GOAL_CVR[kind] / bestCvr) * mk.cvr,
+        pq: placementQuality(plan.ids, s.placements.advantage),
+        kind,
+        event: s.event,
+        aov: scenario.brief.aov,
+        leadsPerCustomer: scenario.truth.leadsPerCustomer,
+        leadRate: platform.leadRate && plan.ads[0] ? platform.leadRate(plan.ads[0]) : undefined,
+      });
+      const cpm = baseCpm * pressure.cpm;
+      let impressions = (budget / cpm) * 1000 * pressure.volume;
       const cap = users * 1.2 * daypart.volume;
       const limited = impressions > cap;
       if (limited) impressions = cap;
@@ -262,7 +274,7 @@ export function simulate(input: SimInput): SimResult {
         let outcomes = lpv * scenario.truth.cvr * plan.fit * daypart.cvr * Math.min(1.05, GOAL_CVR[kind] / bestCvr) * eventFit(kind, s.event, scenario.truth.event) * LEARNING_EFFECT[learning].cvr * noise(rand, 0.12) * mk.cvr;
         if (platform.adCvr) outcomes *= platform.adCvr(ad, adTraits(ad, input));
         const revenue = outcomes * scenario.brief.aov;
-        const tracked = pixelOk ? trackedEvents(s.event, outcomes, lpv) : 0;
+        const tracked = pixelOk ? trackedEvents(s.event, outcomes, lpv, scenario.truth.leadsPerCustomer) : 0;
         const trackedValue = pixelOk && s.event === "purchase" ? revenue : 0;
         const reach = imp > 0 ? users * (1 - Math.exp(-(as.impressions + imp) / users)) - users * (1 - Math.exp(-as.impressions / users)) : 0;
         const leadRate = platform.leadRate ? platform.leadRate(ad) * pq : undefined;
@@ -291,7 +303,7 @@ export function simulate(input: SimInput): SimResult {
       rows.push({ ...setMetrics, day, date, frequency: 0 });
       setRows.set(s.id, rows);
       const nextLearning = learningState(day + 1 - st.resetDay, st.events.slice(-7).reduce((a, b) => a + b, 0), platform.bench.learningEvents);
-      setDelivery.set(s.id, limited && nextLearning === "active" ? "limited_audience" : nextLearning === "active" ? "active" : nextLearning);
+      setDelivery.set(s.id, pressure.volume < 0.5 ? "limited_bid" : limited && nextLearning === "active" ? "limited_audience" : nextLearning === "active" ? "active" : nextLearning);
     });
   }
 
@@ -360,7 +372,43 @@ function copyScore(ad: Ad, platform: PlatformDef): number {
   return s;
 }
 
-function landingWorks(ad: Ad, domain: string): boolean {
+type BidEstimate = {
+  cpm: number;
+  clickRate: number;
+  customerRate: number;
+  pq: number;
+  kind: ResultKind;
+  event: string;
+  aov: number;
+  leadsPerCustomer?: number;
+  leadRate?: number;
+};
+
+/**
+ * Limit kosztu, limit stawki, stawka ręczna i docelowy ROAS. Kwota poniżej tego, ile wynik kosztuje w aukcji,
+ * przegrywa większość aukcji: wydatki spadają szybciej niż koszt (jak w pomocy platform: „budżet nie zostanie wydany”).
+ */
+export function bidPressure(strategy: string, amount: number | null, platform: PlatformDef, e: BidEstimate): { volume: number; cpm: number } {
+  const free = { volume: 1, cpm: 1 };
+  if (!amount || amount <= 0 || !["cost_cap", "bid_cap", "manual", "roas_goal"].includes(strategy)) return free;
+  const perImpression = e.cpm / 1000;
+  const lpv = e.clickRate * 0.78 * e.pq;
+  const customers = lpv * e.customerRate;
+  let ratio: number;
+  if (strategy === "roas_goal") ratio = (customers * e.aov) / perImpression / amount;
+  else {
+    const perClick = strategy === "manual" || platform.id === "reddit";
+    const results = resultsFor(e.kind, { impressions: 1, reach: 0.8, clicks: e.clickRate, lpv, tracked: trackedEvents(e.event, customers, lpv, e.leadsPerCustomer), ctrScore: 1, leadRate: e.leadRate });
+    const byViews = e.kind === "reach" || e.kind === "impressions" || e.kind === "ad_recall";
+    const units = byViews ? 0.001 : perClick ? e.clickRate : results;
+    if (units <= 0) return free;
+    ratio = amount / (perImpression / units);
+  }
+  if (ratio >= 1) return free;
+  return { volume: Math.max(0.01, ratio * ratio), cpm: Math.max(0.75, ratio) };
+}
+
+export function landingWorks(ad: Ad, domain: string): boolean {
   if (!ad.url) return true; // cele bez strony (zasięg, formularz) nie potrzebują adresu
   try {
     const host = new URL(ad.url).hostname.replace(/^www\./, "");
@@ -377,7 +425,7 @@ function eventFit(kind: ResultKind, event: string, truthEvent: string | undefine
   return event === "add_to_cart" || event === "initiate_checkout" ? 0.75 : 0.55;
 }
 
-function trackedEvents(event: string, outcomes: number, lpv: number): number {
+function trackedEvents(event: string, outcomes: number, lpv: number, leadsPerCustomer = 1.6): number {
   switch (event) {
     case "purchase":
       return outcomes;
@@ -389,7 +437,8 @@ function trackedEvents(event: string, outcomes: number, lpv: number): number {
       return lpv * 0.9;
     case "lead":
     case "complete_registration":
-      return outcomes * 0.6;
+      // Klient to jeden z kilku leadów, więc leadów nigdy nie jest mniej niż klientów.
+      return outcomes * leadsPerCustomer;
     default:
       return 0;
   }
@@ -440,7 +489,7 @@ function entity(id: string, name: string, level: EntityResult["level"], parentId
 }
 
 function campaignDelivery(sets: EntityResult[]): Delivery {
-  const order: Delivery[] = ["active", "limited_audience", "learning", "learning_limited", "scheduled", "completed", "rejected", "off", "not_delivering"];
+  const order: Delivery[] = ["active", "limited_audience", "limited_bid", "learning", "learning_limited", "scheduled", "completed", "rejected", "off", "not_delivering"];
   for (const d of order) if (sets.some((s) => s.delivery === d)) return d;
   return "not_delivering";
 }
@@ -456,4 +505,5 @@ export const DELIVERY_LABEL: Record<Delivery, string> = {
   completed: "Zakończone",
   scheduled: "Zaplanowane",
   limited_audience: "Aktywne · mała grupa odbiorców",
+  limited_bid: "Ograniczone przez stawkę",
 };

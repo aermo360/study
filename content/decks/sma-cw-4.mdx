@@ -63,7 +63,7 @@ description: "Ćwiczenia 4: kampania w sieci wyszukiwania Google w symulatorze. 
 - Wszystko zapisuje się samo
 - **Brief klienta** jest zawsze po prawej
 - Każda kolejna publikacja: **−10%** punktów (najmniej 70%)
-- Każdy dostaje inne miasto i budżet
+- Są **3 wersje** zadania: inne miasto i budżet niż u sąsiada
 
 </Col>
 </TwoCol>
@@ -155,7 +155,7 @@ description: "Ćwiczenia 4: kampania w sieci wyszukiwania Google w symulatorze. 
 
 ---
 
-<Head kicker="Krok 3">Ustawienia: sieci, lokalizacja, języki</Head>
+<Head kicker="Krok 3">Ustawienia: sieci i lokalizacja</Head>
 
 <TwoCol>
 <Col label="Odznacz albo zmień">
@@ -168,7 +168,7 @@ description: "Ćwiczenia 4: kampania w sieci wyszukiwania Google w symulatorze. 
 <Col label="Zostaw" panel>
 
 - Partnerzy wyszukiwania: można zostawić
-- Język: polski
+- Język: w symulatorze polski; w Google Ads tego pola już nie ma
 - Segmenty odbiorców: tylko **obserwacja**
 - AI Max: wyłączony przy małej, lokalnej kampanii
 
@@ -179,7 +179,7 @@ description: "Ćwiczenia 4: kampania w sieci wyszukiwania Google w symulatorze. 
 
 **O czym mówisz:** To najważniejszy slajd o pułapkach. Google zaznacza domyślnie sieć reklamową i opcję „obecność lub zainteresowanie” i opisuje je jako „zalecane”. Dla lokalnego hydraulika obie są złe: sieć reklamowa wydaje budżet na banery w grach i na portalach, a „zainteresowanie” pokazuje reklamę komuś w Warszawie, kto przeczytał coś o Wrocławiu. Symulator, tak jak Google, nie ostrzega przed nimi. Wyłapie je dopiero ocena.
 
-**Co widać:** Po lewej ustawienia do zmiany, po prawej te, które można zostawić. AI Max to nowa funkcja Google: sam rozszerza słowa kluczowe i przepisuje reklamy.
+**Co widać:** Po lewej ustawienia do zmiany, po prawej te, które można zostawić. AI Max to nowa funkcja Google: sam rozszerza słowa kluczowe i przepisuje reklamy. Język: pod koniec września 2026 Google usunął to ustawienie z kampanii w sieci wyszukiwania i sam dopasowuje język na podstawie słów kluczowych, reklam i zapytania. W symulatorze karta „Języki” jeszcze jest, więc zostawiamy polski. Na prawdziwym koncie nie szukajcie jej.
 
 **Pojęcia:** Partnerzy wyszukiwania to inne wyszukiwarki i strony korzystające z wyszukiwarki Google. Sieć reklamowa Google (GDN, Google Display Network) to strony i aplikacje z banerami. „Obecność” to ludzie, którzy są w lokalizacji albo regularnie w niej bywają. Segment odbiorców w trybie obserwacji niczego nie zawęża, tylko pokazuje w raportach, jak działa ta grupa. W trybie kierowania reklama wyświetla się tylko tej grupie.
 
@@ -221,7 +221,7 @@ description: "Ćwiczenia 4: kampania w sieci wyszukiwania Google w symulatorze. 
 <Col label="Wykluczające słowa kluczowe">
 
 - `"praca"`, `zarobki`, `kurs`
-- `darmo`, `"jak samemu"`
+- `darmo`, `darmowa`, `"jak samemu"`
 - nazwy sklepów, inne miasta
 
 </Col>
@@ -240,7 +240,7 @@ description: "Ćwiczenia 4: kampania w sieci wyszukiwania Google w symulatorze. 
 
 **Co widać:** Po lewej przykładowe wykluczenia z zapisem typu dopasowania, po prawej co robić z raportem: zaznaczasz hasło i dodajesz je jako wykluczające albo jako nowe słowo kluczowe.
 
-**Pojęcia:** Wykluczające słowo kluczowe (negative keyword) blokuje zapytania, które je zawierają. Wykluczenia nie mają dopasowania znaczeniowego: `praca` nie zablokuje „zatrudnię hydraulika”. Raport wyszukiwanych haseł (search terms report) pokazuje faktycznie wpisane zapytania, przy których wyświetliła się reklama, z kosztem i konwersjami.
+**Pojęcia:** Wykluczające słowo kluczowe (negative keyword) blokuje zapytania, które je zawierają. Wykluczenia nie mają dopasowania znaczeniowego: `praca` nie zablokuje „zatrudnię hydraulika”, a `darmo` nie zablokuje „darmowa wycena”, dlatego odmiany wpisuje się osobno. Raport wyszukiwanych haseł (search terms report) pokazuje faktycznie wpisane zapytania, przy których wyświetliła się reklama, z kosztem i konwersjami.
 
 **Pułapki:** Wykluczenie zbyt ogólnego słowa, np. `cena`, wytnie też dobre zapytania („naprawa pralki cena”). Wtedy lepiej wykluczyć całe hasło w nawiasach, np. `[pralka samsung cena]`.
 
@@ -391,7 +391,7 @@ Serwis AGD w Krakowie płaci za kliknięcia, a dostaje CV i pytania „jak samem
 
 **O czym mówisz:** Kampania już istnieje. Otwórzcie ją przyciskiem „Edytuj kampanię” i przejdźcie wszystkie kroki kreatora, porównując ustawienia z briefem. Ekran „Sprawdź” pokaże tylko część problemów, tak jak prawdziwy Google: sieć reklamowa, „zainteresowanie” czy brak wykluczeń trzeba znaleźć samemu.
 
-**Pułapki:** Ukryte błędy: same słowa w dopasowaniu przybliżonym bez wykluczeń, włączona sieć reklamowa, lokalizacja „obecność lub zainteresowanie”, powtórzony nagłówek „Szybko i tanio”, żaden nagłówek bez słowa kluczowego, wszystkie nagłówki przypięte, brak zasobów, budżet 25 zł przy stawce 9 zł i reklama prowadząca na /kariera. Do tego strategia „Kliknięcia” bez celów konwersji obniża ogólną ocenę kampanii (30% punktów).
+**Pułapki:** Ukryte błędy: same słowa w dopasowaniu przybliżonym bez wykluczeń, włączona sieć reklamowa, lokalizacja „obecność lub zainteresowanie”, powtórzony nagłówek „Szybko i tanio”, w żadnym nagłówku nie ma słowa kluczowego, wszystkie nagłówki przypięte, brak zasobów, budżet 25 zł przy stawce 9 zł i reklama prowadząca na /kariera. Do tego strategia „Kliknięcia” bez celów konwersji obniża ogólną ocenę kampanii (30% punktów).
 
 **Czas:** 20 minut.
 

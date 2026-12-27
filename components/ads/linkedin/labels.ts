@@ -15,6 +15,7 @@ export const LI_DELIVERY: Record<Delivery, string> = {
   completed: "Zakończona",
   scheduled: "Zaplanowana",
   limited_audience: "Aktywna · mała grupa odbiorców",
+  limited_bid: "Ograniczona przez stawkę",
 };
 
 export function liDeliveryHelp(t: T, d: Delivery): string {
@@ -35,6 +36,8 @@ export function liDeliveryHelp(t: T, d: Delivery): string {
       return t("Zakończone: minęła data końca.");
     case "scheduled":
       return t("Zaplanowane: data startu jeszcze nie nadeszła.");
+    case "limited_bid":
+      return t("Limit kosztu albo stawka jest za niska: reklama przegrywa aukcje i prawie nie wydaje budżetu.");
     case "limited_audience":
       return t("Wyświetla się, ale grupa odbiorców jest mała: te same osoby widzą reklamę coraz częściej.");
   }
@@ -57,6 +60,7 @@ export const LI_COLUMNS: { key: string; label: string; tip?: string }[] = [
 export const LI_DOT: Record<Delivery, string> = {
   active: "green",
   limited_audience: "green",
+  limited_bid: "yellow",
   learning: "blue",
   learning_limited: "yellow",
   rejected: "red",

@@ -60,7 +60,7 @@ export async function AdsPanel({ gameId, players }: { gameId: number; players: G
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <form action={setAdsPacing} className="flex items-center gap-2">
             <input type="hidden" name="id" value={gameId} />
-            <select name="pacing" defaultValue={config.pacing} className="input w-56 py-1">
+            <select name="pacing" aria-label="Kto przewija dni" defaultValue={config.pacing} className="input w-56 py-1">
               <option value="lecturer">Dni przewija prowadzący</option>
               <option value="self">Każdy we własnym tempie</option>
             </select>

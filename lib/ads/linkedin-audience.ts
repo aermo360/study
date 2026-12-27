@@ -215,10 +215,20 @@ export function linkedinPrecision(s: AdSet, truth: Truth): LiFit | null {
   if (!t) return null;
   const li = s.linkedin ?? EMPTY_LI;
   const job = jobPrecision(li, t);
-  const seniority = precision(li.seniorities, t.seniorities, SEN, LI_SENIORITIES);
+  // Stanowiska z briefu („Kierownik HR”) same mówią o poziomie, więc bez wybranego poziomu są tak samo trafne.
+  const exactTitles = !li.functions.length && !li.seniorities.length && li.titles.length > 0 && li.titles.every((id) => (t.titles ?? []).includes(id));
+  const seniority = exactTitles ? 1 : precision(li.seniorities, t.seniorities, SEN, LI_SENIORITIES);
   const size = precision(li.sizes, t.sizes, SIZE, LI_SIZES);
   const industry = precision(li.industries, t.industries, IND, LI_INDUSTRIES);
   return { job, seniority, size, industry, all: job * seniority * size * industry };
+}
+
+/** Zawężenie wynika z briefu: wszystkie wybrane atrybuty są trafne i żaden nie jest spoza briefu (np. przypadkowa branża). */
+export function narrowedByBrief(s: AdSet, truth: Truth): boolean {
+  const p = linkedinPrecision(s, truth);
+  if (!p || !truth.li || !s.linkedin) return false;
+  const extra = s.linkedin.industries.length > 0 && !truth.li.industries?.length;
+  return !extra && Math.min(p.job, p.seniority, p.size, p.industry) >= 0.8;
 }
 
 /**
