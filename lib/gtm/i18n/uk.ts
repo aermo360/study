@@ -824,6 +824,7 @@ export const UK: Record<string, string> = {
   "Właściwy identyfikator pomiaru we wszystkich tagach": "Правильний ідентифікатор вимірювання в усіх тегах",
   "Właściwy identyfikator w zdarzeniach": "Правильний ідентифікатор у подіях",
   "Włącz zmienne kliknięć i formularzy": "Увімкни змінні кліків і форм",
+  "Ocena trwa za długo i została przerwana. Uprość wyrażenia regularne, powtórzenia albo bardzo długie teksty i spróbuj za minutę.": "Перевірка тривала занадто довго й була перервана. Спрости регулярні вирази, повтори та дуже довгі тексти й спробуй за хвилину.",
   "Za często. Sprawdź postęp za chwilę.": "Занадто часто. Перевір прогрес за хвилину.",
   "Za dużo publikacji naraz. Odczekaj minutę.": "Забагато публікацій одночасно. Зачекай хвилину.",
   "Za dużo zapisów naraz. Odczekaj chwilę.": "Забагато збережень одночасно. Зачекай трохи.",

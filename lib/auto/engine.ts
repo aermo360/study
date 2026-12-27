@@ -10,6 +10,8 @@ import { SHEET_DATA, sheetById } from "./world";
 
 export const MAX_TEXT = 4000;
 const MAX_BUNDLES = 200;
+/** Limit kroków jednego przebiegu. Chroni serwer przed pętlami i rozgałęzieniami, które mnożą pakiety. */
+export const MAX_STEPS = 4000;
 
 type Ctx = {
   values: Record<number, Bundle>;
@@ -168,7 +170,7 @@ export function triggerOf(s: Scenario): Module | undefined {
 
 export type RunOptions = { records?: FormRecord[]; now?: string };
 
-type Exec = { run: Run; scenario: Scenario; limited: Set<string> };
+type Exec = { run: Run; scenario: Scenario; limited: Set<string>; steps: number };
 
 /** Jeden moduł dla jednego pakietu: wyjście (pakiety) i efekty. Rzuca błąd, gdy moduł się nie wykona. */
 function execModule(x: Exec, m: Module, ctx: Ctx): Bundle[] {
@@ -381,6 +383,8 @@ function countLink(run: Run, l: Link, arrived: number, passed: number): void {
 
 function visit(x: Exec, m: Module, ctxs: Ctx[]): void {
   if (!ctxs.length) return;
+  x.steps += ctxs.length;
+  if (x.steps > MAX_STEPS) throw new StopRecord("Za dużo operacji (pętla albo podwójne połączenia?).");
   let outs: Ctx[] = [];
   if (isAggregator(m)) {
     // Agregator zbiera wszystkie pakiety, które do niego dotarły (z modułu źródłowego).
@@ -415,7 +419,7 @@ function visit(x: Exec, m: Module, ctxs: Ctx[]): void {
 /** Przebieg scenariusza: dla formularza osobno każdy rekord, dla harmonogramu jedno uruchomienie. */
 export function runScenario(s: Scenario, opts: RunOptions = {}): Run {
   const run = emptyRun();
-  const x: Exec = { run, scenario: s, limited: new Set() };
+  const x: Exec = { run, scenario: s, limited: new Set(), steps: 0 };
   const trigger = triggerOf(s);
   if (!trigger) return run;
   const starts: Ctx[] = [];

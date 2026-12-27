@@ -11,7 +11,8 @@ export type Block =
   | { kind: "ul" | "ol"; items: Inline[]; line: number }
   | { kind: "img"; alt: string; src: string; line: number };
 
-const LINK = /\[([^\]]*)\]\(([^)\s]*)\)/g;
+// Długości ograniczone, a w tekście linku nie ma „[”: bez tego długi ciąg „[” liczy się kwadratowo i zatrzymuje serwer.
+const LINK = /\[([^\[\]]{0,500})\]\(([^)\s]{0,1000})\)/g;
 const BOLD = /\*\*([^*]+)\*\*/g;
 
 export function inline(src: string): Inline {
@@ -23,6 +24,14 @@ export function inline(src: string): Inline {
 
 /** Prosty Markdown: #, ##, ###, listy (-, *, 1.), obrazy ![alt](src), akapity oddzielone pustą linią. */
 export function parse(md: string): Block[] {
+  if (lastParsed?.md !== md) lastParsed = { md, blocks: parseBlocks(md) };
+  return lastParsed.blocks;
+}
+
+/** Ocena pyta o ten sam tekst kilkadziesiąt razy: ostatni wynik zostaje w pamięci. */
+let lastParsed: { md: string; blocks: Block[] } | null = null;
+
+function parseBlocks(md: string): Block[] {
   const out: Block[] = [];
   const lines = md.replace(/\r/g, "").split("\n");
   let para: string[] = [];
@@ -31,7 +40,10 @@ export function parse(md: string): Block[] {
   const flushPara = () => {
     if (para.length) {
       const t = para.join(" ").trim();
-      if (t) out.push({ kind: "p", text: inline(t).text, inline: inline(t), line: paraLine });
+      if (t) {
+        const parsed = inline(t);
+        out.push({ kind: "p", text: parsed.text, inline: parsed, line: paraLine });
+      }
     }
     para = [];
   };
@@ -42,7 +54,7 @@ export function parse(md: string): Block[] {
   lines.forEach((raw, i) => {
     const line = raw.trim();
     const h = /^(#{1,3})\s+(.*)$/.exec(line);
-    const img = /^!\[([^\]]*)\]\(([^)]*)\)\s*$/.exec(line);
+    const img = /^!\[([^\]]*)\]\(([^)]*)\)$/.exec(line);
     const ul = /^[-*•]\s+(.*)$/.exec(line);
     const ol = /^\d+[.)]\s+(.*)$/.exec(line);
     if (!line) {

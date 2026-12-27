@@ -10,6 +10,7 @@ import type { OpenedGtm, ProgressResult, PublishResult, VersionMeta } from "@/li
 import { gtx, isLang, type Lang } from "@/lib/gtm/i18n";
 import { validateContainer } from "@/lib/gtm/engine";
 import { gradeDoc, progressOf, withPublishPenalty, withSite } from "@/lib/gtm/grade";
+import { tryGuarded } from "@/lib/guarded";
 import type { GtmDoc } from "@/lib/gtm/model";
 import { parseDoc, versionMetaSchema } from "@/lib/gtm/schema";
 import { publicGtmScenario, type GtmScenario } from "@/lib/gtm/scenario-types";
@@ -53,7 +54,8 @@ export async function gtmSandboxOpen(id: string, stored: unknown, lang?: string)
   if (limited()) return { ok: false, error: gtx(L, "Za dużo żądań, spróbuj za chwilę.") };
   const st = lenient(stored);
   const live = st.versions.at(-1)?.doc ?? null;
-  const grade = live ? withPublishPenalty(gradeDoc(s, live, L), st.publishes, s.maxPoints) : null;
+  const graded = live ? tryGuarded(`sandbox:${id}`, () => gradeDoc(s, live, L)) : null;
+  const grade = graded?.ok ? withPublishPenalty(graded.value, st.publishes, s.maxPoints) : null;
   return {
     ok: true,
     opened: {
@@ -79,7 +81,9 @@ export async function gtmSandboxPublish(id: string, draft: unknown, meta: unknow
   const issues = validateContainer(doc.container, L).filter((i) => i.level === "error");
   if (issues.length && s.kind !== "utm") return { ok: false, error: gtx(L, "W kontenerze są błędy: popraw je przed publikacją."), issues };
   const publishes = Math.max(0, Math.min(1000, Math.floor(publishesBefore) || 0)) + 1;
-  const grade = withPublishPenalty(gradeDoc(s, doc, L), publishes, s.maxPoints);
+  const graded = tryGuarded(`sandbox:${id}`, () => gradeDoc(s, doc, L));
+  if (!graded.ok) return { ok: false, error: gtx(L, graded.message) };
+  const grade = withPublishPenalty(graded.value, publishes, s.maxPoints);
   const n = Math.max(0, Math.floor(versionsBefore) || 0) + 1;
   return { ok: true, grade, versions: [{ n, name: m.data.name, description: m.data.description, at: new Date().toISOString() }], live: doc, publishes, revision: 0 };
 }
@@ -98,5 +102,7 @@ export async function gtmSandboxProgress(id: string, draft: unknown, lang?: stri
   if (limited()) return { ok: false, error: gtx(L, "Za dużo żądań, spróbuj za chwilę.") };
   const doc = parseDoc(draft);
   if (!doc) return { ok: false, error: gtx(L, "Nieprawidłowy obszar roboczy.") };
-  return { ok: true, steps: progressOf(s, doc, L) };
+  const graded = tryGuarded(`sandbox:${id}`, () => progressOf(s, doc, L));
+  if (!graded.ok) return { ok: false, error: gtx(L, graded.message) };
+  return { ok: true, steps: graded.value };
 }

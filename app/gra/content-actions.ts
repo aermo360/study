@@ -8,6 +8,7 @@ import { z } from "zod";
 import type { ContentHome, OpenResult, ProgressResult, PublishResult, SaveResult } from "@/lib/content/api-types";
 import * as data from "@/lib/content/data";
 import { gradeDoc, progressOf, withPublishPenalty } from "@/lib/content/grade";
+import { tryGuarded } from "@/lib/guarded";
 import { publicContentScenario, type ContentScenario } from "@/lib/content/scenarios";
 import type { ContentDoc } from "@/lib/content/model";
 import { parseDoc, versionMetaSchema } from "@/lib/content/schema";
@@ -120,7 +121,9 @@ export async function contentPublish(code: string, scenarioId: string, draft: un
   const doc = await withOwnFiles(ctx, s, parsed);
 
   const row = await data.ensureWorkspace(ctx.session.id, ctx.player.id, s);
-  const grade = withPublishPenalty(gradeDoc(s, doc), row.publishes + 1, s.maxPoints);
+  const graded = tryGuarded(`p${ctx.player.id}`, () => gradeDoc(s, doc));
+  if (!graded.ok) return fail(graded.message);
+  const grade = withPublishPenalty(graded.value, row.publishes + 1, s.maxPoints);
   const saved = await data.publishContent(row, doc, m.data, grade);
   if (!saved) return fail("Praca zmieniła się w innej karcie. Spróbuj oddać ją jeszcze raz.");
   await data.recordContentPoints(ctx.session.id, ctx.player.id, s.id, grade, saved.publishes);
@@ -163,5 +166,8 @@ export async function contentProgress(code: string, scenarioId: string, draft: u
   if (!s) return missing();
   const doc = parseDoc(draft);
   if (!doc) return fail("Nieprawidłowe dane pracy.");
-  return { ok: true, steps: progressOf(s, await withOwnFiles(ctx, s, doc)) };
+  const own = await withOwnFiles(ctx, s, doc);
+  const graded = tryGuarded(`p${ctx.player.id}`, () => progressOf(s, own));
+  if (!graded.ok) return fail(graded.message);
+  return { ok: true, steps: graded.value };
 }

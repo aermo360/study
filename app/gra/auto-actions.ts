@@ -9,6 +9,7 @@ import type { AutoHome, OpenResult, ProgressResult, PublishResult, SaveResult } 
 import * as data from "@/lib/auto/data";
 import { validateScenario } from "@/lib/auto/engine";
 import { gradeDoc, progressOf, withPublishPenalty } from "@/lib/auto/grade";
+import { tryGuarded } from "@/lib/guarded";
 import { parseDoc, versionMetaSchema } from "@/lib/auto/schema";
 import { publicAutoScenario, type AutoScenario } from "@/lib/auto/scenario-types";
 import { AUTO_SCENARIO_LIST, autoScenario } from "@/lib/auto/scenarios";
@@ -114,7 +115,9 @@ export async function autoPublish(code: string, scenarioId: string, draft: unkno
   if (issues.length) return { ok: false, error: "W scenariuszu są błędy: popraw je przed włączeniem.", issues };
 
   const row = await data.ensureWorkspace(ctx.session.id, ctx.player.id, s);
-  const grade = withPublishPenalty(gradeDoc(s, doc), row.publishes + 1, s.maxPoints);
+  const graded = tryGuarded(`p${ctx.player.id}`, () => gradeDoc(s, doc));
+  if (!graded.ok) return fail(graded.message);
+  const grade = withPublishPenalty(graded.value, row.publishes + 1, s.maxPoints);
   const saved = await data.publishAuto(row, doc, m.data, grade);
   if (!saved) return fail("Scenariusz zmienił się w innej karcie. Spróbuj włączyć go jeszcze raz.");
   await data.recordAutoPoints(ctx.session.id, ctx.player.id, s.id, grade, saved.publishes);
@@ -157,5 +160,7 @@ export async function autoProgress(code: string, scenarioId: string, draft: unkn
   if (!s) return missing();
   const doc = parseDoc(draft);
   if (!doc) return fail("Nieprawidłowe dane scenariusza.");
-  return { ok: true, steps: progressOf(s, doc) };
+  const graded = tryGuarded(`p${ctx.player.id}`, () => progressOf(s, doc));
+  if (!graded.ok) return fail(graded.message);
+  return { ok: true, steps: graded.value };
 }

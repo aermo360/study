@@ -8,6 +8,7 @@ import { z } from "zod";
 import type { OpenedAuto, ProgressResult, PublishResult, VersionMeta } from "@/lib/auto/api-types";
 import { validateScenario } from "@/lib/auto/engine";
 import { gradeDoc, progressOf, withPublishPenalty } from "@/lib/auto/grade";
+import { tryGuarded } from "@/lib/guarded";
 import type { AutoDoc } from "@/lib/auto/model";
 import { parseDoc, versionMetaSchema } from "@/lib/auto/schema";
 import { publicAutoScenario, type AutoScenario } from "@/lib/auto/scenario-types";
@@ -48,7 +49,8 @@ export async function autoSandboxOpen(id: string, stored: unknown): Promise<{ ok
   if (limited()) return { ok: false, error: "Za dużo żądań, spróbuj za chwilę." };
   const st = lenient(stored);
   const live = st.versions.at(-1)?.doc ?? null;
-  const grade = live ? withPublishPenalty(gradeDoc(s, live), st.publishes, s.maxPoints) : null;
+  const graded = live ? tryGuarded(`sandbox:${id}`, () => gradeDoc(s, live)) : null;
+  const grade = graded?.ok ? withPublishPenalty(graded.value, st.publishes, s.maxPoints) : null;
   return {
     ok: true,
     opened: {
@@ -73,7 +75,9 @@ export async function autoSandboxPublish(id: string, draft: unknown, meta: unkno
   const issues = validateScenario(doc.scenario).filter((i) => i.level === "error");
   if (issues.length) return { ok: false, error: "W scenariuszu są błędy: popraw je przed włączeniem.", issues };
   const publishes = Math.max(0, Math.min(1000, Math.floor(publishesBefore) || 0)) + 1;
-  const grade = withPublishPenalty(gradeDoc(s, doc), publishes, s.maxPoints);
+  const graded = tryGuarded(`sandbox:${id}`, () => gradeDoc(s, doc));
+  if (!graded.ok) return { ok: false, error: graded.message };
+  const grade = withPublishPenalty(graded.value, publishes, s.maxPoints);
   const n = Math.max(0, Math.floor(versionsBefore) || 0) + 1;
   return { ok: true, grade, versions: [{ n, name: m.data.name, description: m.data.description, at: new Date().toISOString() }], live: doc, publishes, revision: 0 };
 }
@@ -90,5 +94,7 @@ export async function autoSandboxProgress(id: string, draft: unknown): Promise<P
   if (limited()) return { ok: false, error: "Za dużo żądań, spróbuj za chwilę." };
   const doc = parseDoc(draft);
   if (!doc) return { ok: false, error: "Nieprawidłowy scenariusz." };
-  return { ok: true, steps: progressOf(s, doc) };
+  const graded = tryGuarded(`sandbox:${id}`, () => progressOf(s, doc));
+  if (!graded.ok) return { ok: false, error: graded.message };
+  return { ok: true, steps: graded.value };
 }

@@ -2,6 +2,7 @@
  * Teksty symulatora GTM, które trafiają do t(…) jako zmienne, a nie literały: etykiety z definicji tagów,
  * reguł i zmiennych, nazwy kanałów GA4 i stałe list zadań. Test kompletności dokłada je do kluczy z literałów.
  */
+import { GRADING_TIMEOUT_MESSAGE } from "../../guarded-message";
 import { CHANNEL_LABELS } from "../checks";
 import {
   BUILT_IN_LABELS,
@@ -57,7 +58,7 @@ export function gtmDynamicKeys(): string[] {
   for (const [k, v] of Object.entries(CHANNEL_LABELS)) if (k !== v) add(v);
   add(...BUILT_INS.map((b) => b.group));
   add(...Object.values(GTM_KIND_LABELS), ...Object.values(GTM_STATUS_LABELS), ...GTM_COURSES.map((c) => c.label));
-  add("Brief → wdrożenie");
+  add("Brief → wdrożenie", GRADING_TIMEOUT_MESSAGE);
   add(...BUILT_IN_TRIGGERS.map((x) => x.name));
   // Szybki wybór adresu w oknie „Połącz” (interfejs podglądu, nie treść sklepu).
   for (const site of Object.values(SITES)) add(...site.suggested.map((x) => x.label));

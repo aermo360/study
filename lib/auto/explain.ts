@@ -93,6 +93,14 @@ const RULES: Rule[] = [
     explain: () => ({ title: "Kontakt bez e-maila", what: "CRM wymaga adresu e-mail kontaktu.", fix: "W module CRM wstaw {{1.email}} i dodaj przed nim filtr „e-mail istnieje”." }),
   },
   {
+    test: /^Za dużo operacji/,
+    explain: () => ({
+      title: "Za dużo operacji",
+      what: "Scenariusz wykonał kilka tysięcy kroków i został zatrzymany. Zwykle to pętla albo dwa połączenia między tymi samymi modułami.",
+      fix: "Usuń zbędne połączenia: do każdego modułu ma prowadzić jedno.",
+    }),
+  },
+  {
     test: /^Za dużo pakietów/,
     explain: () => ({
       title: "Za dużo pakietów",

@@ -2,6 +2,17 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.92.2] - 2026-12-27
+
+### Security
+- Ocena prac w Menedżerze tagów, Automatyzacjach oraz SEO i treściach ma twardy limit czasu (1,5 s) i nie zatrzyma już serwera. Po przekroczeniu limitu ta osoba czeka minutę, reszta gra dalej.
+- Menedżer tagów: zmienne, które rozdmuchują tekst, nie zużywają całej pamięci.
+- Automatyzacje: pętla albo podwójne połączenie między modułami kończy przebieg po 4000 krokach z czytelnym komunikatem.
+- SEO i treści: długi ciąg nawiasów w tekście liczy się liniowo.
+
+### Added
+- Raport z pełnego audytu aplikacji: `AUDIT-2026-12.md`.
+
 ## [0.92.1] - 2026-12-27
 
 ### Security

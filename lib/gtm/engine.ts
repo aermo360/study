@@ -620,7 +620,20 @@ export function interpolate(text: string, ctx: Ctx): DlValue | undefined {
   const single = t.match(/^\{\{([^{}]+)\}\}$/);
   if (single) return resolveVar(single[1].trim(), ctx);
   if (!t.includes("{{")) return text.slice(0, MAX_TEXT);
-  return text.replace(/\{\{([^{}]+)\}\}/g, (_, n: string) => show(resolveVar(n.trim(), ctx))).slice(0, MAX_TEXT);
+  // Składane kawałkami z limitem: samo `slice` na końcu trzymałoby w pamięci cały rozdmuchany tekst.
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(/\{\{([^{}]+)\}\}/g)) {
+    out += text.slice(last, m.index) + show(resolveVar(m[1].trim(), ctx));
+    last = m.index + m[0].length;
+    if (out.length >= MAX_TEXT) return compact(out);
+  }
+  return compact(out + text.slice(last));
+}
+
+/** Kopia pierwszych MAX_TEXT znaków. Zwykły `slice` w V8 trzyma referencję do całego oryginału. */
+function compact(s: string): string {
+  return s.length <= MAX_TEXT ? s : JSON.parse(JSON.stringify(s.slice(0, MAX_TEXT)));
 }
 
 export function show(v: DlValue | undefined): string {

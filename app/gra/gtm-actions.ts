@@ -13,6 +13,7 @@ import { gtx, isLang, type Lang } from "@/lib/gtm/i18n";
 import * as data from "@/lib/gtm/data";
 import { validateContainer } from "@/lib/gtm/engine";
 import { gradeDoc, localizeGrade, progressOf, withPublishPenalty, withSite } from "@/lib/gtm/grade";
+import { tryGuarded } from "@/lib/guarded";
 import { parseDoc, versionMetaSchema } from "@/lib/gtm/schema";
 import { publicGtmScenario, type GtmScenario } from "@/lib/gtm/scenario-types";
 import { gtmScenario, gtmScenarioList } from "@/lib/gtm/scenarios";
@@ -121,7 +122,9 @@ export async function gtmPublish(code: string, scenarioId: string, draft: unknow
   const row = await data.ensureWorkspace(ctx.session.id, ctx.player.id, s);
   // W bazie ocena po polsku (panel prowadzącego); uczeń dostaje ją w swoim języku.
   const sPl = scenarioOf(ctx, scenarioId, true)!;
-  const grade = withPublishPenalty(gradeDoc(sPl, doc), row.publishes + 1, s.maxPoints);
+  const graded = tryGuarded(`p${ctx.player.id}`, () => gradeDoc(sPl, doc));
+  if (!graded.ok) return fail(gtx(ctx.lang, graded.message));
+  const grade = withPublishPenalty(graded.value, row.publishes + 1, s.maxPoints);
   const saved = await data.publishGtm(row, doc, m.data, grade);
   if (!saved) return fail(gtx(ctx.lang, "Obszar roboczy zmienił się w innej karcie. Spróbuj opublikować jeszcze raz."));
   await data.recordGtmPoints(ctx.session.id, ctx.player.id, s.id, grade, saved.publishes);
@@ -164,5 +167,7 @@ export async function gtmProgress(code: string, scenarioId: string, draft: unkno
   if (!s) return fail(gtx(ctx.lang, "Tego zadania nie ma w tych zajęciach."));
   const doc = parseDoc(draft);
   if (!doc) return fail(gtx(ctx.lang, "Nieprawidłowe dane kontenera."));
-  return { ok: true, steps: progressOf(s, doc, ctx.lang) };
+  const graded = tryGuarded(`p${ctx.player.id}`, () => progressOf(s, doc, ctx.lang));
+  if (!graded.ok) return fail(gtx(ctx.lang, graded.message));
+  return { ok: true, steps: graded.value };
 }
