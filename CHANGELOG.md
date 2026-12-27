@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie: SemVer.
 
+## [0.92.1] - 2026-12-27
+
+### Security
+- Next.js 16.3.5 → 16.5.3, zod 4.6.5 → 4.6.7 oraz sharp i source-map-js z poprawkami bezpieczeństwa: m.in. zdalne wykonanie kodu przez optymalizację obrazów (GHSA-2464-fhr4-w9xw) i zablokowanie serwera żądaniem do server action (GHSA-p3m5-59mp-jv5r).
+
 ## [0.92.0] - 2026-12-20
 
 ### Added
